@@ -13,7 +13,7 @@ import { App } from './App.js';
 import { AuthProvider } from './auth/AuthProvider.js';
 import { AuthGate } from './auth/AuthGate.js';
 import { ChatWidget } from './support/ChatWidget.js';
-import { DesktopGate } from './mobile/DesktopGate.js';
+// Vyzorix EDA renders at every viewport width; the upstream desktop gate is not mounted.
 import { ErrorBoundary } from './ui/ErrorBoundary.js';
 import { StorageBanner } from './ui/StorageBanner.js';
 import { TranslatedPageBar } from './ui/TranslatedPageBar.js';
@@ -143,13 +143,10 @@ if (missing.length > 0) {
   );
 } else {
   // Outermost first:
-  //   ErrorBoundary, catches throws from every layer below, gate and auth alike.
-  //   DesktopGate, a phone that can't run the editors is turned away before we
-  //                   ask it to sign in (and before auth touches the network).
+  //   ErrorBoundary, catches throws from every layer below and auth alike.
+  //   (No viewport gate: Vyzorix EDA renders at every width, down to a phone.)
   //   StorageBanner, sibling of the auth tree, so a storage failure is shouted
-  //                   about whether or not the user is signed in, but inside the
-  //                   gate, so a turned-away phone isn't warned about an app it
-  //                   is not running.
+  //                   about whether or not the user is signed in.
   // The image handlers InitPgm registered come first: an image decodes as its file is read, so
   // they are ready before any frame can open one. A handler that cannot load is reported and the
   // app comes up without it, as wx does with an image type it has no handler for.
@@ -161,7 +158,6 @@ if (missing.length > 0) {
       createRoot(root).render(
         <StrictMode>
           <ErrorBoundary>
-            <DesktopGate>
               <AuthProvider>
                 <AuthGate>
                   <App />
@@ -189,7 +185,6 @@ if (missing.length > 0) {
               {/* ACTIONS::listHotKeys is AS_GLOBAL: one dialog and one Ctrl+F1, above
               every frame, rather than a copy in each editor. */}
               <HotkeyListHost />
-            </DesktopGate>
           </ErrorBoundary>
         </StrictMode>,
       );

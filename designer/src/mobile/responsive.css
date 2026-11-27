@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Vyzorix EDA and contributors.
+ *
+ * Responsive layer for narrow viewports.
+ *
+ * The desktop layout is flex-based and already fluid, so nothing here reflows
+ * the editors: it only removes the fixed minimums that would otherwise force a
+ * horizontal scrollbar on a phone, and lets the chrome shrink. This is the
+ * first pass at small-screen support, not the finished touch UI -- the editors
+ * still assume a pointer, so this makes them *reachable* at phone width, not
+ * comfortable on one.
+ */
+
+/* Phone and small-tablet widths. */
+@media (max-width: 1024px) {
+  /* The frame chrome must be allowed to shrink; without this the title bar and
+     menu bar hold the desktop width and the whole app scrolls sideways. */
+  .ze-framechrome,
+  .ze-titlebar {
+    min-width: 0;
+  }
+
+  .ze-titlebar {
+    padding: 0 4px;
+  }
+
+  /* Dialogs are authored at desktop pixel widths. Cap them to the viewport and
+     let their bodies scroll rather than pushing content off-screen. */
+  .ze-dialog,
+  .ze-modal,
+  .ze-panel {
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+}
+
+/* Phone widths: the chrome is the only thing that can meaningfully adapt
+   without redesigning the editors. */
+@media (max-width: 600px) {
+  /* Toolbars wrap instead of overflowing. */
+  .ze-toolbar {
+    flex-wrap: wrap;
+  }
+
+  /* Panels that carry a fixed desktop width give it up. */
+  .ze-panel {
+    min-width: 0;
+  }
+}
+
+/* A phone in landscape has usable width but very little height; dialogs that
+   are taller than the viewport need their body to scroll. */
+@media (max-height: 500px) {
+  .ze-dialog-body {
+    overflow-y: auto;
+  }
+}

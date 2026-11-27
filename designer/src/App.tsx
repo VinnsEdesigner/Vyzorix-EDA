@@ -92,6 +92,8 @@ import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
 import { mountUserLibraryTables } from './prefs/user_library_tables.js';
 import { warmLibraryIndexes } from './libraryHosts.js';
 import '@ziroeda/common/widgets/shell.css';
+// Narrow-viewport overrides, loaded after shell.css so they win at equal specificity.
+import './mobile/responsive.css';
 import { isBinaryBytes } from './home/files.js';
 import { isToolingPath } from './home/project_picker.js';
 import { _ } from '@ziroeda/wx/translation.js';
