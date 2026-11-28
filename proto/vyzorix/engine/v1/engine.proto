@@ -150,6 +150,16 @@ message GetRegionRequest {
   string session = 1;
   BoundingBox region = 2;
   bool intersecting = 3;
+  /**
+   * Leave a zone's filled polygon out of its text.
+   *
+   * A zone's fill is the largest thing a board carries: on One-Air-Max one
+   * zone's `filled_polygon` was 779 KB of the 786 KB a viewport query returned,
+   * so omitting it takes that query from three quarters of a megabyte to
+   * kilobytes. The client refills a zone when it needs the copper drawn, and
+   * the outline it does need is still in the text.
+   */
+  bool omit_zone_fill = 4;
 }
 
 message DocumentItem {

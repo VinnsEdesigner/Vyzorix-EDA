@@ -155,12 +155,47 @@ export default defineConfig({
         // 7.4 MB OCCT kernel is cached the first time a 3D view asks for it,
         // below, not up front.
         globPatterns: ['index.html', 'favicon.svg', 'icons/*.png', 'assets/**/*.{js,css,png,svg}'],
-        // ...with one exception, for the same reason: the DRC worker carries
-        // the whole engine, every test provider and the board parser, and at
-        // 2.3 MB it is the largest asset in the build - larger than the app.
-        // It is fetched the first time someone runs a DRC, and cached then
-        // (runtimeCaching below), rather than by everyone who opens the site.
-        globIgnores: ['assets/drc_worker-*.js'],
+        // ...with exceptions, and the list below is the whole point of this
+        // option existing here.
+        //
+        // The precache used to hold 178 files and 24 MB, most of which a first
+        // visit does not need: two worker bundles (`render_worker` 2.9 MB,
+        // `preload_worker` 1.3 MB), the 3D layer job (2.6 MB), the bitmap font
+        // atlas (1.2 MB), and `pcb_edit_frame` (1.8 MB) which is fetched anyway
+        // when a board is opened. On a phone that is 24 MB of download *and* 24
+        // MB of Cache Storage before the user has done anything, which is a
+        // large part of why the first load hurt.
+        //
+        // What stays: the entry chunk (`index-*.js`, which is the app), its
+        // CSS, the icons, and the shell. That is everything needed to paint the
+        // launcher with the network down, which is what `navigateFallback`
+        // promises. Everything else is cache-first at the moment it is used
+        // (the runtimeCaching entries below), so the second visit to any editor
+        // is still instant and the first is not a 24 MB download.
+        globIgnores: [
+          // Workers: each carries a copy of part of the engine and is only
+          // wanted when its feature is used.
+          'assets/drc_worker-*.js',
+          'assets/render_worker-*.js',
+          'assets/preload_worker-*.js',
+          'assets/board_3d_layers_job-*.js',
+          'assets/occt_worker-*.js',
+          'assets/occt-*.wasm',
+          // Editor chunks: fetched by the route that needs them. Precaching
+          // them buys a faster second open at the cost of a slower first load
+          // for everyone who never opens that editor.
+          'assets/pcb_edit_frame-*.js',
+          'assets/pcb_edit_frame_ui-*.js',
+          'assets/eeschema_app-*.js',
+          'assets/project_sym_lib_table-*.js',
+          'assets/board-*.js',
+          'assets/pcb3d-*.js',
+          'assets/sch_*.js',
+          // The 1.2 MB bitmap-font atlas is only drawn on a board canvas.
+          'assets/bitmap_font_img-*.png',
+          // Image codecs, for the same reason.
+          'assets/imag*_wasm-*.js',
+        ],
         // index.js alone is 1.7 MB; workbox's default 2 MiB cap would otherwise
         // quietly skip the one file that matters most.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
@@ -199,6 +234,32 @@ export default defineConfig({
               /\/assets\/drc_worker-.*\.js$/.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'drc-worker', expiration: { maxEntries: 4 } },
+          },
+          {
+            // The rest of what was taken out of the precache: editor chunks,
+            // the other workers, the 3D job and the font atlas. Cache-first
+            // because every one is content-hashed, so a cache hit is exact and
+            // a new build gets a new name. This is what makes the *second*
+            // visit to an editor instant without making the first one a 24 MB
+            // download.
+            //
+            // `maxEntries` is bounded because these are megabytes each: a
+            // capped LRU is the difference between a cache and a leak.
+            urlPattern: ({ url }: { url: URL }) => {
+              if (!url.pathname.startsWith('/assets/')) return false;
+              return (
+                /\/assets\/(render_worker|preload_worker|board_3d_layers_job|occt_worker)-.*\.js$/.test(
+                  url.pathname,
+                ) ||
+                /\/assets\/(pcb_edit_frame|pcb_edit_frame_ui|eeschema_app|project_sym_lib_table|board|pcb3d|sch_[a-z_]+)-.*\.js$/.test(
+                  url.pathname,
+                ) ||
+                /\/assets\/bitmap_font_img-.*\.png$/.test(url.pathname) ||
+                /\/assets\/imag[a-z_]*_wasm-.*\.js$/.test(url.pathname)
+              );
+            },
+            handler: 'CacheFirst',
+            options: { cacheName: 'editor-chunks', expiration: { maxEntries: 24 } },
           },
         ],
       },

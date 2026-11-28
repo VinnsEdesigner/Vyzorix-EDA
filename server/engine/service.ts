@@ -33,6 +33,7 @@ import {
   documentText,
   findItem,
   itemText,
+  itemsInRegion,
   SessionStore,
   summarise,
   BOARD_COMMIT,
@@ -162,10 +163,39 @@ export function createEngineService(store: SessionStore) {
       };
     },
 
-    async getRegion() {
-      // Not implemented yet: returning the whole document under a region
-      // request would be a lie about what was filtered. Say so.
-      throw new ConnectError('GetRegion is not implemented yet; use GetDocument', Code.Unimplemented);
+    async getRegion(req) {
+      const s = store.get(req.session);
+      const box = req.region;
+      if (!box?.origin || !box.size) {
+        throw new ConnectError('GetRegion needs a region', Code.InvalidArgument);
+      }
+
+      const region = {
+        x: Number(box.origin.x),
+        y: Number(box.origin.y),
+        w: Number(box.size.x),
+        h: Number(box.size.y),
+      };
+
+      const hits = itemsInRegion(s, region, req.intersecting);
+
+      // A cap, because a query over the whole board on a dense design returns
+      // everything and the caller asked for a viewport. Saying "truncated" is
+      // honest; silently returning 30 000 items is not.
+      const MAX = 5000;
+      const truncated = hits.length > MAX;
+
+      const items = hits.slice(0, MAX).map(({ item, box: b }) => ({
+        id: { value: item.m_Uuid },
+        text: itemText(item, { omitZoneFill: req.omitZoneFill }),
+        type: item.GetClass(),
+        extent: {
+          origin: { x: BigInt(b.GetX()), y: BigInt(b.GetY()) },
+          size: { x: BigInt(b.GetWidth()), y: BigInt(b.GetHeight()) },
+        },
+      }));
+
+      return { items, truncated };
     },
 
     async hitTest() {

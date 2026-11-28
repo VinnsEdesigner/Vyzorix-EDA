@@ -91,6 +91,7 @@ import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
 import { mountUserLibraryTables } from './prefs/user_library_tables.js';
 import { warmLibraryIndexes } from './libraryHosts.js';
+import { shouldPrefetchEditors } from './prefetch_policy.js';
 import '@vyzorix/common/widgets/shell.css';
 // Narrow-viewport overrides, loaded after shell.css so they win at equal specificity.
 import './mobile/responsive.css';
@@ -198,6 +199,16 @@ const FootprintViewer = lazy(() =>
  * matters.
  */
 function prefetchEditors(): () => void {
+  // Not on a phone, and not on a metered connection.
+  //
+  // The warm exists to make the first *editor* open fast, and it is worth it
+  // on a desktop where the chunks are a disk read. On a handset it is several
+  // megabytes of someone's data allowance spent on an editor they may never
+  // open, and the memory the chunks occupy is the resource that is actually
+  // scarce there. The comment below still explains why it exists at all -- it
+  // is a sizing decision, not a contradiction.
+  if (!shouldPrefetchEditors()) return () => {};
+
   const load: (() => Promise<unknown>)[] = [
     // The two library indexes go FIRST, ahead of any editor chunk. They are what
     // a chooser needs before it can draw a single row — 357 kB of symbol

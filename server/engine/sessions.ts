@@ -34,6 +34,7 @@ import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
 import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
@@ -233,19 +234,112 @@ export function findItem(s: Session, uuid: string): BOARD_ITEM | null {
 }
 
 /**
+ * Every item whose bounding box touches `region`.
+ *
+ * The client must draw the board, and the painter cannot move off the device
+ * (`browser_support.ts`: there is no second renderer behind OPENGL_GAL). What
+ * can move is how much of the board the client holds: the 81 MB Jetson board
+ * is 787 MB resident, and holding all of it is what makes a phone tab die. A
+ * viewport-shaped query is the primitive that fixes that -- ask for what is on
+ * screen, draw it, discard it when the view moves.
+ *
+ * `intersecting` chooses between "touches the region" and "entirely inside".
+ * Touching is what a canvas needs: a track that starts off-screen and ends on
+ * it must still be drawn.
+ */
+export function itemsInRegion(
+  s: Session,
+  region: { x: number; y: number; w: number; h: number },
+  intersecting: boolean,
+): { item: BOARD_ITEM; box: BOX2I }[] {
+  const query = new BOX2I({ x: region.x, y: region.y }, { x: region.w, y: region.h });
+  const found: { item: BOARD_ITEM; box: BOX2I }[] = [];
+
+  const consider = (item: BOARD_ITEM): void => {
+    let box: BOX2I;
+    try {
+      box = (item as unknown as { GetBoundingBox(): BOX2I }).GetBoundingBox();
+    } catch {
+      return; // an item with no extent cannot be in a region
+    }
+    if (intersecting ? query.Intersects(box) : box.Intersects(query)) found.push({ item, box });
+  };
+
+  for (const t of s.board.Tracks()) consider(t);
+  for (const f of s.board.Footprints()) consider(f);
+  for (const z of s.board.Zones()) consider(z);
+  for (const d of s.board.Drawings()) consider(d);
+
+  return found;
+}
+
+
+/**
  * The s-expression text of one item, for a patch.
  *
  * The formatter is the *writer's* `Format(item)`, not a method on the item:
  * `PCB_IO_KICAD_SEXPR::Format` switches on the item's type and calls the right
  * per-type formatter (`formatTrack`, `formatZone`, ...), which is the only
  * place that knows the s-expression shape of each.
+ *
+ * `omitZoneFill` drops a zone's `(filled_polygon ...)` blocks from the result.
+ * That is not a cosmetic trim: a filled zone is the largest thing on a board by
+ * a wide margin -- on One-Air-Max a single zone's fill was 779 KB of the 786 KB
+ * a viewport query returned, so a client fetching a screenful paid for copper
+ * it would refill anyway. The outline stays, which is what a zone needs to be
+ * recognised and drawn as an unfilled shape.
  */
-export function itemText(item: BOARD_ITEM): string {
+export function itemText(item: BOARD_ITEM, opts?: { omitZoneFill?: boolean }): string {
   const writer = new PCB_IO_KICAD_SEXPR();
   const fmt = new STRING_FORMATTER();
   writer.SetOutputFormatter(fmt);
   writer.Format(item);
-  return fmt.GetString();
+
+  const text = fmt.GetString();
+  if (!opts?.omitZoneFill) return text;
+
+  // Remove whole `(filled_polygon ...)` forms. They are emitted last in a
+  // zone's text, one per layer per outline, and balanced, so a scan that counts
+  // parens is exact -- a regex over nested parens would not be.
+  return stripForms(text, 'filled_polygon');
+}
+
+/**
+ * Remove every balanced `(<name> ...)` form from `text`.
+ *
+ * Counts depth rather than matching a pattern: the bodies are nested
+ * s-expressions of unbounded depth, and any regex that "works" on today's
+ * syntax quietly stops matching on tomorrow's.
+ */
+export function stripForms(text: string, name: string): string {
+  const needle = `(${name}`;
+  let out = '';
+  let i = 0;
+
+  for (;;) {
+    const start = text.indexOf(needle, i);
+    if (start === -1) {
+      out += text.slice(i);
+      return out;
+    }
+    out += text.slice(i, start);
+
+    // Walk forward to the matching close paren.
+    let depth = 0;
+    let j = start;
+    for (; j < text.length; j++) {
+      const c = text[j];
+      if (c === '(') depth++;
+      else if (c === ')') {
+        depth--;
+        if (depth === 0) {
+          j++;
+          break;
+        }
+      }
+    }
+    i = j;
+  }
 }
 
 export { BOARD_COMMIT, PCB_TRACK, PCB_VIA, PCB_LAYER_ID };
