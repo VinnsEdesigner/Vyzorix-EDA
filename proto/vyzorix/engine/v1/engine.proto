@@ -201,6 +201,36 @@ message GetRegionResponse {
   bool truncated = 2;
 }
 
+/**
+ * The ratsnest lines on screen.
+ *
+ * A ratsnest is whole-board information -- which pads share a net and which are
+ * still unconnected -- so a client holding one viewport cannot derive it. The
+ * server builds the connectivity graph once per board revision and returns the
+ * edges whose *both* ends fall in the region, which is the same rule the client
+ * applies to the items it drew: no line ever points off screen.
+ */
+message GetRatsnestRequest {
+  string session = 1;
+  BoundingBox region = 2;
+}
+
+message RatsnestLine {
+  Point start = 1;
+  Point end = 2;
+  /** The net it belongs to, so the client can colour it as the board does. */
+  int32 net_code = 3;
+}
+
+message GetRatsnestResponse {
+  repeated RatsnestLine lines = 1;
+  /**
+   * True when the connectivity graph had to be rebuilt for this answer. The
+   * first query after an edit pays for it; a pan does not.
+   */
+  bool rebuilt = 2;
+}
+
 message HitTestRequest {
   string session = 1;
   Point at = 2;
@@ -437,6 +467,7 @@ service EngineService {
   rpc GetDocument(GetDocumentRequest) returns (GetDocumentResponse);
   rpc GetRegion(GetRegionRequest) returns (GetRegionResponse);
   rpc GetSkeleton(GetSkeletonRequest) returns (GetSkeletonResponse);
+  rpc GetRatsnest(GetRatsnestRequest) returns (GetRatsnestResponse);
   rpc HitTest(HitTestRequest) returns (HitTestResponse);
 
   rpc ApplyEdits(ApplyEditsRequest) returns (ApplyEditsResponse);

@@ -89,6 +89,31 @@ export interface RemoteDocument {
    * cannot say what is happening for that long has a frozen-looking app.
    */
   runDrc(onProgress?: (s: JobStatus) => void): Promise<DrcResult>;
+  /** The board's preamble with no items: layers, stackup, settings, nets. */
+  skeleton(): Promise<string>;
+  /**
+   * The items in a region, as s-expression text.
+   *
+   * `types` restricts the classes (`FOOTPRINT`, `PCB_TRACK`, ...); empty means
+   * all. `omitZoneFill` drops the filled polygons, which are most of a board's
+   * bytes and can be regenerated.
+   */
+  region(
+    origin: { x: bigint; y: bigint },
+    size: { x: bigint; y: bigint },
+    opts?: { types?: string[]; omitZoneFill?: boolean; intersecting?: boolean },
+  ): Promise<{ id: string; text: string; type: string }[]>;
+  /**
+   * The ratsnest lines on screen.
+   *
+   * Computed by the server because a ratsnest is whole-board information: which
+   * pads share a net and which are still unconnected. A client holding one
+   * viewport could not derive it.
+   */
+  ratsnest(origin: { x: bigint; y: bigint }, size: { x: bigint; y: bigint }): Promise<{
+    lines: { start: { x: bigint; y: bigint }; end: { x: bigint; y: bigint }; netCode: number }[];
+    rebuilt: boolean;
+  }>;
   close(): Promise<void>;
 }
 
@@ -148,6 +173,41 @@ export async function openRemote(
         await new Promise((r) => setTimeout(r, 500));
       }
       return c.getDrcResult({ job: started.job });
+    },
+
+    async skeleton() {
+      return (await c.getSkeleton({ session })).text;
+    },
+
+    async region(origin, size, opts) {
+      const r = await c.getRegion({
+        session,
+        region: { origin, size },
+        intersecting: opts?.intersecting ?? true,
+        omitZoneFill: opts?.omitZoneFill ?? true,
+        types: opts?.types ?? [],
+      });
+      return r.items.map((i) => ({
+        id: i.id?.value ?? '',
+        text: i.text,
+        type: i.type,
+      }));
+    },
+
+    async ratsnest(origin, size) {
+      const r = await c.getRatsnest({ session, region: { origin, size } });
+      // The generated type marks the points optional (proto3 messages are), so
+      // they are filled here rather than leaked to every caller.
+      return {
+        lines: r.lines.map((l) => ({
+          start: { x: l.start?.x ?? 0n, y: l.start?.y ?? 0n },
+          end: { x: l.end?.x ?? 0n, y: l.end?.y ?? 0n },
+          netCode: l.netCode,
+        })),
+        // proto3 JSON omits default values, so a false `rebuilt` arrives as
+        // undefined. Callers ask a yes/no question, so answer one.
+        rebuilt: r.rebuilt ?? false,
+      };
     },
 
     async close() {

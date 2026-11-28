@@ -35,6 +35,7 @@ import {
   itemText,
   itemsInRegion,
   skeletonText,
+  ratsnestInRegion,
   SessionStore,
   summarise,
   BOARD_COMMIT,
@@ -212,6 +213,33 @@ export function createEngineService(store: SessionStore) {
         throw new ConnectError('GetSkeleton is PCB-only so far', Code.Unimplemented);
       }
       return { text: skeletonText(s), version: BigInt(s.version) };
+    },
+
+    async getRatsnest(req) {
+      const s = store.get(req.session);
+      const box = req.region;
+      if (!box?.origin || !box.size) {
+        throw new ConnectError('GetRatsnest needs a region', Code.InvalidArgument);
+      }
+
+      const before = s.connectivityStamp;
+      const lines = ratsnestInRegion(s, {
+        x: Number(box.origin.x),
+        y: Number(box.origin.y),
+        w: Number(box.size.x),
+        h: Number(box.size.y),
+      });
+
+      return {
+        lines: lines.map((l) => ({
+          start: { x: BigInt(l.x1), y: BigInt(l.y1) },
+          end: { x: BigInt(l.x2), y: BigInt(l.y2) },
+          netCode: l.netCode,
+        })),
+        // Told plainly, because it explains a first query that is slower than
+        // the ones after it.
+        rebuilt: s.connectivityStamp !== before || before === -1,
+      };
     },
 
     async hitTest() {

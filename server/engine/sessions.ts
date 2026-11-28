@@ -35,6 +35,7 @@ import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { CONNECTIVITY_DATA } from '@vyzorix/pcbnew/connectivity/connectivity_data.js';
 import { BOARD } from '@vyzorix/pcbnew/board.js';
 import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
 import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
@@ -94,6 +95,15 @@ export interface Session {
   modified: boolean;
   /** Last time this session was touched, for LRU eviction. */
   touched: number;
+  /**
+   * The connectivity graph, kept between calls.
+   *
+   * Building it is O(board) -- 210 footprints and 1638 tracks on One-Air-Max --
+   * so a pan must not rebuild it. `connectivityStamp` is the board timestamp it
+   * was built at: an edit bumps that, and the next ratsnest query rebuilds.
+   */
+  connectivity: CONNECTIVITY_DATA | null;
+  connectivityStamp: number;
 }
 
 /** What `open` needs, mirroring `OpenDocumentRequest`. */
@@ -159,6 +169,8 @@ export class SessionStore {
       version: 1,
       modified: false,
       touched: ++this.clock,
+      connectivity: null,
+      connectivityStamp: -1,
     };
 
     this.evictIfNeeded();
@@ -259,6 +271,78 @@ export function buildSkeletonBoard(aSource: BOARD): BOARD {
   empty.SetTitleBlock(aSource.GetTitleBlock());
   empty.SetFileName(aSource.GetFileName());
   return empty;
+}
+
+/**
+ * The ratsnest lines that touch a region.
+ *
+ * ### Why the server computes this
+ *
+ * A ratsnest is a property of the whole board's connectivity: which pads share
+ * a net, and which of those are still unconnected. A client holding only a
+ * viewport cannot work it out, and building the connectivity graph on the client
+ * is most of what a phone cannot afford. So the server builds it -- over the
+ * items it already has -- and hands back the lines that are on screen.
+ *
+ * ### Why `GetRatsnestForItems`
+ *
+ * The tempting shortcut is to send every edge of every visible net, but that
+ * puts lines on screen whose other end is off it, and the client would draw
+ * stubs into nothing. `GetRatsnestForItems` keeps only edges whose *both* ends
+ * are in the requested set, which is the same rule the renderer applies to the
+ * items it drew.
+ *
+ * ### The cost
+ *
+ * Building connectivity is the expensive part, and it is O(board) however small
+ * the region is. So the result is cached per session against the board's
+ * timestamp: panning a board that has not changed costs a lookup, not a rebuild.
+ */
+export function ratsnestInRegion(
+  s: Session,
+  region: { x: number; y: number; w: number; h: number },
+): { x1: number; y1: number; x2: number; y2: number; netCode: number }[] {
+  const hits = itemsInRegion(s, region, true);
+  if (hits.length === 0) return [];
+
+  const connectivity = ensureConnectivity(s);
+  const items = hits.map((h) => h.item);
+
+  const edges = connectivity.GetRatsnestForItems(items);
+
+  const out: { x1: number; y1: number; x2: number; y2: number; netCode: number }[] = [];
+
+  for (const edge of edges) {
+    const src = edge.GetSourceNode();
+    const dst = edge.GetTargetNode();
+    if (!src || !dst) continue;
+    if (!edge.IsVisible()) continue;
+
+    const a = edge.GetSourcePos();
+    const b = edge.GetTargetPos();
+
+    out.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, netCode: src.Parent()?.GetNetCode() ?? 0 });
+  }
+
+  return out;
+}
+
+/**
+ * The session's connectivity, rebuilt only when the board has changed.
+ *
+ * `BuildConnectivity` is the O(board) part: on One-Air-Max it walks 210
+ * footprints and 1638 tracks. It has to happen once for a ratsnest to exist at
+ * all, and must not happen again for a pan.
+ */
+function ensureConnectivity(s: Session): CONNECTIVITY_DATA {
+  const stamp = s.board.GetTimeStamp();
+  if (!s.connectivity || s.connectivityStamp !== stamp) {
+    s.board.BuildConnectivity();
+    const data = s.board.GetConnectivity();
+    s.connectivity = data;
+    s.connectivityStamp = stamp;
+  }
+  return s.connectivity!;
 }
 
 /** The document as text, as File > Save writes it. */
