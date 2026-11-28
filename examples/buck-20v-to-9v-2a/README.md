@@ -84,19 +84,35 @@ editor uses:
 6. `export_board` for Gerbers, drill, position, VRML and STEP.
 7. `run_drc` for the design-rule check.
 
-### Two things this exercise found
+### What this exercise found in the tool
 
-**The interactive router needs a track to start from.** Given two pad centres
-it answers "no path found"; given a two-point stub off each pad it routes
-normally — 7 of 7 nets routed once stubs existed. That is a real usability gap
-in the `route` tool: it should seed the start itself.
+**A false positive, now fixed.** The `route` tool reported `routed on F.Cu` for
+connections it had only partly drawn. `routeHeadless` accepted a run whenever
+*any* one of its segments ended somewhere the caller considered plausible, so a
+route that quit at a package edge came back as a success. It now refuses
+anything that does not end on the far point, and says how far short it stopped:
 
-**The board is routed but not DRC-clean.** The remaining findings are
-silkscreen-over-pad (from the stock footprints, which carry reference text on
-silk), and clearance/short reports where the autorouted path passes close to
-pads. A human would nudge the placement and re-route; the engine reports the
-problems honestly rather than claiming success, which is the behaviour that
-matters for a verification exercise.
+```
+not routed: the router stopped 9.89 mm short of the target (blocked by an item
+on this layer: move parts, add waypoints, use the other layer or a via)
+```
+
+That was found here, by routing this board: a VIN connection wanted to cross
+U1's exposed pad — a GND island in the middle of the SO-PowerPAD-8 — and the
+router correctly refused, then incorrectly said it had succeeded.
+`qa/unittests/pcbnew/router/route_headless_arrival.test.ts` pins it.
+
+**Routing does start from a pad centre.** An earlier note in this folder said it
+did not, and that was wrong: it was reading the false success above as a
+success and the failures as a start-point problem. A pad-centre to pad-centre
+route on a clear board routes and leaves the ratsnest empty. What a route
+cannot do is pass *through* an unrelated pad, which is correct behaviour.
+
+**The board is routed but not DRC-clean.** Remaining findings are
+silkscreen-over-pad from the stock footprints (their reference text sits on
+silk) and clearance reports where a route passes close to a pad. A human would
+nudge the placement and re-route; the engine reports the problems rather than
+claiming success, which is the behaviour that matters.
 
 ## Regenerating
 

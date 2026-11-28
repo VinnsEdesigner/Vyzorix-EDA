@@ -96,8 +96,23 @@ function attempt(
     const added = session.addedItems();
     if (added.length === 0) return { ok: false, reason: reason || 'no path found', ends: [] };
     const ends = routeEnds(added, copperLayers);
-    if (!ends.some(arrived))
-      return { ok: false, reason: 'the router could not reach the target (blocked)', ends: [] };
+
+    // A route that stopped short of `to` is not a route. Without this the
+    // caller cannot tell a finished connection from a stub that gave up: the
+    // router happily returns the segments it managed, and any arrival test
+    // that merely asks "is some end plausible" says yes.
+    const stoppedShort =
+      ends.length > 0 && !ends.some((e) => Math.hypot(e.x - to.x, e.y - to.y) <= 1);
+
+    if (!ends.some(arrived) || stoppedShort)
+      return {
+        ok: false,
+        reason: stoppedShort
+          ? `the router stopped ${Math.round(Math.hypot(ends[ends.length - 1]!.x - to.x, ends[ends.length - 1]!.y - to.y) / 1000) / 1000} mm short of the target (blocked by an item on this layer: move parts, add waypoints, use the other layer or a via)`
+          : 'the router could not reach the target (blocked)',
+        ends: [],
+      };
+
     return { ok: true, reason: '', ends };
   } finally {
     session.dispose();
