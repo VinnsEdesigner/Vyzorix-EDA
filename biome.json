@@ -23,7 +23,9 @@
       "!daemon/bundle.mjs",
       "!server/engine/bundle.cjs",
       "!server/mcp/bundle.mjs",
-      "!server/supervisor/*.mjs"
+      "!server/supervisor/*.mjs",
+      "!examples/**/gerbers",
+      "!examples/**/*.svg"
     ]
   },
   "formatter": {
