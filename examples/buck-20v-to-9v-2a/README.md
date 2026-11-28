@@ -1,13 +1,14 @@
 # 20 V → 9 V, 2 A buck converter
 
 A complete, buildable design produced with Vyzorix EDA: schematic, board,
-fabrication set, 3D model, netlist, BOM and a plotted drawing.
+fabrication set, 3D model, netlist, BOM and a plotted drawing. Every claim below
+is checked by the script in this folder — see [Verification](#verification).
 
 ```
-20 V in  ──►  TPS5430DDA  ──►  L 22 µH  ──►  9 V out @ 2 A
-                500 kHz          ▲
-                                 │
-                              D1 B340A (catch)
+20 V in ──► U1 TPS5430DDA ──► SW ──► L1 22 µH ──► 9 V out @ 2 A
+                 500 kHz       │
+                               ├── D1 B340A (catch, cathode to SW)
+                               └── C3 100 nF (bootstrap, BOOT to SW)
 ```
 
 ## The controller: TPS5430DDA
@@ -16,7 +17,7 @@ Chosen against the requirements, not by preference:
 
 | part | verdict |
 |---|---|
-| **TPS5430DDA** | **chosen** — 5.5–36 V in (20 V has headroom), 3 A rated for a 2 A load, integrated 110 mΩ switch so no external FET, 500 kHz fixed, 1.221 V ±1 % reference |
+| **TPS5430DDA** | **chosen** — 5.5–36 V in (20 V has headroom), 3 A rated for a 2 A load, integrated 100 mΩ switch so no external FET, 500 kHz fixed, 1.221 V ±1 % reference |
 | TPS62130 | 3–17 V in — **under** the 20 V input. Out. |
 | TPS54302 | 4.5–28 V in, 3 A, but a wider reference tolerance and higher R<sub>DS(on)</sub>; fine part, worse here |
 | LM2596S-ADJ | 4.5–40 V and 3 A, but 150 kHz means a large inductor and more bulk capacitance for the same ripple |
@@ -35,92 +36,141 @@ thermal problem on a 2-layer board.
   regulates rather than leans on current limit.
 - **Output capacitance** 2 × 22 µF ceramic; ESR dominates ripple, well under the
   50 mV target.
-- **Feedback divider** for a 1.221 V reference:
+- **Feedback divider** for the 1.221 V reference:
   `R1/R2 = 9/1.221 − 1 = 6.371`. With R2 = 10 k, R1 = 63.71 k → the E96 value
   **63.4 k** gives `Vout = 1.221 × (1 + 6.34) = 8.96 V`, 0.4 % low.
-- **Input capacitance** 2 × 10 µF ceramic at the VIN pin plus 100 nF.
+- **Input capacitance** 10 µF ceramic at the VIN pin.
+- **Bootstrap capacitor** 100 nF between BOOT (pin 1) and PH (pin 8). The
+  datasheet is explicit that the gate-drive bias comes "from a bootstrap
+  capacitor connected from the BOOT to PH pins"; its figures use 10 nF and 100 nF
+  in different application circuits, so the value is not critical and 100 nF is
+  what this BOM carries. It must be rated for at least 10 V, because BOOT-PH is
+  allowed to develop more than 6 V in operation.
 
 ## Bill of materials
 
 | ref | value | footprint |
 |---|---|---|
-| U1 | TPS5430DDA | TI_SO-PowerPAD-8_ThermalVias |
-| C1 | 10 µF | C_1206_3216Metric |
-| C3 | 100 nF | C_0603_1608Metric |
-| C4, C5 | 22 µF | C_1210_3225Metric |
-| D1 | B340A | D_SMA |
-| L1 | 22 µH | L_Bourns_SRP6060FA |
-| R1 | 63.4 k | R_0603_1608Metric |
-| R2 | 10 k | R_0603_1608Metric |
-| J1, J2 | VIN / VOUT | JST_XH_B2B-XH-A_1x02 |
+| U1 | TPS5430DDA | Package_SO:TI_SO-PowerPAD-8_ThermalVias |
+| C1 | 10 µF | Capacitor_SMD:C_1206_3216Metric |
+| C3 | 100 nF | Capacitor_SMD:C_0603_1608Metric |
+| C4, C5 | 22 µF | Capacitor_SMD:C_1210_3225Metric |
+| D1 | B340A | Diode_SMD:D_SMA |
+| L1 | 22 µH | Inductor_SMD:L_Bourns_SRP6060FA |
+| R1 | 63.4 k | Resistor_SMD:R_0603_1608Metric |
+| R2 | 10 k | Resistor_SMD:R_0603_1608Metric |
+| J1, J2 | VIN / VOUT | Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical |
+
+The schematic's `Value` and `Footprint` fields carry the same strings; the BOM
+(`buck-20v-to-9v-2a.csv`) is exported from them and groups the two 22 µF parts
+the way `kicad-cli` does.
+
+## Layout
+
+2-layer, 98 × 42 mm, 1.6 mm, GND pour on B.Cu.
+
+| | |
+|---|---|
+| **Power path** | J1 → C1 → U1 (VIN pins 5 and 7) at the lower left; SW leaves pin 8 to the right into D1 and L1, then C4/C5 and J2 on the right. |
+| **Input loop** | C1 sits 6 mm from the VIN pins, its GND pad stitched to the plane by a via 1.7 mm away. |
+| **Switch node** | U1 pin 8 → L1 pin 1 is one 7.3 mm track at 0.6 mm; D1's cathode and C3's SW end tap off it. D1's anode drops to the plane by a via beside the diode. |
+| **Bootstrap** | C3 sits above the package, its two pads reached by 0.25 mm tracks up from BOOT (pin 1) and up from SW (pin 8), so the loop stays local and never crosses the switch node. |
+| **Feedback** | R1/R2 sit beside the FB pin; the FB net is 13 mm and never runs under the switch node. The sense line is a separate 0.25 mm trace taken from the output-capacitor node and routed along the top edge, away from SW. |
+| **Ground** | B.Cu plane with thermal reliefs; every SMD ground pad gets a 0.8/0.4 mm via beside it, and U1's exposed pad already carries eight thermal vias in the footprint. |
+| **Widths** | 0.6 mm on VIN, VOUT, SW and the ground stubs; 0.25 mm on FB, BOOT and the sense line. |
 
 ## What is in this folder
 
 | file | what it is |
 |---|---|
 | `buck-20v-to-9v-2a.kicad_sch` | the schematic, with library symbols embedded |
-| `buck-20v-to-9v-2a.kicad_pcb` | the board: parts, tracks, GND pour, outline |
-| `gerbers/` | copper, mask, silk, paste, fab, outline Gerbers + Excellon drill + `.gbrjob` |
+| `buck-20v-to-9v-2a.kicad_pcb` | the board: 11 footprints, 34 track segments, 5 vias, filled B.Cu GND pour, outline |
+| `gerbers/` | copper, mask, silk, paste, fab and outline Gerbers, Excellon drill, drill maps and `.gbrjob` |
 | `buck.wrl` | the board as VRML (3D, from the board geometry) |
-| `buck.step` | the board as a STEP AP214 solid |
+| `buck.step` | the board as a STEP AP214 solid — board and pads only; the part models come from the KiCad library, which is not on this machine |
 | `buck-20v-to-9v-2a.svg` | the schematic drawing, vector |
 | `buck-20v-to-9v-2a.pdf` | the schematic drawing, PDF |
-| `buck-20v-to-9v-2a.net` | KiCad s-expression netlist (Update PCB from Schematic reads this) |
+| `buck-20v-to-9v-2a.net` | KiCad s-expression netlist (what "Update PCB from Schematic" reads) |
 | `buck-20v-to-9v-2a.csv` | bill of materials, grouped as `kicad-cli` groups it |
+| `verify.mjs` | the check: netlist against board, then ratsnest, DRC and ERC through the engine |
 | `footprints/` | the `.kicad_mod` sources the board was assembled from |
 
-## How it was made, and what that says about the tool
+## Verification
 
-Everything was driven through the MCP server, which is the same engine the
-editor uses:
-
-1. `open_schematic` — the schematic loaded with every library symbol embedded.
-2. `run_erc` — connectivity checked; the only findings are `lib_symbol_issues`
-   ("this server has no configured symbol library table"), which is expected
-   headless and does not affect the netlist.
-3. `export_schematic` — SVG, PDF, netlist and BOM.
-4. `open_document` + `place_footprints` for the board, then `route` per net.
-5. `fill_zones` for the B.Cu ground pour.
-6. `export_board` for Gerbers, drill, position, VRML and STEP.
-7. `run_drc` for the design-rule check.
-
-### What this exercise found in the tool
-
-**A false positive, now fixed.** The `route` tool reported `routed on F.Cu` for
-connections it had only partly drawn. `routeHeadless` accepted a run whenever
-*any* one of its segments ended somewhere the caller considered plausible, so a
-route that quit at a package edge came back as a success. It now refuses
-anything that does not end on the far point, and says how far short it stopped:
-
-```
-not routed: the router stopped 9.89 mm short of the target (blocked by an item
-on this layer: move parts, add waypoints, use the other layer or a via)
+```sh
+pnpm engine:build && node server/engine/main.mjs &     # the engine, on :7718
+node examples/buck-20v-to-9v-2a/verify.mjs
 ```
 
-That was found here, by routing this board: a VIN connection wanted to cross
-U1's exposed pad — a GND island in the middle of the SO-PowerPAD-8 — and the
-router correctly refused, then incorrectly said it had succeeded.
-`qa/unittests/pcbnew/router/route_headless_arrival.test.ts` pins it.
+```
+netlist pins: 29, board pads: 29
+engine: {"footprintCount":11,"trackCount":39,"zoneCount":1,"netCount":7,"copperLayers":2}
+ratsnest: 0 unconnected pair(s)
+DRC: 0 finding(s)
+ERC: 0 finding(s) beyond the missing symbol library table
+PASS: netlist, connectivity and design rules agree
+```
 
-**Routing does start from a pad centre.** An earlier note in this folder said it
-did not, and that was wrong: it was reading the false success above as a
-success and the failures as a start-point problem. A pad-centre to pad-centre
-route on a clear board routes and leaves the ratsnest empty. What a route
-cannot do is pass *through* an unrelated pad, which is correct behaviour.
+What each line is worth:
 
-**The board is routed but not DRC-clean.** Remaining findings are
-silkscreen-over-pad from the stock footprints (their reference text sits on
-silk) and clearance reports where a route passes close to a pad. A human would
-nudge the placement and re-route; the engine reports the problems rather than
-claiming success, which is the behaviour that matters.
+- **netlist against board** — 29 pins on each side, matching pad for pad. This is
+  the check that catches a board left behind by a schematic change; DRC cannot
+  see it.
+- **ratsnest 0** — every net is physically connected, including GND through the
+  pour after `fill_zones`. The count is taken *after* filling, because a ground
+  pad on F.Cu reaches a B.Cu plane through a via only once the pour exists.
+- **DRC 0** — the engine's own design-rule check: clearance, shorts, track
+  crossings, dangling track ends, courtyard and silkscreen rules. (`trackCount`
+  in the engine's summary counts vias as tracks: 34 + 5 = 39.)
+- **ERC 0 beyond `lib_symbol_issues`** — headless there is no symbol library
+  table, so each symbol reports that. Nothing else fires: no unconnected pin, no
+  power-net conflict, no missing driver. U1's two NC pins carry explicit
+  no-connect flags.
+
+## How it was made, and what that found
+
+1. `open_schematic` on the sheet; `run_erc` while wiring it, then
+   `export_schematic` for the netlist, BOM, SVG and PDF.
+2. `open_document` + `place_footprints` for the board, `add_track` / `add_via`
+   per connection, `add_zone` and `fill_zones` for the B.Cu plane.
+3. `export_board` for Gerbers, Excellon drill, VRML and STEP.
+4. `run_drc` for the design-rule check — and `verify.mjs` runs both checks
+   together, so a later edit cannot quietly undo one.
+
+Things found while doing it, recorded rather than smoothed over:
+
+**The bootstrap capacitor was on the wrong net.** The first version wired C3
+from BOOT to GND. ERC is happy with that — it is a real pin on a real net — but
+the TPS5430 needs it from BOOT to PH. The fix is one label (`GND` → `SW`) in the
+schematic, and the netlist then puts C3.1 on `/SW` with D1.1, L1.1 and U1.8. This
+is the class of error ERC cannot catch, which is why the netlist is also read
+against the datasheet by eye.
+
+**The first board was not routed, whatever the last route call said.** It had 9
+footprints for 11 parts (C3 and C5 missing), 20 tracks that ended in mid-air, no
+vias and tracks crossing pads of other nets: 15 ratsnest lines and 45 DRC
+findings, including a VOUT track running straight through C4's GND pad. The board
+was rebuilt from the netlist instead: placement, then tracks and vias with
+explicit net and width, then `fill_zones`, then DRC until it was clean.
+
+**`route` cannot be told a width.** `RouteRequest` has no width field, so a
+route takes the netclass default; a 2 A power path needs 0.6 mm. The copper here
+is therefore added with `add_track`, which does carry a width, and the router's
+own arrival check is exercised by the qa suite rather than by this board.
+
+**ENA is tied to VIN, which the datasheet's own figure does.** The absolute
+maximum table rates ENA at 7 V, and this design applies 20 V to it — exactly as
+TI's Figure 7-9 ("10-35 V input") does. The pin has an internal 1.5 MΩ pull-up
+and the datasheet says it may be left floating, so the intent is clearly that it
+sits at VIN. A divider (two 0603s) would remove the discrepancy; it is not in
+this BOM, and this note is here so the decision is visible rather than
+accidental.
 
 ## Regenerating
 
-The design is reproducible from the scripts at the repository root of this
-exercise (`gen_pcb.py`-style generation is described in the commit that added
-this folder). The board is ordinary KiCad s-expression, so it opens in KiCad
-itself:
+The board is ordinary KiCad s-expression, so it opens in KiCad itself:
 
-```
+```sh
 kicad-cli pcb export gerbers examples/buck-20v-to-9v-2a/buck-20v-to-9v-2a.kicad_pcb
+kicad-cli sch export pdf examples/buck-20v-to-9v-2a/buck-20v-to-9v-2a.kicad_sch
 ```

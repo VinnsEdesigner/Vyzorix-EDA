@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/project/buck-20v-to-9v-2a.kicad_sch")
-		(date "2026-11-28T19:30:49")
+		(date "2026-11-28T20:57:57")
 		(tool "Eeschema dev")
 		(sheet
 			(number "1")
@@ -980,11 +980,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "C4")
 				(pin "2")
 				(pintype "passive")
@@ -1034,6 +1029,11 @@
 			(code "4")
 			(name "/SW")
 			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "D1")
 				(pin "1")

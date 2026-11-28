@@ -1,0 +1,38 @@
+M48
+; DRILL file Vyzorix EDA dev date 2026-11-28T20:57:57
+; FORMAT={-:-/ absolute / metric / decimal}
+; #@! TF.CreationDate,2026-11-28T20:57:57+00:00
+; #@! TF.GenerationSoftware,Vyzorix EDA,Vyzorix EDA,dev
+; #@! TF.FileFunction,Plated,1,2,PTH
+FMAT,2
+METRIC
+; #@! TA.AperFunction,Plated,PTH,ComponentDrill
+T1C0.300
+; #@! TA.AperFunction,Plated,PTH,ViaDrill
+T2C0.400
+; #@! TA.AperFunction,Plated,PTH,ComponentDrill
+T3C1.000
+%
+G90
+G05
+T1
+X33.4Y-20.2
+X33.4Y-21.4
+X33.4Y-22.7
+X33.4Y-23.8
+X34.6Y-20.2
+X34.6Y-21.4
+X34.6Y-22.7
+X34.6Y-23.8
+T2
+X28.2Y-9.175
+X44.2Y-14.0
+X45.2Y-27.0
+X57.0Y-15.9
+X65.0Y-15.9
+T3
+X24.0Y-33.0
+X24.0Y-35.5
+X74.0Y-16.0
+X74.0Y-18.5
+M30
