@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Vyzorix EDA and contributors.
-import { supabase } from '../auth/supabaseClient.js';
+import { currentUserId } from '../auth/authConfig.js';
 import type { ProjectSyncTransport } from '@vyzorix/eeschema/browser/project_sync_transport.js';
 import { BroadcastChannelTransport } from './BroadcastChannelTransport.js';
-import { SupabaseRealtimeTransport } from './SupabaseRealtimeTransport.js';
 
 /**
  * What the caller knows about the project it is opening.
@@ -53,9 +52,11 @@ export function createProjectSyncTransport(
   projectId: string,
   identity: SyncIdentity = {},
 ): ProjectSyncTransport {
-  const { uid, userId } = identity;
-  if (supabase && uid && userId) {
-    return new SupabaseRealtimeTransport(supabase, uid, userId);
-  }
+  // Supabase's realtime transport is gone with Supabase itself. Cross-device
+  // collaboration returns when a transport for the local daemon's socket does;
+  // until then the same-browser channel is the whole of live sync, which is the
+  // mode this feature was built and tested in.
+  void identity;
+  void currentUserId;
   return new BroadcastChannelTransport(projectId);
 }

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { useEffect, useRef, type JSX, type ReactNode } from 'react';
-import { authEnabled } from './supabaseClient.js';
+import { authEnabled } from './authConfig.js';
 import { useAuth } from './AuthProvider.js';
 import {
   closeIfOpenedByApp,

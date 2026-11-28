@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@sentry/browser": "^10.68.0",
-    "@supabase/supabase-js": "^2.110.0",
     "@vyzorix/3d-viewer": "workspace:*",
     "@vyzorix/ai": "workspace:*",
     "@vyzorix/bitmap2component": "workspace:*",

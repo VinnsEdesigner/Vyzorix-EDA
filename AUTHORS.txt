@@ -1,0 +1,58 @@
+Vyzorix EDA — authorship and provenance
+========================================
+
+This file records who wrote what. See NOTICE.md for the licences that apply.
+
+
+Upstream: ZiroEDA Designer
+--------------------------
+
+Copyright (C) 2026 ZiroEDA and contributors.
+
+Source: https://github.com/ZiroEDA/ziro-designer
+Licence: GNU General Public License, version 3 or later.
+
+The KiCad port in this repository — everything under common/, eeschema/,
+pcbnew/, gerbview/, cvpcb/, pcb_calculator/, pagelayout_editor/, 3d-viewer/,
+bitmap2component/, libs/, external/, thirdparty/ and the application under
+designer/ — was written by the ZiroEDA project. The complete contributor list
+for that work is in the upstream repository's history.
+
+Individual commits from before the fork carry their original authors. This
+repository's git history is preserved in full; the last upstream commit is the
+parent of the commit named "Rebrand ZiroEDA to Vyzorix EDA".
+
+
+Upstream of upstream: KiCad
+---------------------------
+
+Copyright The KiCad Developers.
+
+Source: https://gitlab.com/kicad/code/kicad
+Licence: GNU General Public License, version 3 or later.
+
+Large parts of the engine tree are TypeScript ports of KiCad's C++
+implementation. Each ported file names the upstream .cpp file it came from in
+its header comment. KiCad's own AUTHORS.txt lists its contributors.
+
+
+This fork: Vyzorix EDA
+----------------------
+
+Copyright (C) 2026 Vyzorix EDA and contributors.
+
+Changes made in this fork, relative to the upstream commit above:
+
+  - Rebranding: product name, package scope (@vyzorix/*), storage keys, the
+    translation catalogue directory, and the logo module.
+  - Small-screen rendering: the desktop-only viewport gate was removed and a
+    narrow-viewport CSS layer added, so the app renders at phone width.
+  - Storage: Supabase removed. Projects can be kept in a local SQLite file
+    owned by a small daemon (daemon/), reached over loopback with a bearer
+    token. The CloudBackend interface and everything above it are unchanged.
+  - Accounts: the Supabase Auth surface (sign-up, sign-in, password reset,
+    OTP, the wrapped-key table) was removed. authConfig.ts reports accounts as
+    unavailable and the app uses its long-standing signed-out path.
+
+Nothing in this fork changes the licence: it remains GPL v3 or later, and the
+upstream copyright notices above are a condition of that licence.

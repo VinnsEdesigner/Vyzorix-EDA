@@ -2,26 +2,51 @@
 
 **KiCad-compatible electronics design in a browser tab. Nothing to install.**
 
-**[Open the editor →](https://designer.vyzorix.com)** ·
-**[Try a demo project, no sign-up →](https://designer.vyzorix.com/demo/ecc83)** ·
 **[What's new (changelog) →](./CHANGELOG.md)** ·
-**[Join the Discord →](https://www.vyzorix.com/discord)**
+**[How it is built →](./WHY-TYPESCRIPT.md)** ·
+**[Repo structure →](./STRUCTURE.md)** ·
+**[Licensing and attribution →](./NOTICE.md)**
 
-<a href="https://www.vyzorix.com/designer#video"><img src="docs/public/screenshots/intro-video.jpg" alt="Watch the one-minute introduction to Vyzorix EDA Designer" width="100%"></a>
+Vyzorix EDA is a fork of [ZiroEDA Designer](https://github.com/ZiroEDA/ziro-designer),
+which is itself an open-source, browser-native port of KiCad 10. It reads and
+writes KiCad's native files directly, so a `.kicad_pro` made on the desktop
+opens here with no import step, and a project saved here opens back in KiCad
+unchanged.
 
-Vyzorix EDA is an open-source, browser-native port of KiCad 10: the schematic
-editor, the PCB editor, and the tools around them, running in any modern
-browser. It reads and writes KiCad's native files directly, so a `.kicad_pro`
-made on the desktop opens here with no import step, and a project saved here
-opens back in KiCad unchanged.
+## What this fork changes
+
+This fork keeps ZiroEDA's KiCad port and changes the parts needed to run it as
+a self-contained, self-hosted application:
+
+- **Renders at every viewport width.** ZiroEDA refuses to run on phones and
+  small tablets (a "needs a bigger screen" gate); this fork removes that gate
+  and adds a narrow-viewport CSS layer, so the project manager and editors are
+  reachable at phone width. The editors still assume a pointer — this makes
+  them reachable, not yet comfortable.
+- **SQLite instead of Supabase.** The hosted database is gone. Projects, blobs,
+  membership and settings live in a local SQLite file owned by a small
+  daemon (`daemon/`), reached over loopback. The `CloudBackend` interface the
+  app already used is unchanged, so the store, sync and membership logic did
+  not have to be rewritten. The app still runs fully local-first with no
+  daemon at all (projects in IndexedDB).
+- **No account system.** Sign-up, sign-in, password reset and the wrapped-key
+  table were Supabase Auth. With Supabase removed there is no hosted account;
+  `authConfig.ts` reports accounts as unavailable and the app uses its
+  signed-out path, which it always supported.
+- **Rebranded.** Product name, package scope (`@vyzorix/*`), storage keys and
+  the translation catalogue.
+
+Because of the last two, the end-to-end-encryption story in the upstream docs
+does not apply to this build: with no account server there is no wrapped-key
+table to hold, and a local database is protected by the filesystem, not by
+client-side keys. See [NOTICE.md](./NOTICE.md) for what came from where.
 
 Vyzorix EDA **extends the KiCad ecosystem; it does not replace KiCad.** For very
 large, heavy designs, desktop KiCad is the right tool. Vyzorix EDA is for
 everything around it: small and medium projects, working from any machine,
-reviewing a board without installing anything, and sharing a project by link.
-Your projects live in the cloud **end-to-end encrypted**, so not even we can
-read them, and they stay ordinary KiCad files you can take back to the desktop
-at any time.
+reviewing a board without installing anything. Projects are ordinary KiCad
+files you can take back to the desktop at any time; in this fork they live on
+your own machine, in the browser's local store or in a local SQLite file.
 
 > Vyzorix EDA is an independent project. It is **not** affiliated with or endorsed
 > by the KiCad project; "KiCad" is a trademark of its respective owners. See
@@ -48,7 +73,7 @@ at any time.
 | **Other KiCad tools** | Gerber viewer, PCB calculator, image converter, drawing sheet editor |
 | **Libraries** | KiCad's official symbol, footprint and 3D model libraries, served from the cloud |
 | **Cloud projects** | End-to-end encrypted; open them from any device; share with collaborators by invite or link; export as ordinary KiCad files at any time |
-| **Open from GitHub** | Any public repository's KiCad project opens read-only at `designer.vyzorix.com/gh/<owner>/<repo>`, with "Save a copy" to make it yours |
+| **Open from GitHub** | Any public repository's KiCad project opens read-only, with "Save a copy" to make it yours |
 
 The port is ongoing and some dialogs and rarely used tools are not there yet.
 If something you rely on is missing, [open an issue](https://github.com/Vyzorix EDA/vyzorix-designer/issues).
@@ -59,7 +84,7 @@ Let visitors open your public KiCad project in their browser with one click.
 Paste this into your README, with your own owner and repository name:
 
 ```markdown
-[![Open in Vyzorix EDA](https://img.shields.io/badge/Open%20in-Vyzorix EDA-2f6feb)](https://designer.vyzorix.com/gh/OWNER/REPO)
+[![Open in Vyzorix EDA](https://img.shields.io/badge/Open%20in-Vyzorix%20EDA-2f6feb)](./README.md)
 ```
 
 ## Screenshots
@@ -67,9 +92,9 @@ Paste this into your README, with your own owner and repository name:
 | | |
 |---|---|
 | ![The PCB editor with a four-layer ESP32 board](docs/public/screenshots/pcb.jpg) | ![The schematic editor with the CM5 Minima carrier board](docs/public/screenshots/schematic.jpg) |
-| The PCB editor ([open this board](https://designer.vyzorix.com/demo/openair-max)) | The schematic editor ([open it](https://designer.vyzorix.com/demo/cm5_minima)) |
+| The PCB editor (open this board) | The schematic editor (open it) |
 | ![The 3D viewer](docs/public/screenshots/3d.jpg) | ![A GitHub project opened from its address](docs/public/screenshots/github.jpg) |
-| The 3D viewer | [Cynthion](https://designer.vyzorix.com/gh/greatscottgadgets/cynthion-hardware), opened from its GitHub address |
+| The 3D viewer | Cynthion, opened from its GitHub address |
 
 ## Your designs stay yours: end-to-end encryption
 
@@ -148,22 +173,45 @@ pnpm -r test              # all unit tests
 pnpm -r typecheck
 ```
 
-For development, a clone starts with no configuration. Accounts, cloud
-projects and sharing need a Supabase project; every integration is env-gated
-and simply switches off when its variables are absent.
+For development, a clone starts with no configuration. Projects are saved in
+the browser (IndexedDB) and everything works signed out.
 
 | Variable | Effect when unset |
 | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Accounts, cloud sync and sharing disabled |
-| `VITE_SUPABASE_STORAGE_BUCKET` | Cloud file storage disabled |
+| `VITE_SQLITE_API_URL` | No daemon: projects stay in IndexedDB only |
 | `VITE_SENTRY_DSN` | Crash reporting disabled |
 | `VITE_RELEASE` | Falls back to the build's git SHA |
 | `SENTRY_ORG`, `SENTRY_PROJECT` | Source maps not uploaded (set in `vercel.json`) |
 | `SENTRY_AUTH_TOKEN` | Source maps not uploaded (secret, dashboard only) |
 | `SENTRY_URL` | Defaults to `https://de.sentry.io/` |
 
-To self-host the cloud side, apply the migrations in `supabase/migrations/` to
-your own Supabase project.
+## Storage: the local SQLite daemon
+
+There is no hosted database. Project storage can be a local SQLite file served
+by a small daemon on the same machine:
+
+```bash
+pnpm daemon:build                 # bundle the backend (esbuild)
+node --experimental-sqlite daemon/daemon.mjs   # Node 22.5+, or plain node on 24+
+```
+
+It prints the database path, the token file and the endpoint, and binds
+`127.0.0.1` only. Point the app at it with:
+
+```bash
+# designer/.env.local
+VITE_SQLITE_API_URL=http://127.0.0.1:7717
+```
+
+The daemon mints a bearer token at first run (written `0600` beside the
+database) and rejects every request without it. The token is what authorises —
+any page on any origin can reach a loopback port, so the address alone is not a
+security boundary.
+
+What the daemon reproduces from the Supabase schema, because callers depend on
+it: compare-and-swap on `version` (two devices cannot silently overwrite each
+other), server-stamped `updated_at`, per-write version bumps, and
+ownership-scoped reads. Tests: `qa/unittests/designer/sqlite_backend.test.ts`.
 
 ### Cloud sync design
 
@@ -197,4 +245,4 @@ KiCad library exception. Full attribution: [NOTICE.md](./NOTICE.md).
 ## Contact
 
 Questions, bugs or collaboration: [open an issue](https://github.com/Vyzorix EDA/vyzorix-designer/issues),
-chat with us on [Discord](https://www.vyzorix.com/discord), or write to **admin@vyzorix.com**.
+open an issue on this repository.

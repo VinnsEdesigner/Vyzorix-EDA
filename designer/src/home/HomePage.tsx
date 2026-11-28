@@ -39,7 +39,7 @@ import {
   recentFileSystem,
 } from '../fs/chooser_places.js';
 import { useAuth } from '../auth/AuthProvider.js';
-import { authEnabled } from '../auth/supabaseClient.js';
+import { authEnabled } from '../auth/authConfig.js';
 import { goToAuth } from '../auth/explore.js';
 import {
   GithubOpenCancelled,
@@ -2390,7 +2390,7 @@ export function HomePage({
           {session ? (
             <AccountButton
               email={session.user.email ?? ''}
-              photoUrl={profilePhotoUrl(session.user.user_metadata)}
+              photoUrl={profilePhotoUrl(null)}
               onSignOut={() => void signOut()}
               onRecoveryKey={() => {
                 void recoveryKeyMnemonic().then((words) => {

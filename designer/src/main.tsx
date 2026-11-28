@@ -36,9 +36,8 @@ import { installOutlineFontProvider } from '@vyzorix/common/font/outline_fonts.j
 import { missingFeatures, unsupportedMessage } from './browser_support.js';
 import { checkStorageHealth, setTemplateSink } from './home/projectStore.js';
 import { updateUserTemplateFiles } from './home/user_templates.js';
-import { authEnabled } from './auth/supabaseClient.js';
+import { authEnabled } from './auth/authConfig.js';
 import { setCloudBackend } from './cloud/cloudStore.js';
-import { supabaseBackend } from './cloud/supabaseBackend.js';
 
 // `APP_MONITOR::SENTRY::Instance()->Init()`, as PGM_BASE::InitPgm starts it:
 // before rendering, so a crash during the first paint is still reported. It
@@ -122,10 +121,19 @@ setTemplateSink((templateId, files, projectName) =>
 );
 
 // The cloud store works against an interface so its failure paths are reachable
-// from tests; this is where the real transport goes in. Without Supabase
-// configured nothing is installed and every cloud call refuses loudly, which is
-// correct: `sync.ts` gates on `authEnabled` and never makes one.
-if (authEnabled) setCloudBackend(supabaseBackend());
+// from tests; this is where the real transport goes in.
+//
+// Supabase is no longer used. Storage is SQLite, reached through
+// `VITE_SQLITE_API_URL` -- the local daemon's address (`http://127.0.0.1:PORT`).
+// The daemon owns the database; the browser talks to it over the same
+// `CloudBackend` interface `supabaseBackend.ts` implemented, so nothing above
+// this line changed. With no daemon configured the app is local-first: projects
+// live in IndexedDB and every cloud call refuses, which is correct.
+const sqliteApi = import.meta.env.VITE_SQLITE_API_URL as string | undefined;
+if (sqliteApi) {
+  const { sqliteHttpBackend } = await import('./cloud/sqliteHttpBackend.js');
+  setCloudBackend(sqliteHttpBackend(sqliteApi));
+}
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');

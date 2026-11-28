@@ -12,6 +12,36 @@ independently of compatibility, which is what this file provides.
 Vyzorix EDA is not affiliated with or endorsed by the KiCad project. "KiCad" is a
 trademark of its respective owners.
 
+Vyzorix EDA is also not affiliated with or endorsed by the ZiroEDA project. It is
+a fork of ZiroEDA Designer, which is recorded below.
+
+## ZiroEDA Designer (the upstream of this fork)
+
+Copyright (C) 2026 ZiroEDA and contributors.
+
+Licensed under the GNU General Public License, version 3 or later.
+
+- Source: https://github.com/ZiroEDA/ziro-designer
+- Licence: GNU GPL v3 or later (see [LICENSE](./LICENSE))
+
+Vyzorix EDA is a fork of ZiroEDA Designer. The overwhelming majority of the
+TypeScript in this repository — the KiCad port under `common/`, `eeschema/`,
+`pcbnew/`, `gerbview/`, `pcb_calculator/`, `pagelayout_editor/`, `cvpcb/`,
+`3d-viewer/`, `bitmap2component/`, `libs/` and `external/`, and the application
+under `designer/` — was written by the ZiroEDA project. Vyzorix EDA's own
+changes are the rebranding, the small-screen rendering work, and the SQLite
+storage backend described in the README.
+
+Because ZiroEDA is licensed under the GPL v3 or later and this fork is
+distributed under the same licence, the combined work stays under the GPL and
+this attribution is a condition of that licence, not a courtesy. Per-file
+`SPDX-License-Identifier` headers and the `Copyright (C) 2026 Vyzorix EDA and
+contributors` lines added by the fork sit *alongside* the upstream authorship,
+which they do not replace.
+
+The full pre-fork history is preserved in this repository's git history; the
+commit immediately before the rebrand is the last upstream commit.
+
 ## KiCad source code
 
 Copyright The KiCad Developers. See `AUTHORS.txt` in the KiCad source

@@ -1,5 +1,10 @@
 # Changelog
 
+> **Everything below this line is upstream history.** It records releases of
+> ZiroEDA Designer, from which Vyzorix EDA is forked; the domain names and links
+> in those entries refer to ZiroEDA's deployment, not to this fork. Vyzorix
+> EDA's own changes are listed at the top of the file.
+
 All notable changes to Vyzorix EDA Designer, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/): while Vyzorix EDA is in beta the major
@@ -10,6 +15,24 @@ Each entry says what changed for someone using Vyzorix EDA. The commit history h
 the engineering detail (3,700+ commits since 29 June 2026).
 
 ## [Unreleased]
+
+### Forked from ZiroEDA Designer
+
+Vyzorix EDA is a fork of ZiroEDA Designer. The fork changes:
+
+- **Renders at every viewport width.** The desktop-only "needs a bigger screen"
+  gate is removed, and a narrow-viewport CSS layer lets the chrome shrink and
+  wrap. The editors still assume a pointer: this makes them reachable at phone
+  width, not yet comfortable.
+- **SQLite instead of Supabase.** The hosted database is gone. Projects, blobs,
+  membership, keys and settings can live in a local SQLite file served by
+  `daemon/` over loopback with bearer-token auth. The `CloudBackend` interface
+  is unchanged, so the store, sync and membership logic did not move. Without
+  the daemon the app is local-first as before, in IndexedDB.
+- **No account system.** Supabase Auth is removed, so there is no sign-up,
+  sign-in, password reset or wrapped-key table. The app uses its signed-out
+  path, which it always supported.
+- **Rebranded** to Vyzorix EDA, including the `@vyzorix/*` package scope.
 
 ### Added
 - **Vyzorix EDA offers its own translation when the browser is translating the page.** If you
@@ -277,7 +300,7 @@ KiCad's own outputs, GitHub projects, and a faster board editor.
 
 ### Added
 - **Open any public KiCad project on GitHub** straight from its address:
-  `designer.vyzorix.com/gh/<owner>/<repo>`, read-only, with "Save a copy" to
+  `designer.ziroeda.com/gh/<owner>/<repo>`, read-only, with "Save a copy" to
   make it yours. An "Open in Vyzorix EDA" badge for repository READMEs.
 - **Gerber and PDF output through KiCad's own plotters**, so fabrication and
   documentation files come out the way KiCad writes them.
@@ -305,7 +328,7 @@ KiCad's own outputs, GitHub projects, and a faster board editor.
   [@kaminaris](https://github.com/kaminaris) (#638).
 - **KiCad's graphics engine on WebGL2**: the board editor now draws through a
   port of KiCad's own GAL renderer, shaders, antialiasing and bitmap font.
-- Public beta opened at designer.vyzorix.com.
+- Public beta opened at designer.ziroeda.com.
 
 ## [0.7.0] - 2026-09-13 - End-to-end encryption
 

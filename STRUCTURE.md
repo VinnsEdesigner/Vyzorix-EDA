@@ -24,6 +24,7 @@ format-compatibility.
 | `libs/potrace/`  | `thirdparty/potrace` | potracelib 1.15, the tracer `bitmap2component` links, pinned bit for bit against KiCad's C |
 | `libs/sexpr/`    | `libs/sexpr/`        | Lossless S-expression tokenizer/parser/serializer                         |
 | `qa/`            | `qa/`                | Unit tests (`qa/unittests/<module>/`) and test fixtures (`qa/data/`)      |
+| `daemon/`        | *(ours, this fork)*  | The local SQLite daemon: `daemon.mjs` (HTTP RPC, loopback only, bearer-token auth) over `designer/src/cloud/sqliteBackend.ts`. `entry.ts` + `bundle.mjs` are its build. Not a workspace package. |
 | `tools/`         | *(ours)*             | Offline build pipelines (not workspace packages): `models3d/` converts the upstream STEP 3D library to the hosted `.glb` set |
 
 Each directory is a workspace package (`@vyzorix/<dir>`); `qa/` holds the
