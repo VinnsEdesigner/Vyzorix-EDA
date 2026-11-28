@@ -107,6 +107,13 @@ message OpenDocumentRequest {
   /** The project's `.kicad_dru` (custom design rules), when it has one. */
   string rules_text = 5;
   /**
+   * A schematic hierarchy's other sheets, by file name.
+   *
+   * A `.kicad_sch` that includes children needs them to load at all. Boards
+   * ignore this; a schematic uses it, and `file_name` names the root.
+   */
+  map<string, string> sheet_files = 7;
+  /**
    * A digest of `text`, hex. Required when `text` is empty.
    *
    * The client computes it; the server never has the bytes to check it against
@@ -311,6 +318,25 @@ message FillZonesRequest {
   string session = 1;
 }
 
+/** Which outputs to produce. All false means every kind this engine writes. */
+message ExportRequest {
+  string session = 1;
+  bool gerbers = 2;
+  bool drill = 3;
+  bool position = 4;
+}
+
+message ExportedFile {
+  string name = 1;
+  bytes bytes = 2;
+}
+
+message ExportResponse {
+  repeated ExportedFile files = 1;
+  /** Formats that were asked for and are not implemented, named plainly. */
+  repeated string unavailable = 2;
+}
+
 /** What one of the richer edits did. */
 message EditResult {
   /** How many things were changed. Zero with a non-empty `errors` means nothing. */
@@ -495,6 +521,17 @@ message ErcResult {
   double elapsed_seconds = 2;
 }
 
+message SaveSchematicRequest {
+  string session = 1;
+}
+
+message SaveSchematicResponse {
+  /** The whole hierarchy as one text, as a save writes it. */
+  string text = 1;
+  /** Every sheet it covers, so a caller knows what it got. */
+  repeated string sheets = 2;
+}
+
 message ErcResultRequest {
   string job = 1;
 }
@@ -564,9 +601,11 @@ service EngineService {
   rpc Route(RouteRequest) returns (EditResult);
   rpc AddZone(AddZoneRequest) returns (EditResult);
   rpc FillZones(FillZonesRequest) returns (EditResult);
+  rpc Export(ExportRequest) returns (ExportResponse);
   rpc Undo(UndoRequest) returns (UndoResponse);
   rpc Redo(RedoRequest) returns (RedoResponse);
   rpc SaveDocument(SaveDocumentRequest) returns (SaveDocumentResponse);
+  rpc SaveSchematic(SaveSchematicRequest) returns (SaveSchematicResponse);
 
   rpc StartDrc(StartJobRequest) returns (StartJobResponse);
   rpc GetDrcStatus(JobStatusRequest) returns (JobStatus);

@@ -38,6 +38,7 @@ import {
   ratsnestInRegion,
   SessionStore,
   summarise,
+  requireBoard,
   BOARD_COMMIT,
   PCB_LAYER_ID,
   PCB_TRACK,
@@ -45,6 +46,13 @@ import {
   type Session,
 } from './sessions.js';
 import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
+import { exportDrill, exportGerbers, exportPosition } from './exporters.js';
+import {
+  runErc,
+  schematicText,
+  serializeSchematicSession,
+  summariseSchematic,
+} from './schematic.js';
 
 /** A running or finished job. */
 interface Job {
@@ -134,7 +142,28 @@ export function createEngineService(store: SessionStore) {
         projectText: req.projectText || undefined,
         rulesText: req.rulesText || undefined,
         contentHash: req.contentHash || undefined,
+        sheetFiles: req.sheetFiles,
       });
+      if (session.schematic) {
+        const sch = summariseSchematic(session.schematic);
+        return {
+          session: session.id,
+          notices,
+          reused,
+          summary: {
+            kind: session.kind,
+            fileName: session.fileName,
+            sheetCount: sch.sheets,
+            symbolCount: sch.items,
+            footprintCount: 0,
+            trackCount: 0,
+            zoneCount: 0,
+            netCount: 0,
+            copperLayers: 0,
+          },
+        };
+      }
+
       const sum = summarise(session);
       return {
         session: session.id,
@@ -298,6 +327,35 @@ export function createEngineService(store: SessionStore) {
       s.version += out.applied;
       s.modified ||= out.applied > 0;
       return out;
+    },
+
+    async saveSchematic(req) {
+      const s = store.get(req.session);
+      if (!s.schematic) {
+        throw new ConnectError('this session is a board, not a schematic', Code.FailedPrecondition);
+      }
+      const sheets = serializeSchematicSession(s.schematic);
+      s.modified = false;
+      return { text: schematicText(s.schematic), sheets: [...sheets.keys()] };
+    },
+
+    async export(req) {
+      const s = store.get(req.session);
+      const board = requireBoard(s);
+
+      // All false means "everything this engine writes", so a bare call gets a
+      // fabrication set rather than nothing.
+      const all = !req.gerbers && !req.drill && !req.position;
+
+      const files: { name: string; bytes: Uint8Array }[] = [];
+      const unavailable: string[] = [];
+
+      if (all || req.gerbers) files.push(...exportGerbers(s));
+      if (all || req.drill) files.push(...exportDrill(s));
+      if (all || req.position) files.push(...exportPosition(s));
+
+      void board;
+      return { files, unavailable };
     },
 
     async hitTest() {
@@ -486,14 +544,40 @@ export function createEngineService(store: SessionStore) {
       };
     },
 
-    async startErc() {
-      throw new ConnectError('ERC is not implemented on the server yet', Code.Unimplemented);
+    async startErc(req) {
+      const s = store.get(req.session);
+      if (!s.schematic) {
+        throw new ConnectError('ERC needs a schematic session', Code.FailedPrecondition);
+      }
+
+      const j = startJob('erc');
+      j.phase = 'Running ERC';
+
+      runJob(j, () => {
+        const findings = runErc(s.schematic!);
+        return findings.map((f) => ({
+          errorCode: 0,
+          rule: f.code,
+          severity: f.severity,
+          message: f.message,
+          items: f.items.map((value) => ({ value })),
+          position: { x: 0n, y: 0n },
+          layer: 0,
+        }));
+      });
+
+      return { job: j.id };
     },
-    async getErcStatus() {
-      throw new ConnectError('ERC is not implemented on the server yet', Code.Unimplemented);
+
+    async getErcStatus(req) {
+      const j = job(req.job);
+      return { job: j.id, state: j.state, progress: j.progress, phase: j.phase, error: j.error };
     },
-    async getErcResult() {
-      throw new ConnectError('ERC is not implemented on the server yet', Code.Unimplemented);
+
+    async getErcResult(req) {
+      const j = job(req.job);
+      if (j.state !== JobState.DONE) throw new Error(`job ${j.id} is not done`);
+      return { diagnostics: (j.result as WireDiagnostic[]) ?? [], elapsedSeconds: j.elapsed };
     },
 
     async startExport() {

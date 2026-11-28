@@ -31,11 +31,13 @@ import { randomUUID } from 'node:crypto';
 import { Code, ConnectError } from '@connectrpc/connect';
 import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { CONNECTIVITY_DATA } from '@vyzorix/pcbnew/connectivity/connectivity_data.js';
+import { loadSchematic, type SchematicSession } from './schematic.js';
 import { BOARD } from '@vyzorix/pcbnew/board.js';
 import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
 import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
@@ -111,6 +113,14 @@ export interface Session {
   connectivityStamp: number;
   /** The digest this session was opened for, or '' when the client sent none. */
   contentHash: string;
+  /**
+   * Set for a schematic session, null for a board.
+   *
+   * The two documents share nothing below the `Session` wrapper -- no board, no
+   * frame, no connectivity -- so the wrapper carries whichever one the kind
+   * named and every board-only path is guarded on `board`.
+   */
+  schematic: SchematicSession | null;
 }
 
 /** What `open` needs, mirroring `OpenDocumentRequest`. */
@@ -128,9 +138,27 @@ export interface OpenInput {
    * instead of the board.
    */
   contentHash?: string;
+  /** A schematic hierarchy's other sheets, by file name. Boards ignore it. */
+  sheetFiles?: Record<string, string>;
 }
 
 let codecReady: Promise<void> | null = null;
+
+/**
+ * The program object, once.
+ *
+ * Several engine paths read `Pgm()` -- ERC among them -- and the board path
+ * avoided it only because nothing it called did. A server has no application to
+ * have set one up, so it does here, exactly as the render worker does before it
+ * draws: a `PGM_BASE` over a settings manager, installed once for the process.
+ */
+let pgmReady = false;
+
+function ensurePgm(): void {
+  if (pgmReady) return;
+  SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER()));
+  pgmReady = true;
+}
 
 /** The embedded-file codec, initialised once. */
 function ensureCodec(): Promise<void> {
@@ -153,6 +181,7 @@ export class SessionStore {
   /** Load a document and hand back its session. */
   async open(input: OpenInput): Promise<{ session: Session; notices: string[]; reused: boolean }> {
     await ensureCodec();
+    ensurePgm();
     const notices: string[] = [];
 
     // A re-open of a document the store still holds costs nothing: no parse,
@@ -180,9 +209,13 @@ export class SessionStore {
     // Only boards are implemented so far. The contract carries the other kinds
     // because a client should not have to change when they arrive; a call for
     // one says so rather than returning an empty document that looks loaded.
+    if (input.kind === 2 /* DOCUMENT_KIND_SCHEMATIC */) {
+      return this.openSchematic(input, notices, key);
+    }
+
     if (input.kind !== 1 /* DOCUMENT_KIND_PCB */) {
       throw new ConnectError(
-        `open: document kind ${input.kind} is not implemented on the server yet; only PCB documents are`,
+        `open: document kind ${input.kind} is not implemented on the server yet (PCB and schematic are)`,
         Code.Unimplemented,
       );
     }
@@ -211,13 +244,14 @@ export class SessionStore {
       connectivity: null,
       connectivityStamp: -1,
       contentHash: input.contentHash ?? '',
+      schematic: null,
     };
 
     if (key) this.byContent.set(key, session.id);
 
     this.evictIfNeeded();
     this.sessions.set(session.id, session);
-    return { session, notices };
+    return { session, notices, reused: false };
   }
 
   get(id: string): Session {
@@ -250,6 +284,71 @@ export class SessionStore {
   get size(): number {
     return this.sessions.size;
   }
+
+  /**
+   * Open a schematic: the root sheet plus whatever the hierarchy includes.
+   *
+   * A schematic has no board and no frame, so the board slots stay null and the
+   * board-only tools refuse it by name rather than dereferencing nothing.
+   */
+  private openSchematic(
+    input: OpenInput,
+    notices: string[],
+    key: string | null,
+  ): { session: Session; notices: string[]; reused: boolean } {
+    const files = new Map<string, string>(Object.entries(input.sheetFiles ?? {}));
+    files.set(input.fileName, input.text);
+
+    const loaded = loadSchematic(input.fileName, files);
+
+    const session: Session = {
+      id: randomUUID(),
+      kind: input.kind,
+      fileName: input.fileName,
+      // The board slots: a schematic has neither.
+      board: nullBoard(),
+      frame: nullFrame(),
+      projectText: input.projectText ?? null,
+      rulesText: input.rulesText ?? null,
+      version: 1,
+      modified: false,
+      touched: ++this.clock,
+      connectivity: null,
+      connectivityStamp: -1,
+      contentHash: input.contentHash ?? '',
+      schematic: loaded,
+    };
+
+    if (key) this.byContent.set(key, session.id);
+
+    this.evictIfNeeded();
+    this.sessions.set(session.id, session);
+    return { session, notices, reused: false };
+  }
+}
+
+/**
+ * The null a schematic session puts where a board would be.
+ *
+ * A sentinel rather than `null` so the type stays `BOARD` and every board-only
+ * caller fails with "no board" from `requireBoard` instead of a null dereference
+ * three frames deep. Nothing reads it: `requireBoard` is the only route.
+ */
+function nullBoard(): BOARD {
+  return null as unknown as BOARD;
+}
+
+/** The same, for the frame. */
+function nullFrame(): SERVER_PCB_FRAME {
+  return null as unknown as SERVER_PCB_FRAME;
+}
+
+/** The board, or a clear refusal for a schematic session. */
+export function requireBoard(s: Session): BOARD {
+  if (!s.board) {
+    throw new Error(`this is a schematic session (${s.fileName}); that tool needs a board`);
+  }
+  return s.board;
 }
 
 /** A cheap summary of a loaded board. */

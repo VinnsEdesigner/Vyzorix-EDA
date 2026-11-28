@@ -17,9 +17,13 @@ const routes = connectNodeAdapter({
   // Surface the engine's own error text. Connect's default is a bare
   // "internal error", which for a document engine is the least useful thing it
   // could say: the reason a board failed to load is the whole message.
+  // Connect hides the message of anything that is not a ConnectError, which for
+  // a document engine is the least useful thing it could do: the reason a board
+  // or schematic failed to load is the whole message. This re-throws as one.
   errorHandler: (err) => {
-    console.error('[engine]', err?.message ?? err);
-    return { code: 'internal', message: String(err?.message ?? err) };
+    const message = String(err?.message ?? err);
+    console.error('[engine]', message);
+    return err instanceof ConnectError ? err : new ConnectError(message, Code.Internal);
   },
 });
 const server = createServer(routes);
