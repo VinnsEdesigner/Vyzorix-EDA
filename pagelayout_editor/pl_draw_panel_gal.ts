@@ -13,7 +13,7 @@ import {
   type DRAW_PANEL_GAL_PARENT,
   type DRAW_PANEL_GAL_WINDOW,
   EDA_DRAW_PANEL_GAL,
-  GAL_TYPE,
+  type GAL_TYPE,
 } from '@vyzorix/common/draw_panel_gal.js';
 import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
 import {

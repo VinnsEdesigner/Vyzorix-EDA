@@ -173,9 +173,15 @@ export function PcbEditorMount(
   );
 
   const renderWayfinding = useCallback(
-    ({ editor, runAction, active }: { editor: 'pcb'; runAction: (id: string) => boolean; active: boolean }) => (
-      <Wayfinding editor={editor} runAction={runAction} active={active} />
-    ),
+    ({
+      editor,
+      runAction,
+      active,
+    }: {
+      editor: 'pcb';
+      runAction: (id: string) => boolean;
+      active: boolean;
+    }) => <Wayfinding editor={editor} runAction={runAction} active={active} />,
     [],
   );
   return (

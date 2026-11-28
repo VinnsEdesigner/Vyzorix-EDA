@@ -1,9 +1,9 @@
 # End-to-end encryption: the plan
 
 > **Superseded in this fork.** This document describes the end-to-end
-> encryption of the upstream ZiroEDA cloud, which was built on Supabase. This
-> fork removed Supabase and has no account server, so there is no wrapped-key
-> table and nothing to encrypt to. Projects now live on your own machine: in
+> encryption of the upstream ZiroEDA cloud, which used a hosted account service. This
+> fork removed the hosted account system, so there is no wrapped-key table and
+> nothing to encrypt to. Projects now live on your own machine: in
 > the browser's IndexedDB, or in a local SQLite file owned by the daemon in
 > `daemon/`. The design below is kept for reference and would apply again if a
 > hosted account were reintroduced.
@@ -213,13 +213,13 @@ it is for:
   channel let anyone with the anon key watch a project's roster, and let any
   member replay a captured frame under another peer's name (`from` routes in
   the clear). Two things close it. The channel is private and
-  `supabase/migrations/20260921120000_realtime_authz.sql` is the policy on
-  `realtime.messages`: members, as `project_role_of()` reports them, may join
-  and send; nobody else, and never `postgres_changes`. And the sender is
-  sealed into the body (`sealPayload(key, payload, from)`; presence likewise
-  under its `peerId`), so a frame whose clear `from` disagrees with the sealed
-  one does not open. `supabase/tests/rls_realtime.sql` asks the eight
-  questions the policy has to answer.
+  the hosted realtime policy on `realtime.messages` was: members, as
+  `project_role_of()` reported them, may join and send; nobody else, and never
+  `postgres_changes`. (Those migration and RLS-test files were deleted with the
+  hosted service; this paragraph is the record of what they enforced.) And the
+  sender is sealed into the body (`sealPayload(key, payload, from)`; presence
+  likewise under its `peerId`), so a frame whose clear `from` disagrees with the
+  sealed one does not open.
 
 ## Order and size
 

@@ -14,7 +14,7 @@
 
 import { computeNetlist, type Netlist } from './connectivity/nets.js';
 import { refId } from './tools/hittest.js';
-import { type LibSymbol, type Schematic } from './types.js';
+import type { LibSymbol, Schematic } from './types.js';
 import { LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
 import {
   IU_PER_MILS,

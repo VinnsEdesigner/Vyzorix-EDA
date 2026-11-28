@@ -9,7 +9,7 @@
  */
 import { DPI_SCALING_COMMON, type DPI_SCALING_CONFIG } from './dpi_scaling_common.js';
 import {
-  GAL_ANTIALIASING_MODE,
+  type GAL_ANTIALIASING_MODE,
   GAL_DISPLAY_OPTIONS,
   GRID_SNAPPING,
   GRID_STYLE,

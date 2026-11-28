@@ -7,14 +7,14 @@
  */
 
 import { ECOORD_MAX, EuclideanNormI, ResizeI, type VECTOR2I } from '../math/vector2.js';
-import { SEG } from './seg.js';
-import { SHAPE, SHAPE_HOOKS, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
-import { SHAPE_ARC } from './shape_arc.js';
-import { SHAPE_CIRCLE } from './shape_circle.js';
-import { SHAPE_COMPOUND } from './shape_compound.js';
+import type { SEG } from './seg.js';
+import { type SHAPE, SHAPE_HOOKS, type SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
+import type { SHAPE_ARC } from './shape_arc.js';
+import type { SHAPE_CIRCLE } from './shape_circle.js';
+import type { SHAPE_COMPOUND } from './shape_compound.js';
 import { SHAPE_LINE_CHAIN } from './shape_line_chain.js';
-import { SHAPE_POLY_SET } from './shape_poly_set.js';
-import { SHAPE_RECT } from './shape_rect.js';
+import type { SHAPE_POLY_SET } from './shape_poly_set.js';
+import type { SHAPE_RECT } from './shape_rect.js';
 import { SHAPE_SEGMENT } from './shape_segment.js';
 
 const setPt = (dst: VECTOR2I, src: VECTOR2I): void => {

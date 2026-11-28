@@ -11,7 +11,7 @@
  * `m_id`, the pointer order), exactly as the C++ sorts it by pointer.
  */
 import type { COMMIT } from '@vyzorix/common/commit.js';
-import { FLASHING, IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FLASHING, IsCopperLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { LSET } from '@vyzorix/common/lset.js';
 import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { EuclideanNormI, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
@@ -20,7 +20,7 @@ import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { ZONE_LAYER_OVERRIDE } from '../board_item.js';
-import { FOOTPRINT, FP_JUST_ADDED } from '../footprint.js';
+import { type FOOTPRINT, FP_JUST_ADDED } from '../footprint.js';
 import type { NETINFO_ITEM } from '../netinfo.js';
 import type { PAD } from '../pad.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
@@ -30,7 +30,7 @@ import type { CONNECTIVITY_DATA } from './connectivity_data.js';
 import {
   type CN_ANCHOR,
   CN_CLUSTER,
-  CN_ITEM,
+  type CN_ITEM,
   CN_LIST,
   CN_ZONE_LAYER,
 } from './connectivity_items.js';

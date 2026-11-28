@@ -18,19 +18,13 @@
  *
  * ### The contract it keeps
  *
- * Same as `supabaseBackend.ts`: **a method either fulfils its contract or
- * rejects.** A non-2xx response rejects with the daemon's message; a `null`
+ * The contract: **a method either fulfils its contract or rejects.** A
+ * non-2xx response rejects with the daemon's message; a `null`
  * result is only ever the documented "stale base" or "no such row", never an
  * error wearing a null's clothes.
  */
 
-import type {
-  CatalogRow,
-  CloudBackend,
-  ProjectKeyRow,
-  ProjectRow,
-  RowFile,
-} from './backend.js';
+import type { CatalogRow, CloudBackend, ProjectKeyRow, ProjectRow, RowFile } from './backend.js';
 
 interface RpcOk<T> {
   ok: true;
@@ -76,8 +70,7 @@ export function sqliteHttpBackend(baseUrl: string, token?: string): CloudBackend
   }
 
   return {
-    listProjects: () =>
-      call('listProjects', []) as ReturnType<CloudBackend['listProjects']>,
+    listProjects: () => call('listProjects', []) as ReturnType<CloudBackend['listProjects']>,
 
     listCatalog: () => call('listCatalog', []) as Promise<CatalogRow[]>,
 

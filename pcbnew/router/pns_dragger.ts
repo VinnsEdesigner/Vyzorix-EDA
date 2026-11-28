@@ -41,7 +41,7 @@
 
 import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { ObstacleSet } from './pns_node.js';
-import { type NetHandle } from './pns_item.js';
+import type { NetHandle } from './pns_item.js';
 import type { PnsArc } from './pns_arc.js';
 import {
   PNS_IU_PER_MM,

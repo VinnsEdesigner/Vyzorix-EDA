@@ -19,7 +19,7 @@
 
 import type { SchSymbol, Schematic } from './types.js';
 import type { EditCommand } from './tools/command.js';
-import { type AnnotateOptions } from './sch_reference_list.js';
+import type { AnnotateOptions } from './sch_reference_list.js';
 
 export const defaultAnnotateOptions = (): AnnotateOptions => ({
   scope: 'all',

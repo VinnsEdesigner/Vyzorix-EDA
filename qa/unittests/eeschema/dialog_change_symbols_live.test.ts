@@ -9,7 +9,7 @@
  * lines for a missing symbol and for nothing matched.
  */
 import { resolve } from 'node:path';
-import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
 import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';

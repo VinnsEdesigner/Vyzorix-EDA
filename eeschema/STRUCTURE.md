@@ -174,6 +174,21 @@ from ours): `back_annotate.ts` → `backannotate.ts`.
 `erc/erc.cpp`; `connectivity/` was never a KiCad directory name here — see
 "Directories we have that KiCad doesn't").
 
+**`eeschema/exporters/sch_exports.ts`** (ours, no KiCad counterpart — it is the
+*seam*, not a format): the four schematic outputs the server serves, each
+delegating to a class that already matches `kicad-cli` —
+`exportSchematicSvg`/`exportSchematicPdf` to `SCH_PLOTTER` and `sheetsToPdf`,
+`exportSchematicNetlist` to `NETLIST_EXPORTER_KICAD`,
+`exportSchematicBom` to `FIELDS_EDITOR_GRID_DATA_MODEL`. `bom.ts` beside it
+(the simpler `buildBom` grouping) is the *record-model* helper and is not what
+the server uses; the CLI's layout, including reference-range collapsing
+("C1-C3") and the Qty/DNP columns, only comes out of the data model. Held to
+`kicad-cli` whole-file by `qa/unittests/eeschema/sch_exports_oracle.test.ts`.
+Two documents live behind one session and they are not interchangeable: SVG and
+the netlist read the live `SCHEMATIC`, PDF and the BOM read the record
+`Schematic`. Passing the wrong one is a type error, which is why the two types
+are distinct.
+
 **`eeschema/exporters/` → `eeschema/netlist_exporters/`** (KiCad has no
 `exporters/`, only `netlist_exporters/`): `netlist_exporter_allegro.ts`,
 `netlist_exporter_kicad.ts`, and `spice.ts` → `netlist_exporter_spice.ts`

@@ -9,7 +9,7 @@
  * descriptor carrying the same name, kind and (for floats) digits. Names and texts are numbered
  * in first-use order; the hash maps that remember them are only looked up.
  */
-import { Double2StringDigits, GenLegalEntityName, OSTREAM } from './odb_util.js';
+import { Double2StringDigits, GenLegalEntityName, type OSTREAM } from './odb_util.js';
 
 export enum ATTR_TYPE {
   FLOAT,

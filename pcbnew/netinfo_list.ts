@@ -15,7 +15,7 @@
 import { unescapeString, wxSplit } from '@vyzorix/common/string_utils.js';
 import { NETINFO_ITEM, type NETNAMES_MAP, type NETCODES_MAP } from './netinfo_item.js';
 import type { BOARD } from './board.js';
-import { BOARD_ITEM } from './board_item.js';
+import type { BOARD_ITEM } from './board_item.js';
 
 /** NETINFO_LIST::UNCONNECTED, the code every unconnected item carries. */
 export const UNCONNECTED_NET = 0;

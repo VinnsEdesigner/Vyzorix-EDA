@@ -30,7 +30,9 @@ console.log('  session:', session);
 
 // 2. Read it back.
 const got = await rpc('GetDocument', { session });
-console.log(`GetDocument   -> ${(got.text.length / 1024).toFixed(0)} KB, version ${got.version}, modified ${got.modified}`);
+console.log(
+  `GetDocument   -> ${(got.text.length / 1024).toFixed(0)} KB, version ${got.version}, modified ${got.modified}`,
+);
 
 // 3. Add a track through the edit path.
 const edit = await rpc('ApplyEdits', {
@@ -49,7 +51,9 @@ const edit = await rpc('ApplyEdits', {
     },
   ],
 });
-console.log(`ApplyEdits    -> version ${edit.version}, upserted ${(edit.upserted ?? []).length}, removed ${(edit.removed ?? []).length}`);
+console.log(
+  `ApplyEdits    -> version ${edit.version}, upserted ${(edit.upserted ?? []).length}, removed ${(edit.removed ?? []).length}`,
+);
 if (edit.notices?.length) console.log('  notices:', edit.notices);
 
 // 4. Undo it.
@@ -62,7 +66,9 @@ console.log(`Redo          -> applied ${redo.applied}, version ${redo.version}`)
 
 // 6. Save.
 const saved = await rpc('SaveDocument', { session });
-console.log(`SaveDocument  -> ${(saved.text.length / 1024).toFixed(0)} KB, version ${saved.version}`);
+console.log(
+  `SaveDocument  -> ${(saved.text.length / 1024).toFixed(0)} KB, version ${saved.version}`,
+);
 
 // 7. A stale write must be refused.
 const stale = await rpc('ApplyEdits', {
@@ -70,7 +76,10 @@ const stale = await rpc('ApplyEdits', {
   label: 'stale',
   baseVersion: '1',
   operations: [],
-}).then(() => 'ACCEPTED (bug)', (e) => e.message.slice(0, 80));
+}).then(
+  () => 'ACCEPTED (bug)',
+  (e) => e.message.slice(0, 80),
+);
 console.log(`Stale write   -> ${stale}`);
 
 // 8. DRC: start, poll, collect.
@@ -83,8 +92,11 @@ for (;;) {
     console.log(`  state: ${st.state} after ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     if (st.state === 'JOB_STATE_DONE') {
       const r = await rpc('GetDrcResult', { job: started.job });
-      console.log(`  diagnostics: ${(r.diagnostics ?? []).length}, elapsed ${(r.elapsedSeconds ?? 0).toFixed(1)}s`);
-      for (const d of (r.diagnostics ?? []).slice(0, 3)) console.log(`    [${d.severity}] ${d.message}`);
+      console.log(
+        `  diagnostics: ${(r.diagnostics ?? []).length}, elapsed ${(r.elapsedSeconds ?? 0).toFixed(1)}s`,
+      );
+      for (const d of (r.diagnostics ?? []).slice(0, 3))
+        console.log(`    [${d.severity}] ${d.message}`);
     } else {
       console.log('  error:', st.error);
     }

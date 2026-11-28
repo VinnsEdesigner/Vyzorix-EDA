@@ -4,10 +4,10 @@
 /**
  * The auth context, in a build with no account server.
  *
- * Supabase supplied four things this file used to lean on: a session, an
- * Argon2id-wrapped key table, a password reset by email, and an OTP flow. All
- * four are gone with it, and what is left is a local-first application whose
- * projects live in IndexedDB or in the local SQLite daemon.
+ * A hosted auth service supplied four things this file used to lean on: a
+ * session, an Argon2id-wrapped key table, a password reset by email, and an OTP
+ * flow. All four are gone with it, and what is left is a local-first
+ * application whose projects live in IndexedDB or in the local SQLite daemon.
  *
  * This module keeps the *shape* the rest of the app already consumes -- the
  * `AuthContextValue` interface and `useAuth()` -- and answers it for the one
@@ -38,7 +38,7 @@ export interface SignUpResult {
 export type KeyState = 'absent' | 'loading' | 'none' | 'locked' | 'unlocked';
 
 /**
- * The minimum of a Supabase `Session` this app reads.
+ * The minimum of a session this app reads.
  *
  * `null` everywhere in this build; the type exists so `session?.user.id` and
  * friends keep type-checking at the call sites.

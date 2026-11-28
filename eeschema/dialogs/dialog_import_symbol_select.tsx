@@ -36,7 +36,10 @@ import { type SCH_FILE_T, SCH_IO_MGR, type SCH_IO } from '../sch_io/sch_io_mgr.j
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from '../symbol_editor/symbol_editor_import_export.js';
 import { CONFLICT_RESOLUTION, SYMBOL_IMPORT_MANAGER } from '../symbol_import_manager.js';
-import { SYMBOL_PREVIEW_WIDGET, SymbolPreviewWidget } from '../widgets/symbol_preview_widget.js';
+import {
+  type SYMBOL_PREVIEW_WIDGET,
+  SymbolPreviewWidget,
+} from '../widgets/symbol_preview_widget.js';
 import { DIALOG_IMPORT_SYMBOL_SELECT_BASE } from './dialog_import_symbol_select_base.js';
 import { _ } from '@vyzorix/wx/translation.js';
 import { _HKI } from '@vyzorix/include/i18n_utility.js';

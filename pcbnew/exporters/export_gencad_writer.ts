@@ -47,7 +47,7 @@ import type { FOOTPRINT } from '../footprint.js';
 import { PAD } from '../pad.js';
 import { PAD_SHAPE, PADSTACK } from '../padstack.js';
 import type { PCB_TRACK } from '../pcb_track.js';
-import { PCB_VIA, PCB_ARC } from '../pcb_track.js';
+import { PCB_VIA, type PCB_ARC } from '../pcb_track.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 
 export interface GenCadOptions {

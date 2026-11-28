@@ -2393,7 +2393,7 @@ export class ESCHEMATIC extends EAGLE_BASE {
             // Prevent duplicate library names.  This should only happen if the Eagle
             // file has an invalid format.
             if (this.libraries.has(libName)) {
-              let uniqueName = '';
+              const uniqueName = '';
               const usedNames = new Set(this.libraries.keys());
 
               if (usedNames.has(libName)) {

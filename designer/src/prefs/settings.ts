@@ -19,7 +19,7 @@
  * in Firefox, and different again in a private window, which is not something
  * upstream can do.
  *
- * A build with auth disabled (no Supabase env vars, `AuthGate` a passthrough)
+ * A build with auth disabled (no account configured, `AuthGate` a passthrough)
  * has no account for settings to belong to, and localStorage is where they live
  * there. That is that deployment's design, not a degraded hosted one.
  */

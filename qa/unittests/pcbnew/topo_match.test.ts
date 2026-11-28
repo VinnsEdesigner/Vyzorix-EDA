@@ -13,7 +13,7 @@ import {
   COMPONENT,
   CONNECTION_GRAPH,
   type COMPONENT_MATCHES,
-  TOPOLOGY_MISMATCH_REASON,
+  type TOPOLOGY_MISMATCH_REASON,
 } from '@vyzorix/pcbnew/connectivity/topo_match.js';
 import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
 import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';

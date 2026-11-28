@@ -4,8 +4,8 @@
 /**
  * Offline-first project store (IndexedDB), the local half of Vyzorix EDA's
  * EasyEDA-style cloud persistence. Projects opened or created in the app are
- * saved here so they survive reloads with no login and no backend; a cloud
- * sync layer (Supabase) can later mirror these records.
+ * saved here so they survive reloads with no login and no backend; a sync layer
+ * over the local daemon can mirror these records.
  *
  * Files are stored as raw BYTES, mirroring KiCad's PROJECT_ARCHIVER, which
  * reads/writes every project file as a byte stream (project_archiver.cpp) so
@@ -1242,7 +1242,7 @@ export async function renameProject(id: string, name: string): Promise<void> {
 // ----- cloud-sync serialization ----------------------------------------------
 
 /** A project record in a JSON-serializable form (gzipped file bytes as base64),
- *  shared by the IndexedDB store and the Supabase cloud store. */
+ *  shared by the IndexedDB store and the SQLite cloud store. */
 export interface SyncableProject {
   id: string;
   name: string;

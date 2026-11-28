@@ -17,7 +17,7 @@ import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.j
 import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import {
-  BLOCK,
+  type BLOCK,
   type BLK_0x01_ARC,
   type BLK_0x03_FIELD,
   type BLK_0x04_NET_ASSIGNMENT,

@@ -35,7 +35,7 @@ import {
   type Obstacle,
   type PnsRuleResolver,
 } from '@vyzorix/pcbnew/router/pns_node.js';
-import { type NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
 import { PnsItemSet } from '@vyzorix/pcbnew/router/pns_itemset.js';
 import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
 import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';

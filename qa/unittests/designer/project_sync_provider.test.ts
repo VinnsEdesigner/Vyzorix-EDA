@@ -41,17 +41,21 @@ describe('the connection belongs to the tab', () => {
     expect(text).toContain('const displayName = session?.user.email ?? null;');
   });
 
-  it('restarts only for identity, never for which editor is on screen', () => {
+  it('restarts only when the project or the announced name changes, never for an editor switch', () => {
     // `view` in this array would reconnect on every switch between the
     // schematic and the board, which is the whole thing `updatePresence`
     // exists to avoid — peers would watch you leave and rejoin.
+    //
+    // `projectUid` and `userId` used to be here because the transport choice
+    // was gated on them; the hosted transport that needed them is gone, so the
+    // factory takes only the project name and an editor switch still must not
+    // reconnect.
     const i = text.indexOf('const t = createProjectSyncTransport(');
     const deps = text.slice(text.indexOf('}, [', i), text.indexOf(');', text.indexOf('}, [', i)));
     expect(deps).toContain('projectName');
-    expect(deps).toContain('projectUid');
-    expect(deps).toContain('userId');
     expect(deps).toContain('displayName');
     expect(deps).not.toContain('view');
+    expect(deps).not.toContain('userId');
   });
 
   it('re-announces the view instead of reconnecting when the editor changes', () => {

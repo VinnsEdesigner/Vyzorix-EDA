@@ -23,7 +23,7 @@ import {
   ELECTRICAL_PINTYPE,
   type ElectricalPinType,
   GetCanonicalElectricalTypeName,
-  GRAPHIC_PINSHAPE,
+  type GRAPHIC_PINSHAPE,
   PIN_ORIENTATION,
 } from '@vyzorix/common/pin_type.js';
 import { _HKI } from '@vyzorix/include/i18n_utility.js';

@@ -27,7 +27,7 @@
  * that must be remembered to do.
  */
 
-import { Client } from '@connectrpc/connect';
+import type { Client } from '@connectrpc/connect';
 import { createConnectTransport } from '@connectrpc/connect-web';
 import { createClient } from '@connectrpc/connect';
 import {
@@ -82,14 +82,24 @@ export class Engine {
   ): Promise<OpenDocument> {
     // The hash covers the root and every child sheet: a change to a child is a
     // different hierarchy, and reusing a session for it would be wrong.
-    const hash = await sha256Hex(`${text}\n${Object.entries(sheets).map(([n, t]) => `${n}:${t}`).join('\n')}`);
+    const hash = await sha256Hex(
+      `${text}\n${Object.entries(sheets)
+        .map(([n, t]) => `${n}:${t}`)
+        .join('\n')}`,
+    );
 
     let res = await this.rpc
       .openDocument({ kind, fileName, text: '', contentHash: hash })
       .catch(() => null);
 
     if (!res?.reused) {
-      res = await this.rpc.openDocument({ kind, fileName, text, contentHash: hash, sheetFiles: sheets });
+      res = await this.rpc.openDocument({
+        kind,
+        fileName,
+        text,
+        contentHash: hash,
+        sheetFiles: sheets,
+      });
     }
 
     const doc: OpenDocument = {

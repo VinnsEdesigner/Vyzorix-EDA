@@ -123,11 +123,10 @@ setTemplateSink((templateId, files, projectName) =>
 // The cloud store works against an interface so its failure paths are reachable
 // from tests; this is where the real transport goes in.
 //
-// Supabase is no longer used. Storage is SQLite, reached through
-// `VITE_SQLITE_API_URL` -- the local daemon's address (`http://127.0.0.1:PORT`).
-// The daemon owns the database; the browser talks to it over the same
-// `CloudBackend` interface `supabaseBackend.ts` implemented, so nothing above
-// this line changed. With no daemon configured the app is local-first: projects
+// Storage is SQLite, reached through `VITE_SQLITE_API_URL` -- the local
+// daemon's address (`http://127.0.0.1:PORT`). The daemon owns the database; the
+// browser talks to it over the same `CloudBackend` interface the hosted backend
+// implemented, so nothing above this line changed. With no daemon configured the app is local-first: projects
 // live in IndexedDB and every cloud call refuses, which is correct.
 const sqliteApi = import.meta.env.VITE_SQLITE_API_URL as string | undefined;
 if (sqliteApi) {
@@ -166,33 +165,33 @@ if (missing.length > 0) {
       createRoot(root).render(
         <StrictMode>
           <ErrorBoundary>
-              <AuthProvider>
-                <AuthGate>
-                  <App />
-                </AuthGate>
-                {/* Inside AuthProvider so it can name the account on a
+            <AuthProvider>
+              <AuthGate>
+                <App />
+              </AuthGate>
+              {/* Inside AuthProvider so it can name the account on a
                   conversation, and OUTSIDE AuthGate so it is reachable on the
                   sign-in wall too -- somebody who cannot get in is exactly the
                   person who needs support, and the wall is where they are
                   stuck. It loads nothing itself: see support/ChatWidget.tsx for
                   why the vendor's script is kept in another origin. */}
-                <ChatWidget />
-              </AuthProvider>
-              <StorageBanner />
-              {/* Outside the auth tree, as the storage banner: a class reading the sign-in
+              <ChatWidget />
+            </AuthProvider>
+            <StorageBanner />
+            {/* Outside the auth tree, as the storage banner: a class reading the sign-in
                 wall through the browser's translator is offered the interface's own. */}
-              <TranslatedPageBar />
-              {/* One tooltip layer for the whole document. It draws every tooltip
+            <TranslatedPageBar />
+            {/* One tooltip layer for the whole document. It draws every tooltip
                 in the app, including the ~460 plain `title` attributes across the
                 editors and dialogs, by borrowing the attribute for the duration
                 of the hover (see ui/Tooltip.tsx). Mounted here rather than inside
                 App because App returns early for the restore screen and for the
                 project manager, so a layer in its final return never reaches
                 either of them. */}
-              <TooltipLayer />
-              {/* ACTIONS::listHotKeys is AS_GLOBAL: one dialog and one Ctrl+F1, above
+            <TooltipLayer />
+            {/* ACTIONS::listHotKeys is AS_GLOBAL: one dialog and one Ctrl+F1, above
               every frame, rather than a copy in each editor. */}
-              <HotkeyListHost />
+            <HotkeyListHost />
           </ErrorBoundary>
         </StrictMode>,
       );

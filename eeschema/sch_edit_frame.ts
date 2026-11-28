@@ -100,7 +100,7 @@ import type {
   CROSS_PROBING_SETTINGS,
 } from '@vyzorix/common/settings/app_settings.js';
 import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
-import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { SCH_ACTIONS } from './tools/sch_actions.js';
 import type { SCH_CONNECTION } from './sch_connection.js';

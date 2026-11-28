@@ -97,7 +97,11 @@ export interface FirstRunCardProps {
   onShowAll: () => void;
 }
 
-export function FirstRunCard({ editor, onSearch, onShowAll }: FirstRunCardProps): JSX.Element | null {
+export function FirstRunCard({
+  editor,
+  onSearch,
+  onShowAll,
+}: FirstRunCardProps): JSX.Element | null {
   const [visible, setVisible] = useState(false);
 
   // Read storage after mount: doing it during render makes the first paint
@@ -114,7 +118,11 @@ export function FirstRunCard({ editor, onSearch, onShowAll }: FirstRunCardProps)
   };
 
   return (
-    <aside className="ze-firstrun" role="complementary" aria-label={`Getting started in the ${EDITOR_TITLE[editor]}`}>
+    <aside
+      className="ze-firstrun"
+      role="complementary"
+      aria-label={`Getting started in the ${EDITOR_TITLE[editor]}`}
+    >
       <header className="ze-firstrun-head">
         <strong>{EDITOR_TITLE[editor]}</strong>
         <button type="button" className="ze-firstrun-close" onClick={dismiss} aria-label="Dismiss">

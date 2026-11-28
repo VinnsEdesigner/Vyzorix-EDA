@@ -11,7 +11,7 @@ import type { EDA_ANGLE } from './eda_angle.js';
 import type { ERROR_LOC } from '../convert_basic_shapes_to_polygon.js';
 import type { BOX2I } from '../math/box2.js';
 import type { SEG } from './seg.js';
-import { type OutInt, SHAPE, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
+import { type OutInt, type SHAPE, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
 // the base class dispatches through these; see SHAPE_HOOKS
 import './shape_collisions.js';
 import './shape_nearest_points.js';

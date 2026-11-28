@@ -56,14 +56,8 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-
 /** Forward a request to the engine, preserving method, headers and body. */
-function forward(
-  req,
-  res,
-  opts,
-  onError: (m) => void,
-): void {
+function forward(req, res, opts, onError: (m) => void): void {
   const url = req.url ?? '/';
   const target = url.slice(ENGINE_PREFIX.length) || '/';
 
@@ -95,11 +89,7 @@ function forward(
 }
 
 /** Serve a file from the client directory, or `index.html` for a route. */
-function serveStatic(
-  req,
-  res,
-  opts,
-) {
+function serveStatic(req, res, opts) {
   const url = new URL(req.url ?? '/', 'http://localhost');
   // `normalize` collapses `..`, so a crafted path cannot escape the directory.
   const rel = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
@@ -138,7 +128,6 @@ function serveStatic(
   });
   createReadStream(file).pipe(res);
 }
-
 
 /** Start the proxy. */
 export function startProxy(opts) {

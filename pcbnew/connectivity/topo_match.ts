@@ -678,7 +678,7 @@ export class CONNECTION_GRAPH {
       if (cancelled?.value) continue;
 
       const ref = this.m_components[i]!;
-      let reason = new TOPOLOGY_MISMATCH_REASON();
+      const reason = new TOPOLOGY_MISMATCH_REASON();
       let bestReason = new TOPOLOGY_MISMATCH_REASON();
 
       for (const tgt of aTarget.m_components) {

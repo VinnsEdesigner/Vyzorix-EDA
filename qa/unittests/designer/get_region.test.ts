@@ -58,7 +58,10 @@ const region = async (
 ): Promise<Item[]> => {
   const r = await post('GetRegion', {
     session,
-    region: { origin: { x: String(o.x), y: String(o.y) }, size: { x: String(s.x), y: String(s.y) } },
+    region: {
+      origin: { x: String(o.x), y: String(o.y) },
+      size: { x: String(s.x), y: String(s.y) },
+    },
     intersecting: true,
     omitZoneFill,
   });

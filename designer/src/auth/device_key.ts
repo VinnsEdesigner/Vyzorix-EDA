@@ -5,7 +5,7 @@
  *
  * Signed in stays signed in: a returning user is let straight back in, with
  * no password (#639 - there was an "unlock" step for exactly this, and it is
- * gone). The Supabase session already survives the browser closing; the key
+ * gone). A remembered session already survives the browser closing; the key
  * that opens the projects now does too, so the two can no longer disagree.
  *
  * It is kept in IndexedDB, sealed with AES-GCM under a wrapping key the

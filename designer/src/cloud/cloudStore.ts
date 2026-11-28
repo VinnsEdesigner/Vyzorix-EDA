@@ -126,13 +126,12 @@ async function retrying<T>(run: () => Promise<T>, attempts = 3): Promise<T> {
 let backend: CloudBackend | null = null;
 
 /**
- * Install the transport. The app installs the Supabase one at startup; tests
- * install a fake that can fail.
+ * Install the transport. The app installs the local SQLite one at startup;
+ * tests install a fake that can fail.
  *
- * Deliberately explicit rather than a module-level import of the Supabase
- * client: that import is what made this file unreachable from the test package
- * (it pulls in `import.meta.env`), and unreachable from tests is where the
- * damage came from.
+ * Deliberately explicit rather than a module-level import of a concrete
+ * backend: a direct import is what once made this file unreachable from the
+ * test package, and unreachable from tests is where the damage came from.
  */
 export function setCloudBackend(next: CloudBackend | null): void {
   backend = next;
@@ -150,10 +149,10 @@ function need(): CloudBackend {
  *
  * Exposed so `settingsSync.ts` can work against the same seam rather than
  * standing up a second registry of its own. Settings and projects reach the
- * account through one Supabase client, one `setCloudBackend`, and one place
- * where `{ data, error }` is translated; a parallel install seam would mean two
- * of each, and the reason there is only one is the reason `supabaseBackend.ts`
- * is short enough to audit at a glance.
+ * account through one backend, one `setCloudBackend`, and one place where a
+ * failure is translated into a rejection; a parallel install seam would mean
+ * two of each, and the reason there is only one is the reason
+ * `sqliteBackend.ts` is short enough to audit at a glance.
  */
 export const cloudBackend = (): CloudBackend | null => backend;
 

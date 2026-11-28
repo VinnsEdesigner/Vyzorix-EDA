@@ -226,9 +226,7 @@ export function CommandPalette({
                 >
                   <span className="ze-palette-label">{highlight(hit.entry.label, query)}</span>
                   <span className="ze-palette-path">{hit.entry.breadcrumb}</span>
-                  {hit.entry.shortcut && (
-                    <kbd className="ze-palette-key">{hit.entry.shortcut}</kbd>
-                  )}
+                  {hit.entry.shortcut && <kbd className="ze-palette-key">{hit.entry.shortcut}</kbd>}
                 </div>
               </li>
             );

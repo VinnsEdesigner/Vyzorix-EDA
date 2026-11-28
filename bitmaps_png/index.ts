@@ -28,8 +28,7 @@
  * it.
  */
 function loadUrls(): Record<string, string> {
-  const glob = (import.meta as { glob?: (p: string, o: unknown) => Record<string, string> })
-    .glob;
+  const glob = (import.meta as { glob?: (p: string, o: unknown) => Record<string, string> }).glob;
   if (typeof glob !== 'function') return {};
   return glob('./sources/*/*.{svg,png}', {
     query: '?url',

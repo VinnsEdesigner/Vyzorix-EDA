@@ -15,7 +15,7 @@ export function applyMixins(derivedCtor: AnyCtor, constructors: AnyCtor[]): void
   for (const baseCtor of constructors) {
     for (const name of Object.getOwnPropertyNames(baseCtor.prototype)) {
       if (name === 'constructor') continue;
-      if (Object.prototype.hasOwnProperty.call(derivedCtor.prototype, name)) continue;
+      if (Object.hasOwn(derivedCtor.prototype, name)) continue;
       Object.defineProperty(
         derivedCtor.prototype,
         name,

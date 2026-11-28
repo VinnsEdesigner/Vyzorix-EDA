@@ -7,8 +7,8 @@
  * the project holds the editor's blank placeholder sheet. Its publish effect sent that placeholder
  * as "sheet / changed"; a tab with the project open applied it to its ROOT sheet as a remote
  * update, and that tab's autosave wrote it over the root - in the store and to the account. A
- * second tab on the same project was enough (reproduced 11-19; signed in, over Supabase Realtime,
- * the same messages reach other devices).
+ * second tab on the same project was enough (reproduced 11-19; signed in, over the realtime
+ * transport this was built against, the same messages reach other devices).
  *
  * So a sheet is published only by a frame that has the project open, and carries the file it is
  * a sheet OF (the hierarchy's root); a frame applies a remote sheet only when it has a project

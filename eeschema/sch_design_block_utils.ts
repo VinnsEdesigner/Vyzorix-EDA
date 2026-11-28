@@ -280,8 +280,6 @@ export class SCH_DESIGN_BLOCK_UTILS_MIXIN {
       } else if (item.Type() === KICAD_T.SCH_SYMBOL_T) {
         tempScreen.Append(item.Clone() as SCH_ITEM);
       } else if (item.Type() === KICAD_T.SCH_PIN_T || item.Type() === KICAD_T.SCH_FIELD_T) {
-        // Handled as symbol children
-        continue;
       } else {
         tempScreen.Append(item.Clone() as SCH_ITEM);
       }

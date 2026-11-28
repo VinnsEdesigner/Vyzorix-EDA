@@ -43,7 +43,10 @@ import {
 } from '../pin_type.js';
 import { SCH_PIN, type SCH_PIN_ALT, alternatesInMapOrder } from '../sch_pin.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
-import { SYMBOL_PREVIEW_WIDGET, SymbolPreviewWidget } from '../widgets/symbol_preview_widget.js';
+import {
+  type SYMBOL_PREVIEW_WIDGET,
+  SymbolPreviewWidget,
+} from '../widgets/symbol_preview_widget.js';
 import { DIALOG_PIN_PROPERTIES_BASE, type PIN_DIALOG_CHECK } from './dialog_pin_properties_base.js';
 import { _ } from '@vyzorix/wx/translation.js';
 import { wxFormat } from '@vyzorix/wx/wxstring.js';

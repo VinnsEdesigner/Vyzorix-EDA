@@ -26,7 +26,7 @@ import {
   JUNCTION,
   LoadArchiveFile,
   NET,
-  PARSER_CONTEXT,
+  type PARSER_CONTEXT,
   PARTNAMECOL,
   PARTS,
   ParseAllChildVertices,
@@ -304,7 +304,6 @@ export class SYMDEF_SCM extends SYMDEF {
       const cNodeName = cNode.GetName();
 
       if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (cNodeName === 'TERMINAL') {
         const term = new TERMINAL();
         term.Parse(cNode, aContext);
@@ -766,7 +765,6 @@ export class JUNCTION_SCH extends JUNCTION {
 
     for (const cNode of children(aNode)) {
       if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (cNode.GetName() === 'SIGLOC') {
         this.NetLabel.Parse(cNode, aContext);
         this.HasNetLabel = true;
@@ -916,7 +914,6 @@ export class CONNECTION_SCH extends CONNECTION {
       // CONNECTION::ParseSubNode takes GROUPREF and REUSEBLOCKREF first; CONNECTION_SCH's
       // own copies of the two (shadowing the base's) are never written upstream either.
       if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (cNodeName === 'PATH') {
         this.Path = ParseAllChildVertices(cNode, aContext, true);
       } else if (cNodeName === 'CONLINECODE') {
@@ -950,7 +947,6 @@ export class NET_SCH extends NET {
         jpt.Parse(cNode, aContext);
         this.Junctions.insert(jpt.ID, jpt);
       } else if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (cNodeName === 'TERM') {
         const pin = new SYM_TERM();
         pin.Parse(cNode, aContext);

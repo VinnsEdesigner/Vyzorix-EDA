@@ -69,7 +69,7 @@ import {
 } from '../../board_stackup_manager/board_stackup.js';
 import { GetStandardColors } from '../../board_stackup_manager/stackup_predefined_prms.js';
 import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
-import { FOOTPRINT, FOOTPRINT_ATTR_T } from '../../footprint.js';
+import { type FOOTPRINT, FOOTPRINT_ATTR_T } from '../../footprint.js';
 import { hash_fp_item, HASH_FLAGS } from '../../hash_eda.js';
 import { PAD, PAD_ATTRIB, PAD_SHAPE } from '../../pad.js';
 import {

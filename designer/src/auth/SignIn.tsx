@@ -35,8 +35,8 @@ import { _ } from '@vyzorix/wx/translation.js';
  * the server cannot be asked "does this email exist" without handing anyone an
  * email-enumeration oracle, so it cannot decide for us. The answer comes from
  * the sign-up attempt itself: for an address that is already registered,
- * Supabase answers with a placeholder user and no mail (`signup_outcome.ts`
- * says how that is told apart), and that is shown as an error on the form,
+ * An already-registered address is answered without sending mail, which
+ * `signup_outcome.ts` words for the form, and that is shown as an error there,
  * which is exactly how the reference implementation resolves it.
  *
  * `gate` mode (AuthGate) makes it a required wall: no close button, backdrop

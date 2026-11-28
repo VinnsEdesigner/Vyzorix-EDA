@@ -47,10 +47,10 @@ Changes made in this fork, relative to the upstream commit above:
     translation catalogue directory, and the logo module.
   - Small-screen rendering: the desktop-only viewport gate was removed and a
     narrow-viewport CSS layer added, so the app renders at phone width.
-  - Storage: Supabase removed. Projects can be kept in a local SQLite file
+  - Storage: the hosted database removed. Projects can be kept in a local SQLite file
     owned by a small daemon (daemon/), reached over loopback with a bearer
     token. The CloudBackend interface and everything above it are unchanged.
-  - Accounts: the Supabase Auth surface (sign-up, sign-in, password reset,
+  - Accounts: the hosted auth surface (sign-up, sign-in, password reset,
     OTP, the wrapped-key table) was removed. authConfig.ts reports accounts as
     unavailable and the app uses its long-standing signed-out path.
 

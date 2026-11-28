@@ -22,7 +22,7 @@ import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import { EuclideanNormI, sub, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { RTree } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
-import { PAD } from '../pad.js';
+import type { PAD } from '../pad.js';
 import { PAD_ATTRIB } from '../padstack.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '../pcb_track.js';

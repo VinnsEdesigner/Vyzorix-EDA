@@ -17,7 +17,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { DRC_JOB_HOOKS, DRC_JOB_REQUEST, DRC_JOB_VIOLATION } from '@vyzorix/pcbnew/browser/drc_job.js';
+import type {
+  DRC_JOB_HOOKS,
+  DRC_JOB_REQUEST,
+  DRC_JOB_VIOLATION,
+} from '@vyzorix/pcbnew/browser/drc_job.js';
 
 const PORT = 7793;
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));

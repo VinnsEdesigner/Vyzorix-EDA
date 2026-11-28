@@ -16,7 +16,7 @@ import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
 import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
 import { joinJustify } from '@vyzorix/pcbnew/dialogs/dialog_textbox_properties.js';
-import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 import { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
 
 export interface SHAPE_RECORD {

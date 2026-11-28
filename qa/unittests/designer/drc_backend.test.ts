@@ -10,10 +10,7 @@
  * in production until someone without a server ran a check.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  drcRemoteRunner,
-  setDrcRemoteRunner,
-} from '@vyzorix/pcbnew/browser/drc_backend.js';
+import { drcRemoteRunner, setDrcRemoteRunner } from '@vyzorix/pcbnew/browser/drc_backend.js';
 
 afterEach(() => setDrcRemoteRunner(null));
 

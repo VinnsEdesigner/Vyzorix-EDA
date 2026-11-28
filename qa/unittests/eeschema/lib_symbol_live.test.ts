@@ -14,7 +14,7 @@ import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js
 import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
-import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import type { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
 import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
 import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
 

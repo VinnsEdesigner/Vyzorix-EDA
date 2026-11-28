@@ -6,7 +6,7 @@
  * written out from the C++ column tables, not read back from the handlers.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { SEARCH_PANE } from '@vyzorix/common/settings/app_settings.js';
 import { SEARCH_PANE_SELECTION_ZOOM } from '@vyzorix/common/settings/app_settings.js';
 import { BOARD } from '@vyzorix/pcbnew/board.js';

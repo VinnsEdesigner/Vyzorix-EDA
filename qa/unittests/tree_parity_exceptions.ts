@@ -289,8 +289,8 @@ export const TREE_EXCEPTIONS: Record<string, string> = {
     "UNAUDITED: no KiCad file of this name - port it under KiCad's name, fold it into its owner, or justify it here",
   'eeschema/dialogs/panel_setup_severities.tsx':
     "UNAUDITED: no KiCad file of this name - port it under KiCad's name, fold it into its owner, or justify it here",
-  'eeschema/exporters/bom.ts':
-    "UNAUDITED: no KiCad file of this name - port it under KiCad's name, fold it into its owner, or justify it here",
+  'eeschema/exporters/sch_exports.ts':
+    'Seam, not a format: the four schematic outputs the server serves, each delegating to a ported class (SCH_PLOTTER, NETLIST_EXPORTER_KICAD, FIELDS_EDITOR_GRID_DATA_MODEL). KiCad has no file here because the CLI job handler plays this role; see eeschema/STRUCTURE.md.',
   'eeschema/fieldbox.ts':
     "UNAUDITED: no KiCad file of this name - port it under KiCad's name, fold it into its owner, or justify it here",
   'eeschema/import_gfx/image_format.ts':
@@ -455,6 +455,8 @@ export const TREE_EXCEPTIONS: Record<string, string> = {
     "UNAUDITED: no KiCad file of this name - port it under KiCad's name, fold it into its owner, or justify it here",
   'pcb_calculator/wavelength.ts':
     "UNAUDITED: no KiCad file of this name - port it under KiCad's name, fold it into its owner, or justify it here",
+  'pcbnew/exporters/step/occ_kernel.ts':
+    'Seam, not a scene: the only file under exporters/step/ that names an OpenCASCADE type, so every embind overload is resolved and documented in one place. KiCad has no counterpart because there it is C++ calling OCCT directly; see pcbnew/STRUCTURE.md.',
   'pcbnew/board_design_settings_defaults.ts':
     'header section: the #defines at the head of board_design_settings.h, a leaf module for the ESM load cycle (STRUCTURE.md row b)',
   'pcbnew/board_types.ts':

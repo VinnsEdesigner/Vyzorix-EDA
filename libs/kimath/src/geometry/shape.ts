@@ -23,7 +23,7 @@
 import { ECOORD_MAX, type Vec2, type VECTOR2I } from '../math/vector2.js';
 import type { EDA_ANGLE } from './eda_angle.js';
 import type { ERROR_LOC } from '../convert_basic_shapes_to_polygon.js';
-import { BOX2I } from '../math/box2.js';
+import type { BOX2I } from '../math/box2.js';
 import { SEG } from './seg.js';
 import type { SHAPE_POLY_SET } from './shape_poly_set.js';
 import { INT_MAX, rescale64 } from '../math/util.js';

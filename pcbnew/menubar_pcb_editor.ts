@@ -120,8 +120,19 @@ export function buildPcbMenus(
       items: [
         { label: _('Append Board...'), icon: 'appendBoard', disabled: dis },
         { sep: true },
-        { label: 'Save', icon: 'save', id: 'save', action: () => h.action('save'), shortcut: 'Ctrl+S' },
-        { label: _('Save a Copy...'), icon: 'saveAs', id: 'saveCopy', action: () => h.action('saveCopy') },
+        {
+          label: 'Save',
+          icon: 'save',
+          id: 'save',
+          action: () => h.action('save'),
+          shortcut: 'Ctrl+S',
+        },
+        {
+          label: _('Save a Copy...'),
+          icon: 'saveAs',
+          id: 'saveCopy',
+          action: () => h.action('saveCopy'),
+        },
         // `ACTIONS::revert` — "Throw away changes". No hotkey upstream: a
         // destructive command is given none.
         { label: _('Revert'), icon: 'revert', disabled: dis },
@@ -139,19 +150,33 @@ export function buildPcbMenus(
           label: _('Import'),
           icon: 'import',
           submenu: [
-            { label: _('Netlist...'), disabled: dis, id: 'importNetlist', action: () => h.action('importNetlist') },
-            { label: _('Specctra Session...'), id: 'importSpecctraSession', action: () => h.action('importSpecctraSession') },
+            {
+              label: _('Netlist...'),
+              disabled: dis,
+              id: 'importNetlist',
+              action: () => h.action('importNetlist'),
+            },
+            {
+              label: _('Specctra Session...'),
+              id: 'importSpecctraSession',
+              action: () => h.action('importSpecctraSession'),
+            },
             // `PCB_ACTIONS::placeImportedGraphics`, run non-interactively:
             // `DRAWING_TOOL::PlaceImportedGraphics` is the same handler the
             // Place toolbar button arms; from the menu it opens straight into
             // the dialog with no drawing tool to cancel out of first.
-            { label: _('Graphics...'), id: 'importGraphics', action: () => h.action('importGraphics') },
+            {
+              label: _('Graphics...'),
+              id: 'importGraphics',
+              action: () => h.action('importGraphics'),
+            },
             // `PCB_ACTIONS::openNonKicadBoard`, added with no label override: the
             // row reads the action's friendly name.
             {
               label: _('Import Non-KiCad Board File...'),
               icon: 'import_brd_file',
-              id: 'openNonKicadBoard', action: () => h.action('openNonKicadBoard'),
+              id: 'openNonKicadBoard',
+              action: () => h.action('openNonKicadBoard'),
             },
           ],
         },
@@ -159,16 +184,25 @@ export function buildPcbMenus(
           label: _('Export'),
           icon: 'export',
           submenu: [
-            { label: _('Specctra DSN...'), id: 'exportSpecctraDSN', action: () => h.action('exportSpecctraDSN') },
+            {
+              label: _('Specctra DSN...'),
+              id: 'exportSpecctraDSN',
+              action: () => h.action('exportSpecctraDSN'),
+            },
             { label: _('GenCAD...'), id: 'exportGenCAD', action: () => h.action('exportGenCAD') },
             { label: _('VRML...'), id: 'exportVRML', action: () => h.action('exportVRML') },
             { label: _('IDFv3...'), disabled: dis },
             { label: _('STEP/GLB/BREP/XAO/PLY/STL...'), disabled: dis },
             {
               label: _('Footprint Association (.cmp) File...'),
-              id: 'exportCmpFile', action: () => h.action('exportCmpFile'),
+              id: 'exportCmpFile',
+              action: () => h.action('exportCmpFile'),
             },
-            { label: _('Hyperlynx...'), id: 'exportHyperlynx', action: () => h.action('exportHyperlynx') },
+            {
+              label: _('Hyperlynx...'),
+              id: 'exportHyperlynx',
+              action: () => h.action('exportHyperlynx'),
+            },
             { sep: true },
             { label: _('Footprints...'), disabled: dis },
           ],
@@ -177,29 +211,65 @@ export function buildPcbMenus(
           label: _('Fabrication Outputs'),
           icon: 'fabrication',
           submenu: [
-            { label: _('Gerbers (.gbr)...'), id: 'generateGerbers', action: () => h.action('generateGerbers') },
-            { label: _('Drill Files (.drl)...'), id: 'generateDrillFiles', action: () => h.action('generateDrillFiles') },
-            { label: _('IPC-2581 File (.xml)...'), id: 'generateIPC2581File', action: () => h.action('generateIPC2581File') },
-            { label: _('ODB++ Output File...'), id: 'generateODBPPFile', action: () => h.action('generateODBPPFile') },
+            {
+              label: _('Gerbers (.gbr)...'),
+              id: 'generateGerbers',
+              action: () => h.action('generateGerbers'),
+            },
+            {
+              label: _('Drill Files (.drl)...'),
+              id: 'generateDrillFiles',
+              action: () => h.action('generateDrillFiles'),
+            },
+            {
+              label: _('IPC-2581 File (.xml)...'),
+              id: 'generateIPC2581File',
+              action: () => h.action('generateIPC2581File'),
+            },
+            {
+              label: _('ODB++ Output File...'),
+              id: 'generateODBPPFile',
+              action: () => h.action('generateODBPPFile'),
+            },
             {
               label: _('Component Placement (.pos, .gbr)...'),
-              id: 'generatePosFile', action: () => h.action('generatePosFile'),
+              id: 'generatePosFile',
+              action: () => h.action('generatePosFile'),
             },
             { label: _('Footprint Report (.rpt)...'), disabled: dis },
-            { label: _('IPC-D-356 Netlist File...'), id: 'generateD356File', action: () => h.action('generateD356File') },
-            { label: _('Bill of Materials...'), id: 'generateBOM', action: () => h.action('generateBOM') },
+            {
+              label: _('IPC-D-356 Netlist File...'),
+              id: 'generateD356File',
+              action: () => h.action('generateD356File'),
+            },
+            {
+              label: _('Bill of Materials...'),
+              id: 'generateBOM',
+              action: () => h.action('generateBOM'),
+            },
           ],
         },
         { sep: true },
         // These four were reachable from the toolbar and from nowhere in the
         // menu bar, which is where a user looks for them.
-        { label: _('Board Setup...'), icon: 'setup', id: 'boardSetup', action: () => h.action('boardSetup') },
+        {
+          label: _('Board Setup...'),
+          icon: 'setup',
+          id: 'boardSetup',
+          action: () => h.action('boardSetup'),
+        },
         { sep: true },
-        { label: _('Page Settings...'), icon: 'page', id: 'pageSettings', action: () => h.action('pageSettings') },
+        {
+          label: _('Page Settings...'),
+          icon: 'page',
+          id: 'pageSettings',
+          action: () => h.action('pageSettings'),
+        },
         {
           label: _('Print...'),
           icon: 'print',
-          id: 'print', action: () => h.action('print'),
+          id: 'print',
+          action: () => h.action('print'),
           shortcut: 'Ctrl+P',
         },
         { label: _('Plot...'), icon: 'plot', id: 'plot', action: () => h.action('plot') },
@@ -221,13 +291,31 @@ export function buildPcbMenus(
        * upstream does put here.
        */
       items: [
-        { label: 'Undo', icon: 'undo', id: 'undo', action: () => h.action('undo'), shortcut: 'Ctrl+Z' },
+        {
+          label: 'Undo',
+          icon: 'undo',
+          id: 'undo',
+          action: () => h.action('undo'),
+          shortcut: 'Ctrl+Z',
+        },
         // `ACTIONS::redo`'s Ctrl+Shift+Z is inside `#if defined( __WXMAC__ )`;
         // the GTK build takes the `#else`, which is Ctrl+Y.
-        { label: 'Redo', icon: 'redo', id: 'redo', action: () => h.action('redo'), shortcut: 'Ctrl+Y' },
+        {
+          label: 'Redo',
+          icon: 'redo',
+          id: 'redo',
+          action: () => h.action('redo'),
+          shortcut: 'Ctrl+Y',
+        },
         { sep: true },
         { label: 'Cut', icon: 'cut', id: 'cut', action: () => h.action('cut'), shortcut: 'Ctrl+X' },
-        { label: 'Copy', icon: 'copy', id: 'copy', action: () => h.action('copy'), shortcut: 'Ctrl+C' },
+        {
+          label: 'Copy',
+          icon: 'copy',
+          id: 'copy',
+          action: () => h.action('copy'),
+          shortcut: 'Ctrl+C',
+        },
         {
           label: 'Paste',
           icon: 'paste',
@@ -235,18 +323,21 @@ export function buildPcbMenus(
           // Ctrl+V is the browser's own paste event, not ours — the same
           // `nativeShortcut` the context menu's row carries.
           nativeShortcut: true,
-          id: 'paste', action: () => h.action('paste'),
+          id: 'paste',
+          action: () => h.action('paste'),
         },
         {
           label: _('Paste Special...'),
           icon: 'paste',
-          id: 'pasteSpecial', action: () => h.action('pasteSpecial'),
+          id: 'pasteSpecial',
+          action: () => h.action('pasteSpecial'),
           shortcut: 'Ctrl+Shift+V',
         },
         {
           label: _('Delete'),
           icon: 'delete',
-          id: 'doDelete', action: () => h.action('doDelete'),
+          id: 'doDelete',
+          action: () => h.action('doDelete'),
           shortcut: _('Delete'),
         },
         { sep: true },
@@ -254,44 +345,83 @@ export function buildPcbMenus(
         {
           label: _('Select'),
           submenu: [
-            { label: _('Select All'), id: 'selectAll', action: () => h.action('selectAll'), shortcut: 'Ctrl+A' },
+            {
+              label: _('Select All'),
+              id: 'selectAll',
+              action: () => h.action('selectAll'),
+              shortcut: 'Ctrl+A',
+            },
             {
               label: _('Unselect All'),
-              id: 'unselectAll', action: () => h.action('unselectAll'),
+              id: 'unselectAll',
+              action: () => h.action('unselectAll'),
               shortcut: 'Ctrl+Shift+A',
             },
           ],
         },
         { sep: true },
-        { label: 'Find', icon: 'find', id: 'find', action: () => h.action('find'), shortcut: 'Ctrl+F' },
+        {
+          label: 'Find',
+          icon: 'find',
+          id: 'find',
+          action: () => h.action('find'),
+          shortcut: 'Ctrl+F',
+        },
         { sep: true },
-        { label: _('Edit Track & Via Properties...'), id: 'editTracksAndVias', action: () => h.action('editTracksAndVias') },
+        {
+          label: _('Edit Track & Via Properties...'),
+          id: 'editTracksAndVias',
+          action: () => h.action('editTracksAndVias'),
+        },
         {
           label: _('Edit Text & Graphics Properties...'),
-          id: 'editTextAndGraphics', action: () => h.action('editTextAndGraphics'),
+          id: 'editTextAndGraphics',
+          action: () => h.action('editTextAndGraphics'),
         },
-        { label: _('Edit Teardrops...'), id: 'editTeardrops', action: () => h.action('editTeardrops') },
-        { label: _('Change Footprints...'), id: 'changeFootprints', action: () => h.action('changeFootprints') },
+        {
+          label: _('Edit Teardrops...'),
+          id: 'editTeardrops',
+          action: () => h.action('editTeardrops'),
+        },
+        {
+          label: _('Change Footprints...'),
+          id: 'changeFootprints',
+          action: () => h.action('changeFootprints'),
+        },
         { label: _('Swap Layers...'), id: 'swapLayers', action: () => h.action('swapLayers') },
         // `ACTIONS::gridOrigin` — the DIALOG ("Grid Origin..."), not
         // `gridSetOrigin`, which is the interactive tool the Place menu has.
-        { label: _('Grid Origin...'), icon: 'gridOrigin', id: 'gridOrigin', action: () => h.action('gridOrigin') },
+        {
+          label: _('Grid Origin...'),
+          icon: 'gridOrigin',
+          id: 'gridOrigin',
+          action: () => h.action('gridOrigin'),
+        },
         { sep: true },
         // `PCB_ACTIONS::zoneFillAll` — B, and the frame has run it since the
         // key was bound; it simply had no row.
         {
           label: _('Fill All Zones'),
           icon: 'zoneFill',
-          id: 'zoneFillAll', action: () => h.action('zoneFillAll'),
+          id: 'zoneFillAll',
+          action: () => h.action('zoneFillAll'),
           shortcut: 'B',
         },
-        { label: _('Unfill All Zones'), id: 'zoneUnfillAll', action: () => h.action('zoneUnfillAll') },
+        {
+          label: _('Unfill All Zones'),
+          id: 'zoneUnfillAll',
+          action: () => h.action('zoneUnfillAll'),
+        },
         { label: _('Update All Tuning Patterns'), disabled: dis },
         { sep: true },
         // `ACTIONS::deleteTool` — the interactive one, which keeps deleting
         // what you click until it is cancelled. Not the same command as Delete.
         { label: _('Interactive Delete Tool'), disabled: dis },
-        { label: _('Global Deletions...'), id: 'globalDeletions', action: () => h.action('globalDeletions') },
+        {
+          label: _('Global Deletions...'),
+          id: 'globalDeletions',
+          action: () => h.action('globalDeletions'),
+        },
       ],
     },
     {
@@ -312,33 +442,38 @@ export function buildPcbMenus(
             {
               label: _('Properties'),
               checked: !!checks.showProperties,
-              id: 'showProperties', action: () => h.toggle('showProperties'),
+              id: 'showProperties',
+              action: () => h.toggle('showProperties'),
             },
             // `PCB_ACTIONS::showSearch` (ACTIONS::showSearch, Ctrl+G), a CHECK row on
             // `searchPaneCond`: the docked PCB_SEARCH_PANE. Find is the dialog.
             {
               label: 'Search',
               checked: !!checks.showSearch,
-              id: 'showSearch', action: () => h.toggle('showSearch'),
+              id: 'showSearch',
+              action: () => h.toggle('showSearch'),
               shortcut: 'Ctrl+G',
             },
             {
               label: _('Appearance'),
               checked: !!checks.showLayersManager,
-              id: 'showLayersManager', action: () => h.toggle('showLayersManager'),
+              id: 'showLayersManager',
+              action: () => h.toggle('showLayersManager'),
             },
             // `PCB_ACTIONS::showNetInspector`, CHECK on `netInspectorCond`.
             {
               label: _('Net Inspector'),
               checked: !!checks.showNetInspector,
-              id: 'showNetInspector', action: () => h.toggle('showNetInspector'),
+              id: 'showNetInspector',
+              action: () => h.toggle('showNetInspector'),
             },
             // `PCB_ACTIONS::showDesignBlockPanel`, CHECK, labelled "Design Blocks", inside
             // `ADVANCED_CFG::m_EnablePcbDesignBlocks` - true by default (advanced_config.cpp:278).
             {
               label: _('Design Blocks'),
               checked: !!checks.showDesignBlockPanel,
-              id: 'showDesignBlockPanel', action: () => h.toggle('showDesignBlockPanel'),
+              id: 'showDesignBlockPanel',
+              action: () => h.toggle('showDesignBlockPanel'),
             },
           ],
         },
@@ -349,43 +484,59 @@ export function buildPcbMenus(
         {
           label: _('Footprint Library Browser'),
           icon: 'footprintBrowser',
-          id: 'footprintBrowser', action: () => h.action('footprintBrowser'),
+          id: 'footprintBrowser',
+          action: () => h.action('footprintBrowser'),
         },
         {
           label: '3D Viewer',
           icon: 'threeDViewer',
-          id: 'threeDViewer', action: () => h.action('threeDViewer'),
+          id: 'threeDViewer',
+          action: () => h.action('threeDViewer'),
           shortcut: 'Alt+3',
         },
         { sep: true },
         // `zoomInCenter` / `zoomOutCenter` — about the VIEW centre, which is
         // what a menu row does; the toolbar's zoom is about the cursor.
-        { label: 'Zoom In', icon: 'zoomIn', id: 'zoomInCenter', action: () => h.action('zoomInCenter') },
-        { label: 'Zoom Out', icon: 'zoomOut', id: 'zoomOutCenter', action: () => h.action('zoomOutCenter') },
+        {
+          label: 'Zoom In',
+          icon: 'zoomIn',
+          id: 'zoomInCenter',
+          action: () => h.action('zoomInCenter'),
+        },
+        {
+          label: 'Zoom Out',
+          icon: 'zoomOut',
+          id: 'zoomOutCenter',
+          action: () => h.action('zoomOutCenter'),
+        },
         // `ACTIONS::zoomFitScreen` is Ctrl+0 upstream; Home is ours and is what
         // this frame has always dispatched, so both are true and only one can
         // be printed. Left as Home until the key itself moves.
         {
           label: _('Zoom to Fit'),
           icon: 'zoomFit',
-          id: 'zoomFitScreen', action: () => h.action('zoomFitScreen'),
+          id: 'zoomFitScreen',
+          action: () => h.action('zoomFitScreen'),
           shortcut: 'Home',
         },
         {
           label: _('Zoom to All Objects'),
           icon: 'zoomFitObjects',
-          id: 'zoomFitObjects', action: () => h.action('zoomFitObjects'),
+          id: 'zoomFitObjects',
+          action: () => h.action('zoomFitObjects'),
         },
         { label: _('Zoom to Selected Objects'), disabled: dis },
         {
           label: _('Zoom to Selection Area'),
           icon: 'zoomTool',
-          id: 'zoomTool', action: () => h.tool('zoomTool'),
+          id: 'zoomTool',
+          action: () => h.tool('zoomTool'),
         },
         {
           label: _('Refresh'),
           icon: 'zoomRedraw',
-          id: 'zoomRedraw', action: () => h.action('zoomRedraw'),
+          id: 'zoomRedraw',
+          action: () => h.action('zoomRedraw'),
           shortcut: 'F5',
         },
         { sep: true },
@@ -395,12 +546,14 @@ export function buildPcbMenus(
             {
               label: _('Draw Zone Fills'),
               checked: !!checks.zoneDisplayFilled,
-              id: 'zoneDisplayFilled', action: () => h.toggle('zoneDisplayFilled'),
+              id: 'zoneDisplayFilled',
+              action: () => h.toggle('zoneDisplayFilled'),
             },
             {
               label: _('Draw Zone Outlines'),
               checked: !!checks.zoneDisplayOutline,
-              id: 'zoneDisplayOutline', action: () => h.toggle('zoneDisplayOutline'),
+              id: 'zoneDisplayOutline',
+              action: () => h.toggle('zoneDisplayOutline'),
             },
             { sep: true },
             // `menubar_pcb_editor.cpp:258-264`: the pads, graphics and text are
@@ -410,32 +563,37 @@ export function buildPcbMenus(
               label: _('Sketch Pads'),
               icon: 'padDisplayMode',
               checked: !!checks.padDisplayMode,
-              id: 'padDisplayMode', action: () => h.toggle('padDisplayMode'),
+              id: 'padDisplayMode',
+              action: () => h.toggle('padDisplayMode'),
             },
             {
               label: _('Sketch Vias'),
               icon: 'viaDisplayMode',
               checked: !!checks.viaDisplayMode,
-              id: 'viaDisplayMode', action: () => h.toggle('viaDisplayMode'),
+              id: 'viaDisplayMode',
+              action: () => h.toggle('viaDisplayMode'),
             },
             {
               label: _('Sketch Tracks'),
               icon: 'trackDisplayMode',
               checked: !!checks.trackDisplayMode,
-              id: 'trackDisplayMode', action: () => h.toggle('trackDisplayMode'),
+              id: 'trackDisplayMode',
+              action: () => h.toggle('trackDisplayMode'),
             },
             { sep: true },
             {
               label: _('Sketch Graphic Items'),
               icon: 'graphicsOutlines',
               checked: !!checks.graphicsOutlines,
-              id: 'graphicsOutlines', action: () => h.toggle('graphicsOutlines'),
+              id: 'graphicsOutlines',
+              action: () => h.toggle('graphicsOutlines'),
             },
             {
               label: _('Sketch Text Items'),
               icon: 'textOutlines',
               checked: !!checks.textOutlines,
-              id: 'textOutlines', action: () => h.toggle('textOutlines'),
+              id: 'textOutlines',
+              action: () => h.toggle('textOutlines'),
             },
           ],
         },
@@ -447,7 +605,8 @@ export function buildPcbMenus(
               // ticks whenever it is not NORMAL.
               label: _('Inactive Layer View Mode'),
               checked: st.highContrast,
-              id: 'highContrastMode', action: () => h.action('highContrastMode'),
+              id: 'highContrastMode',
+              action: () => h.action('highContrastMode'),
             },
             // `layerAlphaDec` / `layerAlphaInc` step the LAYER opacity, which is
             // not the per-object opacity the Appearance panel carries.
@@ -455,7 +614,12 @@ export function buildPcbMenus(
             { label: _('Increase Layer Opacity'), disabled: dis },
           ],
         },
-        { label: _('Flip Board View'), checked: st.flipBoard, id: 'flipBoard', action: () => h.action('flipBoard') },
+        {
+          label: _('Flip Board View'),
+          checked: st.flipBoard,
+          id: 'flipBoard',
+          action: () => h.action('flipBoard'),
+        },
       ],
     },
     {
@@ -481,13 +645,15 @@ export function buildPcbMenus(
           icon: 'placeFootprint',
           // `PCB_ACTIONS::placeFootprint`, `.DefaultHotkey( 'A' )` (pcb_actions.cpp:1464).
           shortcut: 'A',
-          id: 'placeFootprint', action: () => h.tool('placeFootprint'),
+          id: 'placeFootprint',
+          action: () => h.tool('placeFootprint'),
         },
         {
           label: _('Place Vias'),
           icon: 'drawVia',
           shortcut: 'Ctrl+Shift+X',
-          id: 'drawVia', action: () => h.tool('drawVia'),
+          id: 'drawVia',
+          action: () => h.tool('drawVia'),
         },
         {
           label: _('Draw Filled Zones'),
@@ -495,14 +661,16 @@ export function buildPcbMenus(
           // `#ifdef __WXOSX_MAC__ MD_ALT + 'Z' #else MD_CTRL|MD_SHIFT + 'Z'`
           // (`pcb_actions.cpp:318-322`) — the GTK build takes the `#else`.
           shortcut: 'Ctrl+Shift+Z',
-          id: 'drawZone', action: () => h.tool('drawZone'),
+          id: 'drawZone',
+          action: () => h.tool('drawZone'),
         },
         {
           label: _('Draw Rule Areas'),
           icon: 'drawRuleArea',
           // `.DefaultHotkey( MD_CTRL + MD_SHIFT + 'K' )` (`pcb_actions.cpp:344`).
           shortcut: 'Ctrl+Shift+K',
-          id: 'drawRuleArea', action: () => h.tool('drawRuleArea'),
+          id: 'drawRuleArea',
+          action: () => h.tool('drawRuleArea'),
         },
         // `muwaveSubmenu` (`:296-304`) — MICROWAVE_TOOL's five shapes. None of
         // the five `PCB_ACTIONS::microwaveCreate*` declares a hotkey.
@@ -512,27 +680,32 @@ export function buildPcbMenus(
             {
               label: _('Draw Microwave Lines'),
               icon: 'microwaveCreateLine',
-              id: 'microwaveCreateLine', action: () => h.tool('microwaveCreateLine'),
+              id: 'microwaveCreateLine',
+              action: () => h.tool('microwaveCreateLine'),
             },
             {
               label: _('Draw Microwave Gaps'),
               icon: 'microwaveCreateGap',
-              id: 'microwaveCreateGap', action: () => h.tool('microwaveCreateGap'),
+              id: 'microwaveCreateGap',
+              action: () => h.tool('microwaveCreateGap'),
             },
             {
               label: _('Draw Microwave Stubs'),
               icon: 'microwaveCreateStub',
-              id: 'microwaveCreateStub', action: () => h.tool('microwaveCreateStub'),
+              id: 'microwaveCreateStub',
+              action: () => h.tool('microwaveCreateStub'),
             },
             {
               label: _('Draw Microwave Arc Stubs'),
               icon: 'microwaveCreateStubArc',
-              id: 'microwaveCreateStubArc', action: () => h.tool('microwaveCreateStubArc'),
+              id: 'microwaveCreateStubArc',
+              action: () => h.tool('microwaveCreateStubArc'),
             },
             {
               label: _('Draw Microwave Polygonal Shapes'),
               icon: 'microwaveCreateFunctionShape',
-              id: 'microwaveCreateFunctionShape', action: () => h.tool('microwaveCreateFunctionShape'),
+              id: 'microwaveCreateFunctionShape',
+              action: () => h.tool('microwaveCreateFunctionShape'),
             },
           ],
         },
@@ -541,7 +714,8 @@ export function buildPcbMenus(
           label: _('Draw Lines'),
           icon: 'drawLine',
           shortcut: 'Ctrl+Shift+L',
-          id: 'drawLine', action: () => h.tool('drawLine'),
+          id: 'drawLine',
+          action: () => h.tool('drawLine'),
         },
         // Draw Arcs prints no key, and this one is not our omission.
         // Ctrl+Shift+A is double-booked UPSTREAM: `ACTIONS::unselectAll`
@@ -560,25 +734,29 @@ export function buildPcbMenus(
         {
           label: _('Draw Arcs'),
           icon: 'drawArc',
-          id: 'drawArc', action: () => h.tool('drawArc'),
+          id: 'drawArc',
+          action: () => h.tool('drawArc'),
         },
         // No `.DefaultHotkey()` upstream, and none invented here.
         {
           label: _('Draw Rectangles'),
           icon: 'drawRectangle',
-          id: 'drawRectangle', action: () => h.tool('drawRectangle'),
+          id: 'drawRectangle',
+          action: () => h.tool('drawRectangle'),
         },
         {
           label: _('Draw Circles'),
           icon: 'drawCircle',
           shortcut: 'Ctrl+Shift+C',
-          id: 'drawCircle', action: () => h.tool('drawCircle'),
+          id: 'drawCircle',
+          action: () => h.tool('drawCircle'),
         },
         {
           label: _('Draw Polygons'),
           icon: 'drawPolygon',
           shortcut: 'Ctrl+Shift+P',
-          id: 'drawPolygon', action: () => h.tool('drawPolygon'),
+          id: 'drawPolygon',
+          action: () => h.tool('drawPolygon'),
         },
         // `PCB_ACTIONS::drawBezier` declares Ctrl+Shift+B (`pcb_actions.cpp:157`)
         // and it survives the browser: Chromium's bookmark-bar toggle is an
@@ -589,12 +767,14 @@ export function buildPcbMenus(
           label: _('Draw Bezier Curve'),
           icon: 'drawBezier',
           shortcut: 'Ctrl+Shift+B',
-          id: 'drawBezier', action: () => h.tool('drawBezier'),
+          id: 'drawBezier',
+          action: () => h.tool('drawBezier'),
         },
         {
           label: _('Place Reference Images'),
           icon: 'placeReferenceImage',
-          id: 'placeReferenceImage', action: () => h.tool('placeReferenceImage'),
+          id: 'placeReferenceImage',
+          action: () => h.tool('placeReferenceImage'),
         },
         {
           label: _('Draw Text'),
@@ -604,27 +784,32 @@ export function buildPcbMenus(
           // this row carries, so the menu and the dispatcher cannot disagree
           // and the table stays the one place the divergence is written down.
           shortcut: browserSafeKey('Ctrl+Shift+T'),
-          id: 'placeText', action: () => h.tool('placeText'),
+          id: 'placeText',
+          action: () => h.tool('placeText'),
         },
         {
           label: _('Draw Text Boxes'),
           icon: 'drawTextBox',
-          id: 'drawTextBox', action: () => h.tool('drawTextBox'),
+          id: 'drawTextBox',
+          action: () => h.tool('drawTextBox'),
         },
         {
           label: _('Draw Tables'),
           icon: 'drawTable',
-          id: 'drawTable', action: () => h.tool('drawTable'),
+          id: 'drawTable',
+          action: () => h.tool('drawTable'),
         },
         {
           label: _('Place Point'),
           icon: 'placePoint',
-          id: 'placePoint', action: () => h.tool('placePoint'),
+          id: 'placePoint',
+          action: () => h.tool('placePoint'),
         },
         {
           label: 'Add Barcode',
           icon: 'placeBarcode',
-          id: 'placeBarcode', action: () => h.tool('placeBarcode'),
+          id: 'placeBarcode',
+          action: () => h.tool('placeBarcode'),
         },
         { sep: true },
         // `menubar_pcb_editor.cpp:317-326`: a "Draw Dimensions" submenu after a
@@ -644,27 +829,32 @@ export function buildPcbMenus(
               // (`pcb_actions.cpp:301`); the other four have none upstream
               // either, so none is invented for them here.
               shortcut: 'Ctrl+Shift+H',
-              id: 'drawOrthogonalDimension', action: () => h.tool('drawOrthogonalDimension'),
+              id: 'drawOrthogonalDimension',
+              action: () => h.tool('drawOrthogonalDimension'),
             },
             {
               label: _('Draw Aligned Dimensions'),
               icon: 'drawAlignedDimension',
-              id: 'drawAlignedDimension', action: () => h.tool('drawAlignedDimension'),
+              id: 'drawAlignedDimension',
+              action: () => h.tool('drawAlignedDimension'),
             },
             {
               label: _('Draw Center Dimensions'),
               icon: 'drawCenterDimension',
-              id: 'drawCenterDimension', action: () => h.tool('drawCenterDimension'),
+              id: 'drawCenterDimension',
+              action: () => h.tool('drawCenterDimension'),
             },
             {
               label: _('Draw Radial Dimensions'),
               icon: 'drawRadialDimension',
-              id: 'drawRadialDimension', action: () => h.tool('drawRadialDimension'),
+              id: 'drawRadialDimension',
+              action: () => h.tool('drawRadialDimension'),
             },
             {
               label: _('Draw Leaders'),
               icon: 'drawLeader',
-              id: 'drawLeader', action: () => h.tool('drawLeader'),
+              id: 'drawLeader',
+              action: () => h.tool('drawLeader'),
             },
           ],
         },
@@ -673,7 +863,8 @@ export function buildPcbMenus(
         // `pcb_actions.cpp`: neither action has an `.Icon()`.
         {
           label: 'Add Board Characteristics',
-          id: 'placeCharacteristics', action: () => h.tool('placeCharacteristics'),
+          id: 'placeCharacteristics',
+          action: () => h.tool('placeCharacteristics'),
         },
         { label: 'Add Stackup Table', id: 'placeStackup', action: () => h.tool('placeStackup') },
         { sep: true },
@@ -682,25 +873,41 @@ export function buildPcbMenus(
         {
           label: _('Drill/Place File Origin'),
           disabled: dis,
-          id: 'drillOrigin', action: () => h.tool('drillOrigin'),
+          id: 'drillOrigin',
+          action: () => h.tool('drillOrigin'),
         },
         {
           label: 'Reset Drill Origin',
           disabled: dis,
-          id: 'drillResetOrigin', action: () => h.action('drillResetOrigin'),
+          id: 'drillResetOrigin',
+          action: () => h.action('drillResetOrigin'),
         },
-        { label: _('Grid Origin'), disabled: dis, id: 'gridSetOrigin', action: () => h.tool('gridSetOrigin') },
+        {
+          label: _('Grid Origin'),
+          disabled: dis,
+          id: 'gridSetOrigin',
+          action: () => h.tool('gridSetOrigin'),
+        },
         {
           label: 'Reset Grid Origin',
           disabled: dis,
-          id: 'gridResetOrigin', action: () => h.action('gridResetOrigin'),
+          id: 'gridResetOrigin',
+          action: () => h.action('gridResetOrigin'),
         },
         { sep: true },
         {
           label: _('Auto-Place Footprints'),
           submenu: [
-            { label: _('Place Off-Board Footprints'), id: 'autoplaceOffboard', action: () => h.action('autoplaceOffboard') },
-            { label: _('Place Selected Footprints'), id: 'autoplaceSelected', action: () => h.action('autoplaceSelected') },
+            {
+              label: _('Place Off-Board Footprints'),
+              id: 'autoplaceOffboard',
+              action: () => h.action('autoplaceOffboard'),
+            },
+            {
+              label: _('Place Selected Footprints'),
+              id: 'autoplaceSelected',
+              action: () => h.action('autoplaceSelected'),
+            },
           ],
         },
       ],
@@ -710,7 +917,11 @@ export function buildPcbMenus(
       // `menubar_pcb_editor.cpp:352-368`. The labels are the FriendlyNames:
       // "Route Single Track", not "Single Track".
       items: [
-        { label: _('Set Layer Pair...'), id: 'selectLayerPair', action: () => h.action('selectLayerPair') },
+        {
+          label: _('Set Layer Pair...'),
+          id: 'selectLayerPair',
+          action: () => h.action('selectLayerPair'),
+        },
         { sep: true },
         // Live in the toolbar and greyed here, which is the state this whole
         // pass exists to end.
@@ -718,14 +929,16 @@ export function buildPcbMenus(
           label: _('Route Single Track'),
           icon: 'routeSingleTrack',
           shortcut: 'X',
-          id: 'routeSingleTrack', action: () => h.tool('routeSingleTrack'),
+          id: 'routeSingleTrack',
+          action: () => h.tool('routeSingleTrack'),
         },
         {
           label: _('Route Differential Pair'),
           icon: 'routeDiffPair',
           // `PCB_ACTIONS::routeDiffPair`, `.DefaultHotkey( '6' )` (pcb_actions.cpp:2563).
           shortcut: '6',
-          id: 'routeDiffPair', action: () => h.tool('routeDiffPair'),
+          id: 'routeDiffPair',
+          action: () => h.tool('routeDiffPair'),
         },
         { sep: true },
         { label: _('Tune Length of a Single Track'), disabled: dis },
@@ -734,7 +947,8 @@ export function buildPcbMenus(
         { sep: true },
         {
           label: _('Interactive Router Settings...'),
-          id: 'routerSettingsDialog', action: () => h.action('routerSettingsDialog'),
+          id: 'routerSettingsDialog',
+          action: () => h.action('routerSettingsDialog'),
         },
       ],
     },
@@ -744,16 +958,26 @@ export function buildPcbMenus(
       // ellipsis on the two resolution rows, and Board Statistics is "Show
       // Board Statistics".
       items: [
-        { label: _('Show Board Statistics'), id: 'boardStatistics', action: () => h.action('boardStatistics') },
+        {
+          label: _('Show Board Statistics'),
+          id: 'boardStatistics',
+          action: () => h.action('boardStatistics'),
+        },
         {
           label: _('Measure Tool'),
           icon: 'measureTool',
           shortcut: 'Ctrl+Shift+M',
-          id: 'measureTool', action: () => h.tool('measureTool'),
+          id: 'measureTool',
+          action: () => h.tool('measureTool'),
         },
         { sep: true },
         // `PCB_ACTIONS::runDRC` — the toolbar has opened this dialog all along.
-        { label: _('Design Rules Checker'), icon: 'runDRC', id: 'runDRC', action: () => h.action('runDRC') },
+        {
+          label: _('Design Rules Checker'),
+          icon: 'runDRC',
+          id: 'runDRC',
+          action: () => h.action('runDRC'),
+        },
         { label: _('Previous Marker'), disabled: dis },
         { label: _('Next Marker'), disabled: dis },
         { label: _('Exclude Marker'), disabled: dis },
@@ -761,12 +985,21 @@ export function buildPcbMenus(
         // PCB_ACTIONS::inspectClearance / inspectConstraints: no enable
         // condition upstream; with the wrong selection the tool picks, or
         // says why in the infobar.
-        { label: _('Clearance Resolution'), id: 'inspectClearance', action: () => h.action('inspectClearance') },
-        { label: _('Constraints Resolution'), id: 'inspectConstraints', action: () => h.action('inspectConstraints') },
+        {
+          label: _('Clearance Resolution'),
+          id: 'inspectClearance',
+          action: () => h.action('inspectClearance'),
+        },
+        {
+          label: _('Constraints Resolution'),
+          id: 'inspectConstraints',
+          action: () => h.action('inspectConstraints'),
+        },
         {
           label: _('Show Footprint Associations'),
           disabled: dis,
-          id: 'showFootprintAssociations', action: () => h.action('showFootprintAssociations'),
+          id: 'showFootprintAssociations',
+          action: () => h.action('showFootprintAssociations'),
         },
         { label: _('Compare Footprint with Library'), disabled: dis },
       ],
@@ -789,19 +1022,25 @@ export function buildPcbMenus(
         {
           label: _('Update PCB from Schematic...'),
           icon: 'updatePcbFromSchematic',
-          id: 'updatePcbFromSchematic', action: () => h.action('updatePcbFromSchematic'),
+          id: 'updatePcbFromSchematic',
+          action: () => h.action('updatePcbFromSchematic'),
           disabled: !st.hasSchematic,
           shortcut: 'F8',
         },
         {
           label: _('Switch to Schematic Editor'),
           icon: 'showEeschema',
-          id: 'showEeschema', action: () => h.action('showEeschema'),
+          id: 'showEeschema',
+          action: () => h.action('showEeschema'),
           disabled: !st.hasSchematic,
         },
         // `ACTIONS::showProjectManager`, added only when NOT standalone — which
         // is always, here. Leaving the board editor goes back to the project.
-        { label: _('Switch to Project Manager'), id: 'showProjectManager', action: () => h.action('showProjectManager') },
+        {
+          label: _('Switch to Project Manager'),
+          id: 'showProjectManager',
+          action: () => h.action('showProjectManager'),
+        },
         { label: _('Calculator Tools'), disabled: dis },
         { sep: true },
         { label: _('DRC Rule Editor'), disabled: dis },
@@ -809,33 +1048,53 @@ export function buildPcbMenus(
         {
           label: _('Footprint Editor'),
           icon: 'showFootprintEditor',
-          id: 'showFootprintEditor', action: () => h.action('showFootprintEditor'),
+          id: 'showFootprintEditor',
+          action: () => h.action('showFootprintEditor'),
           disabled: !st.hasFootprintEditor,
         },
         {
           label: _('Update Footprints from Library...'),
-          id: 'updateFootprints', action: () => h.action('updateFootprints'),
+          id: 'updateFootprints',
+          action: () => h.action('updateFootprints'),
         },
         {
           label: _('Migrate 3D Models...'),
           icon: 'migrate3DModels',
-          id: 'migrate3DModels', action: () => h.action('migrate3DModels'),
+          id: 'migrate3DModels',
+          action: () => h.action('migrate3DModels'),
         },
         { sep: true },
         {
           label: _('Zone Manager...'),
           icon: 'zonesManager',
-          id: 'zonesManager', action: () => h.action('zonesManager'),
+          id: 'zonesManager',
+          action: () => h.action('zonesManager'),
         },
         { sep: true },
-        { label: _('Cleanup Tracks & Vias...'), id: 'cleanupTracksAndVias', action: () => h.action('cleanupTracksAndVias') },
-        { label: _('Remove Unused Pads...'), id: 'removeUnusedPads', action: () => h.action('removeUnusedPads') },
-        { label: _('Cleanup Graphics...'), id: 'cleanupGraphics', action: () => h.action('cleanupGraphics') },
+        {
+          label: _('Cleanup Tracks & Vias...'),
+          id: 'cleanupTracksAndVias',
+          action: () => h.action('cleanupTracksAndVias'),
+        },
+        {
+          label: _('Remove Unused Pads...'),
+          id: 'removeUnusedPads',
+          action: () => h.action('removeUnusedPads'),
+        },
+        {
+          label: _('Cleanup Graphics...'),
+          id: 'cleanupGraphics',
+          action: () => h.action('cleanupGraphics'),
+        },
         { label: _('Repair Board'), disabled: dis },
         { sep: true },
         { label: _('Collect And Embed 3D Models'), disabled: dis },
         { sep: true },
-        { label: _('Geographical Reannotate...'), id: 'boardReannotate', action: () => h.action('boardReannotate') },
+        {
+          label: _('Geographical Reannotate...'),
+          id: 'boardReannotate',
+          action: () => h.action('boardReannotate'),
+        },
         { label: _('Update Schematic from PCB...'), disabled: dis },
         {
           label: _('Multi-Channel'),
@@ -843,12 +1102,14 @@ export function buildPcbMenus(
             {
               label: _('Generate Placement Rule Areas...'),
               icon: 'generatePlacementRuleAreas',
-              id: 'generatePlacementRuleAreas', action: () => h.action('generatePlacementRuleAreas'),
+              id: 'generatePlacementRuleAreas',
+              action: () => h.action('generatePlacementRuleAreas'),
             },
             {
               label: _('Repeat Layout...'),
               icon: 'repeatLayout',
-              id: 'repeatLayout', action: () => h.action('repeatLayout'),
+              id: 'repeatLayout',
+              action: () => h.action('repeatLayout'),
             },
           ],
         },
@@ -882,7 +1143,8 @@ export function buildPcbMenus(
         {
           label: _('Manage Footprint Libraries...'),
           icon: 'library_table',
-          id: 'showFootprintLibTable', action: () => h.action('showFootprintLibTable'),
+          id: 'showFootprintLibTable',
+          action: () => h.action('showFootprintLibTable'),
         },
         // `ACTIONS::showDesignBlockLibTable`, inside `m_EnablePcbDesignBlocks`. The
         // Design Blocks pane is built; PANEL_DESIGN_BLOCK_LIB_TABLE is not, so the
@@ -890,7 +1152,8 @@ export function buildPcbMenus(
         { label: _('Manage Design Block Libraries...'), icon: 'library_table', disabled: true },
         {
           label: _('Preferences...'),
-          id: 'openPreferences', action: () => h.action('openPreferences'),
+          id: 'openPreferences',
+          action: () => h.action('openPreferences'),
           shortcut: 'Ctrl+,',
         },
         { sep: true },

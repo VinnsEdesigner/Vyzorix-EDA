@@ -4,7 +4,7 @@
 /**
  * Signed out, you are in the app (#639): where a visitor with no account may
  * go, what AuthGate draws for them, and sign-up in a new tab.
- * AuthGate itself pulls in the Supabase client, so the rules it applies live
+ * AuthGate itself pulls in the auth client, so the rules it applies live
  * in auth/explore.ts and are tested here.
  */
 import { describe, expect, it } from 'vitest';

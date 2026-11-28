@@ -35,10 +35,14 @@ const resultText = (r: unknown): string => {
 
 beforeAll(async () => {
   // The engine, as its own process -- the MCP server does not start it.
-  engineProc = spawn('node', [join(REPO, 'server/engine/main.mjs'), '--port', String(ENGINE_PORT)], {
-    cwd: REPO,
-    stdio: 'ignore',
-  });
+  engineProc = spawn(
+    'node',
+    [join(REPO, 'server/engine/main.mjs'), '--port', String(ENGINE_PORT)],
+    {
+      cwd: REPO,
+      stdio: 'ignore',
+    },
+  );
   for (let i = 0; i < 80; i++) {
     try {
       await fetch(`http://127.0.0.1:${ENGINE_PORT}/`, { method: 'POST', body: '{}' });
@@ -99,7 +103,10 @@ describe('vyzorix-mcp handshake', () => {
 
   it('reads a region and returns item text', async () => {
     const text = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text },
+    });
 
     const r = await client.callTool({
       name: 'read_region',
@@ -128,7 +135,10 @@ describe('vyzorix-mcp handshake', () => {
 
   it('places a footprint by reference and reports a bad one honestly', async () => {
     const board = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text: board },
+    });
 
     const ok = JSON.parse(
       resultText(
@@ -162,7 +172,10 @@ describe('vyzorix-mcp handshake', () => {
 
   it('routes copper, and says why when it cannot', async () => {
     const board = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text: board },
+    });
 
     const r = await client.callTool({
       name: 'route',
@@ -181,7 +194,10 @@ describe('vyzorix-mcp handshake', () => {
 
   it('adds a zone and pours copper into it', async () => {
     const board = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text: board },
+    });
 
     const zone = await client.callTool({
       name: 'add_zone',
@@ -210,7 +226,12 @@ describe('vyzorix-mcp handshake', () => {
     const text = readFileSync(SCH, 'utf8');
 
     const opened = JSON.parse(
-      resultText(await client.callTool({ name: 'open_schematic', arguments: { fileName: 'ecc83-pp.kicad_sch', text } })),
+      resultText(
+        await client.callTool({
+          name: 'open_schematic',
+          arguments: { fileName: 'ecc83-pp.kicad_sch', text },
+        }),
+      ),
     );
     // A real hierarchy: two sheets, and the symbols the file actually has.
     expect(opened.summary.sheetCount).toBe(2);
@@ -232,9 +253,14 @@ describe('vyzorix-mcp handshake', () => {
 
   it('exports a fabrication set from a board', async () => {
     const board = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text: board },
+    });
 
-    const out = JSON.parse(resultText(await client.callTool({ name: 'export_board', arguments: {} })));
+    const out = JSON.parse(
+      resultText(await client.callTool({ name: 'export_board', arguments: {} })),
+    );
     expect(out.count).toBeGreaterThan(10);
 
     const names: string[] = out.files.map((f: { name: string }) => f.name);
@@ -250,6 +276,95 @@ describe('vyzorix-mcp handshake', () => {
     expect(decoded).toMatch(/^%|^G04|^M48/);
   }, 180_000);
 
+  it('exports the board as a STEP solid', async () => {
+    const board = readFileSync(BOARD, 'utf8');
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text: board },
+    });
+
+    const r = await client.callTool({ name: 'export_board', arguments: { step: true } });
+
+    // A large board's STEP can exceed the reply ceiling, which is a legitimate
+    // refusal and not a failure of the writer. Either outcome is checked below.
+    if (r.isError) {
+      expect(resultText(r)).toMatch(/too large/i);
+      return;
+    }
+
+    // The tool returns the fabrication set as well as the STEP file, so the
+    // assertion is on the STEP member rather than on the count: a caller that
+    // names one format still gets the board's other outputs alongside it.
+    const out = JSON.parse(resultText(r));
+    const file = out.files.find((f: { name: string }) => f.name.endsWith('.step'));
+    expect(file, 'no .step file in the reply').toBeDefined();
+
+    // The bytes must be a real STEP document, not a placeholder: an AP214 file
+    // opens with the ISO-10303-21 magic and describes at least one solid.
+    const step = Buffer.from(file.bytes, 'base64').toString('utf8');
+    expect(step.startsWith('ISO-10303-21;')).toBe(true);
+    expect(step).toContain('AUTOMOTIVE_DESIGN');
+    expect(step).toContain('MANIFOLD_SOLID_BREP');
+    expect(step.trimEnd().endsWith('END-ISO-10303-21;')).toBe(true);
+  }, 300_000);
+
+  it('exports the schematic as SVG, PDF, netlist and BOM', async () => {
+    const SCH = '/workspace/repos/kicad/demos/ecc83/ecc83-pp.kicad_sch';
+    await client.callTool({
+      name: 'open_schematic',
+      arguments: { fileName: 'ecc83-pp.kicad_sch', text: readFileSync(SCH, 'utf8') },
+    });
+
+    const r = await client.callTool({ name: 'export_schematic', arguments: {} });
+    expect(r.isError).toBeFalsy();
+
+    const body = resultText(r);
+    const { files } = JSON.parse(body.slice(body.indexOf('{'))) as {
+      files: { name: string; bytes: string }[];
+    };
+
+    const byExt = (ext: string) =>
+      files.filter((f) => f.name.endsWith(ext)).map((f) => Buffer.from(f.bytes, 'base64'));
+
+    // All four formats in one call, and each must be the real thing rather than
+    // an empty file with the right extension.
+    const svg = byExt('.svg');
+    const pdf = byExt('.pdf');
+    const net = byExt('.net');
+    const csv = byExt('.csv');
+
+    expect(svg.length).toBeGreaterThan(0);
+    expect(svg[0]!.toString('utf8')).toContain('<svg');
+
+    expect(pdf.length).toBe(1);
+    expect(pdf[0]!.toString('latin1').slice(0, 8)).toBe('%PDF-1.5');
+
+    expect(net.length).toBe(1);
+    expect(net[0]!.toString('utf8').startsWith('(export')).toBe(true);
+
+    expect(csv.length).toBe(1);
+    // The header is the CLI's, which is what makes the file openable by the
+    // scripts a fabricator already has.
+    expect(csv[0]!.toString('utf8').split('\n')[0]).toBe('"Refs","Value","Footprint","Qty","DNP"');
+  }, 180_000);
+
+  it('narrows the schematic export to the formats asked for', async () => {
+    const SCH = '/workspace/repos/kicad/demos/ecc83/ecc83-pp.kicad_sch';
+    await client.callTool({
+      name: 'open_schematic',
+      arguments: { fileName: 'ecc83-pp.kicad_sch', text: readFileSync(SCH, 'utf8') },
+    });
+
+    const r = await client.callTool({ name: 'export_schematic', arguments: { bom: true } });
+    const body = resultText(r);
+    const { files } = JSON.parse(body.slice(body.indexOf('{'))) as { files: { name: string }[] };
+
+    // Naming one format must not pay for the other three: a plot of a big
+    // schematic is the expensive one, and a caller asking for a BOM should not
+    // wait for it.
+    expect(files.map((f) => f.name)).toEqual(['ecc83-pp.csv']);
+  }, 180_000);
+
   it('edits a schematic, undoes and redoes it', async () => {
     const SCH = '/workspace/repos/kicad/demos/ecc83/ecc83-pp.kicad_sch';
     await client.callTool({
@@ -258,7 +373,10 @@ describe('vyzorix-mcp handshake', () => {
     });
 
     const edit = resultText(
-      await client.callTool({ name: 'edit_schematic', arguments: { zsch: 'note "mcp edit" @40,40' } }),
+      await client.callTool({
+        name: 'edit_schematic',
+        arguments: { zsch: 'note "mcp edit" @40,40' },
+      }),
     );
     expect(edit).toContain('applied 1');
 
@@ -267,11 +385,19 @@ describe('vyzorix-mcp handshake', () => {
 
     // Undo is document-level: it must actually remove the note, not just report
     // that it did.
-    expect(resultText(await client.callTool({ name: 'undo_schematic', arguments: {} }))).toContain('undone');
-    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).not.toContain('mcp edit');
+    expect(resultText(await client.callTool({ name: 'undo_schematic', arguments: {} }))).toContain(
+      'undone',
+    );
+    expect(
+      resultText(await client.callTool({ name: 'save_schematic', arguments: {} })),
+    ).not.toContain('mcp edit');
 
-    expect(resultText(await client.callTool({ name: 'redo_schematic', arguments: {} }))).toContain('redone');
-    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).toContain('mcp edit');
+    expect(resultText(await client.callTool({ name: 'redo_schematic', arguments: {} }))).toContain(
+      'redone',
+    );
+    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).toContain(
+      'mcp edit',
+    );
   }, 180_000);
 
   it('reports a bad zsch line without applying the rest', async () => {
@@ -289,12 +415,17 @@ describe('vyzorix-mcp handshake', () => {
     // A bad symbol is named, and the batch is refused rather than half-applied:
     // a partial schematic is worse than a refused edit.
     expect(body).toContain('Nope:Thing');
-    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).not.toContain('"good"');
+    expect(
+      resultText(await client.callTool({ name: 'save_schematic', arguments: {} })),
+    ).not.toContain('"good"');
   }, 180_000);
 
   it('refuses an export too large for one reply instead of dropping the connection', async () => {
     const board = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text: board },
+    });
 
     // A board's VRML is ~16 MB of base64, which closes a stdio MCP connection
     // outright. The tool must say so; a dead server reports nothing at all.
@@ -325,15 +456,22 @@ describe('vyzorix-mcp handshake', () => {
 
   it('lists and closes what it has open', async () => {
     const text = readFileSync(BOARD, 'utf8');
-    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text } });
+    await client.callTool({
+      name: 'open_document',
+      arguments: { fileName: 'cm5.kicad_pcb', text },
+    });
 
-    const listed = JSON.parse(resultText(await client.callTool({ name: 'list_documents', arguments: {} })));
+    const listed = JSON.parse(
+      resultText(await client.callTool({ name: 'list_documents', arguments: {} })),
+    );
     expect(listed.length).toBeGreaterThan(0);
 
     const closed = resultText(await client.callTool({ name: 'close_document', arguments: {} }));
     expect(closed).toContain('closed');
 
-    const after = JSON.parse(resultText(await client.callTool({ name: 'list_documents', arguments: {} })));
+    const after = JSON.parse(
+      resultText(await client.callTool({ name: 'list_documents', arguments: {} })),
+    );
     expect(after.length).toBe(listed.length - 1);
   }, 120_000);
 });

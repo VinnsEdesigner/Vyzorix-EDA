@@ -4,9 +4,9 @@
 # How Vyzorix EDA protects your designs
 
 > **Superseded in this fork.** This document describes the end-to-end
-> encryption of the upstream ZiroEDA cloud, which was built on Supabase. This
-> fork removed Supabase and has no account server, so there is no wrapped-key
-> table and nothing to encrypt to. Projects now live on your own machine: in
+> encryption of the upstream ZiroEDA cloud, which used a hosted account service. This
+> fork removed the hosted account system, so there is no wrapped-key table and
+> nothing to encrypt to. Projects now live on your own machine: in
 > the browser's IndexedDB, or in a local SQLite file owned by the daemon in
 > `daemon/`. The design below is kept for reference and would apply again if a
 > hosted account were reintroduced.

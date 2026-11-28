@@ -28,7 +28,7 @@ import { githubSpecFromId, isGithubId } from '../home/github_id.js';
  *
  * No DOM, and deliberately **no `import.meta.env`**: reaching for it is exactly
  * what makes a module unreachable from `qa`'s typecheck, which is the boundary
- * `cloud/supabaseBackend.ts` documents and works around. The base path is
+ * `cloud/sqliteHttpBackend.ts` documents and works around. The base path is
  * passed in by the caller, which is DOM-bound anyway. The shape is the one
  * `cloud/invites.ts` uses -- a pure parser plus a thin caller -- so the half
  * with decisions in it is testable.

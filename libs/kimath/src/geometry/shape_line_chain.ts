@@ -20,7 +20,7 @@ import { BOX2I_MINMAX } from '../math/box2_minmax.js';
 import { RotatePoint, TestSegmentHit } from '../trigo.js';
 import { CIRCLE } from './circle.js';
 import { type OPT_VECTOR2I, SEG } from './seg.js';
-import { type OutInt, SHAPE, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
+import { type OutInt, type SHAPE, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
 // the base class dispatches through these; see SHAPE_HOOKS
 import './shape_collisions.js';
 import './shape_nearest_points.js';
@@ -1754,10 +1754,8 @@ export class SHAPE_LINE_CHAIN extends SHAPE_LINE_CHAIN_BASE {
       if (this.IsSharedPt(i)) {
         if (i === aStartIndex) {
           logArcIdxRemoval(this.m_shapes[i]![1]); // Only remove the arc on the second index
-          continue;
         } else if (i === aEndIndex) {
           logArcIdxRemoval(this.m_shapes[i]![0]); // Only remove the arc on the first index
-          continue;
         }
       } else {
         runOnPair(this.m_shapes[i]!, logArcIdxRemoval);

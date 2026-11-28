@@ -69,11 +69,11 @@ export function tools(engine: Engine): ToolDef[] {
       description:
         'Open a KiCad PCB document from its text and start a session. Returns a session id and a summary ' +
         '(footprint, track and zone counts, net count, copper layers). Every other tool takes that id, or ' +
-        'defaults to the most recently opened document. Re-opening identical text reuses the engine\'s ' +
+        "defaults to the most recently opened document. Re-opening identical text reuses the engine's " +
         'cached session and costs no upload.',
       inputSchema: {
         fileName: z.string().describe('The file name, e.g. "board.kicad_pcb".'),
-        text: z.string().describe('The document\'s full text, as it is on disk.'),
+        text: z.string().describe("The document's full text, as it is on disk."),
         kind: z
           .enum(['pcb', 'schematic'])
           .optional()
@@ -86,21 +86,27 @@ export function tools(engine: Engine): ToolDef[] {
           kind === 'schematic' ? DocumentKind.SCHEMATIC : DocumentKind.PCB,
         );
         return text(
-          JSON.stringify({ session: doc.session, fileName: doc.fileName, summary: doc.summary }, null, 2),
+          JSON.stringify(
+            { session: doc.session, fileName: doc.fileName, summary: doc.summary },
+            null,
+            2,
+          ),
         );
       },
     },
     {
       name: 'list_documents',
       title: 'List open documents',
-      description: 'The documents this server currently has open, with their session ids. The current one is marked.',
+      description:
+        'The documents this server currently has open, with their session ids. The current one is marked.',
       inputSchema: {},
       handler: async () => text(JSON.stringify(engine.list(), null, 2)),
     },
     {
       name: 'close_document',
       title: 'Close a document',
-      description: 'Close a session and free the engine\'s copy of the board. Do this when finished.',
+      description:
+        "Close a session and free the engine's copy of the board. Do this when finished.",
       inputSchema: { session: sessionArg },
       handler: async ({ session }) => text(`closed ${await engine.close(session)}`),
     },
@@ -112,7 +118,7 @@ export function tools(engine: Engine): ToolDef[] {
       name: 'read_document',
       title: 'Read the whole document',
       description:
-        'The document as KiCad s-expression text, after the engine\'s normalisation. This is what a save ' +
+        "The document as KiCad s-expression text, after the engine's normalisation. This is what a save " +
         'would write. Large for a real board -- prefer read_region when you only need part of it.',
       inputSchema: { session: sessionArg },
       handler: async ({ session }) => {
@@ -125,9 +131,9 @@ export function tools(engine: Engine): ToolDef[] {
       name: 'read_skeleton',
       title: 'Read the board skeleton',
       description:
-        'The board\'s preamble with no items: layers and their names, the stackup, design settings, the net ' +
+        "The board's preamble with no items: layers and their names, the stackup, design settings, the net " +
         'table, the paper size. A few kilobytes, against megabytes for the whole board. Use it to learn the ' +
-        'board\'s structure cheaply.',
+        "board's structure cheaply.",
       inputSchema: { session: sessionArg },
       handler: async ({ session }) => {
         const doc = engine.resolve(session);
@@ -154,7 +160,9 @@ export function tools(engine: Engine): ToolDef[] {
         omitZoneFill: z
           .boolean()
           .optional()
-          .describe('Leave out zone fill polygons (default true). They are most of a board\'s bytes.'),
+          .describe(
+            "Leave out zone fill polygons (default true). They are most of a board's bytes.",
+          ),
       },
       handler: async ({ session, x, y, width, height, types, omitZoneFill }) => {
         const doc = engine.resolve(session);
@@ -193,7 +201,11 @@ export function tools(engine: Engine): ToolDef[] {
         const lines = r.lines.map(
           (l) => `net ${l.netCode}: (${l.start?.x},${l.start?.y}) -> (${l.end?.x},${l.end?.y})`,
         );
-        return text(lines.length ? `${lines.length} unconnected pair(s)\n${lines.join('\n')}` : 'fully routed');
+        return text(
+          lines.length
+            ? `${lines.length} unconnected pair(s)\n${lines.join('\n')}`
+            : 'fully routed',
+        );
       },
     },
 
@@ -237,13 +249,16 @@ export function tools(engine: Engine): ToolDef[] {
             },
           ],
         });
-        return text(JSON.stringify({ version: String(r.version), added: r.upserted.length }, null, 2));
+        return text(
+          JSON.stringify({ version: String(r.version), added: r.upserted.length }, null, 2),
+        );
       },
     },
     {
       name: 'add_via',
       title: 'Add a via',
-      description: 'Add a through via between two layers. Diameter and drill are internal units (nanometres).',
+      description:
+        'Add a through via between two layers. Diameter and drill are internal units (nanometres).',
       inputSchema: {
         session: sessionArg,
         x: z.number(),
@@ -276,7 +291,9 @@ export function tools(engine: Engine): ToolDef[] {
             },
           ],
         });
-        return text(JSON.stringify({ version: String(r.version), added: r.upserted.length }, null, 2));
+        return text(
+          JSON.stringify({ version: String(r.version), added: r.upserted.length }, null, 2),
+        );
       },
     },
     {
@@ -309,7 +326,13 @@ export function tools(engine: Engine): ToolDef[] {
             },
           ],
         });
-        return text(JSON.stringify({ version: String(r.version), moved: r.upserted.length, notices: r.notices }, null, 2));
+        return text(
+          JSON.stringify(
+            { version: String(r.version), moved: r.upserted.length, notices: r.notices },
+            null,
+            2,
+          ),
+        );
       },
     },
     {
@@ -325,16 +348,20 @@ export function tools(engine: Engine): ToolDef[] {
           session: doc.session,
           label: 'delete',
           baseVersion: 0n,
-          operations: [{ op: { case: 'delete', value: { items: a.ids.map((value) => ({ value })) } } }],
+          operations: [
+            { op: { case: 'delete', value: { items: a.ids.map((value) => ({ value })) } } },
+          ],
         });
-        return text(JSON.stringify({ version: String(r.version), removed: r.removed.length }, null, 2));
+        return text(
+          JSON.stringify({ version: String(r.version), removed: r.removed.length }, null, 2),
+        );
       },
     },
     {
       name: 'undo',
       title: 'Undo the last edit',
       description:
-        'Undo one edit on the engine\'s own undo stack. Each tool call is one undo step, so this reverses ' +
+        "Undo one edit on the engine's own undo stack. Each tool call is one undo step, so this reverses " +
         'the last add_track, add_via, move_items or delete_items.',
       inputSchema: { session: sessionArg },
       handler: async ({ session }) => {
@@ -398,7 +425,8 @@ export function tools(engine: Engine): ToolDef[] {
         if (r.diagnostics.length === 0) return text('DRC clean');
 
         const lines = r.diagnostics.map(
-          (d) => `[${d.severity}] ${d.message}${d.rule ? ` (${d.rule})` : ''} @(${d.position?.x},${d.position?.y})`,
+          (d) =>
+            `[${d.severity}] ${d.message}${d.rule ? ` (${d.rule})` : ''} @(${d.position?.x},${d.position?.y})`,
         );
         return text(`${r.diagnostics.length} violation(s)\n${lines.join('\n')}`);
       },
@@ -439,7 +467,9 @@ export function tools(engine: Engine): ToolDef[] {
             ...(p.side !== undefined ? { back: p.side === 'B' } : {}),
           })),
         });
-        return text(JSON.stringify({ applied: r.applied, errors: r.errors, notes: r.notes }, null, 2));
+        return text(
+          JSON.stringify({ applied: r.applied, errors: r.errors, notes: r.notes }, null, 2),
+        );
       },
     },
     {
@@ -538,19 +568,14 @@ export function tools(engine: Engine): ToolDef[] {
         'session id and how many sheets and items it found.',
       inputSchema: {
         fileName: z.string().describe('The root sheet\'s file name, e.g. "board.kicad_sch".'),
-        text: z.string().describe('The root sheet\'s full text.'),
+        text: z.string().describe("The root sheet's full text."),
         sheets: z
           .record(z.string(), z.string())
           .optional()
           .describe('Child sheets by file name. Omit for a flat schematic.'),
       },
       handler: async (a) => {
-        const doc = await engine.open(
-          a.fileName,
-          a.text,
-          DocumentKind.SCHEMATIC,
-          a.sheets ?? {},
-        );
+        const doc = await engine.open(a.fileName, a.text, DocumentKind.SCHEMATIC, a.sheets ?? {});
         return text(JSON.stringify({ session: doc.session, summary: doc.summary }, null, 2));
       },
     },
@@ -563,7 +588,9 @@ export function tools(engine: Engine): ToolDef[] {
       handler: async ({ session }) => {
         const doc = engine.resolve(session);
         const r = await engine.client.saveSchematic({ session: doc.session });
-        return text(`${(r.sheets ?? []).length} sheet(s): ${(r.sheets ?? []).join(', ')}\n\n${r.text}`);
+        return text(
+          `${(r.sheets ?? []).length} sheet(s): ${(r.sheets ?? []).join(', ')}\n\n${r.text}`,
+        );
       },
     },
     {
@@ -601,16 +628,44 @@ export function tools(engine: Engine): ToolDef[] {
       name: 'export_board',
       title: 'Export fabrication files',
       description:
-        'Produce the files a fabricator needs: copper and mask Gerbers, Excellon drill files, and the ' +
-        'pick-and-place position file. Returns every file with its name and base64 content. Name a format ' +
-        'to get only that one; name none to get all three. VRML is the 3D output that exists -- **STEP is ' +
-        'not available**, because this port has no STEP writer.',
+        'Produce the files a fabricator or a mechanical engineer needs: copper and mask Gerbers, Excellon ' +
+        'drill files, the pick-and-place position file, the board as VRML, and the board as a STEP solid. ' +
+        'Returns every file with its name and base64 content. Name a format to get only that one; name none ' +
+        'to get the fabrication set (Gerbers, drill, position). STEP is opt-in by name because it drives a ' +
+        'CAD kernel and takes seconds on a real board, where the others take milliseconds.',
       inputSchema: {
         session: sessionArg,
         gerbers: z.boolean().optional().describe('Copper, mask, silk, paste and outline Gerbers.'),
         drill: z.boolean().optional().describe('Excellon drill files.'),
         position: z.boolean().optional().describe('Pick-and-place, front and back.'),
-        vrml: z.boolean().optional().describe('The board as VRML. STEP is not available.'),
+        vrml: z.boolean().optional().describe('The board as VRML, for a 3D viewer.'),
+        step: z
+          .boolean()
+          .optional()
+          .describe(
+            'The board as a STEP AP214 solid: the format a mechanical engineer imports. Slower than ' +
+              'the others; ask for it explicitly.',
+          ),
+        step_fuse: z
+          .boolean()
+          .optional()
+          .describe(
+            'With step: fuse coplanar copper into one solid per layer. On by default, because a few ' +
+              'thousand separate islands make the file enormous and slow to write. Pass false to keep ' +
+              'each pad and track as its own solid.',
+          ),
+        step_board_only: z
+          .boolean()
+          .optional()
+          .describe('With step: leave out the substrate and export only the artwork.'),
+        step_copper: z
+          .boolean()
+          .optional()
+          .describe(
+            'With step: also model pads, tracks, vias and zones as copper solids. Off by default, as ' +
+              'in `kicad-cli pcb export step`: a mechanical fit check does not need them, and a dense ' +
+              'board then takes minutes rather than a second.',
+          ),
       },
       handler: async (a) => {
         const doc = engine.resolve(a.session);
@@ -620,6 +675,12 @@ export function tools(engine: Engine): ToolDef[] {
           drill: a.drill ?? false,
           position: a.position ?? false,
           vrml: a.vrml ?? false,
+          step: a.step ?? false,
+          stepFuse: a.step_fuse ?? true,
+          stepBoardOnly: a.step_board_only ?? false,
+          pads: a.step_copper ?? false,
+          tracksVias: a.step_copper ?? false,
+          zones: a.step_copper ?? false,
         });
 
         // A ceiling on what one reply may carry.
@@ -634,8 +695,8 @@ export function tools(engine: Engine): ToolDef[] {
           const biggest = r.files.reduce((m, f) => Math.max(m, f.bytes.length), 0);
           return fail(
             `the result is about ${(total / 1048576).toFixed(1)} MB, too large for one MCP reply ` +
-              `(largest file ${(biggest / 1048576).toFixed(1)} MB). Ask for a format at a time, or ` +
-              `omit vrml: a board's VRML is tens of megabytes.`,
+              `(largest file ${(biggest / 1048576).toFixed(1)} MB). Ask for a format at a time: a ` +
+              `board's VRML and STEP are both tens of megabytes on a large board.`,
           );
         }
 
@@ -649,6 +710,136 @@ export function tools(engine: Engine): ToolDef[] {
     },
 
     {
+      name: 'export_schematic',
+      title: 'Export schematic drawings and data',
+      description:
+        'Produce the outputs a schematic is consumed as: SVG and PDF plots of the drawing, the KiCad ' +
+        's-expression netlist, and the bill of materials as CSV. Returns every file with its name and ' +
+        'base64 content. Name one or more formats; name none to get all four. SVG is one file per sheet ' +
+        '(a hierarchy gets one per page), PDF is a single document with a page per sheet, and the ' +
+        'netlist and BOM each cover the whole hierarchy in one file.',
+      inputSchema: {
+        session: sessionArg,
+        svg: z.boolean().optional().describe('The drawing as SVG, one file per sheet.'),
+        pdf: z.boolean().optional().describe('The drawing as one PDF, a page per sheet.'),
+        netlist: z
+          .boolean()
+          .optional()
+          .describe(
+            'The KiCad s-expression netlist, the format "Update PCB from Schematic" reads.',
+          ),
+        bom: z
+          .boolean()
+          .optional()
+          .describe('The bill of materials as CSV, grouped across sheets.'),
+        color: z
+          .boolean()
+          .optional()
+          .describe('Plots in colour. Default true; false is black and white, as for a datasheet.'),
+        drawing_sheet: z
+          .boolean()
+          .optional()
+          .describe('Plot the page border and title block. Default true.'),
+        background: z
+          .boolean()
+          .optional()
+          .describe('Fill the page with the theme background. Default true.'),
+        page_size: z
+          .enum(['auto', 'A4', 'A'])
+          .optional()
+          .describe("Plot on the schematic's own page (default) or scaled onto A4 / A."),
+        bom_group_by: z
+          .array(z.string())
+          .optional()
+          .describe('BOM grouping fields. Default ["Value", "Footprint"].'),
+        bom_include_dnp: z
+          .boolean()
+          .optional()
+          .describe('Include Do Not Populate parts as flagged rows. Default false.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+
+        const wanted = {
+          svg: a.svg ?? false,
+          pdf: a.pdf ?? false,
+          netlist: a.netlist ?? false,
+          bom: a.bom ?? false,
+        };
+        const all = !wanted.svg && !wanted.pdf && !wanted.netlist && !wanted.bom;
+
+        const options = JSON.stringify({
+          color: a.color ?? true,
+          drawingSheet: a.drawing_sheet ?? true,
+          background: a.background ?? true,
+          pageSize: a.page_size ?? 'auto',
+          bomGroupBy: a.bom_group_by,
+          bomIncludeDnp: a.bom_include_dnp ?? false,
+        });
+
+        const kinds: [number, string][] = [
+          [6 /* SVG */, 'svg'],
+          [7 /* PDF */, 'pdf'],
+          [5 /* NETLIST */, 'netlist'],
+          [3 /* BOM */, 'bom'],
+        ];
+
+        const files: { name: string; bytes: string }[] = [];
+        const problems: string[] = [];
+
+        for (const [kind, name] of kinds) {
+          if (!all && !wanted[name as keyof typeof wanted]) continue;
+
+          const started = await engine.client.startExport({
+            session: doc.session,
+            kind,
+            optionsJson: options,
+          });
+
+          for (;;) {
+            const st = await engine.client.getExportStatus({ job: started.job });
+            if (st.state !== 1 /* RUNNING */) {
+              if (st.state === 3 || st.state === 4) {
+                problems.push(`${name}: ${st.error || 'export failed'}`);
+              }
+              break;
+            }
+            await new Promise((r) => setTimeout(r, 300));
+          }
+
+          if (problems.some((p) => p.startsWith(`${name}:`))) continue;
+
+          const r = await engine.client.getExportResult({ job: started.job });
+
+          for (const f of r.files) {
+            files.push({ name: f.name, bytes: Buffer.from(f.content).toString('base64') });
+          }
+        }
+
+        if (files.length === 0) {
+          return fail(problems.length ? problems.join('\n') : 'nothing to export');
+        }
+
+        // The same reply ceiling as `export_board`: an MCP host reads whole
+        // messages, and an oversized one closes the connection rather than
+        // reporting an error. A plotted A0 sheet can reach it.
+        const total = files.reduce((n, f) => n + f.bytes.length, 0);
+        if (total > 8 * 1024 * 1024) {
+          return fail(
+            `the result is about ${(total / 1048576).toFixed(1)} MB, too large for one MCP reply. ` +
+              'Ask for one format at a time.',
+          );
+        }
+
+        const lines = [
+          `${files.length} file(s)${problems.length ? `, ${problems.length} problem(s)` : ''}`,
+        ];
+        if (problems.length) lines.push(`problems:\n  ${problems.join('\n  ')}`);
+        lines.push(JSON.stringify({ files }, null, 2));
+        return text(lines.join('\n'));
+      },
+    },
+    {
       name: 'edit_schematic',
       title: 'Edit the schematic',
       description:
@@ -661,7 +852,7 @@ export function tools(engine: Engine): ToolDef[] {
         '  box "Power" @20,20 60,40\n' +
         '  del R1\n' +
         'One call is one undo step. A line that fails applies nothing and the errors name it. Symbols must ' +
-        'exist in the schematic\'s libraries; a missing one is reported by name.',
+        "exist in the schematic's libraries; a missing one is reported by name.",
       inputSchema: {
         session: sessionArg,
         zsch: z.string().describe('The batch, one line per operation. Newlines separate lines.'),
@@ -672,7 +863,9 @@ export function tools(engine: Engine): ToolDef[] {
         const lines = [`applied ${r.applied} line(s)`];
         if (r.errors.length) lines.push(`errors:\n  ${r.errors.join('\n  ')}`);
         if (r.hints.length) lines.push(`hints:\n  ${r.hints.join('\n  ')}`);
-        return r.applied > 0 || r.errors.length === 0 ? text(lines.join('\n')) : fail(lines.join('\n'));
+        return r.applied > 0 || r.errors.length === 0
+          ? text(lines.join('\n'))
+          : fail(lines.join('\n'));
       },
     },
     {

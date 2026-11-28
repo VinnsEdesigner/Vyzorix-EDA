@@ -14,7 +14,7 @@ import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { GROUP_CONTEXT_MENU, GROUP_TOOL, GroupMenuState } from '@vyzorix/common/tool/group_tool.js';
 import { SELECTION } from '@vyzorix/common/tool/selection.js';
 import { SELECTION_TOOL } from '@vyzorix/common/tool/selection_tool.js';
-import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
 import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';

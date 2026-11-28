@@ -11,7 +11,7 @@
 //
 // Needs a dev server whose demos resolve; the catalogue host stalls from here,
 // so serve them locally (see memory_infra.mjs) and run vite with
-//   VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= VITE_DEMOS_URL=http://localhost:4177/demos
+//   VITE_DEMOS_URL=http://localhost:4177/demos
 //
 //   PROF=$S/prof node --experimental-websocket qa/probes/pcb_hmr_probe.mjs \
 //       http://localhost:5199/demo/video designer/src/editors/pcb/toggles.ts

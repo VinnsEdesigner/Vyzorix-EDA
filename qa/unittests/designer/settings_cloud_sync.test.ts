@@ -658,7 +658,11 @@ describe('before the migration is applied', () => {
     await syncSettings(USER, { manager: a });
     await syncSettings(USER, { manager: a });
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(String(warn.mock.calls[0]?.[0])).toContain('user_settings.sql');
+    // The message must still say what happened and that nothing is lost; the
+    // old one also told you which migration file to run, which no longer exists.
+    const said = String(warn.mock.calls[0]?.[0]);
+    expect(said).toContain('not following your account');
+    expect(said).toContain('still persist in this browser');
   });
 
   it('reports an ordinary failure without claiming the table is missing', async () => {
@@ -1010,34 +1014,48 @@ describe('the app actually installs it', () => {
   });
 
   it('installs the transport at boot', () => {
-    expect(MAIN).toContain('setCloudBackend(supabaseBackend())');
+    // The daemon's HTTP backend, when one is configured; with no daemon the app
+    // stays local-first and nothing is installed, which the boot path handles.
+    expect(MAIN).toContain('setCloudBackend(sqliteHttpBackend(sqliteApi))');
   });
 });
 
-const SQL = readFileSync(
-  fileURLToPath(new URL('../../../designer/supabase/user_settings.sql', import.meta.url)),
+/**
+ * The `user_settings` table as the daemon actually creates it.
+ *
+ * This block used to read a hosted migration file, which went with the hosted
+ * database. The property worth pinning survives the move: the row is keyed by
+ * `(user_id, key)`, never by `key` alone. A globally unique key lets one user's
+ * upsert take its ON CONFLICT path against another user's row — the row-level
+ * security policies that used to refuse that are gone, so the composite key is
+ * now the *only* thing keeping two users' settings apart.
+ */
+const SCHEMA_SRC = readFileSync(
+  fileURLToPath(new URL('../../../designer/src/cloud/sqliteBackend.ts', import.meta.url)),
   'utf8',
 );
 
-describe('the migration Akshay has to run', () => {
-  it('keys a row by (user_id, key), as projects.sql keys by (user_id, id)', () => {
-    // A globally unique key lets one account's upsert take its ON CONFLICT
-    // UPDATE path against a row it does not own, which row-level security then
-    // refuses. projects.sql carries the same fix and the same note.
-    expect(SQL).toMatch(/primary key \(user_id, key\)/);
+/** The `user_settings` CREATE TABLE statement, whitespace-normalised. */
+function userSettingsTable(): string {
+  const start = SCHEMA_SRC.indexOf('CREATE TABLE IF NOT EXISTS user_settings');
+  expect(start).toBeGreaterThan(-1);
+  const end = SCHEMA_SRC.indexOf('`', start);
+  return SCHEMA_SRC.slice(start, end).replace(/\s+/g, ' ');
+}
+
+describe('the user_settings table the daemon creates', () => {
+  it("keys a row by (user_id, key), so one user cannot upsert over another's", () => {
+    expect(userSettingsTable()).toMatch(/PRIMARY KEY \(user_id, key\)/);
   });
 
-  it('turns row-level security on and scopes all four verbs to the owner', () => {
-    expect(SQL).toContain('alter table public.user_settings enable row level security');
-    for (const verb of ['select', 'insert', 'update', 'delete'])
-      expect(SQL, verb).toMatch(new RegExp(`for ${verb}\\b`));
-    // Three `using` and one `with check` would pass a bare count; every policy
-    // has to name the owner.
-    expect(SQL.match(/auth\.uid\(\) = user_id/g)?.length).toBeGreaterThanOrEqual(5);
+  it('makes every column NOT NULL, so a partial row cannot be written', () => {
+    for (const col of ['user_id TEXT NOT NULL', 'key TEXT NOT NULL', 'value TEXT NOT NULL'])
+      expect(userSettingsTable(), col).toContain(col);
   });
 
-  it('stamps updated_at on the server, not from the client', () => {
-    expect(SQL).toContain('new.updated_at := now()');
-    expect(SQL).toMatch(/before insert or update on public\.user_settings/);
+  it('carries a version column for compare-and-swap', () => {
+    // The push path reads the version back to detect a concurrent write; a
+    // settings row without one would silently last-write-wins.
+    expect(userSettingsTable()).toContain('version INTEGER NOT NULL DEFAULT 0');
   });
 });

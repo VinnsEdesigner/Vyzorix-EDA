@@ -186,7 +186,7 @@ describe('a share link followed through a sign-in', () => {
   it('survives the URL being taken apart, which is what actually happens', async () => {
     // This is the bug that shipped. Signing in destroys the query string --
     // `detectSessionInUrl` rewrites the address bar after reading the auth
-    // fragment, and Supabase serves the configured Site URL, which carries no
+    // fragment, and the auth handler serves a configured site URL, which carries no
     // query, whenever the `redirectTo` it was handed is not allow-listed. Both
     // were invisible to every test here, because every one of them started from
     // a URL that still had the link in it.
@@ -209,12 +209,12 @@ describe('a share link followed through a sign-in', () => {
     // mounted when `useRoute` canonicalises the address on the first render.
     // That replaceState writes an address with no query and no fragment, and
     // the token and the project key are gone before anything read them. The
-    // capture has to happen where `rememberProjectLink()` does: at the moment
-    // the Supabase client module is evaluated, before there is a React tree.
+    // capture has to happen before there is a React tree, at the earliest point
+    // the app touches the URL.
     const key = new Uint8Array(32).fill(7);
     window.history.replaceState(null, '', withKeyFragment(`${BASE}p/${UID}?join=${TOKEN}`, key));
     vi.resetModules();
-    await import('@vyzorix/designer/src/auth/supabaseClient.js');
+    await import('@vyzorix/designer/src/cloud/invites.js').then((m) => m.captureInviteFromUrl());
 
     // What the router then does, whatever the token did or did not survive.
     window.history.replaceState(null, '', `${BASE}p/${UID}`);

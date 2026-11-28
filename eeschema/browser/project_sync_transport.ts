@@ -5,8 +5,8 @@
  * KiCad is single-process. Adapted from KiOnline's ProjectSyncTransport,
  * which this port carries the same design intent: a transport-agnostic
  * interface so the editor code never depends on how peers actually talk to
- * each other (today: BroadcastChannel, same browser; tomorrow: a Supabase
- * Realtime channel, cross-device).
+ * each other (today: BroadcastChannel, same browser; tomorrow: a socket on the
+ * local daemon, cross-device).
  */
 
 import type { SchematicPatch } from './sch_diff.js';
@@ -109,8 +109,8 @@ export type ProjectSyncPayload =
 
 /**
  * One project-scoped live connection. Implementations: BroadcastChannelTransport
- * today (same-browser cross-tab); a Supabase Realtime-backed transport is the
- * natural next implementation for cross-device sync, behind this same interface.
+ * today (same-browser cross-tab); a daemon-socket transport is the natural next
+ * implementation for cross-device sync, behind this same interface.
  */
 export interface ProjectSyncTransport {
   readonly peerId: string;

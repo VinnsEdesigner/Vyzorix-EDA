@@ -4,10 +4,10 @@
 /**
  * The picture an identity provider gave us, if it gave us one.
  *
- * Supabase copies the provider's raw claims into `user_metadata`, so what is
+ * An identity provider's raw claims land in `user_metadata`, so what is
  * there depends entirely on how the person signed in. Google's OIDC claim is
- * `picture`; Supabase also normalises one to `avatar_url` for most providers,
- * and the two do not always both appear. Somebody who signed in with an emailed
+ * `picture`; `avatar_url` is the field most providers normalise it to, and the
+ * two do not always both appear. Somebody who signed in with an emailed
  * code has neither, which is not a failure -- it is the common case, and the
  * caller falls back to a monogram.
  *
@@ -18,7 +18,7 @@
  */
 
 /**
- * A usable photo URL from a Supabase user's metadata, or null.
+ * A usable photo URL from a user's provider metadata, or null.
  *
  * The scheme is checked rather than assumed. This value comes from an external
  * identity provider and goes straight into an `img src`, and "it is only an
@@ -28,8 +28,8 @@
 export function profilePhotoUrl(metadata: unknown): string | null {
   if (typeof metadata !== 'object' || metadata === null) return null;
   const meta = metadata as Record<string, unknown>;
-  // `avatar_url` first: it is the one Supabase normalises across providers, so
-  // preferring it means the same field works for a provider added later.
+  // `avatar_url` first: it is the field normalised across providers, so
+  // preferring it means the same key works for a provider added later.
   for (const key of ['avatar_url', 'picture']) {
     const raw = meta[key];
     if (typeof raw !== 'string' || raw === '') continue;

@@ -2161,7 +2161,7 @@ export function App(): JSX.Element {
   }
 
   return (
-    <ProjectSyncProvider projectName={projectName} projectUid={openUid} view={syncView}>
+    <ProjectSyncProvider projectName={projectName} view={syncView}>
       {manager}
       {view !== 'home' && <SaveIndicator />}
       {aiEnabled() && <AiDock />}

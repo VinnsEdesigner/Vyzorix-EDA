@@ -95,9 +95,7 @@ export class RENDER_WORKER_HOST {
    * trips were in flight, and the caller must stop -- starting a worker against
    * a board the window has moved on from is how two boards end up drawn.
    */
-  private async buildRegionInit(
-    aBoard: BOARD,
-  ): Promise<string | 'cancelled' | null> {
+  private async buildRegionInit(aBoard: BOARD): Promise<string | 'cancelled' | null> {
     const source = regionSource();
     if (!source) return null;
 
@@ -240,14 +238,16 @@ export class RENDER_WORKER_HOST {
 
     // A transport, as the DRC and fill jobs' board text; edits made while it is written reach
     // the worker as batches, which it holds until the board is in.
-    const boardText = regionInit ?? await FormatBoardAsync(
-      aBoard,
-      () => new Promise((r) => setTimeout(r, 0)),
-      () => session !== this.m_session,
-      undefined,
-      undefined,
-      CTL_FOR_BOARD | CTL_ENUMERATE_LAYERS,
-    );
+    const boardText =
+      regionInit ??
+      (await FormatBoardAsync(
+        aBoard,
+        () => new Promise((r) => setTimeout(r, 0)),
+        () => session !== this.m_session,
+        undefined,
+        undefined,
+        CTL_FOR_BOARD | CTL_ENUMERATE_LAYERS,
+      ));
 
     if (boardText === null || session !== this.m_session) return;
 

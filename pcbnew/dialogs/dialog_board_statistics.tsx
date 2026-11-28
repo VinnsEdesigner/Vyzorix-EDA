@@ -33,7 +33,7 @@ import {
   FormatBoardStatisticsReport,
 } from '../board_statistics_report.js';
 import type { BOARD } from '../board.js';
-import { DRILL_LINE_ITEM_COL_ID, DRILL_LINE_ITEM_COMPARE } from '../board_statistics.js';
+import { type DRILL_LINE_ITEM_COL_ID, DRILL_LINE_ITEM_COMPARE } from '../board_statistics.js';
 import { PAD_DRILL_SHAPE } from '../padstack.js';
 import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {

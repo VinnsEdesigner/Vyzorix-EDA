@@ -48,7 +48,7 @@ import {
   type PANEL_SYMBOL_CHOOSER_APP,
   type PanelSymbolChooserHandle,
 } from './widgets/panel_symbol_chooser.js';
-import { type PickedSymbol } from './picksymbol.js';
+import type { PickedSymbol } from './picksymbol.js';
 import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import { _ } from '@vyzorix/wx/translation.js';
 

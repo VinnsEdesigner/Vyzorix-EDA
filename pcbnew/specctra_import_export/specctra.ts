@@ -29,7 +29,7 @@ import { formatG } from '@vyzorix/common/plotters/fmt.js';
 import { FormatDouble2Str } from '@vyzorix/common/string_utils.js';
 import { GetBuildVersion } from '@vyzorix/common/build_version.js';
 import { DSNLEXER, T, type Tok } from '@vyzorix/common/dsnlexer.js';
-import { OUTPUTFORMATTER, STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { type OUTPUTFORMATTER, STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `DSN_T`: a keyword's text ('' is `T_NONE`). */

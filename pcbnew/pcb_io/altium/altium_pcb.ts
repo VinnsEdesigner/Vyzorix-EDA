@@ -82,7 +82,10 @@ import { BOARD_CONNECTED_ITEM } from '../../board_connected_item.js';
 import { LAYER_T } from '../../board_types.js';
 import { DEFAULT_BOARD_THICKNESS_MM } from '../../board_design_settings_defaults.js';
 import { FOOTPRINT, FP_3DMODEL } from '../../footprint.js';
-import { LENGTH_TUNING_MODE, PCB_TUNING_PATTERN } from '../../generators/pcb_tuning_pattern.js';
+import {
+  LENGTH_TUNING_MODE,
+  type PCB_TUNING_PATTERN,
+} from '../../generators/pcb_tuning_pattern.js';
 import { GENERATORS_MGR } from '../../generators_mgr.js';
 import { NETINFO_ITEM } from '../../netinfo_item.js';
 import { NETINFO_LIST } from '../../netinfo_list.js';
@@ -646,8 +649,6 @@ export class ALTIUM_PCB {
             wxFormat(_("'%s' was not fully parsed."), FormatPath(mappedFile)),
             RPT_SEVERITY_ERROR,
           );
-
-          continue;
         }
       }
     }

@@ -637,7 +637,6 @@ export class Delaunator {
         if (i > 0) {
           i--;
           a = this.m_edge_stack[i]!;
-          continue;
         } else {
           break;
         }

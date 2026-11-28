@@ -1003,15 +1003,11 @@ export class SPECCTRA_EXPORT_DB extends SPECCTRA_DB {
 
     // a space in a quoted token is NOT a terminator, true establishes this.
     pcb.m_parser!.space_in_quoted_tokens = true;
-
-    // ----- <unit_descriptor> & <resolution_descriptor> -----
-    {
-      // Tell freerouter to use "tenths of micrometers", which is 100 nm resolution.  Possibly
-      // more resolution is possible in freerouter, but it would need testing.
-      pcb.m_unit!.units = 'um';
-      pcb.m_resolution!.units = 'um';
-      pcb.m_resolution!.value = 10; // tenths of a um
-    }
+    // Tell freerouter to use "tenths of micrometers", which is 100 nm resolution.  Possibly
+    // more resolution is possible in freerouter, but it would need testing.
+    pcb.m_unit!.units = 'um';
+    pcb.m_resolution!.units = 'um';
+    pcb.m_resolution!.value = 10; // tenths of a um
 
     // ----- <boundary_descriptor> -----
     {
@@ -1090,38 +1086,34 @@ export class SPECCTRA_EXPORT_DB extends SPECCTRA_DB {
         } // end build zones by layer
       }
     }
+    for (const zone of aBoard.Zones()) {
+      if (!zone.GetIsRuleArea()) continue;
 
-    // ----- <zones flagged keepout areas become keepout> -----
-    {
-      for (const zone of aBoard.Zones()) {
-        if (!zone.GetIsRuleArea()) continue;
+      // Keepout areas have a type: place_keepout, via_keepout, wire_keepout,
+      // bend_keepout, elongate_keepout, keepout.
+      // Pcbnew knows only keepout, via_keepout and wire_keepout
+      const keepout_type = this.keepoutType(zone);
 
-        // Keepout areas have a type: place_keepout, via_keepout, wire_keepout,
-        // bend_keepout, elongate_keepout, keepout.
-        // Pcbnew knows only keepout, via_keepout and wire_keepout
-        const keepout_type = this.keepoutType(zone);
+      // Now, build keepout polygon on each copper layer where the zone
+      // keepout is living (keepout zones can live on many copper layers)
+      const layerset = zone.GetLayerSet().and(LSET.AllCuMask(aBoard.GetCopperLayerCount()));
 
-        // Now, build keepout polygon on each copper layer where the zone
-        // keepout is living (keepout zones can live on many copper layers)
-        const layerset = zone.GetLayerSet().and(LSET.AllCuMask(aBoard.GetCopperLayerCount()));
+      for (const layer of layerset.Seq()) {
+        const keepout = new KEEPOUT(structure, keepout_type);
+        structure.m_keepouts.push(keepout);
 
-        for (const layer of layerset.Seq()) {
-          const keepout = new KEEPOUT(structure, keepout_type);
-          structure.m_keepouts.push(keepout);
+        const mainPolygon = new PATH(keepout, 'polygon');
+        keepout.SetShape(mainPolygon);
 
-          const mainPolygon = new PATH(keepout, 'polygon');
-          keepout.SetShape(mainPolygon);
+        mainPolygon.layer_id = this.m_layerIds[this.m_kicadLayer2pcb.get(layer)!]!;
 
-          mainPolygon.layer_id = this.m_layerIds[this.m_kicadLayer2pcb.get(layer)!]!;
-
-          this.appendZoneContours(
-            zone.Outline(),
-            keepout,
-            mainPolygon,
-            (p) => p,
-            () => this.m_layerIds[this.m_kicadLayer2pcb.get(layer)!]!,
-          );
-        }
+        this.appendZoneContours(
+          zone.Outline(),
+          keepout,
+          mainPolygon,
+          (p) => p,
+          () => this.m_layerIds[this.m_kicadLayer2pcb.get(layer)!]!,
+        );
       }
     }
 
@@ -1324,35 +1316,31 @@ export class SPECCTRA_EXPORT_DB extends SPECCTRA_DB {
           path.AppendPoint(mapPt(track.GetEnd()));
       }
     }
+    // Export all vias, once per unique size and drill diameter combo.
+    for (const track of aBoard.Tracks() as PCB_TRACK[]) {
+      if (track.Type() !== KICAD_T.PCB_VIA_T) continue;
 
-    // ----- <export the existing real BOARD instantiated vias> -----
-    {
-      // Export all vias, once per unique size and drill diameter combo.
-      for (const track of aBoard.Tracks() as PCB_TRACK[]) {
-        if (track.Type() !== KICAD_T.PCB_VIA_T) continue;
+      const via = track as PCB_VIA;
+      const netcode = via.GetNetCode();
 
-        const via = track as PCB_VIA;
-        const netcode = via.GetNetCode();
+      if (netcode === 0) continue;
 
-        if (netcode === 0) continue;
+      const padstack = this.makeVia(via);
+      const registered = pcb.m_library!.LookupVia(padstack);
 
-        const padstack = this.makeVia(via);
-        const registered = pcb.m_library!.LookupVia(padstack);
+      // if the one looked up is not our padstack, then ours was a duplicate.
+      const dsnVia = new WIRE_VIA(pcb.m_wiring);
+      pcb.m_wiring!.wire_vias.push(dsnVia);
 
-        // if the one looked up is not our padstack, then ours was a duplicate.
-        const dsnVia = new WIRE_VIA(pcb.m_wiring);
-        pcb.m_wiring!.wire_vias.push(dsnVia);
+      dsnVia.m_padstack_id = registered.m_padstack_id;
+      dsnVia.m_vertexes.push(mapPt(via.GetPosition()));
 
-        dsnVia.m_padstack_id = registered.m_padstack_id;
-        dsnVia.m_vertexes.push(mapPt(via.GetPosition()));
+      const net = aBoard.FindNet(netcode);
+      dsnVia.m_net_id = net!.GetNetname();
 
-        const net = aBoard.FindNet(netcode);
-        dsnVia.m_net_id = net!.GetNetname();
-
-        if (via.IsLocked())
-          dsnVia.m_via_type = 'fix'; // vias with fix property are not returned in .ses files
-        else dsnVia.m_via_type = 'route'; // could be protect
-      }
+      if (via.IsLocked())
+        dsnVia.m_via_type = 'fix'; // vias with fix property are not returned in .ses files
+      else dsnVia.m_via_type = 'route'; // could be protect
     }
 
     // ----- <via_descriptor> -----

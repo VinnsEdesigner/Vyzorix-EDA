@@ -4,7 +4,7 @@
 // the drop. Says where the drop's time goes in the designer, which node
 // cannot reproduce (the React commit and the panel effects).
 //
-//   (cd designer && VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= pnpm exec vite build --outDir $S/dist-noauth)
+//   (cd designer && pnpm exec vite build --outDir $S/dist-noauth)
 //   node qa/probes/serve_spa.mjs $S/dist-noauth 4174 &
 //   node --experimental-websocket qa/probes/pcb_move_profile.mjs \
 //       "http://localhost:4174/demo/jetson-agx-thor-baseboard?perf=1" 173.17 93.32 out.cpuprofile

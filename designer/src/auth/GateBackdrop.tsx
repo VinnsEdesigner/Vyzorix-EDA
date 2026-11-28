@@ -46,7 +46,11 @@ const MENUS: Menu[] = [
 export function GateBackdrop(): JSX.Element {
   return (
     <div className="ze-app">
-      <MenuBar menus={MENUS} leftSlot={<HomeLink />} title={managerTitle(null, 'Vyzorix EDA', false)} />
+      <MenuBar
+        menus={MENUS}
+        leftSlot={<HomeLink />}
+        title={managerTitle(null, 'Vyzorix EDA', false)}
+      />
       <div className="ze-home-body">
         <div className="ze-mgrbar">
           {MGR_TOOLS.map((t, i) =>

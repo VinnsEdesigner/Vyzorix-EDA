@@ -14,7 +14,7 @@ import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import { pcbMmToIU as mmToIU } from '@vyzorix/common';
 import { kiidPathAsString } from '@vyzorix/common/kiid.js';
 import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
-import { Reporter, RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common';
+import { type Reporter, RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common';
 import {
   libraryLoader,
   runLiveUpdate,

@@ -25,9 +25,7 @@ const base = {
 
 describe('CommandPalette', () => {
   it('renders nothing when closed', () => {
-    const { container } = render(
-      <CommandPalette {...base} open={false} run={() => true} />,
-    );
+    const { container } = render(<CommandPalette {...base} open={false} run={() => true} />);
     expect(container.firstChild).toBeNull();
   });
 
@@ -77,9 +75,7 @@ describe('CommandPalette', () => {
 
 describe('CommandInventory', () => {
   it('groups the editor commands by their menu heading', () => {
-    render(
-      <CommandInventory {...base} run={() => true} onOpenPalette={() => {}} />,
-    );
+    render(<CommandInventory {...base} run={() => true} onOpenPalette={() => {}} />);
     expect(screen.getByText('PCB Editor')).toBeTruthy();
     // File is the first menu heading, and it holds rows.
     expect(screen.getAllByText(/^File/).length).toBeGreaterThan(0);
@@ -88,9 +84,7 @@ describe('CommandInventory', () => {
   it('runs a row when clicked', () => {
     const run = vi.fn(() => true);
     const onClose = vi.fn();
-    render(
-      <CommandInventory {...base} run={run} onClose={onClose} onOpenPalette={() => {}} />,
-    );
+    render(<CommandInventory {...base} run={run} onClose={onClose} onOpenPalette={() => {}} />);
     fireEvent.click(screen.getByText('Save a Copy...'));
     expect(run).toHaveBeenCalled();
     expect(onClose).toHaveBeenCalled();

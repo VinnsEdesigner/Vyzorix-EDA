@@ -2263,7 +2263,6 @@ export class PARSER {
 
         if (token === 'REUSE' || token === '.REUSE.') {
           iss.readString(); // instance
-          continue;
         }
       }
 
@@ -4030,8 +4029,6 @@ export class PARSER {
 
           braceDepth = savedDepth;
         }
-
-        continue;
       }
     }
 

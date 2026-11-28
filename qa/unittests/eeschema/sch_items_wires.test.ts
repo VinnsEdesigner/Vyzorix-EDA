@@ -15,11 +15,11 @@ import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
 import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { KICAD_T } from '@vyzorix/core/typeinfo.js';
-import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
 import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
 import {
-  DANGLING_END_ITEM,
+  type DANGLING_END_ITEM,
   DANGLING_END_ITEM_HELPER,
   SCH_ITEM,
 } from '@vyzorix/eeschema/sch_item.js';

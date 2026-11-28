@@ -548,7 +548,6 @@ export function itemsInRegion(
   return found;
 }
 
-
 /**
  * The s-expression text of one item, for a patch.
  *

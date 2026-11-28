@@ -671,35 +671,26 @@ export class PCB_IO_EAGLE extends PCB_IO {
     }
 
     this.m_xpath.push('eagle.drawing');
+    this.m_xpath.push('board');
 
-    {
-      this.m_xpath.push('board');
+    this.loadDesignRules(designrules);
 
-      this.loadDesignRules(designrules);
+    this.m_xpath.pop();
+    this.m_xpath.push('layers');
 
-      this.m_xpath.pop();
-    }
+    this.loadLayerDefs(layers);
+    this.mapEagleLayersToKicad();
 
-    {
-      this.m_xpath.push('layers');
+    this.m_xpath.pop();
+    this.m_xpath.push('board');
 
-      this.loadLayerDefs(layers);
-      this.mapEagleLayersToKicad();
+    this.loadPlain(plain);
+    this.loadClasses(classes);
+    this.loadSignals(signals);
+    this.loadLibraries(libs);
+    this.loadElements(elems);
 
-      this.m_xpath.pop();
-    }
-
-    {
-      this.m_xpath.push('board');
-
-      this.loadPlain(plain);
-      this.loadClasses(classes);
-      this.loadSignals(signals);
-      this.loadLibraries(libs);
-      this.loadElements(elems);
-
-      this.m_xpath.pop();
-    }
+    this.m_xpath.pop();
 
     this.m_xpath.pop(); // "eagle.drawing"
   }

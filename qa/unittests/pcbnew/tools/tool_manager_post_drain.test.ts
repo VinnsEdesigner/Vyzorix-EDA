@@ -10,7 +10,7 @@
  * (GLOBAL_EDIT_TOOL::ZonesManager's zoneFillAll) must not wait for a mouse move.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
 import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';

@@ -4,9 +4,9 @@
 # End-to-end encryption: design
 
 > **Superseded in this fork.** This document describes the end-to-end
-> encryption of the upstream ZiroEDA cloud, which was built on Supabase. This
-> fork removed Supabase and has no account server, so there is no wrapped-key
-> table and nothing to encrypt to. Projects now live on your own machine: in
+> encryption of the upstream ZiroEDA cloud, which used a hosted account service. This
+> fork removed the hosted account system, so there is no wrapped-key table and
+> nothing to encrypt to. Projects now live on your own machine: in
 > the browser's IndexedDB, or in a local SQLite file owned by the daemon in
 > `daemon/`. The design below is kept for reference and would apply again if a
 > hosted account were reintroduced.
@@ -83,7 +83,7 @@ so "does this hash exist" never answers a question about someone else's files.
 The reference design derives a key-encryption-key (KEK) from the user's password
 with Argon2id and wraps the master key with it. Signing in there uses SRP, so
 the password itself never leaves the device. We do the same derivation, but our
-auth server (Supabase Auth) has no SRP: it takes a password string and bcrypts
+auth server (the hosted service this fork used) has no SRP: it takes a password string and bcrypts
 it. Handing it the real password would put the one secret that unwraps every
 project on a server we promised cannot read anything.
 
@@ -92,7 +92,7 @@ project on a server we promised cannot read anything.
 - The client derives `passwordKey = Argon2id(password, salt, ops, mem)`. This is
   the KEK. It never leaves the device.
 - The client derives `loginSecret = HKDF-SHA256(passwordKey, "vyzorix-login-v1")`
-  and gives THAT to Supabase as the account's password. The reference design
+  and gives THAT to the server as the account's password. The reference design
   does the same thing for its SRP input (a `loginctx` subkey off the KEK). From
   the login secret the server can recover neither the password nor the KEK.
 - One Argon2id run per sign-in yields both: the login secret to sign in with,

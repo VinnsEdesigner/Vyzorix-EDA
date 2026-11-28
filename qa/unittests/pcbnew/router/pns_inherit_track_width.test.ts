@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
-import { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
+import type { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
 import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
 import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';

@@ -471,7 +471,6 @@ class GPCB_FPL_CACHE {
         if (paramCnt < 8 || paramCnt > 12) parseError(`Pin token contains ${paramCnt} parameters.`);
 
         elementPin(footprint, parameters, conv_unit);
-        continue;
       }
     }
 
@@ -1074,7 +1073,6 @@ export class PCB_IO_GEDA extends PCB_IO {
         if (paramCnt < 8 || paramCnt > 12) continue;
 
         elementPin(footprint, parameters, conv_unit);
-        continue;
       }
     }
 
@@ -1461,7 +1459,6 @@ export class PCB_IO_GEDA extends PCB_IO {
 
       if (eqNoCase(p0, 'NetList')) {
         this.parseNetList(reader);
-        continue;
       }
     }
 

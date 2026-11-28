@@ -119,7 +119,7 @@ const open = async (launcher, want) => {
     await send('Tracing.end');
     for (let i = 0; i < 100 && !profile.done; i++) await sleep(100);
     const byName = new Map();
-    let total = 0;
+    const total = 0;
     for (const ev of events) {
       if (ev.ph !== 'X' || !ev.dur) continue;
       byName.set(ev.name, (byName.get(ev.name) ?? 0) + ev.dur);

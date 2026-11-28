@@ -7,7 +7,7 @@
  * current node.
  */
 import { resolve } from 'node:path';
-import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { ACTIONS } from '@vyzorix/common/tool/actions.js';

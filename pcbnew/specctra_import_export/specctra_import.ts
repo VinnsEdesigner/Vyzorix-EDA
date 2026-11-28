@@ -25,16 +25,16 @@ import { PADSTACK as KI_PADSTACK } from '../padstack.js';
 import { PCB_ARC, PCB_TRACK, PCB_VIA } from '../pcb_track.js';
 import { UNDEFINED_DRILL_DIAMETER, VIATYPE } from '../pcb_track_types.js';
 import { SPECCTRA_EXPORT_DB, type SpecctraFrame } from './specctra_export.js';
-import {
+import type {
   CIRCLE,
   PADSTACK,
-  type PATH,
-  type POINT,
-  type QARC,
-  type SHAPE,
-  type UNIT_RES,
-  type WIRE,
-  type WIRE_VIA,
+  PATH,
+  POINT,
+  QARC,
+  SHAPE,
+  UNIT_RES,
+  WIRE,
+  WIRE_VIA,
 } from './specctra.js';
 import { _ } from '@vyzorix/wx/translation.js';
 import { wxFormat } from '@vyzorix/wx/wxstring.js';

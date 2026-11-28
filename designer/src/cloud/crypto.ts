@@ -335,12 +335,14 @@ export async function deriveKeyFromPassword(
  * What the auth server is given in place of the password.
  *
  * The reference design signs in with SRP, so the password never leaves the
- * device. Supabase Auth has no SRP: it takes a password string and bcrypts it.
- * So what it is given is not the password, and not the key that wraps the
- * master key either, but a second Argon2id output that shares nothing with the
- * first: a different salt, derived from the EMAIL, and libsodium's INTERACTIVE
- * limits. The server can bcrypt and compare it, and from it can recover
- * neither the password nor the KEK.
+ * device. A hosted auth service has no SRP: it takes a password string and
+ * bcrypts it. So what it is given is not the password, and not the key that
+ * wraps the master key either, but a second Argon2id output that shares nothing
+ * with the first: a different salt, derived from the EMAIL, and libsodium's
+ * INTERACTIVE limits. The server can bcrypt and compare it, and from it can
+ * recover neither the password nor the KEK. That property is why the account
+ * system can be swapped (it now is a local daemon) without touching key
+ * derivation.
  *
  * The salt is the email, hashed under a label, on purpose: a random per-account
  * salt would have to be fetched BEFORE signing in, which is an unauthenticated

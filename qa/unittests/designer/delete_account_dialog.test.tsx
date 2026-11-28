@@ -47,7 +47,9 @@ describe('DeleteAccountDialog', () => {
     );
     await fillReasonStep();
     const box = screen.getByRole('checkbox') as HTMLInputElement;
-    const del = screen.getByRole('button', { name: 'Delete Vyzorix EDA account' }) as HTMLButtonElement;
+    const del = screen.getByRole('button', {
+      name: 'Delete Vyzorix EDA account',
+    }) as HTMLButtonElement;
     expect(box.disabled).toBe(true);
     expect(del.disabled).toBe(true);
 

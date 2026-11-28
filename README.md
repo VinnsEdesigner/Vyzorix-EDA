@@ -23,15 +23,15 @@ a self-contained, self-hosted application:
   and adds a narrow-viewport CSS layer, so the project manager and editors are
   reachable at phone width. The editors still assume a pointer — this makes
   them reachable, not yet comfortable.
-- **SQLite instead of Supabase.** The hosted database is gone. Projects, blobs,
+- **SQLite instead of a hosted database.** The hosted database is gone. Projects, blobs,
   membership and settings live in a local SQLite file owned by a small
   daemon (`daemon/`), reached over loopback. The `CloudBackend` interface the
   app already used is unchanged, so the store, sync and membership logic did
   not have to be rewritten. The app still runs fully local-first with no
   daemon at all (projects in IndexedDB).
 - **No account system.** Sign-up, sign-in, password reset and the wrapped-key
-  table were Supabase Auth. With Supabase removed there is no hosted account;
-  `authConfig.ts` reports accounts as unavailable and the app uses its
+  table belonged to the hosted auth service. With it removed there is no hosted
+  account; `authConfig.ts` reports accounts as unavailable and the app uses its
   signed-out path, which it always supported.
 - **Rebranded.** Product name, package scope (`@vyzorix/*`), storage keys and
   the translation catalogue.
@@ -145,7 +145,7 @@ The full reasoning, with numbers, is in **[WHY-TYPESCRIPT.md](./WHY-TYPESCRIPT.m
 | 2D rendering | WebGL, with KiCad's own stroke and outline fonts |
 | 3D viewer | three.js |
 | WebAssembly | OpenCASCADE for STEP/IGES, zstd, Argon2id |
-| Auth, cloud, realtime | Supabase |
+| Auth, cloud, realtime | Local SQLite daemon (hosted service removed) |
 | Crash reporting | Sentry (opt-out, scrubbed) |
 | Build / monorepo | Vite + pnpm workspaces |
 | Tests | Vitest (1,500+ test files), mutation-tested |
@@ -208,7 +208,7 @@ database) and rejects every request without it. The token is what authorises —
 any page on any origin can reach a loopback port, so the address alone is not a
 security boundary.
 
-What the daemon reproduces from the Supabase schema, because callers depend on
+What the daemon reproduces from the schema it replaced, because callers depend on
 it: compare-and-swap on `version` (two devices cannot silently overwrite each
 other), server-stamped `updated_at`, per-write version bumps, and
 ownership-scoped reads. Tests: `qa/unittests/designer/sqlite_backend.test.ts`.
@@ -222,8 +222,9 @@ ownership-scoped reads. Tests: `qa/unittests/designer/sqlite_backend.test.ts`.
   project row that references it is written, so a failed push changes nothing.
 - **Compare-and-swap on the version.** Two devices cannot silently overwrite
   each other's work.
-- **One transport interface** (`designer/src/cloud/backend.ts`); only
-  `supabaseBackend.ts` touches Supabase, so the sync logic is fully testable.
+- **One transport interface** (`designer/src/cloud/backend.ts`); only a backend
+  module (`sqliteBackend.ts`, or `sqliteHttpBackend.ts` for the daemon) touches
+  storage, so the sync logic is fully testable.
 
 ### Crash reporting
 

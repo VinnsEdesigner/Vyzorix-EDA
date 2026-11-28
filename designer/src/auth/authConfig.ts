@@ -4,8 +4,8 @@
 /**
  * Whether accounts exist in this build.
  *
- * Supabase was the account system: sign-up, sign-in, password reset and the
- * wrapped-key table all lived in its auth service. It has been removed, and
+ * The account system used to be a hosted service: sign-up, sign-in, password
+ * reset and the wrapped-key table all lived there. It has been removed, and
  * what is left is a local-first application: projects live in IndexedDB
  * (`home/projectStore.ts`) or in the local SQLite daemon
  * (`cloud/sqliteBackend.ts`), and there is no hosted account to sign in to.
@@ -14,7 +14,7 @@
  * (`authEnabled`), kept so the ~20 call sites did not have to change shape.
  * It answers `false` permanently, which the app has always handled: every
  * `authEnabled` check in the codebase already had a signed-out path, because
- * running with no Supabase configured was a supported mode from the start
+ * running with no account configured was a supported mode from the start
  * ("when either is missing, the app runs fully offline with auth disabled").
  *
  * A future local account system (a passphrase sealing the SQLite file, say)

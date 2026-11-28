@@ -18,7 +18,7 @@ import { useRoute } from '../nav/useRoute.js';
 import { HOME, type AuthStep } from '../nav/route.js';
 
 /**
- * Sign-in wall. When Supabase auth is configured, an account is still OPTIONAL: a visitor with
+ * Sign-in wall. When an account system is configured, an account is still OPTIONAL: a visitor with
  * none is in the whole app - the project manager, the demos, the tools, and their own projects,
  * made and kept on this device (auth/explore.ts). The wall is only the sign-up / sign-in page the
  * visitor asked for, which opens full-page in a new tab (`goToAuth`); the manager's chrome is
@@ -44,7 +44,7 @@ import { HOME, type AuthStep } from '../nav/route.js';
  *    a Back target: pressing Back from the wall would land on the address it
  *    replaced, which bounces straight back to the wall.
  *
- * When auth is disabled (no Supabase env vars) the app runs fully offline and
+ * When auth is disabled (no account configured) the app runs fully offline and
  * this gate is a passthrough.
  */
 

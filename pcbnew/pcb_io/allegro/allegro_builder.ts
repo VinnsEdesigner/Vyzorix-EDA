@@ -95,9 +95,9 @@ import type {
   INPUT_LAYER_DESC,
   LAYER_MAPPING_HANDLER,
 } from '../common/plugin_common_layer_mapping.js';
-import { type BRD_DB, type VIEW_OBJS } from './convert/allegro_db.js';
+import type { BRD_DB, VIEW_OBJS } from './convert/allegro_db.js';
 import {
-  BLK_0x01_ARC,
+  type BLK_0x01_ARC,
   type BLK_0x03_FIELD,
   type BLK_0x04_NET_ASSIGNMENT,
   type BLK_0x05_TRACK,
@@ -2648,8 +2648,6 @@ export class BOARD_BUILDER {
           else if (i === PADSTACK_SLOTS.PASTEMASK_TOP_V17X) without(PCB_LAYER_ID.F_Paste);
           else if (i === PADSTACK_SLOTS.PASTEMASK_BOT_V17X) without(PCB_LAYER_ID.B_Paste);
         }
-
-        continue;
       }
 
       // All fixed slots are technical layers (solder mask, paste mask, film mask,

@@ -218,13 +218,13 @@ export function inviteUrlFor(token: string, key: Uint8Array | null, base?: strin
 /**
  * Write down the project the current URL names, so signing in cannot lose it.
  *
- * **Called before the Supabase client is constructed**, from `supabaseClient.ts`,
- * because the client is what destroys the evidence. `detectSessionInUrl` reads
- * the auth fragment and then rewrites the address bar, and Supabase itself
- * falls back to the project's configured Site URL -- which carries no query --
- * whenever the `redirectTo` it was handed is not in the allow-list. Either way
- * `?p=<uid>` is gone by the time a session exists, and the app is left showing
- * whatever project that account happened to have open last.
+ * **Called before anything consumes the URL**, because that consumer is what
+ * destroys the evidence: an auth redirect handler reads the fragment and then
+ * rewrites the address bar, and it may also fall back to a configured site URL
+ * that carries no query. Either way `?p=<uid>` is gone by the time a session
+ * exists, and the app is left showing whatever project that account happened to
+ * have open last. The account system is now local, but a shared link still
+ * arrives by URL, so the ordering still matters.
  *
  * This was the bug: sharing was tested by generating a link, and following one
  * only ever failed *after* a sign-in, which is the one path no test covered.

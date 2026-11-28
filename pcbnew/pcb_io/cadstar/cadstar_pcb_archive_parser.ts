@@ -1355,7 +1355,6 @@ export class SYMDEF_PCB extends SYMDEF {
       const cNodeName = cNode.GetName();
 
       if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (cNodeName === 'SYMHEIGHT') {
         this.SymHeight = GetXmlAttributeIDLong(cNode, 0);
       } else if (cNodeName === 'COMPCOPPER') {
@@ -1875,7 +1874,6 @@ export class CONNECTION_PCB extends CONNECTION {
       const cNodeName = cNode.GetName();
 
       if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (!this.Unrouted && !routeParsed && cNodeName === 'ROUTE') {
         this.Route.Parse(cNode, aContext);
         routeParsed = true;
@@ -1945,7 +1943,6 @@ export class NET_PCB {
         jpt.Parse(cNode, aContext);
         this.Junctions.insert(jpt.ID, jpt);
       } else if (this.parseSubNode(cNode, aContext)) {
-        continue;
       } else if (cNodeName === 'PIN') {
         const pin = new NET_PCB_PIN();
         pin.Parse(cNode, aContext);

@@ -102,16 +102,12 @@ export function loadSchematic(
   schematic.CreateDefaultScreens();
 
   const loader = new SCH_IO_KICAD_SEXPR('eeschema');
-  const rootSheet = loader.LoadSchematicFile(
-    aRootName,
-    schematic,
-    project.GetProjectPath(),
-    read,
-  );
+  const rootSheet = loader.LoadSchematicFile(aRootName, schematic, project.GetProjectPath(), read);
   if (!rootSheet) throw new Error(`${aRootName} parsed to no root sheet`);
 
   schematic.SetTopLevelSheets([rootSheet]);
-  if (rootSheet.GetName() === '') rootSheet.SetName(aRootName.replace(/^.*\//, '').replace(/\.kicad_sch$/, ''));
+  if (rootSheet.GetName() === '')
+    rootSheet.SetName(aRootName.replace(/^.*\//, '').replace(/\.kicad_sch$/, ''));
 
   const sheetList = schematic.BuildSheetListSortedByPageNumbers();
   const screens = new SCH_SCREENS(schematic.Root());

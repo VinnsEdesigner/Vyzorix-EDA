@@ -24,7 +24,7 @@ import type { VIEW_CONTROLS } from '../view/view_controls.js';
 import { VIEW_UPDATE_FLAGS } from '../view/view_item.js';
 import { toVECTOR2I, type Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { ACTIONS } from './actions.js';
-import { RESET_REASON } from './tool_base.js';
+import type { RESET_REASON } from './tool_base.js';
 import { BUT_LEFT, BUT_RIGHT, type TOOL_EVENT } from './tool_event.js';
 import { TOOL_INTERACTIVE } from './tool_interactive.js';
 import { SELECTION } from './selection.js';

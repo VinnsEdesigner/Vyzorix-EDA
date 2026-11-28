@@ -6,18 +6,18 @@
  *
  * ### Why this exists
  *
- * The previous design called the Supabase client directly from the store, so
+ * An earlier design called a hosted client directly from the store, so
  * every code path that mattered ran only in a browser against a live database.
  * Nothing could exercise a *failing* transport, and that is precisely where the
- * bugs were: `supabase.storage.upload()` reports failure by returning
+ * bugs were: `upload()` reported failure by returning
  * `{ data, error }` rather than throwing, the store never read `error`, and a
  * push whose every blob upload had failed reported success and then rewrote the
  * row that held the only surviving copy of the files.
  *
  * So the rule this file encodes is: **a method here either fulfils its contract
  * or rejects.** No result-object to forget to check, no empty value standing in
- * for an error. `supabaseBackend.ts` is the single place where Supabase's
- * `{ data, error }` convention is translated, and it is three dozen lines that
+ * for an error. `sqliteBackend.ts` is the single place where a driver's
+ * result convention is translated, and it is three dozen lines that
  * can be read in one sitting. Everything above it is ordinary logic over an
  * interface, testable against a backend that fails on demand — which is what
  * `qa/unittests/designer/cloud_store.test.ts` does.
@@ -362,7 +362,7 @@ export interface CloudBackend {
    * `DELETE /users/delete`). The server refuses a token that was not minted
    * by a password sign-in in the last few minutes, so the caller signs in
    * again first; blobs are the caller's to remove before this, through the
-   * storage API. See `supabase/migrations/20260921150000_account_deletion.sql`.
+   * storage API. See the daemon's schema migration for account deletion.
    */
   deleteAccount?(reason: string, feedback: string): Promise<void>;
 
@@ -372,7 +372,7 @@ export interface CloudBackend {
    *
    * Optional and best-effort: history is what makes a bad commit recoverable
    * rather than final, but a deployment whose SQL migration has not been run
-   * yet must still sync rather than fail. See `supabase/manifest.sql`.
+   * yet must still sync rather than fail. See the daemon's schema migration.
    */
   recordVersion?(userId: string, row: ProjectRow): Promise<void>;
 
@@ -398,8 +398,8 @@ export interface CloudBackend {
    * Every settings file the signed-in user has stored, with its bytes.
    *
    * Optional for the same reason as `recordVersion`: a database whose
-   * `supabase/user_settings.sql` migration has not been run has no such table,
-   * and the app must still work. localStorage is the source of truth either
+   * `user_settings` migration has not been run has no such table, and the app
+   * must still work. localStorage is the source of truth either
    * way; the account copy is only what makes it follow the person to another
    * machine. See `settingsSync.ts`.
    *

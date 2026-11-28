@@ -45,7 +45,7 @@ import {
   wxGetKeyState,
   wxGetMouseState,
   type wxKeyboardState,
-  wxKeyEvent,
+  type wxKeyEvent,
   type wxMouseEvent,
   wxMOD_ALT,
   wxMOD_CONTROL,

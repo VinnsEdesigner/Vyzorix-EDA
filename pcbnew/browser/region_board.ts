@@ -34,7 +34,7 @@
  * building.
  */
 
-import { BOARD } from '../board.js';
+import type { BOARD } from '../board.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 import type { BOARD_ITEM } from '../board_item.js';
 

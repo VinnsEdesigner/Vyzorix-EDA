@@ -14,7 +14,7 @@ import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
 import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
 import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
 import { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
-import { SCH_SCREEN, SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
+import { type SCH_SCREEN, SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
 import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 /** Whether \a aView still holds \a aItem: its own list of everything Add() put in it. */

@@ -37,7 +37,7 @@ import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
 import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
 import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { KIGEOM_GetSegsInDirection } from '@vyzorix/kimath/src/geometry/shape_utils.js';
-import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
 import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { INT_MAX } from '@vyzorix/kimath/src/math/util.js';
 import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';

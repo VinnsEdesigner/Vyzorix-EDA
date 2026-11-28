@@ -12,9 +12,10 @@ import { Readable } from 'node:stream';
 import { describe, expect, it } from 'vitest';
 
 type Handler = (req: unknown, res: FakeRes) => Promise<void>;
-interface Factory {
-  (options?: { fetch?: typeof fetch; env?: Record<string, string | undefined> }): Handler;
-}
+type Factory = (options?: {
+  fetch?: typeof fetch;
+  env?: Record<string, string | undefined>;
+}) => Handler;
 
 const load = async (name: string): Promise<Record<string, unknown>> =>
   import(/* @vite-ignore */ new URL(`../../../api/github/${name}.js`, import.meta.url).href);

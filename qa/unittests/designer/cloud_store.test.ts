@@ -5,7 +5,7 @@
  * The cloud commit protocol, exercised against a transport that fails.
  *
  * This file is the point of the redesign. The previous cloud store called the
- * Supabase client directly, so every path that mattered ran only in a browser
+ * hosted client directly, so every path that mattered ran only in a browser
  * against a live database and none of them were reachable from here. Three
  * defects lived in that blind spot until they had emptied eleven projects:
  *

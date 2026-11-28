@@ -141,7 +141,8 @@ export function routeBetween(
   const arrivedAt = (at: IuPoint) => {
     const pad = findPadAt(board, at);
     return (end: { x: number; y: number; layer: string }): boolean => {
-      if (pad) return pad.IsOnLayer(board.GetLayerID(end.layer)) && pad.HitTest({ x: end.x, y: end.y });
+      if (pad)
+        return pad.IsOnLayer(board.GetLayerID(end.layer)) && pad.HitTest({ x: end.x, y: end.y });
       return Math.hypot(end.x - at.x, end.y - at.y) < 1000;
     };
   };
@@ -227,7 +228,11 @@ export function addZone(s: Session, spec: ZoneSpec): EditOutcome {
   commit.Add(zone);
   commit.Push('Add zone');
 
-  return { applied: 1, errors: [], notes: [`zone on ${spec.layer} with ${spec.points.length} points`] };
+  return {
+    applied: 1,
+    errors: [],
+    notes: [`zone on ${spec.layer} with ${spec.points.length} points`],
+  };
 }
 
 /**

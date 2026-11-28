@@ -24,12 +24,12 @@ Vyzorix EDA is a fork of ZiroEDA Designer. The fork changes:
   gate is removed, and a narrow-viewport CSS layer lets the chrome shrink and
   wrap. The editors still assume a pointer: this makes them reachable at phone
   width, not yet comfortable.
-- **SQLite instead of Supabase.** The hosted database is gone. Projects, blobs,
+- **SQLite instead of a hosted database.** The hosted database is gone. Projects, blobs,
   membership, keys and settings can live in a local SQLite file served by
   `daemon/` over loopback with bearer-token auth. The `CloudBackend` interface
   is unchanged, so the store, sync and membership logic did not move. Without
   the daemon the app is local-first as before, in IndexedDB.
-- **No account system.** Supabase Auth is removed, so there is no sign-up,
+- **No account system.** The hosted auth service is removed, so there is no sign-up,
   sign-in, password reset or wrapped-key table. The app uses its signed-out
   path, which it always supported.
 - **Rebranded** to Vyzorix EDA, including the `@vyzorix/*` package scope.

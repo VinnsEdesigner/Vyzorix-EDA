@@ -222,7 +222,7 @@ describe('UpdateConflicts redraws only what changed', () => {
   function updatesWhile(aFrames: number[][]): { frames: string[][]; board: BOARD } {
     const board = twoBoxes();
     let calls: string[] = [];
-    vi.spyOn(VIEW.prototype, 'Update').mockImplementation(function (aItem) {
+    vi.spyOn(VIEW.prototype, 'Update').mockImplementation((aItem) => {
       if (aItem.IsBOARD_ITEM()) calls.push(label(aItem as unknown as BOARD_ITEM));
     });
     const d = drag(board, [1], new PCB_VIEW());

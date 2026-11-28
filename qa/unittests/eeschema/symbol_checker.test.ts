@@ -12,7 +12,7 @@ import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js
 import { schIUScale } from '@vyzorix/common/eda_units.js';
 import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
-import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import type { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
 import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
 import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
 import { CheckDuplicatePins, CheckLibSymbol } from '@vyzorix/eeschema/symbol_checker.js';

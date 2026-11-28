@@ -127,7 +127,7 @@ export interface GateState {
 
 /**
  * AuthGate's decision, kept apart from it so it can be tested: AuthGate itself
- * pulls in the Supabase client.
+ * pulls in an auth client.
  *
  * The wall stands for no session on a route that needs one - a signed-out
  * visitor is otherwise in - and for the two signed-in steps that remain: a new

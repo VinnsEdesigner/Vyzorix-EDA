@@ -44,7 +44,7 @@ import {
   desaturate,
   mix,
 } from '@vyzorix/common/gal/color4d.js';
-import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
 import { _HKI } from '@vyzorix/include/i18n_utility.js';
 import { _ } from '@vyzorix/wx/translation.js';

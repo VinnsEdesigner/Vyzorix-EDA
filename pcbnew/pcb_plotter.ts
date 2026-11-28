@@ -195,7 +195,7 @@ export class PCB_PLOTTER {
 
       if (aOutputPathIsSingle) {
         fullPath = aOutputPath;
-        fullName = aOutputPath.split(/[\/]/).pop() ?? aOutputPath;
+        fullName = aOutputPath.split(/[/]/).pop() ?? aOutputPath;
       } else {
         // Use Gerber Extensions based on layer number
         // (See http://en.wikipedia.org/wiki/Gerber_File)

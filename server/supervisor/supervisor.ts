@@ -31,8 +31,6 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { createWriteStream, mkdirSync, type WriteStream } from 'node:fs';
 import { dirname } from 'node:path';
 
-
-
 const DEFAULT_HEALTHY_AFTER_MS = 10_000;
 const MAX_BACKOFF_MS = 30_000;
 

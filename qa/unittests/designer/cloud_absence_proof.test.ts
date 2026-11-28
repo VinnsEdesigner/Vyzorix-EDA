@@ -5,7 +5,7 @@
  * "The store says absent" is not the same as "the store cannot see anything",
  * and this is where the difference is enforced.
  *
- * A Supabase Storage listing runs under row-level security: an unauthorised
+ * A hosted Storage listing ran under row-level security: an unauthorised
  * request returns *no rows and no error*. So a session that lapses mid-pass
  * makes every blob of every project read as missing, which the repair path took
  * as fact — it condemned a project whose 138 versions were all intact, and

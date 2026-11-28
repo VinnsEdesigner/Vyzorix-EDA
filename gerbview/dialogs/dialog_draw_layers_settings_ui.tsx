@@ -22,7 +22,7 @@ import { type JSX, useState } from 'react';
 import { DialogShim, StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
 import { unitLabel } from '@vyzorix/common/eda_units.js';
 import {
-  DIALOG_DRAW_LAYERS_SETTINGS,
+  type DIALOG_DRAW_LAYERS_SETTINGS,
   DRAW_LAYERS_SCOPE_CHOICES,
 } from './dialog_draw_layers_settings.js';
 import { _ } from '@vyzorix/wx/translation.js';

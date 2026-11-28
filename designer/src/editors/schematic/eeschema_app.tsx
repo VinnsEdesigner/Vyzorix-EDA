@@ -142,9 +142,15 @@ export function SchematicEditorMount(
   // two things only it knows -- that it is the schematic editor, and how to
   // dispatch an action id.
   const renderWayfinding = useCallback(
-    ({ editor, runAction, active }: { editor: 'sch'; runAction: (id: string) => boolean; active: boolean }) => (
-      <Wayfinding editor={editor} runAction={runAction} active={active} />
-    ),
+    ({
+      editor,
+      runAction,
+      active,
+    }: {
+      editor: 'sch';
+      runAction: (id: string) => boolean;
+      active: boolean;
+    }) => <Wayfinding editor={editor} runAction={runAction} active={active} />,
     [],
   );
 

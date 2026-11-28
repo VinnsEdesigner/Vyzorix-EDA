@@ -182,10 +182,7 @@ import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
 import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from './pcb_painter.js';
 import { PCB_VIEW } from './pcb_view.js';
 import type { PCBNEW_SETTINGS } from './pcbnew_settings.js';
-import {
-  RATSNEST_VIEW_ITEM,
-  type SUPPLIED_RATSNEST_LINE,
-} from './ratsnest/ratsnest_view_item.js';
+import { RATSNEST_VIEW_ITEM, type SUPPLIED_RATSNEST_LINE } from './ratsnest/ratsnest_view_item.js';
 import { _ } from '@vyzorix/wx/translation.js';
 
 const { LAYER_UI_START, LAYER_UI_END, LAYER_BITMAP_START, LAYER_BITMAP_END } = GAL_LAYER_ID;

@@ -2,20 +2,21 @@
 // Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * The `CloudBackend` implemented over a SQLite database instead of Supabase.
+ * The `CloudBackend` implemented over a SQLite database.
  *
  * ### Why this is the whole of the storage change
  *
  * `cloud/backend.ts` already separates "what the cloud store needs" from "how
- * Supabase spells it": `cloudStore.ts` is 1,148 lines of ordinary logic over
- * that interface, and `supabaseBackend.ts` is the only file that knows what a
- * PostgREST response looks like. This file is the second implementation of the
- * same interface, so replacing the hosted database does not touch the store.
+ * a particular database spells it": `cloudStore.ts` is 1,148 lines of ordinary
+ * logic over that interface, and a backend is the only file that knows what its
+ * driver's response looks like. This file is one implementation of that
+ * interface, so changing where the data lives does not touch the store.
  *
  * ### What it preserves
  *
- * The Supabase implementation leaned on the server for four things, and each
- * is reproduced here rather than dropped, because the callers depend on it:
+ * The implementation this replaced leaned on a hosted server for four things,
+ * and each is reproduced here rather than dropped, because the callers depend
+ * on it:
  *
  *  - **Compare-and-swap.** `commitProject` lands only when the row is still at
  *    `base`, and returns the new version, or null when another writer moved
@@ -171,7 +172,7 @@ const parseFiles = (raw: unknown): RowFile[] => {
 /**
  * A `CloudBackend` over SQLite.
  *
- * `userId` is the signed-in account. Unlike Supabase there is no session to
+ * `userId` is the signed-in account. There is no session cookie or token to
  * carry it: the daemon serves one user, and the browser build has no sign-in,
  * so the caller states it. `setUser` exists so a daemon serving more than one
  * local account can switch without rebuilding the object.
@@ -284,10 +285,9 @@ export class SqliteCloudBackend implements CloudBackend {
     const stamp = now();
 
     return this.db.transaction(async () => {
-      const existing = await this.db.all(
-        `SELECT version, user_id FROM projects WHERE uid = ?`,
-        [uid],
-      );
+      const existing = await this.db.all(`SELECT version, user_id FROM projects WHERE uid = ?`, [
+        uid,
+      ]);
 
       if (base === 0) {
         if (existing.length > 0) return null; // someone else created it first
@@ -377,10 +377,10 @@ export class SqliteCloudBackend implements CloudBackend {
   async deleteProject(id: string): Promise<void> {
     const u = this.requireUser();
     await this.db.transaction(async () => {
-      const rows = await this.db.all(
-        `SELECT uid FROM projects WHERE id = ? AND user_id = ?`,
-        [id, u.id],
-      );
+      const rows = await this.db.all(`SELECT uid FROM projects WHERE id = ? AND user_id = ?`, [
+        id,
+        u.id,
+      ]);
       for (const r of rows) {
         const uid = String(r.uid);
         await this.db.run(`DELETE FROM project_versions WHERE project_uid = ?`, [uid]);
@@ -478,10 +478,11 @@ export class SqliteCloudBackend implements CloudBackend {
   }
 
   async setMemberRole(uid: string, userId: string, role: 'viewer' | 'editor'): Promise<void> {
-    await this.db.run(
-      `UPDATE project_members SET role = ? WHERE project_uid = ? AND user_id = ?`,
-      [role, uid, userId],
-    );
+    await this.db.run(`UPDATE project_members SET role = ? WHERE project_uid = ? AND user_id = ?`, [
+      role,
+      uid,
+      userId,
+    ]);
   }
 
   async removeMember(uid: string, userId: string): Promise<void> {
@@ -550,10 +551,9 @@ export class SqliteCloudBackend implements CloudBackend {
   }
 
   async listObjects(prefix: string): Promise<string[]> {
-    const rows = await this.db.all(
-      `SELECT path FROM blobs WHERE path LIKE ? ESCAPE '\\'`,
-      [`${prefix.replace(/[%_\\]/g, (c) => `\\${c}`)}%`],
-    );
+    const rows = await this.db.all(`SELECT path FROM blobs WHERE path LIKE ? ESCAPE '\\'`, [
+      `${prefix.replace(/[%_\\]/g, (c) => `\\${c}`)}%`,
+    ]);
     return rows.map((r) => String(r.path));
   }
 

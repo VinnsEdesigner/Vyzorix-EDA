@@ -8,7 +8,7 @@
  * `UpdateClonedZones` can skip writing priorities that never moved.
  */
 import type { BOARD } from './board.js';
-import { ZONE } from './zone.js';
+import type { ZONE } from './zone.js';
 import { ZONE_SETTINGS } from './zone_settings.js';
 
 export class ZONE_SETTINGS_BAG {

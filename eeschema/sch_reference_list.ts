@@ -119,6 +119,31 @@ export function splitReference(ref: string): { prefix: string; num?: number } {
   return { prefix: ref.replace(/\?+$/, '') };
 }
 
+/**
+ * Natural reference compare: R2 before R10, C before R by prefix.
+ *
+ * Byte order would put R10 before R2, which is the wrong answer for a list of
+ * references in every place one is shown -- the BOM, CvPcb's association list,
+ * the Annotate dialog. Prefixes compare as text and the numeric tails as
+ * numbers.
+ *
+ * An unannotated reference (`R?`) sorts **after** its numbered siblings, because
+ * `?` is not a digit and is therefore part of the prefix, so it falls through to
+ * the text arm: `'R?' > 'R1'`. That is also what KiCad's `StrNumCmp` does with
+ * the same pair (`'1'` < `'?'` in code-point order), so it is pinned here rather
+ * than "fixed" -- an unannotated part belongs at the end of a list, where it is
+ * visible.
+ */
+export function compareRefs(a: string, b: string): number {
+  const m = /^([^\d]*)(\d*)/;
+  const [, ap = '', an = ''] = a.match(m) ?? [];
+  const [, bp = '', bn = ''] = b.match(m) ?? [];
+  if (ap !== bp) return ap < bp ? -1 : 1;
+  const ai = an === '' ? -1 : Number(an);
+  const bi = bn === '' ? -1 : Number(bn);
+  return ai - bi || (a < b ? -1 : a > b ? 1 : 0);
+}
+
 export const referenceOf = (s: SchSymbol): SchField | undefined =>
   s.fields.find((f) => f.key === 'Reference');
 

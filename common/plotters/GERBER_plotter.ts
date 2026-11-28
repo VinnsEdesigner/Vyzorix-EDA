@@ -31,7 +31,12 @@ import type { Color4d } from '../gal/color4d.js';
 import { GENERATOR_APPLICATION } from '../generator.js';
 import { GetBuildVersion } from '../build_version.js';
 import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_90, ANGLE_180, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import {
+  ANGLE_0,
+  ANGLE_90,
+  ANGLE_180,
+  type EDA_ANGLE,
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {

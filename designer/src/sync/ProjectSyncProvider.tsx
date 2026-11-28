@@ -40,22 +40,17 @@ export function useProjectSync(): ProjectSyncTransport | null {
  */
 export function ProjectSyncProvider({
   projectName,
-  projectUid,
   view,
   children,
 }: {
   /** Null or empty when no project is open; nothing connects. */
   projectName: string | null | undefined;
-  /** `projects.uid`, when the project has synced. Decides which transport the
-   *  factory hands back; see createProjectSyncTransport.ts. */
-  projectUid: string | null | undefined;
   /** Which editor the user is actually looking at right now. */
   view: EditorKind;
   children: ReactNode;
 }): React.JSX.Element {
   const { session } = useAuth();
   const displayName = session?.user.email ?? null;
-  const userId = session?.user.id ?? null;
 
   const [transport, setTransport] = useState<ProjectSyncTransport | null>(null);
   const live = useRef<ProjectSyncTransport | null>(null);
@@ -69,7 +64,7 @@ export function ProjectSyncProvider({
       setTransport(null);
       return undefined;
     }
-    const t = createProjectSyncTransport(projectName, { uid: projectUid, userId });
+    const t = createProjectSyncTransport(projectName);
     live.current = t;
     t.connect(viewRef.current, null, { displayName });
     setTransport(t);
@@ -78,7 +73,7 @@ export function ProjectSyncProvider({
       setTransport(null);
       t.disconnect();
     };
-  }, [projectName, projectUid, userId, displayName]);
+  }, [projectName, displayName]);
 
   // A switch between editors is a re-announcement, never a reconnect. The
   // sheet path is left to the schematic editor, which is the only thing that

@@ -18,7 +18,7 @@ import {
   TOOL_EVENT,
 } from '@vyzorix/common/tool/tool_event.js';
 import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
-import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
 import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
 import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { SYMBOL_EDITOR_PIN_TOOL } from '@vyzorix/eeschema/tools/symbol_editor_pin_tool.js';

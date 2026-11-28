@@ -14,7 +14,7 @@ export function FormatFloat(value: number): string {
 
   // note: many VRML implementations use float so we use the max.
   // precision here of 8 digits.
-  let result = formatG(value, 8);
+  const result = formatG(value, 8);
 
   // trim trailing 0 if appropriate
   if (!result.includes('.')) return result;

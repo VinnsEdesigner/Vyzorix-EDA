@@ -17,6 +17,7 @@ import {
   ANNOTATE_ORDER_T,
   SCH_REFERENCE,
   SCH_REFERENCE_LIST,
+  compareRefs,
 } from '@vyzorix/eeschema/sch_reference_list.js';
 import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
@@ -262,5 +263,52 @@ describe('SCH_REFERENCE_LIST::Shorthand', () => {
     });
     expect(SCH_REFERENCE_LIST.Shorthand(refs, ', ', ' - ')).toBe('R1, R2, R4 - R7, U1');
     expect(SCH_REFERENCE_LIST.Shorthand(refs, ', ', '')).toBe('R1, R2, R4, R5, R6, R7, U1');
+  });
+});
+
+/**
+ * `compareRefs`, the natural reference order.
+ *
+ * Moved here from the deleted `exporters/bom.ts`, where it was the only part of
+ * that file with a real consumer outside the BOM (CvPcb's association list).
+ * These are the cases that make it *natural* rather than lexicographic, and each
+ * one is a list a user would see in the wrong order otherwise.
+ */
+describe('compareRefs', () => {
+  const sorted = (refs: readonly string[]): string[] => [...refs].sort(compareRefs);
+
+  it('orders the numeric tail numerically, not as text', () => {
+    // Byte order gives R1, R10, R2 — the single most visible way to get this wrong.
+    expect(sorted(['R10', 'R2', 'R1'])).toEqual(['R1', 'R2', 'R10']);
+    expect(sorted(['C100', 'C9', 'C10'])).toEqual(['C9', 'C10', 'C100']);
+  });
+
+  it('orders by prefix, then by number', () => {
+    expect(sorted(['R2', 'C2', 'R1', 'C1'])).toEqual(['C1', 'C2', 'R1', 'R2']);
+    // A prefix that is a prefix of another still sorts as text: C before CA.
+    expect(sorted(['CA1', 'C1'])).toEqual(['C1', 'CA1']);
+  });
+
+  it('sorts an unannotated reference after its numbered siblings', () => {
+    // `?` is not a digit, so it lands in the prefix and the text arm decides:
+    // 'R?' > 'R1'. KiCad's StrNumCmp reaches the same order, and a part with no
+    // annotation belongs at the end of a list rather than buried in it.
+    expect(sorted(['R3', 'R?', 'R1'])).toEqual(['R1', 'R3', 'R?']);
+  });
+
+  it('is a total order that leaves distinct references distinguishable', () => {
+    const refs = ['R1', 'R1', 'R2', 'R10', 'C1', 'C10'];
+    const once = sorted(refs);
+    expect(once).toEqual(['C1', 'C10', 'R1', 'R1', 'R2', 'R10']);
+    // Sorting twice changes nothing: a comparator that is not transitive shows
+    // up as an order that depends on the input order.
+    expect(sorted(once)).toEqual(once);
+    expect(sorted([...once].reverse())).toEqual(once);
+  });
+
+  it('compares equal references as equal', () => {
+    expect(compareRefs('R1', 'R1')).toBe(0);
+    expect(compareRefs('R1', 'R2')).toBeLessThan(0);
+    expect(compareRefs('R2', 'R1')).toBeGreaterThan(0);
   });
 });

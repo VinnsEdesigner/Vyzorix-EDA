@@ -22,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import { PCB_IO_KICAD_SEXPR } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
@@ -60,7 +60,11 @@ function brokenBoardText(): string {
 }
 
 const openText = async (text: string): Promise<string> => {
-  const o = await post('OpenDocument', { kind: 'DOCUMENT_KIND_PCB', fileName: 'broken.kicad_pcb', text });
+  const o = await post('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'broken.kicad_pcb',
+    text,
+  });
   expect(o.status).toBe(200);
   return o.body.session as string;
 };
@@ -68,7 +72,10 @@ const openText = async (text: string): Promise<string> => {
 const ratsnest = (session: string, o: { x: number; y: number }, s: { x: number; y: number }) =>
   post('GetRatsnest', {
     session,
-    region: { origin: { x: String(o.x), y: String(o.y) }, size: { x: String(s.x), y: String(s.y) } },
+    region: {
+      origin: { x: String(o.x), y: String(o.y) },
+      size: { x: String(s.x), y: String(s.y) },
+    },
   });
 
 const WHOLE = { x: -1e9, y: -1e9 };
@@ -98,7 +105,11 @@ describe('server ratsnest', () => {
     const r = await ratsnest(session, WHOLE, WHOLE_SIZE);
 
     expect(r.status).toBe(200);
-    const lines = (r.body.lines ?? []) as { start?: { x?: string }; end?: { x?: string }; netCode?: number }[];
+    const lines = (r.body.lines ?? []) as {
+      start?: { x?: string };
+      end?: { x?: string };
+      netCode?: number;
+    }[];
 
     // The whole point: lines exist. A server that returned nothing would be
     // indistinguishable from "this board is fine" without this assertion.

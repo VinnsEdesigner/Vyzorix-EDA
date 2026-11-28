@@ -15,11 +15,11 @@
  * reported — for one that can.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import {
-  type CollisionNode,
-  type KeepoutResult,
-  type PnsConstraint,
-  type PnsRuleResolver,
+import type {
+  CollisionNode,
+  KeepoutResult,
+  PnsConstraint,
+  PnsRuleResolver,
 } from '@vyzorix/pcbnew/router/pns_node.js';
 import { setRouterIface, type NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
 import {

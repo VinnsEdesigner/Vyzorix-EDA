@@ -18,7 +18,7 @@
  * `MeanderSettings` (pns_meander.ts), which is `PNS::MEANDER_SETTINGS`.
  */
 
-import { type EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
 import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
 import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import { GAL_LAYER_ID, PCB_LAYER_ID, F_Cu } from '@vyzorix/common/layer_id.js';

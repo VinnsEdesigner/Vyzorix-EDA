@@ -549,7 +549,7 @@ describe('the sheets saved while Templates was a store of its own', () => {
 describe('a user-data folder is a row the cloud will accept', () => {
   /**
    * `projects.id` is a `uuid` column and the primary key is `(user_id, id)`
-   * (`supabaseBackend.putProject`). The first version of this used readable ids
+   * (`sqliteBackend.putProject`). The first version of this used readable ids
    * — `userdir:footprints` — which reach Postgres unchanged on the first push
    * and come back `invalid input syntax for type uuid`. That aborts the run, so
    * four unrelated projects stopped syncing because of a folder.

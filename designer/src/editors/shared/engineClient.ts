@@ -30,7 +30,7 @@
 import { createClient, type Client } from '@connectrpc/connect';
 import { createConnectTransport } from '@connectrpc/connect-web';
 import {
-  DocumentKind,
+  type DocumentKind,
   EngineService,
   type DocumentSummary,
   type DrcResult,
@@ -88,7 +88,11 @@ export interface RemoteDocument {
   session: string;
   summary: DocumentSummary;
   /** Apply a batch of edits as one undo step. */
-  applyEdits(operations: EditOperation[], label: string, baseVersion: bigint): Promise<{
+  applyEdits(
+    operations: EditOperation[],
+    label: string,
+    baseVersion: bigint,
+  ): Promise<{
     version: bigint;
     upserted: { id?: { value: string }; text: string; type: string }[];
     removed: { value: string }[];
@@ -126,7 +130,10 @@ export interface RemoteDocument {
    * pads share a net and which are still unconnected. A client holding one
    * viewport could not derive it.
    */
-  ratsnest(origin: { x: bigint; y: bigint }, size: { x: bigint; y: bigint }): Promise<{
+  ratsnest(
+    origin: { x: bigint; y: bigint },
+    size: { x: bigint; y: bigint },
+  ): Promise<{
     lines: { start: { x: bigint; y: bigint }; end: { x: bigint; y: bigint }; netCode: number }[];
     rebuilt: boolean;
   }>;
@@ -153,14 +160,16 @@ export async function openRemote(
   // Two round trips on a cold open is the price of never sending 3.2 MB that
   // the server already has. On the same machine that is microseconds; across a
   // network it is one RTT, against seconds of upload.
-  let opened = await c.openDocument({
-    kind,
-    fileName,
-    text: '',
-    projectText: projectText ?? '',
-    rulesText: rulesText ?? '',
-    contentHash: hash,
-  }).catch(() => null); // a miss is `not_found`: send the bytes instead
+  let opened = await c
+    .openDocument({
+      kind,
+      fileName,
+      text: '',
+      projectText: projectText ?? '',
+      rulesText: rulesText ?? '',
+      contentHash: hash,
+    })
+    .catch(() => null); // a miss is `not_found`: send the bytes instead
 
   if (!opened?.reused) {
     opened = await c.openDocument({

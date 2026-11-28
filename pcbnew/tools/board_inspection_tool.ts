@@ -16,8 +16,8 @@
  */
 import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import { type EDA_DRAW_FRAME_LIKE, type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
-import {
-  type DIALOG_BOOK_REPORTER,
+import type {
+  DIALOG_BOOK_REPORTER,
   WX_HTML_REPORT_BOX_REPORTER,
 } from '@vyzorix/common/dialogs/dialog_book_reporter.js';
 import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
@@ -2036,11 +2036,9 @@ export class BOARD_INSPECTION_TOOL extends PCB_TOOL_BASE {
     const item = aEvent.Parameter<BOARD_ITEM | null>();
 
     this.m_frame!.m_ProbingSchToPcb = true; // recursion guard
-    {
-      this.m_toolMgr!.RunAction(ACTIONS.selectionClear);
+    this.m_toolMgr!.RunAction(ACTIONS.selectionClear);
 
-      if (item) this.m_toolMgr!.RunAction<EDA_ITEM>(ACTIONS.selectItem, item);
-    }
+    if (item) this.m_toolMgr!.RunAction<EDA_ITEM>(ACTIONS.selectItem, item);
     this.m_frame!.m_ProbingSchToPcb = false;
 
     let request3DviewRedraw = this.m_frame!.GetPcbNewSettings().m_Display.m_Live3DRefresh;
@@ -2146,7 +2144,6 @@ export class BOARD_INSPECTION_TOOL extends PCB_TOOL_BASE {
           (highContrast && !itemLayers.Contains(contrastLayer))
         ) {
           collector.Remove(i);
-          continue;
         }
       }
 

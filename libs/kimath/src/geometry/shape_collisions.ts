@@ -28,18 +28,18 @@ import {
 } from './seg.js';
 import {
   type OutInt,
-  SHAPE,
+  type SHAPE,
   SHAPE_HOOKS,
-  SHAPE_LINE_CHAIN_BASE,
+  type SHAPE_LINE_CHAIN_BASE,
   SHAPE_TYPE,
   SHAPE_TYPE_asString,
 } from './shape.js';
-import { SHAPE_ARC } from './shape_arc.js';
+import type { SHAPE_ARC } from './shape_arc.js';
 import { SHAPE_CIRCLE } from './shape_circle.js';
-import { SHAPE_COMPOUND } from './shape_compound.js';
+import type { SHAPE_COMPOUND } from './shape_compound.js';
 import { SHAPE_LINE_CHAIN } from './shape_line_chain.js';
-import { SHAPE_POLY_SET } from './shape_poly_set.js';
-import { SHAPE_RECT } from './shape_rect.js';
+import type { SHAPE_POLY_SET } from './shape_poly_set.js';
+import type { SHAPE_RECT } from './shape_rect.js';
 import { SHAPE_SEGMENT } from './shape_segment.js';
 
 const setPt = (dst: VECTOR2I, x: number, y: number): void => {

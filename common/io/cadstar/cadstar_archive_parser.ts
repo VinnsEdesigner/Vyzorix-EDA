@@ -1756,7 +1756,6 @@ export class TEXT_LOCATION extends ATTRIBUTE_LOCATION {
       const cNodeName = cNode.GetName();
 
       if (this.ParseSubNode(cNode, aContext)) {
-        continue;
       } else if (!attributeIDisSet && cNodeName === 'ATTRREF') {
         this.AttributeID = GetXmlAttributeIDString(cNode, 0);
         attributeIDisSet = true;

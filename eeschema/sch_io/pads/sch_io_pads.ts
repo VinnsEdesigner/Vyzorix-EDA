@@ -940,7 +940,6 @@ export class SCH_IO_PADS extends SCH_IO {
 
           symbol.ClearFlags();
           ctx.screen.Append(symbol);
-          continue;
         }
 
         // Non-power signal OPCs don't create labels here.  CreateNetLabels

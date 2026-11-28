@@ -1636,7 +1636,6 @@ export class PADS_SCH_PARSER {
             }
 
             pt.gates.push(gate);
-            continue;
           } else if (keyword.length >= 3 && keyword[0] === 'G' && keyword[1] === ':') {
             // V5.2 gate format: G:decal1[:decal2:...] swap_flag num_pins
             // Pin lines use dot-separated fields with multiple pins per line.
@@ -1704,7 +1703,6 @@ export class PADS_SCH_PARSER {
             }
 
             pt.gates.push(gate);
-            continue;
           } else if (keyword === 'CONN') {
             pt.is_connector = true;
             const gate = new GATE_DEF();
@@ -1731,7 +1729,6 @@ export class PADS_SCH_PARSER {
             }
 
             pt.gates.push(gate);
-            continue;
           } else if (keyword === 'SIGPIN') {
             const sp: SIGPIN = { pin_number: '', net_name: '' };
             const token = giss.readString();
@@ -1751,12 +1748,10 @@ export class PADS_SCH_PARSER {
 
             pt.sigpins.push(sp);
             i++;
-            continue;
           } else {
             // Swap group line or unknown, store and continue
             pt.swap_lines.push(gline);
             i++;
-            continue;
           }
         }
       }

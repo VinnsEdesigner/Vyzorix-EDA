@@ -17,7 +17,7 @@ export interface GithubSpec {
 
 /** GitHub's own rules for the two names, close enough to refuse nonsense. */
 const NAME = /^[A-Za-z0-9_.-]{1,100}$/;
-const REF = /^[A-Za-z0-9_.\-]{1,250}$/;
+const REF = /^[A-Za-z0-9_.-]{1,250}$/;
 
 /**
  * The app's id for a GitHub project: the address path, without the leading slash. An address,

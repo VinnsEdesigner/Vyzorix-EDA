@@ -15,7 +15,7 @@ import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useReducer } from 'react';
 import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import {
-  DIALOG_INSPECTOR,
+  type DIALOG_INSPECTOR,
   DS_INSPECTOR_BITMAP_SIZE,
   DS_INSPECTOR_COLUMNS,
   DS_INSPECTOR_ICON_OFFSET,

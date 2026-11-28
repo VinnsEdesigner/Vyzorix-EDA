@@ -11,7 +11,7 @@ import { type JSX, useEffect, useState } from 'react';
 import { unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
-  FIELD_T,
+  type FIELD_T,
   GetCanonicalFieldName,
   GetDefaultFieldName,
   MANDATORY_FIELDS,

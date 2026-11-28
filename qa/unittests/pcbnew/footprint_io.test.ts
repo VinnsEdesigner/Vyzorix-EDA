@@ -206,7 +206,7 @@ describe('text variables and the footprint-holder board', () => {
     holder.SetBoardUse(BOARD_USE.FPHOLDER);
     const fp = ParseFootprintFile(WITH_VAR);
     holder.Add(fp);
-    expect(fabText(fp)).toBe('\${REFERENCE}');
+    expect(fabText(fp)).toBe('${REFERENCE}');
   });
 
   it('substitutes it on a board, where ResolveTextVar answers', () => {

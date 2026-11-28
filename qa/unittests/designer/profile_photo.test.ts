@@ -4,7 +4,7 @@
 /**
  * The picture an identity provider gave us.
  *
- * Supabase copies the provider's raw claims into `user_metadata`, so the shape
+ * An identity provider's raw claims land in `user_metadata`, so the shape
  * is the provider's and not ours — `Record<string, unknown>` by construction.
  * That is exactly why the reading of it is a function rather than something a
  * component does inline: there is nothing to lean on but the checks here.
@@ -13,8 +13,8 @@ import { describe, expect, it } from 'vitest';
 import { profileInitial, profilePhotoUrl } from '@vyzorix/designer/src/auth/profile.js';
 
 describe('a profile picture', () => {
-  it('prefers the field Supabase normalises over the provider raw claim', () => {
-    // `avatar_url` is the one Supabase writes across providers, so preferring
+  it('prefers the normalised field over the provider raw claim', () => {
+    // `avatar_url` is the one written across providers, so preferring
     // it means a provider added later works without touching this.
     expect(
       profilePhotoUrl({

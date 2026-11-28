@@ -12,7 +12,7 @@
  * installs on its own board.
  */
 import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
-import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { LSET } from '@vyzorix/common/lset.js';
 import type { BOARD } from '../board.js';
 import { ZONE_LAYER_OVERRIDE } from '../board_item.js';

@@ -144,7 +144,7 @@ describe('readIndex', () => {
       },
     }) as unknown as CloudBackend;
 
-  // A missing object is a 400 from Supabase, printed in red with the account's storage path: on a
+  // A missing object is a 400 from the backend, printed in red with the account's storage path: on a
   // new account it read as something going wrong with their data.
   it('does not fetch an index that was never written', async () => {
     const fetched: string[] = [];

@@ -25,7 +25,7 @@ import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js'
 SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER()));
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));
 afterEach(() => SetPgm(null));
-import { Reporter, RPT_SEVERITY_ACTION } from '@vyzorix/common';
+import { type Reporter, RPT_SEVERITY_ACTION } from '@vyzorix/common';
 import { formatSchematicNetlist } from '@vyzorix/eeschema/cross-probing.js';
 import { setHeadlessNetlistProvider } from '@vyzorix/pcbnew/browser/headless_netlist.js';
 import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';

@@ -27,9 +27,8 @@
  */
 
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync, type Stats } from 'node:fs';
 import { join, resolve } from 'node:path';
-
 
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'gen', '.git', 'build']);
 
@@ -46,10 +45,12 @@ export function newestMtime(dir) {
     for (const e of entries) {
       if (SKIP_DIRS.has(e)) continue;
       const p = join(d, e);
-      let st;
+      let st: Stats;
       try {
         st = statSync(p);
       } catch {
+        // A file that vanished mid-walk is not stale-relevant; skip it rather
+        // than failing the whole staleness check on a race with a build.
         continue;
       }
       if (st.isDirectory()) walk(p);
@@ -72,7 +73,12 @@ export function isStale(target, root) {
 }
 
 /** Run a command to completion, streaming its output through `log`. */
-function run(command: string, args: readonly string[], cwd: string, log: (line: string) => void): Promise<void> {
+function run(
+  command: string,
+  args: readonly string[],
+  cwd: string,
+  log: (line: string) => void,
+): Promise<void> {
   return new Promise((resolvePromise, reject) => {
     log(`$ ${command} ${args.join(' ')}`);
     const child = spawn(command, [...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'] });

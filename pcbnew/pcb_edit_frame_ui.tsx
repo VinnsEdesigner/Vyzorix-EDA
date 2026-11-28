@@ -265,7 +265,7 @@ import { WXK } from '@vyzorix/wx/wx_keycodes.js';
 import { type DIALOG_MOVE_EXACT, DialogMoveExact } from './dialogs/dialog_move_exact.js';
 import { WX_UNIT_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_unit_entry.js';
 import { WX_MULTI_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_multi_unit_entry.js';
-import { DIALOG_CREATE_ARRAY, DialogCreateArray } from './dialogs/dialog_create_array.js';
+import { type DIALOG_CREATE_ARRAY, DialogCreateArray } from './dialogs/dialog_create_array.js';
 import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
 import { type DIALOG_OUTSET_ITEMS, DialogOutsetItems } from './dialogs/dialog_outset_items.js';
 import {

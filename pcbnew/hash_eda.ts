@@ -33,7 +33,7 @@ import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';
-import { PAD, PAD_ATTRIB, PAD_SHAPE } from './pad.js';
+import { type PAD, PAD_ATTRIB, PAD_SHAPE } from './pad.js';
 import { PADSTACK } from './padstack.js';
 import type { PCB_BARCODE } from './pcb_barcode.js';
 import type { PCB_FIELD } from './pcb_field.js';

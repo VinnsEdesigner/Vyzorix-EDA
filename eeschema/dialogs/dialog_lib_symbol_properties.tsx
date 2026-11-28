@@ -36,7 +36,7 @@ import {
 import { GetFieldValidationErrorMessage } from '@vyzorix/common/validators.js';
 import {
   LISTBOX_TRICKS,
-  LISTBOX_TRICKS_ID,
+  type LISTBOX_TRICKS_ID,
   LISTBOX_TRICKS_MENU,
 } from '@vyzorix/common/widgets/listbox_tricks.js';
 import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';

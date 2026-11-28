@@ -48,7 +48,7 @@ import { type CSSProperties, type JSX, useEffect, useMemo, useState } from 'reac
 import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
 import { hotkeyListKey } from '@vyzorix/common/tool/action_menu_key_names.js';
 import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
-import { LSET } from '@vyzorix/common/lset.js';
+import type { LSET } from '@vyzorix/common/lset.js';
 import { LSET_Name } from '@vyzorix/common/layer_ids.js';
 import { IsCopperLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { parseColor4d, swatchOverBackground, toCssColor } from '@vyzorix/common/gal/color4d.js';

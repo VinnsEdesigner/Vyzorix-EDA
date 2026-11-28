@@ -19,7 +19,8 @@ import { ZONE } from '@vyzorix/pcbnew/zone.js';
 import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 
-const parse = (text: string): unknown => new PCB_IO_KICAD_SEXPR_PARSER(text, 'item.kicad_pcb').Parse();
+const parse = (text: string): unknown =>
+  new PCB_IO_KICAD_SEXPR_PARSER(text, 'item.kicad_pcb').Parse();
 
 describe('standalone board item parsing', () => {
   it('parses a segment into a PCB_TRACK', () => {
@@ -38,7 +39,8 @@ describe('standalone board item parsing', () => {
   });
 
   it('parses a footprint with its pads', () => {
-    const item = parse(`(footprint "Test:Thing" (layer "F.Cu") (uuid "cccc1111-1111-1111-1111-111111111111")
+    const item =
+      parse(`(footprint "Test:Thing" (layer "F.Cu") (uuid "cccc1111-1111-1111-1111-111111111111")
       (at 0 0)
       (property "Reference" "R1" (at 0 -1.5 0) (layer "F.SilkS") (uuid "22222222-1111-1111-1111-111111111111"))
       (pad "1" thru_hole circle (at 0 0) (size 1.7 1.7) (drill 0.9) (layers "*.Cu" "*.Mask") (net 1 "GND") (uuid "33333333-1111-1111-1111-111111111111")))`);

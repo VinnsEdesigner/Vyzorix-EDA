@@ -51,7 +51,10 @@ async function main() {
           output: "designer/dist/index.html",
           sources: ["designer/src", "eeschema", "pcbnew", "common", "libs", "external", "include"],
           command: "node",
-          args: ["-e", "require('child_process').execSync('pnpm -C designer build',{stdio:'inherit'})"]
+          args: [
+            "-e",
+            "require('child_process').execSync('pnpm -C designer build',{stdio:'inherit'})"
+          ]
         }
       ],
       ROOT,
@@ -78,7 +81,9 @@ async function main() {
       break;
     } catch {
       if (Date.now() > deadline) {
-        log("engine did not come up within 30s; starting the proxy anyway (it will 502 until it does)");
+        log(
+          "engine did not come up within 30s; starting the proxy anyway (it will 502 until it does)"
+        );
         break;
       }
       await new Promise((r) => setTimeout(r, 300));

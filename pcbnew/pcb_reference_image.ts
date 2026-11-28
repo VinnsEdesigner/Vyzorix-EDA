@@ -33,7 +33,7 @@ import { pixelSizeIu, REFERENCE_IMAGE } from '@vyzorix/common/reference_image.js
 import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import { pngPPI, pngPixelSize } from '@vyzorix/wx/png_meta.js';
-import { type FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import type { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
 import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {

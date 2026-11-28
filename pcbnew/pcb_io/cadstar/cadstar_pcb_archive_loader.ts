@@ -17,7 +17,7 @@ import {
   ALIGNMENT,
   type ATTRIBUTE_ID,
   type ATTRIBUTE_LOCATION,
-  ATTRIBUTE_VALUE,
+  type ATTRIBUTE_VALUE,
   CADSTAR_TO_KICAD_FIELDS,
   type EDA_TEXT_LIKE,
   COMPONENT_NAME_2_ATTRID,
@@ -29,7 +29,7 @@ import {
   HATCHCODE,
   type HATCHCODE_ID,
   type LAYER_ID,
-  LINECODE,
+  type LINECODE,
   type LINECODE_ID,
   type NET_ID,
   type NETELEMENT_ID,
@@ -40,18 +40,18 @@ import {
   POINT,
   ROUTECODE,
   type ROUTECODE_ID,
-  SHAPE,
+  type SHAPE,
   SHAPE_TYPE,
   type SPACING_CLASS_ID,
   STD_MAP,
-  TEXT,
+  type TEXT,
   TEXT_FIELD_NAME,
   TEXTCODE,
   type TEXTCODE_ID,
   TXT_HEIGHT_RATIO,
   UNDEFINED_VALUE,
   UNITS,
-  VERTEX,
+  type VERTEX,
   VERTEX_TYPE,
   sortedKeys,
   type SYMDEF_ID,
@@ -117,7 +117,7 @@ import {
   PCB_DIM_LEADER,
   PCB_DIM_ORTHOGONAL,
 } from '../../pcb_dimension.js';
-import { DIM_PRECISION, DIM_UNITS_FORMAT, DIM_UNITS_MODE } from '../../pcb_dimension.js';
+import { type DIM_PRECISION, DIM_UNITS_FORMAT, DIM_UNITS_MODE } from '../../pcb_dimension.js';
 import { PCB_FIELD } from '../../pcb_field.js';
 import { PCB_GROUP } from '../../pcb_group.js';
 import { PCB_SHAPE } from '../../pcb_shape.js';

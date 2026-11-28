@@ -19,8 +19,13 @@
  *
  * Copper Gerbers and drill files are the two a board needs to be made. The
  * position file (pick-and-place) is here because assembly needs it and it is
- * small. STEP export is not: it needs the OpenCASCADE kernel, which is a
- * different dependency and a much bigger job.
+ * small, and VRML and STEP because a mechanical engineer needs the board as a
+ * solid.
+ *
+ * STEP is the one output that cannot be generated synchronously from a pure
+ * function: it drives the OpenCASCADE kernel, 63 MB of WASM, and takes seconds
+ * on a real board. `exportStep` is therefore `async` and loads the kernel on
+ * first use -- a session that only asks for Gerbers never pays for it.
  */
 
 import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
@@ -33,6 +38,12 @@ import { EXCELLON_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_excellon_wri
 import { ZEROS_FMT } from '@vyzorix/pcbnew/exporters/gendrill_writer_base.js';
 import { PLACEFILE_GERBER_WRITER } from '@vyzorix/pcbnew/exporters/gerber_placefile_writer.js';
 import { EXPORTER_VRML } from '@vyzorix/pcbnew/exporters/exporter_vrml.js';
+import {
+  EXPORTER_STEP,
+  defaultStepParams,
+  type StepExportNotice,
+} from '@vyzorix/pcbnew/exporters/step/exporter_step.js';
+import { nodeKernel } from './occt_loader.js';
 import { Reporter } from '@vyzorix/common/reporter.js';
 import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import type { Session } from './sessions.js';
@@ -184,6 +195,111 @@ export function exportVrml(s: Session): OutputFile[] {
 
   // VRML is text; the sink type wants bytes, so encode as UTF-8.
   return [{ name: `${stemOf(s.fileName)}.wrl`, bytes: new TextEncoder().encode(body) }];
+}
+
+/**
+ * The board as a STEP solid.
+ *
+ * This is the whole of KiCad's `kicad-cli pcb export step`, exposed the same
+ * way: the fabrication defaults (`EXPORTER_STEP_PARAMS`) plus the options a
+ * caller can actually vary. Anything not named here uses KiCad's default, so a
+ * bare call and `kicad-cli pcb export step` agree.
+ *
+ * The kernel is loaded from the installed `opencascade.js`; a deployment
+ * without it gets a clear failure rather than a wrong file.
+ */
+export interface StepOptions {
+  /** Wildcards, comma separated. Empty matches every net. */
+  netFilter?: string;
+  /** Wildcards, comma separated. Empty matches every reference. */
+  componentFilter?: string;
+  /** Copper, silk and mask beyond the outer copper. */
+  innerCopper?: boolean;
+  silkscreen?: boolean;
+  soldermask?: boolean;
+  tracksVias?: boolean;
+  pads?: boolean;
+  zones?: boolean;
+  /** Leave the substrate out and export only copper and artwork. */
+  boardOnly?: boolean;
+  /**
+   * Fuse coplanar shapes into one solid per layer.
+   *
+   * Default **on** for the server, unlike KiCad's dialog. The writer emits a
+   * full B-rep per solid, so a board of 3800 separate copper islands takes
+   * minutes and produces a file no CAD tool wants to open; fused, the same board
+   * is one solid per layer. Upstream's own reason for having the option is the
+   * same one.
+   */
+  fuseShapes?: boolean;
+  /** Isotropic scale for every solid, `[x, y, z]`. `1` leaves it alone. */
+  origin?: { x: number; y: number };
+  useGridOrigin?: boolean;
+  useDrillOrigin?: boolean;
+}
+
+export interface StepExport {
+  files: OutputFile[];
+  notices: StepExportNotice[];
+}
+
+export async function exportStep(s: Session, opts: StepOptions = {}): Promise<StepExport> {
+  const kernel = await nodeKernel();
+
+  const reporter = new Reporter();
+
+  const exporter = new EXPORTER_STEP(
+    s.board,
+    {
+      ...defaultStepParams(),
+      netFilter: opts.netFilter ?? '',
+      componentFilter: opts.componentFilter ?? '',
+      origin: opts.origin ?? { x: 0, y: 0 },
+      useGridOrigin: opts.useGridOrigin ?? false,
+      useDrillOrigin: opts.useDrillOrigin ?? false,
+      // KiCad's own defaults for `pcb export step`: the board body and the
+      // component bodies, and nothing on the copper layers. That is deliberate
+      // upstream — modelling every pad, track and zone as a separate prism is
+      // both enormous and unnecessary for a mechanical fit check, which is what
+      // STEP is for. A caller who wants the copper asks for it.
+      exportInnerCopper: opts.innerCopper ?? false,
+      exportSilkscreen: opts.silkscreen ?? false,
+      exportSoldermask: opts.soldermask ?? false,
+      exportTracksVias: opts.tracksVias ?? false,
+      exportPads: opts.pads ?? false,
+      exportZones: opts.zones ?? false,
+      boardOnly: opts.boardOnly ?? false,
+      fuseShapes: opts.fuseShapes ?? true,
+      kernel,
+    },
+    reporter,
+  );
+
+  const result = exporter.export();
+
+  return {
+    files: [
+      {
+        // `s.fileName` is the name the caller gave the session, which the
+        // engine test sets and a bare session may not. The board's own file
+        // name is the fallback, and a session with neither still gets a file
+        // rather than one named `.step`.
+        name: `${stemOf(s.fileName || s.board.GetFileName() || 'board')}.step`,
+        bytes: new TextEncoder().encode(result.step),
+      },
+    ],
+    notices: [
+      ...result.notices,
+      {
+        severity: 'debug' as const,
+        message:
+          `STEP: ${result.stats.boardBody} body solid(s), ` +
+          `copper ${JSON.stringify(result.stats.copper)}, ` +
+          `artwork ${JSON.stringify(result.stats.artwork)}, ` +
+          `${result.elapsedSeconds.toFixed(2)} s`,
+      },
+    ],
+  };
 }
 
 /** A file name without its directory or extension. */

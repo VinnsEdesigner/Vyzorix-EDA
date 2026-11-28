@@ -43,7 +43,7 @@ import {
   In1_Cu,
   IsBackLayer,
   IsCopperLayer,
-  PCB_LAYER_ID,
+  type PCB_LAYER_ID,
   UNDEFINED_LAYER,
 } from '@vyzorix/common/layer_id.js';
 import { LIB_ID } from '@vyzorix/common/lib_id.js';

@@ -61,8 +61,17 @@ async function main() {
           // NOT `server/engine`: the bundle lives there, so listing it makes the
           // output newer than itself and it rebuilds on every start. The inputs
           // are the engine packages and the proto, plus the two files beside it.
-          sources: ['server/engine/sessions.ts', 'server/engine/service.ts', 'server/engine/entry.ts',
-                    'pcbnew', 'eeschema', 'common', 'libs', 'include', 'proto'],
+          sources: [
+            'server/engine/sessions.ts',
+            'server/engine/service.ts',
+            'server/engine/entry.ts',
+            'pcbnew',
+            'eeschema',
+            'common',
+            'libs',
+            'include',
+            'proto',
+          ],
           command: 'node',
           // Reuse the package script so there is one definition of the build.
           args: ['-e', "require('child_process').execSync('pnpm engine:build',{stdio:'inherit'})"],
@@ -72,7 +81,10 @@ async function main() {
           output: 'designer/dist/index.html',
           sources: ['designer/src', 'eeschema', 'pcbnew', 'common', 'libs', 'external', 'include'],
           command: 'node',
-          args: ['-e', "require('child_process').execSync('pnpm -C designer build',{stdio:'inherit'})"],
+          args: [
+            '-e',
+            "require('child_process').execSync('pnpm -C designer build',{stdio:'inherit'})",
+          ],
         },
       ],
       ROOT,
@@ -104,7 +116,9 @@ async function main() {
       break;
     } catch {
       if (Date.now() > deadline) {
-        log('engine did not come up within 30s; starting the proxy anyway (it will 502 until it does)');
+        log(
+          'engine did not come up within 30s; starting the proxy anyway (it will 502 until it does)',
+        );
         break;
       }
       await new Promise((r) => setTimeout(r, 300));

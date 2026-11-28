@@ -324,8 +324,19 @@ message ExportRequest {
   bool gerbers = 2;
   bool drill = 3;
   bool position = 4;
-  /** The board as VRML. STEP is not offered: this port has no STEP writer. */
+  /** The board as VRML. */
   bool vrml = 5;
+  /**
+   * The board as a STEP solid (AP214), the format a mechanical engineer and a
+   * fabricator both read. Drives the OpenCASCADE kernel, so it is the one
+   * output that takes seconds rather than milliseconds. Opt-in, and not part of
+   * the "all formats" set for exactly that reason.
+   */
+  bool step = 6;
+  /** With step: fuse coplanar shapes into one solid per layer. */
+  bool step_fuse = 7;
+  /** With step: leave the substrate out. */
+  bool step_board_only = 8;
 }
 
 message ExportedFile {

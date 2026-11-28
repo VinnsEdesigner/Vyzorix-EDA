@@ -27,7 +27,7 @@ import { randomUUID } from 'node:crypto';
 import type { ServiceImpl } from '@connectrpc/connect';
 import { Code, ConnectError } from '@connectrpc/connect';
 import type { EngineService } from '@vyzorix/designer/src/gen/vyzorix/engine/v1/engine_pb.js';
-import { JobState } from '@vyzorix/designer/src/gen/vyzorix/engine/v1/engine_pb.js';
+import { ExportKind, JobState } from '@vyzorix/designer/src/gen/vyzorix/engine/v1/engine_pb.js';
 import { runDrcJob } from '@vyzorix/pcbnew/browser/drc_job.js';
 import {
   documentText,
@@ -36,17 +36,24 @@ import {
   itemsInRegion,
   skeletonText,
   ratsnestInRegion,
-  SessionStore,
+  type SessionStore,
   summarise,
   requireBoard,
   BOARD_COMMIT,
-  PCB_LAYER_ID,
+  type PCB_LAYER_ID,
   PCB_TRACK,
   PCB_VIA,
   type Session,
 } from './sessions.js';
 import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
-import { exportDrill, exportGerbers, exportPosition, exportVrml } from './exporters.js';
+import { exportDrill, exportGerbers, exportPosition, exportStep, exportVrml } from './exporters.js';
+import {
+  schematicBomOutput,
+  schematicNetlistOutput,
+  schematicPdfOutput,
+  schematicSvgOutput,
+  type SchematicExportOptions,
+} from './sch_exports.js';
 import {
   editSchematic,
   redoSchematic,
@@ -84,6 +91,61 @@ interface WireDiagnostic {
 }
 
 const now = (): number => Date.now();
+
+/**
+ * `options_json` into the plot options a caller can set.
+ *
+ * JSON on the wire rather than a proto field per option, deliberately: a plot
+ * option is a rendering choice that changes with KiCad, and a proto change for
+ * each one would put a wire-format break behind every new checkbox. A malformed
+ * blob is refused rather than half-applied.
+ */
+function parseExportOptions(aJson: string): SchematicExportOptions {
+  if (!aJson) return {};
+
+  let parsed: unknown;
+
+  try {
+    parsed = JSON.parse(aJson);
+  } catch {
+    throw new ConnectError('options_json is not valid JSON', Code.InvalidArgument);
+  }
+
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new ConnectError('options_json must be a JSON object', Code.InvalidArgument);
+  }
+
+  return parsed as SchematicExportOptions;
+}
+
+/**
+ * The export kind as an enum member.
+ *
+ * The wire may carry the numeric value or the member's name: protojson accepts
+ * the name, and a caller writing `"EXPORT_KIND_SVG"` by hand is doing the obvious
+ * thing. Both are resolved here rather than in the switch, so the switch stays
+ * about formats.
+ */
+function exportKindOf(aKind: ExportKind | string): ExportKind {
+  if (typeof aKind === 'number') return aKind;
+
+  const raw = String(aKind);
+
+  // protoc-gen-es strips the enum's `EXPORT_KIND_` prefix from its member
+  // names, so the wire may carry `"SVG"` or the proto spelling
+  // `"EXPORT_KIND_SVG"`. Accept both, then the numeric form.
+  const bare = raw.replace(/^EXPORT_KIND_/, '');
+  const byName = (ExportKind as unknown as Record<string, number>)[bare];
+  if (byName !== undefined) return byName as ExportKind;
+
+  const numeric = Number(raw);
+  return Number.isFinite(numeric) ? (numeric as ExportKind) : ExportKind.UNSPECIFIED;
+}
+
+/** The enum member's name without the prefix, for a phase line and an error. */
+function exportKindName(aKind: ExportKind | string): string {
+  return (ExportKind[exportKindOf(aKind)] ?? String(aKind)).toLowerCase();
+}
 
 export function createEngineService(store: SessionStore) {
   const jobs = new Map<string, Job>();
@@ -388,7 +450,11 @@ export function createEngineService(store: SessionStore) {
 
       // All false means "everything this engine writes", so a bare call gets a
       // fabrication set rather than nothing.
-      const all = !req.gerbers && !req.drill && !req.position && !req.vrml;
+      //
+      // STEP is excluded from that set on purpose. It is the only output that
+      // loads the OpenCASCADE kernel and takes seconds, so a caller has to ask
+      // for it by name -- a bare `Export` should stay cheap.
+      const all = !req.gerbers && !req.drill && !req.position && !req.vrml && !req.step;
 
       const files: { name: string; bytes: Uint8Array }[] = [];
       const unavailable: string[] = [];
@@ -397,6 +463,14 @@ export function createEngineService(store: SessionStore) {
       if (all || req.drill) files.push(...exportDrill(s));
       if (all || req.position) files.push(...exportPosition(s));
       if (req.vrml) files.push(...exportVrml(s));
+
+      if (req.step) {
+        const step = await exportStep(s, {
+          fuseShapes: req.stepFuse,
+          boardOnly: req.stepBoardOnly,
+        });
+        files.push(...step.files);
+      }
 
       void board;
       return { files, unavailable };
@@ -624,14 +698,68 @@ export function createEngineService(store: SessionStore) {
       return { diagnostics: (j.result as WireDiagnostic[]) ?? [], elapsedSeconds: j.elapsed };
     },
 
-    async startExport() {
-      throw new ConnectError('Export is not implemented on the server yet', Code.Unimplemented);
+    async startExport(req) {
+      const s = store.get(req.session);
+
+      // The schematic formats are the ones this RPC exists for; a board's
+      // outputs are all synchronous and already served by `Export`, so asking
+      // for a sheet's SVG on a board session is a caller error, not a bug.
+      if (!s.schematic) {
+        throw new ConnectError(
+          'StartExport serves the schematic formats (BOM, netlist, SVG, PDF); ' +
+            'a board exports through Export',
+          Code.FailedPrecondition,
+        );
+      }
+
+      const opts = parseExportOptions(req.optionsJson);
+      const kind = exportKindOf(req.kind);
+
+      const j = startJob('export');
+      j.phase = `Exporting ${exportKindName(kind)}`;
+
+      runJob(j, () => {
+        const session = s.schematic!;
+
+        switch (kind) {
+          case ExportKind.SVG:
+            return schematicSvgOutput(session, opts);
+          case ExportKind.PDF:
+            return schematicPdfOutput(session, opts);
+          case ExportKind.NETLIST:
+            return schematicNetlistOutput(session);
+          case ExportKind.BOM:
+            return schematicBomOutput(session, opts);
+          default:
+            // The enum carries kinds this server does not serve (Gerbers, drill,
+            // STEP) because they are board outputs; naming the ones that do work
+            // is more useful than "unsupported".
+            throw new Error(
+              `${exportKindName(kind)} is not a schematic export; ` +
+                'this server writes schematic SVG, PDF, netlist and BOM',
+            );
+        }
+      });
+
+      return { job: j.id };
     },
-    async getExportStatus() {
-      throw new ConnectError('Export is not implemented on the server yet', Code.Unimplemented);
+    async getExportStatus(req) {
+      const j = job(req.job);
+      return { job: j.id, state: j.state, progress: j.progress, phase: j.phase, error: j.error };
     },
-    async getExportResult() {
-      throw new ConnectError('Export is not implemented on the server yet', Code.Unimplemented);
+    async getExportResult(req) {
+      const j = job(req.job);
+      if (j.state !== JobState.DONE) throw new Error(`job ${j.id} is not done`);
+
+      const result = j.result as {
+        files: { name: string; bytes: Uint8Array }[];
+        notices: { severity: string; message: string }[];
+      } | null;
+
+      return {
+        files: (result?.files ?? []).map((f) => ({ name: f.name, content: f.bytes })),
+        elapsedSeconds: j.elapsed,
+      };
     },
 
     async cancelJob(req) {

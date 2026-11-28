@@ -16,7 +16,7 @@ import {
 } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
 import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
-import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
 import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';

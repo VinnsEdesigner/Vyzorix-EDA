@@ -64,7 +64,7 @@ import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD } from '../../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../../board_connected_item.js';
 import {
-  BOARD_DESIGN_SETTINGS,
+  type BOARD_DESIGN_SETTINGS,
   DIFF_PAIR_DIMENSION,
   VIA_DIMENSION,
 } from '../../board_design_settings.js';
@@ -88,12 +88,12 @@ import type { PCB_GENERATOR } from '../../pcb_generator.js';
 import { PCB_GROUP } from '../../pcb_group.js';
 import { PCB_PLOT_PARAMS, PCB_PLOT_PARAMS_PARSER } from '../../pcb_plot_params.js';
 import { PCB_TRACK, PCB_VIA, VIATYPE } from '../../pcb_track.js';
-import { TEARDROP_PARAMETERS } from '../../teardrop/teardrop_parameters.js';
+import type { TEARDROP_PARAMETERS } from '../../teardrop/teardrop_parameters.js';
 import type { ZONE } from '../../zone.js';
 import {
   ZONE_LAYER_PROPERTIES,
   type ZONE_LAYER_PROPERTIES_MAP,
-  ZONE_SETTINGS,
+  type ZONE_SETTINGS,
 } from '../../zone_settings.js';
 import {
   parseARC,

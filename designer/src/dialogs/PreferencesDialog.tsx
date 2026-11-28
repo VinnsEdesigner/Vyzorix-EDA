@@ -17,8 +17,8 @@ import {
   type UserColorTheme,
   type Viewer3dSettings,
 } from '../prefs/settings.js';
-import { type SymbolEditorSettings } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
-import { type EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SymbolEditorSettings } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
 import type { PrefsTransferPrompt } from './prefs/types.js';
 import type { ToolbarSettings } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import { MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
@@ -31,7 +31,7 @@ import {
   type PrefsPageOwner,
   type PrefsPanelModule,
 } from './prefs/types.js';
-import { type PrefsPageId } from '@vyzorix/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 import type { HotkeyOverrides } from '../editors/schematic/hotkey_bindings.js';
 import { SENTRY } from '@vyzorix/common/app_monitor.js';
 import { DialogShim } from '@vyzorix/common/dialog_shim.js';

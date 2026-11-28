@@ -17,7 +17,7 @@ import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   GetNetNavigatorItemText,
   ID_NET_NAVIGATOR,
-  NET_NAVIGATOR_ITEM_DATA,
+  type NET_NAVIGATOR_ITEM_DATA,
 } from '@vyzorix/eeschema/net_navigator.js';
 import {
   currentEeschemaSettings,

@@ -5,7 +5,7 @@ dist-calc/
 .DS_Store
 coverage/
 
-# Local env files (Supabase keys etc.), never commit
+# Local env files (API keys etc.), never commit
 .env
 .env.local
 .env.*.local
@@ -19,8 +19,6 @@ kicad-footprints-src/
 tools/demos/out/
 tools/libraries/out/
 
-# Supabase CLI scratch (project ref, pooler url, gotrue version)
-supabase/.temp/
 tools/demos/index.json*.bak
 
 # Cloudflare wrangler local state

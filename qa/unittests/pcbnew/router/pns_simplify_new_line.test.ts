@@ -12,7 +12,7 @@
  * cm5_minima demo, 11-10).
  */
 import { describe, expect, it } from 'vitest';
-import { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
+import type { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
 import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { PnsKind, type PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
 import {

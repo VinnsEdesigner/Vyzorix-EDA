@@ -49,14 +49,14 @@ import { mmh3HashToString } from '../mmh3_hash.js';
 import { SEG } from './seg.js';
 import { type OutInt, SHAPE, SHAPE_HOOKS, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';
 import { SHAPE_ARC } from './shape_arc.js';
-import { SHAPE_CIRCLE } from './shape_circle.js';
+import type { SHAPE_CIRCLE } from './shape_circle.js';
 import { CLIPPER_Z_VALUE, type Point64Z, SHAPE_LINE_CHAIN } from './shape_line_chain.js';
-import { SHAPE_SEGMENT } from './shape_segment.js';
+import type { SHAPE_SEGMENT } from './shape_segment.js';
 import { getArcToSegmentCount } from './geometry_utils.js';
 import { POLYGON_TRIANGULATION } from './polygon_triangulation.js';
 import { RTree, RTreeIntReal } from '../thirdparty/rtree.js';
 import {
-  ERROR_LOC,
+  type ERROR_LOC,
   circleToEndSegmentDeltaRadius,
   transformArcToPolygon as transformArcToRings,
   transformCircleToPolygonSet as transformCircleToRing,

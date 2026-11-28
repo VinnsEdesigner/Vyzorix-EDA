@@ -1,43 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
- * What a `supabase.auth.signUp` answer means, when it is not an error.
+ * How a sign-in failure is worded for the user.
  *
- * Three shapes come back without an error, and only two of them are a
- * sign-up:
+ * The messages here are the ones the sign-in form shows: a refused password, an
+ * address that already has an account, and a request that never reached the
+ * server. They were written against a hosted auth service's error strings, and
+ * they are kept because they are what the form still says — `describeAuthError`
+ * maps a raw error to one of them and passes anything else through unchanged.
  *
- *  - a user AND a session: confirmation is off on this server; signed in.
- *  - a user and NO session, with an identity: a real new account, waiting on
- *    the code that was just mailed.
- *  - a user and NO session, with NO identities: the address is already
- *    registered and confirmed. Supabase answers a placeholder rather than
- *    an error so the form cannot be used to learn which addresses have
- *    accounts -- and it sends no mail. Treated as "waiting on a code", this
- *    shows a code screen for a code that will never come, and starts making
- *    a fresh set of encryption keys for an account that already has keys.
- *
- * (An address that is registered but never confirmed comes back with its
- * identity and a re-sent code, which is the second shape and correct.)
+ * `signUpOutcome` used to live here too: it read a hosted sign-up response's
+ * three non-error shapes so the form could tell "we sent a code" from "that
+ * address already has an account". With no hosted sign-up left to answer in
+ * those shapes it had no caller, so it is gone rather than kept as a decoder for
+ * a protocol nothing speaks.
  */
-export type SignUpOutcome = 'signed-in' | 'confirm' | 'exists';
 
-export function signUpOutcome(data: {
-  user: { identities?: unknown[] | null } | null;
-  session: unknown | null;
-}): SignUpOutcome {
-  if (!data.user) return 'confirm';
-  if (data.session) return 'signed-in';
-  return (data.user.identities?.length ?? 0) === 0 ? 'exists' : 'confirm';
-}
-
-/**
- * The sign-up form's message for {@link SignUpOutcome} `exists`: the
- * reference's `email_already_registered`, set on the email field.
- */
 export const ACCOUNT_EXISTS_MESSAGE = 'Email already registered';
 
 /**
- * Supabase's refused-password error, as the sign-in form shows it. Also what an
+ * The refused-password error, as the sign-in form shows it. Also what an
  * account from before encryption (2026-09-10) gets with its RIGHT password: the
  * server still holds that password, while sign-in now sends the login secret
  * derived from it (`loginSecret`). It cannot be retried with the raw password -

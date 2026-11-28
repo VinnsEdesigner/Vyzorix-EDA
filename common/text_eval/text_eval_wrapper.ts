@@ -167,7 +167,7 @@ function parseKievalUnit(aUnitStr: string): KievalUnit {
 // ---------------------------------------------------------------------------
 // KIEVAL_TEXT_TOKENIZER
 
-const enum TOKENIZER_CONTEXT {
+enum TOKENIZER_CONTEXT {
   TEXT, // Regular text content - alphabetic should be TEXT tokens
   EXPRESSION, // Inside @{...} or ${...} - alphabetic should be IDENTIFIER tokens
 }

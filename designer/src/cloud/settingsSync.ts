@@ -32,7 +32,7 @@
  * underneath rather than the store.
  *
  * The deployment where that is not true is a build with **auth disabled** — no
- * Supabase env vars, `AuthGate` a passthrough, the app fully offline. There is
+ * account configured, `AuthGate` a passthrough, the app fully offline. There is
  * no account there for settings to belong to, and localStorage is simply where
  * they live. `installSettingsSync` handles it where it is implemented. It is not
  * a signed-out mode of the hosted build: `AuthGate` is a sign-in wall, and the
@@ -223,11 +223,11 @@ export interface SettingsSyncResult {
 /**
  * Whether an error means `user_settings` does not exist.
  *
- * PostgREST answers an unknown relation with `PGRST205` and a "Could not find
- * the table ... in the schema cache" message; Postgres itself answers `42P01`.
+ * SQLite answers an unknown table with `no such table: user_settings`
+ * (`SQLITE_ERROR`); the hosted API this replaced answered `PGRST205` or `42P01`.
  * Matched on the text because the backend's contract is to reject with an
  * `Error`, not to leak the driver's result object — the whole point of
- * `supabaseBackend.ts`.
+ * `sqliteBackend.ts`.
  */
 export function isMissingSettingsTable(e: unknown): boolean {
   const m = (e instanceof Error ? e.message : String(e)).toLowerCase();
@@ -288,7 +288,7 @@ export async function syncSettings(
       warnedNoTable = true;
       console.warn(
         'Settings are not following your account: the `user_settings` table is missing. ' +
-          'Run supabase/user_settings.sql to enable it. Preferences still persist in this browser.',
+          'Settings still persist in this browser.',
       );
     }
     result.error = e instanceof Error ? e.message : String(e);
@@ -389,8 +389,8 @@ export const SETTINGS_PUSH_DEBOUNCE_MS = 1200;
  *
  * That is not a signed-out mode of the hosted build — `AuthGate` is a sign-in
  * wall and the editor behind its glass is inert, so nobody edits a setting
- * there. It is two other things. A build with **auth disabled** (no Supabase env
- * vars, the gate a passthrough) has no account for the settings to belong to,
+ * there. It is two other things. A build with **auth disabled** (no account
+ * configured, the gate a passthrough) has no account for the settings to belong to,
  * and localStorage is where they live for that deployment; and there is a
  * transient window at mount, before a session resolves, which this simply has to
  * survive.

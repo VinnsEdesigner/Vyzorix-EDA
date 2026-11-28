@@ -51,7 +51,6 @@ let current: RemoteDocument | null = null;
 /** The digest `current` was opened for, so the same board is not reopened. */
 let currentHash = '';
 
-
 /** Open a session for this board and install the region source for it. */
 export async function installRegionSource(
   fileName: string,
@@ -96,9 +95,13 @@ export async function installRegionSource(
 
     async items(bounds: Bounds) {
       // The items, without the fill that dominates them.
-      const body = await session.region({ x: big(bounds.x), y: big(bounds.y) }, { x: big(bounds.w), y: big(bounds.h) }, {
-        omitZoneFill: true,
-      });
+      const body = await session.region(
+        { x: big(bounds.x), y: big(bounds.y) },
+        { x: big(bounds.w), y: big(bounds.h) },
+        {
+          omitZoneFill: true,
+        },
+      );
 
       // The outline, whole, whatever the bounds said. A region that clipped
       // Edge.Cuts would leave the board without a border.

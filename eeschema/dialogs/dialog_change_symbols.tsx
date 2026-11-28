@@ -41,7 +41,7 @@ import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { SCH_FIELD } from '../sch_field.js';
 import { AUTOPLACE_ALGO } from '../sch_item.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
-import { SCH_SYMBOL } from '../sch_symbol.js';
+import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { DIALOG_CHANGE_SYMBOLS_MODE } from '../tools/sch_edit_tool.js';
 import { _ } from '@vyzorix/wx/translation.js';

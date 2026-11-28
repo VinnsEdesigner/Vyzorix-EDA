@@ -466,7 +466,9 @@ async function seedEmptyRepository(
   if ((await getBranchHead(f, owner, name, branch)) !== seed.commit)
     throw new GitSyncError(
       wxFormat(
-        _('Someone else pushed to %s while Vyzorix EDA was filling it, so nothing was overwritten.'),
+        _(
+          'Someone else pushed to %s while Vyzorix EDA was filling it, so nothing was overwritten.',
+        ),
         `${owner}/${name}`,
       ),
     );

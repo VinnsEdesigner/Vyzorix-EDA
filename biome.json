@@ -18,7 +18,12 @@
       "!designer/src/render/gl/vendor",
       "!libs/kimath/src/thirdparty/vendor",
       "!external/wx/jpeg/imagjpeg_wasm.js",
-      "!docs/email-templates"
+      "!docs/email-templates",
+      "!designer/src/gen",
+      "!daemon/bundle.mjs",
+      "!server/engine/bundle.cjs",
+      "!server/mcp/bundle.mjs",
+      "!server/supervisor/*.mjs"
     ]
   },
   "formatter": {

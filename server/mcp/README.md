@@ -60,19 +60,33 @@ two pads"* instead of *"here are forty track segments I computed myself"*.
 | `run_erc` | Electrical rules check: severity, the check that fired, the items |
 | `edit_schematic` | Apply `zsch` lines: `sym R1 Device:R @50.8,50.8 val=10k`, `net MID R1.2 C1.1`, `note`, `box`, `del` |
 | `undo_schematic` / `redo_schematic` | One call is one undo step |
-| `export_board` | Gerbers (every copper layer, silk, mask, paste, outline), Excellon drill, pick-and-place, VRML |
+| `export_board` | Gerbers (every copper layer, silk, mask, paste, outline), Excellon drill, pick-and-place, VRML, STEP |
+| `export_schematic` | The drawing as SVG (one file per sheet) and PDF (one document, a page per sheet), the KiCad s-expression netlist, and the BOM as CSV |
 
 `export_board` returns base64 bytes, so a caller can write them anywhere — nothing
 touches the disk.
 
-**STEP is not available, and not because of missing glue.** KiCad writes STEP
-through OpenCASCADE's `STEPCAFControl_Writer`; this port links `occt-import-js`,
-which only *reads* STEP. VRML is the 3D output that exists and it is offered.
+`export_schematic`'s four formats are the same classes `kicad-cli sch export`
+drives — `SCH_PLOTTER`, `NETLIST_EXPORTER_KICAD` and the Symbol Fields Table's
+data model — so the BOM, the netlist and the SVG match `kicad-cli` byte for
+byte on the oracle fixtures, reference-range collapsing ("C1-C3") included.
+Naming one format pays only for that one: a plot of a large sheet is the
+expensive output here.
+
+**STEP drives a real CAD kernel.** KiCad writes STEP through OpenCASCADE's
+`STEPCAFControl_Writer`, and so does this: the port links `opencascade.js`, the
+full 7.4 build, and calls the same `BRepAlgoAPI_*` and `STEPCAFControl_Writer`
+that `kicad-cli pcb export step` calls. That is why `step: true` is opt-in rather
+than part of the default set — the kernel is 63 MB of WASM and a real board takes
+seconds, where Gerbers take milliseconds. `step_fuse` unions coplanar copper per
+layer (smaller entity count, much slower); `step_board_only` leaves the substrate
+out.
 
 **Nothing here can take the server down.** A board's VRML is ~16 MB of base64, and
 an MCP reply that large closes a stdio connection outright — the caller sees
 "connection closed", not an error. `export_board` measures the result and refuses
-anything past 8 MB with a message that says what to do instead.
+anything past 8 MB with a message that says what to do instead — which is why
+VRML and STEP on a large board are asked for one at a time.
 
 ## Why it is thin
 
