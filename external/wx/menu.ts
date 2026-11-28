@@ -404,6 +404,20 @@ export interface MenuItem {
   /** Tool/action id, its KiCad icon is shown if one is mapped. */
   icon?: string;
   action?: () => void;
+  /**
+   * The action this row runs, as a stable identifier.
+   *
+   * {@link action} is a closure, so the id it dispatches on is invisible to
+   * anything that only has the menu tree. The command palette
+   * (`ui/action_index.ts`) has exactly the menu tree and needs the id: it
+   * searches every editor's rows and runs the one you pick, and it has to name
+   * the row it found in a way that survives the closure being rebuilt.
+   *
+   * Set alongside `action`, never instead of it -- `action` is what runs, this
+   * is what the row *is*. The menubar helpers (`pcbnew/menubar_*`,
+   * `eeschema/menubar`) set both from the same argument, so they cannot drift.
+   */
+  id?: string;
   sep?: boolean;
   disabled?: boolean;
   /** Keyboard hint shown right-aligned (e.g. "Ctrl+S"). A single-character

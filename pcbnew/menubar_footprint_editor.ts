@@ -119,6 +119,7 @@ export function footprintEditorMenus(
   const act = (label: string, id: string, extra: Partial<MenuItem> = {}): MenuItem => ({
     label,
     icon: id,
+    id,
     action: () => h.action(id),
     ...extra,
   });
@@ -126,6 +127,7 @@ export function footprintEditorMenus(
   const tool = (label: string, id: string, extra: Partial<MenuItem> = {}): MenuItem => ({
     label,
     icon: id,
+    id,
     action: () => h.tool(id),
     ...extra,
   });
@@ -134,6 +136,7 @@ export function footprintEditorMenus(
     label,
     icon: id,
     checked: !!checks[id],
+    id,
     action: () => h.toggle(id),
     ...extra,
   });
@@ -208,7 +211,7 @@ export function footprintEditorMenus(
               label: _('View as PNG...'),
               mnemonic: 'P',
               tooltip: _('Create a PNG file from the current view'),
-              action: () => h.action('saveFootprintAsPng'),
+              id: 'saveFootprintAsPng', action: () => h.action('saveFootprintAsPng'),
             },
           ],
         },
@@ -380,7 +383,7 @@ export function footprintEditorMenus(
         {
           label: _('Measure Tool'),
           icon: 'measureTool',
-          action: () => h.tool('measureTool'),
+          id: 'measureTool', action: () => h.tool('measureTool'),
           shortcut: 'Ctrl+Shift+M',
           tooltip: _('Interactively measure distance between points'),
         },

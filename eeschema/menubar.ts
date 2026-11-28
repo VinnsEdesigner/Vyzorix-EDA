@@ -64,18 +64,21 @@ export function buildMenus(h: MenuHandlers, checks: MenuChecks = {}): Menu[] {
     label,
     icon,
     shortcut,
+    id,
     action: () => h.tool(id),
   });
   const act = (label: string, icon: string, id: string, shortcut?: string): MenuItem => ({
     label,
     icon,
     shortcut,
+    id,
     action: () => h.action(id),
   });
   const chk = (label: string, id: string, shortcut?: string): MenuItem => ({
     label,
     shortcut,
     checked: !!checks[id],
+    id,
     action: () => h.toggle(id),
   });
   /**
@@ -89,6 +92,7 @@ export function buildMenus(h: MenuHandlers, checks: MenuChecks = {}): Menu[] {
     icon,
     shortcut,
     checked: !!checks[id],
+    id,
     action: () => h.action(id),
   });
   /** Not implemented yet, greyed out, exactly where upstream puts it. */
@@ -96,6 +100,7 @@ export function buildMenus(h: MenuHandlers, checks: MenuChecks = {}): Menu[] {
   const actNoIcon = (label: string, id: string, shortcut?: string): MenuItem => ({
     label,
     shortcut,
+    id,
     action: () => h.action(id),
   });
   const stub = (label: string, shortcut?: string): MenuItem => ({
@@ -175,7 +180,7 @@ export function buildMenus(h: MenuHandlers, checks: MenuChecks = {}): Menu[] {
         act('Find', 'find', 'find', 'Ctrl+F'),
         act('Find and Replace', 'replace', 'findReplace', 'Ctrl+Alt+F'),
         SEP,
-        tool(_('Interactive Delete Tool'), 'delete', 'delete'),
+        tool(_('Interactive Delete Tool'), 'delete', 'deleteTool'),
         act(_('Edit Text & Graphics Properties...'), 'properties', 'globalEditTextAndGraphics'),
         act(_('Change Symbols...'), 'properties', 'changeSymbols'),
         act(_('Edit Sheet Page Number...'), 'editPageNumber', 'editPageNumber'),

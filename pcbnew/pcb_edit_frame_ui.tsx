@@ -1050,6 +1050,7 @@ interface BoardHandle {
 
 export function PcbEditor({
   registerScriptApi,
+  renderWayfinding,
   app,
   fileName,
   text,
@@ -1077,6 +1078,17 @@ export function PcbEditor({
    *  Update PCB from Schematic, zone fill and a picture. Returns the
    *  unregister function. */
   registerScriptApi?: (api: PcbScriptApi) => () => void;
+  /**
+   * The wayfinding layer, supplied by the host for the same reason as the
+   * schematic frame's: it lives in `designer`, which this package may not
+   * import. See `eeschema/sch_edit_frame_ui.tsx`.
+   */
+  renderWayfinding?: (props: {
+    editor: 'pcb';
+    runAction: (id: string) => boolean;
+    /** False when this frame is mounted but hidden; see `Wayfinding.active`. */
+    active: boolean;
+  }) => JSX.Element | null;
   /** What the program gives this window — PreferencesDialog, HomeLink,
    *  SaveAsDialog, the 3D viewer, the footprint chooser, the settings
    *  triad — the same seam `cvpcb`'s `CVPCB_APP` and `pagelayout_editor`'s
@@ -7051,6 +7063,17 @@ export function PcbEditor({
 
   return (
     <div className="ze-app">
+      {/* Wayfinding: palette, inventory, first-run card. A row may be a one-shot
+          command, a tool or a toggle, and the menu's own handlers are what tell
+          them apart -- so the palette asks the same three. */}
+      {renderWayfinding?.({
+        editor: 'pcb',
+        active: shown,
+        runAction: (id) => {
+          onTopAction(id);
+          return true;
+        },
+      })}
       <MenuBar
         menus={menus}
         leftSlot={<HomeLink onClick={closeFrame} />}

@@ -689,11 +689,26 @@ export function SchematicEditor({
   rootPro,
   kiway,
   registerScriptApi,
+  renderWayfinding,
 }: {
   /** Lets a host script this window while it is shown (the AI pane): read the
    *  sheet on screen and run one undoable command on it. Returns the
    *  unregister function. */
   registerScriptApi?: (api: SchScriptApi) => () => void;
+  /**
+   * The wayfinding layer (command palette, inventory, first-run card).
+   *
+   * Supplied by the host rather than imported, because those components live in
+   * `designer`, and the dependency runs `designer` -> `eeschema`, never back.
+   * The frame knows two things they cannot: which editor this is, and how to
+   * run an action id -- so it hands both down and the host renders the UI.
+   */
+  renderWayfinding?: (props: {
+    editor: 'sch';
+    runAction: (id: string) => boolean;
+    /** False when this frame is mounted but hidden; see `Wayfinding.active`. */
+    active: boolean;
+  }) => JSX.Element | null;
   /** What the program gives this window (`EESCHEMA_APP`, `eeschema_app.ts`):
    *  settings, the app's dialogs and canvas, the hosted libraries, the other
    *  KIWAY players. Built by designer's `useEeschemaApp()`. */
@@ -5695,6 +5710,17 @@ export function SchematicEditor({
       onDrop={onDrop}
       onDragOver={(e) => e.preventDefault()}
     >
+      {/* Wayfinding: the command palette, the inventory and the first-run
+          card. Rendered by the host, wired to this frame's own dispatcher so a
+          palette entry is the same command a menu row runs. */}
+      {renderWayfinding?.({
+        editor: 'sch',
+        active: shown,
+        runAction: (id) => {
+          onTopAction(id);
+          return true;
+        },
+      })}
       {/* HOTKEY_CYCLE_POPUP: a wxSTAY_ON_TOP window over the whole frame. */}
       {hotkeyPopup.node}
       {syncPeers.length > 0 && (

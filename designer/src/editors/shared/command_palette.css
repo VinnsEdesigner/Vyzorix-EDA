@@ -1,0 +1,241 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Vyzorix EDA and contributors.
+ *
+ * The command palette. Stated in tokens and `em`, like the rest of the chrome,
+ * so it follows the theme and the interface font size rather than pinning a
+ * pixel size of its own.
+ */
+
+.ze-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+  background: rgb(0 0 0 / 45%);
+}
+
+.ze-palette {
+  display: flex;
+  flex-direction: column;
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: min(30rem, calc(100vh - 16vh));
+  overflow: hidden;
+  border: 1px solid var(--chrome-border, #4a4a4a);
+  border-radius: 6px;
+  background: var(--chrome-bg, #2b2b2b);
+  color: var(--chrome-fg, #e6e6e6);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 55%);
+  font-size: var(--ui-font-size, 13px);
+}
+
+.ze-palette-input {
+  flex: 0 0 auto;
+  padding: 0.75em 1em;
+  border: 0;
+  border-bottom: 1px solid var(--chrome-border, #4a4a4a);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.15em;
+  outline: none;
+}
+
+.ze-palette-input::placeholder {
+  color: var(--chrome-fg-dim, #9a9a9a);
+}
+
+.ze-palette-results {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0.25em 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ze-palette-group {
+  padding: 0.5em 1em 0.25em;
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ze-palette-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1em;
+  align-items: baseline;
+  padding: 0.35em 1em;
+  cursor: pointer;
+}
+
+.ze-palette-row.is-active {
+  background: var(--accent-bg, #3a5f8a);
+  color: #fff;
+}
+
+.ze-palette-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ze-palette-label mark {
+  background: transparent;
+  color: var(--accent-fg, #ffd479);
+  font-weight: 600;
+}
+
+.ze-palette-row.is-active .ze-palette-label mark {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* The path is the point of the palette: it teaches where the row lives. */
+.ze-palette-path {
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.ze-palette-row.is-active .ze-palette-path {
+  color: #d8e4f0;
+}
+
+.ze-palette-key {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--chrome-border, #4a4a4a);
+  border-radius: 3px;
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-family: inherit;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.ze-palette-row.is-active .ze-palette-key {
+  border-color: #d8e4f0;
+  color: #fff;
+}
+
+.ze-palette-empty {
+  padding: 1.5em 1em;
+  color: var(--chrome-fg-dim, #9a9a9a);
+  text-align: center;
+}
+
+.ze-palette-foot {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1.5em;
+  padding: 0.5em 1em;
+  border-top: 1px solid var(--chrome-border, #4a4a4a);
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 0.85em;
+}
+
+.ze-palette-foot kbd {
+  padding: 0 0.3em;
+  border: 1px solid var(--chrome-border, #4a4a4a);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.95em;
+}
+
+.ze-palette-note {
+  color: var(--accent-fg, #ffd479);
+}
+
+/* A phone has no room for a floating card at 12vh; take the whole screen. */
+@media (max-width: 600px) {
+  .ze-palette-backdrop {
+    padding-top: 0;
+    align-items: stretch;
+  }
+
+  .ze-palette {
+    width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .ze-palette-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  /* The breadcrumb is the first thing to go when space is short -- the label
+     and the key are what you act on. */
+  .ze-palette-path {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The inventory (press `?`). Same chrome as the palette, taller and scrolled,
+ * because its whole job is to show everything at once.
+ * ------------------------------------------------------------------------- */
+
+.ze-palette.ze-inventory {
+  max-height: min(80vh, calc(100vh - 6vh));
+}
+
+.ze-inventory-head {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.75em;
+  align-items: baseline;
+  padding: 0.75em 1em;
+  border-bottom: 1px solid var(--chrome-border, #4a4a4a);
+}
+
+.ze-inventory-count {
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 0.9em;
+}
+
+.ze-inventory-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-bottom: 0.5em;
+}
+
+.ze-inventory-group {
+  margin: 0;
+}
+
+.ze-inventory-badge {
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-weight: 400;
+}
+
+.ze-inventory-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows here are buttons: the whole row is the target. */
+.ze-inventory-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.ze-inventory-row:hover {
+  background: var(--accent-bg, #3a5f8a);
+}
+
+.ze-inventory-link {
+  border: 0;
+  background: transparent;
+  color: var(--accent-fg, #ffd479);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}

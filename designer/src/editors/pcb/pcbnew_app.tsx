@@ -11,9 +11,10 @@
 import { registerAiBridge } from '@vyzorix/ai';
 import { pcbBridge } from '@vyzorix/ai/pcb_bridge.js';
 import type { PcbScriptApi } from '@vyzorix/pcbnew/browser/pcb_script_api.js';
-import { type ComponentProps, useMemo } from 'react';
+import { type ComponentProps, useCallback, useMemo } from 'react';
 import type { PCBNEW_APP } from '@vyzorix/pcbnew/browser/pcbnew_app.js';
 import { PcbEditor } from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
+import { Wayfinding } from '../shared/Wayfinding.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { SaveAsDialog } from '../../fs/SaveAsDialog.js';
@@ -108,7 +109,22 @@ export function usePcbnewApp(): PCBNEW_APP {
 /** The AI pane drives the board editor while its frame exists. */
 const registerAiScriptApi = (api: PcbScriptApi) => registerAiBridge(pcbBridge(api));
 
-export function PcbEditorMount(props: Omit<ComponentProps<typeof PcbEditor>, 'app'>): JSX.Element {
+export function PcbEditorMount(
+  props: Omit<ComponentProps<typeof PcbEditor>, 'app' | 'renderWayfinding'>,
+): JSX.Element {
   const app = usePcbnewApp();
-  return <PcbEditor app={app} registerScriptApi={registerAiScriptApi} {...props} />;
+  const renderWayfinding = useCallback(
+    ({ editor, runAction, active }: { editor: 'pcb'; runAction: (id: string) => boolean; active: boolean }) => (
+      <Wayfinding editor={editor} runAction={runAction} active={active} />
+    ),
+    [],
+  );
+  return (
+    <PcbEditor
+      app={app}
+      registerScriptApi={registerAiScriptApi}
+      renderWayfinding={renderWayfinding}
+      {...props}
+    />
+  );
 }

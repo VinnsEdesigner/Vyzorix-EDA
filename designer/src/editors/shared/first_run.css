@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Vyzorix EDA and contributors.
+ *
+ * The first-run card. Floats over the canvas in the lower left, out of the way
+ * of the menu bar and the toolbars, and takes no space once dismissed.
+ */
+
+.ze-firstrun {
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  z-index: 2500;
+  width: min(20rem, calc(100vw - 2em));
+  padding: 0.75em 0.9em;
+  border: 1px solid var(--chrome-border, #4a4a4a);
+  border-radius: 6px;
+  background: var(--chrome-bg, #2b2b2b);
+  color: var(--chrome-fg, #e6e6e6);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 45%);
+  font-size: var(--ui-font-size, 13px);
+}
+
+.ze-firstrun-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.35em;
+}
+
+.ze-firstrun-close {
+  border: 0;
+  background: transparent;
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 1.2em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ze-firstrun-close:hover {
+  color: var(--chrome-fg, #e6e6e6);
+}
+
+.ze-firstrun-lede {
+  margin: 0 0 0.4em;
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 0.9em;
+}
+
+.ze-firstrun-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ze-firstrun-item {
+  display: block;
+  width: 100%;
+  padding: 0.25em 0.4em;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--accent-fg, #ffd479);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ze-firstrun-item::before {
+  content: '→ ';
+  color: var(--chrome-fg-dim, #9a9a9a);
+}
+
+.ze-firstrun-item:hover {
+  background: var(--accent-bg, #3a5f8a);
+  color: #fff;
+}
+
+.ze-firstrun-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  margin-top: 0.6em;
+  padding-top: 0.5em;
+  border-top: 1px solid var(--chrome-border, #4a4a4a);
+}
+
+.ze-firstrun-all {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--chrome-fg, #e6e6e6);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ze-firstrun-hint {
+  color: var(--chrome-fg-dim, #9a9a9a);
+  font-size: 0.8em;
+}
+
+.ze-firstrun-hint kbd {
+  padding: 0 0.25em;
+  border: 1px solid var(--chrome-border, #4a4a4a);
+  border-radius: 3px;
+  font-family: inherit;
+}
+
+/* A phone has no lower-left corner to spare; the card would cover the canvas. */
+@media (max-width: 600px) {
+  .ze-firstrun {
+    display: none;
+  }
+}

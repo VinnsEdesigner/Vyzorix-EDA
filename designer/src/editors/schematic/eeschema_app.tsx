@@ -11,7 +11,8 @@
 import { registerAiBridge } from '@vyzorix/ai';
 import { schBridge } from '@vyzorix/ai/sch_bridge.js';
 import type { SchScriptApi } from '@vyzorix/eeschema';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
+import { Wayfinding } from '../shared/Wayfinding.js';
 import type { EESCHEMA_APP } from '@vyzorix/eeschema/browser/eeschema_app.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { OpenFileDialog } from '../../fs/OpenFileDialog.js';
@@ -132,8 +133,27 @@ const registerAiScriptApi = (api: SchScriptApi) => registerAiBridge(schBridge(ap
  * with the frame, so neither lands in the entry chunk.
  */
 export function SchematicEditorMount(
-  props: Omit<ComponentProps<typeof SchematicEditor>, 'app'>,
+  props: Omit<ComponentProps<typeof SchematicEditor>, 'app' | 'renderWayfinding'>,
 ): JSX.Element {
   const app = useEeschemaApp();
-  return <SchematicEditor app={app} registerScriptApi={registerAiScriptApi} {...props} />;
+
+  // The wayfinding layer, handed to the frame as a render prop: it lives here
+  // because `eeschema` may not import `designer`, and the frame supplies the
+  // two things only it knows -- that it is the schematic editor, and how to
+  // dispatch an action id.
+  const renderWayfinding = useCallback(
+    ({ editor, runAction, active }: { editor: 'sch'; runAction: (id: string) => boolean; active: boolean }) => (
+      <Wayfinding editor={editor} runAction={runAction} active={active} />
+    ),
+    [],
+  );
+
+  return (
+    <SchematicEditor
+      app={app}
+      registerScriptApi={registerAiScriptApi}
+      renderWayfinding={renderWayfinding}
+      {...props}
+    />
+  );
 }

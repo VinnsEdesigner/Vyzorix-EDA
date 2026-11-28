@@ -227,6 +227,13 @@ export const GAL_TOOLBAR_ACTIONS: Readonly<Record<string, TOOL_ACTION>> = {
   select: ACTIONS.selectSetRect,
   selectLasso: ACTIONS.selectSetLasso,
   delete: ACTIONS.deleteTool,
+  // `ACTIONS::deleteTool` under the name its menu row uses. Edit > Delete is
+  // `ACTIONS::doDelete` (one-shot, on the selection); Edit > Interactive Delete
+  // Tool arms the tool that deletes what you click. They are two actions
+  // upstream and were dispatched under one id here, which made the menu row
+  // indistinguishable from Delete and would have made the palette offer two
+  // different commands under the same name.
+  deleteTool: ACTIONS.deleteTool,
   arc: SCH_ACTIONS.drawArc,
   bezier: SCH_ACTIONS.drawBezier,
   circle: SCH_ACTIONS.drawCircle,
