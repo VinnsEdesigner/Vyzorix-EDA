@@ -1109,6 +1109,17 @@ export class PCB_IO_KICAD_SEXPR_PARSER extends DSNLEXER {
         break;
       case 'gr_line':
       case 'gr_arc':
+      // `fp_arc` and friends only appear inside a footprint, which the
+      // footprint case handles by recursing. They are listed anyway because
+      // `parsePCB_SHAPE` reads them, and a shape spliced out of a footprint's
+      // text is a legal region item.
+      case 'fp_arc':
+      case 'fp_circle':
+      case 'fp_curve':
+      case 'fp_line':
+      case 'fp_poly':
+      case 'fp_rect':
+      case 'fp_text':
       case 'gr_circle':
       case 'gr_curve':
       case 'gr_poly':

@@ -35,6 +35,11 @@ import { boardDrawingSheet, PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js'
 import type { PCB_PAINTER } from '../pcb_painter.js';
 import { PCBNEW_SETTINGS } from '../pcbnew_settings.js';
 import { ApplyProjectToBoard, type DRC_JOB_REQUEST, loadBoardForDrc } from './drc_job.js';
+import {
+  describeRegionFailure,
+  loadBoardFromSkeleton,
+  type RegionItemText,
+} from './region_board.js';
 import { DRC_ENGINE } from '../drc/drc_engine.js';
 import { wxInitAllImageHandlers } from '@vyzorix/wx/wx_image.js';
 import {
@@ -65,6 +70,17 @@ export interface RENDER_VIEW_STATE {
   gal: Record<string, unknown>;
 }
 
+/**
+ * The region-mode half of the init message.
+ *
+ * Optional: an init without it is the whole-board path every build had before
+ * this existed, and the worker chooses on its presence.
+ */
+export interface RegionInit {
+  /** Items on screen, as `GetRegion` returned them. */
+  regionItems?: RegionItemText[];
+}
+
 export type RENDER_WORKER_REQUEST =
   | ({
       t: 'init';
@@ -85,7 +101,21 @@ export type RENDER_WORKER_REQUEST =
     } & Pick<
       DRC_JOB_REQUEST,
       'boardText' | 'boardPath' | 'boardUuid' | 'projectText' | 'rulesText' | 'rulesPath'
-    >)
+    > &
+      /**
+       * Region mode.
+       *
+       * When the window has an engine, it sends the board's *skeleton* and the
+       * items that are on screen instead of the whole board text. The worker
+       * parses the skeleton and adds the items -- the same board the painter
+       * would otherwise have held, minus the thousands of items off screen.
+       * Measured on One-Air-Max: 2.8 KB + 37 items against 2.4 MB.
+       *
+       * `boardText` is still required by the type (the DRC job's shape) and is
+       * the empty string in this mode: nothing here reads it when
+       * `regionItems` is present.
+       */
+      RegionInit)
   | { t: 'view'; view: RENDER_VIEW_STATE }
   | { t: 'batch'; batch: RENDER_VIEW_BATCH };
 
@@ -234,7 +264,23 @@ if (g.WorkerGlobalScope !== undefined) {
 
     pcbnew.m_ColorTheme = msg.colorTheme.name;
 
-    board = loadBoardForDrc(msg);
+    if (msg.regionItems) {
+      // Skeleton plus the visible items. `loadBoardFromSkeleton` owns the parse
+      // order (skeleton first: a zone resolves its net through the board) and
+      // the version, which a standalone item's text does not carry.
+      const loaded = loadBoardFromSkeleton(
+        msg.boardText,
+        msg.regionItems,
+        msg.boardPath,
+        msg.boardUuid,
+      );
+      board = loaded.board;
+
+      const failure = describeRegionFailure(loaded);
+      if (failure) scope.postMessage({ t: 'error', message: failure });
+    } else {
+      board = loadBoardForDrc(msg);
+    }
     project.boardPath = msg.boardPath;
     project.rulesText = msg.rulesText;
     project.rulesPath = msg.rulesPath;

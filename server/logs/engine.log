@@ -170,3 +170,8 @@
 [2026-11-28T06:17:47.798Z] [engine]   service  : vyzorix.engine.v1.EngineService
 [2026-11-28T06:17:47.798Z] [engine] Set in the app's .env.local:
 [2026-11-28T06:17:47.798Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T07:52:28.661Z] [engine] Vyzorix EDA engine server
+[2026-11-28T07:52:28.661Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T07:52:28.661Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T07:52:28.661Z] [engine] Set in the app's .env.local:
+[2026-11-28T07:52:28.661Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718

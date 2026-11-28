@@ -16,6 +16,8 @@
 import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import { VIEW } from '@vyzorix/common/view/view.js';
+import { regionSource } from './region_source.js';
+import type { RegionItemText } from './region_board.js';
 import type { BOARD } from '../board.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import type { PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';
@@ -82,6 +84,48 @@ export class RENDER_WORKER_HOST {
   private readonly m_env: RENDER_WORKER_HOST_ENV;
   private m_worker: Worker | null = null;
   private m_workerCanvas: HTMLCanvasElement | null = null;
+
+  /** Set while a region-mode init is in flight, so the message carries it. */
+  private m_regionItems: RegionItemText[] | null = null;
+
+  /**
+   * The skeleton plus a screenful of items, or null to send the whole board.
+   *
+   * Returning `'cancelled'` means the session was torn down while the round
+   * trips were in flight, and the caller must stop -- starting a worker against
+   * a board the window has moved on from is how two boards end up drawn.
+   */
+  private async buildRegionInit(
+    aBoard: BOARD,
+  ): Promise<string | 'cancelled' | null> {
+    const source = regionSource();
+    if (!source) return null;
+
+    this.m_regionItems = null;
+
+    try {
+      const bounds = aBoard.GetBoardEdgesBoundingBox();
+      const [skeleton, items] = await Promise.all([
+        source.skeleton(),
+        source.items({
+          x: bounds.GetX(),
+          y: bounds.GetY(),
+          w: bounds.GetWidth(),
+          h: bounds.GetHeight(),
+        }),
+      ]);
+
+      this.m_regionItems = items;
+      return skeleton;
+    } catch (e) {
+      // A region fetch that fails is not a reason to draw nothing: fall back to
+      // the whole board, which is the path every build without an engine takes.
+      // Slower and heavier, but correct, and it logs why.
+      console.warn('render: region fetch failed, sending the whole board', e);
+      this.m_regionItems = null;
+      return null;
+    }
+  }
   private m_destroyed = false;
   private m_viewLoop = 0;
   private m_lastView = '';
@@ -188,9 +232,15 @@ export class RENDER_WORKER_HOST {
 
     const offscreen = wc.transferControlToOffscreen();
 
+    // With an engine, the worker gets the skeleton plus what is on screen; the
+    // window never serialises the whole board for the painter. Without one it is
+    // the transport text it always was, so a build with no server is unchanged.
+    const regionInit = await this.buildRegionInit(aBoard);
+    if (regionInit === 'cancelled') return;
+
     // A transport, as the DRC and fill jobs' board text; edits made while it is written reach
     // the worker as batches, which it holds until the board is in.
-    const boardText = await FormatBoardAsync(
+    const boardText = regionInit ?? await FormatBoardAsync(
       aBoard,
       () => new Promise((r) => setTimeout(r, 0)),
       () => session !== this.m_session,
@@ -230,6 +280,10 @@ export class RENDER_WORKER_HOST {
         t: 'init',
         canvas: offscreen,
         boardText,
+        // Present only in region mode: the worker parses `boardText` as a
+        // skeleton and adds these. `undefined` makes the message the object it
+        // always was.
+        ...(this.m_regionItems ? { regionItems: this.m_regionItems } : {}),
         boardPath: aBoard.GetFileName(),
         boardUuid: aBoard.m_Uuid,
         projectText: frame.GetProjectText?.() ?? null,

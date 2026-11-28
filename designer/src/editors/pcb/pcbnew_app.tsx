@@ -11,11 +11,12 @@
 import { registerAiBridge } from '@vyzorix/ai';
 import { pcbBridge } from '@vyzorix/ai/pcb_bridge.js';
 import type { PcbScriptApi } from '@vyzorix/pcbnew/browser/pcb_script_api.js';
-import { type ComponentProps, useCallback, useMemo } from 'react';
+import { type ComponentProps, useCallback, useEffect, useMemo } from 'react';
 import type { PCBNEW_APP } from '@vyzorix/pcbnew/browser/pcbnew_app.js';
 import { PcbEditor } from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
 import { Wayfinding } from '../shared/Wayfinding.js';
 import { installServerDrc } from '../shared/serverDrc.js';
+import { closeRegionSource, installRegionSource } from '../shared/serverRegionSource.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { SaveAsDialog } from '../../fs/SaveAsDialog.js';
@@ -121,6 +122,28 @@ export function PcbEditorMount(
   // `installServerDrc` is a no-op without a configured engine, so a build with
   // no server keeps DRC on this tab's worker unchanged.
   useMemo(() => installServerDrc(), []);
+
+  // The renderer's board source. With an engine, the worker is handed the
+  // board's skeleton and its items instead of 2.4 MB of text, which is the
+  // difference between 241 MB of heap and something a phone survives. Without
+  // one this installs nothing and the window sends the whole board as before.
+  //
+  // Keyed on the file name and the text: a different board, or the same one
+  // reloaded, is a different session.
+  useEffect(() => {
+    let cancelled = false;
+    void installRegionSource(props.fileName, props.text).then((ok) => {
+      if (!ok && !cancelled) {
+        // Not an error: no engine configured is the ordinary local-first case.
+        // Said once at debug level so a surprising fallback is findable.
+        console.debug('render: no engine, the painter will hold the whole board');
+      }
+    });
+    return () => {
+      cancelled = true;
+      void closeRegionSource();
+    };
+  }, [props.fileName, props.text]);
 
   const renderWayfinding = useCallback(
     ({ editor, runAction, active }: { editor: 'pcb'; runAction: (id: string) => boolean; active: boolean }) => (
