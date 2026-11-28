@@ -40,7 +40,7 @@ import { _ } from '@vyzorix/wx/translation.js';
 import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `URL_GET_INVOLVED`. */
-export const URL_GET_INVOLVED = 'https://github.com/Vyzorix EDA/vyzorix-designer';
+export const URL_GET_INVOLVED = 'https://github.com/Vyzorix-EDA/Vyzorix-EDA';
 /** `URL_DONATE`: KiCad's own page. No menu row runs ACTIONS::donate here. */
 export const URL_DONATE = 'https://go.kicad.org/app-donate';
 /** `URL_DOCUMENTATION`: the handbook ACTIONS::help opens. */
@@ -48,7 +48,7 @@ export const URL_DOCUMENTATION = 'https://docs.vyzorix.com/';
 /** The getting-started guide ACTIONS::gettingStarted opens. */
 export const URL_GETTING_STARTED = 'https://docs.vyzorix.com/getting-started';
 /** Where ACTIONS::reportBug files an issue. */
-export const REPORT_BUG_URL = 'https://github.com/Vyzorix EDA/vyzorix-designer/issues';
+export const REPORT_BUG_URL = 'https://github.com/Vyzorix-EDA/Vyzorix-EDA/issues';
 
 /**
  * Handle actions that are shared between different applications

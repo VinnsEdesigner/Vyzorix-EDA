@@ -76,7 +76,7 @@ your own machine, in the browser's local store or in a local SQLite file.
 | **Open from GitHub** | Any public repository's KiCad project opens read-only, with "Save a copy" to make it yours |
 
 The port is ongoing and some dialogs and rarely used tools are not there yet.
-If something you rely on is missing, [open an issue](https://github.com/Vyzorix EDA/vyzorix-designer/issues).
+If something you rely on is missing, [open an issue](https://github.com/Vyzorix-EDA/Vyzorix-EDA/issues).
 
 ### Add an "Open in Vyzorix EDA" badge to your KiCad repository
 
@@ -151,7 +151,7 @@ The full reasoning, with numbers, is in **[WHY-TYPESCRIPT.md](./WHY-TYPESCRIPT.m
 | Tests | Vitest (1,500+ test files), mutation-tested |
 
 ```
-vyzorix-designer/
+Vyzorix-EDA/
   designer/          # the app: launcher, editor frames, cloud sync, encryption
   eeschema/          # schematic engine (port of KiCad's eeschema/)
   pcbnew/            # board engine (port of KiCad's pcbnew/)
@@ -245,5 +245,5 @@ KiCad library exception. Full attribution: [NOTICE.md](./NOTICE.md).
 
 ## Contact
 
-Questions, bugs or collaboration: [open an issue](https://github.com/Vyzorix EDA/vyzorix-designer/issues),
+Questions, bugs or collaboration: [open an issue](https://github.com/Vyzorix-EDA/Vyzorix-EDA/issues),
 open an issue on this repository.

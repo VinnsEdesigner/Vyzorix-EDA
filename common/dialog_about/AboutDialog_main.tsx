@@ -81,7 +81,7 @@ function buildKicadAboutBanner(aAppIcon: string, aInfo: ABOUT_APP_INFO): void {
   description += '<ul>';
   description += `<li>The official ${PRODUCT} website - ${HtmlHyperlink('https://www.vyzorix.com')}</li>`;
   description += `<li>Documentation - ${HtmlHyperlink('https://docs.vyzorix.com/')}</li>`;
-  description += `<li>Source code - ${HtmlHyperlink('https://github.com/Vyzorix EDA/vyzorix-designer')}</li>`;
+  description += `<li>Source code - ${HtmlHyperlink('https://github.com/Vyzorix-EDA/Vyzorix-EDA')}</li>`;
   description += '</ul></p>';
 
   description += '<p><b><u>Bug tracker</u></b>';
