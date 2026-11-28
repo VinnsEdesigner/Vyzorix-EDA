@@ -72,10 +72,10 @@ the way `kicad-cli` does.
 | | |
 |---|---|
 | **Power path** | J1 → C1 → U1 (VIN pins 5 and 7) at the lower left; SW leaves pin 8 to the right into D1 and L1, then C4/C5 and J2 on the right. |
-| **Input loop** | C1 sits 6 mm from the VIN pins, its GND pad stitched to the plane by a via 1.7 mm away. |
-| **Switch node** | U1 pin 8 → L1 pin 1 is one 7.3 mm track at 0.6 mm; D1's cathode and C3's SW end tap off it. D1's anode drops to the plane by a via beside the diode. |
+| **Input loop** | C1's VIN pad is 4.9 mm from U1's VIN pad 5 (7 mm of track), its GND pad stitched to the plane by a via 1.7 mm away. |
+| **Switch node** | U1 pin 8 → L1 pin 1 is one 8.3 mm track at 0.6 mm; D1's cathode and C3's SW end tap off it, 18.4 mm of copper in the whole net. D1's anode drops to the plane by a via beside the diode. |
 | **Bootstrap** | C3 sits above the package, its two pads reached by 0.25 mm tracks up from BOOT (pin 1) and up from SW (pin 8), so the loop stays local and never crosses the switch node. |
-| **Feedback** | R1/R2 sit beside the FB pin; the FB net is 13 mm and never runs under the switch node. The sense line is a separate 0.25 mm trace taken from the output-capacitor node and routed along the top edge, away from SW. |
+| **Feedback** | R1/R2 sit beside the FB pin and the FB net is 23.6 mm of 0.25 mm track, routed down and around the divider and never under the switch node. The sense line is a separate 0.25 mm trace taken from the output-capacitor node and routed along the top edge, away from SW. |
 | **Ground** | B.Cu plane with thermal reliefs; every SMD ground pad gets a 0.8/0.4 mm via beside it, and U1's exposed pad already carries eight thermal vias in the footprint. |
 | **Widths** | 0.6 mm on VIN, VOUT, SW and the ground stubs; 0.25 mm on FB, BOOT and the sense line. |
 
