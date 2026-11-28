@@ -147,6 +147,161 @@ export function exportDrill(s: Session): OutputFile[] {
 }
 
 /** Pick-and-place, in the format assembly houses expect by default. */
+
+/**
+ * The board as one SVG: every plotted layer, each in its own colour.
+ *
+ * `kicad-cli pcb export svg` writes a file per layer because a plot is a
+ * stencil. A *picture* of the board is what a person wants when they check
+ * their work, so the per-layer documents are merged here into one, each body
+ * wrapped in `<g data-layer="…">` and left in the layer's own colour
+ * (`SetBlackAndWhite(false)` is what makes the plotter emit them). The groups
+ * are what make it more than a picture: a viewer — or a test — can hide or
+ * count a named layer without parsing coordinates.
+ *
+ * Vector, not raster: nothing headless can rasterise without a browser engine
+ * to do it, and an SVG opens anywhere.
+ */
+export function exportSvg(s: Session): OutputFile[] {
+  const board = s.board;
+
+  // A picture, not a stencil: copper bottom-up (so the top layer is not painted
+  // over by the plane under it), then the silks, then the outline on top. Mask,
+  // paste and fab are stencils, not a picture, and each would cover the last.
+  const layers: PCB_LAYER_ID[] = [];
+  const copper = board.GetCopperLayerCount();
+  if (copper > 1) layers.push(PCB_LAYER_ID.B_Cu);
+  for (let i = copper - 2; i >= 1; i--) layers.push(board.GetLayerID(`In${i}.Cu`));
+  layers.push(PCB_LAYER_ID.F_Cu, PCB_LAYER_ID.B_SilkS, PCB_LAYER_ID.F_SilkS);
+  layers.push(PCB_LAYER_ID.Edge_Cuts);
+
+  const parts: { layer: string; body: string; viewBox: string; width: string; height: string }[] =
+    [];
+
+  for (const layer of layers) {
+    const params = new PCB_PLOT_PARAMS();
+    params.assign(board.GetPlotOptions());
+    params.SetFormat(PLOT_FORMAT.SVG);
+    params.SetPlotFrameRef(false);
+    params.SetMirror(false);
+    params.SetNegative(false);
+    params.SetAutoScale(false);
+    params.SetScale(1);
+    params.SetDrillMarksType(DRILL_MARKS.NO_DRILL_SHAPE);
+    // The plotter reads its pen colours from this, so a picture has them.
+    params.SetBlackAndWhite(false);
+    // Hug the board instead of drawing a small board on an A4 page.
+    params.SetSvgFitPageToBoard(true);
+    params.SetLayerSelection(new LSET([layer]));
+
+    let file: OutputFile | null = null;
+    const plotter = new PCB_PLOTTER(board, new Reporter(), params);
+    plotter.Plot(
+      '',
+      [layer],
+      [],
+      false,
+      (name: string, bytes: Uint8Array) => {
+        file = { name, bytes };
+      },
+      new Date(),
+    );
+
+    if (!file) continue;
+    const text = new TextDecoder().decode((file as OutputFile).bytes);
+    const open = /<svg[^>]*width="([^"]*)"[^>]*height="([^"]*)"[^>]*viewBox="([^"]*)"/.exec(text);
+    const bodyStart = text.indexOf('>', text.indexOf('<svg'));
+    const bodyEnd = text.lastIndexOf('</svg>');
+    if (!open || bodyStart < 0 || bodyEnd < 0) continue;
+
+    // The plotter's body, whole: slicing from the first inner `<g>` would drop
+    // an opening tag and leave its closer behind, which is not a document.
+    let body = text.slice(bodyStart + 1, bodyEnd);
+
+    // Then drop its page-sized background — one per layer would paint over the
+    // layers before it. It is the first group, and it is the one whose content
+    // is a single `<rect>` and nothing else.
+    const firstGroup = body.indexOf('<g ');
+    if (firstGroup >= 0) {
+      let depth = 0;
+      let end = -1;
+      for (let i = firstGroup; i < body.length; i++) {
+        if (body.startsWith('<g', i)) depth += 1;
+        else if (body.startsWith('</g>', i)) {
+          depth -= 1;
+          if (depth === 0) {
+            end = i + 4;
+            break;
+          }
+        }
+      }
+      const group = end > 0 ? body.slice(firstGroup, end) : '';
+      if (group && group.includes('<rect') && !group.includes('<path')) {
+        body = body.slice(0, firstGroup) + body.slice(end);
+      }
+    }
+
+    parts.push({
+      layer: board.GetLayerName(layer),
+      body,
+      viewBox: open[3] as string,
+      width: open[1] as string,
+      height: open[2] as string,
+    });
+  }
+
+  if (parts.length === 0) return [];
+
+  const body = parts.map((p) => `<g data-layer="${p.layer}">${p.body}</g>`).join('\n');
+
+  // Crop to what was drawn. The plot lays the board on the page, so the page's
+  // own viewBox leaves a thumbnail in the corner of an A4 sheet; the coordinates
+  // are already in the document's own space, so their extent is the crop.
+  const extent = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+  const note = (x: number, y: number): void => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    extent.minX = Math.min(extent.minX, x);
+    extent.minY = Math.min(extent.minY, y);
+    extent.maxX = Math.max(extent.maxX, x);
+    extent.maxY = Math.max(extent.maxY, y);
+  };
+  for (const [, d] of body.matchAll(/\sd="([^"]*)"/g)) {
+    const numbers = (d ?? '').match(/-?\d+(?:\.\d+)?/g) ?? [];
+    for (let i = 0; i + 1 < numbers.length; i += 2) {
+      note(Number(numbers[i]), Number(numbers[i + 1]));
+    }
+  }
+  for (const [, x, y, w, h] of body.matchAll(
+    /<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="(-?[\d.]+)" height="(-?[\d.]+)"/g,
+  )) {
+    note(Number(x), Number(y));
+    note(Number(x) + Number(w), Number(y) + Number(h));
+  }
+
+  const haveExtent = Number.isFinite(extent.minX) && extent.maxX > extent.minX;
+  const pad = haveExtent ? Math.max(0.5, (extent.maxX - extent.minX) * 0.02) : 0;
+  const viewBox = haveExtent
+    ? `${(extent.minX - pad).toFixed(2)} ${(extent.minY - pad).toFixed(2)} ` +
+      `${(extent.maxX - extent.minX + 2 * pad).toFixed(2)} ${(extent.maxY - extent.minY + 2 * pad).toFixed(2)}`
+    : (parts[0] as (typeof parts)[number]).viewBox;
+  const [vbX = 0, vbY = 0, vbW = 100, vbH = 100] = viewBox.split(/\s+/).map(Number);
+
+  // 10 px per millimetre: big enough to read, small enough to sit in a page.
+  const doc =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<svg xmlns="http://www.w3.org/2000/svg" version="1.1" ` +
+    `width="${Math.round(vbW * 10)}" height="${Math.round(vbH * 10)}" viewBox="${viewBox}">\n` +
+    `<rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" fill="#000000"/>\n` +
+    `${body}\n</svg>\n`;
+
+  return [
+    {
+      name: `${board.GetFileName().replace(/\.kicad_pcb$/, '') || 'board'}.svg`,
+      bytes: new TextEncoder().encode(doc),
+    },
+  ];
+}
+
 export function exportPosition(s: Session): OutputFile[] {
   const board = s.board;
   const files: OutputFile[] = [];
@@ -155,10 +310,14 @@ export function exportPosition(s: Session): OutputFile[] {
   writer.SetOptions({ x: 0, y: 0 });
   writer.SetFileSink((name: string, bytes: Uint8Array) => files.push({ name, bytes }));
 
+  // The writer names the file it is given; an empty name is a file with no name,
+  // which a caller cannot save. `<board>-<side>.pos` is what the dialog writes.
+  const base = (board.GetFileName() || 'board.kicad_pcb').replace(/\.kicad_pcb$/, '');
+
   // Front and back separately: assembly needs both, and each names its own file.
-  writer.CreatePlaceFile('', PCB_LAYER_ID.F_Cu, false, true, false);
+  writer.CreatePlaceFile(`${base}-F.pos`, PCB_LAYER_ID.F_Cu, false, true, false);
   if (board.GetCopperLayerCount() > 1) {
-    writer.CreatePlaceFile('', PCB_LAYER_ID.B_Cu, false, true, false);
+    writer.CreatePlaceFile(`${base}-B.pos`, PCB_LAYER_ID.B_Cu, false, true, false);
   }
 
   return files;

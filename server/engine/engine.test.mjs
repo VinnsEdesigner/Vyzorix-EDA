@@ -369,3 +369,171 @@ test('a part the board lacks is reported missing, then added from its footprint 
   assert.match(doc.body.text, /\(net "\/A"\)/);
   assert.match(doc.body.text, /\(net "\/B"\)/);
 });
+
+/** Start a DRC job and wait for it: every design-rule test needs this. */
+async function runDrc(session) {
+  const started = await rpc('StartDrc', { session });
+  for (let i = 0; i < 240; i++) {
+    const status = await rpc('GetDrcStatus', { job: started.body.job });
+    if (status.body.state !== 'JOB_STATE_RUNNING' && status.body.state !== 'JOB_STATE_QUEUED') {
+      const result = await rpc('GetDrcResult', { job: started.body.job });
+      return result.body.diagnostics ?? [];
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('DRC did not finish');
+}
+
+test('finds the pads on a net without reading the whole board', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  // The question this exists to answer: which pad of U1 is VIN, and which is EN?
+  const vin = await rpc('QueryItems', { session, types: ['pads'], refs: ['U1'], nets: ['/VIN'] });
+  assert.equal(vin.status, 200);
+  assert.equal(vin.body.total, 1);
+  assert.deepEqual(
+    vin.body.items.map((i) => i.pad),
+    ['7'],
+  );
+  for (const item of vin.body.items) {
+    assert.equal(item.net, '/VIN');
+    assert.equal(item.ref, 'U1');
+    assert.equal(item.size, '1.55 x 0.6');
+    assert.equal(Number(item.at.x), 36700000);
+    assert.equal(Number(item.at.y), 21365000);
+  }
+
+  // Two filters narrow to one item, which is the "eyeballs" step this replaces.
+  const en = await rpc('QueryItems', { session, types: ['pads'], refs: ['U1'], nets: ['/ENA'] });
+  assert.deepEqual(
+    en.body.items.map((i) => i.pad),
+    ['5'],
+  );
+
+  // Net filters work on copper too, with no reference to name — and the count it
+  // gives agrees with the file, which is the only way to know it read them all.
+  const doc = await rpc('GetDocument', { session });
+  const gndInFile = doc.body.text
+    .split('(segment ')
+    .slice(1)
+    .map((chunk) => chunk.slice(0, chunk.indexOf('(uuid')))
+    .filter((chunk) => chunk.includes('(net "GND")')).length;
+  const gndTracks = await rpc('QueryItems', { session, types: ['tracks'], nets: ['GND'] });
+  assert.equal(gndTracks.body.total, gndInFile);
+  assert.ok(gndInFile > 0, 'the fixture should have ground tracks');
+  for (const item of gndTracks.body.items) assert.equal(item.net, 'GND');
+
+  // A limit truncates the list, never the count.
+  const limited = await rpc('QueryItems', { session, types: ['pads'], limit: 3 });
+  assert.equal(limited.body.items.length, 3);
+  assert.ok(limited.body.total > 3);
+
+  // An empty filter matches nothing when the type does not exist.
+  const none = await rpc('QueryItems', { session, types: ['blobs'] });
+  assert.equal(none.body.total ?? 0, 0);
+});
+
+test('reads the netclass and the DRC rule table the engine actually uses', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const settings = await rpc('GetSettings', { session: open.body.session });
+  assert.equal(settings.status, 200);
+
+  const defaultClass = settings.body.netclasses.find((n) => n.isDefault);
+  assert.ok(defaultClass, 'there is always a default class');
+  assert.equal(defaultClass.name, 'Default');
+  assert.equal(defaultClass.clearance, '200000', 'KiCad default clearance is 0.2 mm');
+
+  // Every non-error rule is listed with the code a diagnostic carries, so a
+  // caller can wire "ignore that finding" to "that rule".
+  const silk = settings.body.severities.find((s) => s.rule === 'silk_overlap');
+  assert.ok(silk, 'silk_overlap should be a rule');
+  assert.ok(silk.errorCode > 0);
+  assert.ok(['error', 'warning', 'ignore'].includes(silk.severity));
+});
+
+test('a tighter clearance class makes DRC find what it could not see, and ignoring it silences', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  // The board as shipped is clean at 0.2 mm.
+  assert.equal((await runDrc(session)).length, 0);
+
+  // Ask for 3 mm and the same board is full of clearance findings: the number
+  // DRC uses is the netclass, not a constant.
+  const tighten = await rpc('UpdateSettings', {
+    session,
+    netclasses: [{ name: '', clearance: '3000000' }],
+  });
+  assert.equal(tighten.status, 200, JSON.stringify(tighten.body));
+  assert.ok(Number(tighten.body.applied ?? 0) > 0, JSON.stringify(tighten.body));
+
+  const strict = await runDrc(session);
+  assert.ok(strict.length > 0, 'a 3 mm clearance should flag this board');
+  const codes = new Set(strict.map((d) => d.errorCode));
+
+  // One of those codes is a rule with a name; ignoring that rule silences it,
+  // which is the other half of the same feature.
+  const settings = await rpc('GetSettings', { session });
+  const rule = settings.body.severities.find((s) => codes.has(s.errorCode));
+  assert.ok(rule, 'every finding should map to a named rule');
+
+  const silence = await rpc('UpdateSettings', {
+    session,
+    severities: [{ rule: rule.rule, severity: 'ignore' }],
+  });
+  assert.equal(silence.status, 200);
+  const afterIgnore = await runDrc(session);
+  assert.equal(
+    afterIgnore.filter((d) => d.errorCode === rule.errorCode).length,
+    0,
+    `${rule.rule} was ignored but still reported`,
+  );
+
+  // Back to the real rules, and back to clean.
+  await rpc('UpdateSettings', {
+    session,
+    netclasses: [{ name: '', clearance: '200000' }],
+    severities: [{ rule: rule.rule, severity: 'error' }],
+  });
+  assert.equal((await runDrc(session)).length, 0);
+});
+
+test('writes the board as one SVG, one named group per layer', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const r = await rpc('Export', { session: open.body.session, svg: true });
+  assert.equal(r.status, 200);
+
+  const file = r.body.files.find((f) => f.name.endsWith('.svg'));
+  assert.ok(file, `expected an svg: ${JSON.stringify(r.body.files.map((f) => f.name))}`);
+  const svg = Buffer.from(file.bytes, 'base64').toString('utf8');
+
+  assert.match(svg, /<svg /);
+  for (const layer of ['F.Cu', 'B.Cu', 'F.Silkscreen', 'Edge.Cuts']) {
+    assert.match(svg, new RegExp(`data-layer="${layer.replace('.', '\\.')}"`), `${layer} group`);
+  }
+  assert.match(svg, /<path /, 'the drawing is vector, not a raster');
+
+  // Each layer in its own colour is what makes it a picture rather than a
+  // stack of identical stencils.
+  const colours = new Set(
+    [...svg.matchAll(/stroke:(#[0-9a-fA-F]{6})/g)].map((m) => m[1].toLowerCase()),
+  );
+  assert.ok(colours.size > 1, `expected several layer colours, got ${[...colours].join(', ')}`);
+});

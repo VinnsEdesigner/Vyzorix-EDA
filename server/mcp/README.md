@@ -30,12 +30,15 @@ would be a second supervisor.
 | `read_document` | The whole board as KiCad s-expression text |
 | `read_skeleton` | Layers, stackup, settings, and every net with the **code** an edit needs — a few KB, no items |
 | `read_region` | Items in a rectangle; the cheap way to read a large board |
+| `find_items` | Items by **what they are** — types, refs, pads, nets, layers, a region |
 | `read_ratsnest` | Unconnected pairs in a region |
 | `add_track` / `add_via` | Add copper, on the net you name |
 | `move_items` / `delete_items` | By KiCad UUID |
 | `undo` / `redo` | One tool call is one undo step |
 | `save_document` | The result, as a file would be written |
 | `run_drc` | Violations, with rule, message and position |
+| `read_settings` | Netclasses, every DRC rule's severity, the board minimums |
+| `update_settings` | Set a netclass and the nets it owns, a rule to ignore, a minimum |
 
 ### Capabilities the engine *solves*
 
@@ -48,6 +51,9 @@ These are not "apply this operation" — the engine works them out:
 | `add_zone` | A copper zone from an outline |
 | `fill_zones` | Pour copper into every zone |
 | `update_from_netlist` | **Update PCB from Schematic**, and its dry run as a check: every pad gets the net the netlist says, nets the board lacks are added, and a part the board has not got can be sent as `.kicad_mod` text. The dry run is the comparison DRC cannot make — a pad on the wrong net clears perfectly |
+| `update_settings` + `run_drc` | The pair that makes a rule real: tighten a netclass clearance to 0.3 mm and the next DRC checks 0.3 mm. Ignore a rule and it stops being reported; the diagnostic's `error_code` is the same code the severity map is keyed by |
+
+`export_board` also writes **one SVG** for a person: every plotted layer in its own colour and its own `<g data-layer="…">`, cropped to the board. `kicad-cli` writes a file per layer because a plot is a stencil; this is a picture, for looking at your own work.
 
 `route` is the one that matters most: it means a model can say *"connect these
 two pads"* instead of *"here are forty track segments I computed myself"*.

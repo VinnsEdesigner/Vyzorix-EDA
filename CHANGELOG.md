@@ -35,6 +35,20 @@ Vyzorix EDA is a fork of ZiroEDA Designer. The fork changes:
 - **Rebranded** to Vyzorix EDA, including the `@vyzorix/*` package scope.
 
 ### Added
+- **The engine answers questions about a board, not just about UUIDs.** `QueryItems` (MCP
+  `find_items`) finds items by what they are — type, reference, pad number, net, layer or
+  region — and returns each match with the UUID an edit needs. "Which pads of U1 are on
+  SW?" used to mean dumping a region and reading it.
+- **Design rules are readable and editable**: `GetSettings` / `UpdateSettings` (MCP
+  `read_settings` / `update_settings`) expose the netclasses (clearance, track width, via
+  size, and the nets each owns), every DRC rule's severity with both KiCad's settings key
+  and the error code a diagnostic carries, and the board-wide minimums. Tightening the
+  default class to 0.3 mm makes the next DRC check 0.3 mm; ignoring a rule stops it being
+  reported. The settings reach the DRC job through the project text it re-parses, which is
+  where KiCad keeps them — before this the job could not see a session's rules at all.
+- **`export_board` writes the board as one SVG.** Per-layer plots are stencils; this is one
+  document with every layer in its own colour and its own `<g data-layer="…">`, cropped to
+  the board — the visual check that used to mean writing a plotter.
 - **The engine can update the board from the schematic netlist**, which is the step that
   was missing: `UpdateFromNetlist` runs KiCad's own `BOARD_NETLIST_UPDATER` headless — every
   pad gets the net the netlist names, nets the board lacks are added, footprints are linked

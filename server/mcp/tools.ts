@@ -617,6 +617,167 @@ export function tools(engine: Engine): ToolDef[] {
       },
     },
 
+    {
+      name: 'find_items',
+      title: 'Find items by what they are',
+      description:
+        'Answer "which pads are on SW", "where is U3", "what copper is on B.Cu" — the question you have ' +
+        'before you edit something. Filters are ANDed and all optional: `types` (footprint, pad, track, ' +
+        'via, zone, graphic, text), `refs`, `pads`, `nets`, `layers`, a `region`, and a `limit`. Each ' +
+        'match comes back with the UUID an edit needs, its net, layer and position. `total` counts the ' +
+        'matches before `limit`.',
+      inputSchema: {
+        session: sessionArg,
+        types: z.array(z.string()).optional(),
+        refs: z.array(z.string()).optional().describe('Footprint references, e.g. ["U3"].'),
+        pads: z.array(z.string()).optional().describe('Pad numbers, e.g. ["1"].'),
+        nets: z.array(z.string()).optional().describe('Net names, e.g. ["/SW"].'),
+        layers: z.array(z.string()).optional().describe('Layer names, e.g. ["F.Cu"].'),
+        region: z
+          .object({ x: z.number(), y: z.number(), width: z.number(), height: z.number() })
+          .optional()
+          .describe('Only items inside this box, internal units.'),
+        limit: z.number().optional().describe('Stop after this many; 0 (default) means all.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.queryItems({
+          session: doc.session,
+          types: a.types ?? [],
+          refs: a.refs ?? [],
+          pads: a.pads ?? [],
+          nets: a.nets ?? [],
+          layers: a.layers ?? [],
+          limit: a.limit ?? 0,
+          ...(a.region
+            ? {
+                region: {
+                  origin: { x: iu(a.region.x), y: iu(a.region.y) },
+                  size: { x: iu(a.region.width), y: iu(a.region.height) },
+                },
+              }
+            : {}),
+        });
+
+        if (r.items.length === 0) return text('no items match');
+        const header = `${r.items.length} of ${r.total} match(es)`;
+        const rows = r.items.map((i) => {
+          const where = `${(Number(i.at?.x ?? 0n) / 1e6).toFixed(2)},${(Number(i.at?.y ?? 0n) / 1e6).toFixed(2)}`;
+          const who = [i.ref, i.pad ? `pad ${i.pad}` : '', i.net ? `net ${i.net}` : '', i.layer]
+            .filter(Boolean)
+            .join(' ');
+          const size = i.size ? ` ${i.size}` : '';
+          return `  ${i.type} ${who} @ ${where}${size} [${i.id}]`;
+        });
+        return text([header, ...rows].join('\n'));
+      },
+    },
+    {
+      name: 'read_settings',
+      title: 'Read the design rules',
+      description:
+        'Netclasses (clearance, track width, via size, and the nets each owns), every DRC rule with its ' +
+        'severity and error code, and the board-wide minimums. Read this before asking for a tighter ' +
+        'board: the clearance DRC uses is the netclass you are about to see.',
+      inputSchema: { session: sessionArg },
+      handler: async ({ session }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.getSettings({ session: doc.session });
+        const mm = (v: bigint | undefined): string => (Number(v ?? 0n) / 1e6).toFixed(3);
+        const classes = r.netclasses.map(
+          (n) =>
+            `  ${n.isDefault ? '*' : ' '}${n.name}: clearance ${mm(n.clearance)}, track ${mm(n.trackWidth)}, ` +
+            `via ${mm(n.viaDiameter)}/${mm(n.viaDrill)}${n.nets.length ? ` — ${n.nets.join(', ')}` : ''}`,
+        );
+        const ignored = r.severities.filter((s) => s.severity !== 'error');
+        const ruleLines = ignored.map((s) => `  ${s.rule}: ${s.severity} (code ${s.errorCode})`);
+        return text(
+          [
+            `netclasses (* = default):\n${classes.join('\n') || '  (none)'}`,
+            `rules that are not errors:\n${ruleLines.join('\n') || '  (all errors)'}`,
+            `board minimums: clearance ${mm(r.minClearance)}, track ${mm(r.minTrackWidth)}, ` +
+              `via ${mm(r.minViaDiameter)}, hole ${mm(r.minThroughHole)}, ` +
+              `copper-to-edge ${mm(r.copperEdgeClearance)}, silk ${mm(r.silkClearance)}`,
+          ].join('\n\n'),
+        );
+      },
+    },
+    {
+      name: 'update_settings',
+      title: 'Change design rules',
+      description:
+        'Set a netclass (clearance, track width, via size) and the nets it owns, a DRC rule to error / ' +
+        'warning / ignore, or a board-wide minimum. This is what makes "route the power path at 0.6 mm ' +
+        'with 0.3 mm clearance" a request: the router reads the netclass it is handed and DRC reads the ' +
+        'same numbers, so tightening one tightens the other. Netclasses are project data in KiCad, so ' +
+        'these edits live in this session and are not written into the .kicad_pcb.',
+      inputSchema: {
+        session: sessionArg,
+        netclass: z
+          .object({
+            name: z.string().optional().describe('Empty or "Default" edits the default class.'),
+            clearance: z.number().optional().describe('Internal units, e.g. 300000 for 0.3 mm.'),
+            trackWidth: z.number().optional(),
+            viaDiameter: z.number().optional(),
+            viaDrill: z.number().optional(),
+            nets: z.array(z.string()).optional().describe('Nets to assign to this class.'),
+          })
+          .optional(),
+        severities: z
+          .array(z.object({ rule: z.string(), severity: z.enum(['error', 'warning', 'ignore']) }))
+          .optional()
+          .describe('Rule ids as read_settings prints them, e.g. silk_overlap.'),
+        minClearance: z.number().optional(),
+        minTrackWidth: z.number().optional(),
+        minViaDiameter: z.number().optional(),
+        minThroughHole: z.number().optional(),
+        copperEdgeClearance: z.number().optional(),
+        silkClearance: z.number().optional(),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.updateSettings({
+          session: doc.session,
+          netclasses: a.netclass
+            ? [
+                {
+                  name: a.netclass.name ?? '',
+                  ...(a.netclass.clearance === undefined
+                    ? {}
+                    : { clearance: iu(a.netclass.clearance) }),
+                  ...(a.netclass.trackWidth === undefined
+                    ? {}
+                    : { trackWidth: iu(a.netclass.trackWidth) }),
+                  ...(a.netclass.viaDiameter === undefined
+                    ? {}
+                    : { viaDiameter: iu(a.netclass.viaDiameter) }),
+                  ...(a.netclass.viaDrill === undefined
+                    ? {}
+                    : { viaDrill: iu(a.netclass.viaDrill) }),
+                  nets: a.netclass.nets ?? [],
+                },
+              ]
+            : [],
+          severities: a.severities ?? [],
+          ...(a.minClearance === undefined ? {} : { minClearance: iu(a.minClearance) }),
+          ...(a.minTrackWidth === undefined ? {} : { minTrackWidth: iu(a.minTrackWidth) }),
+          ...(a.minViaDiameter === undefined ? {} : { minViaDiameter: iu(a.minViaDiameter) }),
+          ...(a.minThroughHole === undefined ? {} : { minThroughHole: iu(a.minThroughHole) }),
+          ...(a.copperEdgeClearance === undefined
+            ? {}
+            : { copperEdgeClearance: iu(a.copperEdgeClearance) }),
+          ...(a.silkClearance === undefined ? {} : { silkClearance: iu(a.silkClearance) }),
+        });
+        const applied = r.applied ?? 0;
+        const notes = r.notes ?? [];
+        const errors = r.errors ?? [];
+        if (applied === 0 || errors.length > 0) {
+          return fail([`${applied} change(s) applied`, ...notes, ...errors].join('\n'));
+        }
+        return text([`${applied} change(s) applied`, ...notes].join('\n'));
+      },
+    },
+
     // ---------------------------------------------------------------------
     // Schematics, ERC and manufacturing outputs
     // ---------------------------------------------------------------------
@@ -700,6 +861,13 @@ export function tools(engine: Engine): ToolDef[] {
         drill: z.boolean().optional().describe('Excellon drill files.'),
         position: z.boolean().optional().describe('Pick-and-place, front and back.'),
         vrml: z.boolean().optional().describe('The board as VRML, for a 3D viewer.'),
+        svg: z
+          .boolean()
+          .optional()
+          .describe(
+            'The board as one SVG, every plotted layer in its own colour and in its own ' +
+              '<g data-layer="…"> group. The way to look at your own work without a plotter.',
+          ),
         step: z
           .boolean()
           .optional()
@@ -736,6 +904,7 @@ export function tools(engine: Engine): ToolDef[] {
           drill: a.drill ?? false,
           position: a.position ?? false,
           vrml: a.vrml ?? false,
+          svg: a.svg ?? false,
           step: a.step ?? false,
           stepFuse: a.step_fuse ?? true,
           stepBoardOnly: a.step_board_only ?? false,

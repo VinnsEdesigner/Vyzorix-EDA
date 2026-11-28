@@ -47,7 +47,16 @@ import {
 } from './sessions.js';
 import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
 import { updateFromNetlist } from './netlist_update.js';
-import { exportDrill, exportGerbers, exportPosition, exportStep, exportVrml } from './exporters.js';
+import { queryItems } from './query.js';
+import { projectTextFor, readSettings, updateSettings } from './settings.js';
+import {
+  exportDrill,
+  exportGerbers,
+  exportPosition,
+  exportStep,
+  exportSvg,
+  exportVrml,
+} from './exporters.js';
 import {
   schematicBomOutput,
   schematicNetlistOutput,
@@ -75,6 +84,35 @@ import {
  */
 function wantedNetCode(aBoard: Session['board'], aCode: number): number {
   return aCode > 0 && aBoard.GetNetInfo().GetNetItem(aCode) ? aCode : 0;
+}
+
+/** `BoardSettings` as the wire carries it: bigints for internal units. */
+function toWireSettings(aSettings: ReturnType<typeof readSettings>) {
+  return {
+    netclasses: aSettings.netclasses.map((n) => ({
+      name: n.name,
+      clearance: BigInt(n.clearance),
+      trackWidth: BigInt(n.trackWidth),
+      viaDiameter: BigInt(n.viaDiameter),
+      viaDrill: BigInt(n.viaDrill),
+      diffPairWidth: BigInt(n.diffPairWidth),
+      diffPairGap: BigInt(n.diffPairGap),
+      isDefault: n.isDefault,
+      nets: n.nets,
+      compositeMembers: n.compositeMembers,
+    })),
+    severities: aSettings.severities.map((x) => ({
+      rule: x.rule,
+      severity: x.severity,
+      errorCode: x.errorCode,
+    })),
+    minClearance: BigInt(aSettings.minClearance),
+    minTrackWidth: BigInt(aSettings.minTrackWidth),
+    minViaDiameter: BigInt(aSettings.minViaDiameter),
+    minThroughHole: BigInt(aSettings.minThroughHole),
+    copperEdgeClearance: BigInt(aSettings.copperEdgeClearance),
+    silkClearance: BigInt(aSettings.silkClearance),
+  };
 }
 
 /** A running or finished job. */
@@ -444,6 +482,94 @@ export function createEngineService(store: SessionStore) {
       return { ...out, version: BigInt(s.version) };
     },
 
+    async queryItems(req) {
+      const s = store.get(req.session);
+      const region = req.region
+        ? {
+            x: Number(req.region.origin?.x ?? 0n),
+            y: Number(req.region.origin?.y ?? 0n),
+            w: Number(req.region.size?.x ?? 0n),
+            h: Number(req.region.size?.y ?? 0n),
+          }
+        : null;
+
+      const found = queryItems(s.board, {
+        types: req.types,
+        refs: req.refs,
+        pads: req.pads,
+        nets: req.nets,
+        layers: req.layers,
+        region,
+        limit: req.limit,
+      });
+
+      return {
+        total: found.total,
+        items: found.items.map((i) => ({
+          id: i.id,
+          type: i.type,
+          ref: i.ref,
+          pad: i.pad,
+          net: i.net,
+          layer: i.layer,
+          at: { x: BigInt(i.x), y: BigInt(i.y) },
+          width: BigInt(i.width),
+          drill: BigInt(i.drill),
+          shape: i.shape,
+          size: i.size,
+        })),
+      };
+    },
+
+    async getSettings(req) {
+      return toWireSettings(readSettings(store.get(req.session).board));
+    },
+
+    async updateSettings(req) {
+      const s = store.get(req.session);
+      const out = updateSettings(
+        s.board,
+        {
+          netclasses: req.netclasses.map((n) => ({
+            name: n.name,
+            ...(n.clearance === undefined ? {} : { clearance: Number(n.clearance) }),
+            ...(n.trackWidth === undefined ? {} : { trackWidth: Number(n.trackWidth) }),
+            ...(n.viaDiameter === undefined ? {} : { viaDiameter: Number(n.viaDiameter) }),
+            ...(n.viaDrill === undefined ? {} : { viaDrill: Number(n.viaDrill) }),
+            ...(n.diffPairWidth === undefined ? {} : { diffPairWidth: Number(n.diffPairWidth) }),
+            ...(n.diffPairGap === undefined ? {} : { diffPairGap: Number(n.diffPairGap) }),
+            nets: n.nets,
+          })),
+          severities: req.severities.map((x) => ({ rule: x.rule, severity: x.severity })),
+          ...(req.minClearance === undefined ? {} : { minClearance: Number(req.minClearance) }),
+          ...(req.minTrackWidth === undefined ? {} : { minTrackWidth: Number(req.minTrackWidth) }),
+          ...(req.minViaDiameter === undefined
+            ? {}
+            : { minViaDiameter: Number(req.minViaDiameter) }),
+          ...(req.minThroughHole === undefined
+            ? {}
+            : { minThroughHole: Number(req.minThroughHole) }),
+          ...(req.copperEdgeClearance === undefined
+            ? {}
+            : { copperEdgeClearance: Number(req.copperEdgeClearance) }),
+          ...(req.silkClearance === undefined ? {} : { silkClearance: Number(req.silkClearance) }),
+        },
+        {
+          text: s.rulesText,
+          path: s.rulesText ? `${s.fileName}.kicad_dru` : '',
+        },
+      );
+
+      // Settings are not board items, but a caller that changed a rule wants to
+      // know the engine kept it: the version bump says "this session moved".
+      if (out.applied > 0) {
+        s.version += 1;
+        s.modified = true;
+      }
+
+      return { settings: toWireSettings(readSettings(s.board)), ...out };
+    },
+
     async saveSchematic(req) {
       const s = store.get(req.session);
       if (!s.schematic) {
@@ -503,7 +629,7 @@ export function createEngineService(store: SessionStore) {
       // STEP is excluded from that set on purpose. It is the only output that
       // loads the OpenCASCADE kernel and takes seconds, so a caller has to ask
       // for it by name -- a bare `Export` should stay cheap.
-      const all = !req.gerbers && !req.drill && !req.position && !req.vrml && !req.step;
+      const all = !req.gerbers && !req.drill && !req.position && !req.vrml && !req.step && !req.svg;
 
       const files: { name: string; bytes: Uint8Array }[] = [];
       const unavailable: string[] = [];
@@ -512,6 +638,7 @@ export function createEngineService(store: SessionStore) {
       if (all || req.drill) files.push(...exportDrill(s));
       if (all || req.position) files.push(...exportPosition(s));
       if (req.vrml) files.push(...exportVrml(s));
+      if (req.svg) files.push(...exportSvg(s));
 
       if (req.step) {
         const step = await exportStep(s, {
@@ -657,7 +784,7 @@ export function createEngineService(store: SessionStore) {
             boardText: documentText(s),
             boardPath: s.fileName,
             boardUuid: s.board.m_Uuid,
-            projectText: s.projectText,
+            projectText: projectTextFor(s.board, s.projectText),
             rulesText: s.rulesText,
             rulesPath: s.rulesText ? `${s.fileName}.kicad_dru` : '',
             netlistText: null,

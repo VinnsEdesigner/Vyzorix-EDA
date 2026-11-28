@@ -396,6 +396,153 @@ message UpdateFromNetlistResponse {
   int64 version = 7;
 }
 
+/**
+ * Find items by what they are, not by an id you had to read first.
+ *
+ * `read_region` answers "what is in this rectangle"; this answers "which pads
+ * are on SW", "where is U3", "what copper is on B.Cu" — the question a caller
+ * actually has before it edits something. Every filter is ANDed; an empty
+ * filter matches everything of that type.
+ *
+ * Footprints match by `refs`; their pads by `refs` + `pads` + `nets`;
+ * tracks and vias by `nets` + `layers`; zones by `nets` + `layers`.
+ */
+message QueryItemsRequest {
+  string session = 1;
+  /** footprints, pads, tracks, vias, zones, graphics, text. Empty means all. */
+  repeated string types = 2;
+  /** Footprint references, e.g. "U3". Pads inherit their owner's reference. */
+  repeated string refs = 3;
+  /** Pad numbers, e.g. "1". Only meaningful with `pads`. */
+  repeated string pads = 4;
+  /** Net names, e.g. "/SW". */
+  repeated string nets = 5;
+  /** Layer names, e.g. "F.Cu". */
+  repeated string layers = 6;
+  /** Only items whose position is inside this box. */
+  BoundingBox region = 7;
+  /** Stop after this many; `total` still reports the full count. 0 means all. */
+  int32 limit = 8;
+}
+
+/** One match, with the identity an edit needs and the position it sits at. */
+message FoundItem {
+  /** KiCad UUID, which `move_items` / `delete_items` take. */
+  string id = 1;
+  string type = 2;
+  string ref = 3;
+  string pad = 4;
+  string net = 5;
+  string layer = 6;
+  /** Centre, for a pad or footprint; start, for a track. */
+  Point at = 7;
+  /** Track width or via diameter, internal units. */
+  int64 width = 8;
+  /** Via or pad drill, internal units; 0 for an SMD pad. */
+  int64 drill = 9;
+  /** Pad or footprint shape: circle, rect, roundrect, oval, trapezoid. */
+  string shape = 10;
+  /** Pads only: "1.7 x 2" mm, as a person reads a datasheet. */
+  string size = 11;
+}
+
+message QueryItemsResponse {
+  repeated FoundItem items = 1;
+  /** Matches before `limit`; equal to `items.length` when nothing was cut. */
+  int32 total = 2;
+}
+
+/** One netclass, as the DRC engine and the router read it. */
+message NetclassSummary {
+  string name = 1;
+  /** Copper-to-copper clearance, internal units. */
+  int64 clearance = 2;
+  int64 track_width = 3;
+  int64 via_diameter = 4;
+  int64 via_drill = 5;
+  int64 diff_pair_width = 6;
+  int64 diff_pair_gap = 7;
+  bool is_default = 8;
+  /** Nets assigned to this class. */
+  repeated string nets = 9;
+  /** True when a net may carry several classes (KiCad's composite classes). */
+  repeated string composite_members = 10;
+}
+
+/** One DRC rule's severity, keyed the way a project file keys it. */
+message DrcSeveritySetting {
+  /** The stable rule id, e.g. `silk_overlap`, `unconnected_items`. */
+  string rule = 1;
+  /** `error`, `warning`, `ignore` or `exclusion`. */
+  string severity = 2;
+  /** The `PCB_DRC_CODE` this rule reports as, which DRC diagnostics carry. */
+  int32 error_code = 3;
+}
+
+/** Everything a caller needs to know before it asks for a tighter board. */
+message BoardSettings {
+  repeated NetclassSummary netclasses = 1;
+  repeated DrcSeveritySetting severities = 2;
+  /** Board-wide minimums from the board's own setup, internal units. */
+  int64 min_clearance = 3;
+  int64 min_track_width = 4;
+  int64 min_via_diameter = 5;
+  int64 min_through_hole = 6;
+  int64 copper_edge_clearance = 7;
+  int64 silk_clearance = 8;
+}
+
+message GetSettingsRequest {
+  string session = 1;
+}
+
+/**
+ * Change design rules: a netclass, a DRC rule's severity, a board minimum.
+ *
+ * This is what makes "route the power path at 0.6 mm with 0.3 mm clearance" a
+ * request rather than a guess: the router reads the netclass it is given, and
+ * DRC reads the same values, so tightening one tightens the other.
+ *
+ * Netclasses are project data in KiCad, not board data, so these edits live in
+ * the session. They change what this engine checks and routes; they are not
+ * written into the `.kicad_pcb`.
+ */
+message UpdateSettingsRequest {
+  string session = 1;
+  /**
+   * Create or update a class. `name` empty (or "Default") edits the default
+   * class; any absent number keeps its current value.
+   */
+  repeated NetclassEdit netclasses = 2;
+  repeated DrcSeveritySetting severities = 3;
+  optional int64 min_clearance = 4;
+  optional int64 min_track_width = 5;
+  optional int64 min_via_diameter = 6;
+  optional int64 min_through_hole = 7;
+  optional int64 copper_edge_clearance = 8;
+  optional int64 silk_clearance = 9;
+}
+
+/** What the edit did, and the rules as they now stand. */
+message UpdateSettingsResponse {
+  BoardSettings settings = 1;
+  int32 applied = 2;
+  repeated string errors = 3;
+  repeated string notes = 4;
+}
+
+message NetclassEdit {
+  string name = 1;
+  optional int64 clearance = 2;
+  optional int64 track_width = 3;
+  optional int64 via_diameter = 4;
+  optional int64 via_drill = 5;
+  optional int64 diff_pair_width = 6;
+  optional int64 diff_pair_gap = 7;
+  /** Assign these nets to the class (replacing any assignment they had). */
+  repeated string nets = 8;
+}
+
 /** Which outputs to produce. All false means every kind this engine writes. */
 message ExportRequest {
   string session = 1;
@@ -415,6 +562,15 @@ message ExportRequest {
   bool step_fuse = 7;
   /** With step: leave the substrate out. */
   bool step_board_only = 8;
+  /**
+   * The board as one SVG, every plotted layer in its own colour.
+   *
+   * `kicad-cli pcb export svg` writes a file per layer; this writes one file
+   * with a `<g data-layer="F.Cu">` per layer, so a caller can look at the whole
+   * board in a browser without stacking anything. Vector because nothing
+   * headless can rasterise — an SVG opens anywhere, a PNG needs an engine.
+   */
+  bool svg = 9;
 }
 
 message ExportedFile {
@@ -725,6 +881,9 @@ service EngineService {
   rpc AddZone(AddZoneRequest) returns (EditResult);
   rpc FillZones(FillZonesRequest) returns (EditResult);
   rpc UpdateFromNetlist(UpdateFromNetlistRequest) returns (UpdateFromNetlistResponse);
+  rpc QueryItems(QueryItemsRequest) returns (QueryItemsResponse);
+  rpc GetSettings(GetSettingsRequest) returns (BoardSettings);
+  rpc UpdateSettings(UpdateSettingsRequest) returns (UpdateSettingsResponse);
   rpc Export(ExportRequest) returns (ExportResponse);
   rpc Undo(UndoRequest) returns (UndoResponse);
   rpc Redo(RedoRequest) returns (RedoResponse);

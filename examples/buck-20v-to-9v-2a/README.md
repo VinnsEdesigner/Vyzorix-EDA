@@ -110,6 +110,7 @@ ERC the rails are driven.
 | `buck-20v-to-9v-2a.kicad_sch` | the schematic, with library symbols embedded |
 | `buck-20v-to-9v-2a.kicad_pcb` | the board: 13 footprints, 41 track segments, 6 vias, filled B.Cu GND pour, outline |
 | `gerbers/` | copper, mask, silk, paste, fab and outline Gerbers, Excellon drill, drill maps and `.gbrjob` |
+| `board.svg` | the board as one SVG: B.Cu plane, F.Cu copper, silkscreen, outline, each in its own `data-layer` group — `export_board` with `svg` |
 | `buck.wrl` | the board as VRML (3D, from the board geometry) |
 | `buck.step` | the board outline as an AP214 solid (the substrate only: the part models come from the KiCad library, which is not on this machine) |
 | `buck-20v-to-9v-2a.svg` | the schematic drawing, vector |
