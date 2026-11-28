@@ -18,13 +18,24 @@
     "libraries:split": "node --env-file=.env tools/libraries/split_upload.mjs",
     "libraries:reindex": "node --env-file=.env tools/libraries/reindex.mjs",
     "libraries:bundle": "node --env-file=.env tools/libraries/bundle.mjs",
-    "daemon:build": "esbuild daemon/entry.ts --bundle --platform=node --format=esm --target=node22 --outfile=daemon/bundle.mjs --external:node:* --legal-comments=none"
+    "daemon:build": "esbuild daemon/entry.ts --bundle --platform=node --format=esm --target=node22 --outfile=daemon/bundle.mjs --external:node:* --legal-comments=none",
+    "engine:build": "esbuild server/engine/entry.ts --bundle --platform=node --format=cjs --target=node22 --outfile=server/engine/bundle.cjs --external:node:* --external:@connectrpc/* --external:@bufbuild/* --loader:.png=empty --loader:.svg=empty --legal-comments=none && cp node_modules/.pnpm/@bokuweb+zstd-wasm@*/node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm server/engine/ 2>/dev/null || true",
+    "engine:start": "node server/engine/main.mjs",
+    "engine:test": "node --test server/engine/engine.test.mjs",
+    "proto:generate": "buf generate",
+    "proto:lint": "buf lint proto"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.3",
+    "@bufbuild/buf": "^1.75.0",
+    "@bufbuild/protobuf": "^2.17.0",
+    "@bufbuild/protoc-gen-es": "^2.17.0",
+    "@connectrpc/connect": "^2.3.0",
+    "@connectrpc/connect-node": "^2.3.0",
+    "@connectrpc/connect-web": "^2.3.0",
+    "esbuild": "^0.25.12",
     "typescript": "^5.7.3",
-    "vitest": "^3.0.5",
-    "esbuild": "^0.25.12"
+    "vitest": "^3.0.5"
   },
   "packageManager": "pnpm@10.33.0"
 }

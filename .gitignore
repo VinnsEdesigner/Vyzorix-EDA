@@ -25,3 +25,9 @@ tools/demos/index.json*.bak
 
 # Cloudflare wrangler local state
 .wrangler/
+
+# The engine server's build output and its runtime asset. Both are produced by
+# `pnpm engine:build`; committing a 6 MB bundle that esbuild regenerates would
+# be noise in every diff.
+server/engine/bundle.cjs
+server/engine/zstd.wasm

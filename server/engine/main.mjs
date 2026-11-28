@@ -1,0 +1,38 @@
+// The runnable entry: bundles resolved, service wired, port bound.
+import { createServer } from 'node:http';
+import { connectNodeAdapter } from './bundle.cjs';
+import { SessionStore, createEngineService, EngineService } from './bundle.cjs';
+
+const arg = (n, d) => {
+  const i = process.argv.indexOf(`--${n}`);
+  return i !== -1 && process.argv[i + 1] ? process.argv[i + 1] : d;
+};
+const port = Number(arg('port', '7718'));
+const host = arg('host', '127.0.0.1');
+
+const store = new SessionStore();
+const service = createEngineService(store);
+const routes = connectNodeAdapter({
+  routes: (r) => r.service(EngineService, service),
+  // Surface the engine's own error text. Connect's default is a bare
+  // "internal error", which for a document engine is the least useful thing it
+  // could say: the reason a board failed to load is the whole message.
+  errorHandler: (err) => {
+    console.error('[engine]', err?.message ?? err);
+    return { code: 'internal', message: String(err?.message ?? err) };
+  },
+});
+const server = createServer(routes);
+
+server.listen(port, host, () => {
+  if (host !== '127.0.0.1' && host !== 'localhost') {
+    console.warn(`WARNING: bound to ${host}; the engine is reachable from the network.`);
+  }
+  console.log('Vyzorix EDA engine server');
+  console.log(`  endpoint : http://${host}:${port}`);
+  console.log('  service  : vyzorix.engine.v1.EngineService');
+  console.log(`\nSet in the app's .env.local:\n  VITE_ENGINE_URL=http://${host}:${port}`);
+});
+const stop = () => server.close(() => process.exit(0));
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);

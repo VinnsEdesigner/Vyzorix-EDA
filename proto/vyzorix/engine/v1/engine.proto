@@ -1,0 +1,411 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Vyzorix EDA and contributors.
+//
+// The engine contract: what a client asks a document server to do.
+//
+// ---------------------------------------------------------------------------
+// Why this is not a pixel protocol
+// ---------------------------------------------------------------------------
+//
+// The engine can be moved off the browser. The *painter* cannot: the board is
+// drawn by KiCad's own OPENGL_GAL through VIEW and PCB_PAINTER, and there is no
+// second renderer behind it. So this contract never sends a drawing. It sends
+// the document and the questions you ask a document -- open it, query it, edit
+// it, check it, export it -- and the client keeps the model it needs to draw.
+//
+// ---------------------------------------------------------------------------
+// Why "the request is the load"
+// ---------------------------------------------------------------------------
+//
+// A BOARD is a graph of class instances; it cannot cross a wire. What crosses
+// is exactly what the editor itself loads from -- the board's `.kicad_pcb`
+// text, its `.kicad_pro`, its `.kicad_dru` -- and the server repeats the
+// editor's own load sequence over them. This is not an invention: it is what
+// `pcbnew/browser/drc_job.ts` already does to move DRC to a worker.
+//
+// ---------------------------------------------------------------------------
+// Sessions
+// ---------------------------------------------------------------------------
+//
+// A session holds one loaded document, kept warm between calls so a query does
+// not re-parse an 81 MB board every time. Sessions are bounded and evicted LRU,
+// because each one holds a whole board in memory.
+
+syntax = "proto3";
+
+package vyzorix.engine.v1;
+
+// ---------------------------------------------------------------------------
+// Common
+// ---------------------------------------------------------------------------
+
+enum DocumentKind {
+  DOCUMENT_KIND_UNSPECIFIED = 0;
+  DOCUMENT_KIND_PCB = 1;
+  DOCUMENT_KIND_SCHEMATIC = 2;
+  DOCUMENT_KIND_FOOTPRINT = 3;
+  DOCUMENT_KIND_SYMBOL = 4;
+}
+
+/** A point in the document's internal units, so nothing is lost to a float. */
+message Point {
+  int64 x = 1;
+  int64 y = 2;
+}
+
+message BoundingBox {
+  Point origin = 1;
+  Point size = 2;
+}
+
+/** A KiCad UUID, as text. The identity every item in a document carries. */
+message Kiid {
+  string value = 1;
+}
+
+/** One diagnostic, from DRC or ERC. */
+message Diagnostic {
+  string rule = 1;
+  /** `error`, `warning` or `exclusion`. */
+  string severity = 2;
+  string message = 3;
+  repeated Kiid items = 4;
+  Point position = 5;
+}
+
+// ---------------------------------------------------------------------------
+// Opening a document
+// ---------------------------------------------------------------------------
+
+message OpenDocumentRequest {
+  DocumentKind kind = 1;
+  string file_name = 2;
+  /** The document text itself (`.kicad_pcb`, `.kicad_sch`, ...). */
+  string text = 3;
+  /** The project's `.kicad_pro`, when the caller has one. */
+  string project_text = 4;
+  /** The project's `.kicad_dru` (custom design rules), when it has one. */
+  string rules_text = 5;
+}
+
+message OpenDocumentResponse {
+  string session = 1;
+  DocumentSummary summary = 2;
+  repeated string notices = 3;
+}
+
+message DocumentSummary {
+  DocumentKind kind = 1;
+  string file_name = 2;
+  int32 footprint_count = 3;
+  int32 track_count = 4;
+  int32 zone_count = 5;
+  int32 net_count = 6;
+  int32 sheet_count = 7;
+  int32 symbol_count = 8;
+  BoundingBox extent = 9;
+  int32 copper_layers = 10;
+}
+
+message CloseDocumentRequest {
+  string session = 1;
+}
+
+message CloseDocumentResponse {}
+
+// ---------------------------------------------------------------------------
+// Reading the document back
+// ---------------------------------------------------------------------------
+
+message GetDocumentRequest {
+  string session = 1;
+}
+
+message GetDocumentResponse {
+  string text = 1;
+  bool modified = 2;
+  int64 version = 3;
+}
+
+/**
+ * A region of the document, for a client that does not want the whole thing.
+ *
+ * An 81 MB board is 81 MB over the wire on every refresh; a viewport-shaped
+ * query is how a client redraws after an edit without re-downloading it.
+ */
+message GetRegionRequest {
+  string session = 1;
+  BoundingBox region = 2;
+  bool intersecting = 3;
+}
+
+message DocumentItem {
+  Kiid id = 1;
+  /** The item's own s-expression text, spliced from the source it was read from. */
+  string text = 2;
+  /** `footprint`, `track`, `via`, `zone`, `text`, ... */
+  string type = 3;
+  BoundingBox extent = 4;
+}
+
+message GetRegionResponse {
+  repeated DocumentItem items = 1;
+  bool truncated = 2;
+}
+
+message HitTestRequest {
+  string session = 1;
+  Point at = 2;
+  int64 accuracy = 3;
+  repeated int32 layers = 4;
+}
+
+message HitTestResponse {
+  repeated Kiid items = 1;
+}
+
+// ---------------------------------------------------------------------------
+// Editing
+// ---------------------------------------------------------------------------
+
+/**
+ * One edit, as an operation rather than a closure.
+ *
+ * An `EditCommand` in the engine is a pair of closures and cannot cross a wire.
+ * These are the operations those closures perform, named. A batch is one undo
+ * step, which is why the batch -- not the operation -- is undoable.
+ */
+message EditOperation {
+  oneof op {
+    MoveItems move = 1;
+    DeleteItems delete = 2;
+    AddTrack add_track = 3;
+    AddVia add_via = 4;
+    RotateItems rotate = 5;
+    FlipItems flip = 6;
+    SetProperty set_property = 7;
+  }
+}
+
+message MoveItems {
+  repeated Kiid items = 1;
+  Point delta = 2;
+}
+
+message DeleteItems {
+  repeated Kiid items = 1;
+}
+
+message AddTrack {
+  Point start = 1;
+  Point end = 2;
+  int64 width = 3;
+  int32 layer = 4;
+  int32 net = 5;
+}
+
+message AddVia {
+  Point at = 1;
+  int64 diameter = 2;
+  int64 drill = 3;
+  int32 from_layer = 4;
+  int32 to_layer = 5;
+  int32 net = 6;
+}
+
+message RotateItems {
+  repeated Kiid items = 1;
+  double angle = 2;
+  Point centre = 3;
+}
+
+message FlipItems {
+  repeated Kiid items = 1;
+  bool to_back = 2;
+}
+
+message SetProperty {
+  Kiid item = 1;
+  string name = 2;
+  string value = 3;
+}
+
+message ApplyEditsRequest {
+  string session = 1;
+  repeated EditOperation operations = 2;
+  string label = 3;
+  /** The version the client believes it is editing. Zero skips the check. */
+  int64 base_version = 4;
+}
+
+message ApplyEditsResponse {
+  int64 version = 1;
+  repeated DocumentItem upserted = 2;
+  repeated Kiid removed = 3;
+  repeated string notices = 4;
+}
+
+message UndoRequest {
+  string session = 1;
+}
+
+message UndoResponse {
+  int64 version = 1;
+  repeated DocumentItem upserted = 2;
+  repeated Kiid removed = 3;
+  bool applied = 4;
+}
+
+message RedoRequest {
+  string session = 1;
+}
+
+message RedoResponse {
+  int64 version = 1;
+  repeated DocumentItem upserted = 2;
+  repeated Kiid removed = 3;
+  bool applied = 4;
+}
+
+message SaveDocumentRequest {
+  string session = 1;
+}
+
+message SaveDocumentResponse {
+  string text = 1;
+  int64 version = 2;
+}
+
+// ---------------------------------------------------------------------------
+// Checking and exporting: the expensive, infrequent work
+// ---------------------------------------------------------------------------
+
+/**
+ * A long job. DRC on a 3 MB board took 44 seconds in a browser worker, so the
+ * contract is start-then-poll rather than one long call a proxy can time out.
+ */
+message StartJobRequest {
+  string session = 1;
+}
+
+message StartJobResponse {
+  string job = 1;
+}
+
+enum JobState {
+  JOB_STATE_UNSPECIFIED = 0;
+  JOB_STATE_RUNNING = 1;
+  JOB_STATE_DONE = 2;
+  JOB_STATE_FAILED = 3;
+  JOB_STATE_CANCELLED = 4;
+}
+
+message JobStatusRequest {
+  string job = 1;
+}
+
+message JobStatus {
+  string job = 1;
+  JobState state = 2;
+  /** 0..1, or -1 when the job cannot report progress. */
+  double progress = 3;
+  /** The phase the engine is in, as DIALOG_DRC shows it. */
+  string phase = 4;
+  string error = 5;
+}
+
+message DrcResult {
+  repeated Diagnostic diagnostics = 1;
+  double elapsed_seconds = 2;
+}
+
+message DrcResultRequest {
+  string job = 1;
+}
+
+message ErcResult {
+  repeated Diagnostic diagnostics = 1;
+  double elapsed_seconds = 2;
+}
+
+message ErcResultRequest {
+  string job = 1;
+}
+
+message CancelJobRequest {
+  string job = 1;
+}
+
+message CancelJobResponse {}
+
+enum ExportKind {
+  EXPORT_KIND_UNSPECIFIED = 0;
+  EXPORT_KIND_GERBERS = 1;
+  EXPORT_KIND_DRILL = 2;
+  EXPORT_KIND_BOM = 3;
+  EXPORT_KIND_POSITION = 4;
+  EXPORT_KIND_NETLIST = 5;
+  EXPORT_KIND_SVG = 6;
+  EXPORT_KIND_PDF = 7;
+  EXPORT_KIND_STEP = 8;
+}
+
+message StartExportRequest {
+  string session = 1;
+  ExportKind kind = 2;
+  /** Options as JSON, so a new option does not need a proto change. */
+  string options_json = 3;
+}
+
+message ExportFile {
+  string name = 1;
+  bytes content = 2;
+}
+
+message ExportResult {
+  repeated ExportFile files = 1;
+  double elapsed_seconds = 2;
+}
+
+message ExportResultRequest {
+  string job = 1;
+}
+
+// ---------------------------------------------------------------------------
+// The service
+// ---------------------------------------------------------------------------
+
+/**
+ * The engine, as a service.
+ *
+ * One session per open document; the client holds the handle. Editing calls
+ * take a base version so a stale client is refused rather than silently
+ * overwriting -- the same compare-and-swap the storage layer does on
+ * `projects.version`.
+ */
+service EngineService {
+  rpc OpenDocument(OpenDocumentRequest) returns (OpenDocumentResponse);
+  rpc CloseDocument(CloseDocumentRequest) returns (CloseDocumentResponse);
+  rpc GetDocument(GetDocumentRequest) returns (GetDocumentResponse);
+  rpc GetRegion(GetRegionRequest) returns (GetRegionResponse);
+  rpc HitTest(HitTestRequest) returns (HitTestResponse);
+
+  rpc ApplyEdits(ApplyEditsRequest) returns (ApplyEditsResponse);
+  rpc Undo(UndoRequest) returns (UndoResponse);
+  rpc Redo(RedoRequest) returns (RedoResponse);
+  rpc SaveDocument(SaveDocumentRequest) returns (SaveDocumentResponse);
+
+  rpc StartDrc(StartJobRequest) returns (StartJobResponse);
+  rpc GetDrcStatus(JobStatusRequest) returns (JobStatus);
+  rpc GetDrcResult(DrcResultRequest) returns (DrcResult);
+
+  rpc StartErc(StartJobRequest) returns (StartJobResponse);
+  rpc GetErcStatus(JobStatusRequest) returns (JobStatus);
+  rpc GetErcResult(ErcResultRequest) returns (ErcResult);
+
+  rpc StartExport(StartExportRequest) returns (StartJobResponse);
+  rpc GetExportStatus(JobStatusRequest) returns (JobStatus);
+  rpc GetExportResult(ExportResultRequest) returns (ExportResult);
+
+  rpc CancelJob(CancelJobRequest) returns (CancelJobResponse);
+}

@@ -12,11 +12,33 @@
  * (`calculator/`, `constraints/`, `teardrops/`, `tuning/`, `theme/`), the
  * cursor PNGs (`cursors/`), and ours (`launcher/`, `manager/`).
  */
-const URLS = import.meta.glob('./sources/*/*.{svg,png}', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
+/**
+ * Where each bitmap's URL comes from.
+ *
+ * Vite resolves `import.meta.glob` at build time; nothing else does. A server
+ * build has no Vite, so the same call throws `glob is not a function` the
+ * moment this module is imported -- which is how the engine server failed to
+ * start the first time it was bundled. The indirection below is the fix: under
+ * Vite the glob still runs, and everywhere else the map is empty and the
+ * lookups return `undefined`, which every caller already handles (a widget
+ * with no bitmap falls back to its hand-drawn glyph).
+ *
+ * `?url` is a Vite query string, so it is spelled as a variable rather than a
+ * literal: a static analyser that does not know Vite must not try to resolve
+ * it.
+ */
+function loadUrls(): Record<string, string> {
+  const glob = (import.meta as { glob?: (p: string, o: unknown) => Record<string, string> })
+    .glob;
+  if (typeof glob !== 'function') return {};
+  return glob('./sources/*/*.{svg,png}', {
+    query: '?url',
+    import: 'default',
+    eager: true,
+  });
+}
+
+const URLS: Record<string, string> = loadUrls();
 
 export type BitmapGroup =
   | 'calculator'
