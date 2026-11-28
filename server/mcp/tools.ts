@@ -403,6 +403,128 @@ export function tools(engine: Engine): ToolDef[] {
         return text(`${r.diagnostics.length} violation(s)\n${lines.join('\n')}`);
       },
     },
+
+    // ---------------------------------------------------------------------
+    // Capabilities the engine solves rather than applies
+    // ---------------------------------------------------------------------
+    {
+      name: 'place_footprints',
+      title: 'Place footprints by reference',
+      description:
+        'Place footprints on the board by their reference designator, e.g. "C101". Position is internal units ' +
+        '(nanometres). Rotation is degrees counter-clockwise; side "B" flips the part to the back. Every ' +
+        'placement in one call is one undo step. Names that do not exist are reported, and the rest still land.',
+      inputSchema: {
+        session: sessionArg,
+        placements: z
+          .array(
+            z.object({
+              ref: z.string().describe('The footprint\'s reference, e.g. "C101".'),
+              x: z.number().describe('X position, internal units.'),
+              y: z.number().describe('Y position, internal units.'),
+              rotation: z.number().optional().describe('Degrees, counter-clockwise.'),
+              side: z.enum(['F', 'B']).optional().describe('Which side the part belongs on.'),
+            }),
+          )
+          .describe('The placements, all applied as one edit.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.placeFootprints({
+          session: doc.session,
+          items: a.placements.map((p) => ({
+            ref: p.ref,
+            at: { x: iu(p.x), y: iu(p.y) },
+            ...(p.rotation !== undefined ? { rotation: p.rotation } : {}),
+            ...(p.side !== undefined ? { back: p.side === 'B' } : {}),
+          })),
+        });
+        return text(JSON.stringify({ applied: r.applied, errors: r.errors, notes: r.notes }, null, 2));
+      },
+    },
+    {
+      name: 'route',
+      title: 'Route between two points',
+      description:
+        'Route a connection from one point to another on a named layer ("F.Cu", "B.Cu"), optionally through ' +
+        'waypoints. The engine runs the same interactive router the editor uses: it tries walkaround then ' +
+        'shove, and if it cannot reach the target the board is left untouched and it says why. This is the ' +
+        'tool for laying copper between pads you have located with read_region.',
+      inputSchema: {
+        session: sessionArg,
+        fromX: z.number(),
+        fromY: z.number(),
+        toX: z.number(),
+        toY: z.number(),
+        layer: z.string().describe('Layer name, e.g. "F.Cu".'),
+        through: z
+          .array(z.object({ x: z.number(), y: z.number() }))
+          .optional()
+          .describe('Waypoints in order.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.route({
+          session: doc.session,
+          from: { x: iu(a.fromX), y: iu(a.fromY) },
+          to: { x: iu(a.toX), y: iu(a.toY) },
+          layer: a.layer,
+          through: (a.through ?? []).map((p) => ({ x: iu(p.x), y: iu(p.y) })),
+        });
+        return r.applied > 0
+          ? text(`routed on ${a.layer}`)
+          : fail(`not routed: ${r.errors.join('; ') || 'the router could not reach the target'}`);
+      },
+    },
+    {
+      name: 'add_zone',
+      title: 'Add a copper zone',
+      description:
+        'Add a zone (copper pour) on a layer for a net, from an outline of at least three points. The outline ' +
+        'is not filled by this call -- use fill_zones afterwards, because filling is the expensive half and a ' +
+        'caller may want to add several zones before paying for it once.',
+      inputSchema: {
+        session: sessionArg,
+        net: z.number().describe('Net code.'),
+        netName: z.string().describe('Net name, e.g. "GND".'),
+        layer: z.string().describe('Layer name, e.g. "F.Cu".'),
+        outline: z
+          .array(z.object({ x: z.number(), y: z.number() }))
+          .describe('Outline points in order, internal units, at least three.'),
+        minThickness: z.number().optional().describe('Minimum thickness, internal units.'),
+        clearance: z.number().optional().describe('Local clearance, internal units.'),
+        priority: z.number().optional().describe('Fill priority; higher wins.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.addZone({
+          session: doc.session,
+          net: a.net,
+          netName: a.netName,
+          layer: a.layer,
+          outline: a.outline.map((p) => ({ x: iu(p.x), y: iu(p.y) })),
+          ...(a.minThickness !== undefined ? { minThickness: iu(a.minThickness) } : {}),
+          ...(a.clearance !== undefined ? { clearance: iu(a.clearance) } : {}),
+          ...(a.priority !== undefined ? { priority: a.priority } : {}),
+        });
+        return r.applied > 0 ? text(r.notes.join('; ') || 'zone added') : fail(r.errors.join('; '));
+      },
+    },
+    {
+      name: 'fill_zones',
+      title: 'Fill every zone',
+      description:
+        'Pour copper into every zone on the board. Seconds on a dense board; run it after adding or moving ' +
+        'copper, because a fill computed before an edit is stale the moment it lands.',
+      inputSchema: { session: sessionArg },
+      handler: async ({ session }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.fillZones({ session: doc.session });
+        return r.applied > 0 || r.errors.length === 0
+          ? text(r.notes.join('; ') || 'filled')
+          : fail(r.errors.join('; '));
+      },
+    },
   ];
 
   return all;

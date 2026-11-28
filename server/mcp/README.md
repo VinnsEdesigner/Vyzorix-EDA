@@ -37,6 +37,20 @@ would be a second supervisor.
 | `save_document` | The result, as a file would be written |
 | `run_drc` | Violations, with rule, message and position |
 
+### Capabilities the engine *solves*
+
+These four are not "apply this operation" — the engine works them out:
+
+| | |
+|---|---|
+| `place_footprints` | Place by **reference** ("C101"), not UUID; one undo step for the batch |
+| `route` | Route between two points on a layer — the same interactive router the editor uses, walkaround then shove; a route that cannot arrive leaves the board untouched |
+| `add_zone` | A copper zone from an outline |
+| `fill_zones` | Pour copper into every zone |
+
+`route` is the one that matters most: it means a model can say *"connect these
+two pads"* instead of *"here are forty track segments I computed myself"*.
+
 ## Why it is thin
 
 Every tool maps to an engine RPC. There is no EDA logic here, deliberately: a

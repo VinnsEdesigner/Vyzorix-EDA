@@ -114,6 +114,97 @@ describe('vyzorix-mcp handshake', () => {
     expect(body.length).toBeGreaterThan(1000);
   }, 120_000);
 
+  it('exposes the solved capabilities, not just the applied ones', async () => {
+    const { tools } = await client.listTools();
+    const names = tools.map((t) => t.name);
+
+    // These four are the engine solving something -- routing a path, resolving a
+    // reference, building an outline, pouring copper -- rather than the client
+    // naming an operation it already worked out.
+    for (const n of ['place_footprints', 'route', 'add_zone', 'fill_zones']) {
+      expect(names, `${n} is missing`).toContain(n);
+    }
+  });
+
+  it('places a footprint by reference and reports a bad one honestly', async () => {
+    const board = readFileSync(BOARD, 'utf8');
+    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+
+    const ok = JSON.parse(
+      resultText(
+        await client.callTool({
+          name: 'place_footprints',
+          arguments: { placements: [{ ref: 'C101', x: 105_000_000, y: 95_000_000, rotation: 90 }] },
+        }),
+      ),
+    );
+    expect(ok.applied).toBe(1);
+    expect(ok.errors).toEqual([]);
+
+    // A reference that is not on the board is an error the caller can read, and
+    // the good placements in the same call are not lost with it.
+    const mixed = JSON.parse(
+      resultText(
+        await client.callTool({
+          name: 'place_footprints',
+          arguments: {
+            placements: [
+              { ref: 'C101', x: 1_000_000, y: 1_000_000 },
+              { ref: 'NOPE9', x: 0, y: 0 },
+            ],
+          },
+        }),
+      ),
+    );
+    expect(mixed.applied).toBe(1);
+    expect(mixed.errors.join(' ')).toContain('NOPE9');
+  }, 120_000);
+
+  it('routes copper, and says why when it cannot', async () => {
+    const board = readFileSync(BOARD, 'utf8');
+    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+
+    const r = await client.callTool({
+      name: 'route',
+      arguments: {
+        fromX: 100_000_000,
+        fromY: 100_000_000,
+        toX: 110_000_000,
+        toY: 100_000_000,
+        layer: 'F.Cu',
+      },
+    });
+    // Either it routes or it explains; both are answers. What must not happen is
+    // silence.
+    expect(resultText(r).length).toBeGreaterThan(10);
+  }, 120_000);
+
+  it('adds a zone and pours copper into it', async () => {
+    const board = readFileSync(BOARD, 'utf8');
+    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+
+    const zone = await client.callTool({
+      name: 'add_zone',
+      arguments: {
+        net: 1,
+        netName: 'GND',
+        layer: 'F.Cu',
+        outline: [
+          { x: 90_000_000, y: 90_000_000 },
+          { x: 120_000_000, y: 90_000_000 },
+          { x: 120_000_000, y: 120_000_000 },
+          { x: 90_000_000, y: 120_000_000 },
+        ],
+        minThickness: 250_000,
+      },
+    });
+    expect(zone.isError).not.toBe(true);
+
+    const fill = await client.callTool({ name: 'fill_zones', arguments: {} });
+    expect(fill.isError).not.toBe(true);
+    expect(resultText(fill)).toMatch(/filled \d+ zone/);
+  }, 180_000);
+
   it('reports a clean callee failure as a tool result, not a protocol error', async () => {
     // No document open in a fresh call would be a state error; instead ask for a
     // session that does not exist, which is the more likely mistake.

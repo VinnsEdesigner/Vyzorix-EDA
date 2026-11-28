@@ -256,6 +256,70 @@ message GetRatsnestResponse {
   bool rebuilt = 2;
 }
 
+/**
+ * Place footprints by reference.
+ *
+ * Separate from `ApplyEdits` because a placement names a *reference*, which the
+ * engine resolves: a caller should not have to look up a UUID to move R1.
+ */
+message PlaceFootprintsRequest {
+  string session = 1;
+  repeated Placement items = 2;
+}
+
+message Placement {
+  /** The footprint's reference, e.g. "R1". */
+  string ref = 1;
+  Point at = 2;
+  /** Degrees, counter-clockwise. Absent leaves the orientation alone. */
+  optional double rotation = 3;
+  /** Which side it belongs on. Absent leaves the side alone. */
+  optional bool back = 4;
+}
+
+/**
+ * Route between two points on a layer.
+ *
+ * The router the editor drives, with the same commit host: a route that cannot
+ * reach its target leaves the board untouched.
+ */
+message RouteRequest {
+  string session = 1;
+  Point from = 2;
+  Point to = 3;
+  /** Layer name, e.g. "F.Cu". */
+  string layer = 4;
+  /** Waypoints in order. */
+  repeated Point through = 5;
+}
+
+/** Add a filled-later zone from an outline. */
+message AddZoneRequest {
+  string session = 1;
+  int32 net = 2;
+  string net_name = 3;
+  /** Layer name, e.g. "F.Cu". */
+  string layer = 4;
+  /** The outline, in order; at least three points. */
+  repeated Point outline = 5;
+  optional int64 clearance = 6;
+  optional int64 min_thickness = 7;
+  optional int32 priority = 8;
+}
+
+message FillZonesRequest {
+  string session = 1;
+}
+
+/** What one of the richer edits did. */
+message EditResult {
+  /** How many things were changed. Zero with a non-empty `errors` means nothing. */
+  int32 applied = 1;
+  repeated string errors = 2;
+  /** Worth showing, not a failure (e.g. "filled 3 zone(s)"). */
+  repeated string notes = 3;
+}
+
 message HitTestRequest {
   string session = 1;
   Point at = 2;
@@ -496,6 +560,10 @@ service EngineService {
   rpc HitTest(HitTestRequest) returns (HitTestResponse);
 
   rpc ApplyEdits(ApplyEditsRequest) returns (ApplyEditsResponse);
+  rpc PlaceFootprints(PlaceFootprintsRequest) returns (EditResult);
+  rpc Route(RouteRequest) returns (EditResult);
+  rpc AddZone(AddZoneRequest) returns (EditResult);
+  rpc FillZones(FillZonesRequest) returns (EditResult);
   rpc Undo(UndoRequest) returns (UndoResponse);
   rpc Redo(RedoRequest) returns (RedoResponse);
   rpc SaveDocument(SaveDocumentRequest) returns (SaveDocumentResponse);

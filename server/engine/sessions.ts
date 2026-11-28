@@ -59,7 +59,12 @@ const MAX_SESSIONS = 4;
  * proven -- a commit needs a tool manager and a settings store, and neither
  * needs a DOM.
  */
-class SERVER_PCB_FRAME extends PCB_BASE_EDIT_FRAME {
+/**
+ * Exported so `edits.ts` can drive the router against the same frame a commit
+ * uses: `routeHeadless` wants a commit host, and this is the one the session
+ * already has.
+ */
+export class SERVER_PCB_FRAME extends PCB_BASE_EDIT_FRAME {
   readonly settings = new PCBNEW_SETTINGS();
 
   constructor(board: BOARD) {

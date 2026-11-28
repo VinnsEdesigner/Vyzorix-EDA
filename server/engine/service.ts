@@ -44,6 +44,7 @@ import {
   PCB_VIA,
   type Session,
 } from './sessions.js';
+import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
 
 /** A running or finished job. */
 interface Job {
@@ -242,6 +243,61 @@ export function createEngineService(store: SessionStore) {
         // the ones after it.
         rebuilt: s.connectivityStamp !== before || before === -1,
       };
+    },
+
+    async placeFootprints(req) {
+      const s = store.get(req.session);
+      const out = placeFootprints(
+        s,
+        req.items.map((i) => ({
+          ref: i.ref,
+          x: Number(i.at?.x ?? 0n),
+          y: Number(i.at?.y ?? 0n),
+          ...(i.rotation !== undefined ? { rot: i.rotation } : {}),
+          ...(i.back !== undefined ? { side: i.back ? ('B' as const) : ('F' as const) } : {}),
+        })),
+      );
+      s.version += out.applied;
+      s.modified ||= out.applied > 0;
+      return out;
+    },
+
+    async route(req) {
+      const s = store.get(req.session);
+      const out = routeBetween(
+        s,
+        { x: Number(req.from?.x ?? 0n), y: Number(req.from?.y ?? 0n) },
+        { x: Number(req.to?.x ?? 0n), y: Number(req.to?.y ?? 0n) },
+        req.layer,
+        req.through.map((p) => ({ x: Number(p.x), y: Number(p.y) })),
+      );
+      s.version += out.applied;
+      s.modified ||= out.applied > 0;
+      return out;
+    },
+
+    async addZone(req) {
+      const s = store.get(req.session);
+      const out = addZone(s, {
+        net: req.net,
+        netName: req.netName,
+        layer: req.layer,
+        points: req.outline.map((p) => ({ x: Number(p.x), y: Number(p.y) })),
+        ...(req.clearance !== undefined ? { clearance: Number(req.clearance) } : {}),
+        ...(req.minThickness !== undefined ? { minThickness: Number(req.minThickness) } : {}),
+        ...(req.priority !== undefined ? { priority: req.priority } : {}),
+      });
+      s.version += out.applied;
+      s.modified ||= out.applied > 0;
+      return out;
+    },
+
+    async fillZones(req) {
+      const s = store.get(req.session);
+      const out = fillZones(s);
+      s.version += out.applied;
+      s.modified ||= out.applied > 0;
+      return out;
     },
 
     async hitTest() {
