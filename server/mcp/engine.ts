@@ -74,15 +74,22 @@ export class Engine {
    * session, and only a miss needs the bytes. It matters here more than in the
    * browser -- an MCP host may be across a network.
    */
-  async open(fileName: string, text: string, kind: DocumentKind = DocumentKind.PCB): Promise<OpenDocument> {
-    const hash = await sha256Hex(text);
+  async open(
+    fileName: string,
+    text: string,
+    kind: DocumentKind = DocumentKind.PCB,
+    sheets: Record<string, string> = {},
+  ): Promise<OpenDocument> {
+    // The hash covers the root and every child sheet: a change to a child is a
+    // different hierarchy, and reusing a session for it would be wrong.
+    const hash = await sha256Hex(`${text}\n${Object.entries(sheets).map(([n, t]) => `${n}:${t}`).join('\n')}`);
 
     let res = await this.rpc
       .openDocument({ kind, fileName, text: '', contentHash: hash })
       .catch(() => null);
 
     if (!res?.reused) {
-      res = await this.rpc.openDocument({ kind, fileName, text, contentHash: hash });
+      res = await this.rpc.openDocument({ kind, fileName, text, contentHash: hash, sheetFiles: sheets });
     }
 
     const doc: OpenDocument = {

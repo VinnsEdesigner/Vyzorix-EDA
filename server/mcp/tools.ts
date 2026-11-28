@@ -525,6 +525,108 @@ export function tools(engine: Engine): ToolDef[] {
           : fail(r.errors.join('; '));
       },
     },
+
+    // ---------------------------------------------------------------------
+    // Schematics, ERC and manufacturing outputs
+    // ---------------------------------------------------------------------
+    {
+      name: 'open_schematic',
+      title: 'Open a schematic',
+      description:
+        'Open a KiCad schematic hierarchy. `text` is the root `.kicad_sch`; `sheets` carries every child ' +
+        'sheet it includes, keyed by file name, because a hierarchy cannot load without them. Returns a ' +
+        'session id and how many sheets and items it found.',
+      inputSchema: {
+        fileName: z.string().describe('The root sheet\'s file name, e.g. "board.kicad_sch".'),
+        text: z.string().describe('The root sheet\'s full text.'),
+        sheets: z
+          .record(z.string(), z.string())
+          .optional()
+          .describe('Child sheets by file name. Omit for a flat schematic.'),
+      },
+      handler: async (a) => {
+        const doc = await engine.open(
+          a.fileName,
+          a.text,
+          DocumentKind.SCHEMATIC,
+          a.sheets ?? {},
+        );
+        return text(JSON.stringify({ session: doc.session, summary: doc.summary }, null, 2));
+      },
+    },
+    {
+      name: 'save_schematic',
+      title: 'Save the schematic',
+      description:
+        'Write the schematic hierarchy back out as KiCad text, as a save would, and list the sheets it covers.',
+      inputSchema: { session: sessionArg },
+      handler: async ({ session }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.saveSchematic({ session: doc.session });
+        return text(`${(r.sheets ?? []).length} sheet(s): ${(r.sheets ?? []).join(', ')}\n\n${r.text}`);
+      },
+    },
+    {
+      name: 'run_erc',
+      title: 'Run an electrical rules check',
+      description:
+        'Run ERC on a schematic session and return every finding: severity, the check that fired, the ' +
+        'message and the items involved (pins as REF.PIN). An empty list means the design is clean. Note ' +
+        'that "library not found" warnings are expected when the symbol libraries were not supplied.',
+      inputSchema: { session: sessionArg },
+      handler: async ({ session }) => {
+        const doc = engine.resolve(session);
+        const started = await engine.client.startErc({ session: doc.session });
+
+        for (;;) {
+          const st = await engine.client.getErcStatus({ job: started.job });
+          if (st.state !== 1 /* RUNNING */) {
+            if (st.state === 3 || st.state === 4) return fail(st.error || 'ERC failed');
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 400));
+        }
+
+        const r = await engine.client.getErcResult({ job: started.job });
+        if (r.diagnostics.length === 0) return text('ERC clean');
+
+        const lines = r.diagnostics.map(
+          (d) =>
+            `[${d.severity}] ${d.rule || d.message}${d.items.length ? `  (${d.items.map((i) => i.value).join(', ')})` : ''}`,
+        );
+        return text(`${r.diagnostics.length} finding(s)\n${lines.join('\n')}`);
+      },
+    },
+    {
+      name: 'export_board',
+      title: 'Export fabrication files',
+      description:
+        'Produce the files a fabricator needs: copper and mask Gerbers, Excellon drill files, and the ' +
+        'pick-and-place position file. Returns every file with its name and base64 content. Name a format ' +
+        'to get only that one; name none to get all three. STEP export is not available.',
+      inputSchema: {
+        session: sessionArg,
+        gerbers: z.boolean().optional().describe('Copper, mask, silk, paste and outline Gerbers.'),
+        drill: z.boolean().optional().describe('Excellon drill files.'),
+        position: z.boolean().optional().describe('Pick-and-place, front and back.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.export({
+          session: doc.session,
+          gerbers: a.gerbers ?? false,
+          drill: a.drill ?? false,
+          position: a.position ?? false,
+        });
+
+        const files = r.files.map((f) => ({
+          name: f.name,
+          bytes: Buffer.from(f.bytes).toString('base64'),
+        }));
+
+        return text(JSON.stringify({ count: files.length, files }, null, 2));
+      },
+    },
   ];
 
   return all;

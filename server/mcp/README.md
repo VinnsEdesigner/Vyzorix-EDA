@@ -51,6 +51,19 @@ These four are not "apply this operation" — the engine works them out:
 `route` is the one that matters most: it means a model can say *"connect these
 two pads"* instead of *"here are forty track segments I computed myself"*.
 
+### Schematics, checks and outputs
+
+| | |
+|---|---|
+| `open_schematic` | A `.kicad_sch` hierarchy — pass `sheets` for the child sheets it includes |
+| `save_schematic` | The hierarchy back out as KiCad text |
+| `run_erc` | Electrical rules check: severity, the check that fired, the items |
+| `export_board` | Gerbers (every copper layer, silk, mask, paste, outline), Excellon drill, pick-and-place |
+
+`export_board` returns base64 bytes, so a caller can write them anywhere —
+nothing touches the disk. STEP export is not available: it needs the
+OpenCASCADE kernel, which is a different dependency.
+
 ## Why it is thin
 
 Every tool maps to an engine RPC. There is no EDA logic here, deliberately: a

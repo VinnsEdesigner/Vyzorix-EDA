@@ -205,6 +205,51 @@ describe('vyzorix-mcp handshake', () => {
     expect(resultText(fill)).toMatch(/filled \d+ zone/);
   }, 180_000);
 
+  it('opens a schematic, runs ERC and saves it back', async () => {
+    const SCH = '/workspace/repos/kicad/demos/ecc83/ecc83-pp.kicad_sch';
+    const text = readFileSync(SCH, 'utf8');
+
+    const opened = JSON.parse(
+      resultText(await client.callTool({ name: 'open_schematic', arguments: { fileName: 'ecc83-pp.kicad_sch', text } })),
+    );
+    // A real hierarchy: two sheets, and the symbols the file actually has.
+    expect(opened.summary.sheetCount).toBe(2);
+    expect(opened.summary.symbolCount).toBeGreaterThan(50);
+
+    const erc = resultText(await client.callTool({ name: 'run_erc', arguments: {} }));
+    // ERC either finds something or says it is clean; both are answers, and a
+    // silent empty string would be neither.
+    expect(erc.length).toBeGreaterThan(5);
+
+    const saved = resultText(await client.callTool({ name: 'save_schematic', arguments: {} }));
+    // The save must be the schematic, not an empty root: the bug this caught was
+    // saving `Root()`, the virtual sheet above the hierarchy, which writes a bare
+    // `(kicad_sch)` with no symbols at all.
+    expect(saved).toContain('(kicad_sch');
+    expect(saved).toContain('lib_symbols');
+    expect((saved.match(/\(symbol /g) ?? []).length).toBeGreaterThan(1);
+  }, 180_000);
+
+  it('exports a fabrication set from a board', async () => {
+    const board = readFileSync(BOARD, 'utf8');
+    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+
+    const out = JSON.parse(resultText(await client.callTool({ name: 'export_board', arguments: {} })));
+    expect(out.count).toBeGreaterThan(10);
+
+    const names: string[] = out.files.map((f: { name: string }) => f.name);
+    // Copper on every layer, and the outline — the files a fabricator asks for.
+    expect(names.some((n) => /F_Cu\.gbr$/.test(n))).toBe(true);
+    expect(names.some((n) => /Edge_Cuts\.gbr$/.test(n))).toBe(true);
+    expect(names.some((n) => /\.drl$/.test(n))).toBe(true);
+
+    // Bytes, not placeholders: a Gerber opens with a format command.
+    const first = out.files.find((f: { name: string }) => f.name.endsWith('.gbr'));
+    const decoded = Buffer.from(first.bytes, 'base64').toString('utf8');
+    expect(decoded.length).toBeGreaterThan(100);
+    expect(decoded).toMatch(/^%|^G04|^M48/);
+  }, 180_000);
+
   it('reports a clean callee failure as a tool result, not a protocol error', async () => {
     // No document open in a fresh call would be a state error; instead ask for a
     // session that does not exist, which is the more likely mistake.
