@@ -39,16 +39,23 @@ import { SYNC_HANDLER, TOOL_INTERACTIVE } from './tool_interactive.js';
 import { _ } from '@vyzorix/wx/translation.js';
 import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
-/** `URL_GET_INVOLVED`. */
-export const URL_GET_INVOLVED = 'https://github.com/Vyzorix-EDA/Vyzorix-EDA';
+/** `URL_GET_INVOLVED`: the project's source and issue tracker. */
+export const URL_GET_INVOLVED = 'https://github.com/VinnsEdesigner/Vyzorix-EDA';
 /** `URL_DONATE`: KiCad's own page. No menu row runs ACTIONS::donate here. */
 export const URL_DONATE = 'https://go.kicad.org/app-donate';
-/** `URL_DOCUMENTATION`: the handbook ACTIONS::help opens. */
-export const URL_DOCUMENTATION = 'https://docs.vyzorix.com/';
+/**
+ * `URL_DOCUMENTATION`: what ACTIONS::help opens.
+ *
+ * The manual is Markdown in this repository under `docs/`, rendered by GitHub,
+ * rather than a separate site: a hosted `docs.*` domain was never stood up for
+ * this fork, so pointing the menu at one opened a dead page.
+ */
+export const URL_DOCUMENTATION = 'https://github.com/VinnsEdesigner/Vyzorix-EDA/tree/main/docs';
 /** The getting-started guide ACTIONS::gettingStarted opens. */
-export const URL_GETTING_STARTED = 'https://docs.vyzorix.com/getting-started';
+export const URL_GETTING_STARTED =
+  'https://github.com/VinnsEdesigner/Vyzorix-EDA/blob/main/docs/index.md';
 /** Where ACTIONS::reportBug files an issue. */
-export const REPORT_BUG_URL = 'https://github.com/Vyzorix-EDA/Vyzorix-EDA/issues';
+export const REPORT_BUG_URL = 'https://github.com/VinnsEdesigner/Vyzorix-EDA/issues/new';
 
 /**
  * Handle actions that are shared between different applications

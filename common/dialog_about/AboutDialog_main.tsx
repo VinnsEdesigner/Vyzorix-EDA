@@ -25,7 +25,12 @@
  */
 import type { JSX } from 'react';
 import { GetBuildDate, GetBuildVersion } from '../build_version.js';
-import { REPORT_BUG_URL } from '../eda_base_frame_help_menu.js';
+import {
+  REPORT_BUG_URL,
+  URL_DOCUMENTATION,
+  URL_GETTING_STARTED,
+  URL_GET_INVOLVED,
+} from '../eda_base_frame_help_menu.js';
 import { PRODUCT } from '../eda_base_frame_about_titles.js';
 import { ABOUT_APP_INFO, CONTRIBUTOR } from './aboutinfo.js';
 import { DIALOG_ABOUT } from './dialog_about.js';
@@ -79,9 +84,11 @@ function buildKicadAboutBanner(aAppIcon: string, aInfo: ABOUT_APP_INFO): void {
   description += `<p><b><u>${PRODUCT} on the web</u></b>`;
   // bullet-ed list with some http links
   description += '<ul>';
-  description += `<li>The official ${PRODUCT} website - ${HtmlHyperlink('https://www.vyzorix.com')}</li>`;
-  description += `<li>Documentation - ${HtmlHyperlink('https://docs.vyzorix.com/')}</li>`;
-  description += `<li>Source code - ${HtmlHyperlink('https://github.com/Vyzorix-EDA/Vyzorix-EDA')}</li>`;
+  // One table, so a moved repository is fixed in `common_control.ts` and not
+  // here as well: these three rows read the same constants the menu uses.
+  description += `<li>Source code - ${HtmlHyperlink(URL_GET_INVOLVED)}</li>`;
+  description += `<li>Documentation - ${HtmlHyperlink(URL_DOCUMENTATION)}</li>`;
+  description += `<li>Getting started - ${HtmlHyperlink(URL_GETTING_STARTED)}</li>`;
   description += '</ul></p>';
 
   description += '<p><b><u>Bug tracker</u></b>';

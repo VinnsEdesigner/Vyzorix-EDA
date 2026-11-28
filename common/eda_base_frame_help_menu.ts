@@ -53,7 +53,7 @@ import type { TOOL_ACTION } from './tool/tool_action.js';
 import { _ } from '@vyzorix/wx/translation.js';
 import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
-export { REPORT_BUG_URL };
+export { REPORT_BUG_URL, URL_DOCUMENTATION, URL_GETTING_STARTED, URL_GET_INVOLVED };
 
 export interface HelpMenuHandlers {
   /** ACTIONS::listHotKeys - opens DIALOG_LIST_HOTKEYS. */

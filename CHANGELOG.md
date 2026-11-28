@@ -388,13 +388,13 @@ KiCad's own outputs, GitHub projects, and a faster board editor.
 - **3D viewer** for boards.
 - The KiCad-style project manager home screen.
 
-[Unreleased]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.9.0...HEAD
-[0.9.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/Vyzorix-EDA/Vyzorix-EDA/releases/tag/v0.1.0
+[Unreleased]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/VinnsEdesigner/Vyzorix-EDA/releases/tag/v0.1.0

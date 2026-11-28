@@ -3,6 +3,7 @@
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
 import { Reporter } from '@vyzorix/common/reporter.js';
+import { URL_DOCUMENTATION } from '@vyzorix/common/tool/common_control.js';
 import type { INCREMENT_ANNOTATIONS_VALUES } from './tools/sch_editor_control.js';
 import { ANNOTATE_ALGO_T, ANNOTATE_ORDER_T, ANNOTATE_SCOPE_T } from './sch_reference_list.js';
 import { SYMBOL_FILTER } from './sch_sheet_path.js';
@@ -5049,8 +5050,9 @@ export function SchematicEditor({
       else if (id === 'openPreferences') setPrefsOpen(true);
       else if (id === 'close') onExitToHome();
       // ACTIONS::help — "Open product documentation in a web browser".
-      else if (id === 'help')
-        window.open('https://docs.vyzorix.com', '_blank', 'noopener,noreferrer');
+      // Opens the ported manual in this repository; a `docs.*` site was never
+      // stood up for this fork, so a literal here opened a dead page.
+      else if (id === 'help') window.open(URL_DOCUMENTATION, '_blank', 'noopener,noreferrer');
       // Tools > Project Manager. One page here, so it lands where Close does.
       else if (id === 'showProjectManager') onExitToHome();
       else if (id === 'find') runLiveAction(ACTIONS.find);

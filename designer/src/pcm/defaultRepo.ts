@@ -470,7 +470,10 @@ const LIB_POWER = `(kicad_symbol_lib
 
 // ---- the repository ----------------------------------------------------------
 
-const VYZORIX: Contact = { name: 'Vyzorix EDA', contact: { web: 'https://github.com/vyzorix' } };
+const VYZORIX: Contact = {
+  name: 'Vyzorix EDA',
+  contact: { web: 'https://github.com/VinnsEdesigner/Vyzorix-EDA' },
+};
 
 /**
  * The symbol libraries bundled below are KiCad's official library content, not
