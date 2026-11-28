@@ -1,0 +1,161 @@
+[2026-11-28T01:51:54.383Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:51:54.383Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:51:54.383Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:51:54.383Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:51:54.383Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:51:54.435Z] [engine] stopped (code 0, signal null)
+[2026-11-28T01:52:18.151Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:52:18.151Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:52:18.151Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:52:18.151Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:52:18.151Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:52:55.170Z] [engine] node:events:505
+[2026-11-28T01:52:55.171Z] [engine]     throw er; // Unhandled 'error' event
+[2026-11-28T01:52:55.171Z] [engine]     ^
+[2026-11-28T01:52:55.171Z] [engine] Error: listen EADDRINUSE: address already in use 127.0.0.1:7718
+[2026-11-28T01:52:55.171Z] [engine]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[2026-11-28T01:52:55.171Z] [engine]     at listenInCluster (node:net:2499:12)
+[2026-11-28T01:52:55.171Z] [engine]     at node:net:2728:7
+[2026-11-28T01:52:55.171Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[2026-11-28T01:52:55.171Z] [engine] Emitted 'error' event on Server instance at:
+[2026-11-28T01:52:55.171Z] [engine]     at emitErrorNT (node:net:2478:8)
+[2026-11-28T01:52:55.171Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[2026-11-28T01:52:55.171Z] [engine]   code: 'EADDRINUSE',
+[2026-11-28T01:52:55.171Z] [engine]   errno: -98,
+[2026-11-28T01:52:55.171Z] [engine]   syscall: 'listen',
+[2026-11-28T01:52:55.171Z] [engine]   address: '127.0.0.1',
+[2026-11-28T01:52:55.171Z] [engine]   port: 7718
+[2026-11-28T01:52:55.171Z] [engine] }
+[2026-11-28T01:52:55.171Z] [engine] Node.js v24.22.2
+[2026-11-28T01:52:55.182Z] [engine] exited (code 1, signal null) after 0.3s -- treating failure
+[2026-11-28T01:52:55.182Z] [engine] restarting in 1221 ms (failure 1)
+[2026-11-28T01:52:56.691Z] [engine] node:events:505
+[2026-11-28T01:52:56.691Z] [engine]     throw er; // Unhandled 'error' event
+[2026-11-28T01:52:56.691Z] [engine]     ^
+[2026-11-28T01:52:56.691Z] [engine] Error: listen EADDRINUSE: address already in use 127.0.0.1:7718
+[2026-11-28T01:52:56.691Z] [engine]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[2026-11-28T01:52:56.691Z] [engine]     at listenInCluster (node:net:2499:12)
+[2026-11-28T01:52:56.691Z] [engine]     at node:net:2728:7
+[2026-11-28T01:52:56.691Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[2026-11-28T01:52:56.691Z] [engine] Emitted 'error' event on Server instance at:
+[2026-11-28T01:52:56.691Z] [engine]     at emitErrorNT (node:net:2478:8)
+[2026-11-28T01:52:56.691Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[2026-11-28T01:52:56.691Z] [engine]   code: 'EADDRINUSE',
+[2026-11-28T01:52:56.691Z] [engine]   errno: -98,
+[2026-11-28T01:52:56.691Z] [engine]   syscall: 'listen',
+[2026-11-28T01:52:56.691Z] [engine]   address: '127.0.0.1',
+[2026-11-28T01:52:56.691Z] [engine]   port: 7718
+[2026-11-28T01:52:56.691Z] [engine] }
+[2026-11-28T01:52:56.691Z] [engine] Node.js v24.22.2
+[2026-11-28T01:52:56.700Z] [engine] exited (code 1, signal null) after 0.3s -- treating failure
+[2026-11-28T01:52:56.700Z] [engine] restarting in 2138 ms (failure 2)
+[2026-11-28T01:52:59.156Z] [engine] node:events:505
+[2026-11-28T01:52:59.156Z] [engine]     throw er; // Unhandled 'error' event
+[2026-11-28T01:52:59.156Z] [engine]     ^
+[2026-11-28T01:52:59.156Z] [engine] Error: listen EADDRINUSE: address already in use 127.0.0.1:7718
+[2026-11-28T01:52:59.156Z] [engine]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[2026-11-28T01:52:59.156Z] [engine]     at listenInCluster (node:net:2499:12)
+[2026-11-28T01:52:59.156Z] [engine]     at node:net:2728:7
+[2026-11-28T01:52:59.156Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[2026-11-28T01:52:59.156Z] [engine] Emitted 'error' event on Server instance at:
+[2026-11-28T01:52:59.156Z] [engine]     at emitErrorNT (node:net:2478:8)
+[2026-11-28T01:52:59.156Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[2026-11-28T01:52:59.156Z] [engine]   code: 'EADDRINUSE',
+[2026-11-28T01:52:59.156Z] [engine]   errno: -98,
+[2026-11-28T01:52:59.156Z] [engine]   syscall: 'listen',
+[2026-11-28T01:52:59.156Z] [engine]   address: '127.0.0.1',
+[2026-11-28T01:52:59.156Z] [engine]   port: 7718
+[2026-11-28T01:52:59.156Z] [engine] }
+[2026-11-28T01:52:59.156Z] [engine] Node.js v24.22.2
+[2026-11-28T01:52:59.168Z] [engine] exited (code 1, signal null) after 0.3s -- treating failure
+[2026-11-28T01:52:59.168Z] [engine] restarting in 4190 ms (failure 3)
+[2026-11-28T01:53:03.646Z] [engine] node:events:505
+[2026-11-28T01:53:03.646Z] [engine]     throw er; // Unhandled 'error' event
+[2026-11-28T01:53:03.646Z] [engine]     ^
+[2026-11-28T01:53:03.646Z] [engine] Error: listen EADDRINUSE: address already in use 127.0.0.1:7718
+[2026-11-28T01:53:03.646Z] [engine]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[2026-11-28T01:53:03.646Z] [engine]     at listenInCluster (node:net:2499:12)
+[2026-11-28T01:53:03.646Z] [engine]     at node:net:2728:7
+[2026-11-28T01:53:03.646Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[2026-11-28T01:53:03.646Z] [engine] Emitted 'error' event on Server instance at:
+[2026-11-28T01:53:03.646Z] [engine]     at emitErrorNT (node:net:2478:8)
+[2026-11-28T01:53:03.646Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[2026-11-28T01:53:03.646Z] [engine]   code: 'EADDRINUSE',
+[2026-11-28T01:53:03.646Z] [engine]   errno: -98,
+[2026-11-28T01:53:03.646Z] [engine]   syscall: 'listen',
+[2026-11-28T01:53:03.646Z] [engine]   address: '127.0.0.1',
+[2026-11-28T01:53:03.646Z] [engine]   port: 7718
+[2026-11-28T01:53:03.646Z] [engine] }
+[2026-11-28T01:53:03.646Z] [engine] Node.js v24.22.2
+[2026-11-28T01:53:03.657Z] [engine] exited (code 1, signal null) after 0.3s -- treating failure
+[2026-11-28T01:53:03.657Z] [engine] restarting in 8100 ms (failure 4)
+[2026-11-28T01:53:12.045Z] [engine] node:events:505
+[2026-11-28T01:53:12.045Z] [engine]     throw er; // Unhandled 'error' event
+[2026-11-28T01:53:12.045Z] [engine]     ^
+[2026-11-28T01:53:12.045Z] [engine] Error: listen EADDRINUSE: address already in use 127.0.0.1:7718
+[2026-11-28T01:53:12.045Z] [engine]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[2026-11-28T01:53:12.045Z] [engine]     at listenInCluster (node:net:2499:12)
+[2026-11-28T01:53:12.045Z] [engine]     at node:net:2728:7
+[2026-11-28T01:53:12.045Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[2026-11-28T01:53:12.045Z] [engine] Emitted 'error' event on Server instance at:
+[2026-11-28T01:53:12.045Z] [engine]     at emitErrorNT (node:net:2478:8)
+[2026-11-28T01:53:12.045Z] [engine]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[2026-11-28T01:53:12.045Z] [engine]   code: 'EADDRINUSE',
+[2026-11-28T01:53:12.045Z] [engine]   errno: -98,
+[2026-11-28T01:53:12.045Z] [engine]   syscall: 'listen',
+[2026-11-28T01:53:12.045Z] [engine]   address: '127.0.0.1',
+[2026-11-28T01:53:12.045Z] [engine]   port: 7718
+[2026-11-28T01:53:12.045Z] [engine] }
+[2026-11-28T01:53:12.045Z] [engine] Node.js v24.22.2
+[2026-11-28T01:53:12.055Z] [engine] exited (code 1, signal null) after 0.3s -- treating failure
+[2026-11-28T01:53:12.055Z] [engine] restarting in 16026 ms (failure 5)
+[2026-11-28T01:53:28.368Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:53:28.368Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:53:28.368Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:53:28.368Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:53:28.368Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:53:47.009Z] [engine] stopped (code 0, signal null)
+[2026-11-28T01:53:49.423Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:53:49.423Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:53:49.423Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:53:49.423Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:53:49.423Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:54:07.427Z] [engine] exited (code null, signal SIGKILL) after 18.3s
+[2026-11-28T01:54:07.427Z] [engine] restarting in 1150 ms (failure 1)
+[2026-11-28T01:54:08.868Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:54:08.868Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:54:08.868Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:54:08.868Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:54:08.868Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:54:20.832Z] [engine] exited (code null, signal SIGKILL) after 12.2s -- treating as a failure
+[2026-11-28T01:54:20.832Z] [engine] restarting in 2223 ms (failure 2)
+[2026-11-28T01:54:23.350Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:54:23.350Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:54:23.350Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:54:23.350Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:54:23.350Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:54:23.369Z] [engine] exited (code null, signal SIGKILL) after 0.3s -- treating as a failure
+[2026-11-28T01:54:23.369Z] [engine] restarting in 4234 ms (failure 3)
+[2026-11-28T01:54:27.914Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:54:27.915Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:54:27.915Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:54:27.915Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:54:27.915Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T01:54:40.165Z] [engine] stopped (code 0, signal null)
+[2026-11-28T01:56:29.531Z] [engine] Vyzorix EDA engine server
+[2026-11-28T01:56:29.531Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T01:56:29.531Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T01:56:29.531Z] [engine] Set in the app's .env.local:
+[2026-11-28T01:56:29.531Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T02:01:38.499Z] [engine] stopped (code 0, signal null)
+[2026-11-28T02:03:06.609Z] [engine] Vyzorix EDA engine server
+[2026-11-28T02:03:06.610Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T02:03:06.610Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T02:03:06.610Z] [engine] Set in the app's .env.local:
+[2026-11-28T02:03:06.610Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718
+[2026-11-28T02:09:46.965Z] [engine] stopped (code 0, signal null)
+[2026-11-28T02:11:15.229Z] [engine] Vyzorix EDA engine server
+[2026-11-28T02:11:15.229Z] [engine]   endpoint : http://127.0.0.1:7718
+[2026-11-28T02:11:15.229Z] [engine]   service  : vyzorix.engine.v1.EngineService
+[2026-11-28T02:11:15.229Z] [engine] Set in the app's .env.local:
+[2026-11-28T02:11:15.229Z] [engine]   VITE_ENGINE_URL=http://127.0.0.1:7718

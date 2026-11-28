@@ -23,7 +23,8 @@
     "engine:start": "node server/engine/main.mjs",
     "engine:test": "node --test server/engine/engine.test.mjs",
     "proto:generate": "buf generate",
-    "proto:lint": "buf lint proto"
+    "proto:lint": "buf lint proto",
+    "supervisor": "node server/supervisor/main.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.3",

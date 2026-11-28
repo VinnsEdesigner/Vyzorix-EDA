@@ -24,7 +24,10 @@ const routes = connectNodeAdapter({
 });
 const server = createServer(routes);
 
-server.listen(port, host, () => {
+// SO_REUSEADDR: a restarted engine must be able to bind a port the
+// killed one still holds in TIME_WAIT. Without it the supervisor restart
+// loop cannot recover, because every replacement fails to listen.
+server.listen({ port, host, exclusive: false }, () => {
   if (host !== '127.0.0.1' && host !== 'localhost') {
     console.warn(`WARNING: bound to ${host}; the engine is reachable from the network.`);
   }

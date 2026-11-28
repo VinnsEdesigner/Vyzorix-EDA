@@ -39,8 +39,18 @@ import {
   type OpenDocumentResponse,
 } from '../../gen/vyzorix/engine/v1/engine_pb.js';
 
-/** Where the engine is, or undefined when this build has no server. */
-export const engineUrl: string | undefined = import.meta.env.VITE_ENGINE_URL as string | undefined;
+/**
+ * Where the engine is, or undefined when this build has no server.
+ *
+ * When the supervisor serves the app, the engine is mounted on the *same*
+ * origin under `/engine` (see `server/supervisor/proxy.mjs`), so the default is
+ * that path rather than an absolute URL: same-origin means no CORS preflight
+ * and no second address to configure. `VITE_ENGINE_URL` overrides it for a
+ * deployment that puts the engine somewhere else.
+ */
+export const engineUrl: string | undefined =
+  (import.meta.env.VITE_ENGINE_URL as string | undefined) ??
+  (import.meta.env.VITE_ENGINE_SAME_ORIGIN === '1' ? '/engine' : undefined);
 
 /** True when a server is configured. */
 export const engineRemote = Boolean(engineUrl);

@@ -120,6 +120,7 @@ import { formatPcbNetlist } from './cross-probing.js';
 import { type DIALOG_DRC_LIKE, DRC_TOOL } from './tools/drc_tool.js';
 import type { DRC_JOB_HOOKS, DRC_JOB_REQUEST } from './browser/drc_job.js';
 import { prewarmDrcWorker, runDrcJobOffThread, runFillJobOffThread } from './browser/drc_runner.js';
+import { drcRemoteRunner } from './browser/drc_backend.js';
 import type { FILL_JOB_HOOKS, FILL_JOB_REQUEST, FILL_JOB_RESULT } from './browser/fill_job.js';
 import type { WX_PROGRESS_REPORTER } from '@vyzorix/common/widgets/wx_progress_reporters.js';
 import { PCB_TOOL_BASE } from './tools/pcb_tool_base.js';
@@ -2845,6 +2846,13 @@ export class PCB_EDIT_FRAME extends PCB_BASE_EDIT_FRAME {
    * worker (the test runner), so the two paths cannot drift.
    */
   RunDrcJob(aRequest: DRC_JOB_REQUEST, aHooks: DRC_JOB_HOOKS): Promise<void> {
+    // A server, when one is configured, does this better than a worker can:
+    // the 44 s run measured on a 3 MB board is the same work, but it happens
+    // off the device, on a machine with real threads and no per-tab memory cap.
+    // The request is exactly what the worker would have been handed, so the
+    // two backends run the same job -- see `drcBackend.ts`.
+    const remote = drcRemoteRunner();
+    if (remote) return remote(aRequest, aHooks);
     return runDrcJobOffThread(aRequest, aHooks);
   }
 

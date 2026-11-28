@@ -58,11 +58,13 @@ interface Job {
 
 /** How a diagnostic crosses the wire. */
 interface WireDiagnostic {
+  errorCode: number;
   rule: string;
   severity: string;
   message: string;
   items: { value: string }[];
   position?: { x: bigint; y: bigint };
+  layer: number;
 }
 
 const now = (): number => Date.now();
@@ -313,11 +315,15 @@ export function createEngineService(store: SessionStore) {
             },
             onViolation: (v) => {
               violations.push({
-                rule: v.ruleName ?? String(v.errorCode),
+                // The client builds its marker from `errorCode`; 0 produces no
+                // marker at all, so this is what makes a violation visible.
+                errorCode: v.errorCode,
+                rule: v.ruleName ?? '',
                 severity: 'error',
                 message: v.errorMessage,
                 items: v.ids.map((id) => ({ value: id })),
                 position: { x: BigInt(v.pos.x), y: BigInt(v.pos.y) },
+                layer: v.layer,
               });
             },
             isCancelled: () => j.state === JobState.CANCELLED,

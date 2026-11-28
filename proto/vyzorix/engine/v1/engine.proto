@@ -65,12 +65,25 @@ message Kiid {
 
 /** One diagnostic, from DRC or ERC. */
 message Diagnostic {
-  string rule = 1;
+  /**
+   * `RC_ITEM::m_errorCode` -- the `PCB_DRC_CODE` / `ERC_CODE` value.
+   *
+   * Required, not decorative: the client builds its marker from this
+   * (`DRC_ITEM.Create(errorCode)`), and a code it does not recognise produces
+   * no marker at all. A server that sent 0 for every violation would have every
+   * one of them silently dropped -- which is exactly what happened before this
+   * field was added.
+   */
+  int32 error_code = 1;
+  /** The rule's stable id, e.g. `clearance`. */
+  string rule = 2;
   /** `error`, `warning` or `exclusion`. */
-  string severity = 2;
-  string message = 3;
-  repeated Kiid items = 4;
-  Point position = 5;
+  string severity = 3;
+  string message = 4;
+  repeated Kiid items = 5;
+  Point position = 6;
+  /** The marker's layer, which the client passes to `PCB_MARKER`. */
+  int32 layer = 7;
 }
 
 // ---------------------------------------------------------------------------

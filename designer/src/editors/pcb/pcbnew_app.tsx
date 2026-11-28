@@ -15,6 +15,7 @@ import { type ComponentProps, useCallback, useMemo } from 'react';
 import type { PCBNEW_APP } from '@vyzorix/pcbnew/browser/pcbnew_app.js';
 import { PcbEditor } from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
 import { Wayfinding } from '../shared/Wayfinding.js';
+import { installServerDrc } from '../shared/serverDrc.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { SaveAsDialog } from '../../fs/SaveAsDialog.js';
@@ -113,6 +114,14 @@ export function PcbEditorMount(
   props: Omit<ComponentProps<typeof PcbEditor>, 'app' | 'renderWayfinding'>,
 ): JSX.Element {
   const app = usePcbnewApp();
+
+  // DRC on the engine server, when this build has one. Installed here because
+  // the PCB editor is the only frame that runs DRC, and because the registry
+  // lives in `pcbnew` (which cannot reach the Connect client itself).
+  // `installServerDrc` is a no-op without a configured engine, so a build with
+  // no server keeps DRC on this tab's worker unchanged.
+  useMemo(() => installServerDrc(), []);
+
   const renderWayfinding = useCallback(
     ({ editor, runAction, active }: { editor: 'pcb'; runAction: (id: string) => boolean; active: boolean }) => (
       <Wayfinding editor={editor} runAction={runAction} active={active} />
