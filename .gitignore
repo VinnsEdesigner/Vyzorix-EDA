@@ -31,3 +31,4 @@ tools/demos/index.json*.bak
 # be noise in every diff.
 server/engine/bundle.cjs
 server/engine/zstd.wasm
+server/logs/
