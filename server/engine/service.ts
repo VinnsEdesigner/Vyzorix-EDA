@@ -46,10 +46,14 @@ import {
   type Session,
 } from './sessions.js';
 import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
-import { exportDrill, exportGerbers, exportPosition } from './exporters.js';
+import { exportDrill, exportGerbers, exportPosition, exportVrml } from './exporters.js';
 import {
+  editSchematic,
+  redoSchematic,
   runErc,
   schematicText,
+  schematicUndoDepth,
+  undoSchematic,
   serializeSchematicSession,
   summariseSchematic,
 } from './schematic.js';
@@ -339,13 +343,52 @@ export function createEngineService(store: SessionStore) {
       return { text: schematicText(s.schematic), sheets: [...sheets.keys()] };
     },
 
+    async editSchematic(req) {
+      const s = store.get(req.session);
+      if (!s.schematic) {
+        throw new ConnectError('this session is a board, not a schematic', Code.FailedPrecondition);
+      }
+      const r = await editSchematic(s.schematic, req.zsch);
+      if (r.applied > 0) {
+        s.version += 1;
+        s.modified = true;
+      }
+      return { applied: r.applied, errors: r.errors, hints: r.hints ?? [] };
+    },
+
+    async undoSchematic(req) {
+      const s = store.get(req.session);
+      if (!s.schematic) {
+        throw new ConnectError('this session is a board, not a schematic', Code.FailedPrecondition);
+      }
+      const ok = undoSchematic(s.schematic);
+      if (ok) {
+        s.version += 1;
+        s.modified = true;
+      }
+      return { applied: ok, depth: schematicUndoDepth(s.schematic) };
+    },
+
+    async redoSchematic(req) {
+      const s = store.get(req.session);
+      if (!s.schematic) {
+        throw new ConnectError('this session is a board, not a schematic', Code.FailedPrecondition);
+      }
+      const ok = redoSchematic(s.schematic);
+      if (ok) {
+        s.version += 1;
+        s.modified = true;
+      }
+      return { applied: ok, depth: schematicUndoDepth(s.schematic) };
+    },
+
     async export(req) {
       const s = store.get(req.session);
       const board = requireBoard(s);
 
       // All false means "everything this engine writes", so a bare call gets a
       // fabrication set rather than nothing.
-      const all = !req.gerbers && !req.drill && !req.position;
+      const all = !req.gerbers && !req.drill && !req.position && !req.vrml;
 
       const files: { name: string; bytes: Uint8Array }[] = [];
       const unavailable: string[] = [];
@@ -353,6 +396,7 @@ export function createEngineService(store: SessionStore) {
       if (all || req.gerbers) files.push(...exportGerbers(s));
       if (all || req.drill) files.push(...exportDrill(s));
       if (all || req.position) files.push(...exportPosition(s));
+      if (req.vrml) files.push(...exportVrml(s));
 
       void board;
       return { files, unavailable };

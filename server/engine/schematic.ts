@@ -34,6 +34,11 @@ import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_
 import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { SCH_CLEANUP_FLAGS } from '@vyzorix/eeschema/schematic.js';
 import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { createSchematicHost, type SchematicHost } from './schematic_host.js';
+import { serializeSchematic as serializeRecord } from '@vyzorix/eeschema/index.js';
+import { applyZsch, type ApplyResult } from '@vyzorix/ai/sch_bridge.js';
 
 import { schErcLines, type SchErcLine } from '@vyzorix/eeschema/sch_script_api.js';
 import { SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
@@ -44,6 +49,13 @@ export interface SchematicSession {
   fileName: string;
   /** Every sheet in the hierarchy, by file name, as the loader read them. */
   files: Map<string, string>;
+  /**
+   * The record document an edit reads and a save writes, plus its undo stack.
+   *
+   * Null only when the session was built for reading alone; every session the
+   * store opens has one.
+   */
+  host: SchematicHost | null;
 }
 
 /**
@@ -121,7 +133,18 @@ export function loadSchematic(
 
   schematic.ConnectionGraph().Recalculate(sheetList, true);
 
-  return { schematic, fileName: aRootName, files: new Map(aFiles) };
+  // The edit path works on the record model (`types.js`), not the live one: it
+  // is what `apply_zsch` was written against and what the file is. Loading it
+  // here means an edit and a save read the same object, rather than an edit
+  // changing a live model that a save would then have to be told about.
+  const record = readSchematic(parse(aFiles.get(aRootName) ?? ''));
+
+  return {
+    schematic,
+    fileName: aRootName,
+    files: new Map(aFiles),
+    host: createSchematicHost(record),
+  };
 }
 
 /**
@@ -140,6 +163,8 @@ export function loadSchematic(
  * frames down reading `.items` off nothing.
  */
 export function schematicText(aSession: SchematicSession): string {
+  if (aSession.host) return serializeRecord(aSession.host.doc);
+
   // The **top-level** sheet, not `Root()`. `Root()` is the virtual sheet above
   // the hierarchy -- nil uuid, no screen of its own -- so saving it writes an
   // empty `(kicad_sch)` with no lib_symbols and no items. The file's own root is
@@ -199,6 +224,42 @@ export function runErc(aSession: SchematicSession): ErcFinding[] {
     message: l.message,
     items: l.items,
   }));
+}
+
+/**
+ * Apply a `zsch` batch to the loaded schematic.
+ *
+ * `apply_zsch` is the editor's own line language -- `sym R1 Device:R @50.8,50.8
+ * val=10k`, `net MID R1.2 C1.1`, `box`, `note`, `sheet`, `port` -- and it runs
+ * here against the record document the session keeps, so a save afterwards
+ * writes what the edit produced.
+ *
+ * The batch is all-or-nothing at the command level: `apply_zsch` composes the
+ * commands and applies them once, so a line that fails leaves nothing applied.
+ * Per-line failures come back in `errors`, which is how the editor reports them
+ * too.
+ */
+export async function editSchematic(
+  aSession: SchematicSession,
+  aZsch: string,
+): Promise<ApplyResult> {
+  if (!aSession.host) return { applied: 0, errors: ['this session cannot be edited'], hints: [] };
+  return applyZsch(aSession.host.api, aZsch);
+}
+
+/** Undo one schematic edit. False when there is nothing to undo. */
+export function undoSchematic(aSession: SchematicSession): boolean {
+  return aSession.host?.undo() ?? false;
+}
+
+/** Redo one undone schematic edit. */
+export function redoSchematic(aSession: SchematicSession): boolean {
+  return aSession.host?.redo() ?? false;
+}
+
+/** How many schematic edits are on the undo stack. */
+export function schematicUndoDepth(aSession: SchematicSession): number {
+  return aSession.host?.undoDepth() ?? 0;
 }
 
 /** A cheap summary, for a caller that wants to know what it opened. */

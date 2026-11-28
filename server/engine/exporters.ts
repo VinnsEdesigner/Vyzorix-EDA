@@ -32,6 +32,7 @@ import { GERBER_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_gerber_writer.
 import { EXCELLON_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_excellon_writer.js';
 import { ZEROS_FMT } from '@vyzorix/pcbnew/exporters/gendrill_writer_base.js';
 import { PLACEFILE_GERBER_WRITER } from '@vyzorix/pcbnew/exporters/gerber_placefile_writer.js';
+import { EXPORTER_VRML } from '@vyzorix/pcbnew/exporters/exporter_vrml.js';
 import { Reporter } from '@vyzorix/common/reporter.js';
 import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import type { Session } from './sessions.js';
@@ -150,4 +151,42 @@ export function exportPosition(s: Session): OutputFile[] {
   }
 
   return files;
+}
+
+/**
+ * The board as VRML.
+ *
+ * VRML is the 3D output this codebase can actually write: `ExportVRML_File`
+ * returns the model as a string, so nothing touches the disk and the caller gets
+ * bytes.
+ *
+ * **STEP is not here, and is not a missing line of glue.** KiCad writes STEP
+ * through OpenCASCADE's `STEPCAFControl_Writer`, and this port links
+ * `occt-import-js`, which only *reads* STEP. There is no writer to call, so a
+ * `export_step` option would be a promise the engine cannot keep.
+ */
+export function exportVrml(s: Session): OutputFile[] {
+  const messages: string[] = [];
+
+  const body = new EXPORTER_VRML(s.board).ExportVRML_File(
+    messages,
+    2.54, // mm to VRML units; 2.54 is the value KiCad's own dialog defaults to
+    true, // include unspecified models
+    false, // exclude DNP
+    false, // 3D model files in a folder: unsupported by the writer itself
+    true, // relative paths
+    '',
+    0,
+    0,
+  );
+
+  if (!body) return [];
+
+  // VRML is text; the sink type wants bytes, so encode as UTF-8.
+  return [{ name: `${stemOf(s.fileName)}.wrl`, bytes: new TextEncoder().encode(body) }];
+}
+
+/** A file name without its directory or extension. */
+function stemOf(aPath: string): string {
+  return (aPath.split('/').pop() ?? aPath).replace(/\.[^.]+$/, '');
 }

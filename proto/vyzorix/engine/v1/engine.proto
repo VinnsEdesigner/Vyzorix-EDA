@@ -324,6 +324,8 @@ message ExportRequest {
   bool gerbers = 2;
   bool drill = 3;
   bool position = 4;
+  /** The board as VRML. STEP is not offered: this port has no STEP writer. */
+  bool vrml = 5;
 }
 
 message ExportedFile {
@@ -521,6 +523,38 @@ message ErcResult {
   double elapsed_seconds = 2;
 }
 
+/**
+ * Apply a `zsch` batch: the editor's own schematic line language.
+ *
+ *   sym R1 Device:R @50.8,50.8 val=10k fp=Resistor_SMD:R_0402_1005Metric
+ *   net MID R1.2 C1.1
+ *   box "Power" @20,20 60,40
+ *   note "TODO: check C3" @10,10
+ *
+ * All-or-nothing at the command level: a line that fails applies nothing, and
+ * the errors name the line that did it.
+ */
+message EditSchematicRequest {
+  string session = 1;
+  string zsch = 2;
+}
+
+message EditSchematicResponse {
+  int32 applied = 1;
+  repeated string errors = 2;
+  repeated string hints = 3;
+}
+
+message SchematicUndoRequest {
+  string session = 1;
+}
+
+message SchematicUndoResponse {
+  bool applied = 1;
+  /** How many edits remain on the stack afterwards. */
+  int32 depth = 2;
+}
+
 message SaveSchematicRequest {
   string session = 1;
 }
@@ -606,6 +640,9 @@ service EngineService {
   rpc Redo(RedoRequest) returns (RedoResponse);
   rpc SaveDocument(SaveDocumentRequest) returns (SaveDocumentResponse);
   rpc SaveSchematic(SaveSchematicRequest) returns (SaveSchematicResponse);
+  rpc EditSchematic(EditSchematicRequest) returns (EditSchematicResponse);
+  rpc UndoSchematic(SchematicUndoRequest) returns (SchematicUndoResponse);
+  rpc RedoSchematic(SchematicUndoRequest) returns (SchematicUndoResponse);
 
   rpc StartDrc(StartJobRequest) returns (StartJobResponse);
   rpc GetDrcStatus(JobStatusRequest) returns (JobStatus);

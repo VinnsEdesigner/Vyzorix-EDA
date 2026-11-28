@@ -603,12 +603,14 @@ export function tools(engine: Engine): ToolDef[] {
       description:
         'Produce the files a fabricator needs: copper and mask Gerbers, Excellon drill files, and the ' +
         'pick-and-place position file. Returns every file with its name and base64 content. Name a format ' +
-        'to get only that one; name none to get all three. STEP export is not available.',
+        'to get only that one; name none to get all three. VRML is the 3D output that exists -- **STEP is ' +
+        'not available**, because this port has no STEP writer.',
       inputSchema: {
         session: sessionArg,
         gerbers: z.boolean().optional().describe('Copper, mask, silk, paste and outline Gerbers.'),
         drill: z.boolean().optional().describe('Excellon drill files.'),
         position: z.boolean().optional().describe('Pick-and-place, front and back.'),
+        vrml: z.boolean().optional().describe('The board as VRML. STEP is not available.'),
       },
       handler: async (a) => {
         const doc = engine.resolve(a.session);
@@ -617,7 +619,25 @@ export function tools(engine: Engine): ToolDef[] {
           gerbers: a.gerbers ?? false,
           drill: a.drill ?? false,
           position: a.position ?? false,
+          vrml: a.vrml ?? false,
         });
+
+        // A ceiling on what one reply may carry.
+        //
+        // MCP crosses a pipe and a host reads whole messages; a 16 MB base64
+        // payload closes the connection outright, which takes the server down
+        // with it -- the caller sees "connection closed", not an error. A gerber
+        // set is comfortably under this; a VRML of a real board is not, and
+        // saying so is far better than dying.
+        const total = r.files.reduce((n, f) => n + f.bytes.length * 1.34, 0);
+        if (total > 8 * 1024 * 1024) {
+          const biggest = r.files.reduce((m, f) => Math.max(m, f.bytes.length), 0);
+          return fail(
+            `the result is about ${(total / 1048576).toFixed(1)} MB, too large for one MCP reply ` +
+              `(largest file ${(biggest / 1048576).toFixed(1)} MB). Ask for a format at a time, or ` +
+              `omit vrml: a board's VRML is tens of megabytes.`,
+          );
+        }
 
         const files = r.files.map((f) => ({
           name: f.name,
@@ -625,6 +645,58 @@ export function tools(engine: Engine): ToolDef[] {
         }));
 
         return text(JSON.stringify({ count: files.length, files }, null, 2));
+      },
+    },
+
+    {
+      name: 'edit_schematic',
+      title: 'Edit the schematic',
+      description:
+        'Apply one or more `zsch` lines to the schematic. The language is compact and positional, coordinates ' +
+        'in millimetres:\n' +
+        '  sym R1 Device:R @50.8,50.8 val=10k fp=Resistor_SMD:R_0402_1005Metric\n' +
+        '  sym C1 Device:C @76.2,76.2 val=100n r90\n' +
+        '  net MID R1.2 C1.1\n' +
+        '  note "TODO: check C3" @10,10\n' +
+        '  box "Power" @20,20 60,40\n' +
+        '  del R1\n' +
+        'One call is one undo step. A line that fails applies nothing and the errors name it. Symbols must ' +
+        'exist in the schematic\'s libraries; a missing one is reported by name.',
+      inputSchema: {
+        session: sessionArg,
+        zsch: z.string().describe('The batch, one line per operation. Newlines separate lines.'),
+      },
+      handler: async (a) => {
+        const doc = engine.resolve(a.session);
+        const r = await engine.client.editSchematic({ session: doc.session, zsch: a.zsch });
+        const lines = [`applied ${r.applied} line(s)`];
+        if (r.errors.length) lines.push(`errors:\n  ${r.errors.join('\n  ')}`);
+        if (r.hints.length) lines.push(`hints:\n  ${r.hints.join('\n  ')}`);
+        return r.applied > 0 || r.errors.length === 0 ? text(lines.join('\n')) : fail(lines.join('\n'));
+      },
+    },
+    {
+      name: 'undo_schematic',
+      title: 'Undo the last schematic edit',
+      description:
+        'Undo one schematic edit. Says how many edits remain, so a caller can tell when it has gone back far ' +
+        'enough. Reports plainly when there is nothing to undo rather than failing.',
+      inputSchema: { session: sessionArg },
+      handler: async ({ session }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.undoSchematic({ session: doc.session });
+        return text(r.applied ? `undone (${r.depth} edit(s) remain)` : 'nothing to undo');
+      },
+    },
+    {
+      name: 'redo_schematic',
+      title: 'Redo an undone schematic edit',
+      description: 'Redo the most recently undone schematic edit.',
+      inputSchema: { session: sessionArg },
+      handler: async ({ session }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.redoSchematic({ session: doc.session });
+        return text(r.applied ? `redone (${r.depth} edit(s) on the stack)` : 'nothing to redo');
       },
     },
   ];

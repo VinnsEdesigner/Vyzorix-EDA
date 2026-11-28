@@ -58,11 +58,21 @@ two pads"* instead of *"here are forty track segments I computed myself"*.
 | `open_schematic` | A `.kicad_sch` hierarchy — pass `sheets` for the child sheets it includes |
 | `save_schematic` | The hierarchy back out as KiCad text |
 | `run_erc` | Electrical rules check: severity, the check that fired, the items |
-| `export_board` | Gerbers (every copper layer, silk, mask, paste, outline), Excellon drill, pick-and-place |
+| `edit_schematic` | Apply `zsch` lines: `sym R1 Device:R @50.8,50.8 val=10k`, `net MID R1.2 C1.1`, `note`, `box`, `del` |
+| `undo_schematic` / `redo_schematic` | One call is one undo step |
+| `export_board` | Gerbers (every copper layer, silk, mask, paste, outline), Excellon drill, pick-and-place, VRML |
 
-`export_board` returns base64 bytes, so a caller can write them anywhere —
-nothing touches the disk. STEP export is not available: it needs the
-OpenCASCADE kernel, which is a different dependency.
+`export_board` returns base64 bytes, so a caller can write them anywhere — nothing
+touches the disk.
+
+**STEP is not available, and not because of missing glue.** KiCad writes STEP
+through OpenCASCADE's `STEPCAFControl_Writer`; this port links `occt-import-js`,
+which only *reads* STEP. VRML is the 3D output that exists and it is offered.
+
+**Nothing here can take the server down.** A board's VRML is ~16 MB of base64, and
+an MCP reply that large closes a stdio connection outright — the caller sees
+"connection closed", not an error. `export_board` measures the result and refuses
+anything past 8 MB with a message that says what to do instead.
 
 ## Why it is thin
 

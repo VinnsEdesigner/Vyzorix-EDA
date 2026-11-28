@@ -250,6 +250,65 @@ describe('vyzorix-mcp handshake', () => {
     expect(decoded).toMatch(/^%|^G04|^M48/);
   }, 180_000);
 
+  it('edits a schematic, undoes and redoes it', async () => {
+    const SCH = '/workspace/repos/kicad/demos/ecc83/ecc83-pp.kicad_sch';
+    await client.callTool({
+      name: 'open_schematic',
+      arguments: { fileName: 'ecc83-pp.kicad_sch', text: readFileSync(SCH, 'utf8') },
+    });
+
+    const edit = resultText(
+      await client.callTool({ name: 'edit_schematic', arguments: { zsch: 'note "mcp edit" @40,40' } }),
+    );
+    expect(edit).toContain('applied 1');
+
+    const saved = resultText(await client.callTool({ name: 'save_schematic', arguments: {} }));
+    expect(saved).toContain('mcp edit');
+
+    // Undo is document-level: it must actually remove the note, not just report
+    // that it did.
+    expect(resultText(await client.callTool({ name: 'undo_schematic', arguments: {} }))).toContain('undone');
+    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).not.toContain('mcp edit');
+
+    expect(resultText(await client.callTool({ name: 'redo_schematic', arguments: {} }))).toContain('redone');
+    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).toContain('mcp edit');
+  }, 180_000);
+
+  it('reports a bad zsch line without applying the rest', async () => {
+    const SCH = '/workspace/repos/kicad/demos/ecc83/ecc83-pp.kicad_sch';
+    await client.callTool({
+      name: 'open_schematic',
+      arguments: { fileName: 'ecc83-pp.kicad_sch', text: readFileSync(SCH, 'utf8') },
+    });
+
+    const r = await client.callTool({
+      name: 'edit_schematic',
+      arguments: { zsch: 'note "good" @10,10\nsym U9 Nope:Thing @10,10' },
+    });
+    const body = resultText(r);
+    // A bad symbol is named, and the batch is refused rather than half-applied:
+    // a partial schematic is worse than a refused edit.
+    expect(body).toContain('Nope:Thing');
+    expect(resultText(await client.callTool({ name: 'save_schematic', arguments: {} }))).not.toContain('"good"');
+  }, 180_000);
+
+  it('refuses an export too large for one reply instead of dropping the connection', async () => {
+    const board = readFileSync(BOARD, 'utf8');
+    await client.callTool({ name: 'open_document', arguments: { fileName: 'cm5.kicad_pcb', text: board } });
+
+    // A board's VRML is ~16 MB of base64, which closes a stdio MCP connection
+    // outright. The tool must say so; a dead server reports nothing at all.
+    const r = await client.callTool({ name: 'export_board', arguments: { vrml: true } });
+    expect(r.isError).toBe(true);
+    expect(resultText(r)).toMatch(/too large/i);
+
+    // ...and the connection still works after it.
+    const gerbers = JSON.parse(
+      resultText(await client.callTool({ name: 'export_board', arguments: { gerbers: true } })),
+    );
+    expect(gerbers.count).toBeGreaterThan(10);
+  }, 240_000);
+
   it('reports a clean callee failure as a tool result, not a protocol error', async () => {
     // No document open in a fresh call would be a state error; instead ask for a
     // session that does not exist, which is the more likely mistake.
