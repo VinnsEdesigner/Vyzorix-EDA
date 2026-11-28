@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * designer/src/prefs/user_library_tables.ts: the user's global symbol library table as the file
  * KiCad's code reads and writes in the settings path, backed by its synced settings slice.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
 import {
   mountUserLibraryTables,
   type USER_LIBRARY_TABLE_SETTINGS,
-} from '@ziroeda/designer/src/prefs/user_library_tables.js';
-import { wxFileExists, wxReadFileSync, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { SettingsManager } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/user_library_tables.js';
+import { wxFileExists, wxReadFileSync, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { SettingsManager } from '@vyzorix/designer/src/prefs/settings.js';
 
 const PATH = LIBRARY_MANAGER.DefaultGlobalTablePath(LIBRARY_TABLE_TYPE.SYMBOL);
 const TABLE = '(sym_lib_table (version 7))';

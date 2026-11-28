@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME::GetDocumentExtents` (symbol_edit_frame.cpp:1674-1688), what Zoom to Fit
  * fits: the symbol's current unit as drawn, or a 50 x 30 mm area when no symbol is open. Without
  * it a loaded symbol stayed at the frame's opening zoom, a speck in the middle of the canvas.
  */
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { G, type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

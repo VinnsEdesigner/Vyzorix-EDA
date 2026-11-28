@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A field or a sheet pin selected *without* its parent — audit finding 8.
@@ -18,12 +18,12 @@
  * follow: the flag is not on the model at all (audit finding 11).
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { transformItems, type TransformOp } from '@ziroeda/eeschema/tools/transform.js';
-import { fieldId, refId, sheetPinId } from '@ziroeda/eeschema/tools/hittest.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { transformItems, type TransformOp } from '@vyzorix/eeschema/tools/transform.js';
+import { fieldId, refId, sheetPinId } from '@vyzorix/eeschema/tools/hittest.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const mm = mmToIU;
 const doc = (body: string): Schematic =>

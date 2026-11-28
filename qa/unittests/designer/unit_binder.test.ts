@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `UNIT_BINDER` (common/widgets/unit_binder.cpp) and the `EDA_UNIT_UTILS`
@@ -17,7 +17,7 @@
  * against either mistake.
  */
 import { describe, it, expect } from 'vitest';
-import { drawSheetIUScale, pcbIUScale, schIUScale } from '@ziroeda/common';
+import { drawSheetIUScale, pcbIUScale, schIUScale } from '@vyzorix/common';
 import {
   fromUserUnit,
   parseUnitValue,
@@ -27,7 +27,7 @@ import {
   unitText,
   validateUnitValue,
   valueDescriptionFromLabel,
-} from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/widgets/unit_binder.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

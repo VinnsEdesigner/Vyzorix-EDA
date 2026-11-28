@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SELECTION_FILTER` — `pcbnew/widgets/panel_selection_filter.cpp` and
@@ -14,11 +14,11 @@
  * none of it.
  */
 import type { JSX } from 'react';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
 import { type FILTER_CHECK, PANEL_SELECTION_FILTER_BASE } from './panel_selection_filter_base.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** One category checkbox. */
 export interface SelectionFilterItem {

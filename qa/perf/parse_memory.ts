@@ -2,11 +2,11 @@
 // text, its full s-expression tree, the LibSymbols read from it -- and the
 // pruned tree the preload now builds instead (LIB_TREE_PRUNE). Run with
 // --expose-gc; see README.md for the vite-node invocation.
-//   node --expose-gc $V perf/parse_memory.ts ~/ziro-perf-fixtures/symbols/MCU_ST_STM32H7.kicad_sym
+//   node --expose-gc $V perf/parse_memory.ts ~/vyzorix-perf-fixtures/symbols/MCU_ST_STM32H7.kicad_sym
 import { readFileSync } from 'node:fs';
-import { parse, type SNode } from '@ziroeda/sexpr';
-import { readSymbolLib } from '@ziroeda/eeschema';
-import { LIB_TREE_PRUNE } from '@ziroeda/designer/src/editors/schematic/symbols/lib_tree_item.js';
+import { parse, type SNode } from '@vyzorix/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema';
+import { LIB_TREE_PRUNE } from '@vyzorix/designer/src/editors/schematic/symbols/lib_tree_item.js';
 const file = process.argv[2]!;
 const mb = (n: number) => (n / 1048576).toFixed(1).padStart(7);
 const gc = (globalThis as { gc?: () => void }).gc!;

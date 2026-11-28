@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LINE_PLACER::simplifyNewLine` (pcbnew/router/pns_line_placer.cpp:1899-2003) when a track
@@ -12,16 +12,16 @@
  * cm5_minima demo, 11-10).
  */
 import { describe, expect, it } from 'vitest';
-import { BOARD_DESIGN_SETTINGS } from '@ziroeda/pcbnew/board_design_settings.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PnsKind, type PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
+import { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PnsKind, type PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
 import {
   PNS_KICAD_IFACE,
   PnsDesignSettingsFromBds,
-} from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
-import { PnsLinePlacer, type PnsRouterLike } from '@ziroeda/pcbnew/router/pns_line_placer.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
+} from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
+import { PnsLinePlacer, type PnsRouterLike } from '@vyzorix/pcbnew/router/pns_line_placer.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
 
 const MM = 1e6;
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;

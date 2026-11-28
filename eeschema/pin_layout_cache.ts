@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A pin's bounding box, ported from `eeschema/pin_layout_cache.cpp`
@@ -72,34 +72,34 @@
  */
 
 import type { LibPin, LibSymbol } from './types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { stringBoundaryLimits } from '@ziroeda/common/font/text_box.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { stringBoundaryLimits } from '@vyzorix/common/font/text_box.js';
 import type { BBox } from './tools/bbox.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import type { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import { GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import type { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import { GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_90,
   ANGLE_HORIZONTAL,
   ANGLE_VERTICAL,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   GetFlippedHAlignment,
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
-} from '@ziroeda/common/font/text_attributes.js';
-import { wxStringSplit } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { wxStringSplit } from '@vyzorix/common/string_utils.js';
 import { currentEeschemaSettings } from './eeschema_settings.js';
 import { FormatStackedPinForDisplay } from './sch_pin.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { DefaultTransform, type TRANSFORM } from '@ziroeda/kimath/src/transform.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { DefaultTransform, type TRANSFORM } from '@vyzorix/kimath/src/transform.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 
 /**
  * `SCH_PIN::IsDangling` returns false only for the not-connected types

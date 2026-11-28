@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A symbol library dropped on the Symbol Editor: EDA_BASE_FRAME::OnDropFiles keeps the files whose
@@ -8,17 +8,17 @@
  * to the project table and mails MAIL_RELOAD_LIB / MAIL_LIB_EDIT (:1280-1325).
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 
 const SYM = LIBRARY_TABLE_TYPE.SYMBOL;

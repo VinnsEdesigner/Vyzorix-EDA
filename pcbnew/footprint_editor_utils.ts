@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/footprint_editor_utils.cpp`: FOOTPRINT_EDIT_FRAME's load from a
@@ -7,10 +7,10 @@
  * mixed into the frame; and the MAIL_FP_EDIT path resolution.
  */
 import { fpNameOf } from './footprint_library_adapter.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import type { FOOTPRINT_EDIT_FRAME } from './footprint_edit_frame.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { BOARD_COMMIT } from './board_commit.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';
@@ -29,7 +29,7 @@ import { DIALOG_TEXT_PROPERTIES } from './dialogs/dialog_text_properties.js';
 import { DIALOG_COPPER_ZONE } from './dialogs/dialog_copper_zones.js';
 import { DIALOG_NON_COPPER_ZONES_EDITOR } from './dialogs/dialog_non_copper_zones_properties.js';
 import { DIALOG_RULE_AREA_PROPERTIES } from './dialogs/dialog_rule_area_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `FOOTPRINT_EDIT_FRAME::KiwayMailIn`'s `MAIL_FP_EDIT` branch

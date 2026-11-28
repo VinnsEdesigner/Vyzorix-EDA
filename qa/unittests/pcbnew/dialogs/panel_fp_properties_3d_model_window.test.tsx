@@ -1,18 +1,18 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** The controls of PANEL_FP_PROPERTIES_3D_MODEL (panel_fp_properties_3d_model_base.cpp). */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT, FP_3DMODEL } from '@ziroeda/pcbnew/footprint.js';
-import type { PANEL_3D_MODEL_HOST } from '@ziroeda/pcbnew/dialogs/panel_fp_properties_3d_model.js';
+import { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT, FP_3DMODEL } from '@vyzorix/pcbnew/footprint.js';
+import type { PANEL_3D_MODEL_HOST } from '@vyzorix/pcbnew/dialogs/panel_fp_properties_3d_model.js';
 import {
   PanelFpProperties3dModel,
   type PANEL_3D_MODEL_API,
-} from '@ziroeda/pcbnew/dialogs/panel_fp_properties_3d_model.js';
+} from '@vyzorix/pcbnew/dialogs/panel_fp_properties_3d_model.js';
 
 afterEach(cleanup);
 

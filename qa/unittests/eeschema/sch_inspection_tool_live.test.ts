@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_INSPECTION_TOOL (tools/sch_inspection_tool.cpp) on the TOOL_MANAGER: the ERC dialog and its
@@ -10,21 +10,21 @@ import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { DIALOG_ERC, SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_INSPECTION_TOOL } from '@ziroeda/eeschema/tools/sch_inspection_tool.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import type { SYMBOL_DIFF_WIDGET } from '@ziroeda/eeschema/widgets/symbol_diff_widget.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { DIALOG_ERC, SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_INSPECTION_TOOL } from '@vyzorix/eeschema/tools/sch_inspection_tool.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import type { SYMBOL_DIFF_WIDGET } from '@vyzorix/eeschema/widgets/symbol_diff_widget.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

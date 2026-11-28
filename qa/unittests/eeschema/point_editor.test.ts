@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The handles a selected item carries, and what dragging one does.
@@ -10,12 +10,12 @@
  * close over its own pins, and everything anchored to a sheet pin follows it.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { refId, hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { imagePixelSize, imagePPI, imageSizeIU } from '@ziroeda/eeschema/tools/image_size.js';
-import { CalcArcCenter } from '@ziroeda/kimath/src/trigo.js';
-import { ArcEditMode, incrementArcEditMode } from '@ziroeda/eeschema/tools/arc_edit.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { refId, hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { imagePixelSize, imagePPI, imageSizeIU } from '@vyzorix/eeschema/tools/image_size.js';
+import { CalcArcCenter } from '@vyzorix/kimath/src/trigo.js';
+import { ArcEditMode, incrementArcEditMode } from '@vyzorix/eeschema/tools/arc_edit.js';
 import {
   pointEditTarget,
   graphicHandles,
@@ -28,9 +28,9 @@ import {
   dragHandle,
   reshapeCommand,
   type EditHandle,
-} from '@ziroeda/eeschema/tools/point_editor.js';
-import type { LibGraphic } from '@ziroeda/eeschema/types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/eeschema/tools/point_editor.js';
+import type { LibGraphic } from '@vyzorix/eeschema/types.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 type P = { x: number; y: number };
 const mm = (v: number): number => mmToIU(v);

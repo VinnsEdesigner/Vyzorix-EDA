@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The view as an image: `OPENGL_GAL::GetScreenshot` (opengl_gal.cpp:834) reads the main buffer -
@@ -9,9 +9,9 @@
  * There is no WebGL in vitest, so the GAL runs against a GL that answers the three calls the
  * screenshot makes.
  */
-import { EDA_DRAW_PANEL_GAL, GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import { OPENGL_GAL } from '@ziroeda/common/gal/opengl/opengl_gal.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { EDA_DRAW_PANEL_GAL, GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import { OPENGL_GAL } from '@vyzorix/common/gal/opengl/opengl_gal.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import { describe, expect, it } from 'vitest';
 
 /** 2 x 2 pixels, RGBA, as GL returns them: the BOTTOM row first. */

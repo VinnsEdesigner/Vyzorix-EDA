@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ALIGN_DISTRIBUTE_TOOL (pcbnew/tools/align_distribute_tool.cpp) driven
@@ -9,10 +9,10 @@
  * (pcb_io_kicad_sexpr_parser.cpp:3642-3645) and nothing inflates them.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { ALIGN_DISTRIBUTE_TOOL } from '@ziroeda/pcbnew/tools/align_distribute_tool.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { ALIGN_DISTRIBUTE_TOOL } from '@vyzorix/pcbnew/tools/align_distribute_tool.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import {
   byUuid,
   MM,

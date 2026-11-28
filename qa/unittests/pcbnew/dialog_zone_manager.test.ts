@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_ZONE_MANAGER's logic (zone_manager/dialog_zone_manager.ts), read off
@@ -10,20 +10,20 @@
  * the clones and is not re-entrant.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   DIALOG_ZONE_MANAGER,
   type DIALOG_ZONE_MANAGER_UI,
   type PANEL_ZONE_PROPERTIES_LIKE,
-} from '@ziroeda/pcbnew/zone_manager/dialog_zone_manager.js';
-import type { wxDataViewItem } from '@ziroeda/pcbnew/zone_manager/model_zones_overview.js';
-import { ZONE_PREVIEW_NOTEBOOK } from '@ziroeda/pcbnew/zone_manager/zone_preview_notebook.js';
+} from '@vyzorix/pcbnew/zone_manager/dialog_zone_manager.js';
+import type { wxDataViewItem } from '@vyzorix/pcbnew/zone_manager/model_zones_overview.js';
+import { ZONE_PREVIEW_NOTEBOOK } from '@vyzorix/pcbnew/zone_manager/zone_preview_notebook.js';
 
-vi.mock('@ziroeda/pcbnew/zone_utils.js', () => ({
+vi.mock('@vyzorix/pcbnew/zone_utils.js', () => ({
   AutoAssignZonePriorities: (board: BOARD) => {
     // Reverse every priority, as a stand-in for the real overlap analysis.
     const zones = board.Zones();

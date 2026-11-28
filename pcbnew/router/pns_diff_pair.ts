@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The coupled-pair model, and the gateway generation that decides how a
@@ -71,21 +71,21 @@
  * it. `DP_CANDIDATE`'s `gw_p`/`gw_n`/`score` fields are never read upstream and
  * are dropped.
  */
-import { AngleType, Direction45 } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { AngleType, Direction45 } from '@vyzorix/kimath/src/geometry/direction45.js';
 import {
   EuclideanNormI,
   Perpendicular,
   ResizeI,
   divideI,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   segCollinear,
   segDistance,
   segIntersect,
   segIntersectLines,
   segSquaredDistanceToSeg,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 import { PnsKind, PnsLinkHolder, type PnsItem } from './pns_item.js';
 import { PnsLine, PnsLineChain } from './pns_line.js';
 import { appendChain, csegment, reverse, segmentCount, type Chain, type Seg } from './pns_line.js';
@@ -93,13 +93,13 @@ import {
   segApproxParallel,
   segContains,
   segLineProject,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 import { PnsSegment } from './pns_segment.js';
 import { PnsVia } from './pns_via.js';
 import { RangedNum } from './ranged_num.js';
 import type { NetHandle } from './pns_item.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ---------------------------------------------------------------------------
 // Small vector helpers, matching the C++ operators exactly.
@@ -154,7 +154,7 @@ export {
   segDistance,
   segIntersect,
   segIntersectLines,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 
 // ---------------------------------------------------------------------------
 // SHAPE_LINE_CHAIN, over `Chain = Vec2[]`.
@@ -1490,7 +1490,7 @@ export class DpGateways {
         return;
 
       case 'stadium': {
-        // SH_SEGMENT. Ziro's `r` is upstream's `GetWidth() / 2`, truncated.
+        // SH_SEGMENT. Vyzorix's `r` is upstream's `GetWidth() / 2`, truncated.
         const w = shP.r * 2;
         const len = EuclideanNormI(sub(shP.b, shP.a));
 
@@ -1500,7 +1500,7 @@ export class DpGateways {
       }
 
       case 'poly': {
-        // SH_RECT and SH_SIMPLE both land here: Ziro has no separate rectangle
+        // SH_RECT and SH_SIMPLE both land here: Vyzorix has no separate rectangle
         // shape, and for an axis-aligned rectangle the bounding box upstream
         // takes in the SH_SIMPLE branch *is* the rectangle, so the arithmetic
         // is the same either way.

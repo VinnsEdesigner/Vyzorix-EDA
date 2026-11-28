@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Track Width" panel, IPC-2221 current capacity for external and internal
@@ -18,7 +18,7 @@ import {
   ipc2221CurrentA,
   printfG,
   trackWidth,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 import {
   Field,
   Group,
@@ -31,7 +31,7 @@ import {
 } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { settings, type PcbCalculatorTrackWidth } from '../../../prefs/settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Which of the three inputs is driving the other two. */
 type Controlling = 'current' | 'ext' | 'int';

@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A recording VIEW for a routing session's preview, and a reader for what the
  * router put in the preview group: the `ROUTER_PREVIEW_ITEM`s of its head.
  */
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { NET_COLOR_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import type { PnsSession } from '@ziroeda/pcbnew/router/router_tool.js';
-import { PNS_HEAD_TRACE, ROUTER_PREVIEW_ITEM } from '@ziroeda/pcbnew/router/router_preview_item.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { NET_COLOR_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import type { PnsSession } from '@vyzorix/pcbnew/router/router_tool.js';
+import { PNS_HEAD_TRACE, ROUTER_PREVIEW_ITEM } from '@vyzorix/pcbnew/router/router_preview_item.js';
 
 export function fakeView() {
   const added: VIEW_ITEM[] = [];

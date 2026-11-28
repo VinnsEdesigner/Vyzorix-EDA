@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Text & Graphics > Defaults. Counterparts:
@@ -26,24 +26,24 @@
  * entry lines up with the Precision choice. No SetFont anywhere in either panel.
  */
 
-import { CheckBox, TextCtrl } from '@ziroeda/wx/controls.js';
+import { CheckBox, TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useLayoutEffect, useRef, useState } from 'react';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { parseUnitValueDouble } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { parseUnitValueDouble } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxALIGN_CENTER,
   wxALIGN_LEFT,
   wxGridCellAttr,
   wxGridCellBoolRenderer,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import { PANEL_SETUP_TEXT_AND_GRAPHICS_BASE } from './panel_setup_text_and_graphics_base.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import type { BOARD } from '../board.js';
 import { LAYER_CLASS } from '../board_design_settings.js';
 import {
@@ -52,8 +52,8 @@ import {
   DIM_UNITS_FORMAT,
   DIM_UNITS_MODE,
 } from '../pcb_dimension.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface TextGfxRow {
   lineThickness: number;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `wxDC` for a browser: a device context on a page-sized canvas, as far as
@@ -22,7 +22,7 @@
  * `wxDCImpl`'s `false` (gtk/print.h:214-312, dc.h:540).
  */
 
-import type { CANVAS_2D } from '@ziroeda/cairo/cairo.js';
+import type { CANVAS_2D } from '@vyzorix/cairo/cairo.js';
 import { type wxColour, wxBLACK, wxColourToCss } from './colour.js';
 import type { WX_IMAGE } from './wx_image.js';
 

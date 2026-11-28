@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Project-file persistence for the Schematic Setup dialog. Counterparts:
@@ -31,7 +31,7 @@ import type { ErcCode, ErcSeverityLevel, PinError } from './index.js';
 // this file, and through the barrel's cycle ERC_ITEMS can still be undefined at
 // load time - so severityKeys() reads it on first use.
 import { ERC_ITEMS, PIN_TYPES } from './erc/erc_settings.js';
-import type { RawFile } from '@ziroeda/common';
+import type { RawFile } from '@vyzorix/common';
 import {
   LINE_STYLES,
   UNIT_NOTATION_IDS,
@@ -44,7 +44,7 @@ import {
   type SchematicSetup,
   type TextVar,
 } from './schematic_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const PRO_RE = /\.kicad_pro$/i;
 

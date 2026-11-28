@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_EAGLE` against KiCad 10.0.6's own import of the same files.
  *
@@ -32,15 +32,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_IO_EAGLE } from '@ziroeda/pcbnew/pcb_io/eagle/pcb_io_eagle.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_IO_EAGLE } from '@vyzorix/pcbnew/pcb_io/eagle/pcb_io_eagle.js';
 import {
   firstDifference,
   normalizeBoard,

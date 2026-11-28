@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/gal/cairo/cairo_compositor.h` + `common/gal/cairo/cairo_compositor.cpp`:
@@ -36,8 +36,8 @@ import {
   cairo_surface_destroy,
   type cairo_surface_t,
   type cairo_t,
-} from '@ziroeda/cairo/cairo.js';
-import { wxASSERT } from '@ziroeda/wx/wx_assert.js';
+} from '@vyzorix/cairo/cairo.js';
+import { wxASSERT } from '@vyzorix/wx/wx_assert.js';
 
 /**
  * `cairo_t** aMainContext`: the GAL's `m_currentContext`, which the

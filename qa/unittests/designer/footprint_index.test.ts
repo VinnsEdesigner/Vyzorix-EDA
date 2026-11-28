@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT::GetUniquePadNumbers( DO_NOT_INCLUDE_NPTH )`
@@ -16,9 +16,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DO_NOT_INCLUDE_NPTH, type FOOTPRINT, INCLUDE_NPTH } from '@ziroeda/pcbnew/footprint.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DO_NOT_INCLUDE_NPTH, type FOOTPRINT, INCLUDE_NPTH } from '@vyzorix/pcbnew/footprint.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 /** `FOOTPRINT::GetUniquePadNumbers( aIncludeNPTH )`, as a set of strings. */
 const uniquePadNumbers = (aFp: FOOTPRINT, aIncludeNPTH = false): Set<string> =>

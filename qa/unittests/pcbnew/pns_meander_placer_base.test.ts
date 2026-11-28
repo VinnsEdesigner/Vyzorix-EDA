@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * How much meander gets added, and how a chain is cut to put it there.
@@ -38,8 +38,8 @@ import {
   MeanderedLine,
   basicMeanderPlacer,
   defaultMeanderSettings,
-} from '@ziroeda/pcbnew/router/pns_meander.js';
-import type { MeanderSettings, MeanderShape } from '@ziroeda/pcbnew/router/pns_meander.js';
+} from '@vyzorix/pcbnew/router/pns_meander.js';
+import type { MeanderSettings, MeanderShape } from '@vyzorix/pcbnew/router/pns_meander.js';
 import {
   LENGTH_TARGET_TOLERANCE,
   PnsMeanderPlacerBase,
@@ -53,20 +53,20 @@ import {
   segNearestPoint,
   segSide,
   tuneLineLength,
-} from '@ziroeda/pcbnew/router/pns_meander_placer_base.js';
+} from '@vyzorix/pcbnew/router/pns_meander_placer_base.js';
 import type {
   MeanderPlacerHost,
   MeanderRouterIface,
-} from '@ziroeda/pcbnew/router/pns_meander_placer_base.js';
-import { PnsConstraintType } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsItemSet } from '@ziroeda/pcbnew/router/pns_itemset.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_meander_placer_base.js';
+import { PnsConstraintType } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsItemSet } from '@vyzorix/pcbnew/router/pns_itemset.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

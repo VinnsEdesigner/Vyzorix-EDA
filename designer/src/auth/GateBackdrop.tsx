@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What stands behind the sign-in wall: the project manager's chrome, with no
@@ -20,15 +20,15 @@
  * the wall comes down.
  */
 import type { JSX } from 'react';
-import { EllipsizedField } from '@ziroeda/common/widgets/wx_ellipsized_static_text_ui.js';
+import { EllipsizedField } from '@vyzorix/common/widgets/wx_ellipsized_static_text_ui.js';
 import { HomeLink } from '../ui/HomeLink.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { MenuBar, type Menu } from '@ziroeda/wx/menu_ui.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { MenuBar, type Menu } from '@vyzorix/wx/menu_ui.js';
 import { MGR_TOOLS, TILES, tileIcon } from '../home/launcher_tiles.js';
 import { managerTitle, projectStatusText } from '../home/manager_frame.js';
 import { mgrUrl } from '../home/project_tree_pane.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The manager's menu headings, empty: they are never opened from here. */
 const MENUS: Menu[] = [
@@ -46,7 +46,7 @@ const MENUS: Menu[] = [
 export function GateBackdrop(): JSX.Element {
   return (
     <div className="ze-app">
-      <MenuBar menus={MENUS} leftSlot={<HomeLink />} title={managerTitle(null, 'ZiroEDA', false)} />
+      <MenuBar menus={MENUS} leftSlot={<HomeLink />} title={managerTitle(null, 'Vyzorix EDA', false)} />
       <div className="ze-home-body">
         <div className="ze-mgrbar">
           {MGR_TOOLS.map((t, i) =>

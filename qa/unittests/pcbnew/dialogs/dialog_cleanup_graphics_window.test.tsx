@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_CLEANUP_GRAPHICS's window (dialog_cleanup_graphics.cpp) on its base: which options each
@@ -10,9 +10,9 @@
  */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DialogCleanupGraphics } from '@ziroeda/pcbnew/dialogs/dialog_cleanup_graphics.js';
-import { DIALOG_CLEANUP_GRAPHICS } from '@ziroeda/pcbnew/dialogs/dialog_cleanup_graphics.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
+import { DialogCleanupGraphics } from '@vyzorix/pcbnew/dialogs/dialog_cleanup_graphics.js';
+import { DIALOG_CLEANUP_GRAPHICS } from '@vyzorix/pcbnew/dialogs/dialog_cleanup_graphics.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
 import { GLOBAL_EDIT_TEST_FRAME } from '../support/global_edit_test_frame.js';
 import { toolHarness, U } from '../support/pcb_tool_harness.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2001-2017 Peter Selinger. Ported by ZiroEDA and contributors.
+// Copyright (C) 2001-2017 Peter Selinger. Ported by Vyzorix EDA and contributors.
 /**
  * `thirdparty/potrace/src/curve.cpp` + `include/curve.h`: the private path
  * and curve records, and their constructors.

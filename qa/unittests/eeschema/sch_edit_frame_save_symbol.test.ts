@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SCH_EDIT_FRAME::SaveSymbolToSchematic` (sch_edit_frame.cpp:2239-2302): the symbol editor's
  * edit of a placement's symbol goes to that placement and every unit annotated with its
  * reference, as one undoable commit; other symbols keep theirs.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import type { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

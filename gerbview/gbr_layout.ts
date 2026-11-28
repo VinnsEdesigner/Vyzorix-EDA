@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gbr_layout.h` + `.cpp`: `GBR_LAYOUT`, "a list of GERBER_DRAW_ITEM
  * objects currently loaded" — GerbView's document: the image list (the
  * process-wide GERBER_FILE_IMAGE_LIST), a title block, and the aux origin.
  */
-import { EDA_ITEM, INSPECT_RESULT, type INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { EDA_ITEM, INSPECT_RESULT, type INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { GERBER_FILE_IMAGE_LIST } from './gerber_file_image_list.js';
 
 export class GBR_LAYOUT extends EDA_ITEM {

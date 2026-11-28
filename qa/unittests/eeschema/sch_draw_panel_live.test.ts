@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DRAW_PANEL (sch_draw_panel.cpp): the layer order and render targets it gives the view.
  * The panel itself needs WebGL2, which the test DOM lacks, so its layer setup runs on a
  * prototype instance holding a real SCH_VIEW.
  */
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SCH_DRAW_PANEL } from '@ziroeda/eeschema/sch_draw_panel.js';
-import { SCH_LAYER_ORDER, SCH_VIEW } from '@ziroeda/eeschema/sch_view.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SCH_DRAW_PANEL } from '@vyzorix/eeschema/sch_draw_panel.js';
+import { SCH_LAYER_ORDER, SCH_VIEW } from '@vyzorix/eeschema/sch_view.js';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { schToolHarness } from './support/sch_tool_harness.js';
 import { describe, expect, it } from 'vitest';
 

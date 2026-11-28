@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What a toolbar does when it does not fit — `ACTION_TOOLBAR`'s
@@ -14,7 +14,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { OVERFLOW_SIZE, visibleCount } from '@ziroeda/common/tool/action_toolbar_overflow.js';
+import { OVERFLOW_SIZE, visibleCount } from '@vyzorix/common/tool/action_toolbar_overflow.js';
 
 const src = (rel: string): string =>
   readFileSync(resolve(process.cwd(), '../designer/src', rel), 'utf8');

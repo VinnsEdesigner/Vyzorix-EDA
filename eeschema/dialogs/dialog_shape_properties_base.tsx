@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHAPE_PROPERTIES_BASE` (eeschema/dialogs/dialog_shape_properties_base.cpp): the sizer
@@ -8,11 +8,11 @@
  * symbol-editor checkboxes. Which parts show is DIALOG_SHAPE_PROPERTIES's call.
  */
 import type { JSX, RefObject } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -22,7 +22,7 @@ import {
   RadioButton,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -34,8 +34,8 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Simplebook } from '@ziroeda/wx/simplebook.js';
+} from '@vyzorix/wx/defs.js';
+import { Simplebook } from '@vyzorix/wx/simplebook.js';
 import {
   BoxSizer,
   GridBagSizer,
@@ -43,9 +43,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A wxBitmapComboBox row: `Append( name, bitmap )`. */
 export interface BITMAP_COMBO_ITEM {

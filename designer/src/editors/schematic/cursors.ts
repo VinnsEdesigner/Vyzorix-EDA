@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which `KICURSOR` each schematic tool runs with.
@@ -19,8 +19,8 @@
  * over is the mapping below — the part that really is eeschema's.
  */
 
-import { kiCursor, type KiCursor } from '@ziroeda/common/gal/kicursors.js';
-import { sharedToolCursorName } from '@ziroeda/common/tool/tool_cursors.js';
+import { kiCursor, type KiCursor } from '@vyzorix/common/gal/kicursors.js';
+import { sharedToolCursorName } from '@vyzorix/common/tool/tool_cursors.js';
 
 /**
  * Which `KICURSOR` a right-toolbar tool runs with, following the tool that

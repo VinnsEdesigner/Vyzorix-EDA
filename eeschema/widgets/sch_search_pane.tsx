@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/widgets/sch_search_pane.cpp`: `SCH_SEARCH_PANE`, the common `SEARCH_PANE` with the
@@ -11,8 +11,8 @@
  */
 
 import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
-import { SearchPane, searchPaneConfig } from '@ziroeda/common/widgets/search_pane.js';
-import type { SearchPaneMenuState } from '@ziroeda/common/widgets/search_pane_types.js';
+import { SearchPane, searchPaneConfig } from '@vyzorix/common/widgets/search_pane.js';
+import type { SearchPaneMenuState } from '@vyzorix/common/widgets/search_pane_types.js';
 import type { SCHEMATIC, SCHEMATIC_LISTENER } from '../schematic.js';
 import { makeSchSearchHandlers, type SchSearchFrame } from './search_handlers.js';
 

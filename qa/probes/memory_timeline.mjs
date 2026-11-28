@@ -7,7 +7,7 @@
 // medium-sized project (2026-09-11).
 //
 //   PROF=$S/prof node --experimental-websocket qa/probes/memory_timeline.mjs \
-//       https://designer.ziroeda.com/demo/video
+//       https://designer.vyzorix.com/demo/video
 import { spawn } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';

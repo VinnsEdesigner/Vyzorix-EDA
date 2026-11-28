@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDIT_FRAME's Export Symbol (symbol_editor.cpp) and Import Symbol
@@ -7,19 +7,19 @@
  * or into the buffer of a library the table already has; symbols chosen from a file through
  * DIALOG_IMPORT_SYMBOL_SELECT, conflicts skipped or overwritten.
  */
-import { SetErrorPresenter, SetInfoPresenter } from '@ziroeda/common/confirm.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from '@ziroeda/eeschema/symbol_editor/symbol_editor_import_export.js';
-import { CONFLICT_RESOLUTION } from '@ziroeda/eeschema/symbol_import_manager.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import { SetErrorPresenter, SetInfoPresenter } from '@vyzorix/common/confirm.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from '@vyzorix/eeschema/symbol_editor/symbol_editor_import_export.js';
+import { CONFLICT_RESOLUTION } from '@vyzorix/eeschema/symbol_import_manager.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 
 const prop = (aName: string, aValue: string) =>

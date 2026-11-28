@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ROUTER_PREVIEW_ITEM` - `pcbnew/router/router_preview_item.{h,cpp}`. The
@@ -18,11 +18,11 @@
  * The router's only preview: `PNS_KICAD_IFACE::DisplayItem` puts these in a
  * `VIEW_GROUP` on the canvas's VIEW (`pns_kicad_iface.ts`).
  */
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   brightened,
   COLOR4D_UNSPECIFIED,
@@ -30,12 +30,12 @@ import {
   LEGACY_COLORS,
   saturate,
   withAlpha,
-} from '@ziroeda/common/gal/color4d.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_LAYER_ID, IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { NET_COLOR_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+} from '@vyzorix/common/gal/color4d.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_LAYER_ID, IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { NET_COLOR_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { PCB_RENDER_SETTINGS } from '../pcb_painter.js';
 import { PnsKind, type PnsItem, LineMarker } from './pns_item.js';
 import type { PnsLine } from './pns_line.js';

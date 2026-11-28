@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The chooser's details pane, `eeschema/generate_alias_info.cpp`.
@@ -20,10 +20,10 @@
  *    when the symbol `IsMultiUnit()`.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { generateAliasInfo } from '@ziroeda/eeschema/generate_alias_info.js';
-import type { LibSymbol } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { generateAliasInfo } from '@vyzorix/eeschema/generate_alias_info.js';
+import type { LibSymbol } from '@vyzorix/eeschema';
 
 /** One unit, no description, no keywords: the 4006 case from the screenshots. */
 const BARE = `(symbol "4xxx_IEEE:4006" (pin_names (offset 0))

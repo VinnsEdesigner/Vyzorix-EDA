@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import type { BOARD } from '../board.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A net name shown to a person is unescaped; a net name used as a key is not.
@@ -23,8 +23,8 @@
  * this bug turns into a worse one.
  */
 import { describe, expect, it } from 'vitest';
-import { displayNetname, shortNetname } from '@ziroeda/pcbnew/netinfo.js';
-import { escapeNetName, unescapeString } from '@ziroeda/common/string_utils.js';
+import { displayNetname, shortNetname } from '@vyzorix/pcbnew/netinfo.js';
+import { escapeNetName, unescapeString } from '@vyzorix/common/string_utils.js';
 
 describe('the short net name', () => {
   it('splits on the hierarchy separator only', () => {

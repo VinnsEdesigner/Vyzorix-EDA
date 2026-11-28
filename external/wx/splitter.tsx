@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets (wxWindows Library Licence).
 /**
  * `wxSplitterWindow` (wx/splitter.h) with wxSP_LIVE_UPDATE: two panes and a draggable sash

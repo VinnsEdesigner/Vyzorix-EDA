@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_UNUSED_PAD_LAYERS` (pcbnew/dialogs/dialog_unused_pad_layers.cpp):
@@ -9,12 +9,12 @@
  * is the window, DIALOG_UNUSED_PAD_LAYERS_BASE over the class.
  */
 import { type JSX, useState } from 'react';
-import { KiBitmapBundle } from '@ziroeda/common/bitmap.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KiBitmapBundle } from '@vyzorix/common/bitmap.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { PAD } from '../pad.js';
 import { PAD_ATTRIB } from '../padstack.js';
@@ -22,7 +22,7 @@ import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import type { PCB_VIA } from '../pcb_track.js';
 import { VIATYPE } from '../pcb_track_types.js';
 import { DIALOG_UNUSED_PAD_LAYERS_BASE } from './dialog_unused_pad_layers_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DIALOG_UNUSED_PAD_LAYERS {
   m_cbVias = false;

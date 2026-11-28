@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `COLOR4D` — a colour as four normalised components, KiCad's `common/color4d.h`.
@@ -8,7 +8,7 @@
  * The graphics importers need it too, and they are shared between the board
  * and the schematic, so it belongs where both can reach it.
  */
-import { wxColourToCss } from '@ziroeda/wx/colour.js';
+import { wxColourToCss } from '@vyzorix/wx/colour.js';
 
 export interface Color4d {
   r: number;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Gerber X2 drill files (GERBER_WRITER, `gendrill_gerber_writer.cpp`) against
@@ -15,10 +15,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { GERBER_WRITER } from '@ziroeda/pcbnew/exporters/gendrill_gerber_writer.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { GERBER_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_gerber_writer.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = resolve(__dirname, '../../data/pcbnew/plot');
 

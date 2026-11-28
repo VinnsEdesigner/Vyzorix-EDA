@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_MAINTENANCE`'s actions (common/dialogs/panel_maintenance.cpp:82-148).
@@ -13,14 +13,14 @@
  * and so nothing here needs React.
  */
 import { COMMON_DEFAULTS, SETTINGS_SLICES, sliceStorageKey } from './settings.js';
-import type { MAINTENANCE_SETTINGS_MANAGER } from '@ziroeda/common/settings/common_settings.js';
+import type { MAINTENANCE_SETTINGS_MANAGER } from '@vyzorix/common/settings/common_settings.js';
 
 /**
  * Every key this app owns. `sliceStorageKey` is the one place the prefix is
  * written, so the prefix is asked for rather than repeated.
  */
 export const STORAGE_PREFIX: string =
-  sliceStorageKey(SETTINGS_SLICES[0]).split('.')[0] ?? 'ziroeda';
+  sliceStorageKey(SETTINGS_SLICES[0]).split('.')[0] ?? 'vyzorix';
 
 /** Keys under our prefix, in whatever order the store yields them. */
 function ownedKeys(store: Storage): string[] {

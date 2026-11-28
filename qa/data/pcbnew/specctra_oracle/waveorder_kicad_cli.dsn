@@ -1,4 +1,4 @@
-(pcb "/home/akshay/ziro-designer-1/qa/data/pcbnew/specctra_oracle/waveorder_kicad_cli.dsn"
+(pcb "/home/akshay/vyzorix-designer-1/qa/data/pcbnew/specctra_oracle/waveorder_kicad_cli.dsn"
   (parser
     (string_quote ")
     (space_in_quoted_tokens on)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KiCad Newstroke stroke font, ported from common/font/stroke_font.cpp.
@@ -10,7 +10,7 @@
  * KiCad font instead of a system font.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { NEWSTROKE_GLYPHS } from '../newstroke_font.js';
 import { OVERBAR_HEIGHT, STROKE_LEGACY_FACTOR } from './font_metrics.js';
 
@@ -408,11 +408,11 @@ export function interline(size: number): number {
 // ---------------------------------------------------------------------------
 // STROKE_FONT (font/stroke_font.h / common/font/stroke_font.cpp)
 
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   FONT,
   ITALIC_TILT as FONT_ITALIC_TILT,

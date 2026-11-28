@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/netlist_exporters/netlist_exporter_kicad.cpp` (`NETLIST_EXPORTER_KICAD`): the
@@ -16,7 +16,7 @@
  * Not ported: `WriteNetlist` (there is no file to open; a caller writes the text).
  */
 
-import { PRETTIFIED_STRING_FORMATTER } from '@ziroeda/common/richio.js';
+import { PRETTIFIED_STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import { NETLIST_EXPORTER_XML } from './netlist_exporter_xml.js';
 
 /** `NETLIST_EXPORTER_KICAD`. */

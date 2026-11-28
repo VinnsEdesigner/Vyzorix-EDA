@@ -10,7 +10,7 @@
 #                  "Tests  1 failed (1)" with no `passed` count, so a regex
 #                  expecting `passed` misreports a kill as an error.
 set -u
-WT=/home/akshay/ziro-wt-plgap
+WT=/home/akshay/vyzorix-wt-plgap
 NAME=$1; shift
 TSPROJ=$1; shift
 FILES="$*"
@@ -20,7 +20,7 @@ python3 qa/probes/pl_gaps_mutants/mutate.py apply "$NAME" || { echo "VERDICT $NA
 
 if [ "$TSPROJ" != "none" ]; then
   TSOUT=$(npx tsc -p "$TSPROJ" --noEmit --incremental \
-      --tsBuildInfoFile "/tmp/claude-1000/-home-akshay-ziro-designer-1/6e141738-bbf2-447c-89aa-312d4fc9008a/scratchpad/$TSPROJ.tsbuildinfo" 2>&1)
+      --tsBuildInfoFile "/tmp/claude-1000/-home-akshay-vyzorix-designer-1/6e141738-bbf2-447c-89aa-312d4fc9008a/scratchpad/$TSPROJ.tsbuildinfo" 2>&1)
   TSRC=$?
   if [ $TSRC -ne 0 ]; then
     echo "VERDICT $NAME BUILD-FAILED  ($(echo "$TSOUT" | head -1))"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A dropped IndexedDB connection must not be permanent.
  *
@@ -11,12 +11,12 @@
  * the same dead connection was handed to every transaction after it. Until a
  * reload. That is what makes it a durability bug rather than a nuisance.
  *
- * The version that moved was `ziroeda-templates` (1 -> 2), which is exactly the
+ * The version that moved was `vyzorix-templates` (1 -> 2), which is exactly the
  * shape that blocks a second tab holding the old one open.
  */
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { idbHandle } from '@ziroeda/designer/src/home/idb_open.js';
+import { idbHandle } from '@vyzorix/designer/src/home/idb_open.js';
 
 let n = 0;
 const freshName = (): string => `t${++n}`;

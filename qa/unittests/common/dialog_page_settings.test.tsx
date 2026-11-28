@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_PAGES_SETTINGS over its _base, for the three frames that open it: eeschema shows the
  * sheet tallies and the fourteen "Export to other sheets" boxes, pcbnew hides both, pl_editor
@@ -11,7 +11,7 @@ import {
   DialogPageSettings,
   type PageSettingsFrame,
   type PageSettingsValue,
-} from '@ziroeda/common/dialogs/dialog_page_settings.js';
+} from '@vyzorix/common/dialogs/dialog_page_settings.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

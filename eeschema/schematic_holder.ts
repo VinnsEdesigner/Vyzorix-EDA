@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Counterpart: `eeschema/schematic_holder.h` (SCHEMATIC_HOLDER), the interface the
  * schematic calls back through to its editor: putting an item on a screen (and its
  * view), and refreshing a global label's inter-sheet references.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
 import type { SCH_GLOBALLABEL } from './sch_label.js';
 import type { SCH_SCREEN } from './sch_screen.js';
 

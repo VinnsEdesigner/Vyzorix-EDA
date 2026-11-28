@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PINTYPE_COMBOBOX` (eeschema/widgets/pintype_combobox.cpp): a WX_BITMAP_COMBOBOX of the electrical pin types, each
  * with its icon, in enum order; the selection is the ELECTRICAL_PINTYPE (`GetPinTypeSelection()`).
  */
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import type { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import type { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import type { JSX } from 'react';
 import { PinTypeIcons, PinTypeNames } from '../pin_type.js';
 

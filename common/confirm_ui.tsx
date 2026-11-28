@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window half of `DisplayErrorMessage` (common/confirm.cpp): the error
@@ -22,14 +22,14 @@ import {
   wxICON_ERROR,
   wxICON_EXCLAMATION,
   wxICON_QUESTION,
-} from '@ziroeda/wx/defs.js';
-import { wxID_CANCEL, wxID_NO, wxID_OK, wxID_YES } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/defs.js';
+import { wxID_CANCEL, wxID_NO, wxID_OK, wxID_YES } from '@vyzorix/wx/menu.js';
 import {
   MessageDialogError,
   MessageDialogOk,
   MessageDialogYesNo,
 } from './dialogs/dialog_message.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Route `DisplayErrorMessage` to the real error box. Called once, at startup. */
 export function InstallErrorPresenter(): void {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Editing wire/bus stroke (DIALOG_WIRE_BUS_PROPERTIES) and junction diameter
@@ -7,10 +7,10 @@
  * writer patches for `(stroke …)` and `(diameter …)`.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { replaceLine, replaceJunction } from '@ziroeda/eeschema/tools/mutate.js';
-import { mmToIU, iuToMM } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { replaceLine, replaceJunction } from '@vyzorix/eeschema/tools/mutate.js';
+import { mmToIU, iuToMM } from '@vyzorix/common/eda_units.js';
 
 const SCH = `(kicad_sch (version 20231120) (generator "test") (paper "A4")
   (wire (pts (xy 50 50) (xy 80 50)) (stroke (width 0) (type default)) (uuid "w-1"))

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/dialogs/dialog_print_gerbview.cpp`: DIALOG_PRINT_GERBVIEW, the
@@ -20,9 +20,9 @@
  */
 
 import { type JSX, useState } from 'react';
-import { DIALOG_PRINT_GENERIC } from '@ziroeda/common/dialogs/dialog_print_generic.js';
-import { CheckListBox } from '@ziroeda/wx/checklst.js';
-import { Button, CheckBox } from '@ziroeda/wx/controls.js';
+import { DIALOG_PRINT_GENERIC } from '@vyzorix/common/dialogs/dialog_print_generic.js';
+import { CheckListBox } from '@vyzorix/wx/checklst.js';
+import { Button, CheckBox } from '@vyzorix/wx/controls.js';
 import {
   wxALL,
   wxBOTTOM,
@@ -31,20 +31,20 @@ import {
   wxLEFT,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, StaticBoxSizer } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, StaticBoxSizer } from '@vyzorix/wx/sizer.js';
 import {
   getScaleValue,
   type PrintScaleMode,
   setScaleValue,
-} from '@ziroeda/common/dialogs/dialog_print_generic.js';
-import { BOARD_PRINTOUT_SETTINGS } from '@ziroeda/common/board_printout.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+} from '@vyzorix/common/dialogs/dialog_print_generic.js';
+import { BOARD_PRINTOUT_SETTINGS } from '@vyzorix/common/board_printout.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
 import { GERBVIEW_PRINTOUT } from '../gerbview_printout.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** A wxCheckListBox: its rows' text and check state. */
 export interface CHECK_LIST_BOX {

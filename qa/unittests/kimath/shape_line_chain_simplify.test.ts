@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_LINE_CHAIN::Simplify( int aTolerance )`
@@ -12,7 +12,7 @@
  * test, and the two differ on where the walk restarts.
  */
 import { describe, expect, it } from 'vitest';
-import { simplifyLineChain } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import { simplifyLineChain } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 
 const pts = (chain: readonly { x: number; y: number }[]): [number, number][] =>
   chain.map((p) => [p.x, p.y]);

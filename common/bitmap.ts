@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/bitmaps/bitmap_types.h` + `common/bitmap.cpp`: `KiBitmap` and
@@ -8,7 +8,7 @@
  * conversions ... can be slow" - has nothing to cache and is not kept.
  */
 import { BITMAP_STORE } from './bitmap_store.js';
-import type { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import type { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 
 /** `BITMAP_TYPE` (bitmap_types.h:42): the file format `SaveCanvasImageToFile` writes. */
 export enum BITMAP_TYPE {

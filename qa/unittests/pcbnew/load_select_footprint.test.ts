@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/load_select_footprint.cpp`: `PCB_BASE_FRAME::SelectFootprintFromLibrary`,
@@ -9,31 +9,31 @@
  * they are the hooks these tests answer.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { IS_MOVING, IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_USE } from '@ziroeda/pcbnew/board_types.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { IS_MOVING, IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_USE } from '@vyzorix/pcbnew/board_types.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
 import type {
   FOOTPRINT_LIBRARY_ADAPTER,
   LIBRARY_TABLE_ROW,
-} from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { LoadSelectFootprintStatics } from '@ziroeda/pcbnew/load_select_footprint.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
+} from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { LoadSelectFootprintStatics } from '@vyzorix/pcbnew/load_select_footprint.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
 import {
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { clearFootprintHistory, footprintHistory } from '@ziroeda/pcbnew/load_select_footprint.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { clearFootprintHistory, footprintHistory } from '@vyzorix/pcbnew/load_select_footprint.js';
 
 let seq = 0;
 const U = (): string => `00000000-0000-4000-8000-${(++seq).toString(16).padStart(12, '0')}`;

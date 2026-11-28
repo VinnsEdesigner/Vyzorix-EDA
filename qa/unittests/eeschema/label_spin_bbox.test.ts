@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A label's stored angle is not its text angle, and its bounding box has to use
@@ -28,12 +28,12 @@
  * every leftward label on a real schematic.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, refId } from '@ziroeda/eeschema';
-import { labelBox } from '@ziroeda/eeschema/tools/bbox.js';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, refId } from '@vyzorix/eeschema';
+import { labelBox } from '@vyzorix/eeschema/tools/bbox.js';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const LIB = new Map<string, LibSymbol>();
 const ANCHOR = mmToIU(100);

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * WX_PROGRESS_REPORTER's dialog, as a wxProgressDialog and not as a card.
@@ -23,7 +23,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { ProgressDialog, formatElapsed } from '@ziroeda/common/widgets/wx_progress_reporters.js';
+import { ProgressDialog, formatElapsed } from '@vyzorix/common/widgets/wx_progress_reporters.js';
 
 /** Width the fake layout reports for the next render. */
 let measured = 0;

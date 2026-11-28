@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_misc.cpp`.
@@ -14,25 +14,25 @@
  * - DRCE_GENERIC_ERROR                      ///< user-defined errors
  * - DRCE_MISSING_TUNING_PROFILES            ///< tuning profile for netc lass not defined
  */
-import { ExpandEnvVarSubstitutions } from '@ziroeda/common/common.js';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+import { ExpandEnvVarSubstitutions } from '@vyzorix/common/common.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import {
   LAYER_DRAWINGSHEET,
   LayerName,
   PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   add,
   divideI,
   EuclideanNormI,
   sub,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PCB_TYPE_COLLECTOR } from '../collectors.js';
@@ -49,8 +49,8 @@ import type { PCB_VIA } from '../pcb_track.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import type { DRC_CONSTRAINT } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 function findClosestOutlineGap(
   aBoard: BOARD,

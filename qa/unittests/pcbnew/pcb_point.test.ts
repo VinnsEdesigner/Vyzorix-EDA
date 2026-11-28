@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_POINT` — the item `PCB_ACTIONS::placePoint` places.
@@ -27,22 +27,22 @@
  * is *for*.
  */
 import { describe, expect, it } from 'vitest';
-import { head, parse, serialize, type SList } from '@ziroeda/sexpr/index.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DEFAULT_POINT_SIZE, PCB_POINT } from '@ziroeda/pcbnew/pcb_point.js';
+import { head, parse, serialize, type SList } from '@vyzorix/sexpr/index.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DEFAULT_POINT_SIZE, PCB_POINT } from '@vyzorix/pcbnew/pcb_point.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { livePanel } from './support/live_panel.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The order sections are written in.
@@ -16,8 +16,8 @@
  * mistake would go unnoticed — hence a fixture with one of each.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
 
 const FIXTURE = `(kicad_sch (version 20250114) (generator "test") (paper "A4") (lib_symbols)
   (sheet (at 60 60) (size 20 20) (stroke (width 0.1) (type solid))

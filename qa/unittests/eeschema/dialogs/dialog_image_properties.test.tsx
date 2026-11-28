@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_IMAGE_PROPERTIES over its _base: the units labels are the binders' (the frame's units,
  * not a fixed "mm"), PANEL_IMAGE_EDITOR sits in m_imageSizer, and OK hands back the edited text.
  */
-import { DialogImageProperties } from '@ziroeda/eeschema/dialogs/dialog_image_properties.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { DialogImageProperties } from '@vyzorix/eeschema/dialogs/dialog_image_properties.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

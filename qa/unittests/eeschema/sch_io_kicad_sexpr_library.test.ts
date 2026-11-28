@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The library half of SCH_IO_KICAD_SEXPR (sch_io_kicad_sexpr.cpp:1687-1980) and the file-backed
@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   MEMORY_FILESYSTEM,
   wxDirEnumerate,
@@ -17,13 +17,13 @@ import {
   wxMountFileSystem,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
+} from '@vyzorix/wx/filefn.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
 import {
   PropPowerSymsOnly,
   SCH_IO_KICAD_SEXPR,
-} from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
+} from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const DATA = resolve(__dirname, '../../data');

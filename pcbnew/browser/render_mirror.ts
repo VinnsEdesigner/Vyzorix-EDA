@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Stage 3 of the render worker (not KiCad's): the window's VIEW, mirrored into the worker's.
@@ -18,18 +18,18 @@
  * every zoom step on the window's thread. A drag moves items without telling the VIEW, so a
  * group holding a moving item is drawn by the window, every frame, as KiCad draws it.
  */
-import { BRIGHTENED, ENTERED, IS_MOVING, SELECTED } from '@ziroeda/common/eda_item_flags.js';
-import { BASE_SET } from '@ziroeda/common/base_set.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { LAYER_RATSNEST, LAYER_SELECT_OVERLAY } from '@ziroeda/common/layer_id.js';
-import type { VIEW, VIEW_MIRROR } from '@ziroeda/common/view/view.js';
-import { VIEW_GROUP } from '@ziroeda/common/view/view_group.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BRIGHTENED, ENTERED, IS_MOVING, SELECTED } from '@vyzorix/common/eda_item_flags.js';
+import { BASE_SET } from '@vyzorix/common/base_set.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { LAYER_RATSNEST, LAYER_SELECT_OVERLAY } from '@vyzorix/common/layer_id.js';
+import type { VIEW, VIEW_MIRROR } from '@vyzorix/common/view/view.js';
+import { VIEW_GROUP } from '@vyzorix/common/view/view_group.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_RENDER_SETTINGS } from '../pcb_painter.js';

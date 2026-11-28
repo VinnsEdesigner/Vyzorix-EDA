@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_VIEWER_FRAME on the live model (eeschema/symbol_viewer_frame.cpp): the library and symbol
@@ -7,24 +7,24 @@
  * the browser's half of SYMBOL_EDITOR_CONTROL. Every expectation is read off the C++ at the line
  * named beside it.
  */
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { SYMBOL_VIEWER_FRAME } from '@ziroeda/eeschema/symbol_viewer_frame.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { LIB_TREE_ITEM_SYMBOL, type LibTreeItem } from '@ziroeda/eeschema/lib_tree_item.js';
-import { SYMBOL_TYPE } from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import { GRID_STYLE } from '@ziroeda/common/gal/gal_display_options.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { SYMBOL_VIEWER_FRAME } from '@vyzorix/eeschema/symbol_viewer_frame.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { LIB_TREE_ITEM_SYMBOL, type LibTreeItem } from '@vyzorix/eeschema/lib_tree_item.js';
+import { SYMBOL_TYPE } from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import { GRID_STYLE } from '@vyzorix/common/gal/gal_display_options.js';
 import {
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   eeschemaKifaceSettings,
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   type SYMBOL_VIEWER_HARNESS,

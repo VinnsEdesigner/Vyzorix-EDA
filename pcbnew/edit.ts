@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/edit.cpp`: `PCB_EDIT_FRAME::SwitchLayer` and `OnEditItemRequest`.
@@ -16,10 +16,10 @@
  * (`onTopAction`/`buildPcbMenus`), which is where our port's equivalent
  * command routing already lives.
  */
-import { IsCopperLayer, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { IsCopperLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { PCB_EDIT_FRAME } from './pcb_edit_frame.js';
 import { DIALOG_TEXT_PROPERTIES } from './dialogs/dialog_text_properties.js';

@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_JUNCTION_PROPS (dialog_junction_props.cpp) on live junctions: the common diameter and
  * colour shown, an indeterminate diameter left alone, and OK as one "Edit Junction(s)" commit.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { DIALOG_JUNCTION_PROPS } from '@ziroeda/eeschema/dialogs/dialog_junction_props.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { DIALOG_JUNCTION_PROPS } from '@vyzorix/eeschema/dialogs/dialog_junction_props.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

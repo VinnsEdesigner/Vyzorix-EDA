@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Footprint 3D model references: `parse3DModel` into FOOTPRINT::Models().
  */
 import { describe, it, expect } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const BOARD = `(kicad_pcb (version 20241229) (generator "test")
   (layers (0 "F.Cu" signal) (2 "B.Cu" signal))

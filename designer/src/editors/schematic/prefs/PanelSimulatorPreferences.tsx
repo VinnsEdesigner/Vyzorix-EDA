@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Simulator — `PANEL_SIMULATOR_PREFERENCES`
@@ -33,13 +33,13 @@
  * easy to port wrongly.
  */
 import { Fragment, type JSX } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { Button } from '@ziroeda/wx/controls.js';
-import { Group } from '@ziroeda/common/dialogs/pref_controls.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { Button } from '@vyzorix/wx/controls.js';
+import { Group } from '@vyzorix/common/dialogs/pref_controls.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `SIM_MOUSE_WHEEL_ACTION` (`sim_preferences.h:37-50`) and the labels

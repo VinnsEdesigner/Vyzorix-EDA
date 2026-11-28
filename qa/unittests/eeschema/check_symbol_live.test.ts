@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SCH_INSPECTION_TOOL::CheckSymbol` (sch_inspection_tool.cpp:270) on the live symbol editor: the
  * current symbol through CheckLibSymbol, "No symbol issues found." for a clean one, the warnings
  * in a "Symbol Warnings" HTML_MESSAGE_BOX otherwise, and nothing with no symbol open.
  */
-import { SetInfoPresenter } from '@ziroeda/common/confirm.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
+import { SetInfoPresenter } from '@vyzorix/common/confirm.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

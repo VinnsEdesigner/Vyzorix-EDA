@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets (wxWindows Library Licence).
 /**
  * external/wx's wxStaticBitmap and wxSimplebook as DIALOG_PAD_PROPERTIES_BASE uses them: a
@@ -9,9 +9,9 @@
  */
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { HtmlWindow } from '@ziroeda/common/widgets/html_window.js';
-import { Gauge, ListCtrl, StaticBitmap, StatusBar } from '@ziroeda/wx/controls.js';
-import { Simplebook } from '@ziroeda/wx/simplebook.js';
+import { HtmlWindow } from '@vyzorix/common/widgets/html_window.js';
+import { Gauge, ListCtrl, StaticBitmap, StatusBar } from '@vyzorix/wx/controls.js';
+import { Simplebook } from '@vyzorix/wx/simplebook.js';
 
 afterEach(cleanup);
 

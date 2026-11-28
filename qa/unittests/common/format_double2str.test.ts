@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FormatDouble2Str` — `common/string_utils.cpp:1446-1473` — which is how KiCad
@@ -25,7 +25,7 @@
  * implementation returns, would make this file unable to fail.
  */
 import { describe, expect, it } from 'vitest';
-import { formatDouble2Str } from '@ziroeda/common/plotters/fmt.js';
+import { formatDouble2Str } from '@vyzorix/common/plotters/fmt.js';
 
 describe('the %.10g branch', () => {
   it('keeps ten significant digits, not ten decimal places', () => {
@@ -95,7 +95,7 @@ describe('the |v| <= 0.0001 branch', () => {
 describe('the drawing sheet writes through it', () => {
   it('no longer rounds a small value to a flat zero', async () => {
     const { serializeDrawingSheet, defaultDrawingSheet } = await import(
-      '@ziroeda/common/drawing_sheet/index.js'
+      '@vyzorix/common/drawing_sheet/index.js'
     );
     const sheet = defaultDrawingSheet();
     // A pen width below 1e-7: toFixed(6) wrote `0`, which reads back as "use

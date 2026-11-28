@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TUNING_PATTERN_PROPERTIES's own logic, over a plain
@@ -20,9 +20,9 @@ import {
   setTargetSkew,
   setTargetSkewDelay,
   type MeanderSettings,
-} from '@ziroeda/pcbnew/router/pns_meander.js';
-import { PnsRouterMode } from '@ziroeda/pcbnew/router/pns_router.js';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/pcbnew/router/pns_meander.js';
+import { PnsRouterMode } from '@vyzorix/pcbnew/router/pns_router.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
 import {
   NULL_TUNING_CONSTRAINT,
   initialTuningPatternValues,
@@ -36,7 +36,7 @@ import {
   tuningPatternTransferFromWindow,
   type TuningConstraintInput,
   type TuningPatternFormValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_tuning_pattern_properties.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_tuning_pattern_properties.js';
 
 const MM = (n: number): number => pcbMmToIU(n);
 const UNITS = 'mm' as const;

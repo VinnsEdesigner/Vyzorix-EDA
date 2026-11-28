@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PANEL_SETUP_BUSES on two WX_GRIDs (panel_setup_buses.cpp): the members pane
  * follows the alias cursor, a member typed with spaces splits, a duplicate
@@ -9,8 +9,8 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { type BusAlias, PanelSetupBuses } from '@ziroeda/eeschema/dialogs/panel_setup_buses.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { type BusAlias, PanelSetupBuses } from '@vyzorix/eeschema/dialogs/panel_setup_buses.js';
 
 afterEach(cleanup);
 

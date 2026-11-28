@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_PAINTER's symbols (sch_painter.cpp:716 and :2672, S4-4b): a placed symbol is
@@ -7,22 +7,22 @@
  * excluded-from-simulation markers on LAYER_DEVICE. And OrientAndMirrorSymbolItems
  * (symb_transforms_utils.cpp).
  */
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_PAINTER } from '@ziroeda/eeschema/sch_painter.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { OrientAndMirrorSymbolItems } from '@ziroeda/eeschema/symb_transforms_utils.js';
-import { SYMBOL_ORIENTATION_T } from '@ziroeda/eeschema/symbol.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_PAINTER } from '@vyzorix/eeschema/sch_painter.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { OrientAndMirrorSymbolItems } from '@vyzorix/eeschema/symb_transforms_utils.js';
+import { SYMBOL_ORIENTATION_T } from '@vyzorix/eeschema/symbol.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RECORDING_GAL } from './support/recording_gal.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_line.cpp` / `.h`: a `line`, which becomes a track
@@ -9,10 +9,10 @@
  * the footprint's place: upstream does exactly that.
  */
 
-import { IsCopperLayer } from '@ziroeda/common/layer_id.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
+import { IsCopperLayer } from '@vyzorix/common/layer_id.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import type { FOOTPRINT } from '../../footprint.js';

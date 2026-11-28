@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // Every wxSYS_COLOUR_* and wxSYS_METRIC_* wx reports on this machine, plus the
 // system fonts.

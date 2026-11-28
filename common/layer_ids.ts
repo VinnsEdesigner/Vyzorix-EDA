@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pcbnew-side layer helpers over `include/layer_ids.h` / `lset.h`, which
@@ -16,7 +16,7 @@ import { LSET } from './lset.js';
  * model carries as its layer id.
  *
  * @deprecated KiCad's `PCB_LAYER_ID` is the numeric enum in
- * `@ziroeda/common/layer_id.ts`; the items on it use that. This alias
+ * `@vyzorix/common/layer_id.ts`; the items on it use that. This alias
  * goes with the plain-object model (#636 stage 2).
  */
 export type PCB_LAYER_NAME = string;
@@ -112,7 +112,7 @@ export function LayerSelectorUIOrder(aNotAllowed: Iterable<number> = []): number
 export const UserMask: readonly number[] = LSET.UserMask().Seq();
 
 /**
- * @deprecated `FlipLayer( PCB_LAYER_ID )` in `@ziroeda/common/layer_id.ts`;
+ * @deprecated `FlipLayer( PCB_LAYER_ID )` in `@vyzorix/common/layer_id.ts`;
  * this is the canonical-name form over it.
  */
 export function FlipLayer(aLayer: PCB_LAYER_NAME): PCB_LAYER_NAME {
@@ -122,7 +122,7 @@ export function FlipLayer(aLayer: PCB_LAYER_NAME): PCB_LAYER_NAME {
 }
 
 /**
- * @deprecated `LayerName( int )` in `@ziroeda/common/layer_id.ts`; this is
+ * @deprecated `LayerName( int )` in `@vyzorix/common/layer_id.ts`; this is
  * the canonical-name form over it (a name it does not know is its own name).
  */
 export function LayerName(aLayer: PCB_LAYER_NAME): string {

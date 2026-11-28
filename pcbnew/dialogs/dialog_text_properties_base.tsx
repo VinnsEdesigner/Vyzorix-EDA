@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TEXT_PROPERTIES_BASE` (pcbnew/dialogs/dialog_text_properties_base.cpp): the sizer tree,
@@ -7,12 +7,12 @@
  * members are props; the behaviour is DIALOG_TEXT_PROPERTIES's (dialog_text_properties.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { BitmapButton, BitmapButtonSeparator } from '@ziroeda/common/widgets/bitmap_button.js';
-import { FontChoice } from '@ziroeda/common/widgets/font_choice.js';
-import { Combo, type ComboOption, TextCombo } from '@ziroeda/wx/combobox.js';
-import { STC_BEST_SIZE, StyledTextCtrl } from '@ziroeda/wx/stc.js';
-import { type CHECK, CheckBox, HyperlinkCtrl, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { BitmapButton, BitmapButtonSeparator } from '@vyzorix/common/widgets/bitmap_button.js';
+import { FontChoice } from '@vyzorix/common/widgets/font_choice.js';
+import { Combo, type ComboOption, TextCombo } from '@vyzorix/wx/combobox.js';
+import { STC_BEST_SIZE, StyledTextCtrl } from '@vyzorix/wx/stc.js';
+import { type CHECK, CheckBox, HyperlinkCtrl, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_LEFT,
@@ -24,15 +24,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   GridBagSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER: its label, text, unit, Show() and Enable(). */
 export interface FIELD {

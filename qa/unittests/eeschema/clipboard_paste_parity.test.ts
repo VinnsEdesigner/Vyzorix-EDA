@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_EDITOR_CONTROL::Paste` parity (eeschema/tools/sch_editor_control.cpp,
@@ -12,18 +12,18 @@
  * with is wrong, so the document is what is checked.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, schSymbolLibraryName, REFDES_TRACKER } from '@ziroeda/eeschema';
-import type { Schematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, schSymbolLibraryName, REFDES_TRACKER } from '@vyzorix/eeschema';
+import type { Schematic } from '@vyzorix/eeschema';
 import {
   copySelectionText,
   parsePastedText,
   translatePayload,
   pasteItems,
   type PasteOptions,
-} from '@ziroeda/eeschema/tools/clipboard.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/eeschema/tools/clipboard.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 // ---- fixtures ---------------------------------------------------------------
 

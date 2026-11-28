@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // What wxImage::ConvertToDisabled( brightness ) does to a pixel: the call
 // BITMAP_STORE::GetDisabledBitmapBundle makes, with 70 on a dark theme and

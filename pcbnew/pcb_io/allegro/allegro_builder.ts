@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright Quilter and The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/allegro/allegro_builder.h` / `.cpp`: phase 2 of the Allegro
@@ -16,30 +16,30 @@
  * double - and each such call site says how it narrows (`| 0` for an
  * integer's wrap, `Math.trunc` for a double's).
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
 import {
   IsUserLayer,
   LayerName,
   MAX_USER_DEFINED_LAYERS,
   PCB_LAYER_ID,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { STD_UNORDERED_MAP, hashInt, hashWString } from '@ziroeda/libc/unordered_map.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
+} from '@vyzorix/common/layer_id.js';
+import { STD_UNORDERED_MAP, hashInt, hashWString } from '@vyzorix/libc/unordered_map.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
 import {
   type Reporter,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
+} from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
 import {
   ANGLE_0,
   ANGLE_180,
@@ -48,19 +48,19 @@ import {
   EDA_ANGLE,
   EDA_ANGLE_T,
   FULL_CIRCLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { type POLYGON, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { type POLYGON, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   KIGEOM_MakeCrossSegments,
   KIGEOM_MakeRegularPolygonPoints,
-} from '@ziroeda/kimath/src/geometry/shape_utils.js';
-import { RECT_CHAMFER_ALL } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/shape_utils.js';
+import { RECT_CHAMFER_ALL } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE, type BOARD_ITEM_CONTAINER } from '../../board_item_container.js';
 import type { BOARD_ITEM } from '../../board_item.js';
@@ -81,7 +81,7 @@ import { PCB_GROUP } from '../../pcb_group.js';
 import { PCB_SHAPE } from '../../pcb_shape.js';
 import { PCB_TEXT } from '../../pcb_text.js';
 import { PCB_ARC, PCB_TRACK, PCB_VIA } from '../../pcb_track.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { ZONE } from '../../zone.js';
 import { TEARDROP_TYPE } from '../../teardrop/teardrop_parameters.js';
 import {
@@ -145,7 +145,7 @@ import {
   TEXT_ALIGNMENT,
   TEXT_REVERSAL,
 } from './convert/allegro_pcb_structs.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `%#010x`. */
 const hex010 = (v: number): string =>

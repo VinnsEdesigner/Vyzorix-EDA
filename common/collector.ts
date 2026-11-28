@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/collector.h`: an abstract class that will find and hold all the
@@ -8,8 +8,8 @@
  */
 import type { EDA_ITEM, INSPECTOR_FUNC } from './eda_item.js';
 import { INSPECT_RESULT } from './eda_item.js';
-import type { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class COLLECTOR {
   m_Threshold = 0; // Hit-test threshold in internal units.

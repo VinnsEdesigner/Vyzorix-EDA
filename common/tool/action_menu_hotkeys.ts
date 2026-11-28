@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The missing middle of this app's hotkeys: the thing that actually presses the
@@ -145,8 +145,8 @@
  */
 import { openModalCount } from '../dialog_shim.js';
 import { isTypingTarget, type FocusLike } from '../browser_hotkeys.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A parsed accelerator: the modifier set, and the key it wants. */
 export interface Accelerator {

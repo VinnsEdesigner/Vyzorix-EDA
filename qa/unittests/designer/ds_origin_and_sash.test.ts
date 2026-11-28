@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Two things Akshay found in the Drawing Sheet Editor's right-hand side.
@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
@@ -27,7 +27,7 @@ describe('the Properties palette has wxAUI’s sash', () => {
     // Every `.Palette()` pane upstream gets one for free, which is why no frame
     // writes one and why this one was missed: the pane was a fixed 150px.
     expect(EDITOR).toContain('<DockSash');
-    expect(EDITOR).toContain("import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';");
+    expect(EDITOR).toContain("import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';");
   });
 
   it('puts it on the pane’s LEFT edge, between the toolbar and the palette', () => {

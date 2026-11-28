@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The browser capability probe.
  *
@@ -9,7 +9,7 @@
  * screen could not help because the failure is usually before React mounts.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { missingFeatures, unsupportedMessage } from '@ziroeda/designer/src/browser_support.js';
+import { missingFeatures, unsupportedMessage } from '@vyzorix/designer/src/browser_support.js';
 
 describe('the probe', () => {
   // Node >= 21 defines `navigator` as a getter-only own property of globalThis,

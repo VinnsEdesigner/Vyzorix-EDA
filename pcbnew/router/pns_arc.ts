@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One curved piece of track.
@@ -27,17 +27,17 @@
 import {
   circleToEndSegmentDeltaRadius,
   getArcToSegmentCount,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { segDistanceToPoint } from '@ziroeda/kimath/src/geometry/seg.js';
-import { arcShape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import { ARC_HIGH_DEF } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { segDistanceToPoint } from '@vyzorix/kimath/src/geometry/seg.js';
+import { arcShape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import { ARC_HIGH_DEF } from '@vyzorix/common/eda_units.js';
 import { PnsKind, PnsLinkedItem, type PnsItem } from './pns_item.js';
 import type { PnsLine } from './pns_line.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { NetHandle } from './pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { ShapeArc } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { ShapeArc } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 
 export type { ShapeArc };
 

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PANEL_IMAGE_EDITOR (common/dialogs/panel_image_editor.cpp). The messages are
  * the C++'s format strings with its arithmetic done by hand: 300 ppi, so a
@@ -13,7 +13,7 @@ import {
   MAX_SIZE,
   MIN_SIZE,
   PANEL_IMAGE_EDITOR,
-} from '@ziroeda/common/dialogs/panel_image_editor.js';
+} from '@vyzorix/common/dialogs/panel_image_editor.js';
 
 afterEach(cleanup);
 

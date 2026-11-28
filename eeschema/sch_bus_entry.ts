@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_bus_entry.h` / `eeschema/sch_bus_entry.cpp`: `SCH_BUS_ENTRY_BASE`
@@ -9,7 +9,7 @@
  * net-class width/style/colour wait on the connection graph (E3 part 2).
  */
 
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   ENUM_MAP,
   PROPERTY,
@@ -17,33 +17,33 @@ import {
   PROPERTY_ENUM,
   TYPE_COLOR4D,
   TYPE_INT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { COLOR4D_UNSPECIFIED, type Color4d, color4dEquals } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_270, ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_ShapeHitTest } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { IsPointOnSegment, RotatePoint, TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { COLOR4D_UNSPECIFIED, type Color4d, color4dEquals } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_270, ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_ShapeHitTest } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { IsPointOnSegment, RotatePoint, TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
 import { DEFAULT_SCH_ENTRY_SIZE, DEFAULT_WIRE_WIDTH_MILS } from './default_values.js';
 import { DANGLING_END_ITEM, DANGLING_END_T, SCH_ITEM } from './sch_item.js';
 import { WIRE_STYLE } from './sch_line.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import type { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import type { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import type { SCH_PLOT_OPTS } from './sch_plotter.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `TARGET_BUSENTRY_RADIUS`: circle diameter drawn at the ends. */
 export const TARGET_BUSENTRY_RADIUS = schIUScale.milsToIU(12);

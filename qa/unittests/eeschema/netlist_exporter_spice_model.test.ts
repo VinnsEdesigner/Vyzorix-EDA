@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `generateSpiceModelNetlist` (netlist_exporter_spice_model.ts) against
@@ -18,9 +18,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { generateSpiceModelNetlist } from '@ziroeda/eeschema/netlist_exporters/netlist_exporter_spice_model.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { generateSpiceModelNetlist } from '@vyzorix/eeschema/netlist_exporters/netlist_exporter_spice_model.js';
 
 const DATA = new URL('../../data/eeschema/', import.meta.url).pathname;
 

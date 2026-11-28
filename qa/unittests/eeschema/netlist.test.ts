@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Netlist export (NETLIST_EXPORTER_XML version "E", _ORCADPCB2, _PADS, _CADSTAR) over
@@ -9,11 +9,11 @@
  * whole; these pin the quirks one at a time.
  */
 import { describe, it, expect } from 'vitest';
-import { loadProjectSchematic } from '@ziroeda/eeschema/cross-probing.js';
+import { loadProjectSchematic } from '@vyzorix/eeschema/cross-probing.js';
 import {
   WriteNetListText,
   type NetlistFormat,
-} from '@ziroeda/eeschema/netlist_exporters/netlist_generator.js';
+} from '@vyzorix/eeschema/netlist_exporters/netlist_generator.js';
 
 /** Load `aText` as a one-sheet project and export it in `aFormat`. */
 function exportText(aFormat: NetlistFormat, aText: string): string {

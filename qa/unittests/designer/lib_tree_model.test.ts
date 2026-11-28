@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Library-tree model + adapter (counterparts common/lib_tree_model.cpp and
@@ -7,15 +7,15 @@
  * sorting, group and pinned-library ordering, and unit sub-nodes.
  */
 import { describe, it, expect } from 'vitest';
-import { searchTerm } from '@ziroeda/common/eda_pattern_match.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
+import { searchTerm } from '@vyzorix/common/eda_pattern_match.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
 import {
   LibTreeNode,
   LibTreeNodeType,
   makeItemNode,
   makeUnitNode,
-} from '@ziroeda/common/lib_tree_model.js';
-import { LibTreeModelAdapter, SortMode } from '@ziroeda/common/lib_tree_model_adapter.js';
+} from '@vyzorix/common/lib_tree_model.js';
+import { LibTreeModelAdapter, SortMode } from '@vyzorix/common/lib_tree_model_adapter.js';
 
 function addItem(lib: LibTreeNode, name: string, keywords = '', desc = ''): LibTreeNode {
   const item = makeItemNode(lib, lib.name, name);

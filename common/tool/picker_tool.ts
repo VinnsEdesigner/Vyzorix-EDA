@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/tool/picker_tool.h` + `common/tool/picker_tool.cpp`:
@@ -9,7 +9,7 @@
  * `std::optional<std::function>`; here a handler is a function or null.
  */
 
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import type { EDA_DRAW_FRAME } from '../eda_draw_frame.js';
 import { KICURSOR } from '../gal/cursors.js';
 import type { VIEW_CONTROLS } from '../view/view_controls.js';

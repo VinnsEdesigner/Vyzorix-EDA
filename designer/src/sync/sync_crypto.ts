@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * What a live-sync message looks like once it has to cross someone else's
  * server: one opaque string, under the project key.
@@ -32,7 +32,7 @@ import { base64ToBytes, bytesToBase64, decryptSecret, encryptSecret } from '../c
 import type {
   EditorKind,
   ProjectSyncPayload,
-} from '@ziroeda/eeschema/browser/project_sync_transport.js';
+} from '@vyzorix/eeschema/browser/project_sync_transport.js';
 
 /**
  * The half of a peer's presence record that is nobody's business but the

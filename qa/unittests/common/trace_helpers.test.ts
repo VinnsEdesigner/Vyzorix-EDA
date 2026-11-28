@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TRACE_MANAGER` / `KI_TRACE` / `wxLogTrace` (common/trace_helpers.ts) and
@@ -8,7 +8,7 @@
  * a message under a mask that is off is never even built.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PROF_TIMER } from '@ziroeda/core/profile.js';
+import { PROF_TIMER } from '@vyzorix/core/profile.js';
 
 const store = new Map<string, string>();
 
@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 async function load() {
-  return import('@ziroeda/common/trace_helpers.js');
+  return import('@vyzorix/common/trace_helpers.js');
 }
 
 describe('TRACE_MANAGER', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SELECTION` (include/tool/selection.h, common/tool/selection.cpp): the
@@ -11,9 +11,9 @@
  * ordered views (`GetItemsSortedBySelectionOrder`, `…ByTypeAndXY`) are the
  * ones the C++ callers rely on.
  */
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { EDA_ITEM } from '../eda_item.js';
 import { VIEW_GROUP } from '../view/view_group.js';
 import type { VIEW_ITEM } from '../view/view_item.js';

@@ -1,26 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * GROUP_TOOL (`common/tool/group_tool.cpp`): Ungroup, Add to Group, Remove
  * from Group, Enter Group and the Grouping submenu's enables, run through a
  * TOOL_MANAGER with a selection tool, against real PCB_GROUPs and tracks.
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_BASE_FRAME } from '@ziroeda/common/eda_base_frame.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { GROUP_CONTEXT_MENU, GROUP_TOOL, GroupMenuState } from '@ziroeda/common/tool/group_tool.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_TOOL } from '@ziroeda/common/tool/selection_tool.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_GROUP } from '@ziroeda/pcbnew/pcb_group.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
+import { EDA_BASE_FRAME } from '@vyzorix/common/eda_base_frame.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { GROUP_CONTEXT_MENU, GROUP_TOOL, GroupMenuState } from '@vyzorix/common/tool/group_tool.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_TOOL } from '@vyzorix/common/tool/selection_tool.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_GROUP } from '@vyzorix/pcbnew/pcb_group.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
 
 class TEST_SELECTION_TOOL extends SELECTION_TOOL {
   sel = new SELECTION();

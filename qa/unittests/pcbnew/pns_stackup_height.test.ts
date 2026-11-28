@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS_KICAD_IFACE_BASE::StackupHeight` (`pns_kicad_iface.cpp:1305-1314`):
@@ -11,17 +11,17 @@
  * silk and mask skipped, either order) is pinned in `board_support_classes`.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PNS_KICAD_IFACE } from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PNS_KICAD_IFACE } from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
 import {
   BOARD_DESIGN_SETTINGS,
   DIFF_PAIR_DIMENSION,
   VIA_DIMENSION,
-} from '@ziroeda/pcbnew/board_design_settings.js';
-import type { BOARD_STACKUP } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
-import type { PnsDesignSettings } from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/board_design_settings.js';
+import type { BOARD_STACKUP } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
+import type { PnsDesignSettings } from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const MM = (n: number): number => mmToIU(n);
 const { F_Cu, In1_Cu, In2_Cu, B_Cu } = PCB_LAYER_ID;

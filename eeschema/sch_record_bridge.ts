@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * TRANSITIONAL (stage S1a of docs/eeschema-live-stage0.md; deleted at S7). No KiCad
  * counterpart: the bridge from the record model the window still edits to the live
@@ -15,18 +15,18 @@
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import { findProjectPro } from './project_settings.js';
 import type { Schematic } from './types.js';
-import { serialize } from '@ziroeda/sexpr/serializer.js';
+import { serialize } from '@vyzorix/sexpr/serializer.js';
 import { writeSchematic } from './sch_io/sexpr/write-schematic.js';
-import { parse } from '@ziroeda/sexpr/parser.js';
+import { parse } from '@vyzorix/sexpr/parser.js';
 import { readSchematic } from './sch_io/sexpr/read-schematic.js';
 import { SCH_IO_KICAD_SEXPR } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_SCREENS, type SCH_SCREEN } from './sch_screen.js';
 import type { SCHEMATIC, SCHEMATIC_LISTENER } from './schematic.js';
 import type { SCH_ITEM } from './sch_item.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
 import { LoadSchematic } from './eeschema_helpers.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_MARKER } from './sch_marker.js';
 import { SCH_NAVIGATE_TOOL } from './tools/sch_navigate_tool.js';
 

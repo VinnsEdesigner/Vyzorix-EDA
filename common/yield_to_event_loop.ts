@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Hand the thread back for one turn of the event loop: input, a frame and
  * the other tasks run, then the caller resumes. `wxYield` / a progress

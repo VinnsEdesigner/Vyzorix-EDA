@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_IMPORT_GRAPHICS's window (dialog_import_graphics.cpp) on its base: onUpdateUI's
@@ -8,7 +8,7 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DialogImportGraphics } from '@ziroeda/pcbnew/import_gfx/dialog_import_graphics.js';
+import { DialogImportGraphics } from '@vyzorix/pcbnew/import_gfx/dialog_import_graphics.js';
 
 afterEach(cleanup);
 

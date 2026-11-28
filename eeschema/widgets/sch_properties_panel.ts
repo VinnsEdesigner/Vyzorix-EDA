@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/widgets/sch_properties_panel.cpp`: SCH_PROPERTIES_PANEL over the frame's live
@@ -7,10 +7,10 @@
  * the SCH_SYMBOL_FIELD_PROPERTY / SCH_SHEET_FIELD_PROPERTY rows it adds per field name.
  */
 
-import { RECURSE_MODE, type EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { RECURSE_MODE, type EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   type CLASS_TYPE_ID,
   type INSPECTABLE_ITEM,
@@ -18,14 +18,14 @@ import {
   TYPE_HASH,
   type TYPE_ID,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
-import { IsFullFileNameValid } from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KiCadSchematicFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { PROPERTIES_PANEL, type PROPERTY_VETO } from '@ziroeda/common/widgets/properties_panel.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ensureFileExtension } from '@ziroeda/common/common.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
+import { IsFullFileNameValid } from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KiCadSchematicFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { PROPERTIES_PANEL, type PROPERTY_VETO } from '@vyzorix/common/widgets/properties_panel.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -36,8 +36,8 @@ import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import { SCH_SYMBOL } from '../sch_symbol.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { SCH_SELECTION_TOOL } from '../tools/sch_selection_tool.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const MISSING_FIELD_SENTINEL = '\uE000';
 

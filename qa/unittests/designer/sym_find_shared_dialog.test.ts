@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor's top toolbar with no symbol loaded, button by button, and
@@ -69,23 +69,23 @@ import {
   SYM_TOP_TOOLBAR,
   symbolEditorDisabledIds,
   symbolEditorIdEnabled,
-} from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
 import {
   type SYMBOL_EDIT_HARNESS,
   symbolEditHarness,
 } from '../eeschema/support/symbol_edit_harness.js';
-import { TOP_TOOLBAR } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+import { TOP_TOOLBAR } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 import {
   toolbarButtonDisabled,
   toolbarEnabledIds,
   type ToolButton,
   type ToolEntry,
-} from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   symbolEditorMenus,
   type SymbolMenuHandlers,
-} from '@ziroeda/eeschema/symbol_editor/menubar_symbol_editor.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/symbol_editor/menubar_symbol_editor.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 /** A SYMBOL_EDIT_FRAME the moment it opens: no symbol, no library row, empty
  *  undo/redo stacks, the selection tool running, the library tree shown. */

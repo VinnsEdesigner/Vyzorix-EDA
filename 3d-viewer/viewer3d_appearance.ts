@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `APPEARANCE_CONTROLS_3D` (3d-viewer/dialogs/appearance_controls_3D.cpp)
@@ -11,9 +11,9 @@
  * can pin the semantics: which rows exist, what a toggle does to the preset,
  * which colours the stackup is allowed to own.
  */
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
 import {
   DEFAULT_BACKGROUND_BOT,
   DEFAULT_BACKGROUND_TOP,
@@ -27,9 +27,9 @@ import {
   type StackupColors,
 } from './board_adapter_colors.js';
 import type { PlotLayerSelection } from './board_3d_layers.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `LAYER_3D_ID` (include/layer_ids.h:548-622) plus the three `GAL_LAYER_ID`s

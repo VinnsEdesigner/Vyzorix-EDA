@@ -12,15 +12,15 @@
  * Add `--cpu-prof --cpu-prof-dir=/tmp/prof` for the flame data.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import { PROGRESS_REPORTER_BASE } from '@ziroeda/common/widgets/progress_reporter_base.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import '@ziroeda/pcbnew/browser/drc_test_providers.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/read_board.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import { PROGRESS_REPORTER_BASE } from '@vyzorix/common/widgets/progress_reporter_base.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import '@vyzorix/pcbnew/browser/drc_test_providers.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/read_board.js';
 
 const boardPath = process.argv[2]!;
 const base = boardPath.replace(/\.kicad_pcb$/, '');

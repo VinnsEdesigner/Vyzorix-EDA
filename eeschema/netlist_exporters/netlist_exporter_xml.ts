@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/netlist_exporters/netlist_exporter_xml.cpp` (`NETLIST_EXPORTER_XML`,
@@ -11,19 +11,19 @@
  * whole hierarchy.
  */
 
-import { ExpandTextVars } from '@ziroeda/common/common.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
 import {
   GetISO8601CurrentDateTime,
   strNumCmp,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
-import { XNODE, wxXmlNodeType } from '@ziroeda/common/xnode.js';
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
+} from '@vyzorix/common/string_utils.js';
+import { XNODE, wxXmlNodeType } from '@vyzorix/common/xnode.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
 import type { SCH_PIN } from '../sch_pin.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_RULE_AREA } from '../sch_rule_area.js';
@@ -36,7 +36,7 @@ import {
 } from '../sch_sheet_path.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { NETLIST_EXPORTER_BASE } from './netlist_exporter_base.js';
-import { wxXmlDocumentSave } from '@ziroeda/wx/xml.js';
+import { wxXmlDocumentSave } from '@vyzorix/wx/xml.js';
 
 /** GNL_T: the bits that control the totality of the tree makeRoot() builds. */
 export enum GNL_T {

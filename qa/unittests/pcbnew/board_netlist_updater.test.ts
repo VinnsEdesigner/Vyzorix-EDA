@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Update PCB from Schematic", end to end: the schematic's netlist (written by
@@ -9,24 +9,24 @@
  * Counterparts: qa/tests/pcbnew/test_board_netlist_updater*.cpp.
  */
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common';
-import { kiidPathAsString } from '@ziroeda/common/kiid.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { Reporter, RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@ziroeda/common';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common';
+import { kiidPathAsString } from '@vyzorix/common/kiid.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { Reporter, RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common';
 import {
   libraryLoader,
   runLiveUpdate,
   type UpdateOptions,
   type UpdateResult,
 } from './support/netlist_update_harness.js';
-import { loadKicadNetlist } from '@ziroeda/pcbnew/netlist_reader/kicad_netlist_reader.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FP_BOARD_ONLY, type FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { loadKicadNetlist } from '@vyzorix/pcbnew/netlist_reader/kicad_netlist_reader.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FP_BOARD_ONLY, type FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 // ----- fixtures ---------------------------------------------------------------
 

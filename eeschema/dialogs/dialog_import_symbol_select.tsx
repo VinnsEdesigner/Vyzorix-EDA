@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_IMPORT_SYMBOL_SELECT` (eeschema/dialogs/dialog_import_symbol_select.{h,cpp}) over
@@ -12,13 +12,13 @@
  * SYMBOL_EDIT_FRAME::ImportSymbol hands the window DIALOG_IMPORT_SYMBOL_SELECT_ARG; on OK the
  * dialog fills its selected symbols and conflict resolutions.
  */
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { Button, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
-import { DataViewCtrl, DataViewIconText } from '@ziroeda/wx/dataview_ui.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { Button, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
+import { DataViewCtrl, DataViewIconText } from '@vyzorix/wx/dataview_ui.js';
 import {
   wxALL,
   wxBOTTOM,
@@ -27,9 +27,9 @@ import {
   wxLEFT,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/defs.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
 import { type JSX, useRef, useState } from 'react';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import { type SCH_FILE_T, SCH_IO_MGR, type SCH_IO } from '../sch_io/sch_io_mgr.js';
@@ -38,9 +38,9 @@ import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from '../symbol_editor/symbol_ed
 import { CONFLICT_RESOLUTION, SYMBOL_IMPORT_MANAGER } from '../symbol_import_manager.js';
 import { SYMBOL_PREVIEW_WIDGET, SymbolPreviewWidget } from '../widgets/symbol_preview_widget.js';
 import { DIALOG_IMPORT_SYMBOL_SELECT_BASE } from './dialog_import_symbol_select_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The list's columns: the toggle, then the symbol. */
 export const COL_CHECKBOX = 0;

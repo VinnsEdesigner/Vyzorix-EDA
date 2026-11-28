@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/gal/cairo/cairo_gal.h` + `common/gal/cairo/cairo_gal.cpp`:
@@ -21,15 +21,15 @@
  * the canvas holds the pixels.
  */
 
-import { wxALPHA_OPAQUE, wxALPHA_TRANSPARENT } from '@ziroeda/wx/wx_image.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { MATRIX3x3D } from '@ziroeda/kimath/src/math/matrix3x3.js';
-import { atan2, cos, sin } from '@ziroeda/libc/libm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNorm, type Vec2, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+import { wxALPHA_OPAQUE, wxALPHA_TRANSPARENT } from '@vyzorix/wx/wx_image.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { MATRIX3x3D } from '@vyzorix/kimath/src/math/matrix3x3.js';
+import { atan2, cos, sin } from '@vyzorix/libc/libm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNorm, type Vec2, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import type { BITMAP_BASE } from '../../bitmap_base.js';
 import { type Color4d, COLOR4D_BLACK, LEGACY_COLORS } from '../color4d.js';
 import type { GLYPH_LIKE, OUTLINE_GLYPH, STROKE_GLYPH } from '../../font/glyph.js';
@@ -96,7 +96,7 @@ import {
   type cairo_t,
   cairo_translate,
   cairo_fill_rule_t,
-} from '@ziroeda/cairo/cairo.js';
+} from '@vyzorix/cairo/cairo.js';
 import { CAIRO_COMPOSITOR } from './cairo_compositor.js';
 
 const { TARGET_CACHED, TARGET_NONCACHED, TARGET_OVERLAY, TARGET_TEMP } = RENDER_TARGET;

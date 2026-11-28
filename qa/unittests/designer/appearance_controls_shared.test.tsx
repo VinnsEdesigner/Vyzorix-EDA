@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `APPEARANCE_CONTROLS` and `PANEL_SELECTION_FILTER`: one widget each, two
@@ -27,14 +27,14 @@ import {
   AppearanceControls,
   appearanceTabs,
   type AppearanceControlsProps,
-} from '@ziroeda/pcbnew/widgets/appearance_controls.js';
+} from '@vyzorix/pcbnew/widgets/appearance_controls.js';
 import {
   appearanceObjectRows,
   DEFAULT_OBJECTS,
   DEFAULT_OPACITY,
   FP_EDITOR_OBJECT_KEYS,
   OBJECT_ROWS,
-} from '@ziroeda/pcbnew/widgets/appearance_controls.js';
+} from '@vyzorix/pcbnew/widgets/appearance_controls.js';
 import {
   DEFAULT_SELECTION_FILTER_OPTIONS,
   SELECTION_FILTER_ALL_KEYS,
@@ -42,14 +42,14 @@ import {
   SelectionFilterPanel,
   selectionFilterAll,
   toggleSelectionFilterAll,
-} from '@ziroeda/pcbnew/widgets/panel_selection_filter.js';
-import { appearanceLayerRows } from '@ziroeda/pcbnew/widgets/appearance_controls.js';
+} from '@vyzorix/pcbnew/widgets/panel_selection_filter.js';
+import { appearanceLayerRows } from '@vyzorix/pcbnew/widgets/appearance_controls.js';
 import {
   presetComboItems,
   viewportComboItems,
-} from '@ziroeda/pcbnew/widgets/appearance_controls.js';
-import { FOOTPRINT_COPPER_STACK, FOOTPRINT_LAYERS } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { GetLayerName } from '@ziroeda/common/layer_ids.js';
+} from '@vyzorix/pcbnew/widgets/appearance_controls.js';
+import { FOOTPRINT_COPPER_STACK, FOOTPRINT_LAYERS } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { GetLayerName } from '@vyzorix/common/layer_ids.js';
 
 afterEach(cleanup);
 

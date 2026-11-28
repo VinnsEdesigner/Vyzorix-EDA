@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FOOTPRINT_ASSOCIATIONS` (pcbnew/dialogs/dialog_footprint_associations.cpp): Inspect >
@@ -14,13 +14,13 @@
  * `DialogFootprintAssociations` below is the window, DIALOG_FOOTPRINT_ASSOCIATIONS_BASE over it.
  */
 import { type JSX, useState } from 'react';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import { DIALOG_FOOTPRINT_ASSOCIATIONS_BASE } from './dialog_footprint_associations_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DIALOG_FOOTPRINT_ASSOCIATIONS {
   private readonly m_frame: PCB_EDIT_FRAME;

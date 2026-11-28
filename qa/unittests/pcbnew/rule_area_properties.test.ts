@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Rule Area Properties (DIALOG_RULE_AREA_PROPERTIES): the five do-not-allow
@@ -7,11 +7,11 @@
  * the file.
  */
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { collectPlacementSources } from '@ziroeda/pcbnew/dialogs/dialog_rule_area_properties.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { PLACEMENT_SOURCE_T } from '@ziroeda/pcbnew/zone_settings.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { collectPlacementSources } from '@vyzorix/pcbnew/dialogs/dialog_rule_area_properties.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { PLACEMENT_SOURCE_T } from '@vyzorix/pcbnew/zone_settings.js';
 import { writtenItems } from './support/written_node.js';
 
 const load = (text: string): BOARD => ParseBoard(text);

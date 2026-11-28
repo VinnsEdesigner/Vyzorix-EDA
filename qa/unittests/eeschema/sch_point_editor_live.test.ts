@@ -1,29 +1,29 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_POINT_EDITOR (tools/sch_point_editor.cpp) on the TOOL_MANAGER: selecting one editable item
  * gives it handles; dragging one runs the item's POINT_EDIT_BEHAVIOR and pushes one "Move Point".
  */
 import { resolve } from 'node:path';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ARC_EDIT_MODE } from '@ziroeda/common/frame_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ARC_EDIT_MODE } from '@vyzorix/common/frame_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
 import {
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_POINT_EDITOR } from '@ziroeda/eeschema/tools/sch_point_editor.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_POINT_EDITOR } from '@vyzorix/eeschema/tools/sch_point_editor.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { drag, mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

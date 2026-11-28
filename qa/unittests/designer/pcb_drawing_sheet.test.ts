@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board's page frame is the same drawing as the schematic's.
@@ -15,7 +15,7 @@
  * draws what the schematic draws".
  */
 import { describe, it, expect } from 'vitest';
-import { defaultDrawingSheet, layoutDrawingSheet, type WksResolveContext } from '@ziroeda/common';
+import { defaultDrawingSheet, layoutDrawingSheet, type WksResolveContext } from '@vyzorix/common';
 
 const A4 = { widthMM: 297, heightMM: 210 };
 
@@ -25,12 +25,12 @@ const context = (over: Partial<WksResolveContext> = {}): WksResolveContext => ({
   title: 'Carrier',
   rev: 'B',
   date: '2026-08-12',
-  company: 'ZiroEDA',
+  company: 'Vyzorix EDA',
   comments: ['first', 'second'],
   paper: 'A4',
   fileName: 'board.kicad_pcb',
   sheetPath: '/',
-  appVersion: 'ZiroEDA',
+  appVersion: 'Vyzorix EDA',
   ...over,
 });
 

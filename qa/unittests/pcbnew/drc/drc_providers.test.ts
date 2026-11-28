@@ -1,27 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * KiCad's per-provider DRC tests that need no zone refill and no length
  * calculation: `qa/tests/pcbnew/drc/test_drc_*.cpp`, each on its own board
  * from the reference tree's `qa/data/pcbnew`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
+} from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
 import { HAVE_TEST_DATA, LoadBoard } from './drc_test_utils.js';
 
 const suite = HAVE_TEST_DATA ? describe : describe.skip;

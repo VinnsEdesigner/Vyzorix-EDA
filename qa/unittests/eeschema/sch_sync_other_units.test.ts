@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_SYMBOL::SyncOtherUnits (sch_symbol.cpp:1481): an edit to one unit of an annotated
@@ -7,14 +7,14 @@
  * named.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { TYPE_HASH } from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { TYPE_HASH } from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

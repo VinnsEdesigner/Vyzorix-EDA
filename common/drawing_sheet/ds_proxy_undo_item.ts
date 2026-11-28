@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/drawing_sheet/ds_proxy_undo_item.h` + `common/drawing_sheet/ds_proxy_undo_item.cpp`:
@@ -8,7 +8,7 @@
  * settings and title block.
  */
 
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { EDA_ITEM } from '../eda_item.js';
 import { PAGE_INFO } from '../page_info.js';
 import { TITLE_BLOCK } from '../title_block.js';

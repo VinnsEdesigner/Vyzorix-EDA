@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Footprint Editor > Footprint Defaults —
@@ -46,8 +46,8 @@
  * `editors/footprint/new_footprint.ts` is that call.
  */
 import { type JSX, useLayoutEffect, useRef, useState } from 'react';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxALIGN_LEFT,
   wxGRID_VALUE_BOOL,
@@ -57,19 +57,19 @@ import {
   wxGridCellBoolRenderer,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import { PANEL_FP_EDITOR_FIELD_DEFAULTS_BASE } from './panel_fp_editor_field_defaults_base.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   GRID_CELL_LAYER_RENDERER,
   GRID_CELL_LAYER_SELECTOR,
   allLayerChoices,
   choiceOf,
 } from '../grid_layer_box_helpers.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
 import type { FP_TEXT_ITEM_LIKE as FpTextItem } from '../footprint_editor_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface TEXT_ITEM_INFO {
   m_Text: string;

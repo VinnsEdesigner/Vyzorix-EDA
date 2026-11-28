@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::ORIGIN_VIEWITEM` — the origin marker, once, for everything that puts
@@ -31,14 +31,14 @@
  * being drawn under the world transform.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { galSnapPx } from './gal_pixel_grid.js';
 import { EDA_ITEM } from './eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { Color4d } from './gal/color4d.js';
 import { GAL_LAYER_ID } from './layer_id.js';
 import type { VIEW } from './view/view.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 
 /** `ORIGIN_VIEWITEM::MARKER_STYLE` (`include/origin_viewitem.h:44-47`). */
 export type OriginMarkerStyle = 'no_graphic' | 'cross' | 'circle_cross' | 'circle_x';

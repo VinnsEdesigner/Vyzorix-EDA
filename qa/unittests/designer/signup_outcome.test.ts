@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A sign-up for an address that already has an account must not show the
  * "we sent a code" screen: no code was sent. Supabase does not say so with an
@@ -15,8 +15,8 @@ import {
   INCORRECT_PASSWORD_MESSAGE,
   NETWORK_ERROR_MESSAGE,
   signUpOutcome,
-} from '@ziroeda/designer/src/auth/signup_outcome.js';
-import { progressPercent } from '@ziroeda/designer/src/auth/auth_progress.js';
+} from '@vyzorix/designer/src/auth/signup_outcome.js';
+import { progressPercent } from '@vyzorix/designer/src/auth/auth_progress.js';
 
 const identity = { id: 'u1', provider: 'email' };
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ACTIONS` (include/tool/actions.h, common/tool/actions.cpp): the tool
@@ -11,9 +11,9 @@
  * The event set (`EVENTS`) is defined in tool_event.ts (see there) and
  * re-exported under its C++ home.
  */
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import type { EdaUnits } from '../eda_units.js';
 import { ARC_EDIT_MODE, FRAME_T, wxID } from '../frame_type.js';
 import {
@@ -24,7 +24,7 @@ import {
   TOOLBAR_STATE,
 } from './tool_action.js';
 import { EVENTS, MD_ALT, MD_CTRL, MD_SHIFT, setInteractiveActions } from './tool_event.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export { EVENTS };
 

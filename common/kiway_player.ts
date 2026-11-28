@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/kiway_player.h`, `common/kiway_player.cpp`: KIWAY_PLAYER, a frame
@@ -11,7 +11,7 @@
  */
 import { EDA_BASE_FRAME } from './eda_base_frame.js';
 import { EDA_KIWAY_MAIL_RECEIVED, type KIWAY_MAIL_EVENT } from './kiway_mail.js';
-import { wxEvtHandler, type wxEvent } from '@ziroeda/wx/wx_event.js';
+import { wxEvtHandler, type wxEvent } from '@vyzorix/wx/wx_event.js';
 
 /** For the aCtl argument of OpenProjectFiles(). */
 export const KICTL_NONKICAD_ONLY = 1 << 0; ///< chosen file is non-KiCad according to user

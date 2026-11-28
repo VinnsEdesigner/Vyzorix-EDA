@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The library id string helpers (tools/edit_symbol_libid.ts): the halves of an id and what a
@@ -10,7 +10,7 @@ import {
   isValidLibId,
   libItemName,
   libNickname,
-} from '@ziroeda/eeschema/tools/edit_symbol_libid.js';
+} from '@vyzorix/eeschema/tools/edit_symbol_libid.js';
 
 describe('library ids', () => {
   it('splits a nickname from an item name', () => {

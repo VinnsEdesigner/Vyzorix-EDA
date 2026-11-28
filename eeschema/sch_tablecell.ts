@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_tablecell.h` / `eeschema/sch_tablecell.cpp`: `SCH_TABLECELL`, one cell of
@@ -8,7 +8,7 @@
  * Not here: `Plot`, `Serialize`/`Deserialize`, `SCH_TABLECELL_DESC`.
  */
 
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import {
   PROPERTY,
   PROPERTY_DISPLAY,
@@ -16,29 +16,29 @@ import {
   TYPE_CAST,
   TYPE_COLOR4D,
   TYPE_INT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 import { SCH_SHAPE } from './sch_shape.js';
-import { RESOLVE_TEXT_RECURSION_DEPTH, ResolveTextVars } from '@ziroeda/common/common.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import type { EDA_ITEM, OutStr } from '@ziroeda/common/eda_item.js';
-import { EDA_SHAPE, FILL_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { RESOLVE_TEXT_RECURSION_DEPTH, ResolveTextVars } from '@vyzorix/common/common.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import type { EDA_ITEM, OutStr } from '@vyzorix/common/eda_item.js';
+import { EDA_SHAPE, FILL_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_ITEM } from './sch_item.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_TABLE } from './sch_table.js';
 import { SCH_TEXTBOX } from './sch_textbox.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { KIUI_EllipsizeStatusText } from '@ziroeda/common/widgets/ui_common.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { KIUI_EllipsizeStatusText } from '@vyzorix/common/widgets/ui_common.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `parseCellAddress`: "B3" -> row 3, column 1 (rows are 0-based as written). */
 function parseCellAddress(aAddr: string): { row: number; col: number } | null {

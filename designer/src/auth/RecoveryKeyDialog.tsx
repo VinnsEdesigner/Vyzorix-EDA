@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The recovery key shown again, from the account menu.
  *
@@ -11,13 +11,13 @@
  * card dropped over the app: the words broken mid-word, Copy drawn over the first line, and the
  * buttons pressed against the text.
  */
-import { Button, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { wxALL, wxEXPAND, wxVERTICAL } from '@ziroeda/wx/defs.js';
+import { Button, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { wxALL, wxEXPAND, wxVERTICAL } from '@vyzorix/wx/defs.js';
 import type { JSX } from 'react';
-import { DialogShim, StdDialogButtons } from '@ziroeda/common/dialog_shim.js';
+import { DialogShim, StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
 import { useRecoveryKeyActions } from './RecoveryKeyContents.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The column's width: Delete Account's, ente's MUI "xs" - the account dialogs' one size. */
 const COLUMN_WIDTH = 444;

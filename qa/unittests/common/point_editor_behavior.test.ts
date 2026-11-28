@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/tool/point_editor_behavior.cpp`. `ArcEditKeepsSmallSchematicRadius`
@@ -11,9 +11,9 @@
  * those cases are worked by hand from `point_editor_behavior.cpp` itself.
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_SHAPE, FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ARC_EDIT_MODE } from '@ziroeda/common/frame_type.js';
+import { EDA_SHAPE, FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ARC_EDIT_MODE } from '@vyzorix/common/frame_type.js';
 import {
   EDA_ARC_POINT_EDIT_BEHAVIOR,
   EDA_BEZIER_POINT_EDIT_BEHAVIOR,
@@ -23,11 +23,11 @@ import {
   EDA_TABLECELL_POINT_EDIT_BEHAVIOR,
   IncrementArcEditMode,
   KI_ARC_EDIT,
-} from '@ziroeda/common/tool/point_editor_behavior.js';
-import { EDIT_POINTS } from '@ziroeda/common/tool/edit_points.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
+} from '@vyzorix/common/tool/point_editor_behavior.js';
+import { EDIT_POINTS } from '@vyzorix/common/tool/edit_points.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });
 

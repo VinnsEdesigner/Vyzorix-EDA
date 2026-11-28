@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FOOTPRINT_CHOOSER` (pcbnew/widgets/panel_footprint_chooser.cpp).
@@ -33,13 +33,13 @@
  */
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { JSX } from 'react';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTreeNodeType, type LibTreeNode } from '@ziroeda/common/lib_tree_model.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTreeNodeType, type LibTreeNode } from '@vyzorix/common/lib_tree_model.js';
 import {
   FootprintPreviewWidget,
   type FOOTPRINT_PREVIEW_PANEL_BASE,
-} from '@ziroeda/common/widgets/footprint_preview_widget.js';
+} from '@vyzorix/common/widgets/footprint_preview_widget.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { FootprintIndexLibrary } from '../footprint_info_impl.js';
 import {
@@ -48,7 +48,7 @@ import {
   type FootprintTreeFilter,
 } from '../fp_tree_model_adapter.js';
 import { generateFootprintInfo } from '../generate_footprint_info.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `m_vsplitter->SetSashGravity( 0.5 )` — tree+preview over details. [data] */
 const V_SASH_GRAVITY = 0.5;

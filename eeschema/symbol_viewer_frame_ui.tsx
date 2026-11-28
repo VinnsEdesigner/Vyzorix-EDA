@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Library Browser's window: `SYMBOL_VIEWER_FRAME`'s constructor and event table
@@ -31,30 +31,30 @@ import {
   useRef,
   useState,
 } from 'react';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
-import { wasBrowserSuppressed } from '@ziroeda/common/browser_hotkeys.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
-import { useDocumentTitle } from '@ziroeda/common/use_document_title.js';
-import { KISTATUSBAR_FIELDS, KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { WxListBox } from '@ziroeda/common/widgets/wx_listbox.js';
-import type { wxChoice } from '@ziroeda/wx/choice.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { MenuBar } from '@ziroeda/wx/menu_ui.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { WxSearchCtrl } from '@ziroeda/wx/wx_search_ctrl.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
+import { wasBrowserSuppressed } from '@vyzorix/common/browser_hotkeys.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
+import { useDocumentTitle } from '@vyzorix/common/use_document_title.js';
+import { KISTATUSBAR_FIELDS, KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { WxListBox } from '@vyzorix/common/widgets/wx_listbox.js';
+import type { wxChoice } from '@vyzorix/wx/choice.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { MenuBar } from '@vyzorix/wx/menu_ui.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { WxSearchCtrl } from '@vyzorix/wx/wx_search_ctrl.js';
 import { createSchDrawPanel } from './browser/sch_canvas.js';
 import { LIB_TREE_ITEM_SYMBOL, type LibTreeItem } from './lib_tree_item.js';
 import {
@@ -75,9 +75,9 @@ import {
   symbolViewerMenus,
   TOP_TOOLBAR,
 } from './toolbars_symbol_viewer.js';
-import '@ziroeda/common/widgets/shell.css';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import '@vyzorix/common/widgets/shell.css';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * What the window asks of the program. `eeschema` never imports `designer`; the designer's

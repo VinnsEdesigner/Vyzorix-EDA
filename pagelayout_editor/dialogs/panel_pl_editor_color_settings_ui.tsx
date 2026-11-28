@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Drawing Sheet Editor > Colors —
@@ -32,9 +32,9 @@
  * this editor's audit exists to catch.
  */
 import type { JSX } from 'react';
-import { ColorThemeChoice } from '@ziroeda/common/dialogs/panel_color_settings.js';
+import { ColorThemeChoice } from '@vyzorix/common/dialogs/panel_color_settings.js';
 import type { PL_PREFS_CONTEXT } from '../pl_editor.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PanelPlEditorColorSettings({ ctx }: { ctx: PL_PREFS_CONTEXT }): JSX.Element {
   const { plEditor, upPl } = ctx;

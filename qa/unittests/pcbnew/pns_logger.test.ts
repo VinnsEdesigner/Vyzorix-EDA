@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::LOGGER` (pns_logger.ts): the event log's shape, `FormatEvent`'s exact
  * text (`pns_logger.cpp:108-130`), and `ParseEvent`'s matching, quirky
  * (sizes-dropping) inverse (`cpp:133-153`).
  */
-import { VIATYPE } from '@ziroeda/pcbnew/pcb_track_types.js';
+import { VIATYPE } from '@vyzorix/pcbnew/pcb_track_types.js';
 import { describe, expect, it } from 'vitest';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
 import {
   PnsLogger,
   PnsLoggerEventType,
   type PnsLoggerEventEntry,
-} from '@ziroeda/pcbnew/router/pns_logger.js';
-import { PnsSizesSettings } from '@ziroeda/pcbnew/router/pns_sizes_settings.js';
+} from '@vyzorix/pcbnew/router/pns_logger.js';
+import { PnsSizesSettings } from '@vyzorix/pcbnew/router/pns_sizes_settings.js';
 
 function itemWithUuid(uuid: string): PnsSolid {
   const s = new PnsSolid();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * NETINFO_ITEM: a net entry.
@@ -7,17 +7,17 @@
  * Counterpart: `pcbnew/netinfo_item.cpp`.
  */
 
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from './board.js';
 import { BOARD_ITEM } from './board_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `wxString::AfterLast`: the part after the last `ch`, or the whole string when absent. */
 function wxAfterLast(aStr: string, ch: string): string {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The record model's alignment: item extents (`alignBoxes`) and the align command
@@ -14,7 +14,7 @@ import { imageSizeIU } from './image_size.js';
 import { moveItems } from './move.js';
 import { composeCommands, type EditCommand } from './command.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The six alignments, named as SCH_ACTIONS names them. */
 export type AlignMode = 'top' | 'bottom' | 'left' | 'right' | 'centerX' | 'centerY';

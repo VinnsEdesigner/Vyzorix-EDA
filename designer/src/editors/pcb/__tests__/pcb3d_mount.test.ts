@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // @vitest-environment happy-dom
 /**
  * `mount3DViewer` end to end on a real board, with only the WebGL context
@@ -46,8 +46,8 @@ vi.mock('three', async (importOriginal) => {
   return { ...real, WebGLRenderer: FakeRenderer };
 });
 
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { mount3DViewer } from '@ziroeda/3d-viewer/pcb3d.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { mount3DViewer } from '@vyzorix/3d-viewer/pcb3d.js';
 import { InitPgm } from '../../../pgm_app.js';
 
 // main.tsx runs PGM_BASE::InitPgm before any frame exists; it is what puts
@@ -127,7 +127,7 @@ describe('mount3DViewer', () => {
       disconnect(): void {}
     };
     const board = ParseBoard(
-      `(kicad_pcb (version 20241229) (generator "ziroeda") (general (thickness 1.6))
+      `(kicad_pcb (version 20241229) (generator "vyzorix") (general (thickness 1.6))
          (paper "A4") (layers (0 "F.Cu" signal) (2 "B.Cu" signal)) (net 0 ""))`,
     );
     const host = document.createElement('div');

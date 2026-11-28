@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_KICAD_LEGACY` against KiCad 10.0.6's own reading of the same files.
  *
@@ -20,18 +20,18 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { Dwgs_User, Edge_Cuts, F_Cu, F_SilkS } from '@ziroeda/common/layer_id.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { Dwgs_User, Edge_Cuts, F_Cu, F_SilkS } from '@vyzorix/common/layer_id.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   footprintSaveClone,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_IO_KICAD_LEGACY } from '@ziroeda/pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_IO_KICAD_LEGACY } from '@vyzorix/pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.js';
 import {
   firstDifference,
   normalizeBoard,

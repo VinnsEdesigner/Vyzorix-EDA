@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * End-to-end encryption: the crypto core.
  *
@@ -45,7 +45,7 @@ import { sha256Hex } from './blobStore.js';
 const KEY_BYTES = 32; // 256-bit symmetric keys
 const IV_BYTES = 12; // 96-bit GCM nonce
 const P256_RAW_PUBLIC_BYTES = 65; // uncompressed P-256 point: 0x04 ‖ X ‖ Y
-const HKDF_INFO = new TextEncoder().encode('ziro-seal-v1');
+const HKDF_INFO = new TextEncoder().encode('vyzorix-seal-v1');
 
 /** Fresh cryptographically random bytes. */
 function randomBytes(n: number): Uint8Array {
@@ -369,7 +369,7 @@ async function loginSalt(email: string): Promise<Uint8Array> {
   const normalised = email.trim().toLowerCase();
   const digest = await crypto.subtle.digest(
     'SHA-256',
-    ab(new TextEncoder().encode(`ziro-login-v1\0${normalised}`)),
+    ab(new TextEncoder().encode(`vyzorix-login-v1\0${normalised}`)),
   );
   return new Uint8Array(digest).slice(0, 16);
 }

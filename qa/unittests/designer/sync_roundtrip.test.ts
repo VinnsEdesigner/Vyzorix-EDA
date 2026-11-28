@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Sync across both halves — a real local store and a cloud transport that can
@@ -24,10 +24,10 @@ import {
   saveProject,
   loadProject,
   markSynced,
-} from '@ziroeda/designer/src/home/projectStore.js';
-import { setCloudBackend, cloudUpsert } from '@ziroeda/designer/src/cloud/cloudStore.js';
-import { syncAllProjects } from '@ziroeda/designer/src/cloud/sync.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
+import { setCloudBackend, cloudUpsert } from '@vyzorix/designer/src/cloud/cloudStore.js';
+import { syncAllProjects } from '@vyzorix/designer/src/cloud/sync.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 const text = (s: string): Uint8Array => new TextEncoder().encode(s);
@@ -109,7 +109,7 @@ describe('a project pushed and pulled back', () => {
     const row = backend.rows.get(id)!;
     expect(row.files).toHaveLength(2);
 
-    const { cloudGet } = await import('@ziroeda/designer/src/cloud/cloudStore.js');
+    const { cloudGet } = await import('@vyzorix/designer/src/cloud/cloudStore.js');
     const pulled = await cloudGet(id);
     await importProject({ ...pulled!, id: `${id}-copy` });
 

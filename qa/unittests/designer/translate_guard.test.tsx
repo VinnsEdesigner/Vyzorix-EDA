@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The page survives the browser translating it (designer/src/ui/translate_guard.ts): Chrome's
  * translator swaps React's text nodes for `<font>` wrappers, and React's next update of them
@@ -9,7 +9,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { installTranslateGuard } from '@ziroeda/designer/src/ui/translate_guard.js';
+import { installTranslateGuard } from '@vyzorix/designer/src/ui/translate_guard.js';
 
 beforeAll(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

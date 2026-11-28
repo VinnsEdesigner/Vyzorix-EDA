@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_TEARDROPS_BASE` (pcbnew/dialogs/panel_setup_teardrops_base.cpp): the panel's sizer
@@ -16,7 +16,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_BOTTOM,
   wxALIGN_CENTER_HORIZONTAL,
@@ -28,11 +28,11 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, GridBagSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, GridBagSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A UNIT_BINDER's control and units label. */
 export type UNIT_FIELD = {

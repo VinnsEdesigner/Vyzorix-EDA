@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/hierarchical_component_classes/hierarchical_component_classes.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/hierarchical_component_classes/hierarchical_component_classes.kicad_sch)
 (Date: 2026-09-29T06:56:57)
 $PACKAGES
 ! 'r_resistor_smd_r_0603_1608metric' ! 'R' ; R1,

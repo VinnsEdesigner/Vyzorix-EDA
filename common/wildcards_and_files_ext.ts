@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The strings in the file chooser's type combo.
@@ -19,8 +19,8 @@
  * function in that file, not guessing at its wording.
  */
 
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `AddFileExtListToFilter`, which is where the ` (*.a; *.b)` suffix comes

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/pcb_selection_tool.cpp` + `.h`: `PCB_SELECTION_TOOL`, the
@@ -23,8 +23,8 @@
  *    handler's tail runs when it settles.
  */
 
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { type EDA_ITEM, INSPECT_RESULT, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { type EDA_ITEM, INSPECT_RESULT, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   BRIGHTENED,
   CANDIDATE,
@@ -33,28 +33,28 @@ import {
   IS_NEW,
   SELECTED,
   SKIP_STRUCT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { MOUSE_DRAG_ACTION } from '@ziroeda/common/mouse_drag_action.js';
-import type { Color4d as COLOR4D } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID, PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSEQ_TestLayers } from '@ziroeda/common/lseq.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { SELECTION_AREA } from '@ziroeda/common/preview_items/selection_area.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { MOUSE_DRAG_ACTION } from '@vyzorix/common/mouse_drag_action.js';
+import type { Color4d as COLOR4D } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSEQ_TestLayers } from '@vyzorix/common/lseq.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { SELECTION_AREA } from '@vyzorix/common/preview_items/selection_area.js';
 import {
   PCB_SELECTION_FILTER_OPTIONS,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { SELECTION_MODE, SELECTION_TOOL } from '@ziroeda/common/tool/selection_tool.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { SELECTION_MODE, SELECTION_TOOL } from '@vyzorix/common/tool/selection_tool.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import {
   BUT_LEFT,
   BUT_MIDDLE,
@@ -68,28 +68,28 @@ import {
   TC_ANY,
   AS_GLOBAL,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import type { LAYER_ITEM_PAIR } from '@ziroeda/common/view/view.js';
-import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { wxGetMouseState } from '@ziroeda/wx/wx_event.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { ptrOrdinal } from '@ziroeda/core/kicad_algo.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KIGEOM_BoxHitTestChain } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { BOX2I, BOX2ISafe } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import type { LAYER_ITEM_PAIR } from '@vyzorix/common/view/view.js';
+import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { wxGetMouseState } from '@vyzorix/wx/wx_event.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { ptrOrdinal } from '@vyzorix/core/kicad_algo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KIGEOM_BoxHitTestChain } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { BOX2I, BOX2ISafe } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   type Vec2 as VECTOR2D,
   type VECTOR2I,
   toVECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -118,7 +118,7 @@ import { TRACK_DRAG_ACTION } from '../pcbnew_settings.js';
 import type { ZONE } from '../zone.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import { PCB_SELECTION } from './pcb_selection.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `CLIENT_SELECTION_FILTER` (pcb_selection_conditions.h): a tool's or

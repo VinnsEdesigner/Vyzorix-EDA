@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_IMAGE_PROPERTIES_BASE` (eeschema/dialogs/dialog_image_properties_base.cpp): the sizer
@@ -8,8 +8,8 @@
  * the derived dialog passes it in.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -18,16 +18,16 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export interface DIALOG_IMAGE_PROPERTIES_BASE_PROPS {
   m_ModPositionX: string;

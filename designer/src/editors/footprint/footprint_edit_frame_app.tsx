@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The program's side of the Footprint Editor: what `pcbnew`'s footprint
@@ -9,7 +9,7 @@
  */
 import { FootprintModelPreview3D } from '../pcb/widgets/footprint_model_preview_3d.js';
 import { useMemo, type JSX } from 'react';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import { installPgm } from '../pcb/pcb_canvas.js';
 import { FP_LIBRARY_IO, footprintsBase } from '../pcb/footprint_lib_adapter_app.js';
 import { loadFootprintIndex } from '../../widgets/footprint_list.js';
@@ -18,7 +18,7 @@ import {
   FootprintEditFrame,
   type FOOTPRINT_EDIT_FRAME_APP,
   type FootprintEditorFile,
-} from '@ziroeda/pcbnew/footprint_edit_frame_ui.js';
+} from '@vyzorix/pcbnew/footprint_edit_frame_ui.js';
 import { settings } from '../../prefs/settings.js';
 import {
   useCommonSettings,

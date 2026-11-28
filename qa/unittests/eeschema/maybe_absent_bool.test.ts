@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * eeschema's five `parseMaybeAbsentBool` flags —
@@ -14,12 +14,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
+import { parse } from '@vyzorix/sexpr/index.js';
 import {
   readEffects,
   readField,
   readSchematic,
-} from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
+} from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
 
 const dataFile = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../data/${rel}`, import.meta.url)), 'utf8');

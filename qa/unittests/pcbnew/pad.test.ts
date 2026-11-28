@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PAD over PADSTACK (`pcbnew/pad.cpp`). Every expected number below was read
@@ -7,18 +7,18 @@
  * 2-copper BOARD), not derived from our port.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PAD, PAD_ATTRIB, PAD_SHAPE } from '@ziroeda/pcbnew/pad.js';
-import { PAD_DRILL_SHAPE } from '@ziroeda/pcbnew/padstack.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PAD, PAD_ATTRIB, PAD_SHAPE } from '@vyzorix/pcbnew/pad.js';
+import { PAD_DRILL_SHAPE } from '@vyzorix/pcbnew/padstack.js';
 
 const bbox = (p: PAD): [number, number, number, number] => {
   const r = p.GetBoundingBox();

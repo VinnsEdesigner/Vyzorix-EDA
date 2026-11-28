@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/edit_tool_move_fct.cpp`: EDIT_TOOL's move half - Swap,
@@ -7,31 +7,31 @@
  * doMoveSelection. KiCad compiles it into the same class; here it is a mixin
  * edit_tool.ts applies to EDIT_TOOL, each method taking `this: EDIT_TOOL`.
  */
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IS_MOVING } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IS_MOVING } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
 import {
   ACTIONS,
   CURSOR_EVENT_TYPE,
   EVENTS,
   type INCREMENT,
-} from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { BOX2D, type BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { BOX2D, type BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   toVECTOR2I,
   type Vec2 as VECTOR2D,
   type Vec2 as VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import { SpreadFootprints } from '../autorouter/spread_footprints.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
@@ -44,16 +44,16 @@ import type { PCB_GENERATOR } from '../pcb_generator.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import { COORDS_PADDING, type EDIT_TOOL } from './edit_tool.js';
 import { popupFocus as popupFocusOf } from './pcb_picker_tool.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { SYNCRONOUS_TOOL_STATE as STS } from '@ziroeda/common/tool/tool_event.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { SYNCRONOUS_TOOL_STATE as STS } from '@vyzorix/common/tool/tool_event.js';
 
 const VIEW_UPDATE_GEOMETRY = VIEW_UPDATE_FLAGS.GEOMETRY;
 
 import { PCB_ACTIONS } from './pcb_actions.js';
 import { IsZoneFillAction } from './pcb_picker_tool.js';
 import { PCB_GRID_HELPER } from './pcb_grid_helper.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `std::numeric_limits<int>::max()`. */
 const INT_MAX = 2147483647;

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MODEL_SUBSTITUTION` (3d-viewer/3d_cache/model_substitution_helpers.cpp): finding the STEP
  * model that replaced a `.wrl` reference KiCad 10's library no longer ships.
  */
-import type { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { CollectFilesLoopSafe } from '@ziroeda/common/gestfich.js';
-import { wxDirExists, wxNormalizePath } from '@ziroeda/wx/filefn.js';
+import type { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { CollectFilesLoopSafe } from '@vyzorix/common/gestfich.js';
+import { wxDirExists, wxNormalizePath } from '@vyzorix/wx/filefn.js';
 
 /** `stepExtensions()`: the STEP-family extensions, without the dot. */
 export const STEP_EXTENSIONS: readonly string[] = [

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SCH_SELECTION_FILTER`'s grid, as data.
@@ -59,7 +59,7 @@
  */
 
 import type { SelectionFilterOptions } from '../tools/sch_selection_filter.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** Which frame is asking; `EDA_BASE_FRAME::GetFrameType()`'s two values here. */
 export type SelectionFilterFrame = 'FRAME_SCH' | 'FRAME_SCH_SYMBOL_EDITOR';

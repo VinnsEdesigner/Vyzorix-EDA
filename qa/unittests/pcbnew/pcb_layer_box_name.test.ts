@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_LAYER_PRESENTATION::getLayerName` for the dialogs that keep a layer by its canonical
  * name: the board's name with a board (sel_layer.cpp:77-83), so KiCad 10's F.Silkscreen
  * and User.Drawings, and a user's own name for a renamed layer.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { layerBoxName } from '@ziroeda/pcbnew/pcb_layer_box_selector.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { layerBoxName } from '@vyzorix/pcbnew/pcb_layer_box_selector.js';
 
 describe('layerBoxName', () => {
   it("is the board's name for the layer, not the canonical one", () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The project folder's file allowlist, against `s_allowedExtensionsToList`.
@@ -16,7 +16,7 @@ import {
   ALLOWED_FILE_PATTERNS,
   NO_FILES_FOUND,
   isListedFile,
-} from '@ziroeda/designer/src/fs/allowlist.js';
+} from '@vyzorix/designer/src/fs/allowlist.js';
 
 describe('the allowlist is upstream’s table, in upstream’s order', () => {
   it('has the 38 patterns the array has', () => {

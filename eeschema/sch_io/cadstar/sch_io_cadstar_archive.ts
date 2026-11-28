@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp` / `.h`: `SCH_IO_CADSTAR_ARCHIVE`, the
@@ -9,14 +9,14 @@
  * Not ported: reading a CADSTAR parts library (`.lib`) as a symbol library — `CanReadLibrary`,
  * `EnumerateSymbolLib`, `LoadSymbol` — which needs CADSTAR_PARTS_LIB_PARSER (a PEGTL grammar).
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import {
   CadstarPartsLibraryFileExtension,
   CadstarSchematicFileExtension,
   KiCadSymbolLibFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SymbolLibAdapter } from '../../project_sch.js';
 import { SCH_SCREEN } from '../../sch_screen.js';
 import { SCH_SHEET } from '../../sch_sheet.js';
@@ -25,9 +25,9 @@ import type { SCHEMATIC } from '../../schematic.js';
 import { SCH_IO_KICAD_SEXPR } from '../kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_IO, type SCH_IO_PROPERTIES } from '../sch_io.js';
 import { CADSTAR_SCH_ARCHIVE_LOADER } from './cadstar_sch_archive_loader.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class SCH_IO_CADSTAR_ARCHIVE extends SCH_IO {
   constructor() {

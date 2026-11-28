@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The node `PCB_IO_KICAD_SEXPR` writes for one item.
@@ -9,10 +9,10 @@
  * `(table …)` puts the item on a board, writes the board, and reads the node
  * back out of the text.
  */
-import { parse, serialize } from '@ziroeda/sexpr/index.js';
-import { head, isList, type SList } from '@ziroeda/sexpr/types.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { parse, serialize } from '@vyzorix/sexpr/index.js';
+import { head, isList, type SList } from '@vyzorix/sexpr/types.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 /** A two-layer board with nothing on it. */
 export const emptyBOARD = (): BOARD =>

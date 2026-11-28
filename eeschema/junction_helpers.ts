@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Junction-point analysis. Counterpart: `eeschema/junction_helpers.cpp`
@@ -296,11 +296,11 @@ export function isExplicitJunctionNeeded(
 import {
   SKIP_STRUCT as SKIP_STRUCT_E3,
   STRUCT_DELETED as STRUCT_DELETED_E3,
-} from '@ziroeda/common/eda_item_flags.js';
-import { SCH_LAYER_ID as SCH_LAYER_ID_E3 } from '@ziroeda/common/layer_id.js';
-import { KICAD_T as KICAD_T_E3 } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I as VECTOR2I_E3 } from '@ziroeda/kimath/src/math/vector2.js';
-import { IsPointOnSegment as IsPointOnSegmentE3 } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { SCH_LAYER_ID as SCH_LAYER_ID_E3 } from '@vyzorix/common/layer_id.js';
+import { KICAD_T as KICAD_T_E3 } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I as VECTOR2I_E3 } from '@vyzorix/kimath/src/math/vector2.js';
+import { IsPointOnSegment as IsPointOnSegmentE3 } from '@vyzorix/kimath/src/trigo.js';
 import { IsBusLabel as IsBusLabelE3 } from './sch_bus_entry.js';
 import type { SCH_ITEM as SCH_ITEM_E3 } from './sch_item.js';
 import { SCH_JUNCTION as SCH_JUNCTION_E3 } from './sch_junction.js';

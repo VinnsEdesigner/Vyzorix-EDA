@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The symbol editor draws a faced field with the same `FONT::Draw` port the
@@ -13,14 +13,14 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { drawField } from '@ziroeda/eeschema/symbol_editor/symbol_renderer.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { drawField } from '@vyzorix/eeschema/symbol_editor/symbol_renderer.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 import {
   getOutlineFont,
   resetOutlineFonts,
   setFaceFetcher,
-} from '@ziroeda/common/font/outline_fonts.js';
-import type { SchField } from '@ziroeda/eeschema';
+} from '@vyzorix/common/font/outline_fonts.js';
+import type { SchField } from '@vyzorix/eeschema';
 
 const FONTS = fileURLToPath(new URL('../../../designer/public/fonts/', import.meta.url));
 

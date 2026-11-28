@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every canvas gets its grid and its crosshair from the one shared module.
@@ -59,13 +59,13 @@ const ALL = [...new Set([...GRID_OWNERS, ...CROSSHAIR_OWNERS].map(([, f]) => f))
 describe('shared grid + crosshair', () => {
   it.each(GRID_OWNERS)('%s draws its grid through the shared module', (_name, rel) => {
     const src = read(rel);
-    expect(src).toMatch(/from '@ziroeda\/common\/draw_panel_gal_grid_cursor\.js'/);
+    expect(src).toMatch(/from '@vyzorix\/common\/draw_panel_gal_grid_cursor\.js'/);
     expect(src).toMatch(/\bdrawGrid\(/);
   });
 
   it.each(CROSSHAIR_OWNERS)('%s draws its crosshair through the shared module', (_name, rel) => {
     const src = read(rel);
-    expect(src).toMatch(/from '@ziroeda\/common\/draw_panel_gal_grid_cursor\.js'/);
+    expect(src).toMatch(/from '@vyzorix\/common\/draw_panel_gal_grid_cursor\.js'/);
     expect(src).toMatch(/\bdrawCrosshair\(/);
   });
 
@@ -162,7 +162,7 @@ describe('shared grid + crosshair', () => {
     expect(src).not.toMatch(/gridSizesIU\(/);
     expect(src).toMatch(/fpCfg\.window\.grid\.sizes/);
     // ...and it is a `Combo`, never the browser's `<select>`.
-    expect(src).toMatch(/from '@ziroeda\/wx\/combobox\.js'/);
+    expect(src).toMatch(/from '@vyzorix\/wx\/combobox\.js'/);
   });
 
   it('nobody keeps a private copy of DefaultGridSizeList', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Re-export of the shared KICAD_NETLIST_PARSER port. See
@@ -10,4 +10,4 @@
 export {
   loadKicadNetlist,
   parseKicadNetlist,
-} from '@ziroeda/common/netlist_reader/kicad_netlist_reader.js';
+} from '@vyzorix/common/netlist_reader/kicad_netlist_reader.js';

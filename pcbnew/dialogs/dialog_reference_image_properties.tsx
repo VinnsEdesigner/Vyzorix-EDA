@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_REFERENCE_IMAGE_PROPERTIES` (pcbnew/dialogs/dialog_reference_image_properties.cpp) on a
@@ -20,19 +20,19 @@
  * over the class.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
-import { CheckValues, PANEL_IMAGE_EDITOR } from '@ziroeda/common/dialogs/panel_image_editor.js';
-import { MessageDialogError, MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { type PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { base64Encode } from '@ziroeda/common/plotters/SVG_plotter.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { wxALL, wxEXPAND } from '@ziroeda/wx/defs.js';
-import { SizerItem } from '@ziroeda/wx/sizer.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
+import { CheckValues, PANEL_IMAGE_EDITOR } from '@vyzorix/common/dialogs/panel_image_editor.js';
+import { MessageDialogError, MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { type PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { base64Encode } from '@vyzorix/common/plotters/SVG_plotter.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { wxALL, wxEXPAND } from '@vyzorix/wx/defs.js';
+import { SizerItem } from '@vyzorix/wx/sizer.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { base64Decode } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_items.js';
 import { PCB_LAYER_BOX_SELECTOR } from '../pcb_layer_box_selector.js';
@@ -41,7 +41,7 @@ import {
   DIALOG_REFERENCE_IMAGE_PROPERTIES_BASE,
   type UNIT_FIELD,
 } from './dialog_reference_image_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DIALOG_REFERENCE_IMAGE_PROPERTIES {
   private readonly m_frame: PCB_BASE_EDIT_FRAME;

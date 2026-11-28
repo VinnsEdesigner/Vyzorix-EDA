@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/board_item.h` / `pcbnew/board_item.cpp`: `BOARD_ITEM`, a base
@@ -10,21 +10,21 @@
  * properties panel carries.
  */
 
-import { ptrLess } from '@ziroeda/core/kicad_algo.js';
-import { EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { type KIID, newKiid } from '@ziroeda/common/kiid.js';
+import { ptrLess } from '@vyzorix/core/kicad_algo.js';
+import { EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { type KIID, newKiid } from '@vyzorix/common/kiid.js';
 import {
   FLASHING,
   GAL_LAYER_ID,
   IsCopperLayer,
   LayerName,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -35,27 +35,27 @@ import {
   TYPE_BOOL,
   TYPE_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import type { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import type { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import type { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import type { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { DEFAULT_LINE_WIDTH } from './board_design_settings_defaults.js';
 import { BOARD_USE, LAYER_T } from './board_types.js';
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM_CONTAINER } from './board_item_container.js';
 import type { FOOTPRINT } from './footprint.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The part of `BOARD_COMMIT` `Duplicate` uses. The class itself is #636 stage 3.

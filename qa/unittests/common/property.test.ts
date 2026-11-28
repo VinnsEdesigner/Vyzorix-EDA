@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/common/test_property.cpp`, transcribed: the property manager's
@@ -10,7 +10,7 @@
  * `GetByName( name, type )`, `Set<T>( name, v )` is `SetByName( name, v )`.
  */
 import { describe, expect, it } from 'vitest';
-import { INSPECTABLE } from '@ziroeda/common/inspectable.js';
+import { INSPECTABLE } from '@vyzorix/common/inspectable.js';
 import {
   ENUM_MAP,
   enumAnyAsString,
@@ -22,8 +22,8 @@ import {
   TYPE_CAST,
   TYPE_INT,
   TYPE_VECTOR2I,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
 
 interface wxPoint {
   x: number;

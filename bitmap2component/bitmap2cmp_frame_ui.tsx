@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Image Converter's window: the `wxFrame` half of `BITMAP2CMP_FRAME`
@@ -15,26 +15,26 @@
  */
 
 import { type JSX, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MenuBar, type Menu, type MenuItem } from '@ziroeda/wx/menu_ui.js';
-import { MessageDialogOk, MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
-import type { MessageDialogIcon, YesNoResult } from '@ziroeda/common/confirm_types.js';
+import { MenuBar, type Menu, type MenuItem } from '@vyzorix/wx/menu_ui.js';
+import { MessageDialogOk, MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
+import type { MessageDialogIcon, YesNoResult } from '@vyzorix/common/confirm_types.js';
 import {
   FileHistory,
   MISSING_FILE_EXTENDED,
   missingFileMessage,
   openRecentMenuItem,
-} from '@ziroeda/common/file_history.js';
-import { useFileHistory } from '@ziroeda/common/use_file_history.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
-import { addQuit } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { imageFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+} from '@vyzorix/common/file_history.js';
+import { useFileHistory } from '@vyzorix/common/use_file_history.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
+import { addQuit } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { imageFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import type { BITMAP2CMP_FRAME, BITMAP2CMP_FRAME_UI } from './bitmap2cmp_frame.js';
 import { CreateKiWindow } from './bitmap2cmp_main.js';
 import type { IMAGE_FILE } from './bitmap2cmp_panel.js';
@@ -42,7 +42,7 @@ import { Bitmap2cmpPanel, readImageFile } from './bitmap2cmp_panel_ui.js';
 import { BITMAP2CMP_SETTINGS, type BITMAP2CMP_SETTINGS_JSON } from './bitmap2cmp_settings.js';
 import './bitmap2cmp_panel.css';
 import './bitmap2cmp_frame.css';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** One Open Recent row: the name FILE_HISTORY shows, and the image to reload. */
 export interface RecentImage {
@@ -136,7 +136,7 @@ export function Bitmap2cmpFrameWindow({
   const [recentImages] = useState(
     () =>
       new FileHistory<RecentImage>({
-        storageKey: 'ziroeda.bitmap2cmp.recent',
+        storageKey: 'vyzorix.bitmap2cmp.recent',
         maxFiles: app.fileHistorySize,
       }),
   );

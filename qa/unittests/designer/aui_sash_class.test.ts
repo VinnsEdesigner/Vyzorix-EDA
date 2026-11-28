@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `.ze-splitter` is the 5 px wxAUI sash beside a docked pane (the project manager's tree, the
  * symbol and footprint editors' library trees). wxSplitterWindow once reused the name with

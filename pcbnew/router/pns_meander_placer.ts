@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::MEANDER_PLACER` — single-track length tuning. Counterpart:
@@ -50,7 +50,7 @@
  *     merge the last segment of `pre` into the first of `tuned` and move the
  *     endpoint the option exists to keep.
  *
- * The full porting spec is `/var/tmp/ziro-router-specs/pns_meander_placer_impl.md`.
+ * The full porting spec is `/var/tmp/vyzorix-router-specs/pns_meander_placer_impl.md`.
  */
 import {
   MeanderType,
@@ -76,8 +76,8 @@ import type { MeanderShape } from './pns_meander.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsItem, PnsLinkedItem } from './pns_item.js';
 import type { PnsNode } from './pns_node.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const samepoint = (a: Vec2, b: Vec2): boolean => a.x === b.x && a.y === b.y;
 

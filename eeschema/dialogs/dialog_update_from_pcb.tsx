@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_UPDATE_FROM_PCB` (eeschema/dialogs/dialog_update_from_pcb.cpp): Update Schematic from
@@ -11,13 +11,13 @@
  * fixed default; OK is disabled by then, so Enter does nothing rather than close).
  */
 import { type JSX, useEffect, useState } from 'react';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import { Reporter, type ReportLine } from '@ziroeda/common/reporter.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import { Reporter, type ReportLine } from '@vyzorix/common/reporter.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { BACK_ANNOTATE } from '../tools/backannotate.js';
 import { DIALOG_UPDATE_FROM_PCB_BASE } from './dialog_update_from_pcb_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface Props {
   frame: SCH_EDIT_FRAME;

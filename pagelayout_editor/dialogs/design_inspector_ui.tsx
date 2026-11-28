@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Design Inspector dialog, the web counterpart of `pl_editor`'s
@@ -11,9 +11,9 @@
  * Clicking a row selects that item on the canvas and leaves the dialog open.
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useReducer } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import {
   DIALOG_INSPECTOR,
   DS_INSPECTOR_BITMAP_SIZE,
@@ -23,7 +23,7 @@ import {
   xpmRuns,
   type XpmIcon,
 } from './design_inspector.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * One XPM, drawn at its native 12 x 12 with square pixels.

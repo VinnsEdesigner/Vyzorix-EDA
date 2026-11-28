@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_IMPORTED_LAYERS_BASE` (pcbnew/dialogs/dialog_imported_layers_base.cpp): the unmatched
@@ -7,8 +7,8 @@
  * KiCad layer names beside OK. DIALOG_MAP_LAYERS is built on it (dialog_map_layers.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Button, type CHECK, CheckBox, ListCtrl, StaticText } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Button, type CHECK, CheckBox, ListCtrl, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -19,15 +19,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A wxListCtrl in report mode: its rows, which are selected, and its activation. */
 export interface LIST {

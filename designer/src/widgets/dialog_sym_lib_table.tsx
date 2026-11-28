@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Manage Symbol Libraries. Counterpart: `eeschema/dialogs/panel_sym_lib_table.cpp`
@@ -23,40 +23,40 @@
  * `.kicad_sym` files already in the project instead of opening a file picker.
  */
 import { type JSX, useRef } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { kicadSymbolLibWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { kicadSymbolLibWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
 import { acceptAttribute, openFileDialog } from '../fs/open_file_dialog.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
   type LIBRARY_TABLE_ROW,
-} from '@ziroeda/common/libraries/library_table.js';
-import { findProjectFile } from '@ziroeda/common/project_paths.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { fpLibRowsOf, type FpLibRow } from '@ziroeda/common/fp_lib_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { findProjectFile } from '@vyzorix/common/project_paths.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { fpLibRowsOf, type FpLibRow } from '@vyzorix/common/fp_lib_table.js';
 import {
   AddSymbolLibraryToProject,
   projectSymLibTablePath,
   projectSymbolFiles,
   rowSymLibName,
-} from '@ziroeda/eeschema/project_sym_lib_table.js';
+} from '@vyzorix/eeschema/project_sym_lib_table.js';
 import {
   hostedLibraryTable,
   LIB_LOADED,
   type LIB_TABLE_SCOPE,
   LibTablePanel,
   libNotFound,
-} from '@ziroeda/common/dialogs/lib_table_panel.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
-import { wxDirEnumerate, wxFileExists, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/dialogs/lib_table_panel.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
+import { wxDirEnumerate, wxFileExists, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import { USER_DIRS } from '../fs/chooser_places.js';
 
-import type { HOSTED_LIBRARY } from '@ziroeda/common/libraries/library_manager.js';
-import { PANEL_SYM_LIB_TABLE_BASE } from '@ziroeda/eeschema/dialogs/panel_sym_lib_table_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
+import { PANEL_SYM_LIB_TABLE_BASE } from '@vyzorix/eeschema/dialogs/panel_sym_lib_table_base.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 interface Props {
   /**
    * The open project's files (`.kicad_sym`, the table, the `.kicad_pro`); null with no project open, which shows the

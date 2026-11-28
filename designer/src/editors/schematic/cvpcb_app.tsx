@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * `CVPCB_APP` (`@ziroeda/cvpcb/cvpcb_mainframe_ui.tsx`): the program's own
+ * `CVPCB_APP` (`@vyzorix/cvpcb/cvpcb_mainframe_ui.tsx`): the program's own
  * modules Assign Footprints, the footprint viewer and Manage Footprint
  * Association Files reach through the app object, the way
  * `pagelayout_editor/pl_editor_frame_ui.tsx` reaches `PL_EDITOR_APP`.
@@ -10,19 +10,19 @@
  * interface back to what designer actually has.
  */
 import { useMemo, type JSX } from 'react';
-import type { CVPCB_APP } from '@ziroeda/cvpcb/cvpcb_mainframe_ui.js';
+import type { CVPCB_APP } from '@vyzorix/cvpcb/cvpcb_mainframe_ui.js';
 import { Viewer3DFrame } from '../pcb/Viewer3DFrame.js';
 import { loadFootprintIndex } from '../../widgets/footprint_list.js';
 import { FP_LIBRARY_IO, footprintsBase } from '../pcb/footprint_lib_adapter_app.js';
 import { installPgm } from '../pcb/pcb_canvas.js';
 import { commonSettingsOf } from '../../pgm_app.js';
 import { LibraryLoadingPanel } from '../../widgets/library_loading_panel.js';
-import { DialogFpLibTable } from '@ziroeda/pcbnew/dialogs/panel_fp_lib_table.js';
+import { DialogFpLibTable } from '@vyzorix/pcbnew/dialogs/panel_fp_lib_table.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { OpenFileDialog } from '../../fs/OpenFileDialog.js';
 import { useDialogControl } from '../../ui/useDialogControl.js';
 import { settings } from '../../prefs/settings.js';
-import { readEquivalenceFiles } from '@ziroeda/eeschema/project_settings.js';
+import { readEquivalenceFiles } from '@vyzorix/eeschema/project_settings.js';
 
 /**
  * Builds the `CVPCB_APP` Assign Footprints (and the two windows it opens)

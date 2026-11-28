@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The KiCad (s-expression) netlist NETLIST_EXPORTER_KICAD writes and pcbnew reads,
@@ -9,10 +9,10 @@
  * parser has to see the same components, pads and nets.
  */
 import { describe, expect, it } from 'vitest';
-import { loadProjectSchematic } from '@ziroeda/eeschema/cross-probing.js';
-import { NETLIST_EXPORTER_KICAD } from '@ziroeda/eeschema/netlist_exporters/netlist_exporter_kicad.js';
-import { GNL_ALL, GNL_T } from '@ziroeda/eeschema/netlist_exporters/netlist_exporter_xml.js';
-import { loadKicadNetlist } from '@ziroeda/pcbnew/netlist_reader/kicad_netlist_reader.js';
+import { loadProjectSchematic } from '@vyzorix/eeschema/cross-probing.js';
+import { NETLIST_EXPORTER_KICAD } from '@vyzorix/eeschema/netlist_exporters/netlist_exporter_kicad.js';
+import { GNL_ALL, GNL_T } from '@vyzorix/eeschema/netlist_exporters/netlist_exporter_xml.js';
+import { loadKicadNetlist } from '@vyzorix/pcbnew/netlist_reader/kicad_netlist_reader.js';
 
 /** A 2-pin resistor and a 2-pin capacitor, both with named pins. */
 const LIB = `(symbol "Device:R" (pin_names (offset 0))

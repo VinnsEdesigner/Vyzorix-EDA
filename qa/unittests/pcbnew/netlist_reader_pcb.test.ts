@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pcbnew/netlist_reader/{pcb_component,legacy_netlist_reader,netlist}.
@@ -7,18 +7,18 @@
  * legacy_netlist_reader.cpp (PCB_COMPONENTs out), netlist.cpp LoadFootprints.
  */
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { COMPONENT, NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import { Reporter, RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { LEGACY_NETLIST_READER } from '@ziroeda/pcbnew/netlist_reader/legacy_netlist_reader.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { COMPONENT, NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import { Reporter, RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { LEGACY_NETLIST_READER } from '@vyzorix/pcbnew/netlist_reader/legacy_netlist_reader.js';
 import {
   LoadFootprints,
   OnNetlistChanged,
   type NETLIST_FRAME,
-} from '@ziroeda/pcbnew/netlist_reader/netlist.js';
-import { PCB_COMPONENT } from '@ziroeda/pcbnew/netlist_reader/pcb_component.js';
+} from '@vyzorix/pcbnew/netlist_reader/netlist.js';
+import { PCB_COMPONENT } from '@vyzorix/pcbnew/netlist_reader/pcb_component.js';
 
 const LEGACY = `# EESchema Netlist Version 1.1 created  15/5/2008-12:09:21
 (

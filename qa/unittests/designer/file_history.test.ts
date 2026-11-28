@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FILE_HISTORY (common/file_history.cpp) and the two EDA_BASE_FRAME methods
@@ -17,10 +17,10 @@ import {
   NO_FILES_LABEL,
   openRecentMenuItem,
   type FileHistoryStorage,
-} from '@ziroeda/common/file_history.js';
-import { buildManagerMenus } from '@ziroeda/designer/src/home/menubar.js';
-import type { ProjectMeta } from '@ziroeda/designer/src/home/projectStore.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/file_history.js';
+import { buildManagerMenus } from '@vyzorix/designer/src/home/menubar.js';
+import type { ProjectMeta } from '@vyzorix/designer/src/home/projectStore.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 /** An in-memory Storage, so no test touches the real localStorage. */
 function fakeStorage(seed?: Record<string, string>): FileHistoryStorage {

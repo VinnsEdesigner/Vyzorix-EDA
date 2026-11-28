@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Undo puts the document back, for every command that can change it.
@@ -34,8 +34,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
 import {
   deleteByIds,
   replaceGraphic,
@@ -48,12 +48,12 @@ import {
   replaceSymbol,
   replaceBusEntry,
   replaceDirectiveLabel,
-} from '@ziroeda/eeschema/tools/mutate.js';
-import { moveItems } from '@ziroeda/eeschema/tools/move.js';
-import { transformItems } from '@ziroeda/eeschema/tools/transform.js';
-import { tableCellId } from '@ziroeda/eeschema/tools/table_cells.js';
-import type { EditCommand } from '@ziroeda/eeschema/tools/command.js';
-import type { LibGraphic, Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/mutate.js';
+import { moveItems } from '@vyzorix/eeschema/tools/move.js';
+import { transformItems } from '@vyzorix/eeschema/tools/transform.js';
+import { tableCellId } from '@vyzorix/eeschema/tools/table_cells.js';
+import type { EditCommand } from '@vyzorix/eeschema/tools/command.js';
+import type { LibGraphic, Schematic } from '@vyzorix/eeschema/types.js';
 
 type GraphicRect = Extract<LibGraphic, { kind: 'rectangle' }>;
 

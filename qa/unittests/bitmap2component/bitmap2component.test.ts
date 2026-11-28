@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `BITMAPCONV_INFO` against the files KiCad 10.0.5's own `bitmap2component`
  * wrote (`qa/data/bitmap2component/`, see its README for how they were made).
@@ -11,18 +11,18 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import { Reporter, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
-import { BM_PUT, bm_new, type potrace_bitmap_t } from '@ziroeda/potrace';
-import { parse } from '@ziroeda/sexpr';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { readSymbolLib } from '@ziroeda/eeschema';
-import { readDrawingSheet } from '@ziroeda/common/drawing_sheet/read.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import { Reporter, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
+import { BM_PUT, bm_new, type potrace_bitmap_t } from '@vyzorix/potrace';
+import { parse } from '@vyzorix/sexpr';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { readSymbolLib } from '@vyzorix/eeschema';
+import { readDrawingSheet } from '@vyzorix/common/drawing_sheet/read.js';
 import {
   BITMAPCONV_INFO,
   BezierToPolyline,
@@ -32,7 +32,7 @@ import {
   POSTSCRIPT_FMT,
   SYMBOL_FMT,
   SYMBOL_PASTE_FMT,
-} from '@ziroeda/bitmap2component';
+} from '@vyzorix/bitmap2component';
 
 const fixture = (name: string): string =>
   readFileSync(

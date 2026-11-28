@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcb_io_pcad.cpp` / `.h`: the P-CAD 200x ASCII (`.pcb`)
  * board importer.
  */
 
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { fileStartsWithPrefix } from '@ziroeda/common/io/io_utils.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { fileStartsWithPrefix } from '@vyzorix/common/io/io_utils.js';
 import { BOARD } from '../../board.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { PCAD_PCB } from './pcad_pcb.js';
 import { LoadInputFile } from './s_expr_loader.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export class PCB_IO_PCAD extends PCB_IO {
   constructor() {

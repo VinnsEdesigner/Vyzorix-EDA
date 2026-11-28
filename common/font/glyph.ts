@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `font/glyph.h` / `common/font/glyph.cpp`: `KIFONT::GLYPH`, one drawn glyph;
  * `STROKE_GLYPH` a list of polylines, `OUTLINE_GLYPH` a `SHAPE_POLY_SET`.
  */
 
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   SHAPE_POLY_SET,
   TRIANGULATED_POLYGON,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 
 /** The GLYPH surface, so that OUTLINE_GLYPH (a SHAPE_POLY_SET) can carry it. */
 export interface GLYPH_LIKE {

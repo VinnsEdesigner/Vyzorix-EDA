@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The `eeschema` KIFACE (eeschema/eeschema.cpp): `OnKifaceStart`'s settings
  * registration, `CreateKiWindow`'s page switch, and `SaveFileAs` over each
  * file type it handles, with common's `CopySexprFile` underneath.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { CopySexprFile } from '@ziroeda/common/gestfich.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { CopySexprFile } from '@vyzorix/common/gestfich.js';
 import {
   CreateKiWindow,
   type EESCHEMA_PAGES,
   OnKifaceStart,
   SaveFileAs,
-} from '@ziroeda/eeschema/eeschema.js';
-import { EESCHEMA_DEFAULTS, currentEeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/eeschema.js';
+import { EESCHEMA_DEFAULTS, currentEeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   currentSymbolEditorSettings,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
 
 describe('OnKifaceStart', () => {
   it('registers both settings objects the frames read', () => {

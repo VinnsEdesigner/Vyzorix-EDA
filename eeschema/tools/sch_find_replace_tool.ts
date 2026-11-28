@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Find (and replace) over schematic text. Counterpart:
@@ -14,22 +14,22 @@
  * (Sheetname/Sheetfile), text boxes, and table cells.
  */
 
-import type { Vec2 } from '@ziroeda/kimath';
+import type { Vec2 } from '@vyzorix/kimath';
 import type { LibPin, LibSymbol, SchField, Schematic } from '../types.js';
 import type { EditCommand } from './command.js';
-import { EdaCombinedMatcher } from '@ziroeda/common/eda_pattern_match.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import { EdaCombinedMatcher } from '@vyzorix/common/eda_pattern_match.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import { refId } from './hittest.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { type EDA_SEARCH_DATA, SCH_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { type EDA_SEARCH_DATA, SCH_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -43,7 +43,7 @@ import type { SCH_SYMBOL } from '../sch_symbol.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * EDA_SEARCH_MATCH_MODE. `permissive` is the Search panel's mode — upstream's

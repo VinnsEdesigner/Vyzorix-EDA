@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_tablecell.h` / `.cpp`: `PCB_TABLECELL`, a `PCB_TEXTBOX` used as
@@ -9,35 +9,35 @@
  * the class, same as upstream keeps it in this file).
  */
 
-import { ResolveTextVars, type TextVarResolverFn } from '@ziroeda/common/common.js';
-import { PCB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { EDA_SHAPE } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import { IsBackLayer } from '@ziroeda/common/layer_id.js';
+import { ResolveTextVars, type TextVarResolverFn } from '@vyzorix/common/common.js';
+import { PCB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { EDA_SHAPE } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import { IsBackLayer } from '@vyzorix/common/layer_id.js';
 import {
   PROPERTY,
   PROPERTY_DISPLAY,
   TYPE_CAST,
   TYPE_INT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { KIUI_EllipsizeStatusText } from '@ziroeda/common/widgets/ui_common.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { INT_MAX } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNormI, sub } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { KIUI_EllipsizeStatusText } from '@vyzorix/common/widgets/ui_common.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { INT_MAX } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNormI, sub } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
 import { BOARD_ITEM } from './board_item.js';
 import { PCB_SHAPE } from './pcb_shape.js';
 import { PCB_TEXTBOX } from './pcb_textbox.js';
 import type { PCB_TABLE } from './pcb_table.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 function isBoardItem(a: unknown): a is BOARD_ITEM {
   return (

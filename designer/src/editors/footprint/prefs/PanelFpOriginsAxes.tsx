@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Footprint Editor > Origins & Axes —
@@ -37,7 +37,7 @@
  * the relative-coordinate arithmetic beside it, nothing on the board.
  */
 import type { JSX } from 'react';
-import { PanelDisplayOrigin } from '@ziroeda/pcbnew/dialogs/panel_pcbnew_display_origin.js';
+import { PanelDisplayOrigin } from '@vyzorix/pcbnew/dialogs/panel_pcbnew_display_origin.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
 
 export function PanelFpOriginsAxes({ ctx }: { ctx: PrefsContext }): JSX.Element {

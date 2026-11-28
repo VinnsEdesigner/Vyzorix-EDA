@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_PIN_PROPERTIES over its _base (dialog_pin_properties.cpp), on a live symbol editor pin:
  * the controls filled from the pin; the preview's copy of the symbol (its items in unit 1, the
@@ -8,25 +8,25 @@
  * tooltips; synchronized pins mode in the infobar; the alternates grid; OK's checks (unnamed
  * alternates, the off-grid question) and what it writes back to the pin.
  */
-import { SetErrorPresenter, SetQuestionPresenter } from '@ziroeda/common/confirm.js';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
+import { SetErrorPresenter, SetQuestionPresenter } from '@vyzorix/common/confirm.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
 import {
   ALT_COL,
   DIALOG_PIN_PROPERTIES,
   DialogPinProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_pin_properties.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
+} from '@vyzorix/eeschema/dialogs/dialog_pin_properties.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
 import {
   PinOrientationCode,
   PinOrientationIcons,
   PinOrientationIndex,
   PinOrientationNames,
   PinTypeNames,
-} from '@ziroeda/eeschema/pin_type.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
+} from '@vyzorix/eeschema/pin_type.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';

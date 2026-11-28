@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FP_TREE_MODEL_ADAPTER` (pcbnew/footprint_tree_model_adapter.cpp) — the
@@ -17,11 +17,11 @@
  * carries the name, the pad count, the description and the tags per footprint,
  * which is what `FOOTPRINT_INFO` exposes to the tree.
  */
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import type { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { EDA_PATTERN_MATCH_WILDCARD_ANCHORED } from '@ziroeda/common/eda_pattern_match.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import type { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { EDA_PATTERN_MATCH_WILDCARD_ANCHORED } from '@vyzorix/common/eda_pattern_match.js';
 import { FOOTPRINT_INFO_IMPL, type FootprintIndexLibrary } from './footprint_info_impl.js';
-import { footprintLibraryDescription } from '@ziroeda/common/lib_table_descriptions.js';
+import { footprintLibraryDescription } from '@vyzorix/common/lib_table_descriptions.js';
 
 /**
  * The filter `FOOTPRINT_CHOOSER_FRAME` installs on the adapter

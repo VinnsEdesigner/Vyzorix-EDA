@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live-model `.kicad_sch` reader and writer (SCH_IO_KICAD_SEXPR) against KiCad's own.
@@ -26,9 +26,9 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 const DATA = resolve(__dirname, '../../data');
 const ORACLE = join(DATA, 'eeschema', 'sexpr_oracle');

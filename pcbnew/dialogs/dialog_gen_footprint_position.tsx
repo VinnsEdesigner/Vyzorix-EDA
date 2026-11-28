@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_GEN_FOOTPRINT_POSITION (`dialog_gen_footprint_position_file_base.cpp`
@@ -46,23 +46,23 @@ import { useState, type JSX } from 'react';
 import type { BOARD } from '../board.js';
 import { PLACE_FILE_EXPORTER, placeFileName } from '../exporters/place_file_exporter.js';
 import { PLACEFILE_GERBER_WRITER } from '../exporters/gerber_placefile_writer.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   JOB_EXPORT_PCB_POS,
   type JOB_EXPORT_PCB_POS_FILTER,
   type JOB_EXPORT_PCB_POS_FORMAT,
-} from '@ziroeda/common/jobs/job_export_pcb_pos.js';
+} from '@vyzorix/common/jobs/job_export_pcb_pos.js';
 import {
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
   type ReportLine,
-} from '@ziroeda/common';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
+} from '@vyzorix/common';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
 import { DIALOG_GEN_FOOTPRINT_POSITION_BASE } from './dialog_gen_footprint_position_file_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface Props {
   board: BOARD;

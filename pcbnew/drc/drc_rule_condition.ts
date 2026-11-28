@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_rule_condition.h` + `.cpp`: a rule's `(condition "...")`,
  * compiled once to PCBEXPR_UCODE and evaluated per item pair.
  */
-import { type PCB_LAYER_ID, PCB_LAYER_ID as LAYER } from '@ziroeda/common/layer_id.js';
-import { RPT_SEVERITY_ERROR, type Reporter } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { type PCB_LAYER_ID, PCB_LAYER_ID as LAYER } from '@vyzorix/common/layer_id.js';
+import { RPT_SEVERITY_ERROR, type Reporter } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import {
   PCBEXPR_COMPILER,
@@ -16,8 +16,8 @@ import {
   PCBEXPR_UNIT_RESOLVER,
 } from '../pcbexpr_evaluator.js';
 import type { ZONE } from '../zone.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class DRC_RULE_CONDITION {
   private m_expression: string;

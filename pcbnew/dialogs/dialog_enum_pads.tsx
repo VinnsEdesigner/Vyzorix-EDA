@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_ENUM_PADS` and `SEQUENTIAL_PAD_ENUMERATION_PARAMS`
@@ -8,7 +8,7 @@
  */
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { DIALOG_ENUM_PADS_BASE } from './dialog_enum_pads_base.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `SEQUENTIAL_PAD_ENUMERATION_PARAMS`.

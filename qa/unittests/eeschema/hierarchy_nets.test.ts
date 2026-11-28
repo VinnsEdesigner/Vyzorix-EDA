@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hierarchy-wide connectivity (counterpart CONNECTION_GRAPH::propagateToNeighbors):
@@ -7,11 +7,11 @@
  * subgraphs on one net, named by the chain's best driver.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { computeHierarchyNetlist } from '@ziroeda/eeschema/connectivity/hierarchy.js';
-import { enumeratePins } from '@ziroeda/eeschema/connectivity/nets.js';
-import type { Schematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { computeHierarchyNetlist } from '@vyzorix/eeschema/connectivity/hierarchy.js';
+import { enumeratePins } from '@vyzorix/eeschema/connectivity/nets.js';
+import type { Schematic } from '@vyzorix/eeschema';
 
 const LIB = `(symbol "T:PAS" (pin_names (offset 0.254))
     (property "Reference" "U" (at 0 0 0))

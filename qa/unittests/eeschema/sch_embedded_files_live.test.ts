@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic Setup's Embedded Files page on the live schematic: PANEL_EMBEDDED_FILES( book,
@@ -8,10 +8,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PANEL_EMBEDDED_FILES } from '@ziroeda/common/dialogs/panel_embedded_files.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import { PANEL_EMBEDDED_FILES } from '@vyzorix/common/dialogs/panel_embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schToolHarness } from './support/sch_tool_harness.js';
 

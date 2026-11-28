@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_text.h` / `pcbnew/pcb_text.cpp`: `PCB_TEXT`, board text —
@@ -10,11 +10,11 @@
  * dialog) and `PCB_TEXT_DESC`.
  */
 
-import { ResolveTextVars, type TextVarResolverFn } from '@ziroeda/common/common.js';
-import { PCB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+import { ResolveTextVars, type TextVarResolverFn } from '@vyzorix/common/common.js';
+import { PCB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -30,39 +30,39 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import type { FONT } from '@ziroeda/common/font/font.js';
-import type { METRICS } from '@ziroeda/common/font/font_metrics.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import type { FONT } from '@vyzorix/common/font/font.js';
+import type { METRICS } from '@vyzorix/common/font/font_metrics.js';
 import type {
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
   TEXT_ATTRIBUTES,
-} from '@ziroeda/common/font/text_attributes.js';
-import { CALLBACK_GAL } from '@ziroeda/common/callback_gal.js';
-import { GetKnockoutTextMargin } from '@ziroeda/common/gr_text.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { CALLBACK_GAL } from '@vyzorix/common/callback_gal.js';
+import { GetKnockoutTextMargin } from '@vyzorix/common/gr_text.js';
 import {
   FLASHING,
   GAL_LAYER_ID,
   IsBackLayer,
   IsFrontLayer,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
+} from '@vyzorix/common/layer_id.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import {
   KIUI_EllipsizeMenuText,
   KIUI_EllipsizeStatusText,
-} from '@ziroeda/common/widgets/ui_common.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { FLIP_DIRECTION, MIRRORVAL } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+} from '@vyzorix/common/widgets/ui_common.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { FLIP_DIRECTION, MIRRORVAL } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import {
   ANGLE_180,
   ANGLE_90,
@@ -70,25 +70,25 @@ import {
   ANGLE_VERTICAL,
   type EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_BoxHitTestChainRotated } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_BoxHitTestChainRotated } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   SHAPE_POLY_SET,
   TransformOvalToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD_DESIGN_SETTINGS } from './board_design_settings.js';
 import { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { PCB_VIEW_FOR_LOD } from './pcb_shape.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface PCB_TEXT_KNOCKOUT_CACHE_DATA {
   text: string;

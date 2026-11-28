@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board bridge: a `Board` seen as a `PNS::NODE`.
@@ -43,11 +43,11 @@
  * {@link solidShapeForPad}). Both are documented at the site. Nothing here
  * touches that file or the tool that calls it.
  */
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { BOARD_STACKUP } from '../board_stackup_manager/board_stackup.js';
 import type { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
-import { arcShape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { arcShape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { DRC_ENGINE } from '../drc/drc_engine.js';
 import {
   DRC_CONSTRAINT,
@@ -63,7 +63,7 @@ import { PNS_UNDEFINED_LAYER } from './pns_drag_algo.js';
 import { PnsSegment } from './pns_segment.js';
 import { PnsSolid } from './pns_solid.js';
 import { PnsVia, ViaStackMode as PNS_VIA_STACK_MODE } from './pns_via.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { PnsConstraintType } from './pns_node.js';
 import type { DpNetPair, PnsRuleResolver } from './pns_node.js';
 import type { NetHandle } from './pns_item.js';
@@ -72,36 +72,36 @@ import type { PnsItemSet } from './pns_itemset.js';
 import type { PnsLine, PnsLineChain } from './pns_line.js';
 import type { PnsNode } from './pns_node.js';
 import type { PnsRouterIface, PnsRouterSizes } from './pns_router.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { Distance } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { Distance } from '@vyzorix/kimath/src/math/vector2.js';
 import { itemHull } from './pns_utils.js';
 import type { KeepoutResult, PnsConstraint } from './pns_node.js';
 import type { Hull } from './pns_utils.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { VIEW_GROUP } from '@ziroeda/common/view/view_group.js';
-import { type VIEW_ITEM, VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { FLASHING, GAL_LAYER_ID, IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { RECURSE_MODE, type EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import { IN_EDIT, ROUTER_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { MINOPTMAX } from '@ziroeda/core/minoptmax.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SHAPE_TYPE, type SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import type { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import type { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import type { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import type { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { VIEW_GROUP } from '@vyzorix/common/view/view_group.js';
+import { type VIEW_ITEM, VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { FLASHING, GAL_LAYER_ID, IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { RECURSE_MODE, type EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import { IN_EDIT, ROUTER_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { MINOPTMAX } from '@vyzorix/core/minoptmax.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SHAPE_TYPE, type SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import type { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import type { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import type { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import type { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
 import type { BOARD } from '../board.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
-import type { TOOL_BASE } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+import type { TOOL_BASE } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import { BOARD_COMMIT, SKIP_ENTERED_GROUP } from '../board_commit.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -129,8 +129,8 @@ import {
   ROUTER_PREVIEW_ITEM,
   type ROUTER_PREVIEW_IFACE,
 } from './router_preview_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `ENTERED_GROUP_MAGIC_NUMBER`: the replacement-map key for brand-new items. */
 const ENTERED_GROUP = Symbol('ENTERED_GROUP_MAGIC_NUMBER');

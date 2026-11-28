@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_COLOR_SETTINGS` — the Colors page's shared half, written **once**.
@@ -62,11 +62,11 @@ import {
   type ReactNode,
   type SetStateAction,
 } from 'react';
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { Check } from './pref_controls.js';
 import { ColorSwatch } from '../widgets/color_swatch.js';
 import { ThemeFolderDialog, type FolderFile, type ThemeFile } from '../launch_ext.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
 import { FOOTPRINT_NAME_VALIDATOR } from '../validators.js';
 import { MessageDialogOk } from './dialog_message.js';
 import {
@@ -81,8 +81,8 @@ import type { Color4d } from '../index.js';
 import type { ColorThemeContents } from '../settings/color_theme_file.js';
 import { Sel } from './pref_controls.js';
 import { BUILTIN_THEMES } from '../settings/builtin_color_themes.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // ---------------------------------------------------------------------------
 // Folded in from ColorThemeChoice.tsx (09-26): upstream this is the same

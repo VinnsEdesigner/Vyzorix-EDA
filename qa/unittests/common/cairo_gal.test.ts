@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CAIRO_GAL_BASE` / `CAIRO_GAL` (common/gal/cairo/cairo_gal.cpp), drawn on a
@@ -14,11 +14,11 @@
  * (graphics_abstraction_layer.cpp:ComputeWorldScreenMatrix).
  */
 
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { EDA_DRAW_PANEL_GAL, GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
+import { EDA_DRAW_PANEL_GAL, GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
 import {
   cairo_create,
   cairo_format_t,
@@ -31,22 +31,22 @@ import {
   cairo_scale,
   type cairo_t,
   cairo_translate,
-} from '@ziroeda/cairo/cairo.js';
+} from '@vyzorix/cairo/cairo.js';
 import {
   CAIRO_GAL,
   CAIRO_GAL_BASE,
   type CAIRO_GAL_WINDOW,
-} from '@ziroeda/common/gal/cairo/cairo_gal.js';
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
-import { OUTLINE_GLYPH, STROKE_GLYPH } from '@ziroeda/common/font/glyph.js';
-import { CAIRO_COMPOSITOR } from '@ziroeda/common/gal/cairo/cairo_compositor.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
+} from '@vyzorix/common/gal/cairo/cairo_gal.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
+import { OUTLINE_GLYPH, STROKE_GLYPH } from '@vyzorix/common/font/glyph.js';
+import { CAIRO_COMPOSITOR } from '@vyzorix/common/gal/cairo/cairo_compositor.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
 import {
   GAL_ANTIALIASING_MODE,
   GAL_DISPLAY_OPTIONS,
-} from '@ziroeda/common/gal/gal_display_options.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+} from '@vyzorix/common/gal/gal_display_options.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import {
   calls,
   type FakeCanvas,

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-import { LSET } from '@ziroeda/common/lset.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import { describe, it, expect } from 'vitest';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { plotterRenderSettings } from '@ziroeda/common/render_settings.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { plotterRenderSettings } from '@vyzorix/common/render_settings.js';
 import {
   DXF_LAYER_OUTPUT_MODE,
   DXF_OUTLINE_MODE,
@@ -16,7 +16,7 @@ import {
   LINE_STYLE,
   PLOT_TEXT_MODE,
   type PLOTTER_TEXT_ATTRIBUTES,
-} from '@ziroeda/common/plotters/plotter.js';
+} from '@vyzorix/common/plotters/plotter.js';
 import {
   acadColorName,
   arcPts,
@@ -28,7 +28,7 @@ import {
   FindNearestLegacyColor,
   formatCoord,
   getDXFLineType,
-} from '@ziroeda/common/plotters/DXF_plotter.js';
+} from '@vyzorix/common/plotters/DXF_plotter.js';
 
 /** A board layer by name, as the export list carries it. */
 const L = (aName: string): number => LSET.NameToLayer(aName);

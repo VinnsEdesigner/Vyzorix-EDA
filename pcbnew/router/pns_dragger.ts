@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::DRAGGER`, the single-item drag. Counterpart:
@@ -39,7 +39,7 @@
  * - `VIA::PushoutForce` lives on the via, in `pns_via.ts`, as upstream keeps it.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { ObstacleSet } from './pns_node.js';
 import { type NetHandle } from './pns_item.js';
 import type { PnsArc } from './pns_arc.js';
@@ -72,9 +72,9 @@ import type { PnsVia, ViaHandle } from './pns_via.js';
 import { viaPushoutForce } from './pns_via.js';
 import { PnsLayerRange } from './pns_layerset.js';
 import { routeShortest } from './pns_walkaround.js';
-import { arcShape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { arcShape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `VIA_HANDLE{}`, whose only initialised member is `valid = false`. */
 function invalidViaHandle(): ViaHandle {

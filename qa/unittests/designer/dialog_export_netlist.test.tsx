@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_EXPORT_NETLIST` (eeschema/dialogs/dialog_export_netlist.cpp): the
@@ -9,9 +9,9 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { DialogExportNetlist } from '@ziroeda/eeschema/dialogs/dialog_export_netlist.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { DialogExportNetlist } from '@vyzorix/eeschema/dialogs/dialog_export_netlist.js';
 
 afterEach(cleanup);
 

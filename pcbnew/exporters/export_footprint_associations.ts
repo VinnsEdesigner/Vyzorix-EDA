@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/exporters/export_footprint_associations.cpp`: the CvPcb
@@ -10,8 +10,8 @@
  * frame's WriteTextFile hook stores it.
  */
 
-import { GetISO8601CurrentDateTime } from '@ziroeda/common/string_utils.js';
-import { kiidPathAsString } from '@ziroeda/common/kiid.js';
+import { GetISO8601CurrentDateTime } from '@vyzorix/common/string_utils.js';
+import { kiidPathAsString } from '@vyzorix/common/kiid.js';
 import type { BOARD } from '../board.js';
 
 /**

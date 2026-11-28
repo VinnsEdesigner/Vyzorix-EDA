@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup over text fixtures: the board through the parser, the project
  * through a SETTINGS_MANAGER, the panels' transfers over the live objects,
  * and the board back out through the writer.
  */
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import { DumpJson } from '@ziroeda/common/settings/json_dump.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import { DumpJson } from '@vyzorix/common/settings/json_dump.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
 import {
   BoardSetupFromWindow,
   BoardSetupToWindow,
   type BoardSetupValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 export interface SetupFixture {
   board: BOARD;

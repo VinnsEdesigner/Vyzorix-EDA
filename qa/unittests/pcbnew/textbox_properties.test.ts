@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reading and writing a text box's properties.
@@ -20,7 +20,7 @@
  * in-memory check cannot tell those failures apart from success.
  */
 import { describe, expect, it } from 'vitest';
-import { joinJustify, splitJustify } from '@ziroeda/pcbnew/dialogs/dialog_textbox_properties.js';
+import { joinJustify, splitJustify } from '@vyzorix/pcbnew/dialogs/dialog_textbox_properties.js';
 
 /** Apply a change and read the file back, which is where the failures show. */
 describe('splitting a justify token', () => {

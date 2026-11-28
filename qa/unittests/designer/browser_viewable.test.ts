@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which files the project tree opens in a tab, and which it leaves alone.
@@ -16,7 +16,7 @@
  * all when double-clicked, which reads as a dead row.
  */
 import { describe, expect, it } from 'vitest';
-import { browserViewableMime } from '@ziroeda/designer/src/home/file_activation.js';
+import { browserViewableMime } from '@vyzorix/designer/src/home/file_activation.js';
 
 describe('files the browser renders', () => {
   it('gives each one the type it must be served as', () => {

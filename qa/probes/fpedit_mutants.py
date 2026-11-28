@@ -16,7 +16,7 @@ Each entry is (id, file, old, new, note). For every mutant the script:
 
 import subprocess, sys, pathlib
 
-ROOT = pathlib.Path("/home/akshay/ziro-wt-fpedit")
+ROOT = pathlib.Path("/home/akshay/vyzorix-wt-fpedit")
 MENUBAR = "designer/src/editors/footprint/menubar.ts"
 APPEAR = "designer/src/widgets/appearance_layers.ts"
 BOARD = "designer/src/editors/footprint/footprintBoard.ts"

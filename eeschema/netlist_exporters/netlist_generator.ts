@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/netlist_exporters/netlist_generator.cpp`
@@ -67,7 +67,7 @@ import { ANNOTATE_SCOPE_T } from '../sch_reference_list.js';
 import { SYMBOL_FILTER } from '../sch_sheet_path.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { ERC_TESTER } from '../erc/erc.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class SCH_NETLIST_GENERATOR_MIXIN {
   /**

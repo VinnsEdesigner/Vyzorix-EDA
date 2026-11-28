@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_MAINTENANCE` (common/dialogs/panel_maintenance_base.cpp), the last row
@@ -51,15 +51,15 @@
  * defaults on the way out.
  */
 import { useState, type JSX } from 'react';
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { Num } from './pref_controls.js';
 import { clearDoNotShowAgainDialogs } from '../kidialog_do_not_show.js';
 import type {
   COMMON_SETTINGS_DRAFT,
   MAINTENANCE_SETTINGS_MANAGER,
 } from '../settings/common_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `m_cacheLifetime`'s own tooltip, upstream's text verbatim. [data] */
 const CACHE_TOOLTIP = _HKI(

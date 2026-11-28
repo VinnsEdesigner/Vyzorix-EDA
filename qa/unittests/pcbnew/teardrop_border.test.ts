@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A teardrop zone's border style on load. KiCad's writer has no token for
@@ -8,9 +8,9 @@
  * parser restores INVISIBLE_BORDER (only pcb_painter.cpp:3028 consults it).
  */
 import { describe, it, expect } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { TEARDROP_TYPE } from '@ziroeda/pcbnew/teardrop/teardrop_parameters.js';
-import { ZONE_BORDER_DISPLAY_STYLE } from '@ziroeda/pcbnew/zone_settings.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { TEARDROP_TYPE } from '@vyzorix/pcbnew/teardrop/teardrop_parameters.js';
+import { ZONE_BORDER_DISPLAY_STYLE } from '@vyzorix/pcbnew/zone_settings.js';
 
 /** A teardrop zone as KiCad writes it: `(hatch none …)` and the attr. */
 const TEARDROP_ZONE = `(kicad_pcb (version 20241229) (generator "pcbnew")

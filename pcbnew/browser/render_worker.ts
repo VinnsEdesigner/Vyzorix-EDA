@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The render worker (not KiCad's): `PCB_DRAW_PANEL_GAL` - VIEW, PCB_PAINTER and OPENGL_GAL - on
@@ -16,27 +16,27 @@
  * - `view`: the window's view, each frame it changes - centre, scale, mirror, size, grid.
  * - `batch`: what the window's VIEW did (RENDER_VIEW_BATCH).
  */
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import {
   type COMMON_SETTINGS_LIKE,
   PGM_BASE,
   SETTINGS_MANAGER,
   SetPgm,
-} from '@ziroeda/common/pgm_base.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import type { DRAW_PANEL_GAL_WINDOW } from '@ziroeda/common/draw_panel_gal.js';
-import { LAYER_SELECT_OVERLAY } from '@ziroeda/common/layer_id.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/pgm_base.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import type { DRAW_PANEL_GAL_WINDOW } from '@vyzorix/common/draw_panel_gal.js';
+import { LAYER_SELECT_OVERLAY } from '@vyzorix/common/layer_id.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import { boardDrawingSheet, PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';
 import type { PCB_PAINTER } from '../pcb_painter.js';
 import { PCBNEW_SETTINGS } from '../pcbnew_settings.js';
 import { ApplyProjectToBoard, type DRC_JOB_REQUEST, loadBoardForDrc } from './drc_job.js';
 import { DRC_ENGINE } from '../drc/drc_engine.js';
-import { wxInitAllImageHandlers } from '@ziroeda/wx/wx_image.js';
+import { wxInitAllImageHandlers } from '@vyzorix/wx/wx_image.js';
 import {
   ApplyRenderViewBatch,
   RECORDED_LAYERS,

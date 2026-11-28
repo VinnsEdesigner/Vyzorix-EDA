@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FIELD_PROPERTIES::UpdateField( SCH_FIELD* )` (dialog_field_properties.cpp:590), the
  * symbol editor's form: a library symbol's field takes the dialog's text, look, name visibility,
  * autoplace flag, justification and position - and no commit, the caller's.
  */
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { DIALOG_FIELD_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_field_properties.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { DIALOG_FIELD_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_field_properties.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

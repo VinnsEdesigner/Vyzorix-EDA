@@ -1,6 +1,6 @@
 # Repository structure
 
-ZiroEDA is organised as a pnpm monorepo: one app package (`designer/`)
+Vyzorix EDA is organised as a pnpm monorepo: one app package (`designer/`)
 on top of framework-agnostic engine packages. The engine tree follows the
 source-layout conventions of the upstream KiCad codebase, the one place in
 the project where we deliberately keep that vocabulary, so ported logic has
@@ -9,7 +9,7 @@ format-compatibility.
 
 | Directory        | Upstream counterpart | Contents                                                                 |
 | ---------------- | -------------------- | ------------------------------------------------------------------------ |
-| `designer/`      | *(ours)*             | The ZiroEDA app (Vite + React): launcher/home, menus/toolbars, editor frames, auth + cloud sync, served libraries under `designer/public/` |
+| `designer/`      | *(ours)*             | The Vyzorix EDA app (Vite + React): launcher/home, menus/toolbars, editor frames, auth + cloud sync, served libraries under `designer/public/` |
 | `eeschema/`      | `eeschema/`          | Schematic engine: document model, `sch_io/sexpr` reader/writer, `connectivity/` (nets, ERC), `tools/` (interactive editing) |
 | `pcbnew/`        | `pcbnew/`            | Board engine: board/footprint/pad/zone object model, `pcb_io/sexpr` parser + formatter, board and footprint editing |
 | `gerbview/`      | `gerbview/`          | Gerber viewer engine: RS-274X Gerber + Excellon drill readers, `D_CODE` apertures, `APERTURE_MACRO` primitives, `GERBER_DRAW_ITEM` model, `GBR_LAYOUT`, `.gbrjob` job-file parsing |
@@ -26,7 +26,7 @@ format-compatibility.
 | `qa/`            | `qa/`                | Unit tests (`qa/unittests/<module>/`) and test fixtures (`qa/data/`)      |
 | `tools/`         | *(ours)*             | Offline build pipelines (not workspace packages): `models3d/` converts the upstream STEP 3D library to the hosted `.glb` set |
 
-Each directory is a workspace package (`@ziroeda/<dir>`); `qa/` holds the
+Each directory is a workspace package (`@vyzorix/<dir>`); `qa/` holds the
 Vitest suites for all of them, arranged by the module under test.
 
 ## Conventions

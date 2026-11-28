@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ReadHotKeyConfig` and `PANEL_HOTKEYS_EDITOR::ImportHotKeys`, which is what
@@ -10,11 +10,11 @@
  * what that tokenizer does rather than what the format looks like.
  */
 import { describe, expect, it } from 'vitest';
-import { importOntoNames, parseHotkeyFile } from '@ziroeda/common/hotkeys_basic_file.js';
+import { importOntoNames, parseHotkeyFile } from '@vyzorix/common/hotkeys_basic_file.js';
 import {
   buildHotkeySections,
   type HotkeySection,
-} from '@ziroeda/designer/src/ui/hotkeys_inventory.js';
+} from '@vyzorix/designer/src/ui/hotkeys_inventory.js';
 
 describe('parseHotkeyFile (ReadHotKeyConfig)', () => {
   it('reads a command, its key and its alternate off one tab-separated line', () => {

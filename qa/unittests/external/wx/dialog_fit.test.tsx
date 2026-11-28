@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets (wxWindows Library Licence).
 /**
  * A wxDialog is fitted once and then keeps its size: nothing its controls do afterwards resizes
@@ -12,7 +12,7 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Dialog } from '@ziroeda/wx/dialog.js';
+import { Dialog } from '@vyzorix/wx/dialog.js';
 
 /** What the frame measures: its content's size while it has none stated. */
 let content = { w: 300, h: 200 };

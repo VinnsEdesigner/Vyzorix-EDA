@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The Image Converter, KiCad's `bitmap2component/`. The package barrel; the
  * panel's view is `./bitmap2cmp_panel_ui.js`, imported by path so the engine

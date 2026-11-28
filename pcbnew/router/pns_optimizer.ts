@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Tidying a route after it has been found: the whole of `OPTIMIZER`.
@@ -51,7 +51,7 @@
  * and a `PnsLine`, because a breakout depends on the *item* at the line's end
  * and its shape.
  *
- * Breakouts, and the one place Ziro's shape union forces a decision: upstream
+ * Breakouts, and the one place Vyzorix's shape union forces a decision: upstream
  * dispatches on `SHAPE::Type()`: `SH_RECT` takes {@link rectBreakouts} (twelve
  * rays, with the diagonal ones offset along the pad's long axis so an oblong
  * pad is left along its length), `SH_CIRCLE` takes {@link circleBreakouts}
@@ -59,7 +59,7 @@
  * `SH_SIMPLE` takes {@link customBreakouts}, which casts rays and keeps where
  * they cross the outline.
  *
- * Ziro has no rectangle shape — a rectangular pad arrives as a `poly`.
+ * Vyzorix has no rectangle shape — a rectangular pad arrives as a `poly`.
  * Sending every `poly` to `customBreakouts` would be the literal reading of
  * the union and the wrong one: it would give a plain rectangular pad eight
  * ray-cast breakouts where KiCad gives it twelve with the long-axis offset,
@@ -106,7 +106,7 @@
  *
  * The lane-versus-lane test used to be a local workaround: `verifyDpBypass`
  * opens by colliding the two candidate lanes against each other. That was
- * unconditionally `false` in this port until ZiroEDA issue #484 was fixed —
+ * unconditionally `false` in this port until Vyzorix EDA issue #484 was fixed —
  * `PnsLine.shape()` answered null and `collideSimple` bailed at its
  * `if (!shapeI || !shapeH)` — so this section carried a `linesCollide` that
  * cut both lanes into `SEGMENT`s and collided those pairwise. `PnsItem.shapes()`
@@ -128,20 +128,20 @@
  * Not ported: the dimensions dialog is `pns_diff_pair_placer.cpp`'s concern,
  * not this file's.
  */
-import { AngleType, Direction45 } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { EuclideanNormI, type Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { AngleType, Direction45 } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { EuclideanNormI, type Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { intersectLines, segmentCount, type Seg } from './pns_line.js';
-import type { Chain } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import type { Chain } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import { PnsLine, PnsLineChain } from './pns_line.js';
-import { segApproxParallel, segLineProject } from '@ziroeda/kimath/src/geometry/seg.js';
+import { segApproxParallel, segLineProject } from '@vyzorix/kimath/src/geometry/seg.js';
 import type { DiffPair } from './pns_diff_pair.js';
 import type { PnsNode } from './pns_node.js';
 import { PnsKind, type PnsItem } from './pns_item.js';
 import { PnsSolid } from './pns_solid.js';
 import type { NetHandle } from './pns_item.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 
 /** Does this candidate route hit anything? */
 export type CollisionTest = (path: Chain) => boolean;
@@ -587,7 +587,7 @@ export function customBreakouts(
 /**
  * An axis-aligned four-point `poly` read back as a rectangle.
  *
- * Ziro's `Shape` union has no rectangle, so this is how a `SH_RECT` pad reaches
+ * Vyzorix's `Shape` union has no rectangle, so this is how a `SH_RECT` pad reaches
  * {@link rectBreakouts} rather than being demoted to a ray-cast `SH_SIMPLE`.
  * Anything rotated, or with any other vertex count, is not a rectangle.
  */
@@ -605,7 +605,7 @@ export function polyAsAxisAlignedRect(aPts: readonly Vec2[]): BreakoutRect | nul
   return { pos: { x: x0, y: y0 }, size: { x: Math.max(...xs) - x0, y: Math.max(...ys) - y0 } };
 }
 
-/** `OPTIMIZER::computeBreakouts`, over Ziro's shape union. */
+/** `OPTIMIZER::computeBreakouts`, over Vyzorix's shape union. */
 export function computeBreakouts(
   aWidth: number,
   aItem: PnsItem,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Rule areas (keepouts) in the file format.
@@ -10,9 +10,9 @@
  * whatever its flags name.
  */
 import { describe, expect, it } from 'vitest';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 /** A board with one copper pour and, optionally, a rule area biting into it. */
 const src = (

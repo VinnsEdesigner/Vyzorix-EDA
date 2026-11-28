@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `hash_fp_item` (`common/hash_eda.cpp`, `include/hash_eda.h`): a structural
@@ -23,14 +23,14 @@
  * hashes, so their order never matters (here: the sorted multiset).
  */
 
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { LSET } from '@ziroeda/common/lset.js';
-import type { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { LSET } from '@vyzorix/common/lset.js';
+import type { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';
 import { PAD, PAD_ATTRIB, PAD_SHAPE } from './pad.js';

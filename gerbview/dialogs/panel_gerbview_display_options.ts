@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_GERBVIEW_DISPLAY_OPTIONS`' data: the Page Size radio table and the
@@ -12,10 +12,10 @@
  * they are values, and the panel is the only thing that reads them.
  */
 
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
 import type { GBR_PREFS_CONTEXT } from '../gerbview.js';
 import { GERBVIEW_DEFAULTS } from '../gerbview_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The seven Page Size radios, in the base file's own order, each paired with

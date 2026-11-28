@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The record renderer (plot, print, the design-block and colour previews) draws a label's SHOWN
  * text, which EDA_TEXT unescapes (eda_text.cpp:617): "GPIO21{slash}PCM.DOUT" is drawn as
  * GPIO21/PCM.DOUT, as the editor canvas already did. The plots showed "{slash}".
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { renderSchematic } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS, KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { renderSchematic } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS, KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 function recorder(): CanvasRenderingContext2D & { __calls: string[] } {
   const calls: string[] = [];

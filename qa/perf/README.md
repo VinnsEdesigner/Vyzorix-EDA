@@ -4,10 +4,10 @@ Measurements behind the three chooser/preload stalls. Not part of the CI gate:
 the qa root config collects `*.test.*`, and everything here is `*.bench.*`.
 
 The fixture is the real hosted symbol set (223 libraries, 22 784 symbols,
-230 MB of s-expressions), downloaded once to `~/ziro-perf-fixtures/symbols`:
+230 MB of s-expressions), downloaded once to `~/vyzorix-perf-fixtures/symbols`:
 
 ```sh
-mkdir -p ~/ziro-perf-fixtures/symbols && cd ~/ziro-perf-fixtures/symbols
+mkdir -p ~/vyzorix-perf-fixtures/symbols && cd ~/vyzorix-perf-fixtures/symbols
 B=https://pub-ac941e05e1284f409be2ed74ddb151b3.r2.dev/symbols
 curl -s --compressed -o index.json $B/index.json
 node -e "console.log(require('./index.json').map(e=>e.name).join('\n'))" > libs.txt

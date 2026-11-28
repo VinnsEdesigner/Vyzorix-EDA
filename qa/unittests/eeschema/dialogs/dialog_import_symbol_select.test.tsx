@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_IMPORT_SYMBOL_SELECT over its _base (dialog_import_symbol_select.cpp): a library file's
  * symbols listed with the power and already-there icons and derived ones in italics; checking a
@@ -8,14 +8,14 @@
  * button; the unit choice of the symbol previewed; the conflicts dialog and what the import
  * receives.
  */
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
 import {
   DIALOG_IMPORT_SYMBOL_SELECT,
   DialogImportSymbolSelect,
-} from '@ziroeda/eeschema/dialogs/dialog_import_symbol_select.js';
-import { SCH_FILE_T } from '@ziroeda/eeschema/sch_io/sch_io_mgr.js';
-import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from '@ziroeda/eeschema/symbol_editor/symbol_editor_import_export.js';
-import { CONFLICT_RESOLUTION } from '@ziroeda/eeschema/symbol_import_manager.js';
+} from '@vyzorix/eeschema/dialogs/dialog_import_symbol_select.js';
+import { SCH_FILE_T } from '@vyzorix/eeschema/sch_io/sch_io_mgr.js';
+import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from '@vyzorix/eeschema/symbol_editor/symbol_editor_import_export.js';
+import { CONFLICT_RESOLUTION } from '@vyzorix/eeschema/symbol_import_manager.js';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';

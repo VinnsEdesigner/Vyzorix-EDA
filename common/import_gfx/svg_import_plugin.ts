@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SVG_IMPORT_PLUGIN. Counterpart: `common/import_gfx/svg_import_plugin.{h,cpp}`.
@@ -45,12 +45,12 @@ import {
   POLY_FILL_RULE,
   type GRAPHICS_IMPORTER,
 } from './graphics_importer.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import { NSVG_FLAGS_VISIBLE, NSVGfillRule, NSVGpaintType, nsvgParse } from './nanosvg.js';
 import type { NSVGimage } from './nanosvg.js';
 import { LINE_STYLE } from '../stroke_params.js';
 import { COLOR4D_BLACK, type Color4d } from '../gal/color4d.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `SVG_DPI`. Every SVG user unit is 1/96 inch unless the document says otherwise. */
 const SVG_DPI = 96;

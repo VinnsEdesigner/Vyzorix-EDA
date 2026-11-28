@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The AI assistant is off for normal users while it is being tested. Add `?ai=1` to the app's
  * URL to turn it on in that tab (it stays on for the tab's session; `?ai=0` turns it off).
  *
  * The pane talks to the AI agent server, a separate program that runs on the tester's machine
- * (the private ziro-ai-server repo, `npm run dev`), at AI_AGENT_URL.
+ * (the private vyzorix-ai-server repo, `npm run dev`), at AI_AGENT_URL.
  */
 
-const KEY = 'ziroeda.ai';
+const KEY = 'vyzorix.ai';
 
 /** Whether the AI assistant is shown in this tab. */
 export function aiEnabled(): boolean {

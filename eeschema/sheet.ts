@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sheet.cpp`: `SCH_EDIT_FRAME`'s sheet operations. The record model's `InitSheet`
  * (the window's), then the live model's (SCH_SHEET_MIXIN at the end): InitSheet,
  * CheckSheetForRecursion, ChangeSheetFile and AllowCaseSensitiveFileNameClashes.
  */
-import type { KICAD_MESSAGE_DIALOG_ARG } from '@ziroeda/common/confirm.js';
-import { ExpandTextVars } from '@ziroeda/common/common.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+import type { KICAD_MESSAGE_DIALOG_ARG } from '@vyzorix/common/confirm.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { currentEeschemaSettings, type EeschemaSettings } from './eeschema_settings.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import { SCH_SCREEN, SCH_SCREENS } from './sch_screen.js';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { LIBRARY_TABLE, LIBRARY_TABLE_SCOPE } from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { LIBRARY_TABLE, LIBRARY_TABLE_SCOPE } from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
 import { SymbolLibAdapter } from './project_sch.js';
 import {
   wxCANCEL,
@@ -23,16 +23,16 @@ import {
   wxICON_ERROR,
   wxICON_QUESTION,
   wxOK,
-} from '@ziroeda/wx/defs.js';
-import { wxCopyFile, wxFileExists, wxReadFileSync, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { wxID_CANCEL } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/defs.js';
+import { wxCopyFile, wxFileExists, wxReadFileSync, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { wxID_CANCEL } from '@vyzorix/wx/menu.js';
 import { PosixPath, SCH_IO_KICAD_SEXPR } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_SHEET } from './sch_sheet.js';
 import { SCH_SHEET_LIST, type SCH_SHEET_PATH } from './sch_sheet_path.js';
 import { SCH_CLEANUP_FLAGS } from './schematic.js';
 import type { Schematic } from './types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `SCH_EDIT_FRAME::InitSheet`'s new screen for a freshly drawn sheet:

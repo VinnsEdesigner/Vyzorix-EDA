@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Colors — `PANEL_GERBVIEW_COLOR_SETTINGS`.
@@ -23,7 +23,7 @@ import {
   graphicLayerKey,
   graphicLayerName,
   graphicLayerRow,
-} from '@ziroeda/gerbview/dialogs/panel_gerbview_color_settings.js';
+} from '@vyzorix/gerbview/dialogs/panel_gerbview_color_settings.js';
 import {
   defaultLayerColor,
   GERBER_BG_COLOR,

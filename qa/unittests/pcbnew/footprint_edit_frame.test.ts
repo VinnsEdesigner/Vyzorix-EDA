@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FOOTPRINT_EDIT_FRAME (`pcbnew/footprint_edit_frame.cpp`) as a
@@ -7,23 +7,23 @@
  * footprint mode, and ReloadFootprint.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SetInfoPresenter, SetQuestionPresenter } from '@ziroeda/common/confirm.js';
-import type { LIB_TREE } from '@ziroeda/common/eda_draw_frame.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { CLEARANCE_LAYER_FOR, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SetInfoPresenter, SetQuestionPresenter } from '@vyzorix/common/confirm.js';
+import type { LIB_TREE } from '@vyzorix/common/eda_draw_frame.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { CLEARANCE_LAYER_FOR, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { attachFootprintFrameCanvas } from './support/footprint_frame_canvas.js';
-import { PCB_TOOL_BASE } from '@ziroeda/pcbnew/tools/pcb_tool_base.js';
+import { PCB_TOOL_BASE } from '@vyzorix/pcbnew/tools/pcb_tool_base.js';
 
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 

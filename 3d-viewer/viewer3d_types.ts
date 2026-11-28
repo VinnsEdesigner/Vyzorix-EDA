@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The 3D viewer's *data* types, split out of `pcb3d.ts` for the same reason
@@ -84,7 +84,7 @@ export interface Viewer3D {
    * `reload()` runs. The camera, grid, selection and rollover survive.
    */
   reload: (
-    board: import('@ziroeda/pcbnew/board.js').BOARD,
+    board: import('@vyzorix/pcbnew/board.js').BOARD,
     stackup: import('./board_adapter_colors.js').StackupColors | undefined,
     render: Viewer3dRenderOptions,
     projectFiles?: { name: string; text: string }[],
@@ -149,11 +149,11 @@ export interface Viewer3dRenderOptions {
   /** `render.use_board_editor_copper_colors` (default false), and `m_BoardEditorColors[F_Cu/B_Cu]`. */
   useBoardEditorCopperColors?: boolean;
   boardEditorCopperColors?: {
-    'F.Cu': import('@ziroeda/common/gal/color4d.js').Color4d;
-    'B.Cu': import('@ziroeda/common/gal/color4d.js').Color4d;
+    'F.Cu': import('@vyzorix/common/gal/color4d.js').Color4d;
+    'B.Cu': import('@vyzorix/common/gal/color4d.js').Color4d;
   };
   /** `GetLayerColors()` as the pane resolved it (preset, stackup, swatches). */
-  layerColors?: ReadonlyMap<string, import('@ziroeda/common/gal/color4d.js').Color4d>;
+  layerColors?: ReadonlyMap<string, import('@vyzorix/common/gal/color4d.js').Color4d>;
   /**
    * `EDA_3D_VIEWER_SETTINGS::m_UseStackupColors` — the appearance panel's
    * "Use board stackup colors". Stored true, but the first open of the frame
@@ -216,5 +216,5 @@ export interface Viewer3dCameraOptions {
  * the BOARD itself stays the one model.
  */
 export interface BOARD_3D_HANDLE {
-  readonly k: import('@ziroeda/pcbnew/board.js').BOARD;
+  readonly k: import('@vyzorix/pcbnew/board.js').BOARD;
 }

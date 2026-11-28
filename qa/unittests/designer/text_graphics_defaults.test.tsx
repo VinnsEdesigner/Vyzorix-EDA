@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Text & Graphics > Defaults — `PANEL_SETUP_TEXT_AND_GRAPHICS`
@@ -24,9 +24,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { useState, type JSX } from 'react';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
-import { PanelPcbTextGraphics } from '@ziroeda/pcbnew/dialogs/panel_setup_text_and_graphics.js';
+import { PanelPcbTextGraphics } from '@vyzorix/pcbnew/dialogs/panel_setup_text_and_graphics.js';
 import { freshBoardSetup } from './board_setup_test_utils.js';
-import type { TextGfxDefaults } from '@ziroeda/pcbnew/dialogs/panel_setup_text_and_graphics.js';
+import type { TextGfxDefaults } from '@vyzorix/pcbnew/dialogs/panel_setup_text_and_graphics.js';
 
 afterEach(cleanup);
 

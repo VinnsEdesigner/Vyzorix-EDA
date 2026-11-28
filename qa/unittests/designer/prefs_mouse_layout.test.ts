@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Mouse and Touchpad — `PANEL_MOUSE_SETTINGS`
@@ -22,7 +22,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { isScrollModSetValid } from '@ziroeda/common/dialogs/panel_mouse_settings.js';
+import { isScrollModSetValid } from '@vyzorix/common/dialogs/panel_mouse_settings.js';
 
 const PANEL = readFileSync(
   resolve(process.cwd(), '../common/dialogs/panel_mouse_settings.tsx'),

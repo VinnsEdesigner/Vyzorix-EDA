@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Blobs are stored under a two-character prefix, and the flat layout stays
@@ -25,9 +25,9 @@ import {
   cloudMissingObjects,
   cloudUpsert,
   setCloudBackend,
-} from '@ziroeda/designer/src/cloud/cloudStore.js';
-import { blobPath, flatBlobPath, sha256Hex } from '@ziroeda/designer/src/cloud/blobStore.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/cloudStore.js';
+import { blobPath, flatBlobPath, sha256Hex } from '@vyzorix/designer/src/cloud/blobStore.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 const b64 = (s: string): string => Buffer.from(s, 'utf8').toString('base64');

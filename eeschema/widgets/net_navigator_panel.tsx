@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Net Navigator pane: what `SCH_EDIT_FRAME::createHighlightedNetNavigator` builds
@@ -24,11 +24,11 @@ import {
   useRef,
   useState,
 } from 'react';
-import { BitmapButton } from '@ziroeda/common/widgets/bitmap_button.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { ContextMenu, wxMenuContextItems } from '@ziroeda/wx/menu_ui.js';
-import { type wxGenericTreeItem, wxTreeItemId } from '@ziroeda/wx/treectrl.js';
-import { WxSearchCtrl } from '@ziroeda/wx/wx_search_ctrl.js';
+import { BitmapButton } from '@vyzorix/common/widgets/bitmap_button.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { ContextMenu, wxMenuContextItems } from '@vyzorix/wx/menu_ui.js';
+import { type wxGenericTreeItem, wxTreeItemId } from '@vyzorix/wx/treectrl.js';
+import { WxSearchCtrl } from '@vyzorix/wx/wx_search_ctrl.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 
 interface Props {

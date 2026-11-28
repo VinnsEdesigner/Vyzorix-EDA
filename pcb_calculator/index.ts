@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * @ziroeda/pcb_calculator, Calculator Tools engine.
+ * @vyzorix/pcb_calculator, Calculator Tools engine.
  * Counterpart: KiCad `pcb_calculator/`.
  */
 
@@ -45,12 +45,12 @@ export {
   unitPropagationDelay,
   /** The electrical inputs every line type shares. */
   type TcElectrical,
-} from '@ziroeda/common/transline_calculations/tc_common.js';
-export * from '@ziroeda/common/transline_calculations/microstrip.js';
-export * from '@ziroeda/common/transline_calculations/coupled_microstrip.js';
+} from '@vyzorix/common/transline_calculations/tc_common.js';
+export * from '@vyzorix/common/transline_calculations/microstrip.js';
+export * from '@vyzorix/common/transline_calculations/coupled_microstrip.js';
 export * from './transline/coplanar.js';
 export * from './transline/coax.js';
 export * from './transline/rectwaveguide.js';
-export * from '@ziroeda/common/transline_calculations/stripline.js';
-export * from '@ziroeda/common/transline_calculations/coupled_stripline.js';
+export * from '@vyzorix/common/transline_calculations/stripline.js';
+export * from '@vyzorix/common/transline_calculations/coupled_stripline.js';
 export * from './transline/twistedpair.js';

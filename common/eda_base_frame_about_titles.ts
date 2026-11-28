@@ -1,6 +1,6 @@
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js'; // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js'; // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EDA_BASE_FRAME::m_aboutTitle, one per frame.
@@ -38,7 +38,7 @@ import { wxFormat } from '@ziroeda/wx/wxstring.js'; // SPDX-License-Identifier: 
  */
 
 /** The product name, which every frame's title is built on. */
-export const PRODUCT = 'ZiroEDA';
+export const PRODUCT = 'Vyzorix EDA';
 
 export const ABOUT_TITLES = {
   /** kicad_manager_frame.cpp sets the bare product name, not "<product> Project Manager". */

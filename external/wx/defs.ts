@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Style bits from wxWidgets 3.2 headers that the ported code passes through to the window's
  * dialogs. [data] Each value is the header's own.

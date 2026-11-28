@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * designer's SettingsManager as a layer over the common SETTINGS_MANAGER: the
  * slices are registered files, kicad.json takes over the project manager's
@@ -12,7 +12,7 @@ import {
   SettingsManager,
   settingsStorageKey,
   SETTINGS_SLICES,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 
 function fakeStorage(): Storage {
   const map = new Map<string, string>();

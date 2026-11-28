@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview.json` both ways, and the colour store: the page's settings slice (`prefs/settings.ts`,
@@ -14,18 +14,18 @@
  * and visibility, the cursor mode and the units.
  */
 
-import { parseColor4d } from '@ziroeda/common/gal/color4d.js';
+import { parseColor4d } from '@vyzorix/common/gal/color4d.js';
 import {
   GERBER_DRAW_LAYER,
   GERBER_DRAWLAYERS_COUNT,
   GERBVIEW_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { EdaUnitsFromInt, EdaUnitsToInt } from '@ziroeda/common/settings/app_settings.js';
-import { GRID } from '@ziroeda/common/settings/grid_settings.js';
-import { CROSS_HAIR_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/common/layer_id.js';
+import { EdaUnitsFromInt, EdaUnitsToInt } from '@vyzorix/common/settings/app_settings.js';
+import { GRID } from '@vyzorix/common/settings/grid_settings.js';
+import { CROSS_HAIR_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
 import { GERBVIEW_ACTIONS } from './tools/gerbview_actions.js';
 import { GERBVIEW_FIXED_LAYERS, graphicLayerKey } from './dialogs/panel_gerbview_color_settings.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';

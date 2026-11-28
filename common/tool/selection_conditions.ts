@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SELECTION_CONDITIONS` (include/tool/selection_conditions.h,
@@ -8,7 +8,7 @@
  * compound conditions with `||`, `&&` and `!` on functors; here they are
  * `SELECTION_CONDITIONS.Or / And / Not`.
  */
-import type { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { IS_MOVING, IS_NEW, IS_PASTED } from '../eda_item_flags.js';
 import type { SELECTION } from './selection.js';
 

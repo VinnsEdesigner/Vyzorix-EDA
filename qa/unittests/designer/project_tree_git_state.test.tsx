@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A linked project in the project tree, as KiCad draws a project in a repository: the root reads
  * `name.kicad_pro [branch]`, and each file carries its Git state image left of its icon
@@ -8,10 +8,10 @@
  */
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ProjectTreePane } from '@ziroeda/designer/src/home/project_tree_pane.js';
-import { buildDirTree } from '@ziroeda/designer/src/home/project_tree.js';
-import type { GitFileStatus } from '@ziroeda/designer/src/github/git_status.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
+import { ProjectTreePane } from '@vyzorix/designer/src/home/project_tree_pane.js';
+import { buildDirTree } from '@vyzorix/designer/src/home/project_tree.js';
+import type { GitFileStatus } from '@vyzorix/designer/src/github/git_status.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
 
 afterEach(cleanup);
 

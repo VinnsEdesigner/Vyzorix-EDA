@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZOOM_TOOL::selectRegion` (`common/tool/zoom_tool.cpp:110-165`), the
@@ -14,17 +14,17 @@ import {
   SELECTION_AREA_FILL,
   SELECTION_AREA_STROKE,
   zoomAreaTarget,
-} from '@ziroeda/common/tool/zoom_tool.js';
+} from '@vyzorix/common/tool/zoom_tool.js';
 import {
   clampViewScale,
   clampZoomFactor,
   ZOOM_LIMITS,
-} from '@ziroeda/common/settings/zoom_settings.js';
+} from '@vyzorix/common/settings/zoom_settings.js';
 import {
   scaleForZoomFactor,
   zoomFactorForScale,
-} from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { SCH_IU_PER_MM } from '@ziroeda/common';
+} from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { SCH_IU_PER_MM } from '@vyzorix/common';
 
 /** A 800x600 device-pixel canvas at scale 1, so the viewport is 800x600 world. */
 const VIEW = { scale: 1, width: 800, height: 600 };

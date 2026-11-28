@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_connection.h` / `sch_connection.cpp`: `CONNECTION_TYPE` and
@@ -36,18 +36,18 @@
  * `#if defined(DEBUG)` rows of `AppendInfoToMsgPanel` are not here.
  */
 
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BUS_ALIAS } from './bus_alias.js';
 import { SCH_ITEM } from './sch_item.js';
 import type { SCH_PIN } from './sch_pin.js';
 import { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export enum CONNECTION_TYPE {
   NONE, ///< No connection to this item

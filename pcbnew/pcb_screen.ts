@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/pcb_screen.h` + `pcbnew/pcb_screen.cpp`: `PCB_SCREEN`, the
  * board editor's BASE_SCREEN with its active and via layers.
  */
 
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { B_Cu, F_Cu, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { B_Cu, F_Cu, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 
 export class PCB_SCREEN extends BASE_SCREEN {
   m_Active_Layer: PCB_LAYER_ID;

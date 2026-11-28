@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GAL_DISPLAY_OPTIONS_IMPL` (include/gal_display_options_common.h,
@@ -14,7 +14,7 @@ import {
   GRID_SNAPPING,
   GRID_STYLE,
 } from './gal/gal_display_options.js';
-import type { PlatformWindow } from '@ziroeda/kiplatform/ui.js';
+import type { PlatformWindow } from '@vyzorix/kiplatform/ui.js';
 import type { WINDOW_SETTINGS } from './settings/app_settings.js';
 
 /** `UTIL::CFG_MAP` (include/config_map.h): enum value <-> stored integer. */

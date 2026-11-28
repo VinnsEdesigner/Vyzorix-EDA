@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, expect, it } from 'vitest';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { type Color4d, COLOR4D_BLACK, COLOR4D_WHITE } from '@ziroeda/common/gal/color4d.js';
-import { formatG } from '@ziroeda/common/plotters/fmt.js';
-import { plotterRenderSettings } from '@ziroeda/common/render_settings.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { type Color4d, COLOR4D_BLACK, COLOR4D_WHITE } from '@vyzorix/common/gal/color4d.js';
+import { formatG } from '@vyzorix/common/plotters/fmt.js';
+import { plotterRenderSettings } from '@vyzorix/common/render_settings.js';
 import {
   DO_NOT_SET_LINE_WIDTH,
   FILL_T,
@@ -16,7 +16,7 @@ import {
   type PLOTTER_TEXT_ATTRIBUTES,
   plotterPageInfo,
   USE_DEFAULT_LINE_WIDTH,
-} from '@ziroeda/common/plotters/plotter.js';
+} from '@vyzorix/common/plotters/plotter.js';
 import {
   encodeStringForPlotter,
   getFillId,
@@ -25,7 +25,7 @@ import {
   PS_PLOTTER,
   type PsImage,
   psCreationDate,
-} from '@ziroeda/common/plotters/PS_plotter.js';
+} from '@vyzorix/common/plotters/PS_plotter.js';
 
 /** A4 portrait and landscape in mils, as PAGE_INFO stores them for each orientation. */
 const A4_PORTRAIT_MILS = { x: 8268, y: 11693 };
@@ -63,7 +63,7 @@ function makePlotter(aOptions: PlotterOptions = {}): PS_PLOTTER {
   );
 
   plotter.OpenFile('/plots/board.ps');
-  plotter.SetCreator('ZiroEDA (6.0)');
+  plotter.SetCreator('Vyzorix EDA (6.0)');
   plotter.SetTitle('board');
   plotter.SetPageSettings(
     plotterPageInfo({
@@ -216,7 +216,7 @@ describe('StartPlot', () => {
     // the file non-conforming for every downstream tool that reads it.
     expect(plotter.text()).toBe(
       '%!PS-Adobe-3.0\n' +
-        '%%Creator: ZiroEDA (6.0)\n' +
+        '%%Creator: Vyzorix EDA (6.0)\n' +
         '%%CreationDate: Wed Aug  5 09:03:07 2026\n' +
         '%%Title: (board)\n' +
         '%%Pages: 1\n' +

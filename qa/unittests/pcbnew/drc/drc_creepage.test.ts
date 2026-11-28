@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * KiCad's creepage DRC tests: `qa/tests/pcbnew/drc/test_drc_creepage*.cpp`,
  * each on its own board from the reference tree's `qa/data/pcbnew`. The
@@ -7,31 +7,31 @@
  * `kicad-cli pcb drc` on the same boards (issue 636, stage 4d).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { add, EuclideanNorm, equal, sub, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { add, EuclideanNorm, equal, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
 import {
   CREEP_SHAPE_TYPE,
   CREEPAGE_GRAPH,
   SegmentIntersectsBoard,
-} from '@ziroeda/pcbnew/drc/drc_creepage_utils.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+} from '@vyzorix/pcbnew/drc/drc_creepage_utils.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 import { HAVE_TEST_DATA, LoadBoard } from './drc_test_utils.js';
 
 const suite = HAVE_TEST_DATA ? describe : describe.skip;
@@ -767,8 +767,8 @@ describe('DRC creepage stadium caps (test_drc_creepage_issue24524.cpp)', () => {
 
 // test_drc_creepage_issue21482.cpp: the performance board (57 violations across two
 // rules). KiCad's suite asserts < 20 s on a thread pool; ours is single-threaded and
-// takes ~6 min, so it only runs when asked for: ZIRO_SLOW_DRC=1.
-const slow = HAVE_TEST_DATA && process.env.ZIRO_SLOW_DRC ? describe : describe.skip;
+// takes ~6 min, so it only runs when asked for: VYZORIX_SLOW_DRC=1.
+const slow = HAVE_TEST_DATA && process.env.VYZORIX_SLOW_DRC ? describe : describe.skip;
 
 slow('DRC creepage performance board (test_drc_creepage_issue21482.cpp)', () => {
   beforeAll(async () => {

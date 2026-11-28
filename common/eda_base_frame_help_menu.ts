@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EDA_BASE_FRAME::AddStandardHelpMenu (common/eda_base_frame.cpp), ported.
@@ -29,7 +29,7 @@
  * seven entries, because there is only one place they are written.
  *
  * Ours were written eight separate times and had drifted into eight different
- * menus: "About ZiroEDA" here, "About Ziro Design" there, "About Image
+ * menus: "About Vyzorix EDA" here, "About Vyzorix Design" there, "About Image
  * Converter" in the image converter, and only the project manager carrying
  * documentation, hotkeys or a bug link at all.
  *
@@ -41,7 +41,7 @@
  * back the chat bubble once it has been closed (see `setSupportChatOpener`).
  */
 import { PRODUCT } from './eda_base_frame_about_titles.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 import { ACTIONS } from './tool/actions.js';
 import {
   REPORT_BUG_URL,
@@ -50,8 +50,8 @@ import {
   URL_GETTING_STARTED,
 } from './tool/common_control.js';
 import type { TOOL_ACTION } from './tool/tool_action.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export { REPORT_BUG_URL };
 

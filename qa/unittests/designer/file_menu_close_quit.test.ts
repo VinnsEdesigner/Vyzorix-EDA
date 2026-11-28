@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The last rows of every File menu, against `ACTION_MENU`.
@@ -40,17 +40,17 @@ import {
   addQuitOrClose,
   UPSTREAM_CLOSE_KEY,
   UPSTREAM_QUIT_KEY,
-} from '@ziroeda/common/tool/action_menu.js';
+} from '@vyzorix/common/tool/action_menu.js';
 import {
   BROWSER_REBINDS,
   browserSafeKey,
   isBrowserReserved,
-} from '@ziroeda/common/browser_reserved.js';
-import { buildViewer3DMenus } from '@ziroeda/3d-viewer/3d_menubar.js';
-import { buildMenus as buildSchMenus } from '@ziroeda/eeschema/menubar.js';
-import { buildHotkeySections } from '@ziroeda/designer/src/ui/hotkeys_inventory.js';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/browser_reserved.js';
+import { buildViewer3DMenus } from '@vyzorix/3d-viewer/3d_menubar.js';
+import { buildMenus as buildSchMenus } from '@vyzorix/eeschema/menubar.js';
+import { buildHotkeySections } from '@vyzorix/designer/src/ui/hotkeys_inventory.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));

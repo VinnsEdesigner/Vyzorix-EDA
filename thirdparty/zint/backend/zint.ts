@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from Zint (BSD-3-Clause) and KiCad. See NOTICE.md.
 /**
  * `ZBarcode_Encode`, for the five symbologies `PCB_BARCODE` offers.

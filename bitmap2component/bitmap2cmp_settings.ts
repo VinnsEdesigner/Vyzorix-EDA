@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `bitmap2component/bitmap2cmp_settings.h` + `.cpp`: `BITMAP2CMP_SETTINGS`,
@@ -15,7 +15,7 @@
  * n/a. The schema migration 0 → 1 is ported (`migrateLastModLayer`) for the
  * same file KiCad would migrate, a version-0 `bitmap2component.json`.
  */
-import { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
+import { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
 
 /** "Update the schema version whenever a migration is required" [data] */
 export const bitmap2cmpSchemaVersion = 1;

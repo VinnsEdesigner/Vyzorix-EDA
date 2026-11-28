@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_GRID_HELPER` — where the cursor lands when it is over copper.
@@ -20,8 +20,8 @@ import {
   gridArcFromPoints,
   PCB_GRID_HELPER,
   type PcbGridState,
-} from '@ziroeda/pcbnew/tools/pcb_grid_helper.js';
-import { computeNearest, GRID_HELPER } from '@ziroeda/common/tool/grid_helper.js';
+} from '@vyzorix/pcbnew/tools/pcb_grid_helper.js';
+import { computeNearest, GRID_HELPER } from '@vyzorix/common/tool/grid_helper.js';
 
 const MM = 1e6;
 

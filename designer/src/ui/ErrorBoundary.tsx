@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { Component, type ErrorInfo, type JSX, type ReactNode } from 'react';
 import { downloadRecoveryZip, getRecoverySnapshot } from '../home/recovery.js';
-import { SENTRY } from '@ziroeda/common/app_monitor.js';
-import { HandleException } from '@ziroeda/common/pgm_base.js';
+import { SENTRY } from '@vyzorix/common/app_monitor.js';
+import { HandleException } from '@vyzorix/common/pgm_base.js';
 import './errorBoundary.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface Props {
   children: ReactNode;
@@ -41,7 +41,7 @@ export class ErrorBoundary extends Component<Props, State> {
   override componentDidCatch(error: Error, info: ErrorInfo): void {
     // Always in the console for anyone with devtools open, whether or not the
     // user has allowed reports to leave the machine.
-    console.error('[ziro] unhandled error', error, info.componentStack);
+    console.error('[vyzorix] unhandled error', error, info.componentStack);
     // The component stack is not attached: it can embed props, and so project
     // data. The exception's own stack is what identifies the bug anyway.
     HandleException(error, true);
@@ -60,7 +60,7 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div className="ze-crash">
         <div className="ze-crash-card">
-          <h1 className="ze-crash-title">{_('ZiroEDA hit an unexpected error')}</h1>
+          <h1 className="ze-crash-title">{_('Vyzorix EDA hit an unexpected error')}</h1>
 
           {snap ? (
             <>

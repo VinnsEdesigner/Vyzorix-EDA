@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The oriented bounding hull a pour keeps clear of around copper lettering —
@@ -21,10 +21,10 @@
  * The same call runs here, on the live PCB_TEXT the parser builds.
  */
 import { describe, it, expect } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 const TOL = MM(0.0005);

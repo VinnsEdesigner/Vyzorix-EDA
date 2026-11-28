@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * What a factory is sent - Gerbers and Excellon drill files - for seven real boards
  * (qa/data/pcbnew/resave), against kicad-cli 10.0.6 with its defaults
@@ -11,15 +11,15 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import type { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { EXCELLON_WRITER } from '@ziroeda/pcbnew/exporters/gendrill_excellon_writer.js';
-import { ZEROS_FMT } from '@ziroeda/pcbnew/exporters/gendrill_writer_base.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@ziroeda/pcbnew/pcb_plot_params.js';
-import { PCB_PLOTTER } from '@ziroeda/pcbnew/pcb_plotter.js';
-import { GetGerberProtelExtension } from '@ziroeda/pcbnew/pcbplot.js';
-import { PlotBoardLayers, StartPlotBoard } from '@ziroeda/pcbnew/plot_board_layers.js';
+import type { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { EXCELLON_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_excellon_writer.js';
+import { ZEROS_FMT } from '@vyzorix/pcbnew/exporters/gendrill_writer_base.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@vyzorix/pcbnew/pcb_plot_params.js';
+import { PCB_PLOTTER } from '@vyzorix/pcbnew/pcb_plotter.js';
+import { GetGerberProtelExtension } from '@vyzorix/pcbnew/pcbplot.js';
+import { PlotBoardLayers, StartPlotBoard } from '@vyzorix/pcbnew/plot_board_layers.js';
 
 const ORACLE = new URL('../../data/pcbnew/fab_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../data/pcbnew/resave/', import.meta.url).pathname;

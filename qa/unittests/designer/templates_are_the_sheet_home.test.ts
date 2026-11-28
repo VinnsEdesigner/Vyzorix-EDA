@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A drawing sheet lives outside any project, as it does in KiCad.
@@ -31,7 +31,7 @@
  * nothing can be saved into at all.
  */
 import { describe, expect, it } from 'vitest';
-import { chooserPlacesFor } from '@ziroeda/designer/src/fs/chooser_places.js';
+import { chooserPlacesFor } from '@vyzorix/designer/src/fs/chooser_places.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

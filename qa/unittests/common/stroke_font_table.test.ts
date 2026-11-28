@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The newstroke table the bundle carries: U+0020..U+2FFF of KiCad's, every block before CJK, each
@@ -7,9 +7,9 @@
  * STROKE_FONT::GetTextAsGlyphs does past the end of upstream's.
  */
 import { describe, expect, it } from 'vitest';
-import { STROKE_FONT, layoutText, measureText } from '@ziroeda/common/font/stroke_font.js';
-import { NEWSTROKE_GLYPHS } from '@ziroeda/common/newstroke_font.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { STROKE_FONT, layoutText, measureText } from '@vyzorix/common/font/stroke_font.js';
+import { NEWSTROKE_GLYPHS } from '@vyzorix/common/newstroke_font.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 
 const font = STROKE_FONT.LoadFont('')!;
 const index = (aChar: string) => aChar.codePointAt(0)! - 0x20;

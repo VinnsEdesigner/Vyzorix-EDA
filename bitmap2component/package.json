@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/bitmap2component",
+  "name": "@vyzorix/bitmap2component",
   "version": "0.0.0",
   "description": "Image Converter mirroring KiCad's bitmap2component/: BITMAPCONV_INFO (trace and write symbol, footprint, PostScript, drawing sheet), IMAGE_SIZE, BITMAP2CMP_PANEL, BITMAP2CMP_FRAME, BITMAP2CMP_CONTROL, BITMAP2CMP_SETTINGS.",
   "license": "GPL-3.0-or-later",
@@ -10,11 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ziroeda/common": "workspace:*",
-    "@ziroeda/include": "workspace:*",
-    "@ziroeda/kimath": "workspace:*",
-    "@ziroeda/potrace": "workspace:*",
-    "@ziroeda/wx": "workspace:*",
+    "@vyzorix/common": "workspace:*",
+    "@vyzorix/include": "workspace:*",
+    "@vyzorix/kimath": "workspace:*",
+    "@vyzorix/potrace": "workspace:*",
+    "@vyzorix/wx": "workspace:*",
     "react": "^18.3.1"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_PROPERTIES_PANEL's rows — `pcbnew/widgets/pcb_properties_panel.cpp`.
@@ -15,54 +15,54 @@
  * exactly where "right in one, wrong in the other" hides.
  */
 import { describe, expect, it } from 'vitest';
-import { head, isList, parse, serialize } from '@ziroeda/sexpr/index.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { pcbIUScale, pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PAD_DRILL_POST_MACHINING_MODE } from '@ziroeda/pcbnew/padstack.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { PCB_DIMENSION_BASE } from '@ziroeda/pcbnew/pcb_dimension.js';
-import type { PCB_GROUP } from '@ziroeda/pcbnew/pcb_group.js';
-import type { PCB_REFERENCE_IMAGE } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import type { PCB_TABLE } from '@ziroeda/pcbnew/pcb_table.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import type { PCB_TEXTBOX } from '@ziroeda/pcbnew/pcb_textbox.js';
-import type { PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ZONE_CONNECTION } from '@ziroeda/pcbnew/zones.js';
+import { head, isList, parse, serialize } from '@vyzorix/sexpr/index.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { pcbIUScale, pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PAD_DRILL_POST_MACHINING_MODE } from '@vyzorix/pcbnew/padstack.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { PCB_DIMENSION_BASE } from '@vyzorix/pcbnew/pcb_dimension.js';
+import type { PCB_GROUP } from '@vyzorix/pcbnew/pcb_group.js';
+import type { PCB_REFERENCE_IMAGE } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import type { PCB_TABLE } from '@vyzorix/pcbnew/pcb_table.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import type { PCB_TEXTBOX } from '@vyzorix/pcbnew/pcb_textbox.js';
+import type { PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ZONE_CONNECTION } from '@vyzorix/pcbnew/zones.js';
 import {
   CAPPING_MODE,
   COVERING_MODE,
   FILLING_MODE,
   PLUGGING_MODE,
   TENTING_MODE,
-} from '@ziroeda/pcbnew/pcb_track_types.js';
-import { DIM_UNITS_MODE } from '@ziroeda/pcbnew/pcb_dimension.js';
-import type { PCB_DIM_ALIGNED } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { PAD_SHAPE, UNCONNECTED_LAYER_MODE } from '@ziroeda/pcbnew/padstack.js';
+} from '@vyzorix/pcbnew/pcb_track_types.js';
+import { DIM_UNITS_MODE } from '@vyzorix/pcbnew/pcb_dimension.js';
+import type { PCB_DIM_ALIGNED } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { PAD_SHAPE, UNCONNECTED_LAYER_MODE } from '@vyzorix/pcbnew/padstack.js';
 import {
   FP_BOARD_ONLY,
   FP_DNP,
   FP_EXCLUDE_FROM_BOM,
   FP_EXCLUDE_FROM_POS_FILES,
-} from '@ziroeda/pcbnew/footprint.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/pcbnew/footprint.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   GR_TEXT_H_ALIGN_T as H,
   GR_TEXT_V_ALIGN_T as V,
-} from '@ziroeda/common/font/text_attributes.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   PCB_PROPERTIES_PANEL,
   type PCB_GRID_ROW,
-} from '@ziroeda/pcbnew/widgets/pcb_properties_panel.js';
+} from '@vyzorix/pcbnew/widgets/pcb_properties_panel.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 /**

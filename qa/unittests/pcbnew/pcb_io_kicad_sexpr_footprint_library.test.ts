@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_IO_KICAD_SEXPR as a footprint library plugin (pcb_io_kicad_sexpr.cpp:85-276, 3221-3620): a
@@ -7,16 +7,16 @@
  * created and deleted - on a mounted filesystem, as the library adapter will ask it.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { MEMORY_FILESYSTEM, wxDirExists, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { MEMORY_FILESYSTEM, wxDirExists, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import {
   PCB_IO_KICAD_SEXPR,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const LIB = '/L/My.pretty';
 const dec = new TextDecoder();

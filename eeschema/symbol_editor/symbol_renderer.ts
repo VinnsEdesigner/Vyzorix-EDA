@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Canvas2D renderer for the Symbol Editor scene.
@@ -20,21 +20,21 @@
 import { electricalPinTypeGetText, pinShapeGetText } from '../pin_type.js';
 import { altIconBox } from '../pin_layout_cache.js';
 import { drawAltPinModesIcon } from '../sch_painter.js';
-import type { Vec2 } from '@ziroeda/kimath';
-import { zoomFitView } from '@ziroeda/common/view/wx_view_controls.js';
-import { iuToMM, mmToIU } from '@ziroeda/common';
+import type { Vec2 } from '@vyzorix/kimath';
+import { zoomFitView } from '@vyzorix/common/view/wx_view_controls.js';
+import { iuToMM, mmToIU } from '@vyzorix/common';
 import type { LibGraphic, LibPin, LibSymbol, LibSymbolUnit, SchField } from '../types.js';
-import { layoutText, measureText } from '@ziroeda/common/font/stroke_font.js';
-import { textWidth } from '@ziroeda/common/font/font_provider.js';
-import { getOutlineFont } from '@ziroeda/common/font/outline_fonts.js';
-import { drawOutlineText } from '@ziroeda/common/font/draw_outline_text.js';
-import { ITALIC_TILT } from '@ziroeda/common/font/font_metrics.js';
+import { layoutText, measureText } from '@vyzorix/common/font/stroke_font.js';
+import { textWidth } from '@vyzorix/common/font/font_provider.js';
+import { getOutlineFont } from '@vyzorix/common/font/outline_fonts.js';
+import { drawOutlineText } from '@vyzorix/common/font/draw_outline_text.js';
+import { ITALIC_TILT } from '@vyzorix/common/font/font_metrics.js';
 import type { Theme } from '../sch_render_settings.js';
 import {
   drawGrid,
   viewFromOffsets,
   type GridStyle,
-} from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
+} from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
 
 export interface Viewport {
   scale: number;

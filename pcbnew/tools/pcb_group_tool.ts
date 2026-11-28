@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_GROUP_TOOL` (`pcbnew/tools/pcb_group_tool.cpp`, `pcb_group_tool.h`):
@@ -8,25 +8,25 @@
  * Remove from Group, Enter / Leave Group and the Grouping submenu are the
  * base class's (`common/tool/group_tool.ts`).
  */
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { GROUP_TOOL } from '@ziroeda/common/tool/group_tool.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { GROUP_TOOL } from '@vyzorix/common/tool/group_tool.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PCB_GROUP } from '../pcb_group.js';
 import { type PCB_PICKER_TOOL, popupFocus } from './pcb_picker_tool.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class PCB_GROUP_TOOL extends GROUP_TOOL {
   private selTool(): PCB_SELECTION_TOOL {

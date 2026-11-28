@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // Preferences > Common > "User Interface", built with wxWidgets on this machine
 // with this GTK theme, so the group's METRICS can be read off the widgets

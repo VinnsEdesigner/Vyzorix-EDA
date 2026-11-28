@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PL_EDITOR_FRAME::Files_io` and `OnFileHistory` (pagelayout_editor/files.cpp),
@@ -20,19 +20,19 @@
  *   OnFileHistory (:55-86) `File '%s' loaded`.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   DS_APPEND_DIALOG_TITLE,
   DS_OPEN_DIALOG_TITLE,
   DS_SAVE_AS_DIALOG_TITLE,
   DS_SAVE_CHANGES_QUESTION,
-} from '@ziroeda/pagelayout_editor/files.js';
-import { PL_ACTIONS } from '@ziroeda/pagelayout_editor/tools/pl_actions.js';
+} from '@vyzorix/pagelayout_editor/files.js';
+import { PL_ACTIONS } from '@vyzorix/pagelayout_editor/tools/pl_actions.js';
 import { type Harness, makeHarness, settle } from './pl_editor_fixture.js';
-import { PlDataModel, SetPlDataModel } from '@ziroeda/pagelayout_editor/pl_data_model.js';
+import { PlDataModel, SetPlDataModel } from '@vyzorix/pagelayout_editor/pl_data_model.js';
 
 let model: DS_DATA_MODEL;
 

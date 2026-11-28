@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board's view of KiCad's built-in colour themes, plus pcbnew's layer
  * stacking order.
  *
  * The colours themselves are NOT defined here. They live once, for every
- * editor, in `@ziroeda/common/settings/builtin_color_themes.ts` — a
+ * editor, in `@vyzorix/common/settings/builtin_color_themes.ts` — a
  * mechanical port of `common/settings/builtin_color_themes.h`, which is
  * likewise the single place KiCad defines them. This module names the layers
  * pcbnew's painter reads (`PCB_LAYER_ID` / `GAL_LAYER_ID`), applies the
@@ -30,8 +30,8 @@ import {
   LEGACY_COLORS,
   parseColor4d,
   toCssColor,
-} from '@ziroeda/common';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `SETTINGS_MANAGER::GetColorSettings( aFilename )`'s installed-theme half —

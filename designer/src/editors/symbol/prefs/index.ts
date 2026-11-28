@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor's Preferences pages, handed to the dialog by id.
@@ -26,8 +26,8 @@ import {
   resetSymbolEditorToolbars,
 } from './resets.js';
 import type { PrefsPanelFactory, PrefsPanelModule } from '../../../dialogs/prefs/types.js';
-import { FRAME_T, type PrefsPageId } from '@ziroeda/common/frame_type.js';
-import { CreateKiWindow, type EESCHEMA_PAGES } from '@ziroeda/eeschema/eeschema.js';
+import { FRAME_T, type PrefsPageId } from '@vyzorix/common/frame_type.js';
+import { CreateKiWindow, type EESCHEMA_PAGES } from '@vyzorix/eeschema/eeschema.js';
 
 /** The pages, by the class eeschema's `CreateKiWindow` constructs for each. */
 const PAGES: EESCHEMA_PAGES<PrefsPanelModule> = {

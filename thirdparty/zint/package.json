@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/zint",
+  "name": "@vyzorix/zint",
   "version": "0.0.0",
   "description": "The Zint barcode backend ported from KiCad's thirdparty/zint: the five symbologies PCB_BARCODE offers (Code 39, Code 128, Data Matrix, QR, Micro QR) and ZBarcode_Encode.",
   "license": "BSD-3-Clause",

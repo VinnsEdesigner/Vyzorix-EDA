@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The differential-pair *placer*: the session that turns a cursor position into
@@ -118,25 +118,25 @@ import {
   pushoutForce,
   type DpPlacerHost,
   type DpPlacerSizes,
-} from '@ziroeda/pcbnew/router/pns_diff_pair_placer.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PNS_HULL_MARGIN, PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import { itemHull } from '@ziroeda/pcbnew/router/pns_utils.js';
-import { segmentCount } from '@ziroeda/pcbnew/router/pns_line.js';
+} from '@vyzorix/pcbnew/router/pns_diff_pair_placer.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PNS_HULL_MARGIN, PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import { itemHull } from '@vyzorix/pcbnew/router/pns_utils.js';
+import { segmentCount } from '@vyzorix/pcbnew/router/pns_line.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   PnsMode,
   type RoutingSettings,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { Direction45 } from '@ziroeda/kimath/src/geometry/direction45.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsRuleResolver } from '@ziroeda/pcbnew/router/pns_node.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { Direction45 } from '@vyzorix/kimath/src/geometry/direction45.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsRuleResolver } from '@vyzorix/pcbnew/router/pns_node.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

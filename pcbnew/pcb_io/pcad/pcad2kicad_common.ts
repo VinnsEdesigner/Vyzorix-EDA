@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad2kicad_common.cpp` / `.h`: the unit, text and node
@@ -9,15 +9,15 @@
  * beside the word; an `int*` out-parameter is the return value.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { ToCDouble, ToLong } from '@ziroeda/libc/stdlib.js';
-import { wxCmpNoCase } from '@ziroeda/wx/wxstring.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { ANGLE_0, EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND, toInt } from '@ziroeda/kimath/src/math/util.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { ToCDouble, ToLong } from '@vyzorix/libc/stdlib.js';
+import { wxCmpNoCase } from '@vyzorix/wx/wxstring.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { ANGLE_0, EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND, toInt } from '@vyzorix/kimath/src/math/util.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 
 /** An EDA_TEXT, or a host of it (PCB_TEXT and PCB_FIELD merge it in). */
 export type EDA_TEXT_LIKE = Pick<EDA_TEXT, 'SetVertJustify' | 'SetHorizJustify' | 'SetTextSize'>;

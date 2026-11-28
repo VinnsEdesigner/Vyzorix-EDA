@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/kiway.cpp` `ExpressMail` / `ProcessEvent`, `common/kiway_player.cpp`
  * `kiway_express`: mail reaches the live player of its destination through
@@ -7,12 +7,12 @@
  * answer back in the sender's payload.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 
 class TEST_PLAYER extends KIWAY_PLAYER {
   readonly received: [FRAME_T, MAIL_T, string, unknown][] = [];

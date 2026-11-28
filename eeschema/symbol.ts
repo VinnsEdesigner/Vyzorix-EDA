@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/symbol.h` / `eeschema/symbol.cpp`: `SYMBOL`, the base class of `LIB_SYMBOL`
  * and `SCH_SYMBOL`, and the symbol orientation enums.
  */
 
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { TRANSFORM } from '@ziroeda/kimath/src/transform.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { TRANSFORM } from '@vyzorix/kimath/src/transform.js';
 import type { SCH_FIELD } from './sch_field.js';
 import { SCH_ITEM } from './sch_item.js';
 import type { SCH_PIN } from './sch_pin.js';

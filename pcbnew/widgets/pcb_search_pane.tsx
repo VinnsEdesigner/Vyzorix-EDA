@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_SEARCH_PANE` (`pcbnew/widgets/pcb_search_pane.cpp`): a `SEARCH_PANE`
@@ -21,8 +21,8 @@
  */
 
 import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
-import { SearchPane, searchPaneConfig } from '@ziroeda/common/widgets/search_pane.js';
-import type { SearchPaneMenuState } from '@ziroeda/common/widgets/search_pane_types.js';
+import { SearchPane, searchPaneConfig } from '@vyzorix/common/widgets/search_pane.js';
+import type { SearchPaneMenuState } from '@vyzorix/common/widgets/search_pane_types.js';
 import { type BOARD, BOARD_LISTENER } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import {

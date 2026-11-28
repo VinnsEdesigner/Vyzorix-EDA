@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_CREATE_ARRAY` (pcbnew/dialogs/dialog_create_array.cpp): the session's remembered
@@ -7,29 +7,29 @@
  * setControlEnablement, and the window on DIALOG_CREATE_ARRAY_BASE.
  */
 import { type JSX, useState } from 'react';
-import { ARRAY_AXIS } from '@ziroeda/common/array_axis.js';
+import { ARRAY_AXIS } from '@vyzorix/common/array_axis.js';
 import {
   type ARRAY_OPTIONS,
   ARRAY_CIRCULAR_OPTIONS,
   ARRAY_GRID_OPTIONS,
-} from '@ziroeda/common/array_options.js';
-import { IsOK } from '@ziroeda/common/confirm.js';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
+} from '@vyzorix/common/array_options.js';
+import { IsOK } from '@vyzorix/common/confirm.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
 import {
   DoubleValueFromString,
   pcbIUScale,
   stringFromValue,
   unitLabel,
-} from '@ziroeda/common/eda_units.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/eda_units.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { pcbUnitText, pcbUnitValue } from '../pcb_unit_binder.js';
 import { DIALOG_CREATE_ARRAY_BASE, type ENTRY } from './dialog_create_array_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const NUMBERING_TYPE = ARRAY_AXIS.NUMBERING_TYPE;
 

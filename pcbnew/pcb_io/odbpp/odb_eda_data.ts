@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/odbpp/odb_eda_data.{h,cpp}`: the step's `eda/data` file - nets with their subnets
@@ -9,15 +9,15 @@
  * Packages are told apart by `hash_fp_item` (hash_eda.ts's canonical string): the map keyed by it
  * is only looked up, and packages are written in the order they were added.
  */
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import type { POLYGON } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import type { POLYGON } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import { HASH_FLAGS, hash_fp_item } from '../../hash_eda.js';
 import type { NETINFO_ITEM } from '../../netinfo.js';

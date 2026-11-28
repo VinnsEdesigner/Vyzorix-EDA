@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Update Symbols from Library must compare against the LIBRARY.
@@ -24,8 +24,8 @@
  * up: a parameter nothing supplied honestly. This file pins that seam.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { repairSourceLibs } from '@ziroeda/eeschema/browser/repair_source.js';
-import type { LibSymbol } from '@ziroeda/eeschema';
+import { repairSourceLibs } from '@vyzorix/eeschema/browser/repair_source.js';
+import type { LibSymbol } from '@vyzorix/eeschema';
 
 /** A derived symbol as the old writer cached it: `extends`, and no geometry. */
 const broken = (): LibSymbol =>

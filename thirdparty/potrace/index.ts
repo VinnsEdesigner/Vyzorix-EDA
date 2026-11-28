@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2001-2017 Peter Selinger. Ported by ZiroEDA and contributors.
+// Copyright (C) 2001-2017 Peter Selinger. Ported by Vyzorix EDA and contributors.
 /**
  * KiCad's `thirdparty/potrace`: potracelib 1.15, the tracer
  * `bitmap2component` links. The library half only (`src/curve`,

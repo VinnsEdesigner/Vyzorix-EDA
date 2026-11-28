@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbnew_printout.cpp` + `.h`: PCBNEW_PRINTOUT_SETTINGS, PCBNEW_PRINTOUT
@@ -7,28 +7,28 @@
  * GAL_PRINT) and PCB_PRINT_PAINTER (the drill marks).
  */
 
-import { BOARD_PRINTOUT, BOARD_PRINTOUT_SETTINGS } from '@ziroeda/common/board_printout.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { COLOR4D_BLACK, COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import type { PAINTER } from '@ziroeda/common/gal/painter.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL_LAYER_ID, PCB_LAYER_ID, PCBNEW_LAYER_ID_START } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { BOARD_PRINTOUT, BOARD_PRINTOUT_SETTINGS } from '@vyzorix/common/board_printout.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { COLOR4D_BLACK, COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import type { PAINTER } from '@vyzorix/common/gal/painter.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID, PCBNEW_LAYER_ID_START } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from './board.js';
 import type { PAD } from './pad.js';
 import { PAD_DRILL_SHAPE } from './padstack.js';
 import { PCB_PAINTER } from './pcb_painter.js';
 import { DRILL_MARKS } from './pcb_plot_params.js';
 import type { PCB_VIA } from './pcb_track.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export enum PAGINATION_T {
   LAYER_PER_PAGE,

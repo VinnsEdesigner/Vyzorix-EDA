@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `REMOTE_SYMBOL_DOWNLOAD_MANAGER` (eeschema/remote_symbol_download_manager.{h,cpp},
@@ -26,15 +26,15 @@
  *   owns the User-Agent header. `SetConnectTimeout( 10 )` becomes a 10 s
  *   timeout on the whole request.
  */
-import { hash256_hex_string } from '@ziroeda/picosha2';
-import type { REMOTE_PROVIDER_METADATA } from '@ziroeda/common/remote_provider_metadata.js';
-import type { REMOTE_PROVIDER_PART_ASSET } from '@ziroeda/common/remote_provider_models.js';
+import { hash256_hex_string } from '@vyzorix/picosha2';
+import type { REMOTE_PROVIDER_METADATA } from '@vyzorix/common/remote_provider_metadata.js';
+import type { REMOTE_PROVIDER_PART_ASSET } from '@vyzorix/common/remote_provider_models.js';
 import {
   NormalizedUrlOrigin,
   ValidateRemoteUrlSecurity,
-} from '@ziroeda/common/remote_provider_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/remote_provider_utils.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class REMOTE_SYMBOL_FETCH_RESPONSE {
   status_code = 0;

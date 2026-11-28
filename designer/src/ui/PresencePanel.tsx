@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Who else is in this project right now, and — for the session's owner —
  * a way to move someone between Editor and Viewer. No upstream KiCad
@@ -11,11 +11,11 @@
  * eeschema/project_sync_transport.ts for `PeerRole` itself: `owner`
  * is never assigned here, only decided by the transport on connect.
  */
-import { Combo } from '@ziroeda/wx/controls.js';
+import { Combo } from '@vyzorix/wx/controls.js';
 import { useEffect, useRef, type JSX } from 'react';
-import type { PeerRole, PresenceInfo } from '@ziroeda/eeschema/browser/project_sync_transport.js';
+import type { PeerRole, PresenceInfo } from '@vyzorix/eeschema/browser/project_sync_transport.js';
 import { peerColor } from '../sync/peerColor.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const ROLE_LABEL: Record<PeerRole, string> = {
   owner: 'Owner',

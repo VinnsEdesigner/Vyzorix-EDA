@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Save Changes?" — the shared unsaved-work prompt. Counterpart:
@@ -19,7 +19,7 @@
  * `handleUnsavedChanges` — so that "cancel aborts the close, discard does not"
  * stays one rule rather than one per dialog.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import type { JSX } from 'react';
 import { useEffect, useRef } from 'react';
 import {

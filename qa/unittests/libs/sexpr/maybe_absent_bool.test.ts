@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `parseMaybeAbsentBool`, the helper both KiCad s-expression parsers keep a copy
@@ -15,9 +15,9 @@
  * items and a child `SList`.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { ExpectingError, maybeAbsentBool, maybeAbsentBoolOf } from '@ziroeda/sexpr/query.js';
-import { childNamed } from '@ziroeda/sexpr/query.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { ExpectingError, maybeAbsentBool, maybeAbsentBoolOf } from '@vyzorix/sexpr/query.js';
+import { childNamed } from '@vyzorix/sexpr/query.js';
 
 const node = (src: string) => parse(src);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Global error and unhandled-rejection handlers, routed into `captureError`.
  *
@@ -26,7 +26,7 @@
  * health.
  */
 
-import { HandleException } from '@ziroeda/common/pgm_base.js';
+import { HandleException } from '@vyzorix/common/pgm_base.js';
 
 interface EventTargetLike {
   addEventListener(type: string, listener: (e: unknown) => void): void;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * COMMON_CONTROL (`common/tool/common_control.cpp`): each action it answers,
  * run the way a menu row runs it - through the frame's TOOL_MANAGER - and what
@@ -7,21 +7,21 @@
  */
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EDA_BASE_FRAME } from '@ziroeda/common/eda_base_frame.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { onShowHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { KIWAY, type KIWAY_PROGRAM } from '@ziroeda/common/kiway.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { EDA_BASE_FRAME } from '@vyzorix/common/eda_base_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { onShowHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { KIWAY, type KIWAY_PROGRAM } from '@vyzorix/common/kiway.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   COMMON_CONTROL,
   REPORT_BUG_URL,
   URL_DOCUMENTATION,
   URL_GET_INVOLVED,
   URL_GETTING_STARTED,
-} from '@ziroeda/common/tool/common_control.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/tool/common_control.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 
 class TEST_FRAME extends EDA_BASE_FRAME {
   constructor() {

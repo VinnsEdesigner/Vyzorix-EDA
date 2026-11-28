@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "F.Cu (PgUp)" — what the TOP_AUX layer selector actually says.
@@ -17,7 +17,7 @@ import {
   layerBoxLabel,
   layerForHotkey,
   PCB_LAYER_HOTKEYS,
-} from '@ziroeda/pcbnew/pcb_layer_box_selector.js';
+} from '@vyzorix/pcbnew/pcb_layer_box_selector.js';
 
 describe('layerBoxLabel', () => {
   it('names the hotkey on the two layers that have one', () => {

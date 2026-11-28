@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `libm.ts` against the libm KiCad actually runs on: glibc 2.39 as Ubuntu
  * 24.04 ships it, on an FMA + AVX2 machine where the ifunc resolver picks the
@@ -16,7 +16,7 @@
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { acos, asin, atan2, cos, fma, sin } from '@ziroeda/libc/libm.js';
+import { acos, asin, atan2, cos, fma, sin } from '@vyzorix/libc/libm.js';
 import { describe, expect, it } from 'vitest';
 
 type Fixture = Record<string, { differ: string[][]; random: string[][]; targeted?: string[][] }>;

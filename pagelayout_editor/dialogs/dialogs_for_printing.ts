@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/dialogs/dialogs_for_printing.cpp`: `PLEDITOR_PRINTOUT`,
@@ -30,18 +30,18 @@
  * prints, as `InvokeDialogPrint` does.
  */
 
-import { LEGACY_COLORS } from '@ziroeda/common/gal/color4d.js';
-import { DS_DATA_ITEM_BITMAP } from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { DS_RENDER_SETTINGS } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
-import { GRForceBlackPen, GRResetPenAndBrush } from '@ziroeda/common/gr_basic.js';
-import { LAYER_DRAWINGSHEET } from '@ziroeda/common/layer_id.js';
-import { wxPrinter } from '@ziroeda/wx/printer.js';
-import { wxPrintout } from '@ziroeda/wx/prntbase.js';
+import { LEGACY_COLORS } from '@vyzorix/common/gal/color4d.js';
+import { DS_DATA_ITEM_BITMAP } from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { DS_RENDER_SETTINGS } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
+import { GRForceBlackPen, GRResetPenAndBrush } from '@vyzorix/common/gr_basic.js';
+import { LAYER_DRAWINGSHEET } from '@vyzorix/common/layer_id.js';
+import { wxPrinter } from '@vyzorix/wx/printer.js';
+import { wxPrintout } from '@vyzorix/wx/prntbase.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PlDataModel } from '../pl_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * What `${#}` and `${##}` resolve to in the Drawing Sheet Editor, on screen and

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/s_expr_loader.cpp` / `.h`: read a P-CAD ASCII file (an
@@ -12,9 +12,9 @@
  * that child, not the node the word sits in. The C++ does exactly that.
  */
 
-import { DSNLEXER, T } from '@ziroeda/common/dsnlexer.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { XNODE, wxXmlNodeType } from '@ziroeda/common/xnode.js';
+import { DSNLEXER, T } from '@vyzorix/common/dsnlexer.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { XNODE, wxXmlNodeType } from '@vyzorix/common/xnode.js';
 
 const ACCEL_ASCII_KEYWORD = 'ACCEL_ASCII';
 

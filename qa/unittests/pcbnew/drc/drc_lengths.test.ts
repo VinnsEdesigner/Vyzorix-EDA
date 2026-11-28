@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `qa/tests/pcbnew/drc/test_drc_lengths.cpp` and `test_drc_skew.cpp`: the
  * matched-length provider over LENGTH_DELAY_CALCULATION. (Their
  * `KI_TEST::FillZones` is a no-op: none of these boards has a zone.)
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { LENGTH_DELAY_CALCULATION } from '@ziroeda/pcbnew/length_delay_calculation/length_delay_calculation.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { LENGTH_DELAY_CALCULATION } from '@vyzorix/pcbnew/length_delay_calculation/length_delay_calculation.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 import { HAVE_TEST_DATA, LoadBoard } from './drc_test_utils.js';
 
 const suite = HAVE_TEST_DATA ? describe : describe.skip;

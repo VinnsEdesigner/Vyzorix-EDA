@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDIT_FRAME::setupUIConditions` (pcb_edit_frame.cpp:995-1367): what each
@@ -7,20 +7,20 @@
  * ACTION_MANAGER asks it.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { ZONE_DISPLAY_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PnsMode } from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { ROUTER_TOOL } from '@ziroeda/pcbnew/router/router_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { ZONE_DISPLAY_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PnsMode } from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { ROUTER_TOOL } from '@vyzorix/pcbnew/router/router_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 
 beforeAll(() => {
   installPgm();

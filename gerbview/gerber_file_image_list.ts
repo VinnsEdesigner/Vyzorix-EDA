@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerber_file_image_list.h` + `.cpp`: `GERBER_FILE_IMAGE_LIST`, the
@@ -18,11 +18,11 @@
  * std::sort produces; a stable sort leaves them in load order, the one
  * deterministic answer inside the range the C++ allows.
  */
-import { GERBER_DRAWLAYERS_COUNT } from '@ziroeda/common/layer_id.js';
+import { GERBER_DRAWLAYERS_COUNT } from '@vyzorix/common/layer_id.js';
 import type { GERBER_FILE_IMAGE } from './gerber_file_image.js';
 import { strtol10 } from './libc.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `GERBER_ORDER_ENUM`: the numbering is the sort key — `return (int)

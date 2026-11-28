@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * `PCBNEW_APP` (`@ziroeda/pcbnew/browser/pcbnew_app.ts`): what the program gives
+ * `PCBNEW_APP` (`@vyzorix/pcbnew/browser/pcbnew_app.ts`): what the program gives
  * `PcbEditor.tsx`, the way `cvpcb/cvpcb_mainframe_ui.tsx`'s `CVPCB_APP` and
  * `pagelayout_editor/pl_editor_frame_ui.tsx`'s `PL_EDITOR_APP` reach theirs.
  * `pcbnew` never imports `designer`; this is the one file that wires its
  * interface back to what designer actually has.
  */
-import { registerAiBridge } from '@ziroeda/ai';
-import { pcbBridge } from '@ziroeda/ai/pcb_bridge.js';
-import type { PcbScriptApi } from '@ziroeda/pcbnew/browser/pcb_script_api.js';
+import { registerAiBridge } from '@vyzorix/ai';
+import { pcbBridge } from '@vyzorix/ai/pcb_bridge.js';
+import type { PcbScriptApi } from '@vyzorix/pcbnew/browser/pcb_script_api.js';
 import { type ComponentProps, useMemo } from 'react';
-import type { PCBNEW_APP } from '@ziroeda/pcbnew/browser/pcbnew_app.js';
-import { PcbEditor } from '@ziroeda/pcbnew/pcb_edit_frame_ui.js';
+import type { PCBNEW_APP } from '@vyzorix/pcbnew/browser/pcbnew_app.js';
+import { PcbEditor } from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { SaveAsDialog } from '../../fs/SaveAsDialog.js';
@@ -36,8 +36,8 @@ import {
   setProjectFootprintLibraries,
 } from './footprint_lib_adapter_app.js';
 import { preloadBoardLibraries } from './preload.js';
-import { formatSchematicNetlist } from '@ziroeda/eeschema/cross-probing.js';
-import { setHeadlessNetlistProvider } from '@ziroeda/pcbnew/browser/headless_netlist.js';
+import { formatSchematicNetlist } from '@vyzorix/eeschema/cross-probing.js';
+import { setHeadlessNetlistProvider } from '@vyzorix/pcbnew/browser/headless_netlist.js';
 
 // PCB_EDIT_FRAME::FetchNetlistFromSchematic's headless answer, what an off-screen SCH_EDIT_FRAME
 // would send back: pcbnew may not import eeschema, so the app wires it in. Here, with the board
@@ -45,7 +45,7 @@ import { setHeadlessNetlistProvider } from '@ziroeda/pcbnew/browser/headless_net
 setHeadlessNetlistProvider(formatSchematicNetlist);
 import { cleanup3dCache } from './model_cache.js';
 import { installPgm, reloadUserColorSettings } from './pcb_canvas.js';
-import { addNetclassAssignment } from '@ziroeda/eeschema/tools/assign_netclass.js';
+import { addNetclassAssignment } from '@vyzorix/eeschema/tools/assign_netclass.js';
 
 /**
  * Builds the `PCBNEW_APP` `PcbEditor` is handed. One object per mount, like

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LAZY_CTOR`: which module constructs a page, and the cache of the ones built.
@@ -16,7 +16,7 @@
  */
 import { ownerOf } from './registry.js';
 import type { PrefsPageOwner, PrefsPanelFactory, PrefsPanelModule } from './types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 
 /**
  * Where each owner's `CreateKiWindow` lives. Dynamic on purpose: this is the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DPI_SCALING_COMMON` (include/dpi_scaling_common.h,
@@ -9,7 +9,7 @@
  */
 import { DPI_SCALING } from './dpi_scaling.js';
 import { ENV_VAR } from './env_vars.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
 
 /** The part of `COMMON_SETTINGS` a DPI source reads and writes. */
 export interface DPI_SCALING_CONFIG {

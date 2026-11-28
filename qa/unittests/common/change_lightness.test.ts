@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `wxColourBase::ChangeLightness` and the `wxColour( 0xBBGGRR )` byte order.
@@ -20,7 +20,7 @@
  *    quarter again of the way from it.
  */
 
-import { changeLightness, rgb8ToCss, rgbFromBgrHex } from '@ziroeda/common';
+import { changeLightness, rgb8ToCss, rgbFromBgrHex } from '@vyzorix/common';
 import { describe, expect, it } from 'vitest';
 
 /** [data] panel_eseries_display.h:93-129, `wxColour( 0xBBGGRR )` literals. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_IMPORT_SETTINGS` (pcbnew/dialogs/dialog_import_settings.cpp): Board Setup's Import
@@ -19,11 +19,11 @@
  * `DialogImportSettings` below is the window, DIALOG_IMPORT_SETTINGS_BASE over the class.
  */
 import { type JSX, useReducer, useRef, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import { DIALOG_IMPORT_SETTINGS_BASE } from './dialog_import_settings_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The checkboxes, as BOARD_SETUP's OnAuxiliaryAction reads them. */
 export interface ImportSettingsOpts {

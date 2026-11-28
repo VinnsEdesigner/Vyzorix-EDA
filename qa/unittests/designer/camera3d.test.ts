@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `TRACK_BALL` / `CAMERA` (common/gal/3d/camera.cpp, 3d-viewer/3d_rendering/
  * track_ball.cpp, trackball.cpp) — the 3D viewer's camera, pinned against
@@ -22,7 +22,7 @@ import {
   trackball,
   type Mat4,
   type Vec3,
-} from '@ziroeda/3d-viewer/camera3d.js';
+} from '@vyzorix/3d-viewer/camera3d.js';
 
 const near = (a: ArrayLike<number>, b: ArrayLike<number>, digits = 4): void => {
   expect(a.length).toBe(b.length);

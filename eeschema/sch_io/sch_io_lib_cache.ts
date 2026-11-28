@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_IO_LIB_CACHE` (eeschema/sch_io/sch_io_lib_cache.cpp): the base of the symbol library
@@ -9,16 +9,16 @@
  * Files live on the mounted file system (common/wx/filefn.ts). A mount has no symlinks, so
  * `GetRealFile` is the library path itself.
  */
-import { KiCadSymbolLibFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { TimestampDir } from '@ziroeda/kiplatform/io.js';
+import { KiCadSymbolLibFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { TimestampDir } from '@vyzorix/kiplatform/io.js';
 import {
   wxDirExists,
   wxFileExists,
   wxFileModificationTime,
   wxIsDirWritable,
   wxIsFileWritable,
-} from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import type { SCH_FIELD } from '../sch_field.js';
 import type { SCH_ITEM } from '../sch_item.js';

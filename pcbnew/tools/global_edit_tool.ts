@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GLOBAL_EDIT_TOOL` (pcbnew/tools/global_edit_tool.cpp, global_edit_tool.h),
@@ -10,13 +10,13 @@
  * GlobalDeletions, CleanupTracksAndVias, CleanupGraphics, RemoveUnusedPads,
  * Migrate3DModels) land with their dialogs, each adding its Go() here.
  */
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { EVENTS, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { EVENTS, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { DIALOG_SWAP_LAYERS } from '../dialogs/dialog_swap_layers.js';
@@ -36,8 +36,8 @@ import { EDIT_TOOL } from './edit_tool.js';
 import { VIATYPE } from '../pcb_track_types.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const GEOMETRY = VIEW_UPDATE_FLAGS.GEOMETRY;
 

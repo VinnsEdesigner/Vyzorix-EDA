@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/tool/common_control.cpp` + `include/tool/common_control.h`:
@@ -31,24 +31,24 @@ import { DisplayInfoMessage } from '../confirm.js';
 import type { EDA_BASE_FRAME } from '../eda_base_frame.js';
 import { FRAME_T } from '../frame_type.js';
 import { DisplayHotkeyList } from '../hotkeys_basic.js';
-import { wxLaunchDefaultBrowser } from '@ziroeda/wx/utils.js';
+import { wxLaunchDefaultBrowser } from '@vyzorix/wx/utils.js';
 import { ACTIONS } from './actions.js';
 import type { RESET_REASON } from './tool_base.js';
 import type { TOOL_EVENT } from './tool_event.js';
 import { SYNC_HANDLER, TOOL_INTERACTIVE } from './tool_interactive.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `URL_GET_INVOLVED`. */
-export const URL_GET_INVOLVED = 'https://github.com/ZiroEDA/ziro-designer';
+export const URL_GET_INVOLVED = 'https://github.com/Vyzorix EDA/vyzorix-designer';
 /** `URL_DONATE`: KiCad's own page. No menu row runs ACTIONS::donate here. */
 export const URL_DONATE = 'https://go.kicad.org/app-donate';
 /** `URL_DOCUMENTATION`: the handbook ACTIONS::help opens. */
-export const URL_DOCUMENTATION = 'https://docs.ziroeda.com/';
+export const URL_DOCUMENTATION = 'https://docs.vyzorix.com/';
 /** The getting-started guide ACTIONS::gettingStarted opens. */
-export const URL_GETTING_STARTED = 'https://docs.ziroeda.com/getting-started';
+export const URL_GETTING_STARTED = 'https://docs.vyzorix.com/getting-started';
 /** Where ACTIONS::reportBug files an issue. */
-export const REPORT_BUG_URL = 'https://github.com/ZiroEDA/ziro-designer/issues';
+export const REPORT_BUG_URL = 'https://github.com/Vyzorix EDA/vyzorix-designer/issues';
 
 /**
  * Handle actions that are shared between different applications

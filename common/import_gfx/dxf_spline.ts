@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from tinyspline, copyright Marcel Steinbeck (MIT).
 /**
  * The B-spline half of the DXF SPLINE entity: everything KiCad delegates to

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/common/test_lib_id.cpp` (LibId), transcribed against `LIB_ID`.
  */
 import { describe, expect, it } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 
 describe('LibId', () => {
   it('ParseFullyQualified', () => {

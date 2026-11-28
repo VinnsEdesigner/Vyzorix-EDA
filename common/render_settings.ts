@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::RENDER_SETTINGS` — KiCad's `include/render_settings.h` and
@@ -13,7 +13,7 @@
  * line-width sentinels, at the level of sharing upstream gives them.
  */
 
-import type { wxDC } from '@ziroeda/wx/dc.js';
+import type { wxDC } from '@vyzorix/wx/dc.js';
 import {
   brightened,
   brightness,

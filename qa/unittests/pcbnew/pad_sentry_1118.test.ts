@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Two footprint-editor crashes Sentry caught on 11-18, from one user's session in Pad Properties.
  *
@@ -11,18 +11,18 @@
  * static_casts m_parent, which is always a FOOTPRINT there - threw on GetOrientation.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import {
   SHAPE_POLY_SET,
   TransformTrapezoidToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PAD, PAD_SHAPE } from '@ziroeda/pcbnew/pad.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PAD, PAD_SHAPE } from '@vyzorix/pcbnew/pad.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 
 const units = new UNITS_PROVIDER(pcbIUScale, 'mm');

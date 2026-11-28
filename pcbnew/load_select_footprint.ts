@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/load_select_footprint.cpp`: the footprint-loading half of
@@ -27,17 +27,17 @@
  *   on a live BOARD (`Clear_Pcb`, `AddFootprintToBoard`, the library plugin's
  *   `FootprintEnumerate`), which `footprint_edit_frame.ts` does not have yet.
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from './board.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { FOOTPRINT_EDIT_FRAME } from './footprint_edit_frame.js';
 import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `static wxString lastComponentName`, in `SelectFootprintFromLibrary`. */
 let s_lastComponentName = '';
@@ -263,7 +263,7 @@ export class FOOTPRINT_EDIT_FRAME_LOAD_SELECT_MIXIN {
 // ============================================================================
 
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `s_FootprintHistoryList` (pcbnew/load_select_footprint.cpp:55-73): the

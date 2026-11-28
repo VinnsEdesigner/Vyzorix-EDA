@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Excellon drill files, the drill report and the Gerber drill maps against
@@ -13,10 +13,10 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { EXCELLON_WRITER } from '@ziroeda/pcbnew/exporters/gendrill_excellon_writer.js';
-import { DRILL_PRECISION, ZEROS_FMT } from '@ziroeda/pcbnew/exporters/gendrill_writer_base.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { EXCELLON_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_excellon_writer.js';
+import { DRILL_PRECISION, ZEROS_FMT } from '@vyzorix/pcbnew/exporters/gendrill_writer_base.js';
 
 const DIR = resolve(__dirname, '../../data/pcbnew/plot');
 

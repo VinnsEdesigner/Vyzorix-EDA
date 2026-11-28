@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One status bar and one message panel, shared by every frame - and the
@@ -23,8 +23,8 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
-import { PCB_IU_PER_MM, SCH_IU_PER_MM } from '@ziroeda/common';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+import { PCB_IU_PER_MM, SCH_IU_PER_MM } from '@vyzorix/common';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 import {
   coordsMsg,
   deltasMsg,
@@ -36,7 +36,7 @@ import {
   unitsMsg,
   zoomFactorForScale,
   zoomMsg,
-} from '@ziroeda/common/widgets/kistatusbar_format.js';
+} from '@vyzorix/common/widgets/kistatusbar_format.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 
@@ -354,7 +354,7 @@ describe('the status bar and the message panel exist once', () => {
       for (const use of uses) {
         const module = { KiStatusBar: 'widgets/kistatusbar', MsgPanel: 'widgets/msgpanel_ui' }[use];
         expect(src).toMatch(
-          new RegExp(`import \\{[^}]*\\b${use}\\b[^}]*\\} from '@ziroeda/common/${module}`),
+          new RegExp(`import \\{[^}]*\\b${use}\\b[^}]*\\} from '@vyzorix/common/${module}`),
         );
         expect(src).toContain(`<${use}`);
       }

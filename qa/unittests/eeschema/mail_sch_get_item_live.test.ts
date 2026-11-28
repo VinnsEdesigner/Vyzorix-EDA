@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MAIL_SCH_GET_ITEM` (eeschema/cross-probing.cpp:1051-1067): the payload is a KIID; ResolveItem
@@ -8,14 +8,14 @@
  * other item's GetFriendlyName(). An unknown KIID leaves the payload as it came.
  */
 import { resolve } from 'node:path';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

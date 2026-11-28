@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_FIND_REPLACE_TOOL (tools/sch_find_replace_tool.cpp) on the TOOL_MANAGER, with the
  * SCH_BASE_FRAME half it drives: ShowFindReplaceDialog, ShowFindReplaceStatus.
  */
 import { resolve } from 'node:path';
-import type { WX_INFOBAR } from '@ziroeda/common/eda_base_frame.js';
-import { EDA_SEARCH_MATCH_MODE, type SCH_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { DIALOG_SCH_FIND } from '@ziroeda/eeschema/dialogs/dialog_sch_find.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import type { WX_INFOBAR } from '@vyzorix/common/eda_base_frame.js';
+import { EDA_SEARCH_MATCH_MODE, type SCH_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { DIALOG_SCH_FIND } from '@vyzorix/eeschema/dialogs/dialog_sch_find.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

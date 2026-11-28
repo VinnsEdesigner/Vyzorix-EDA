@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Dragging a symbol whose pin sits on a junction, end to end: the plan, the
@@ -18,12 +18,12 @@
  * end-to-end are held apart, and only by a junction at the touch point.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { mergeColinearWires } from '@ziroeda/eeschema/tools/cleanup.js';
-import { addItems, makeWire } from '@ziroeda/eeschema/tools/index.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic, Vec2 } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { mergeColinearWires } from '@vyzorix/eeschema/tools/cleanup.js';
+import { addItems, makeWire } from '@vyzorix/eeschema/tools/index.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic, Vec2 } from '@vyzorix/eeschema/types.js';
 
 const at = (xmm: number, ymm: number): Vec2 => ({ x: mmToIU(xmm), y: mmToIU(ymm) });
 const same = (a: Vec2, b: Vec2): boolean => a.x === b.x && a.y === b.y;

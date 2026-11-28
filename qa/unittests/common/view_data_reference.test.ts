@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `VIEW::DataReference` (`common/view/view.cpp:1646-1654`): a second view on
@@ -9,7 +9,7 @@
  * that: it hides every layer but the one it prints on its copy.
  */
 import { describe, expect, it } from 'vitest';
-import { VIEW } from '@ziroeda/common/view/view.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
 
 describe('VIEW::DataReference', () => {
   it('copies the layer flags, so the copy can hide a layer the original shows', () => {

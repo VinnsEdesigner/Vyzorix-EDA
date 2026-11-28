@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR`
@@ -17,19 +17,19 @@
  */
 
 import { type JSX, type ReactNode, useRef, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxGRID_VALUE_NUMBER,
   wxGRID_VALUE_STRING,
   wxGridCellAttr,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import {
   GRID_CELL_LAYER_RENDERER,
   GRID_CELL_LAYER_SELECTOR,
@@ -43,23 +43,23 @@ import {
   type PANEL_3D_MODEL_API,
 } from './panel_fp_properties_3d_model.js';
 
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { MARGIN_OFFSET_BINDER } from '@ziroeda/common/widgets/margin_offset_binder.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { MARGIN_OFFSET_BINDER } from '@vyzorix/common/widgets/margin_offset_binder.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
 import {
   DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR_BASE,
   type GRID_BUTTONS,
 } from './dialog_footprint_properties_fp_editor_base.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@ziroeda/common/eda_text.js';
-import { KiCadUriPrefix } from '@ziroeda/common/embedded_files.js';
-import { ClampTextPenSize } from '@ziroeda/common/gr_text.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FIELD_T, GetUserFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@vyzorix/common/eda_text.js';
+import { KiCadUriPrefix } from '@vyzorix/common/embedded_files.js';
+import { ClampTextPenSize } from '@vyzorix/common/gr_text.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FIELD_T, GetUserFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import {
   FOOTPRINT,
@@ -77,9 +77,9 @@ import { LAYER_UTILS } from '../layer_utils.js';
 import { PCB_FIELD } from '../pcb_field.js';
 import { PCB_SELECTION_TOOL } from '../tools/pcb_selection_tool.js';
 import { ZONE_CONNECTION } from '../zones.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `m_componentType`'s rows. [data] */
 export const COMPONENT_TYPES = [_HKI('Through hole'), _HKI('SMD'), _HKI('Unspecified')] as const;

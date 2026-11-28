@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Bundled demo projects must parse with our own engines, a demo that fails
@@ -9,17 +9,17 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import {
   serializeSchematic,
   serializeSymbolLib,
   readSchematic,
   readSymbolLib,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 import {
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DEMO = fileURLToPath(new URL('../../../designer/public/demos/ecc83/', import.meta.url));
 // Full corpus sweep source: the gitignored upstream clone (local dev only,

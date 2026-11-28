@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `view/view_overlay.h` + `common/view/view_overlay.cpp`: `KIGFX::VIEW_OVERLAY`,
@@ -7,12 +7,12 @@
  * when the view draws its overlay layer.
  */
 
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { Color4d } from '../gal/color4d.js';
 import { GAL_SCOPED_ATTRS, GAL_SCOPED_ATTRS_FLAGS } from '../gal/graphics_abstraction_layer.js';
 import { LAYER_GP_OVERLAY } from '../layer_id.js';

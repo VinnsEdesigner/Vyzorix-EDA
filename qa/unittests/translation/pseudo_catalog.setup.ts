@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A pseudo-language for the file tests: every KiCad message translates to
  * `⟪message⟫`. Installed before each test of `vitest.pseudo.config.ts`.
@@ -15,7 +15,7 @@
 import { afterEach, beforeEach } from 'vitest';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 import { loadMsgids } from './untranslated_literals.js';
 
 /**

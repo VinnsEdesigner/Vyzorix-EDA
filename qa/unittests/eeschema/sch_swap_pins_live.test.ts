@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDIT_TOOL::SwapPins (`eeschema/tools/sch_edit_tool.cpp:1765-1900`) on a live schematic.
@@ -9,19 +9,19 @@
  * than once refuses with the infobar rather than swapping every instance at once.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import type { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import type { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schToolHarness } from './support/sch_tool_harness.js';
 

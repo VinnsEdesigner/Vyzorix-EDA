@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The docked Net Inspector (`PCB_NET_INSPECTOR_PANEL`, `pcb_net_inspector_panel.cpp`)
@@ -16,8 +16,8 @@
  * Selecting a row highlights that net, as `OnSelChanged` does.
  */
 import { type JSX, useMemo, useRef, useState } from 'react';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { useStringGrid } from '@ziroeda/common/widgets/wx_grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { useStringGrid } from '@vyzorix/common/widgets/wx_grid.js';
 import type { BOARD } from '../board.js';
 import { NetInspectorPanelView } from './net_inspector_panel.js';
 import {
@@ -25,8 +25,8 @@ import {
   type NetRow,
   netInspectorRows,
 } from './pcb_net_inspector_panel.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `m_columns`' captions (`pcb_net_inspector_panel.cpp:112-147`), for the four columns ported. */
 export const NET_INSPECTOR_COLUMNS = [

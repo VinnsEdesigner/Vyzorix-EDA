@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/odbpp/pcb_io_odbpp.{h,cpp}`: `PCB_IO_ODBPP`, the ODB++ export - a folder tree
@@ -14,9 +14,9 @@
  * Three orders upstream come from heap addresses and follow the board here (see the oracle test):
  * the per-net item sort by parent footprint pointer, and so the feature numbering it produces.
  */
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { BOARD } from '../../board.js';
 import type { BOARD_ITEM } from '../../board_item.js';
 import type { FOOTPRINT } from '../../footprint.js';
@@ -37,8 +37,8 @@ import {
   ODB_WHEELS_ENTITY,
 } from './odb_entity.js';
 import { type ODB_AUX_LAYER_TYPE, ODB_SETTINGS, ODB_TREE_WRITER } from './odb_util.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `ODB_DRILL_SPAN`: a drill layer's span and kind. */
 export class ODB_DRILL_SPAN {

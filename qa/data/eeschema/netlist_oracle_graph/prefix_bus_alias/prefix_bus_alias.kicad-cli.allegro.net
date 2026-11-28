@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/prefix_bus_alias/prefix_bus_alias.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/prefix_bus_alias/prefix_bus_alias.kicad_sch)
 (Date: 2026-09-29T06:58:12)
 $PACKAGES
 ! 'conn_02x05_odd_even_connector_pinheader_2_54mm_pinheader_2x05_p2_54mm_vertical' ! 'Conn_02x05_Odd_Even' ; J1,

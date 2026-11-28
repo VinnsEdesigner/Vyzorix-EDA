@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * Offline-first project store (IndexedDB), the local half of ZiroEDA's
+ * Offline-first project store (IndexedDB), the local half of Vyzorix EDA's
  * EasyEDA-style cloud persistence. Projects opened or created in the app are
  * saved here so they survive reloads with no login and no backend; a cloud
  * sync layer (Supabase) can later mirror these records.
@@ -278,7 +278,7 @@ export const ownedBy = (owner: string | null, r: { ownerId?: string }): boolean 
 
 const ownedByCurrent = (r: { ownerId?: string }): boolean => ownedBy(currentOwner, r);
 
-const DB_NAME = 'ziroeda';
+const DB_NAME = 'vyzorix';
 const STORE = 'projects';
 const VERSION = 1;
 
@@ -522,7 +522,7 @@ export async function saveProject(
  * paths, its empty folders, its gzip blobs, its sync watermark and its owner —
  * which means `project_store_fs` needs no special case for any operation, and
  * `listSyncMeta` pushes a user's templates to the cloud with no code at all.
- * The predecessor was a `template-files` object store in `ziroeda-templates`
+ * The predecessor was a `template-files` object store in `vyzorix-templates`
  * that only ever backed Templates, leaving Symbols, Footprints and 3D Models as
  * sidebar rows with nothing behind them.
  *

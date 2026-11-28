@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Table layout. Counterpart: `SCH_TABLE::Normalize` and
@@ -41,7 +41,7 @@
  */
 
 import type { SchTable, SchTableCell } from '../types.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** Which edge of a cell was dragged. */
 export type CellEdge = 'right' | 'bottom';

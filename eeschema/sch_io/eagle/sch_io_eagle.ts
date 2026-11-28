@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/eagle/sch_io_eagle.cpp` / `.h`: `SCH_IO_EAGLE`, the EAGLE XML
@@ -23,8 +23,8 @@
  * Not ported: `FONTCONFIG_REPORTER_SCOPE` (font substitution warnings) and the
  * progress reporter's phase count.
  */
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   ConvertArcCenter,
   ConvertEagleTextSize,
@@ -55,24 +55,24 @@ import {
   EWIRE,
   escapeName,
   interpretText,
-} from '@ziroeda/common/io/eagle/eagle_parser.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { IGNORE_PARENT_GROUP } from '@ziroeda/common/eda_item.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+} from '@vyzorix/common/io/eagle/eagle_parser.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { IGNORE_PARENT_GROUP } from '@vyzorix/common/eda_item.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
-import { RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
+import { RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
 import {
   ESCAPE_CONTEXT,
   EscapeString,
@@ -80,23 +80,23 @@ import {
   UnescapeHTML,
   unescapeString,
   wxSplit,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
 import {
   KiCadSchematicFileExtension,
   KiCadSymbolLibFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxXmlDocumentLoad, wxXmlParseError, type wxXmlNode } from '@ziroeda/wx/xml.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_VERTICAL, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { ResizeI, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint, TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxXmlDocumentLoad, wxXmlParseError, type wxXmlNode } from '@vyzorix/wx/xml.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_VERTICAL, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { ResizeI, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint, TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import { ERC_ITEM } from '../../erc/erc_item.js';
 import { ERCE_T } from '../../erc/erc_settings.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
@@ -126,13 +126,13 @@ import { SCH_SYMBOL } from '../../sch_symbol.js';
 import { SCH_TEXT } from '../../sch_text.js';
 import type { SCHEMATIC } from '../../schematic.js';
 import { SYMBOL_ORIENTATION_T } from '../../symbol.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
 import { SCH_IO_KICAD_SEXPR } from '../kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_IO, type SCH_IO_PROPERTIES } from '../sch_io.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface EAGLE_LIBRARY {
   name: string;

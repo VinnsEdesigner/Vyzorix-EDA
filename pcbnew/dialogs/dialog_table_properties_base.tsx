@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLE_PROPERTIES_BASE` (pcbnew/dialogs/dialog_table_properties_base.cpp), the board's
@@ -9,8 +9,8 @@
  * DIALOG_TABLE_PROPERTIES's (dialog_table_properties.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -18,7 +18,7 @@ import {
   HyperlinkCtrl,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -29,17 +29,17 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import type { wxGrid } from '@ziroeda/wx/grid.js';
-import { type GRID_COLUMN_VIEW, WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/defs.js';
+import type { wxGrid } from '@vyzorix/wx/grid.js';
+import { type GRID_COLUMN_VIEW, WxGridView } from '@vyzorix/wx/grid_ui.js';
 import {
   BoxSizer,
   GridBagSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER: its entry text, enable and units label. */
 export interface UNIT {

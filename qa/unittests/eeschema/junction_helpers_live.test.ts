@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `JUNCTION_HELPERS::AnalyzePoint` on the live model (junction_helpers.cpp, 10.0.6), through
  * `SCH_SCREEN::IsExplicitJunctionNeeded`, for the two cases 10.0.6 added:
@@ -13,11 +13,11 @@
  *   bus ending there) allows the dot; at a plain bus crossing it does not.
  */
 import { describe, expect, it } from 'vitest';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { SCH_BUS_WIRE_ENTRY } from '@ziroeda/eeschema/sch_bus_entry.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
 
 const P: VECTOR2I = { x: 1_000_000, y: 1_000_000 };
 const at = (dx: number, dy: number): VECTOR2I => ({ x: P.x + dx, y: P.y + dy });

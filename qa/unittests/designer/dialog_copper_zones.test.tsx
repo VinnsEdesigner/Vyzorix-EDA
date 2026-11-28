@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Copper Zone Properties — `DIALOG_COPPER_ZONE` over `PANEL_ZONE_PROPERTIES`.
@@ -14,8 +14,8 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { DialogCopperZones } from '@ziroeda/pcbnew/dialogs/dialog_copper_zones.js';
-import type { ZoneValues } from '@ziroeda/pcbnew/dialogs/panel_zone_properties.js';
+import { DialogCopperZones } from '@vyzorix/pcbnew/dialogs/dialog_copper_zones.js';
+import type { ZoneValues } from '@vyzorix/pcbnew/dialogs/panel_zone_properties.js';
 
 afterEach(cleanup);
 

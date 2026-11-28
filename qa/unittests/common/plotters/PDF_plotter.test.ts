@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, expect, it, vi } from 'vitest';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { type Color4d, COLOR4D_WHITE } from '@ziroeda/common/gal/color4d.js';
-import { fixed, formatG } from '@ziroeda/common/plotters/fmt.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { type Color4d, COLOR4D_WHITE } from '@vyzorix/common/gal/color4d.js';
+import { fixed, formatG } from '@vyzorix/common/plotters/fmt.js';
 import {
   DO_NOT_SET_LINE_WIDTH,
   FILL_T,
   LINE_STYLE,
   plotterPageInfo,
   USE_DEFAULT_LINE_WIDTH,
-} from '@ziroeda/common/plotters/plotter.js';
+} from '@vyzorix/common/plotters/plotter.js';
 import {
   encodeByteString,
   encodeStringForPlotter,
@@ -25,7 +25,7 @@ import {
   pdfRenderSettings,
   WriteImageSMaskStream,
   WriteImageStream,
-} from '@ziroeda/common/plotters/PDF_plotter.js';
+} from '@vyzorix/common/plotters/PDF_plotter.js';
 
 /** A4 landscape in mils, i.e. what PAGE_INFO::GetSizeMils() hands SetPageSettings. */
 const A4_MILS = { x: 11693, y: 8268 };
@@ -84,7 +84,7 @@ function plotter(opts: PlotterOpts = {}): PDF_PLOTTER {
   );
 
   p.OpenFile('/home/plots/board.pdf');
-  p.SetCreator('ZiroEDA');
+  p.SetCreator('Vyzorix EDA');
   p.SetPageSettings(plotterPageInfo({ sizeMils: A4_MILS }));
   p.SetColorMode(opts.colorMode ?? true);
   p.SetViewport(opts.offset ?? { x: 0, y: 0 }, 2540, opts.scale ?? 1, opts.mirror ?? false);
@@ -233,7 +233,7 @@ describe('PDF_PLOTTER file skeleton', () => {
         '<<\n' +
         '/Producer (KiCad PDF)\n' +
         '/CreationDate (D:2026:01:02:03:04:05)\n' +
-        '/Creator (ZiroEDA)\n' +
+        '/Creator (Vyzorix EDA)\n' +
         '/Title (board.pdf)\n' +
         '/Author ()\n' +
         '/Subject ()\n' +

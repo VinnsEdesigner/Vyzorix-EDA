@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_CREATE_ARRAY (pcbnew/dialogs/dialog_create_array.cpp): CREATE_ARRAY_DIALOG_ENTRIES'
@@ -8,12 +8,12 @@
  * setControlEnablement.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { type ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@ziroeda/common/array_options.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { type ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@vyzorix/common/array_options.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   DIALOG_CREATE_ARRAY,
   ResetCreateArrayOptions,
-} from '@ziroeda/pcbnew/dialogs/dialog_create_array.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_create_array.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 const board = () => new DIALOG_CREATE_ARRAY(false, { x: 0, y: 0 });

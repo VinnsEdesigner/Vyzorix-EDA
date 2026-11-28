@@ -8,12 +8,12 @@
  * parent" (`if( cfg->m_PageSettings.export_paper ) newScreen->SetPageSettings`).
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { InitSheet } from '@ziroeda/eeschema/sheet.js';
-import { LoadProjectSettings } from '@ziroeda/eeschema/eeschema_config.js';
-import { defaultSchematicSetup } from '@ziroeda/eeschema/schematic_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { InitSheet } from '@vyzorix/eeschema/sheet.js';
+import { LoadProjectSettings } from '@vyzorix/eeschema/eeschema_config.js';
+import { defaultSchematicSetup } from '@vyzorix/eeschema/schematic_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 const sheet = (paper: string, title: string, rev: string) =>
   readSchematic(

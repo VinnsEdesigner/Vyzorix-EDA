@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The symbol preload does not read or parse a library on the thread that draws.
@@ -106,10 +106,10 @@ afterEach(() => {
 });
 
 async function freshSymbols(): Promise<
-  typeof import('@ziroeda/designer/src/editors/schematic/symbols/index.js')
+  typeof import('@vyzorix/designer/src/editors/schematic/symbols/index.js')
 > {
   vi.resetModules();
-  return import('@ziroeda/designer/src/editors/schematic/symbols/index.js');
+  return import('@vyzorix/designer/src/editors/schematic/symbols/index.js');
 }
 
 const runAll = async (work: readonly (() => Promise<unknown>)[]): Promise<void> => {
@@ -150,7 +150,7 @@ describe('symbolPreloadWork with a worker available', { timeout: 30_000 }, () =>
 
     expect(created.length).toBeGreaterThan(0);
     for (const w of created) {
-      // A classic worker cannot `import { parse } from '@ziroeda/sexpr'`, and
+      // A classic worker cannot `import { parse } from '@vyzorix/sexpr'`, and
       // the bundler only emits the separate chunk for the module form.
       expect(w.options).toEqual({ type: 'module' });
       expect(w.url).toMatch(/preload_worker\.js$/);

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * End-to-end parity for the calculator's "Power, current and isolation" pages,
  * against REAL KiCad 10.0.5.
@@ -27,11 +27,11 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { PanelTrackWidth } from '@ziroeda/designer/src/editors/calculator/panels/panel_track_width.js';
-import { PanelViaSize } from '@ziroeda/designer/src/editors/calculator/panels/panel_via_size.js';
-import { PanelFusingCurrent } from '@ziroeda/designer/src/editors/calculator/panels/panel_fusing_current.js';
-import { PanelCableSize } from '@ziroeda/designer/src/editors/calculator/panels/panel_cable_size.js';
-import { PanelElectricalSpacing } from '@ziroeda/designer/src/editors/calculator/panels/panel_electrical_spacing.js';
+import { PanelTrackWidth } from '@vyzorix/designer/src/editors/calculator/panels/panel_track_width.js';
+import { PanelViaSize } from '@vyzorix/designer/src/editors/calculator/panels/panel_via_size.js';
+import { PanelFusingCurrent } from '@vyzorix/designer/src/editors/calculator/panels/panel_fusing_current.js';
+import { PanelCableSize } from '@vyzorix/designer/src/editors/calculator/panels/panel_cable_size.js';
+import { PanelElectricalSpacing } from '@vyzorix/designer/src/editors/calculator/panels/panel_electrical_spacing.js';
 
 // `qa/vitest.config.ts` does not set `globals`, so @testing-library/react never
 // registers its own afterEach and two renders in one file would stack both DOMs

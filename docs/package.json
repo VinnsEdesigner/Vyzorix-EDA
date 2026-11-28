@@ -1,8 +1,8 @@
 {
-  "name": "@ziroeda/docs",
+  "name": "@vyzorix/docs",
   "version": "0.0.0",
   "private": true,
-  "description": "ZiroEDA documentation, user guides and internal design notes.",
+  "description": "Vyzorix EDA documentation, user guides and internal design notes.",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {

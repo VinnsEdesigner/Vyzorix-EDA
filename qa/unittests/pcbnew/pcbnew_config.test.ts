@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbnew_config.cpp`: `PCB_EDIT_FRAME::LoadProjectSettings`,
@@ -9,12 +9,12 @@
  * widgets are doubles.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
 import {
   HIGH_CONTRAST_MODE,
   type LAYER_PRESET,
@@ -22,16 +22,16 @@ import {
   PCB_SELECTION_FILTER_OPTIONS,
   type VIEWPORT,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import type { APPEARANCE_CONTROLS_LIKE } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_DISPLAY_OPTIONS, PCB_RENDER_SETTINGS } from '@ziroeda/pcbnew/pcb_painter.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { IsUnspecifiedColor, NetColorAssignmentsToCodes } from '@ziroeda/pcbnew/pcbnew_config.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import type { APPEARANCE_CONTROLS_LIKE } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_DISPLAY_OPTIONS, PCB_RENDER_SETTINGS } from '@vyzorix/pcbnew/pcb_painter.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { IsUnspecifiedColor, NetColorAssignmentsToCodes } from '@vyzorix/pcbnew/pcbnew_config.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 const BOARD = `(kicad_pcb (version 20241229) (generator "pcbnew")
   (general (thickness 1.6))

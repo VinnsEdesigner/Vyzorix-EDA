@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_item.h` / `eeschema/sch_item.cpp`: `SCH_ITEM`, the base class
@@ -20,41 +20,41 @@
  * `KICAD_FONT_NAME` is used).
  */
 
-import { ResolveTextVars } from '@ziroeda/common/common.js';
+import { ResolveTextVars } from '@vyzorix/common/common.js';
 import {
   type EDA_DRAW_FRAME_LIKE,
   EDA_ITEM,
   type OutStr,
   RECURSE_MODE,
-} from '@ziroeda/common/eda_item.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
+} from '@vyzorix/common/eda_item.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import {
   type INSPECTABLE_ITEM,
   PG_CHOICES,
   PROPERTY,
   TYPE_BOOL,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 import {
   BRIGHTENED,
   type EDA_ITEM_FLAGS,
   SELECTED,
   SKIP_STRUCT,
   STRUCT_DELETED,
-} from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { type KIID, newKiid } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF_MM } from '@ziroeda/kimath/src/base_units.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { type KIID, newKiid } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF_MM } from '@vyzorix/kimath/src/base_units.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import type { SCH_CONNECTION, SCH_CONNECTION_GRAPH } from './sch_connection.js';
 import type { SCH_PLOT_OPTS } from './sch_plotter.js';
 import type { SCH_RENDER_SETTINGS } from './sch_render_settings.js';

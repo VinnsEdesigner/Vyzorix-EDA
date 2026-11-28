@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `Restore Commit` — `LOCAL_HISTORY::RestoreCommit`
@@ -29,7 +29,7 @@ import {
   listSnapshots,
   readSnapshot,
   restoreSnapshot,
-} from '@ziroeda/designer/src/home/local_history_store.js';
+} from '@vyzorix/designer/src/home/local_history_store.js';
 import {
   PRE_RESTORE_TITLE,
   RESTORE_CAPTION,
@@ -38,14 +38,14 @@ import {
   RESTORE_YES_LABEL,
   restoreConfirmMessage,
   restoredFromTitle,
-} from '@ziroeda/common/local_history.js';
-import { yesNoButtons } from '@ziroeda/common/confirm_types.js';
+} from '@vyzorix/common/local_history.js';
+import { yesNoButtons } from '@vyzorix/common/confirm_types.js';
 import {
   deleteProject,
   loadProject,
   saveProject,
   updateProjectFiles,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();

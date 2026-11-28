@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDIT_FRAME (eeschema/symbol_editor/symbol_edit_frame.cpp), live: its TOOL_MANAGER and
  * the symbol it shows - SetCurSymbol, SetUnit, OnModify into LIB_SYMBOL_LIBRARY_MANAGER's buffer -
  * and the selection tool picking the symbol's own items on the canvas.
  */
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import type { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
-import { LIB_SYMBOL_LIBRARY_MANAGER } from '@ziroeda/eeschema/symbol_editor/lib_symbol_library_manager.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import type { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
+import { LIB_SYMBOL_LIBRARY_MANAGER } from '@vyzorix/eeschema/symbol_editor/lib_symbol_library_manager.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse, type SCH_HARNESS } from './support/sch_tool_harness.js';
 import { G, type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';

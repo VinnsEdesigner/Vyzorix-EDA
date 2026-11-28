@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_BOARD_SETUP::onAuxiliaryAction's merge: each ticked group's panel takes the other
@@ -7,8 +7,8 @@
  * all three of its panels - text & graphics, dimensions, and the zone defaults.
  */
 import { describe, expect, it } from 'vitest';
-import { ImportBoardSetupSettings } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
-import type { ImportSettingsOpts } from '@ziroeda/pcbnew/dialogs/dialog_import_settings.js';
+import { ImportBoardSetupSettings } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
+import type { ImportSettingsOpts } from '@vyzorix/pcbnew/dialogs/dialog_import_settings.js';
 import { freshBoardSetup } from '../../designer/board_setup_test_utils.js';
 
 const NONE: ImportSettingsOpts = {

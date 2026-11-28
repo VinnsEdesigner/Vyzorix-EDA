@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Teardrops. Counterpart:
@@ -25,10 +25,10 @@
 
 import { type JSX, useState } from 'react';
 
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import { PANEL_SETUP_TEARDROPS_BASE, type TEARDROP_GROUP } from './panel_setup_teardrops_base.js';
 import type { BOARD } from '../board.js';
 import { TARGET_TD } from '../teardrop/teardrop_parameters.js';

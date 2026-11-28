@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SWAP_LAYERS` (pcbnew/dialogs/dialog_swap_layers.cpp): the grid of
@@ -16,10 +16,10 @@
  * item's original layer set in one pass.
  */
 import { type JSX, useEffect, useState } from 'react';
-import { LSET } from '@ziroeda/common/lset.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGRID_VALUE_NUMBER, wxGridCellAttr, wxGridSelectionModes } from '@ziroeda/wx/grid.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGRID_VALUE_NUMBER, wxGridCellAttr, wxGridSelectionModes } from '@vyzorix/wx/grid.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { BOARD } from '../board.js';
 import {
   GRID_CELL_LAYER_RENDERER,

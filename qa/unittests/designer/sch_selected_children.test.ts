@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Draw selected child items" — `m_Selection.draw_selected_children`
@@ -29,12 +29,12 @@
  * unchanged either way.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { renderSchematic, setVectorText } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { renderSchematic, setVectorText } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 function spy(): { strokes: number; fills: number; ctx: CanvasRenderingContext2D } {
   const n = { strokes: 0, fills: 0 };

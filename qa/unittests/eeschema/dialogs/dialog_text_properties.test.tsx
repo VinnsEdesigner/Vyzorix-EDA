@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_TEXT_PROPERTIES over its _base: the text box rows only for a box, onBorderChecked
  * (enables the border controls, a ticked border with no width takes the default thickness),
@@ -8,13 +8,13 @@
  * m_hyperlinkCombo's pages / separator / schemes, and Syntax help opening the frame's window.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   DIALOG_TEXT_PROPERTIES,
   DialogTextProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_text_properties.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_TEXTBOX } from '@ziroeda/eeschema/sch_textbox.js';
+} from '@vyzorix/eeschema/dialogs/dialog_text_properties.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_TEXTBOX } from '@vyzorix/eeschema/sch_textbox.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from '../support/sch_tool_harness.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PCB selection menu is PCB_SELECTION_TOOL's CONDITIONAL_MENU, with the
@@ -25,13 +25,13 @@
  *   PCB_GROUP_TOOL           Grouping
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { actionMenuItems } from '@ziroeda/common/tool/action_menu_popup.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { actionMenuItems } from '@vyzorix/common/tool/action_menu_popup.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 const BOARD_TEXT = `(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
   (general (thickness 1.6) (legacy_teardrops no))

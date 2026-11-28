@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GLOBAL_EDIT_TEARDROPS_BASE` (pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp): the
@@ -7,9 +7,9 @@
  * DIALOG_GLOBAL_EDIT_TEARDROPS's (dialog_global_edit_teardrops.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { type NetInfoList, NetSelector } from '@ziroeda/common/widgets/net_selector.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { type NetInfoList, NetSelector } from '@vyzorix/common/widgets/net_selector.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -20,7 +20,7 @@ import {
   StaticBitmap,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_BOTTOM,
   wxALIGN_CENTER_HORIZONTAL,
@@ -33,7 +33,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -41,9 +41,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { type CHECK3, TriStateCheck } from '@ziroeda/wx/wx_checkbox.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { type CHECK3, TriStateCheck } from '@vyzorix/wx/wx_checkbox.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER over a wxTextCtrl: its text and Enable(). */
 export interface ENTRY {

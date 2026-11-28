@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::BEZIER_GEOM_MANAGER` — the four clicks that draw a cubic.
@@ -36,7 +36,7 @@
  * ours; `eeschema/tools/bezier_geom.ts` is the port of the other path.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { MULTISTEP_GEOM_MANAGER } from './multistep_geom_manager.js';
 
 /** `BEZIER_GEOM_MANAGER::BEZIER_STEPS`. */

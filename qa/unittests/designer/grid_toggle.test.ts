@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Show Grid" has to be honoured by `drawGrid` itself, not by whoever calls it.
@@ -20,13 +20,13 @@ import {
   renderSchematic,
   schematicGridOptions,
   setVectorText,
-} from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { drawGrid, viewFromOffsets } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { drawGrid, viewFromOffsets } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 // `drawGrid` batches its ticks into a cached `Path2D`, which Node has no
 // implementation of. It is only ever handed back to `stroke`/`fill`, so an

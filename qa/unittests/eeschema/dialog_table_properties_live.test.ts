@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TABLE_PROPERTIES (eeschema/dialogs/dialog_table_properties.cpp) on a live SCH_TABLE: the
@@ -8,13 +8,13 @@
  * the stroke -1 wide.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { DIALOG_TABLE_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_table_properties.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { DIALOG_TABLE_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_table_properties.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

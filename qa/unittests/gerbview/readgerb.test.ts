@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBER_FILE_IMAGE::LoadGerberFile` (`gerbview/readgerb.cpp`) end to end:
@@ -19,7 +19,7 @@ import {
   GBR_BASIC_SHAPE_TYPE,
   GERBER_FILE_IMAGE,
   type GERBER_DRAW_ITEM,
-} from '@ziroeda/gerbview';
+} from '@vyzorix/gerbview';
 
 const load = (lines: string[], name = 't.gbr'): GERBER_FILE_IMAGE => {
   const img = new GERBER_FILE_IMAGE(0);

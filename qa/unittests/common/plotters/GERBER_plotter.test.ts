@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GERBER_PLOTTER pieces the kicad-cli oracle (`qa/unittests/pcbnew/
@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import {
   APER_MACRO_FREEPOLY,
   APER_MACRO_FREEPOLY_LIST,
-} from '@ziroeda/common/plotters/GERBER_plotter.js';
+} from '@vyzorix/common/plotters/GERBER_plotter.js';
 
 describe('APER_MACRO_FREEPOLY', () => {
   const poly = [

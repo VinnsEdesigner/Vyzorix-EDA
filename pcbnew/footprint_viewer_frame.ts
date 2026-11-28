@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_VIEWER_FRAME` (`pcbnew/footprint_viewer_frame.cpp`/`.h`), the
@@ -12,30 +12,30 @@
  * canvas and the toolbars those decisions drive, the way
  * `footprint_edit_frame_ui.tsx` owns `FOOTPRINT_EDIT_FRAME`'s.
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { RSTRING_T } from '@ziroeda/common/project.js';
-import { EdaCombinedMatcher } from '@ziroeda/common/eda_pattern_match.js';
-import { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
-import type { FOOTPRINT_INFO } from '@ziroeda/common/footprint_info.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { listBoxFindString, wxNOT_FOUND } from '@ziroeda/common/widgets/wx_listbox.js';
-import { IGNORE_PARENT_GROUP } from '@ziroeda/common/eda_item.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { RSTRING_T } from '@vyzorix/common/project.js';
+import { EdaCombinedMatcher } from '@vyzorix/common/eda_pattern_match.js';
+import { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
+import type { FOOTPRINT_INFO } from '@vyzorix/common/footprint_info.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { listBoxFindString, wxNOT_FOUND } from '@vyzorix/common/widgets/wx_listbox.js';
+import { IGNORE_PARENT_GROUP } from '@vyzorix/common/eda_item.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
 import { BOARD, BOARD_USE } from './board.js';
 import { BOARD_COMMIT } from './board_commit.js';
 import type { BOARD_ITEM_CONTAINER } from './board_item_container.js';
@@ -50,8 +50,8 @@ import { PCB_CONTROL } from './tools/pcb_control.js';
 import { PCB_PICKER_TOOL } from './tools/pcb_picker_tool.js';
 import { PCB_SELECTION_TOOL } from './tools/pcb_selection_tool.js';
 import { PCB_VIEWER_TOOLS } from './tools/pcb_viewer_tools.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `enum class FPVIEWER_CONSTANTS` (`footprint_viewer_frame.h:41-47`). Declared

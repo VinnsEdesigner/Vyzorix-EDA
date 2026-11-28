@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The clipboard across the whole item surface — a mechanism sweep rather than a
@@ -15,11 +15,11 @@
  * multi-document paste support we do not have.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { copySelectionText, parsePastedText } from '@ziroeda/eeschema/tools/clipboard.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { copySelectionText, parsePastedText } from '@vyzorix/eeschema/tools/clipboard.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const sheet = (body: string): Schematic =>
   readSchematic(parse(`(kicad_sch (version 20250114)\n${body}\n)`));

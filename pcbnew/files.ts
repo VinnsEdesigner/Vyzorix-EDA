@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/files.cpp`: the project/rules half of `PCB_EDIT_FRAME::
@@ -22,33 +22,33 @@
  * no port at all: the browser/cloud architecture replaces every one of
  * them with the `onSaveBoard` prop the host already owns.
  */
-import type { RawFile } from '@ziroeda/common';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { IMPORT_PROJ_PROPS } from '@ziroeda/common/import_proj_properties.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { KICTL_IMPORT_LIB } from '@ziroeda/common/kiway_player.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
+import type { RawFile } from '@vyzorix/common';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { IMPORT_PROJ_PROPS } from '@vyzorix/common/import_proj_properties.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { KICTL_IMPORT_LIB } from '@vyzorix/common/kiway_player.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
   WX_STRING_REPORTER,
-} from '@ziroeda/common/reporter.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/common/reporter.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type {
   INPUT_LAYER_DESC,
   LAYER_MAPPING_HANDLER,
 } from './pcb_io/common/plugin_common_layer_mapping.js';
-import type { PROJECT_CHOOSER_PLUGIN } from '@ziroeda/common/io/common/plugin_common_choose_project.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
+import type { PROJECT_CHOOSER_PLUGIN } from '@vyzorix/common/io/common/plugin_common_choose_project.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
 import type { BOARD } from './board.js';
 import type { FOOTPRINT } from './footprint.js';
 import { FOOTPRINT_IMPORT_RECONCILER } from './footprint_import_reconciler.js';
 import { findProjectDru, findProjectPrl, findProjectPro } from './pcb_edit_frame.js';
 import type { PCB_EDIT_FRAME } from './pcb_edit_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `PCB_EDIT_FRAME`'s `files.cpp` half, mixed into that class by `pcb_edit_frame.ts`. */
 export class FILES_MIXIN {

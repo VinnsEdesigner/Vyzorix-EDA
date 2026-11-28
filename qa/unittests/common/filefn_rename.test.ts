@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `wxRenameFile` and the recursive `wxRemoveDir` over the in-memory mounts:
@@ -15,7 +15,7 @@ import {
   wxRemoveDirTree,
   wxRenameFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 
 const bytes = (s: string): Uint8Array => new TextEncoder().encode(s);
 const text = (p: string): string => new TextDecoder().decode(wxReadFileSync(p) ?? new Uint8Array());

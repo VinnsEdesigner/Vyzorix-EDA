@@ -1,28 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/widgets/search_handlers.cpp` over a live BOARD. Expected cells are
  * written out from the C++ column tables, not read back from the handlers.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SEARCH_PANE } from '@ziroeda/common/settings/app_settings.js';
-import { SEARCH_PANE_SELECTION_ZOOM } from '@ziroeda/common/settings/app_settings.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB, PAD_DRILL_SHAPE, PAD_SHAPE } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SEARCH_PANE } from '@vyzorix/common/settings/app_settings.js';
+import { SEARCH_PANE_SELECTION_ZOOM } from '@vyzorix/common/settings/app_settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB, PAD_DRILL_SHAPE, PAD_SHAPE } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   DRILL_SEARCH_HANDLER,
   FOOTPRINT_SEARCH_HANDLER,
   makePcbSearchHandlers,
   type PcbSearchFrame,
   type PcbSearchWiring,
-} from '@ziroeda/pcbnew/widgets/search_handlers.js';
+} from '@vyzorix/pcbnew/widgets/search_handlers.js';
 
 const P = (x: number, y: number) => ({ x, y });
 

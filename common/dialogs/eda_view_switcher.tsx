@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_VIEW_SWITCHER` (common/dialogs/eda_view_switcher.cpp): the popup the
@@ -20,7 +20,7 @@
  */
 import { useEffect, useRef, useState, type JSX } from 'react';
 import { HotkeyCyclePopupView } from './hotkey_cycle_popup_ui.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `m_ctrlKey`: PRESET_SWITCH_KEY / VIEWPORT_SWITCH_KEY off macOS. */
 export type VIEW_SWITCH_KEY = 'Control' | 'Shift';

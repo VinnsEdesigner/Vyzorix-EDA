@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/symbol_editor/symbol_editor.cpp`: the pieces of `SYMBOL_EDIT_FRAME`
@@ -161,13 +161,13 @@ export function deleteSymbolPrompts(opts: {
 //    symbol open reads `[no symbol loaded]`, never `*[no symbol loaded]`.
 // ============================================================================
 
-import { frameTitle, type FrameTitleParts } from '@ziroeda/common/use_document_title.js';
+import { frameTitle, type FrameTitleParts } from '@vyzorix/common/use_document_title.js';
 import {
   AccumulateDescriptions,
   ESCAPE_CONTEXT,
   EscapeString,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/string_utils.js';
 import type { LIBRARY_LIST_ITEM } from '../sch_base_frame.js';
 import type { SYMBOL_EDIT_FRAME } from './symbol_edit_frame.js';
 import {
@@ -176,34 +176,34 @@ import {
   IsOK,
   OKOrCancelDialog,
   ShowKicadMessageDialog,
-} from '@ziroeda/common/confirm.js';
-import { GetClipboardUTF8, SetClipboardFromText } from '@ziroeda/common/clipboard.js';
-import { FORMAT_MODE, Prettify } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { wxCENTER, wxICON_WARNING, wxOK, wxYES_NO } from '@ziroeda/wx/defs.js';
+} from '@vyzorix/common/confirm.js';
+import { GetClipboardUTF8, SetClipboardFromText } from '@vyzorix/common/clipboard.js';
+import { FORMAT_MODE, Prettify } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { wxCENTER, wxICON_WARNING, wxOK, wxYES_NO } from '@vyzorix/wx/defs.js';
 import { SCH_IO_KICAD_SEXPR } from '../sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import type {
   LIB_SYMBOL_LIBRARY_MANAGER,
   NEW_SYMBOL_PROPERTIES,
 } from './lib_symbol_library_manager.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { RSTRING_T } from '@ziroeda/common/project.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { RSTRING_T } from '@vyzorix/common/project.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
 import {
   KiCadSymbolLibFileExtension,
   kicadSymbolLibWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxFD_SAVE } from '@ziroeda/wx/defs.js';
-import { wxFileExists, wxIsDirWritable } from '@ziroeda/wx/filefn.js';
-import { wxID_CANCEL, wxID_HIGHEST, wxID_NO, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxFD_SAVE } from '@vyzorix/wx/defs.js';
+import { wxFileExists, wxIsDirWritable } from '@vyzorix/wx/filefn.js';
+import { wxID_CANCEL, wxID_HIGHEST, wxID_NO, wxID_OK } from '@vyzorix/wx/menu.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import { SCH_FILE_T, SCH_IO_MGR } from '../sch_io/sch_io_mgr.js';
@@ -212,9 +212,9 @@ import {
   SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK,
   SYMBOL_SAVEAS_TYPE,
 } from '../widgets/symbol_library_save_as_filedlg_hook.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `_( "Symbol Editor" )`, the half after the dash. */
 export const SYM_FRAME_NAME = _HKI('Symbol Editor');
@@ -269,7 +269,7 @@ export interface SymFrameTitleSpec {
  *
  * Passed in rather than imported so this module stays free of the symbol
  * editor's library layer; the call site hands it
- * `@ziroeda/common/string_utils.js`'s `unescapeString`, which is the port
+ * `@vyzorix/common/string_utils.js`'s `unescapeString`, which is the port
  * of `common/string_utils.cpp`.
  */
 export type Unescape = (s: string) => string;

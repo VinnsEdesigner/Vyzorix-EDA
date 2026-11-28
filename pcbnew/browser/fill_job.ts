@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZONE_FILLER::Fill` as a job for another thread - the DRC job's sibling.
@@ -11,12 +11,12 @@
  * each zone's fill state and every pad's and via's zone layer overrides, which the window
  * installs on its own board.
  */
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { BOARD } from '../board.js';
 import { ZONE_LAYER_OVERRIDE } from '../board_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { PAD } from '../pad.js';
 import type { PCB_VIA } from '../pcb_track.js';
 import type { ZONE, ZONE_FILL_STATE } from '../zone.js';

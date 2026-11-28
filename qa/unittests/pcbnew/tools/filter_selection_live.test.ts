@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Filter Selection on live items: `itemIsIncludedByFilter` and
  * `PCB_SELECTION_TOOL::filterSelection` (pcb_selection_tool.cpp:3227-3311).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { type SelectionFilter } from '@ziroeda/pcbnew/dialogs/dialog_filter_selection.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { type SelectionFilter } from '@vyzorix/pcbnew/dialogs/dialog_filter_selection.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   filterSelectionItems,
   itemIsIncludedByFilter,
-} from '@ziroeda/pcbnew/tools/pcb_selection_tool.js';
+} from '@vyzorix/pcbnew/tools/pcb_selection_tool.js';
 
 let board: BOARD;
 

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_GRID_SETTINGS`' five buttons, and `DIALOG_GRID_SETTINGS` behind two of
@@ -22,14 +22,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { drawSheetIUScale, schIUScale, type EdaIuScale } from '@ziroeda/common';
+import { drawSheetIUScale, schIUScale, type EdaIuScale } from '@vyzorix/common';
 import {
   PanelGridSettings,
   type GridSettingsSlice,
-} from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import type { GridFrameType } from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import type { GridEntry } from '@ziroeda/common/settings/grid_settings_ui.js';
-import type { EdaUnits } from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import type { GridFrameType } from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import type { GridEntry } from '@vyzorix/common/settings/grid_settings_ui.js';
+import type { EdaUnits } from '@vyzorix/common/widgets/unit_binder.js';
 
 afterEach(cleanup);
 

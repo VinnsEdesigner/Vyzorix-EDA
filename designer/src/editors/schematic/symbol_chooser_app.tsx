@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PANEL_SYMBOL_CHOOSER_APP`'s one answer: what the symbol chooser panel
  * (`eeschema/widgets/panel_symbol_chooser.tsx`) reaches in the app. Both of
  * its hosts — the Place Symbol dialog and `SYMBOL_CHOOSER_FRAME` — pass this.
  */
-import type { PANEL_SYMBOL_CHOOSER_APP } from '@ziroeda/eeschema/widgets/panel_symbol_chooser.js';
+import type { PANEL_SYMBOL_CHOOSER_APP } from '@vyzorix/eeschema/widgets/panel_symbol_chooser.js';
 import { settings } from '../../prefs/settings.js';
-import { FootprintPreviewWidget } from '@ziroeda/common/widgets/footprint_preview_widget.js';
-import { filterFootprints } from '@ziroeda/pcbnew/pcbnew.js';
+import { FootprintPreviewWidget } from '@vyzorix/common/widgets/footprint_preview_widget.js';
+import { filterFootprints } from '@vyzorix/pcbnew/pcbnew.js';
 import { loadFootprintIndex } from '../../widgets/footprint_list.js';
 import { PCB_FOOTPRINT_PREVIEW_PANEL } from '../pcb/footprint_preview_panel.js';
 import {

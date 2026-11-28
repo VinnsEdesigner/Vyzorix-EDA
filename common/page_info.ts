@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PAGE_INFO` — `common/page_info.cpp`.
@@ -89,7 +89,7 @@ export const PAPER_MM: Record<string, [number, number]> = Object.fromEntries(
  */
 import type { OUTPUTFORMATTER } from './richio.js';
 import { FormatDouble2Str } from './string_utils.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 export const PAPER_CHOICES: { id: string; label: string }[] = [
   { id: 'A5', label: _HKI('A5 148 x 210mm') },
   { id: 'A4', label: _HKI('A4 210 x 297mm') },

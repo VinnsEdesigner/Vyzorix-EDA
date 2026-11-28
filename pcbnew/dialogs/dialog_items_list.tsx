@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_ITEMS_LIST` (`pcbnew/dialogs/dialog_items_list.cpp`): a warning, and
@@ -27,9 +27,9 @@
  * nothing raises this dialog until that page grows it.
  */
 import { useState, type JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { WxCollapsiblePane } from '@ziroeda/common/widgets/wx_collapsible_pane.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { WxCollapsiblePane } from '@vyzorix/common/widgets/wx_collapsible_pane.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function DialogItemsList({
   title,

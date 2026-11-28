@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_RESTORE_LOCAL_HISTORY`
@@ -24,7 +24,7 @@ import {
   restoreCountText,
   restoreDetailText,
   type Snapshot,
-} from '@ziroeda/common/local_history.js';
+} from '@vyzorix/common/local_history.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');

@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/core",
+  "name": "@vyzorix/core",
   "version": "0.0.0",
   "description": "Small shared utilities mirroring KiCad's libs/core (mirror, flip helpers).",
   "license": "GPL-3.0-or-later",
@@ -10,6 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ziroeda/kimath": "workspace:*"
+    "@vyzorix/kimath": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/base_screen.h` + `common/base_screen.cpp`: `BASE_SCREEN`, the
@@ -7,8 +7,8 @@
  * modified flag).
  */
 
-import type { Vec2 as VECTOR2D, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { Vec2 as VECTOR2D, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { EDA_ITEM } from './eda_item.js';
 
 /**

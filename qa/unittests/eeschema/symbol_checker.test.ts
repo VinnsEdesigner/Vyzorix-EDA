@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CheckLibSymbol` / `CheckDuplicatePins` / `CheckLibSymbolGraphics`
  * (symbol_checker.cpp): reference prefix, duplicate pins, power-symbol
  * rules, hidden power pins, off-grid pins, zero-size graphics.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { CheckDuplicatePins, CheckLibSymbol } from '@ziroeda/eeschema/symbol_checker.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { CheckDuplicatePins, CheckLibSymbol } from '@vyzorix/eeschema/symbol_checker.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { describe, expect, it } from 'vitest';
 
 const units = new UNITS_PROVIDER(schIUScale, 'mm');

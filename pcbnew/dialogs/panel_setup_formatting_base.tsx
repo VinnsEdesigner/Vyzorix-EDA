@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_FORMATTING_BASE` (pcbnew/dialogs/panel_setup_formatting_base.cpp): the panel's
@@ -7,7 +7,7 @@
  * (panel_setup_formatting.tsx).
  */
 import type { JSX } from 'react';
-import { type CHECK, CheckBox, StaticLine, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { type CHECK, CheckBox, StaticLine, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -17,9 +17,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type ENTRY = { value: string; onChange: (aText: string) => void };
 

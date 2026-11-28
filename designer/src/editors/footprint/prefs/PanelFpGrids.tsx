@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Footprint Editor > Grids — `PANEL_GRID_SETTINGS`
@@ -45,10 +45,10 @@
  *    `std::clamp( idx, 0, size - 1 )` reads them.
  */
 import type { JSX } from 'react';
-import { pcbIUScale } from '@ziroeda/common';
-import { PanelGridSettings } from '@ziroeda/common/dialogs/panel_grid_settings.js';
+import { pcbIUScale } from '@vyzorix/common';
+import { PanelGridSettings } from '@vyzorix/common/dialogs/panel_grid_settings.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { toStatusUnits } from '@ziroeda/common/settings/app_settings_units.js';
+import { toStatusUnits } from '@vyzorix/common/settings/app_settings_units.js';
 
 export function PanelFpGrids({ ctx }: { ctx: PrefsContext }): JSX.Element {
   const { fpEdit, upFp } = ctx;

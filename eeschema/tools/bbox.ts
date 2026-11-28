@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Axis-aligned bounding boxes in world (internal-unit) space.
@@ -10,11 +10,11 @@
  * and, on request, its `GetBodyBoundingBox()` sibling, which stops at the body.
  */
 
-import { localToWorld, type Transform } from '@ziroeda/kimath/src/transform.js';
-import { symbolTransform } from '@ziroeda/kimath/src/transform.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { TextStyle } from '@ziroeda/common/font/font_provider.js';
-import { stringBoundaryLimits } from '@ziroeda/common/font/text_box.js';
+import { localToWorld, type Transform } from '@vyzorix/kimath/src/transform.js';
+import { symbolTransform } from '@vyzorix/kimath/src/transform.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { TextStyle } from '@vyzorix/common/font/font_provider.js';
+import { stringBoundaryLimits } from '@vyzorix/common/font/text_box.js';
 import type {
   LibPin,
   LibSymbol,

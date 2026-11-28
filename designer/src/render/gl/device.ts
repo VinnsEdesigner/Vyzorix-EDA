@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The WebGL2 device: owns the context, the programs and the buffers.
@@ -32,7 +32,7 @@ import {
   TRIANGLE_FRAG,
   TRIANGLE_VERT,
 } from './shaders.js';
-import { ATLAS_HEIGHT, ATLAS_WIDTH } from '@ziroeda/common/gal/opengl/bitmap_font.js';
+import { ATLAS_HEIGHT, ATLAS_WIDTH } from '@vyzorix/common/gal/opengl/bitmap_font.js';
 import { loadFontAtlas } from './font_atlas.js';
 import {
   DISC_STRIDE,

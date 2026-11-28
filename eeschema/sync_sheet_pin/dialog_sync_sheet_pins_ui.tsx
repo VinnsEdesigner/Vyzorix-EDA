@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The view of DIALOG_SYNC_SHEET_PINS (dialog_sync_sheet_pins_base.cpp): "Synchronize sheet pins
@@ -7,13 +7,13 @@
  * whether anything is left to match, the tip, and Close. Modeless: it stands aside while the
  * user places from it, and comes back when the placement ends.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useEffect, useReducer } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Icon } from '@ziroeda/common/widgets/icons.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Icon } from '@vyzorix/common/widgets/icons.js';
 import type { DIALOG_SYNC_SHEET_PINS } from './dialog_sync_sheet_pins.js';
 import { PanelSyncSheetPins } from './panel_sync_sheet_pins_ui.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 export function DialogSyncSheetPins({
   dlg,

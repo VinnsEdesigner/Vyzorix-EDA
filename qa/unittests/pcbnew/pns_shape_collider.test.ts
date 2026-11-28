@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ITEM::collideSimple`'s location-dependent slow path, driven by the real
@@ -20,17 +20,17 @@ import {
   type KeepoutResult,
   type PnsConstraint,
   type PnsRuleResolver,
-} from '@ziroeda/pcbnew/router/pns_node.js';
-import { setRouterIface, type NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
+} from '@vyzorix/pcbnew/router/pns_node.js';
+import { setRouterIface, type NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
 import {
   setShapeCollider,
   installLocatingShapeCollider,
-} from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ----- stubs -------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHEET_PROPERTIES` (eeschema/dialogs/dialog_sheet_properties.cpp) over
@@ -22,45 +22,45 @@
  * gated on the isUndoable out-parameter.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { DisplayErrorMessage, ShowKicadMessageDialog } from '@ziroeda/common/confirm.js';
-import { ensureFileExtension } from '@ziroeda/common/common.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { type Color4d, color4dEquals } from '@ziroeda/common/gal/color4d.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
-import { IsFullFileNameValid } from '@ziroeda/common/string_utils.js';
+import { DisplayErrorMessage, ShowKicadMessageDialog } from '@vyzorix/common/confirm.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { type Color4d, color4dEquals } from '@vyzorix/common/gal/color4d.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
+import { IsFullFileNameValid } from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
   FIELD_T,
   FieldNamesAreDuplicates,
   GetUserFieldName,
   SHEET_MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { KiCadSchematicFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { KiCadSchematicFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { DIALOG_SHEET_PROPERTIES_BASE } from './dialog_sheet_properties_base.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxCENTER, wxICON_QUESTION, wxYES_DEFAULT, wxYES_NO } from '@ziroeda/wx/defs.js';
-import { wxMakeRelativeTo } from '@ziroeda/wx/filefn.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxCENTER, wxICON_QUESTION, wxYES_DEFAULT, wxYES_NO } from '@vyzorix/wx/defs.js';
+import { wxMakeRelativeTo } from '@vyzorix/wx/filefn.js';
 import {
   type wxGridEvent,
   wxEVT_GRID_CELL_CHANGING,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxID_YES } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxID_YES } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { FIELDS_DATA_COL_ORDER, FIELDS_GRID_TABLE } from '../fields_grid_table.js';
 import type { SCH_EDIT_FRAME, SHEET_PROPERTIES_RESULT } from '../sch_edit_frame.js';
 import { SCH_FIELD } from '../sch_field.js';
 import { AUTOPLACE_ALGO } from '../sch_item.js';
 import { SCH_SHEET } from '../sch_sheet.js';
 import { SCH_SHEET_LIST, SCH_SHEET_PATH } from '../sch_sheet_path.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** WX_GRID column widths from the base class, by position, for the eight shown columns. */
 const GRID_COLUMNS = [

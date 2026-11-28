@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * How many files GerbView holds at once.
@@ -13,7 +13,7 @@
  * of a batch was refused where KiCad loads up to 128.
  */
 import { describe, expect, it } from 'vitest';
-import { GERBER_DRAWLAYERS_COUNT } from '@ziroeda/gerbview';
+import { GERBER_DRAWLAYERS_COUNT } from '@vyzorix/gerbview';
 
 describe('GERBER_DRAWLAYERS_COUNT', () => {
   it('is PCB_LAYER_ID_COUNT, 128, not 32', () => {

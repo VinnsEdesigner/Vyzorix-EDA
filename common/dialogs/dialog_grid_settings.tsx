@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GRID_SETTINGS` — `common/dialogs/dialog_grid_settings.{h,cpp}` and
@@ -27,7 +27,7 @@
  * (`dialog_grid_settings.cpp:42-43`), so they read and write in the frame's
  * display unit while `GRID` itself is always stored in millimetres.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useState } from 'react';
 import { DialogShim } from '../dialog_shim.js';
 import { MessageDialogError } from './dialog_message.js';
@@ -40,8 +40,8 @@ import {
   validateUnitValue,
 } from '../widgets/unit_binder.js';
 import type { EdaIuScale } from '../eda_units.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `m_gridSizeX.Validate( 0.001, 1000.0, EDA_UNITS::MM )`

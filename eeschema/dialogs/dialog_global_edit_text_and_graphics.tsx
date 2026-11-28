@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS` (eeschema/dialogs/dialog_global_edit_text_and_graphics.cpp,
@@ -12,22 +12,22 @@
  * TransferDataFromWindow, as DIALOG_TABLECELL_PROPERTIES does.
  */
 import { type JSX, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { COLOR4D_UNSPECIFIED, type Color4d, color4dEquals } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { type LINE_STYLE, LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
-import { unescapeString, wildCompareString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import type { CHECK_STATE } from '@ziroeda/wx/wx_checkbox.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { COLOR4D_UNSPECIFIED, type Color4d, color4dEquals } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { type LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
+import { unescapeString, wildCompareString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import type { CHECK_STATE } from '@vyzorix/wx/wx_checkbox.js';
 import { DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS_BASE } from './dialog_global_edit_text_and_graphics_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_FIELD } from '../sch_field.js';
@@ -39,8 +39,8 @@ import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { SCH_SELECTION_TOOL } from '../tools/sch_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 let g_fieldnameFilter = '';
 let g_referenceFilter = '';

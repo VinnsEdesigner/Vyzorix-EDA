@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * CVPCB's footprint viewer, `DISPLAY_FOOTPRINTS_FRAME`
@@ -20,18 +20,18 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import type { JSX } from 'react';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { DialogAssignFootprints } from '@ziroeda/cvpcb/cvpcb_mainframe_ui.js';
-import { useCvpcbApp } from '@ziroeda/designer/src/editors/schematic/cvpcb_app.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { DialogAssignFootprints } from '@vyzorix/cvpcb/cvpcb_mainframe_ui.js';
+import { useCvpcbApp } from '@vyzorix/designer/src/editors/schematic/cvpcb_app.js';
 import {
   DISPLAY_FP_LEFT_TOOLBAR,
   DISPLAY_FP_TOP_TOOLBAR,
-} from '@ziroeda/cvpcb/toolbars_display_footprints.js';
-import { fitMarginScaleFactor } from '@ziroeda/common/view/wx_view_controls.js';
-import { BITMAP } from '@ziroeda/common/bitmap_store_actions.js';
-import type { ToolEntry, ToolGroup } from '@ziroeda/common/tool/action_toolbar_types.js';
-import { EDA_FRAME_DEFAULT_SIZE } from '@ziroeda/common/eda_base_frame_size.js';
+} from '@vyzorix/cvpcb/toolbars_display_footprints.js';
+import { fitMarginScaleFactor } from '@vyzorix/common/view/wx_view_controls.js';
+import { BITMAP } from '@vyzorix/common/bitmap_store_actions.js';
+import type { ToolEntry, ToolGroup } from '@vyzorix/common/tool/action_toolbar_types.js';
+import { EDA_FRAME_DEFAULT_SIZE } from '@vyzorix/common/eda_base_frame_size.js';
 
 beforeAll(() => {
   vi.stubGlobal('fetch', async () => new Response('', { status: 404 }));

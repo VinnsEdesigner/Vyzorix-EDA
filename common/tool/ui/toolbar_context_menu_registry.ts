@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOLBAR_CONTEXT_MENU_REGISTRY` — which toolbar buttons carry a right-click
@@ -45,7 +45,7 @@
  * Nothing here is React: it is the toolbar inventory's sibling, and `qa`'s
  * tsconfig compiles `.ts` only.
  */
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import { toolbarActionMenuLabel, toolbarActionTooltip } from '../action_toolbar_actions.js';
 
 /**

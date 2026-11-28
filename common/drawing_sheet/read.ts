@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `.kicad_wks` reader: parse a drawing-sheet S-expression into a `WksSheet`.
@@ -23,11 +23,11 @@
  *  - `(repeat N)` is clamped to 1..100.
  */
 
-import { parse } from '@ziroeda/sexpr/parser.js';
+import { parse } from '@vyzorix/sexpr/parser.js';
 import { convertToNewOverbarNotation } from '../string_utils.js';
-import { childNamed, childrenNamed, args, arg, numArg } from '@ziroeda/sexpr/query.js';
-import { head, isList, type SList } from '@ziroeda/sexpr/types.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { childNamed, childrenNamed, args, arg, numArg } from '@vyzorix/sexpr/query.js';
+import { head, isList, type SList } from '@vyzorix/sexpr/types.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { BITMAP_BASE } from '../bitmap_base.js';
 import { FONT } from '../font/font.js';
 import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '../font/text_attributes.js';
@@ -57,7 +57,7 @@ import {
   type WksXY,
   type WksOption,
 } from './types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const CORNERS = new Set<WksCorner>(['ltcorner', 'rtcorner', 'lbcorner', 'rbcorner']);
 

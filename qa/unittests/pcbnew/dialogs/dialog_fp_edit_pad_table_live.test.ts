@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FP_EDIT_PAD_TABLE (pcbnew/dialogs/dialog_fp_edit_pad_table.cpp) on a live
@@ -7,14 +7,14 @@
  * has no qa for it; each expectation is read off the C++ line it cites.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import type { wxGridEvent } from '@ziroeda/wx/grid.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import type { wxGridEvent } from '@vyzorix/wx/grid.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   COL_DRILL_X,
   COL_DRILL_Y,
@@ -31,13 +31,13 @@ import {
   PAD_TABLE_COLUMN_LABELS,
   PAD_TABLE_COLUMN_WIDTHS,
   ShapeFromString,
-} from '@ziroeda/pcbnew/dialogs/dialog_fp_edit_pad_table.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB, PAD_SHAPE, PADSTACK, PADSTACK_MODE } from '@ziroeda/pcbnew/padstack.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_fp_edit_pad_table.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB, PAD_SHAPE, PADSTACK, PADSTACK_MODE } from '@vyzorix/pcbnew/padstack.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = 1_000_000;

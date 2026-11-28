@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `NETINFO_LIST::RebuildDisplayNetnames` (netinfo_list.cpp:190), and the
@@ -27,8 +27,8 @@
  *    `qa/probes/wxsplit_probe.cpp` rather than read off the documentation.
  */
 import { describe, expect, it } from 'vitest';
-import { displayNetnames, displayNetname } from '@ziroeda/pcbnew/netinfo.js';
-import { wxSplit } from '@ziroeda/common/string_utils.js';
+import { displayNetnames, displayNetname } from '@vyzorix/pcbnew/netinfo.js';
+import { wxSplit } from '@vyzorix/common/string_utils.js';
 
 const names = (entries: [number, string][]): Map<number, string> =>
   displayNetnames(new Map(entries));

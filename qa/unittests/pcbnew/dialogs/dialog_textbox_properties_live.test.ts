@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TEXTBOX_PROPERTIES on a live PCB_TEXTBOX
  * (dialog_textbox_properties.cpp): the controls and OK as one BOARD_COMMIT.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DIALOG_TEXTBOX_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_textbox_properties.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PCB_TEXTBOX } from '@ziroeda/pcbnew/pcb_textbox.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DIALOG_TEXTBOX_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_textbox_properties.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PCB_TEXTBOX } from '@vyzorix/pcbnew/pcb_textbox.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/length_delay_calculation/length_delay_calculation_item.h` / `.cpp`.
@@ -11,10 +11,10 @@ import {
   IsCopperLayerLowerThan,
   type PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/common/layer_id.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import type { BOARD } from '../board.js';
 import type { PAD } from '../pad.js';
 import type { PCB_VIA } from '../pcb_track.js';

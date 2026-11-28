@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FIND` (pcbnew/dialogs/dialog_find.cpp): the board's Find. The hit
@@ -9,17 +9,17 @@
  * The window that draws it is `DialogPcbFind` in dialog_find.tsx.
  */
 import { type JSX, useReducer } from 'react';
-import { KeyNameFromKeyCode } from '@ziroeda/common/hotkeys_basic.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import { KeyNameFromKeyCode } from '@vyzorix/common/hotkeys_basic.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import { DIALOG_FIND_BASE } from './dialog_find_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { EDA_SEARCH_MATCH_MODE } from '@ziroeda/common/eda_search_data.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { EDA_SEARCH_MATCH_MODE } from '@vyzorix/common/eda_search_data.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { type BOARD, BOARD_LISTENER } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The dialog's checkboxes (`dialog_find_base.cpp`). */
 export interface FIND_OPTIONS {

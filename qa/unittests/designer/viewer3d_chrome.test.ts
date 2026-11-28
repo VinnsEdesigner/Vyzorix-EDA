@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The 3D viewer's frame chrome, pinned against KiCad's own sources.
@@ -22,15 +22,15 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync } from 'node:fs';
-import { BITMAP } from '@ziroeda/common/bitmap_store_actions.js';
-import { VIEWER3D_TOP_TOOLBAR } from '@ziroeda/3d-viewer/toolbars_3d.js';
+import { BITMAP } from '@vyzorix/common/bitmap_store_actions.js';
+import { VIEWER3D_TOP_TOOLBAR } from '@vyzorix/3d-viewer/toolbars_3d.js';
 import {
   buildViewer3DMenus,
   type Viewer3DMenuActions,
   type Viewer3DMenuState,
-} from '@ziroeda/3d-viewer/3d_menubar.js';
-import type { ToolButton, ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/3d-viewer/3d_menubar.js';
+import type { ToolButton, ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 const buttons = (entries: readonly ToolEntry[]): ToolButton[] =>
   entries.flatMap((e) =>

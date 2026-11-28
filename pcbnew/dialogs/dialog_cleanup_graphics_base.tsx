@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_CLEANUP_GRAPHICS_BASE` (pcbnew/dialogs/dialog_cleanup_graphics_base.cpp): the sizer tree,
@@ -7,10 +7,10 @@
  * (dialog_cleanup_graphics.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { RC_TREE_MODEL, RC_TREE_NODE, RC_TREE_VIEW_STATE } from '@ziroeda/common/rc_item.js';
-import { RcTreeView } from '@ziroeda/common/widgets/rc_tree_view.js';
-import { type CHECK, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { RC_TREE_MODEL, RC_TREE_NODE, RC_TREE_VIEW_STATE } from '@vyzorix/common/rc_item.js';
+import { RcTreeView } from '@vyzorix/common/widgets/rc_tree_view.js';
+import { type CHECK, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -21,9 +21,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_CLEANUP_GRAPHICS_BASE_PROPS {
   m_createRectanglesOpt: CHECK;

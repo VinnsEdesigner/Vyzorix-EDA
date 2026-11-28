@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS (`eeschema/dialogs/dialog_global_edit_text_and_graphics.cpp`)
@@ -7,23 +7,23 @@
  * on every sheet, and that the whole edit is one undo step.
  */
 import { resolve } from 'node:path';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS,
   type GLOBAL_EDIT_VALUES,
-} from '@ziroeda/eeschema/dialogs/dialog_global_edit_text_and_graphics.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SYMBOL_ORIENTATION_T } from '@ziroeda/eeschema/symbol.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+} from '@vyzorix/eeschema/dialogs/dialog_global_edit_text_and_graphics.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SYMBOL_ORIENTATION_T } from '@vyzorix/eeschema/symbol.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schToolHarness } from './support/sch_tool_harness.js';
 

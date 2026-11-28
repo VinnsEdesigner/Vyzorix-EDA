@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import {
   importedRecords,
@@ -7,12 +7,12 @@ import {
   strokeTypeOf,
   type IMPORTED_RECORD,
 } from './support/imported_records.js';
-import { LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
+import { LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
 import { describe, it, expect } from 'vitest';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
 import {
   COLOR4D_UNSPECIFIED,
   GRAPHICS_IMPORTER_BUFFER,
@@ -23,9 +23,9 @@ import {
   POLY_FILL_RULE,
   matrixIdentity,
   type MATRIX3x3D,
-} from '@ziroeda/common/import_gfx/graphics_importer.js';
-import { setupSplineOrLine } from '@ziroeda/common/import_gfx/graphics_importer.js';
-import { GRAPHICS_IMPORTER_PCBNEW } from '@ziroeda/pcbnew/import_gfx/graphics_importer_pcbnew.js';
+} from '@vyzorix/common/import_gfx/graphics_importer.js';
+import { setupSplineOrLine } from '@vyzorix/common/import_gfx/graphics_importer.js';
+import { GRAPHICS_IMPORTER_PCBNEW } from '@vyzorix/pcbnew/import_gfx/graphics_importer_pcbnew.js';
 
 /** A stroke the parsers would build: width in mm, plus a line style. */
 const stroke = (width: number, style = LINE_STYLE.SOLID): IMPORTED_STROKE =>

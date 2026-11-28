@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PLACEFILE_GERBER_WRITER (`pcbnew/exporters/gerber_placefile_writer.cpp`):
@@ -12,29 +12,29 @@
  * `SetFileSink`, as GENDRILL_WRITER_BASE's do.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { MALFORMED_B_COURTYARD, MALFORMED_F_COURTYARD } from '@ziroeda/common/eda_item_flags.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { MALFORMED_B_COURTYARD, MALFORMED_F_COURTYARD } from '@vyzorix/common/eda_item_flags.js';
 import {
   ConvertNotAllowedCharsInGerber,
   GBR_APERTURE_ATTRIB,
   GBR_METADATA,
-} from '@ziroeda/common/gbr_metadata.js';
+} from '@vyzorix/common/gbr_metadata.js';
 import {
   GBR_CMP_PNP_METADATA,
   GBR_NETINFO_TYPE,
   MOUNT_TYPE,
-} from '@ziroeda/common/gbr_netlist_metadata.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
-import { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
-import { unescapeString as UnescapeString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/gbr_netlist_metadata.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
+import { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
+import { unescapeString as UnescapeString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import { FP_SMD, FP_THROUGH_HOLE, type FOOTPRINT } from '../footprint.js';
 import type { PAD } from '../pad.js';

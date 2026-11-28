@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 WT = Path(__file__).resolve().parents[2]
-BIN = Path("/home/akshay/ziro-designer-1/node_modules/.bin")
+BIN = Path("/home/akshay/vyzorix-designer-1/node_modules/.bin")
 
 D = "designer/src"
 P = "pcb_calculator"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pcbnew/dialogs/panel_assign_component_classes_base.cpp, Add() for Add(): the Component Classes
@@ -9,8 +9,8 @@
  * (panel_assign_component_classes.tsx).
  */
 import type { JSX, ReactNode } from 'react';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { Combo, TextCombo } from '@ziroeda/wx/combobox.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { Combo, TextCombo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   CheckBox,
@@ -20,7 +20,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -31,10 +31,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { ScrolledWindow } from '@ziroeda/wx/scrolwin.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { ScrolledWindow } from '@vyzorix/wx/scrolwin.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const CV = wxALIGN_CENTER_VERTICAL;
 

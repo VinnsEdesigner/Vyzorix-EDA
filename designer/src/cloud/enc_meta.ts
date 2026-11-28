@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A project's name and manifest, as the server holds them: encrypted under the
  * project key, one opaque string in `projects.enc_meta`.

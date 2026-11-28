@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/tools/gerbview_control.cpp` + `.h`: `GERBVIEW_CONTROL`, the
@@ -10,17 +10,17 @@
  * bound there.
  */
 
-import { DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { GERBVIEW_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { unescapeString as UnescapeString } from '@ziroeda/common/string_utils.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { EVENTS, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { kicadPcbWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
+import { DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { GERBVIEW_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { unescapeString as UnescapeString } from '@vyzorix/common/string_utils.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { EVENTS, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { kicadPcbWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import { DIALOG_MAP_GERBER_LAYERS_TO_PCB } from '../dialogs/dialog_map_gerber_layers_to_pcb.js';
 import { GERBVIEW_CONTROL_Print } from '../dialogs/dialog_print_gerbview.js';
 import { EXCELLON_IMAGE } from '../excellon_read_drill_file.js';
@@ -30,7 +30,7 @@ import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
 import type { GERBVIEW_PAINTER, GERBVIEW_RENDER_SETTINGS } from '../gerbview_painter.js';
 import { GERBVIEW_ACTIONS } from './gerbview_actions.js';
 import { GERBVIEW_SELECTION_TOOL } from './gerbview_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /// `#define NAMELESS_PROJECT _( "untitled" )` (include/project.h:44)
 const NAMELESS_PROJECT = 'untitled';

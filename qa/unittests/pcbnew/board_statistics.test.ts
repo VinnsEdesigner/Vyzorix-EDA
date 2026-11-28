@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board statistics over the live BOARD.
@@ -10,14 +10,14 @@
  * than by re-running the code.
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
-import { CollectDrillLineItems, sameDrillLineItem } from '@ziroeda/pcbnew/board_statistics.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
+import { CollectDrillLineItems, sameDrillLineItem } from '@vyzorix/pcbnew/board_statistics.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   ComputeBoardStatistics,
   FormatBoardStatisticsJson,
@@ -25,17 +25,17 @@ import {
   InitializeBoardStatisticsData,
   ResetCounts,
   STATISTICS_INT_MAX,
-} from '@ziroeda/pcbnew/board_statistics_report.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { FOOTPRINT, FOOTPRINT_ATTR_T } from '@ziroeda/pcbnew/footprint.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB, PAD_DRILL_SHAPE, PAD_PROP, PAD_SHAPE } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_ARC, PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { VIATYPE } from '@ziroeda/pcbnew/pcb_track_types.js';
-import { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/pcbnew/board_statistics_report.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { FOOTPRINT, FOOTPRINT_ATTR_T } from '@vyzorix/pcbnew/footprint.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB, PAD_DRILL_SHAPE, PAD_PROP, PAD_SHAPE } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_ARC, PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { VIATYPE } from '@vyzorix/pcbnew/pcb_track_types.js';
+import { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 
 const P = (x: number, y: number) => ({ x, y });
 

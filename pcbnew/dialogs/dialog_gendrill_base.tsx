@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GENDRILL_BASE` (dialog_gendrill_base.cpp): the sizer tree, Add() for Add(). Values,
  * enables and events are props; the behaviour is DIALOG_GENDRILL's (dialog_gendrill.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   type CHECK,
@@ -18,7 +18,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -29,7 +29,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -37,9 +37,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The base's choice lists. */
 export const DRILL_MAP_CHOICES = [

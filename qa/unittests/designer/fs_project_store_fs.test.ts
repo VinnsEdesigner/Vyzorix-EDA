@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The account's tree, run against a real IndexedDB.
@@ -13,13 +13,13 @@
  */
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FsErrorCode } from '@ziroeda/designer/src/fs/filesystem.js';
+import { FsErrorCode } from '@vyzorix/designer/src/fs/filesystem.js';
 import {
   projectAt,
   projectStoreFileSystem,
   setCloudOnlyProjects,
-} from '@ziroeda/designer/src/fs/project_store_fs.js';
-import { USER_DIRS } from '@ziroeda/designer/src/fs/chooser_places.js';
+} from '@vyzorix/designer/src/fs/project_store_fs.js';
+import { USER_DIRS } from '@vyzorix/designer/src/fs/chooser_places.js';
 import {
   deleteProject,
   exportProject,
@@ -28,7 +28,7 @@ import {
   listSyncMeta,
   saveProject,
   USER_DIR_IDS,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -75,7 +75,7 @@ async function wipe(): Promise<void> {
   // projects store, so nothing above touches it, and a row left there is
   // carried into the next test's Templates the moment it is created.
   await new Promise<void>((resolve) => {
-    const req = indexedDB.open('ziroeda-templates', 2);
+    const req = indexedDB.open('vyzorix-templates', 2);
     req.onupgradeneeded = () => {
       const d = req.result;
       if (!d.objectStoreNames.contains('templates'))
@@ -499,7 +499,7 @@ describe('the sheets saved while Templates was a store of its own', () => {
   /** The `template-files` object store, written the way the deleted module did. */
   async function seedLegacy(rows: { path: string; text: string; deletedAt?: number }[]) {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open('ziroeda-templates', 2);
+      const req = indexedDB.open('vyzorix-templates', 2);
       req.onupgradeneeded = () => {
         const d = req.result;
         if (!d.objectStoreNames.contains('templates'))

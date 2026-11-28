@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import { describe, expect, it } from 'vitest';
 import {
   approximateSegmentAsRect,
@@ -11,13 +11,13 @@ import {
   polyAsAxisAlignedRect,
   rectBreakouts,
   SMART_PADS_FORBIDDEN_ANGLES,
-} from '@ziroeda/pcbnew/router/pns_optimizer.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_optimizer.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 const NET_A: NetHandle = { name: 'A' };
@@ -175,7 +175,7 @@ describe('customBreakouts', () => {
   });
 });
 
-describe('computeBreakouts: the dispatch over Ziro’s shape union', () => {
+describe('computeBreakouts: the dispatch over Vyzorix’s shape union', () => {
   const solidWith = (shape: Shape): PnsSolid => {
     const s = new PnsSolid();
     s.setShape(shape);
@@ -185,7 +185,7 @@ describe('computeBreakouts: the dispatch over Ziro’s shape union', () => {
   };
 
   it('sends a rectangular pad to rectBreakouts, not to the ray caster', () => {
-    // Ziro has no rectangle shape, so a rect pad arrives as a poly. Taking the
+    // Vyzorix has no rectangle shape, so a rect pad arrives as a poly. Taking the
     // union literally would give it eight ray casts where KiCad gives twelve
     // with the long-axis offset — and oblong pads are what this pass is for.
     const pad = solidWith({

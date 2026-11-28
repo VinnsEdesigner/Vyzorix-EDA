@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Align to top / bottom / left / right / middle / centre. Counterpart:
@@ -20,17 +20,17 @@
  * where nothing will connect to them.
  */
 
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IS_MOVING } from '@ziroeda/common/eda_item_flags.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IS_MOVING } from '@vyzorix/common/eda_item_flags.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { SCH_COLLECTOR } from '../sch_collectors.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -40,8 +40,8 @@ import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_LINE_WIRE_BUS_TOOL } from './sch_line_wire_bus_tool.js';
 import { SCH_SELECTION } from './sch_selection.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 type ITEM_BOX = [SCH_ITEM, BOX2I];
 

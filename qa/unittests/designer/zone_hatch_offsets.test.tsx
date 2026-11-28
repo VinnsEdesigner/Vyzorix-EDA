@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Board Stackup > Zone Hatch Offsets —
@@ -19,16 +19,16 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { useState, type JSX } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PanelPcbZoneHatchOffsets } from '@ziroeda/pcbnew/dialogs/panel_setup_zone_hatch_offsets.js';
+import { PanelPcbZoneHatchOffsets } from '@vyzorix/pcbnew/dialogs/panel_setup_zone_hatch_offsets.js';
 import {
   ZONE_LAYER_GRID_COLUMNS,
   ZoneLayerPropertiesGrid,
-} from '@ziroeda/pcbnew/zone_layer_properties_grid.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/pcbnew/zone_layer_properties_grid.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { freshBoardSetup, readSetup, writeSetup } from './board_setup_test_utils.js';
-import { AllCuMask, LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { syncCopperLayers } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
-import type { ZoneLayerPropertiesMap } from '@ziroeda/pcbnew/dialogs/panel_setup_zone_hatch_offsets.js';
+import { AllCuMask, LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { syncCopperLayers } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
+import type { ZoneLayerPropertiesMap } from '@vyzorix/pcbnew/dialogs/panel_setup_zone_hatch_offsets.js';
 
 afterEach(cleanup);
 

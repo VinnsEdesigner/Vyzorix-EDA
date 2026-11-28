@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Project Rescue Helper's candidate finder.
@@ -10,9 +10,9 @@
  * one that is live without a cache library.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema';
-import { unescapeString } from '@ziroeda/common';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema';
+import { unescapeString } from '@vyzorix/common';
 import {
   findRescues,
   pinsConflictWith,
@@ -24,9 +24,9 @@ import {
   repointSymbols,
   RESCUE_PIN_TESTS,
   type RescueSources,
-} from '@ziroeda/eeschema/project_rescue.js';
-import { readLegacySymbolLibrary } from '@ziroeda/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
-import type { LibSymbol, Schematic, SchSymbol } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/project_rescue.js';
+import { readLegacySymbolLibrary } from '@vyzorix/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
+import type { LibSymbol, Schematic, SchSymbol } from '@vyzorix/eeschema/types.js';
 
 const BODY = `
   (property "Reference" "R" (at 0 0 0))

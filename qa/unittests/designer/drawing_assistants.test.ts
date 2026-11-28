@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TWO_POINT_ASSISTANT`, `ARC_ASSISTANT` and the `DrawTextNextToCursor` /
@@ -11,21 +11,21 @@
  * refinement.
  */
 import { describe, expect, it } from 'vitest';
-import { ARC_GEOM_MANAGER } from '@ziroeda/common/preview_items/arc_geom_manager.js';
+import { ARC_GEOM_MANAGER } from '@vyzorix/common/preview_items/arc_geom_manager.js';
 import {
   arcCursorStrings,
   arcMidPoint,
   drawArcAssistant,
-} from '@ziroeda/common/preview_items/arc_assistant.js';
+} from '@vyzorix/common/preview_items/arc_assistant.js';
 import {
   drawTwoPointAssistant,
   twoPointCursorStrings,
-} from '@ziroeda/common/preview_items/two_point_assistant.js';
-import { angleIsSpecial, specialAngleColour } from '@ziroeda/common/preview_items/draw_context.js';
+} from '@vyzorix/common/preview_items/two_point_assistant.js';
+import { angleIsSpecial, specialAngleColour } from '@vyzorix/common/preview_items/draw_context.js';
 import {
   constantLinePitchPx,
   drawTextNextToCursor,
-} from '@ziroeda/common/preview_items/preview_utils.js';
+} from '@vyzorix/common/preview_items/preview_utils.js';
 
 /** pcbnew's internal units per millimetre. */
 const IU = 1e6;

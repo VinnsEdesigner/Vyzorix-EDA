@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LABEL_PROPERTIES` (eeschema/dialogs/dialog_label_properties.cpp, with its layout from
@@ -28,31 +28,31 @@
  */
 
 import { type JSX, useReducer, useRef, useState } from 'react';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   FIELD_T,
   FieldNamesAreDuplicates,
   GLOBALLABEL_MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import { DIALOG_LABEL_PROPERTIES_BASE, type LABEL_ENTRY } from './dialog_label_properties_base.js';
 import {
   type wxGridEvent,
   wxEVT_GRID_CELL_CHANGING,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { FIELDS_DATA_COL_ORDER, FIELDS_GRID_TABLE } from '../fields_grid_table.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -66,9 +66,9 @@ import {
 } from '../sch_label.js';
 import { SCH_SCREENS } from '../sch_screen.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The radio buttons of m_shapeSizer, in the base dialog's order. */
 const LABEL_SHAPES: { shape: LABEL_FLAG_SHAPE; label: string }[] = [

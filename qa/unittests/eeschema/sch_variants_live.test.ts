@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Design variants on the live model: the toolbar's variant choice (toolbars_sch_editor.cpp:
@@ -7,18 +7,18 @@
  * SCH_EDITOR_CONTROL's Add / Remove / Edit Description (sch_edit_frame.cpp:3060-3170).
  */
 import { resolve } from 'node:path';
-import type { WX_INFOBAR } from '@ziroeda/common/eda_base_frame.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { GetDefaultVariantName } from '@ziroeda/common/string_utils.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import type { WX_INFOBAR } from '@vyzorix/common/eda_base_frame.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { GetDefaultVariantName } from '@vyzorix/common/string_utils.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import type {
   NEW_VARIANT_DIALOG_ARG,
   SCH_EDIT_FRAME_HOOKS,
   VARIANT_CHOICE,
   VARIANT_DESCRIPTION_DIALOG_ARG,
-} from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SINGLE_CHOICE_ARG } from '@ziroeda/eeschema/tools/assign_footprints.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
+} from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SINGLE_CHOICE_ARG } from '@vyzorix/eeschema/tools/assign_footprints.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

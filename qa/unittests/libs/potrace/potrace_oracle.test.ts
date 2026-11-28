@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * libs/potrace against KiCad 10.0.5's own vendored potracelib.
  *
@@ -21,7 +21,7 @@ import {
   potrace_trace,
   POTRACE_STATUS_OK,
   type potrace_path_t,
-} from '@ziroeda/potrace';
+} from '@vyzorix/potrace';
 
 interface OraclePath {
   sign: string;

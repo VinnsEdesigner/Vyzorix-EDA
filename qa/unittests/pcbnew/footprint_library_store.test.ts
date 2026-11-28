@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FOOTPRINT_LIBRARY_STORE, the browser's FOOTPRINT_LIBRARY_ADAPTER
@@ -8,9 +8,9 @@
  * plugin's IO_ERRORs swallowed the way the adapter swallows them.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { BOARD, BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT_LIBRARY_STORE, SAVE_T } from '@ziroeda/pcbnew/footprint_library_adapter.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { BOARD, BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT_LIBRARY_STORE, SAVE_T } from '@vyzorix/pcbnew/footprint_library_adapter.js';
 
 const U = (n: number): string => `00000000-0000-0000-0000-${String(n).padStart(12, '0')}`;
 

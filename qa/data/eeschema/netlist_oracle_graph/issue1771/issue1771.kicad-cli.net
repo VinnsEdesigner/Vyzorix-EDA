@@ -1,7 +1,7 @@
 (export
 	(version "E")
 	(design
-		(source "/home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue1771/issue1771.kicad_sch")
+		(source "/home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue1771/issue1771.kicad_sch")
 		(date "2026-09-29T01:37:10")
 		(tool "Eeschema 10.0.6-10.0.6~ubuntu24.04.1")
 		(sheet

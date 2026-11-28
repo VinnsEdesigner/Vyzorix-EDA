@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_UNUSED_PAD_LAYERS' window (dialog_unused_pad_layers.cpp) on its base: the four boxes,
@@ -9,12 +9,12 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { COMMIT } from '@ziroeda/common/commit.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
 import {
   DIALOG_UNUSED_PAD_LAYERS,
   DialogUnusedPadLayers,
-} from '@ziroeda/pcbnew/dialogs/dialog_unused_pad_layers.js';
-import type { PCB_BASE_FRAME } from '@ziroeda/pcbnew/pcb_base_frame.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_unused_pad_layers.js';
+import type { PCB_BASE_FRAME } from '@vyzorix/pcbnew/pcb_base_frame.js';
 
 afterEach(cleanup);
 

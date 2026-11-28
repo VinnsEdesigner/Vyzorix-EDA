@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FILTER_SELECTION (pcbnew/dialogs/dialog_filter_selection.cpp): the boxes it shows and
@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DIALOG_FILTER_SELECTION,
   type SelectionFilter,
-} from '@ziroeda/pcbnew/dialogs/dialog_filter_selection.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_filter_selection.js';
 
 /** `DIALOG_FILTER_SELECTION::OPTIONS`' member initialisers: every one true. */
 const defaults = (): SelectionFilter => ({

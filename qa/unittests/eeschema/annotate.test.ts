@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol annotation (counterpart eeschema/annotate.cpp +
@@ -7,8 +7,8 @@
  * position, with keep/reset, sheet-× algos, scope, and power-symbol exclusion.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   REFDES_TRACKER,
   annotateHierarchy,
@@ -19,7 +19,7 @@ import {
   defaultAnnotateOptions,
   type AnnotateOptions,
   type AnnotateSheet,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 // Three resistors placed left→right at increasing X (R?, R?, R2) plus a power
 // symbol (#PWR01) which must never be re-annotated.

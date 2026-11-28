@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences pages are reached by id, never by import, and are built only when
@@ -33,7 +33,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { PAGES } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
+import { PAGES } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -122,8 +122,8 @@ describe('pages are constructed lazily', () => {
     // is KiCad's one-line _HKI marker, which the page titles are stored behind.
     expect(staticImports(src)).toEqual([
       './types.js',
-      '@ziroeda/common/frame_type.js',
-      '@ziroeda/include/i18n_utility.js',
+      '@vyzorix/common/frame_type.js',
+      '@vyzorix/include/i18n_utility.js',
     ]);
     expect(dynamicImports(src)).toEqual([]);
   });
@@ -183,7 +183,7 @@ describe('no editor reaches into another editor', () => {
       '../../pcbnew/dialogs/panel_display_options.tsx',
     ];
     for (const rel of users) {
-      expect(read(rel), rel).toContain("from '@ziroeda/common/dialogs/cross_probing_group.js'");
+      expect(read(rel), rel).toContain("from '@vyzorix/common/dialogs/cross_probing_group.js'");
     }
   });
 });

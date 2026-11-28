@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 //
 // GENERATED FILE -- do not hand-edit.
-// Produced by ~/ziro-colortheme-gen.py from the KiCad 10.0.5 reference tree:
+// Produced by ~/vyzorix-colortheme-gen.py from the KiCad 10.0.5 reference tree:
 //   common/settings/builtin_color_themes.h   (s_defaultTheme, s_classicTheme,
 //                                             s_copperColors, s_userColors)
 //   common/gal/color4d.cpp                   (colorRefs(), the legacy palette)
@@ -28,7 +28,7 @@
  */
 import type { Color4d } from '../gal/color4d.js';
 import { LEGACY_COLORS, type EdaColorName } from '../gal/color4d.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `CSS_COLOR( r, g, b, a )` -- 8-bit channels, normalised. */
 const css = (r: number, g: number, b: number, a: number): Color4d => ({

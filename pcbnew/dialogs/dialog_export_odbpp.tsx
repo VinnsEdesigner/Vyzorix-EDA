@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_EXPORT_ODBPP (`dialog_export_odbpp_base.cpp` + `dialog_export_odbpp.{h,cpp}`), File >
@@ -23,20 +23,20 @@
  */
 import { gzipSync, zipSync } from 'fflate';
 import { useState, type JSX } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   JOB_EXPORT_PCB_ODB,
   ODB_COMPRESSION,
   ODB_UNITS,
-} from '@ziroeda/common/jobs/job_export_pcb_odb.js';
-import { RPT_SEVERITY_ERROR, type Reporter } from '@ziroeda/common/reporter.js';
-import { wxTarOutputStream } from '@ziroeda/wx/tarstrm.js';
+} from '@vyzorix/common/jobs/job_export_pcb_odb.js';
+import { RPT_SEVERITY_ERROR, type Reporter } from '@vyzorix/common/reporter.js';
+import { wxTarOutputStream } from '@vyzorix/wx/tarstrm.js';
 import type { BOARD } from '../board.js';
 import { PCB_IO_ODBPP } from '../pcb_io/odbpp/pcb_io_odbpp.js';
 import { DIALOG_EXPORT_ODBPP_BASE } from './dialog_export_odbpp_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What the dialog hands BOARD_EDITOR_CONTROL::GenerateODBPPFiles on OK. */
 export interface ODBPP_DIALOG_RESULT {

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_TREE_RENDERER::Render` draws the canvas-item outline on every paint, from the Item cell's
@@ -13,9 +13,9 @@
  */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
-import { makeItemNode } from '@ziroeda/common/lib_tree_model.js';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import { SymbolTreeSynchronizingAdapter } from '@ziroeda/eeschema/symbol_tree_synchronizing_adapter.js';
+import { makeItemNode } from '@vyzorix/common/lib_tree_model.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import { SymbolTreeSynchronizingAdapter } from '@vyzorix/eeschema/symbol_tree_synchronizing_adapter.js';
 
 let cell = { width: 300, height: 150 };
 let observers: (() => void)[] = [];

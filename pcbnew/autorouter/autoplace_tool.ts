@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/autorouter/autoplace_tool.cpp`: AUTOPLACE_TOOL, the two Autoplace
@@ -9,19 +9,19 @@
  * KiCad's overlay, refresh callback and WX_PROGRESS_REPORTER show the run as it
  * goes; this run is synchronous, so the commit's push is the only redraw.
  */
-import { PCB_LAYER_ID, LayerName } from '@ziroeda/common/layer_id.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { PCB_LAYER_ID, LayerName } from '@vyzorix/common/layer_id.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import { PCB_ACTIONS } from '../tools/pcb_actions.js';
 import { PCB_TOOL_BASE } from '../tools/pcb_tool_base.js';
 import { AR_AUTOPLACER, AR_RESULT } from './ar_autoplacer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class AUTOPLACE_TOOL extends PCB_TOOL_BASE {
   constructor() {

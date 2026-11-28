@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** DumpJson against files KiCad itself wrote. */
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import { DumpDouble, DumpJson } from '@ziroeda/common/settings/json_dump.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import { DumpDouble, DumpJson } from '@vyzorix/common/settings/json_dump.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 
 // KiCad's own qa file, copied into qa/data so CI (which has no kicad-reference) runs this.
 const DATA = fileURLToPath(new URL('../../data/pcbnew/', import.meta.url));

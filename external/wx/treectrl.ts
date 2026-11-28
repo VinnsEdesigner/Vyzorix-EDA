@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxGenericTreeCtrl` (`wx/generic/treectlg.h`) as a model: the items, their text, client data,
  * expanded state and the single selection, filled and read by the frame's own code. GTK builds its

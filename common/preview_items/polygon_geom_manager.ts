@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `POLYGON_GEOM_MANAGER` — the corner-by-corner outline every KiCad polygon
@@ -34,11 +34,11 @@
  * zone properties dialog is cancelled, and the outline never starts.
  */
 
-import { EDA_ANGLE, ANGLE_45 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { LeaderMode, vectorSnapped45 } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { segIntersect, segSquaredDistanceToPoint } from '@ziroeda/kimath/src/geometry/seg.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { EDA_ANGLE, ANGLE_45 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { LeaderMode, vectorSnapped45 } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { segIntersect, segSquaredDistanceToPoint } from '@vyzorix/kimath/src/geometry/seg.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /**
  * Re-exported so a caller that reaches for the manager gets its mode with it.

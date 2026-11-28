@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/geda/sch_io_geda.cpp` / `.h`: `SCH_IO_GEDA`, the gEDA / Lepton EDA
@@ -15,24 +15,24 @@
  * of `\n`, `\r\n`, `\r` ends one), `wxStringTokenizer` over white space (empty tokens
  * skipped), and `wxString::ToLong`, which stores what strtol read even when it then fails.
  */
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF_MM } from '@ziroeda/kimath/src/base_units.js';
-import { ANGLE_90, ANGLE_180, ANGLE_270 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF_MM } from '@vyzorix/kimath/src/base_units.js';
+import { ANGLE_90, ANGLE_180, ANGLE_270 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { DEFAULT_SCH_ENTRY_SIZE } from '../../default_values.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_BITMAP } from '../../sch_bitmap.js';
@@ -52,9 +52,9 @@ import type { SCHEMATIC } from '../../schematic.js';
 import { SYMBOL_ORIENTATION_T } from '../../symbol.js';
 import { SCH_IO, type SCH_IO_PROPERTIES } from '../sch_io.js';
 import { GEDA_BUILTIN_SYMBOLS } from './geda_builtin_symbols.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const GEDA_DEFAULT_TEXT_SIZE_MILS = 50;
 

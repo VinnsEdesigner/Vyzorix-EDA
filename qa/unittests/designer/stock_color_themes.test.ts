@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The stock colours directory holds KiCad's themes, not ours.
@@ -13,24 +13,24 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { DEFAULT_REPOSITORY } from '@ziroeda/designer/src/pcm/defaultRepo.js';
+import { DEFAULT_REPOSITORY } from '@vyzorix/designer/src/pcm/defaultRepo.js';
 import {
   STOCK_COLOR_THEMES,
   colorSettingsById,
   colorSettingsList,
   stockThemeId,
-} from '@ziroeda/designer/src/prefs/color_settings_list.js';
-import { colorThemeOptions } from '@ziroeda/common/dialogs/panel_color_settings.js';
+} from '@vyzorix/designer/src/prefs/color_settings_list.js';
+import { colorThemeOptions } from '@vyzorix/common/dialogs/panel_color_settings.js';
 import {
   overrideItemColorsFor,
   resolveThemeById,
-} from '@ziroeda/designer/src/prefs/useSettings.js';
+} from '@vyzorix/designer/src/prefs/useSettings.js';
 import {
   PCB_THEMES,
   setColorSettingsByIdProvider,
   themeByFilename,
-} from '@ziroeda/pcbnew/pcbTheme.js';
-import { themeFilesFor } from '@ziroeda/designer/src/prefs/theme_files.js';
+} from '@vyzorix/pcbnew/pcbTheme.js';
+import { themeFilesFor } from '@vyzorix/designer/src/prefs/theme_files.js';
 
 const DIR = resolve(import.meta.dirname, '../../../designer/src/assets/color_schemes');
 const stock = (stem: string) => STOCK_COLOR_THEMES.find((t) => t.id === stockThemeId(stem))!;
@@ -162,8 +162,8 @@ describe('a stock theme reaches every consumer without a manager', () => {
   });
 
   it('an id nothing knows is KiCad Default, as GetColorSettings falls back', () => {
-    expect(colorSettingsById('pcm:com.ziroeda.theme.nord')).toBeUndefined();
-    expect(themeByFilename('pcm:com.ziroeda.theme.nord')).toBe(PCB_THEMES[0]);
+    expect(colorSettingsById('pcm:com.vyzorix.theme.nord')).toBeUndefined();
+    expect(themeByFilename('pcm:com.vyzorix.theme.nord')).toBe(PCB_THEMES[0]);
   });
 
   it("is not in the user's theme folder: Open Theme Folder is GetColorSettingsPath()", () => {

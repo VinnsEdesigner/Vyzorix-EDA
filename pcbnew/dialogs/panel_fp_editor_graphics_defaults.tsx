@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Footprint Editor > Graphics Defaults —
@@ -57,12 +57,12 @@
 import { type JSX, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PANEL_FP_EDITOR_GRAPHICS_DEFAULTS_BASE } from './panel_fp_editor_graphics_defaults_base.js';
 import { PanelSetupDimensions, type DimensionDefaults } from './panel_setup_dimensions.js';
-import { PCB_IU_PER_MM, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { stringFromValue } from '@ziroeda/common/widgets/unit_binder.js';
-import { toStatusUnits } from '@ziroeda/common/settings/app_settings_units.js';
+import { PCB_IU_PER_MM, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { stringFromValue } from '@vyzorix/common/widgets/unit_binder.js';
+import { toStatusUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   wxALIGN_CENTER,
   wxALIGN_LEFT,
@@ -71,16 +71,16 @@ import {
   wxGridCellBoolRenderer,
   type wxGridEvent,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import {
   GRAPHICS_ROWS,
   checkFpGraphicsRow,
   type FP_GRAPHICS_LINE_CLASS_LIKE as FpGraphicsLineClass,
   type FP_GRAPHICS_TEXT_CLASS_LIKE as FpGraphicsTextClass,
 } from '../footprint_editor_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `COL_*` (`panel_fp_editor_graphics_defaults.cpp:38-45`). */
 const COL_LINE_THICKNESS = 0;

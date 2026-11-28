@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PAD_PROPERTIES_BASE` (pcbnew/dialogs/dialog_pad_properties_base.cpp): the sizer tree,
@@ -9,9 +9,9 @@
  * `prepareCanvas`'s `m_padPreviewSizer->Add( m_padPreviewGAL, 12, wxEXPAND | wxALL, 5 )`.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { NetSelector, type NetSelectorProps } from '@ziroeda/common/widgets/net_selector.js';
-import { TextCombo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { NetSelector, type NetSelectorProps } from '@vyzorix/common/widgets/net_selector.js';
+import { TextCombo } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -22,7 +22,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_BOTTOM,
   wxALIGN_CENTER_HORIZONTAL,
@@ -37,9 +37,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
-import { Simplebook } from '@ziroeda/wx/simplebook.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
+import { Simplebook } from '@vyzorix/wx/simplebook.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -48,11 +48,11 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A UNIT_BINDER: its label's text, the entry, the units label, Enable() and Show(). */
 export interface UNIT {

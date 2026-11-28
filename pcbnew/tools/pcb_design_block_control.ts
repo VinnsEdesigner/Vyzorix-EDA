@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_DESIGN_BLOCK_CONTROL` (pcbnew/tools/pcb_design_block_control.{h,cpp}) on
@@ -8,13 +8,13 @@
  * (a `MAIL_RELOAD_LIB` to the schematic editor). Placing a block is
  * PCB_CONTROL's (`AppendDesignBlock`).
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { DESIGN_BLOCK_CONTROL, TreeNodeLibId } from '@ziroeda/common/tool/design_block_control.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { DESIGN_BLOCK_PANE } from '@ziroeda/common/widgets/design_block_pane.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { DESIGN_BLOCK_CONTROL, TreeNodeLibId } from '@vyzorix/common/tool/design_block_control.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { DESIGN_BLOCK_PANE } from '@vyzorix/common/widgets/design_block_pane.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 

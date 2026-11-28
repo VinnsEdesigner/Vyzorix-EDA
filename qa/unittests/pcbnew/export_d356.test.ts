@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * IPC-D-356 bare-board test netlist.
@@ -17,13 +17,13 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { IPC356D_WRITER } from '@ziroeda/pcbnew/exporters/export_d356.js';
-import { internNewD356Netname, iuToD356 } from '@ziroeda/pcbnew/exporters/export_d356.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { IPC356D_WRITER } from '@vyzorix/pcbnew/exporters/export_d356.js';
+import { internNewD356Netname, iuToD356 } from '@vyzorix/pcbnew/exporters/export_d356.js';
 
 const records = (text: string): string[] =>
   text.split('\n').filter((l) => l && !l.startsWith('P  ') && l !== '999');

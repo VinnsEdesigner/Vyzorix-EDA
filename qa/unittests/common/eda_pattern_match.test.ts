@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, it, expect } from 'vitest';
 import {
@@ -8,7 +8,7 @@ import {
   netclassPatternMatches,
   searchTerm,
   type SearchTerm,
-} from '@ziroeda/common/eda_pattern_match.js';
+} from '@vyzorix/common/eda_pattern_match.js';
 
 // Weighted terms as LIB_SYMBOL::cacheSearchTerms builds them for Device:R.
 function deviceR(): SearchTerm[] {

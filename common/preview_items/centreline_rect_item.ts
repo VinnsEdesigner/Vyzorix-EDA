@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::CENTRELINE_RECT_ITEM` — a rectangle of a given aspect drawn
@@ -17,11 +17,11 @@
  * and the fill colour under the polygon.
  */
 
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { VIEW } from '../view/view.js';
 import { SIMPLE_OVERLAY_ITEM } from './simple_overlay_item.js';
 import type { TWO_POINT_GEOMETRY_MANAGER } from './two_point_geom_manager.js';

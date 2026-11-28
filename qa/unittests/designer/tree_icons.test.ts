@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The project tree's row icons, against `PROJECT_TREE::LoadIcons`
@@ -17,8 +17,8 @@ import { describe, expect, it } from 'vitest';
 import {
   TREE_FILE_TYPE_EXT,
   type TreeFileType,
-} from '@ziroeda/designer/src/home/file_activation.js';
-import { treeIconFor, treeIconForType } from '@ziroeda/designer/src/home/project_tree.js';
+} from '@vyzorix/designer/src/home/file_activation.js';
+import { treeIconFor, treeIconForType } from '@vyzorix/designer/src/home/project_tree.js';
 
 /**
  * LoadIcons in order, transcribed. The `images.push_back` list starts at

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::ROUTER` — `pcbnew/router/pns_router.{h,cpp}`.
@@ -27,7 +27,7 @@
  * `GetUpdatedItems` ignoring `DRAG_COMPONENT`, `UndoLastSegment` in a drag
  * state) survive here documented rather than fixed.
  *
- * See `/var/tmp/ziro-router-specs/pns_router_impl.md` for the method-by-method
+ * See `/var/tmp/vyzorix-router-specs/pns_router_impl.md` for the method-by-method
  * derivation from the C++, including what is deliberately not ported.
  *
  * ## What this file has to declare, and why
@@ -52,8 +52,8 @@
  */
 
 import { VIATYPE } from '../pcb_track_types.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
 import { PnsItemSet } from './pns_itemset.js';
 import { PnsKind, LineMarker } from './pns_item.js';
 import { PnsLayerRange } from './pns_layerset.js';
@@ -67,10 +67,10 @@ import type { MeanderRouterIface } from './pns_meander_placer_base.js';
 import type { NetHandle, PnsItem } from './pns_item.js';
 import type { PnsRuleResolver } from './pns_node.js';
 import type { RoutingSettings } from './pns_routing_settings.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { PnsLogger, PnsLoggerEventType } from './pns_logger.js';
 import { PnsSizesSettings } from './pns_sizes_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `router_preview_item.h:50` — the flag `movePlacing` tags the head with. */
 export const PNS_HEAD_TRACE = 1;
@@ -257,7 +257,7 @@ export const DEFAULT_ROUTER_SIZES: PnsRouterSizes = {
  *
  * Upstream's only implementation is `PNS_KICAD_IFACE`, 3293 lines of wxWidgets
  * and `BOARD` plumbing that this repo replaces wholesale. Implementing it
- * against Ziro's `Board` is the next PR; this type is the contract that PR has
+ * against Vyzorix's `Board` is the next PR; this type is the contract that PR has
  * to satisfy.
  *
  * Divergences from the C++ declaration, all forced by this tree:

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `include/json_common.h`: KiCad's `nlohmann::json`, as far as the importers
  * read one. A parsed value here is the plain `JSON.parse` result; the helpers

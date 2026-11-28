@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GerbView's TOP_AUX toolbar and the two controls that close TOP_MAIN.
@@ -20,11 +20,11 @@ import {
   GBR_TOP_AUX_TOOLBAR,
   GBR_TOP_TOOLBAR,
   NO_SELECTION_STRING,
-} from '@ziroeda/gerbview/toolbars_gerber.js';
-import { D_CODE } from '@ziroeda/gerbview/dcode.js';
-import { GRID_SIZE_LIST, gridChoiceLabel } from '@ziroeda/common/settings/grid_settings_ui.js';
-import { ZOOM_LIST, zoomChoices } from '@ziroeda/common/settings/zoom_settings.js';
-import { APERTURE_T, IU_PER_MM } from '@ziroeda/gerbview';
+} from '@vyzorix/gerbview/toolbars_gerber.js';
+import { D_CODE } from '@vyzorix/gerbview/dcode.js';
+import { GRID_SIZE_LIST, gridChoiceLabel } from '@vyzorix/common/settings/grid_settings_ui.js';
+import { ZOOM_LIST, zoomChoices } from '@vyzorix/common/settings/zoom_settings.js';
+import { APERTURE_T, IU_PER_MM } from '@vyzorix/gerbview';
 
 /** GerbView's frame scale, 10 nm per IU (`GERB_IU_PER_MM`). */
 const GBR_IU_PER_MM = IU_PER_MM;

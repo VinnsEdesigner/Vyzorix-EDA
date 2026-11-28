@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint tree's right-click menu — `FOOTPRINT_EDITOR_CONTROL::Init`
@@ -25,19 +25,19 @@
  * A `.ts`, not part of `FootprintEditor.tsx`, so a test can read the rows.
  */
 
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { LIBRARY_EDITOR_CONTROL } from '@ziroeda/common/tool/library_editor_control.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { GetAssociatedDocument } from '@ziroeda/common/eda_doc.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { LIBRARY_EDITOR_CONTROL } from '@vyzorix/common/tool/library_editor_control.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { GetAssociatedDocument } from '@vyzorix/common/eda_doc.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import { BOARD_ITEM } from '../board_item.js';
 import { FOOTPRINT } from '../footprint.js';
 import type { FOOTPRINT_EDIT_FRAME } from '../footprint_edit_frame.js';
@@ -47,16 +47,16 @@ import { PCB_TOOL_BASE } from './pcb_tool_base.js';
 import { BOARD, BOARD_USE } from '../board.js';
 import { DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR } from '../dialogs/dialog_footprint_properties_fp_editor.js';
 import { DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS } from '../dialogs/dialog_global_edit_text_and_graphics.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { CheckPinnedStatus } from '@ziroeda/common/tool/library_editor_control.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { CheckPinnedStatus } from '@vyzorix/common/tool/library_editor_control.js';
 import {
   type ConditionalEntry,
   evaluateConditionalMenu,
   menuEntry,
   menuSeparator,
-} from '@ziroeda/common/tool/conditional_menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/tool/conditional_menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * What the tree selection is, which is all four of `Init`'s conditions

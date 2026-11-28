@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_OFFSET_ITEM` (`pcbnew/dialogs/dialog_offset_item.cpp` + `.h`): the
@@ -13,17 +13,17 @@
  * `TransferDataFromWindow`.
  */
 import { type JSX, useEffect, useRef, useSyncExternalStore } from 'react';
-import { type EdaUnits, unitLabel } from '@ziroeda/common/eda_units.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { ANGLE_0, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { type EdaUnits, unitLabel } from '@vyzorix/common/eda_units.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { ANGLE_0, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 /** `OFFSET_VECTOR`, which the dialog writes through (`OFFSET_VECTOR& aOffset`). */
 export type OFFSET_VECTOR = { x: number; y: number };
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { DIALOG_OFFSET_ITEM_BASE, type UNIT } from './dialog_offset_item_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `DIALOG_OFFSET_ITEM_BASE`'s title. */
 export const DIALOG_OFFSET_ITEM_TITLE = _HKI('Offset Item');

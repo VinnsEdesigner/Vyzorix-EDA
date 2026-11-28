@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MULTICHANNEL_REPEAT_LAYOUT` (pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp):
  * which targets to copy to and how, written back into MULTICHANNEL_TOOL's RULE_AREAS_DATA.
  */
 import { type JSX, useEffect, useReducer, useState } from 'react';
-import { KiBitmapBundle } from '@ziroeda/common/bitmap.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { KiBitmapBundle } from '@vyzorix/common/bitmap.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import {
   wxALIGN_CENTER,
   wxEVT_GRID_CELL_LEFT_CLICK,
@@ -18,13 +18,13 @@ import {
   wxGridCellBoolRenderer,
   type wxGridEvent,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import type { BOARD } from '../board.js';
 import type { MULTICHANNEL_TOOL, RULE_AREA } from '../tools/multichannel_tool.js';
 import { DIALOG_MULTICHANNEL_REPEAT_LAYOUT_BASE } from './dialog_multichannel_repeat_layout_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface TABLE_ENTRY {
   m_targetRA: RULE_AREA;

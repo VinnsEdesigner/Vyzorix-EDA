@@ -27,7 +27,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = Path("/home/akshay/ziro-wt-plprefs")
+WT = Path("/home/akshay/vyzorix-wt-plprefs")
 SETTINGS = "designer/src/prefs/settings.ts"
 TOGGLES = "designer/src/editors/drawingsheet/toggles.ts"
 PREVIEW = "designer/src/editors/drawingsheet/preview_settings.ts"
@@ -70,10 +70,10 @@ MUTANTS = [
 
     # --- the store --------------------------------------------------------
     ("S1 updatePlEditor never writes", SETTINGS,
-     "    this.plEditor = next;\n    store('ziroeda.pl_editor', next);",
+     "    this.plEditor = next;\n    store('vyzorix.pl_editor', next);",
      "    this.plEditor = next;"),
     ("S2 plEditor ignores the store", SETTINGS,
-     "  plEditor: PlEditorSettings = load('ziroeda.pl_editor', PL_EDITOR_DEFAULTS);",
+     "  plEditor: PlEditorSettings = load('vyzorix.pl_editor', PL_EDITOR_DEFAULTS);",
      "  plEditor: PlEditorSettings = structuredClone(PL_EDITOR_DEFAULTS);"),
 
     # --- the replay -------------------------------------------------------
@@ -185,7 +185,7 @@ def run(cmd, cwd=WT):
 
 TYPECHECK = (
     "npx tsc --noEmit --incremental --tsBuildInfoFile "
-    "/tmp/claude-1000/-home-akshay-ziro-designer-1/"
+    "/tmp/claude-1000/-home-akshay-vyzorix-designer-1/"
     "6e141738-bbf2-447c-89aa-312d4fc9008a/scratchpad/designer.tsbuildinfo "
     "-p designer/tsconfig.json"
 )
@@ -233,7 +233,7 @@ def main():
     for v in ("KILLED", "SURVIVED", "BUILD-FAILED", "ANCHOR-MISSED"):
         n = sum(1 for _, x, _ in results if x == v)
         print(f"{v:14s} {n}")
-    with open("/home/akshay/ziro-wt-plprefs-sweep.tsv", "a") as fh:
+    with open("/home/akshay/vyzorix-wt-plprefs-sweep.tsv", "a") as fh:
         for name, x, d in results:
             fh.write(f"{name}\t{x}\t{d}\n")
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_POINT_EDITOR on TOOL_MANAGER (pcb_point_editor.cpp): a selection makes
@@ -9,8 +9,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   AS_GLOBAL,
   BUT_LEFT,
@@ -21,23 +21,23 @@ import {
   TA_MOUSE_UP,
   TC_MOUSE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import type { PCB_TEXTBOX } from '@ziroeda/pcbnew/pcb_textbox.js';
-import type { PCB_BARCODE } from '@ziroeda/pcbnew/pcb_barcode.js';
-import type { PCB_REFERENCE_IMAGE } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import type { REFERENCE_IMAGE } from '@ziroeda/common/reference_image.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import type { PCB_TEXTBOX } from '@vyzorix/pcbnew/pcb_textbox.js';
+import type { PCB_BARCODE } from '@vyzorix/pcbnew/pcb_barcode.js';
+import type { PCB_REFERENCE_IMAGE } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import type { REFERENCE_IMAGE } from '@vyzorix/common/reference_image.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
 import {
   type PCB_DIM_ALIGNED,
   PCB_DIM_ORTHOGONAL,
   type PCB_DIM_RADIAL,
-} from '@ziroeda/pcbnew/pcb_dimension.js';
-import { DIM_TEXT_POSITION } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { EDIT_LINE } from '@ziroeda/common/tool/edit_points.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_POINT_EDITOR } from '@ziroeda/pcbnew/tools/pcb_point_editor.js';
+} from '@vyzorix/pcbnew/pcb_dimension.js';
+import { DIM_TEXT_POSITION } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { EDIT_LINE } from '@vyzorix/common/tool/edit_points.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_POINT_EDITOR } from '@vyzorix/pcbnew/tools/pcb_point_editor.js';
 import {
   byUuid,
   MM,
@@ -92,13 +92,13 @@ const BOARD = `(kicad_pcb (version 20241229) (generator "pcbnew")
     (style (thickness 0.1) (arrow_length 1.27) (text_position_mode 0) (extension_offset 0.5)))
   (gr_text_box "Box" (start 120 10) (end 140 20) (margins 1 1 1 1) (layer "F.SilkS") (uuid "00000000-0000-4000-8000-000000000040")
     (effects (font (size 1 1) (thickness 0.15)) (justify left top)) (border yes) (stroke (width 0.1) (type solid)))
-  (barcode (at 210 20 0) (layer "Dwgs.User") (size 8 8) (text "ZIRO")
+  (barcode (at 210 20 0) (layer "Dwgs.User") (size 8 8) (text "VYZORIX")
     (text_height 1.27) (type qr) (ecc_level L) (hide yes) (knockout no)
     (uuid "00000000-0000-4000-8000-000000000050"))
-  (barcode (at 240 20 0) (layer "Dwgs.User") (size 8 8) (text "ZIRO")
+  (barcode (at 240 20 0) (layer "Dwgs.User") (size 8 8) (text "VYZORIX")
     (text_height 1.27) (type code128) (ecc_level L) (hide yes) (knockout no)
     (uuid "00000000-0000-4000-8000-000000000051"))
-  (barcode (at 270 20 30) (layer "Dwgs.User") (size 8 8) (text "ZIRO")
+  (barcode (at 270 20 30) (layer "Dwgs.User") (size 8 8) (text "VYZORIX")
     (text_height 1.27) (type qr) (ecc_level L) (hide yes) (knockout no)
     (uuid "00000000-0000-4000-8000-000000000052"))
   (image (at 300 50) (layer "F.SilkS") (scale 20) (uuid "00000000-0000-4000-8000-000000000060")

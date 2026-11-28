@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sync_sheet_pin/dialog_sync_sheet_pins.h` / `.cpp`: Synchronize Sheet Pins, one
@@ -8,8 +8,8 @@
  *
  * The notebook is a `common/wx` model; the dialog's view is dialog_sync_sheet_pins_ui.tsx.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { wxNotebook } from '@ziroeda/wx/notebook.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { wxNotebook } from '@vyzorix/wx/notebook.js';
 import type { SCH_HIERLABEL } from '../sch_label.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';

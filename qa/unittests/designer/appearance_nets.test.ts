@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Nets tab's list: which nets it holds and in what order.
@@ -13,7 +13,7 @@
  * and +BATT, and ours opened on /CC1 with all four missing from view.
  */
 import { describe, expect, it } from 'vitest';
-import { appearanceNetRows } from '@ziroeda/pcbnew/widgets/appearance_controls.js';
+import { appearanceNetRows } from '@vyzorix/pcbnew/widgets/appearance_controls.js';
 
 const names = (rows: readonly (readonly [number, string])[]): string[] => rows.map(([, n]) => n);
 

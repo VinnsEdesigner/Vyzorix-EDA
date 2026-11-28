@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where GerbView applies a layer sort.
@@ -12,7 +12,7 @@
  * entries were rendered greyed out and no load path sorted anything.
  */
 import { describe, expect, it } from 'vitest';
-import { layerContextMenu } from '@ziroeda/gerbview/widgets/gerbview_layer_widget.js';
+import { layerContextMenu } from '@vyzorix/gerbview/widgets/gerbview_layer_widget.js';
 
 const MENU = layerContextMenu(() => {});
 const item = (label: string): { disabled?: boolean; action?: () => void } | undefined =>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_RESTORE_LOCAL_HISTORY`
@@ -34,7 +34,7 @@
  *    (kicad/local_history_pane.cpp:42) — the grid rules belong to this dialog
  *    alone.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useEffect, useRef, useState, type JSX } from 'react';
 import {
   RESTORE_DIALOG_MIN_HEIGHT,
@@ -47,7 +47,7 @@ import {
   type Snapshot,
 } from '../local_history.js';
 import { DialogShim } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function RestoreLocalHistoryDialog({
   snapshots,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The contract between the Preferences shell and the panels it shows.
@@ -39,11 +39,11 @@ import type {
   UserColorTheme,
   Viewer3dSettings,
 } from '../../prefs/settings.js';
-import type { SymbolEditorSettings } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { ToolbarSettings } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { MAINTENANCE_SETTINGS_MANAGER } from '@ziroeda/common/settings/common_settings.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { SymbolEditorSettings } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { ToolbarSettings } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { MAINTENANCE_SETTINGS_MANAGER } from '@vyzorix/common/settings/common_settings.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 
 /** Which module owns a page, and therefore which bundle it is lazily pulled from. */
 export type PrefsPageOwner =

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The leave-with-unsaved-work prompt.
  *
@@ -13,7 +13,7 @@
  * navigation.
  */
 import { describe, it, expect } from 'vitest';
-import { installUnsavedGuard } from '@ziroeda/common/use_unsaved_guard.js';
+import { installUnsavedGuard } from '@vyzorix/common/use_unsaved_guard.js';
 
 function fakeWindow() {
   const listeners = new Map<string, Set<(e: BeforeUnloadEvent) => void>>();

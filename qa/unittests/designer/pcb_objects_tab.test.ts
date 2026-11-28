@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Objects tab's table: appearance_controls.cpp `s_objectSettings`
@@ -13,8 +13,8 @@ import {
   OBJECT_ROWS,
   type ObjectRow,
   type ObjectState,
-} from '@ziroeda/pcbnew/widgets/appearance_controls.js';
-import { PCB_OBJECT_COLORS } from '@ziroeda/pcbnew/pcbTheme.js';
+} from '@vyzorix/pcbnew/widgets/appearance_controls.js';
+import { PCB_OBJECT_COLORS } from '@vyzorix/pcbnew/pcbTheme.js';
 
 /** s_objectSettings in order; `null` is a bare `RR()` spacer. */
 const UPSTREAM: (string | null)[] = [

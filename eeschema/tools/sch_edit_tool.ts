@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_EDIT_TOOL` (eeschema/tools/sch_edit_tool.{h,cpp}): rotate, mirror, swap, delete, repeat,
@@ -9,60 +9,60 @@
  * Every dialog KiCad constructs here is the window's: `SCH_EDIT_FRAME::ShowModalDialog` names the
  * C++ class and hands over the live items, and with no window every dialog is cancelled.
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { CHANGE_TYPE } from '@ziroeda/common/commit.js';
-import { type EDA_ITEM, IGNORE_PARENT_GROUP, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { CHANGE_TYPE } from '@vyzorix/common/commit.js';
+import { type EDA_ITEM, IGNORE_PARENT_GROUP, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   ENDPOINT,
   IS_NEW,
   SELECTED_BY_DRAG,
   STARTPOINT,
   STRUCT_DELETED,
-} from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import {
   GetFlippedHAlignment,
   GetFlippedVAlignment,
   GR_TEXT_H_ALIGN_T,
-} from '@ziroeda/common/font/text_attributes.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
 import {
   AccumulateDescriptions,
   ESCAPE_CONTEXT,
   EscapeString,
   titleCaps as TitleCaps,
   unescapeString as UnescapeString,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetDefaultFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { NULL_REPORTER } from '@ziroeda/common/reporter.js';
-import type { RC_ITEM } from '@ziroeda/common/rc_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetDefaultFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { NULL_REPORTER } from '@vyzorix/common/reporter.js';
+import type { RC_ITEM } from '@vyzorix/common/rc_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   SELECTION_CONDITIONS,
   type SELECTION_CONDITION,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, type TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, type TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_90,
   ANGLE_HORIZONTAL,
   ANGLE_VERTICAL,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { id_eeschema_frm } from '../eeschema_id.js';
 import { ERCE_T } from '../erc/erc_settings.js';
 import { SCH_COLLECTOR, CollectOtherUnits } from '../sch_collectors.js';
@@ -114,9 +114,9 @@ import {
   SwapPinGeometry,
   SymbolHasSheetInstances,
 } from './sch_tool_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `SYMBOL_PROPS_RETVALUE` (dialogs/dialog_symbol_properties.h): why the dialog closed. */
 export enum SYMBOL_PROPS_RETVALUE {

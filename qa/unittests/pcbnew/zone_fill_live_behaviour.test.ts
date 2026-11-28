@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What ZONE_FILLER does that the kicad-cli fixtures (zone_fill_kicad_exact_live)
@@ -8,10 +8,10 @@
  * deleted; these are the same claims on the live filler.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { pcbMmToIU as MM } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { pcbMmToIU as MM } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
 import { fillAll, filledArea, filledRings, fillLive, loadForFill } from './support/live_fill.js';
 
 beforeAll(async () => {

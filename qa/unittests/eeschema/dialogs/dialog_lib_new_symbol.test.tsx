@@ -1,25 +1,25 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_LIB_NEW_SYMBOL over its _base (dialog_lib_new_symbol.cpp): the base's defaults; choosing a
  * parent shows the infobar, defaults the name to <parent>_1 (until the user types one) and swaps
  * which options apply; a power symbol is always out of the BOM and board; OK runs the field
  * validators then the caller's, and fills the frame's NEW_SYMBOL_PROPERTIES from the getters.
  */
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import {
   DIALOG_LIB_NEW_SYMBOL,
   type DIALOG_LIB_NEW_SYMBOL_ARG,
   DialogLibNewSymbol,
-} from '@ziroeda/eeschema/dialogs/dialog_lib_new_symbol.js';
-import type { NEW_SYMBOL_PROPERTIES } from '@ziroeda/eeschema/symbol_editor/lib_symbol_library_manager.js';
+} from '@vyzorix/eeschema/dialogs/dialog_lib_new_symbol.js';
+import type { NEW_SYMBOL_PROPERTIES } from '@vyzorix/eeschema/symbol_editor/lib_symbol_library_manager.js';
 import {
   kNoParentSymbol,
   symbolFilterListContent,
-} from '@ziroeda/eeschema/widgets/symbol_filter_combobox.js';
-import { wxMatches } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/eeschema/widgets/symbol_filter_combobox.js';
+import { wxMatches } from '@vyzorix/wx/utils.js';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

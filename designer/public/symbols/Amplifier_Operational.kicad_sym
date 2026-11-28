@@ -1,6 +1,6 @@
 (kicad_symbol_lib
 	(version 20241209)
-	(generator "ziroeda")
+	(generator "vyzorix")
 	(symbol "AD797"
 			(extends "NE5534")
 			(property "Reference" "U"

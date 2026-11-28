@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `cvpcb/library_listbox.cpp` (`LIBRARY_LISTBOX`).
  */
 
-import { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
+import { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
 
 /**
  * `LIBRARY_LISTBOX::GetSelectedLibrary` (library_listbox.cpp:63-77) — the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_CONTROL::DoSetGridOrigin` and `BOARD_EDITOR_CONTROL::DoSetDrillOrigin`,
@@ -7,10 +7,10 @@
  * an origin move. Their own module, so the undo code can reach them without
  * importing the tools (which import the frame).
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 
 /** `PCB_CONTROL::DoSetGridOrigin` (pcb_control.cpp:757-765). */

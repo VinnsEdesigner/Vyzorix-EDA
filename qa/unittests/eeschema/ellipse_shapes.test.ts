@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_T::ELLIPSE` and `SHAPE_T::ELLIPSE_ARC`, the two shapes the schematic
@@ -18,14 +18,14 @@
  * of someone's drawing.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { makeEllipse, makeEllipseArc } from '@ziroeda/eeschema/tools/build-graphics.js';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { dragHandle, editHandles, pointEditTarget } from '@ziroeda/eeschema/tools/point_editor.js';
-import { moveRigidItems } from '@ziroeda/eeschema/tools/move.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { makeEllipse, makeEllipseArc } from '@vyzorix/eeschema/tools/build-graphics.js';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { dragHandle, editHandles, pointEditTarget } from '@vyzorix/eeschema/tools/point_editor.js';
+import { moveRigidItems } from '@vyzorix/eeschema/tools/move.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const SRC = `(kicad_sch (version 20250114) (lib_symbols)
   (ellipse (center 100 60) (major_radius 20) (minor_radius 10) (rotation_angle 30)

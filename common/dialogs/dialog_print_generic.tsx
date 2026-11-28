@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/dialogs/dialog_print_generic.cpp`'s arithmetic: the scale the
@@ -10,8 +10,8 @@
  */
 import type { JSX, ReactNode } from 'react';
 import { DIALOG_PRINT_GENERIC_BASE } from './dialog_print_generic_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** dialog_print_generic.cpp:34-35. */
 export const MIN_SCALE = 0.01;

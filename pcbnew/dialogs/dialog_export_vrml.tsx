@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_EXPORT_VRML (`dialog_export_vrml_base.cpp` + `dialog_export_vrml.{h,cpp}`), File > Export >
@@ -23,14 +23,14 @@
  * not ported yet.
  */
 import { useState, type JSX } from 'react';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
 import { DIALOG_EXPORT_VRML_BASE } from './dialog_export_vrml_base.js';
 import {
   UNIT_BINDER,
   type UNIT_BINDER_UNITS_PROVIDER,
-} from '@ziroeda/common/widgets/unit_binder.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/widgets/unit_binder.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** What BOARD_EDITOR_CONTROL::ExportVRML reads off the dialog on OK. */
 export interface VRML_DIALOG_RESULT {

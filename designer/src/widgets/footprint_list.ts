@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The hosted footprint libraries' I/O: their index (what
@@ -11,10 +11,10 @@
  * Deployments serve the full KiCad footprint set from the same hosted bucket
  * as the symbol libraries (FOOTPRINTS_BASE / VITE_FOOTPRINTS_URL).
  */
-import { footprintLibraryDescription } from '@ziroeda/common/lib_table_descriptions.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { LoadGlobalFootprintTables } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import type { FootprintIndexLibrary } from '@ziroeda/pcbnew/footprint_info_impl.js';
+import { footprintLibraryDescription } from '@vyzorix/common/lib_table_descriptions.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { LoadGlobalFootprintTables } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import type { FootprintIndexLibrary } from '@vyzorix/pcbnew/footprint_info_impl.js';
 import { fetchLibraryIndex } from '../libraryHosts.js';
 import { trackLibraryLoad } from './library_loading.js';
 

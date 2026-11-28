@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_RULE_AREA_PROPERTIES_PLACEMENT_BASE`
@@ -8,11 +8,11 @@
  * these members itself.
  */
 import type { JSX } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { RadioButton } from '@ziroeda/wx/controls.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { RadioButton } from '@vyzorix/wx/controls.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A wxCB_READONLY wxComboBox: its strings, GetSelection() (-1 for none) and Enable(). */
 export interface READONLY_COMBO {

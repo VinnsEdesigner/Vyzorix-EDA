@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * STD_UNORDERED_MAP against libstdc++ itself: every expectation is what
  * qa/probes/std_unordered_map_probe.cpp printed on this machine (regenerate with
@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { STD_UNORDERED_MAP, hashString, hashWString } from '@ziroeda/libc/unordered_map.js';
+import { STD_UNORDERED_MAP, hashString, hashWString } from '@vyzorix/libc/unordered_map.js';
 import { describe, expect, it } from 'vitest';
 
 interface Case {

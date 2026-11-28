@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_CHOOSER_FRAME::m_preview3DCanvas` — the EDA_3D_CANVAS the frame
@@ -15,9 +15,9 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import type { JSX } from 'react';
-import { BOARD, BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { Viewer3D } from '@ziroeda/3d-viewer/viewer3d_types.js';
+import { BOARD, BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { Viewer3D } from '@vyzorix/3d-viewer/viewer3d_types.js';
 import { MODELS3D_HOST } from '../../../libraryHosts.js';
 import '../viewer3d_cache_shim.js';
 
@@ -26,7 +26,7 @@ import '../viewer3d_cache_shim.js';
  * back masks enabled, `BuildDefaultStackupList( &dummy_bds, 2 )`. No edge —
  * the footprint holder's outline is the item bounds, as upstream's is.
  */
-export const HOLDER_BOARD = `(kicad_pcb (version 20241229) (generator "ziroeda")
+export const HOLDER_BOARD = `(kicad_pcb (version 20241229) (generator "vyzorix")
   (general (thickness 1.6))
   (paper "A4")
   (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (25 "Edge.Cuts" user)
@@ -93,7 +93,7 @@ export function FootprintPreview3D({ board }: FootprintPreview3DProps): JSX.Elem
     if (!el || !board) return undefined;
     let viewer: Viewer3D | null = null;
     let cancelled = false;
-    void import('@ziroeda/3d-viewer/pcb3d.js').then(({ mount3DViewer }) => {
+    void import('@vyzorix/3d-viewer/pcb3d.js').then(({ mount3DViewer }) => {
       if (cancelled) return;
       try {
         viewer = mount3DViewer(el, board, [], undefined, { footprintHolder: true }, MODELS3D_HOST);

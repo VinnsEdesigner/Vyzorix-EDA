@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TRACK_VIA_PROPERTIES_BASE` (dialog_track_via_properties_base.cpp): the sizer tree, Add()
@@ -7,12 +7,12 @@
  * DIALOG_TRACK_VIA_PROPERTIES's (dialog_track_via_properties.tsx).
  */
 import type { JSX } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { NetSelector, type NetSelectorProps } from '@ziroeda/common/widgets/net_selector.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
-import { type CHOICE, Choice, StaticLine, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
-import { type CHECK3, TriStateCheck } from '@ziroeda/wx/wx_checkbox.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { NetSelector, type NetSelectorProps } from '@vyzorix/common/widgets/net_selector.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
+import { type CHOICE, Choice, StaticLine, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
+import { type CHECK3, TriStateCheck } from '@vyzorix/wx/wx_checkbox.js';
 import {
   wxALIGN_BOTTOM,
   wxALIGN_CENTER_HORIZONTAL,
@@ -26,7 +26,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -35,10 +35,10 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The base's fixed choice lists. */
 export const VIA_TYPE_CHOICES = [

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A GitHub project's id and address (#640), apart from the fetch in
  * github_source.ts so the router can parse `/gh/...` without importing it.

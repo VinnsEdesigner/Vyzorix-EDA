@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SCH_FIND over its _base: Find mode hides the replace row and buttons, Find and Replace
  * shows them; the symbol editor hides the four schematic options and the search-panel link;
  * the current-sheet box greys under selection-only; F3 / Shift+F3 find next / previous.
  */
-import { DialogSchFind } from '@ziroeda/eeschema/dialogs/dialog_sch_find.js';
-import { defaultSearchData } from '@ziroeda/eeschema/tools/sch_find_replace_tool.js';
+import { DialogSchFind } from '@vyzorix/eeschema/dialogs/dialog_sch_find.js';
+import { defaultSearchData } from '@vyzorix/eeschema/tools/sch_find_replace_tool.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Drawing Sheet Editor's Preferences.
@@ -42,13 +42,13 @@ import {
   ALWAYS_SHOW_CROSSHAIRS_LABEL,
   CROSSHAIR_MODE_CHOICES,
   crosshairSegments,
-} from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import { LEGACY_COLORS } from '@ziroeda/common/gal/color4d.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { pageFor } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
+} from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import { LEGACY_COLORS } from '@vyzorix/common/gal/color4d.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { pageFor } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
 import { makeHarness, settle } from '../pagelayout_editor/pl_editor_fixture.js';
 
 describe('PANEL_GAL_OPTIONS’ Cursor group', () => {

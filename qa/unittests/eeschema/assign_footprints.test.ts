@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `NETLIST::FormatCvpcbNetlist` (common/netlist_reader/netlist.cpp:95-179), the payload CvPcb
  * mails as MAIL_ASSIGN_FOOTPRINTS; the live SCH_EDITOR_CONTROL::AssignFootprints that applies it is
@@ -7,10 +7,10 @@
  * followed by hand: NESTWIDTH is 2.
  */
 import { describe, expect, it } from 'vitest';
-import { DSNLEXER } from '@ziroeda/common/dsnlexer.js';
-import { COMPONENT, NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import { PTREE, Scan } from '@ziroeda/common/ptree.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
+import { DSNLEXER } from '@vyzorix/common/dsnlexer.js';
+import { COMPONENT, NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import { PTREE, Scan } from '@vyzorix/common/ptree.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
 
 describe('NETLIST::FormatCvpcbNetlist', () => {
   it('writes (ref "…" (fpid "…")) per component and nothing CTL_FOR_CVPCB omits', () => {

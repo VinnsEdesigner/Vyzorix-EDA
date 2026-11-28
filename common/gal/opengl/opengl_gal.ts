@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gal/opengl/opengl_gal.h` + `common/gal/opengl/opengl_gal.cpp`:
@@ -15,16 +15,16 @@
  * reference, member for member.
  */
 
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { MATRIX3x3D } from '@ziroeda/kimath/src/math/matrix3x3.js';
-import { EDA_ANGLE, FULL_CIRCLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GetArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { cos, sin } from '@ziroeda/libc/libm.js';
-import libtess from '@ziroeda/kimath/src/thirdparty/vendor/libtess.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { MATRIX3x3D } from '@vyzorix/kimath/src/math/matrix3x3.js';
+import { EDA_ANGLE, FULL_CIRCLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GetArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { cos, sin } from '@vyzorix/libc/libm.js';
+import libtess from '@vyzorix/kimath/src/thirdparty/vendor/libtess.js';
 import { ADVANCED_CFG } from '../../advanced_config.js';
 import type { BITMAP_BASE } from '../../bitmap_base.js';
 import type { Color4d } from '../color4d.js';
@@ -52,8 +52,8 @@ import { checkGlError } from './utils.js';
 import { SHADER_MODE } from './vertex_common.js';
 import { VERTEX_ITEM } from './vertex_item.js';
 import { VERTEX_MANAGER } from './vertex_manager.js';
-import { wxASSERT } from '@ziroeda/wx/wx_assert.js';
-import type { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { wxASSERT } from '@vyzorix/wx/wx_assert.js';
+import type { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 
 const { SHADER_NONE, SHADER_FILLED_CIRCLE, SHADER_STROKED_CIRCLE, SHADER_FONT, SHADER_HOLE_WALL } =
   SHADER_MODE;

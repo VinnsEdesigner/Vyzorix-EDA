@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `src/geometry/shape_collisions.cpp`: `SHAPE::Collide( const SHAPE* )`, the
@@ -1439,7 +1439,7 @@ SHAPE_HOOKS.collideShapes = collideShapeObjects;
  *
  * ## Coordinates are integers, because `VECTOR2I` is
  *
- * Every segment measurement here comes from `@ziroeda/kimath`'s `SEG`, the
+ * Every segment measurement here comes from `@vyzorix/kimath`'s `SEG`, the
  * exact-integer port of `libs/kimath/src/geometry/seg.cpp`, and not from a copy
  * in doubles. There is no third implementation: `SEG::SquaredDistance` and
  * `SEG::Distance` are the same routines `SHAPE::Collide` measures with, so
@@ -1535,7 +1535,7 @@ const dist = (a: Vec2, b: Vec2): number => Math.hypot(a.x - b.x, a.y - b.y);
  *
  * The order is upstream's and is not interchangeable: truncating the whole
  * `sqrt - r` expression instead moves the answer by an IU whenever a radius is
- * half-integral, which is every odd-width track — Ziro's `stadium.r` is
+ * half-integral, which is every odd-width track — Vyzorix's `stadium.r` is
  * `width / 2` untruncated.
  */
 const gap = (aSquaredDist: number, aR1: number, aR2: number): number =>
@@ -1893,7 +1893,7 @@ export function moveShape(s: Shape, delta: Vec2): Shape {
  *
  * `SHAPE::Collide` answers three questions at once — *do they collide*, *by how
  * much*, and *where*. The repo already had the first two: `shapeDist` is an
- * exact clamped gap for every pair of shapes Ziro models, and
+ * exact clamped gap for every pair of shapes Vyzorix models, and
  * `defaultShapeCollider`, below, turns it into upstream's verdict.
  * What it could not answer is *where*, and `ITEM::collideSimple` needs that to
  * decide castellation and net-tie exclusions.
@@ -1907,9 +1907,9 @@ export function moveShape(s: Shape, delta: Vec2): Shape {
  * Every case below states which of these it is; a "sensible" or "consistent"
  * location would be a wrong location, silently.
  *
- * ## Ziro's shapes against KiCad's classes
+ * ## Vyzorix's shapes against KiCad's classes
  *
- * | Ziro `Shape`  | KiCad                                            |
+ * | Vyzorix `Shape`  | KiCad                                            |
  * |---------------|--------------------------------------------------|
  * | `circle`      | `SHAPE_CIRCLE( c, r )`                           |
  * | `stadium`     | `SHAPE_SEGMENT( a, b, width = 2r )`              |
@@ -1918,13 +1918,13 @@ export function moveShape(s: Shape, delta: Vec2): Shape {
  * | `poly, r > 0` | nothing — see {@link collideShapes}              |
  *
  * `SHAPE_RECT`, `SHAPE_ELLIPSE`, `SHAPE_COMPOUND` and `SHAPE_POLY_SET` have no
- * counterpart in Ziro's union, so their rows of upstream's dispatch table are
+ * counterpart in Vyzorix's union, so their rows of upstream's dispatch table are
  * not ported. Rectangles reach this code as `poly`s.
  *
  * ## Coordinates
  *
  * KiCad works in `int` nanometres and truncates or `KiROUND`s every
- * intermediate. Ziro's `Shape` carries floating-point coordinates — `arcShape`
+ * intermediate. Vyzorix's `Shape` carries floating-point coordinates — `arcShape`
  * yields a float centre, radius and radians, `padShapes` yields float vertices —
  * so there is no integer grid to round onto, and the representational rounding
  * is dropped. Rounding that *drives a branch* is kept, because dropping it would
@@ -2006,7 +2006,7 @@ const sq = (v: number): number => v * v;
  * **The order of operations is the point.** Truncating the whole `sqrt - r`
  * expression instead agrees only when the subtracted radii are integral *and*
  * the root's fraction survives the subtraction — for a root of 250.6 against a
- * clearance whose half-width is 125.5 (Ziro's odd-width `stadium`, whose `r` is
+ * clearance whose half-width is 125.5 (Vyzorix's odd-width `stadium`, whose `r` is
  * `width / 2` untruncated) the C++ order gives `250 - 125.5 = 124.5` and the
  * other order gives 125. It matters again wherever the caller compares the
  * actual against a threshold: {@link collideArcChain} ranks candidates by
@@ -2042,7 +2042,7 @@ const resize = (v: Vec2, aNewLength: number): Vec2 => {
 // out of the same `SEG` the PNS router uses — `SEG trackSeg( track->GetStart(),
 // track->GetEnd() )` in `pcbnew/drc/drc_test_provider_copper_clearance.cpp:269`
 // is literally the class `libs/kimath/src/geometry/seg.cpp` defines — so this
-// module uses ours, `@ziroeda/kimath/src/geometry/seg.ts`, rather than a second
+// module uses ours, `@vyzorix/kimath/src/geometry/seg.ts`, rather than a second
 // copy in doubles.
 //
 // That single change is not cosmetic and is the whole risk of this file: kimath
@@ -2052,7 +2052,7 @@ const resize = (v: Vec2, aNewLength: number): Vec2 => {
 //  1. **Coordinates are quantised to 1 IU.** `VECTOR2I` cannot hold a fraction,
 //     and neither can any shape KiCad collides — `SHAPE_ARC::GetCenter()`
 //     returns a `const VECTOR2I&` (`shape_arc.h:121`), pad outlines are
-//     `SHAPE_POLY_SET`s of `VECTOR2I`. Ziro's `Shape` carries doubles because
+//     `SHAPE_POLY_SET`s of `VECTOR2I`. Vyzorix's `Shape` carries doubles because
 //     `arcShape` computes a centre and `padShapes` rotates vertices, so passing
 //     one to a `SEG` rounds it — which reproduces the rounding KiCad already did
 //     when it built the SHAPE, rather than inventing one.
@@ -2066,7 +2066,7 @@ const resize = (v: Vec2, aNewLength: number): Vec2 => {
 //
 // The one thing that is *not* an integer here is the clearance and the
 // half-widths the callers below add to it — `aClearance + halfWidth` is
-// upstream's own `int` arithmetic, but Ziro's `stadium.r` is `width / 2` and so
+// upstream's own `int` arithmetic, but Vyzorix's `stadium.r` is `width / 2` and so
 // half-integral on an odd width. That is a `Shape`-construction divergence, not
 // a `SEG` one, and is left alone.
 
@@ -2213,10 +2213,10 @@ export function shapeCircleCollideSeg(
 // ----- SHAPE_SEGMENT -----------------------------------------------------------
 
 /**
- * `SHAPE_SEGMENT`. Ziro's `stadium` stores the half-width directly, so
+ * `SHAPE_SEGMENT`. Vyzorix's `stadium` stores the half-width directly, so
  * upstream's two spellings of it — `( m_width + 1 ) / 2` in
  * `SHAPE_SEGMENT::Collide` and `GetWidth() / 2` in the pair functions, which
- * differ by one for an odd width — collapse to the same number here. Ziro's
+ * differ by one for an odd width — collapse to the same number here. Vyzorix's
  * `PNS::SEGMENT` builds `r` as `width / 2` without truncating, so an odd-width
  * track sits half a unit inside upstream's `( w + 1 ) / 2` and half a unit
  * outside its `w / 2`; that is a property of the `stadium` shape, not of this
@@ -2280,7 +2280,7 @@ export function shapeSegmentCollideSeg(
 
 /**
  * A closed `SHAPE_LINE_CHAIN_BASE` — upstream's `SHAPE_SIMPLE`, which is what a
- * Ziro `poly` is. Open chains are not constructible from the `Shape` union, so
+ * Vyzorix `poly` is. Open chains are not constructible from the `Shape` union, so
  * every `aB.IsClosed() && …` in the C++ has a constant `true` on its left and is
  * transcribed as the right-hand side alone. That is the one place a future open
  * chain would have to re-add a test rather than merely pass a flag.
@@ -2541,7 +2541,7 @@ export function collideChainSegment(
  * segments at equal distance it is the sort that decides which point comes back.
  *
  * Upstream follows the loop with a block that re-collides any true arcs held by
- * a `SHAPE_LINE_CHAIN`. A Ziro `poly` is a `SHAPE_SIMPLE` with `ArcCount() == 0`,
+ * a `SHAPE_LINE_CHAIN`. A Vyzorix `poly` is a `SHAPE_SIMPLE` with `ArcCount() == 0`,
  * so that block cannot fire and is not ported.
  */
 export function collideChainChain(
@@ -2605,10 +2605,10 @@ export function collideChainChain(
 // ----- SHAPE_ARC ---------------------------------------------------------------
 
 /**
- * `SHAPE_ARC`, in Ziro's parameterisation.
+ * `SHAPE_ARC`, in Vyzorix's parameterisation.
  *
  * Upstream stores three points — start, mid, end — and derives the centre, the
- * radius and the angles from them on demand. Ziro's `arc` shape stores the
+ * radius and the angles from them on demand. Vyzorix's `arc` shape stores the
  * centre, the radius and a signed angular sweep, and derives the three points.
  * The two describe the same curve, and every routine below is written against
  * whichever of the two the C++ actually reads.
@@ -2616,8 +2616,8 @@ export function collideChainChain(
  * ## The sign of an angle
  *
  * `EDA_ANGLE( VECTOR2I )` is `atan2( -v.y, v.x )` — KiCad negates y so that
- * angles run anticlockwise on a screen whose y axis points down. Ziro's
- * `arcShape` uses a plain `atan2( v.y, v.x )`. **Every Ziro angle is therefore
+ * angles run anticlockwise on a screen whose y axis points down. Vyzorix's
+ * `arcShape` uses a plain `atan2( v.y, v.x )`. **Every Vyzorix angle is therefore
  * the negation of the corresponding KiCad angle**, `GetCentralAngle() > 0`
  * becomes `sweep < 0`, and each `<` in an angular comparison becomes a `>`.
  * Both flips are applied together at each site, with a note; applying one
@@ -2626,7 +2626,7 @@ export function collideChainChain(
 export interface CollideArc {
   c: Vec2;
   rad: number;
-  /** `GetStartAngle()`, negated: Ziro measures in the plain screen plane. */
+  /** `GetStartAngle()`, negated: Vyzorix measures in the plain screen plane. */
   a0: number;
   /** `GetCentralAngle()`, negated. */
   sweep: number;
@@ -2684,7 +2684,7 @@ export function arcSliceContainsPoint(aArc: CollideArc, aP: Vec2): boolean {
   const phi = Math.atan2(aP.y - aArc.c.y, aP.x - aArc.c.x);
 
   // `if( ca >= ANGLE_0 )` — with the sign flip, KiCad's non-negative central
-  // angle is Ziro's non-positive sweep.
+  // angle is Vyzorix's non-positive sweep.
   if (aArc.sweep <= 0) return normTau(aArc.a0 - phi) <= -aArc.sweep;
 
   return normTau(phi - aArc.a0) <= aArc.sweep;
@@ -2854,7 +2854,7 @@ export function arcCollidePoint(
   // If not a 360 degree arc, need to use arc angles to decide if point collides.
   if (!arcIsFullCircle(aArc)) {
     // `ccw = GetCentralAngle() > ANGLE_0`, and both the sign and the two
-    // comparisons flip into Ziro's convention together.
+    // comparisons flip into Vyzorix's convention together.
     const ccw = aArc.sweep < 0;
     const rotatedPtAngle = normTau(angleToPt - aArc.a0);
     const rotatedEndAngle = normTau(aArc.sweep);
@@ -2910,7 +2910,7 @@ export function arcCollideSeg(aArc: CollideArc, aSeg: Seg, aClearance: number, a
   const clearanceSq = sq(aClearance);
 
   // `GetCentralAngle().AsDegrees() > 180.0` — KiCad's central angle is the
-  // negation of Ziro's sweep, so a KiCad angle above half a turn is a Ziro sweep
+  // negation of Vyzorix's sweep, so a KiCad angle above half a turn is a Vyzorix sweep
   // below minus half a turn.
   const centralAngle = -aArc.sweep;
 
@@ -3257,7 +3257,7 @@ export function collideArcSegment(
  * answer from {@link arcCollideSeg}, which is a point on the arc.
  *
  * Upstream also has a `SHAPE_LINE_CHAIN` overload that walks the chain's own
- * arcs and shares its `pn` across two loops. Ziro polys are `SHAPE_SIMPLE`s and
+ * arcs and shares its `pn` across two loops. Vyzorix polys are `SHAPE_SIMPLE`s and
  * dispatch to this one, so that variant is not ported.
  */
 export function collideArcChain(
@@ -3332,7 +3332,7 @@ export function collideArcArc(
   return false;
 }
 
-// ----- bridging Ziro's Shape onto the classes ----------------------------------
+// ----- bridging Vyzorix's Shape onto the classes ----------------------------------
 
 const asCircle = (s: Shape & { kind: 'circle' }): CollideCircle => ({ c: s.c, r: s.r });
 
@@ -3352,7 +3352,7 @@ const asArc = (s: Shape & { kind: 'arc' }): CollideArc => ({
 });
 
 /**
- * `collideSingleShapes`' dispatch, restricted to the pairs Ziro can build.
+ * `collideSingleShapes`' dispatch, restricted to the pairs Vyzorix can build.
  *
  * Upstream's table reaches each pair function through `CollCase<Ta,Tb>`, which
  * calls `Collide( Ta, Tb )` in argument order, or `CollCaseReversed`, which
@@ -3412,7 +3412,7 @@ function collideSingleShapes(aA: Shape, aB: Shape, aClearance: number, aOut: Out
  *
  * ### The `poly.r` bridge
  *
- * Ziro's `poly` carries an outward inflation that KiCad has no SHAPE for:
+ * Vyzorix's `poly` carries an outward inflation that KiCad has no SHAPE for:
  * upstream would model a rounded-rect pad as a `SHAPE_RECT` with a corner radius
  * or as a `SHAPE_COMPOUND`, and would model a stroked polygon primitive as a
  * chain of `SHAPE_SEGMENT`s. Rather than invent a shape class, the inflation is

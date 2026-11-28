@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, it, expect } from 'vitest';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { COLOR4D_BLACK, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { COLOR4D_BLACK, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
 import {
   COLOR4D_UNSPECIFIED,
   GRAPHICS_IMPORTER,
   GRAPHICS_IMPORTER_BUFFER,
   IMPORTED_STROKE,
   POLY_FILL_RULE,
-} from '@ziroeda/common/import_gfx/graphics_importer.js';
+} from '@vyzorix/common/import_gfx/graphics_importer.js';
 import {
   NSVG_FLAGS_VISIBLE,
   NSVGfillRule,
   NSVGpaintType,
   nsvgParse,
-} from '@ziroeda/common/import_gfx/nanosvg.js';
+} from '@vyzorix/common/import_gfx/nanosvg.js';
 import {
   GatherInterpolatedCubicBezierCurve,
   GatherInterpolatedCubicBezierPath,
@@ -27,7 +27,7 @@ import {
   calculateBezierSegmentationThreshold,
   distanceFromPointToLine,
   getBezierPoint,
-} from '@ziroeda/common/import_gfx/svg_import_plugin.js';
+} from '@vyzorix/common/import_gfx/svg_import_plugin.js';
 
 // ---------------------------------------------------------------------------
 // harness

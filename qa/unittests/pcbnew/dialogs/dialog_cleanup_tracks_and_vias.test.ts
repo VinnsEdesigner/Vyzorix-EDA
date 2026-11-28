@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_CLEANUP_TRACKS_AND_VIAS (pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp)
@@ -8,10 +8,10 @@
  * tracks_cleaner.test.ts.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { DIALOG_CLEANUP_TRACKS_AND_VIAS } from '@ziroeda/pcbnew/dialogs/dialog_cleanup_tracks_and_vias.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { DIALOG_CLEANUP_TRACKS_AND_VIAS } from '@vyzorix/pcbnew/dialogs/dialog_cleanup_tracks_and_vias.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { type TOOL_HARNESS, toolHarness, U } from '../support/pcb_tool_harness.js';
 import { GLOBAL_EDIT_TEST_FRAME } from '../support/global_edit_test_frame.js';
 

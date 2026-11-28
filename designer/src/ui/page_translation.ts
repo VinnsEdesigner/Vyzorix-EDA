@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Not KiCad's: noticing the browser translating the page, so the interface can offer its own
  * translation instead.
@@ -13,7 +13,7 @@
  * (`translated-rtl` for a right-to-left target) and the target language, written over the
  * `lang` the interface set (pgm_language.ts). Nothing else here changes that class.
  */
-import { type LanguageDescr, languageForLocales } from '@ziroeda/common/pgm_base.js';
+import { type LanguageDescr, languageForLocales } from '@vyzorix/common/pgm_base.js';
 
 /** The root element's two marks. */
 type Root = Pick<Element, 'getAttribute'> & { classList: Pick<DOMTokenList, 'contains'> };

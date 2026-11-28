@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/pcbnew/test_libeval_compiler.cpp`, transcribed: the simple
@@ -7,22 +7,22 @@
  * A.<function>() expressions over two tracks.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { VALUE, VAR_TYPE_T } from '@ziroeda/common/libeval_compiler/libeval_compiler.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { DRC_CONSTRAINT_T } from '@ziroeda/pcbnew/drc/drc_rule.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { VALUE, VAR_TYPE_T } from '@vyzorix/common/libeval_compiler/libeval_compiler.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { DRC_CONSTRAINT_T } from '@vyzorix/pcbnew/drc/drc_rule.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
 import {
   PCBEXPR_COMPILER,
   PCBEXPR_CONTEXT,
   PCBEXPR_UCODE,
   PCBEXPR_UNIT_RESOLVER,
-} from '@ziroeda/pcbnew/pcbexpr_evaluator.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
+} from '@vyzorix/pcbnew/pcbexpr_evaluator.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
 
 interface EXPR_TO_TEST {
   expression: string;

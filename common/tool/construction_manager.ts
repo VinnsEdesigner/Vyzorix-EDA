@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/tool/construction_manager.h` + `common/tool/construction_manager.cpp`:
@@ -28,10 +28,10 @@
 
 import type { EDA_ITEM } from '../eda_item.js';
 import { ADVANCED_CFG } from '../advanced_config.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type {
   CONSTRUCTION_GEOM,
   CONSTRUCTION_GEOM_DRAWABLE,

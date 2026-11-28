@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A library from the user's computer brought into the project: PCB_BASE_EDIT_FRAME::AddLibrary
  * and SYMBOL_EDIT_FRAME::AddLibraryFile, with the file copied in (a page cannot point a row at
  * the user's disk). The row is the one upstream inserts; the files land beside the table.
  */
 import { describe, expect, it } from 'vitest';
-import { AddFootprintLibraryToProject, parseFpLibTable } from '@ziroeda/common/fp_lib_table.js';
-import { AddSymbolLibraryToProject } from '@ziroeda/eeschema/project_sym_lib_table.js';
+import { AddFootprintLibraryToProject, parseFpLibTable } from '@vyzorix/common/fp_lib_table.js';
+import { AddSymbolLibraryToProject } from '@vyzorix/eeschema/project_sym_lib_table.js';
 
 const PRO = { name: 'Amp/Amp.kicad_pro', text: '{}' };
 const MOD = '(footprint "R_0603" (layer "F.Cu"))';

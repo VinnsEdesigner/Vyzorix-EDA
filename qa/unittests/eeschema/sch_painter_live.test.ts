@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_PAINTER (sch_painter.cpp) on a recording GAL: what each draw() hands the GAL,
  * read off the C++ for one item of each kind. S4-2 covers the colour and pen queries and the
  * connection items (junction, wire/bus line, no-connect, bus entry, marker).
  */
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { ENDPOINT, IS_NEW, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { ENDPOINT, IS_NEW, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@ziroeda/eeschema/sch_bus_entry.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_NO_CONNECT } from '@ziroeda/eeschema/sch_no_connect.js';
-import { SCH_PAINTER } from '@ziroeda/eeschema/sch_painter.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_NO_CONNECT } from '@vyzorix/eeschema/sch_no_connect.js';
+import { SCH_PAINTER } from '@vyzorix/eeschema/sch_painter.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { RECORDING_GAL } from './support/recording_gal.js';
 

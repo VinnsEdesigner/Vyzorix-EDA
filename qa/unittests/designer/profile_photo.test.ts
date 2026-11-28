@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The picture an identity provider gave us.
@@ -10,7 +10,7 @@
  * component does inline: there is nothing to lean on but the checks here.
  */
 import { describe, expect, it } from 'vitest';
-import { profileInitial, profilePhotoUrl } from '@ziroeda/designer/src/auth/profile.js';
+import { profileInitial, profilePhotoUrl } from '@vyzorix/designer/src/auth/profile.js';
 
 describe('a profile picture', () => {
   it('prefers the field Supabase normalises over the provider raw claim', () => {

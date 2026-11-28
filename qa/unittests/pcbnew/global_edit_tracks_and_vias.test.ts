@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Edit > Edit Track & Via Properties: GLOBAL_EDIT_TOOL::EditTracksAndVias and
@@ -7,13 +7,13 @@
  * on a live BOARD. KiCad has no qa for it; each expectation cites its line.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import type { DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS } from '@ziroeda/pcbnew/dialogs/dialog_global_edit_tracks_and_vias.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import type { DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS } from '@vyzorix/pcbnew/dialogs/dialog_global_edit_tracks_and_vias.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { byUuid, select, type TOOL_HARNESS, toolHarness, U } from './support/pcb_tool_harness.js';
 import { GLOBAL_EDIT_TEST_FRAME } from './support/global_edit_test_frame.js';
 

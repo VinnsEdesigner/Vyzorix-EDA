@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the program gives the Symbol Editor's window (`SYMBOL_EDIT_FRAME`) —
@@ -12,11 +12,11 @@
  * that answers it.
  */
 import type { ReactNode } from 'react';
-import type { CommonSettings } from '@ziroeda/common/settings/common_settings.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
-import type { ChooserFilter, OpenedFile } from '@ziroeda/wx/filedlg.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import type { ToolbarDefaults, ToolbarLoc } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+import type { CommonSettings } from '@vyzorix/common/settings/common_settings.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
+import type { ChooserFilter, OpenedFile } from '@vyzorix/wx/filedlg.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import type { ToolbarDefaults, ToolbarLoc } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import type { Theme } from '../sch_render_settings.js';
 import type { SymbolEditorSettings } from './symbol_editor_settings.js';
 

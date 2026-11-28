@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Footprint Editor's window: the chrome FOOTPRINT_EDIT_FRAME's
@@ -30,77 +30,77 @@ import {
   useRef,
   useState,
 } from 'react';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import type { UnsavedChangesResult } from '@ziroeda/common/confirm.js';
-import { CONFIRM_REVERT_EXTENDED, DisplayErrorMessage } from '@ziroeda/common/confirm.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import type { UnsavedChangesResult } from '@vyzorix/common/confirm.js';
+import { CONFIRM_REVERT_EXTENDED, DisplayErrorMessage } from '@vyzorix/common/confirm.js';
 import {
   AddFootprintLibraryToProject,
   projectFpLibTablePath,
   serializeFpLibTable,
-} from '@ziroeda/common/fp_lib_table.js';
+} from '@vyzorix/common/fp_lib_table.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { wxDirExists, wxMkdir } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { wxDirExists, wxMkdir } from '@vyzorix/wx/filefn.js';
 import {
   FileDlgHookNewLibraryControls,
   type FILEDLG_HOOK_NEW_LIBRARY,
   MakeFileDlgHookNewLibrary,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { ChooseLocalFolder } from '@ziroeda/wx/dirdlg.js';
-import { UnsavedChangesDialog } from '@ziroeda/common/dialogs/dialog_unsaved_changes.js';
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
-import type { LIB_TREE } from '@ziroeda/common/eda_draw_frame.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import type { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { projectFpLibTable } from '@ziroeda/common/fp_lib_table.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { useKiDialog } from '@ziroeda/common/kidialog.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import { GAL_LAYER_ID, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { GetLayerName } from '@ziroeda/common/layer_ids.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { ChooseLocalFolder } from '@vyzorix/wx/dirdlg.js';
+import { UnsavedChangesDialog } from '@vyzorix/common/dialogs/dialog_unsaved_changes.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
+import type { LIB_TREE } from '@vyzorix/common/eda_draw_frame.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import type { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { projectFpLibTable } from '@vyzorix/common/fp_lib_table.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { useKiDialog } from '@vyzorix/common/kidialog.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import { GAL_LAYER_ID, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { GetLayerName } from '@vyzorix/common/layer_ids.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 import {
   EDIT_GRIDS_LABEL,
   GRID_LIST_SEPARATOR,
   gridChoiceLabel,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { ContextMenu, type Menu, MenuBar } from '@ziroeda/wx/menu_ui.js';
-import { dispatchMenuHotkey, frameKeyBlocked } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { ContextMenu, type Menu, MenuBar } from '@vyzorix/wx/menu_ui.js';
+import { dispatchMenuHotkey, frameKeyBlocked } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   LibrariesToRepin,
   type RENAME_DIALOG,
   SetRenameDialogPresenter,
-} from '@ziroeda/common/tool/library_editor_control.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import type { ToolbarDefaults, ToolbarLoc } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/library_editor_control.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import type { ToolbarDefaults, ToolbarLoc } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   FRAME_TITLE_SEPARATOR,
   formatTitle,
   useDocumentTitle,
-} from '@ziroeda/common/use_document_title.js';
-import { useUnsavedGuard } from '@ziroeda/common/use_unsaved_guard.js';
-import { type FocusLike, wasBrowserSuppressed } from '@ziroeda/common/browser_hotkeys.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { ProgressDialog } from '@ziroeda/common/widgets/wx_progress_reporters.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import type { ChooserFilter, OpenedFile } from '@ziroeda/wx/filedlg.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
-import { kicadFootprintLibWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { CrosshairMode, GridStyle } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import '@ziroeda/common/widgets/shell.css';
+} from '@vyzorix/common/use_document_title.js';
+import { useUnsavedGuard } from '@vyzorix/common/use_unsaved_guard.js';
+import { type FocusLike, wasBrowserSuppressed } from '@vyzorix/common/browser_hotkeys.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { ProgressDialog } from '@vyzorix/common/widgets/wx_progress_reporters.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import type { ChooserFilter, OpenedFile } from '@vyzorix/wx/filedlg.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
+import { kicadFootprintLibWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { CrosshairMode, GridStyle } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import '@vyzorix/common/widgets/shell.css';
 import type { PCBNEW_APP } from './browser/pcbnew_app.js';
 import type { DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR } from './dialogs/dialog_footprint_properties_fp_editor.js';
 import { DialogFootprintPropertiesFpEditor } from './dialogs/dialog_footprint_properties_fp_editor.js';
@@ -165,16 +165,16 @@ import {
   SelectionFilterPanel,
   type SelectionFilterItem,
 } from './widgets/panel_selection_filter.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import type { ARRAY_OPTIONS } from '@ziroeda/common/array_options.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
 import { type DIALOG_CREATE_ARRAY, DialogCreateArray } from './dialogs/dialog_create_array.js';
 import { DialogOffsetItem, type DIALOG_OFFSET_ITEM } from './dialogs/dialog_offset_item.js';
 import {
   type DIALOG_POSITION_RELATIVE,
   DialogPositionRelativeModeless,
 } from './dialogs/dialog_position_relative.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `fpedit.json` as this window reads it.

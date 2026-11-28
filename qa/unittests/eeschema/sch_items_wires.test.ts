@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The connectable schematic item classes of the live model (eeschema stage E3):
@@ -11,21 +11,21 @@
  * no-connect 48 mil = 12192 IU, bus entry 100 mil = 25400 IU.
  */
 import { describe, expect, it } from 'vitest';
-import { ENDPOINT, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@ziroeda/eeschema/sch_bus_entry.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
+import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
 import {
   DANGLING_END_ITEM,
   DANGLING_END_ITEM_HELPER,
   SCH_ITEM,
-} from '@ziroeda/eeschema/sch_item.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_NO_CONNECT } from '@ziroeda/eeschema/sch_no_connect.js';
+} from '@vyzorix/eeschema/sch_item.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_NO_CONNECT } from '@vyzorix/eeschema/sch_no_connect.js';
 
 const box = (b: BOX2I): number[] => [b.GetX(), b.GetY(), b.GetWidth(), b.GetHeight()];
 

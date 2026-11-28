@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The five `cross_probing.*` preferences, tested by what they change rather
@@ -22,12 +22,12 @@ import {
   crossProbeFlashSelection,
   CROSS_PROBE_FLASH_INTERVAL_MS,
   CROSS_PROBE_FLASH_LAST_PHASE,
-} from '@ziroeda/pcbnew/cross-probing.js';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { PCBNEW_DEFAULTS, deepMerge } from '@ziroeda/designer/src/prefs/settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import { pcbnewSettingsOf } from '@ziroeda/pcbnew/pcb_edit_frame.js';
+} from '@vyzorix/pcbnew/cross-probing.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { PCBNEW_DEFAULTS, deepMerge } from '@vyzorix/designer/src/prefs/settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import { pcbnewSettingsOf } from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 const cfg = (over: Partial<CROSS_PROBING_SETTINGS>): CROSS_PROBING_SETTINGS => ({
   ...new CROSS_PROBING_SETTINGS(),

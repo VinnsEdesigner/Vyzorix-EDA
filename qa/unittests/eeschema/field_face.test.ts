@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A symbol field's box asks the shared measurement entry point, so a field
@@ -9,11 +9,11 @@
  * so the face could not reach the measurement even in principle.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { symbolFieldBoxes } from '@ziroeda/eeschema/fieldbox.js';
-import { setFontProvider } from '@ziroeda/common/font/font_provider.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { symbolFieldBoxes } from '@vyzorix/eeschema/fieldbox.js';
+import { setFontProvider } from '@vyzorix/common/font/font_provider.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const src = (face: string): string => `(kicad_sch (version 20250114) (paper "A4")
   (lib_symbols

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/math/test_box2.cpp` (BOX2TESTS), transcribed. The
  * `Constexpr` case is the same expectations evaluated at run time.
  */
 import { describe, expect, it } from 'vitest';
-import { BOX2D, BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2D, BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 
 const near = (a: { x: number; y: number }, b: { x: number; y: number }, tol = 0.000001): void => {
   expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(tol);

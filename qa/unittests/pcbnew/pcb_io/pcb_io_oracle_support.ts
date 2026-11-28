@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The oracle comparison the non-KiCad board importers are held to: KiCad's
  * own conversion of a sample board (`kicad-cli pcb import`, which is

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Display Options, and the store behind it.
@@ -16,12 +16,12 @@
  * split and the same reason.
  */
 import { describe, it, expect } from 'vitest';
-import { GERBVIEW_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+import { GERBVIEW_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   GBR_PAGE_SIZE_CHOICES,
   OPACITY_RANGE,
-} from '@ziroeda/gerbview/dialogs/panel_gerbview_display_options.js';
-import { PAPER_MM } from '@ziroeda/common';
+} from '@vyzorix/gerbview/dialogs/panel_gerbview_display_options.js';
+import { PAPER_MM } from '@vyzorix/common';
 
 const cfg = (): typeof GERBVIEW_DEFAULTS => structuredClone(GERBVIEW_DEFAULTS);
 

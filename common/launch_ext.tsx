@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LaunchExternal` (common/launch_ext.cpp), as far as a page can do it: a page
@@ -35,7 +35,7 @@
  * is a theme of its own, which needs a per-theme store this app does not have,
  * so its colours load into "User" rather than inventing a theme id.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useRef, useState, type JSX } from 'react';
 import {
   colorThemeFileText,
@@ -44,8 +44,8 @@ import {
 } from './settings/color_theme_file.js';
 import { DialogShim } from './dialog_shim.js';
 import { OK_LABEL } from './confirm_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // ---------------------------------------------------------------------------
 // The folder's I/O: what was designer/src/fs/theme_folder.ts (09-26). It is

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_PAINTER (`eeschema/sch_painter.{h,cpp}`): the Canvas2D renderer for a
- * ZiroEDA schematic model. (Was `designer/src/editors/schematic/render/renderer.ts`.)
+ * Vyzorix EDA schematic model. (Was `designer/src/editors/schematic/render/renderer.ts`.)
  *
  * Framework-agnostic: it takes a 2D context, the typed Schematic, a viewport, and
  * a theme, and draws in world (internal-unit) space via a single canvas transform.
@@ -12,43 +12,43 @@
  * follow KiCad's per-orientation direction.
  */
 
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { PrintableCharCount } from '@ziroeda/common/string_utils.js';
-import { GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ROUNDRECT } from '@ziroeda/kimath/src/geometry/roundrect.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { PrintableCharCount } from '@vyzorix/common/string_utils.js';
+import { GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ROUNDRECT } from '@vyzorix/kimath/src/geometry/roundrect.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
 import type { SCH_BITMAP } from './sch_bitmap.js';
 import type { SCH_GROUP } from './sch_group.js';
 import type { SCH_TABLE } from './sch_table.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { ExpandTextVars } from '@ziroeda/common/common.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
 import {
   GAL_SCOPED_ATTRS,
   GAL_SCOPED_ATTRS_FLAGS,
-} from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+} from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import { OrientAndMirrorSymbolItems } from './symb_transforms_utils.js';
-import { ANGLE_180, ANGLE_270 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { IS_DANGLING } from '@ziroeda/common/eda_item_flags.js';
-import { METRICS as METRICS_CLASS } from '@ziroeda/common/font/font_metrics.js';
-import { ClampTextPenSize } from '@ziroeda/common/gr_text.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE } from '@ziroeda/common/pin_type.js';
-import { wxStringSplit } from '@ziroeda/common/string_utils.js';
+import { ANGLE_180, ANGLE_270 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { IS_DANGLING } from '@vyzorix/common/eda_item_flags.js';
+import { METRICS as METRICS_CLASS } from '@vyzorix/common/font/font_metrics.js';
+import { ClampTextPenSize } from '@vyzorix/common/gr_text.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE } from '@vyzorix/common/pin_type.js';
+import { wxStringSplit } from '@vyzorix/common/string_utils.js';
 import type { TEXT_INFO } from './pin_layout_cache.js';
 import { type SCH_PIN, TARGET_PIN_RADIUS as SCH_PIN_TARGET_RADIUS } from './sch_pin.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import {
   ANGLE_0,
   ANGLE_90,
   ANGLE_HORIZONTAL,
   ANGLE_VERTICAL,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { IS_SHOWN_AS_BITMAP } from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import type { GLYPH_LIKE } from '@ziroeda/common/font/glyph.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { IS_SHOWN_AS_BITMAP } from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import type { GLYPH_LIKE } from '@vyzorix/common/font/glyph.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import type { SCH_CONNECTION } from './sch_connection.js';
 import type {
   SCH_DIRECTIVE_LABEL,
@@ -61,34 +61,34 @@ import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import { SCH_SYMBOL as LIVE_SCH_SYMBOL } from './sch_symbol.js';
 import type { SCH_TABLECELL } from './sch_tablecell.js';
 import type { SCH_TEXT } from './sch_text.js';
-import { schIUScale as liveIUScale } from '@ziroeda/common/eda_units.js';
-import { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ENDPOINT, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { CALLBACK_GAL } from '@ziroeda/common/callback_gal.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import type { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { TEXT_ATTRIBUTES } from '@ziroeda/common/font/text_attributes.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
+import { schIUScale as liveIUScale } from '@vyzorix/common/eda_units.js';
+import { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { CALLBACK_GAL } from '@vyzorix/common/callback_gal.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import type { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { TEXT_ATTRIBUTES } from '@vyzorix/common/font/text_attributes.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
 import {
   COLOR4D_UNSPECIFIED,
   type Color4d,
   darkened,
   withAlpha,
-} from '@ziroeda/common/gal/color4d.js';
-import type { VECTOR2I } from '@ziroeda/kimath';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { PAINTER } from '@ziroeda/common/gal/painter.js';
-import { GetPenSizeForDemiBold } from '@ziroeda/common/gr_text.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
+} from '@vyzorix/common/gal/color4d.js';
+import type { VECTOR2I } from '@vyzorix/kimath';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { PAINTER } from '@vyzorix/common/gal/painter.js';
+import { GetPenSizeForDemiBold } from '@vyzorix/common/gr_text.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
 import {
   DANGLING_SYMBOL_SIZE,
   DEFAULT_LINE_WIDTH_MILS,
@@ -111,14 +111,14 @@ import type { SCH_SHEET } from './sch_sheet.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCH_TEXTBOX } from './sch_textbox.js';
 import type { SCHEMATIC } from './schematic.js';
-import { CalcArcCenter, type Vec2 } from '@ziroeda/kimath';
-import { zoomFitView } from '@ziroeda/common/view/wx_view_controls.js';
+import { CalcArcCenter, type Vec2 } from '@vyzorix/kimath';
+import { zoomFitView } from '@vyzorix/common/view/wx_view_controls.js';
 import {
   drawGrid,
   viewFromOffsets,
   type GridOptions,
-} from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import { pageSizeMM } from '@ziroeda/common/page_info.js';
+} from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import { pageSizeMM } from '@vyzorix/common/page_info.js';
 import {
   symbolTransform,
   localToWorld,
@@ -131,8 +131,8 @@ import {
   type DsDrawItem,
   type WksSheet,
   type Transform,
-} from '@ziroeda/common';
-import { ResolveShownText, type TextVarResolverFn } from '@ziroeda/common/common.js';
+} from '@vyzorix/common';
+import { ResolveShownText, type TextVarResolverFn } from '@vyzorix/common/common.js';
 // Straight from the declaring modules, not ./index.js: the barrel pulls in the tools and frames.
 import { buildWireWithHopShape } from './tools/hop_over.js';
 import { intersheetRefsAutoplaced, intersheetRefsField } from './tools/intersheet_refs.js';
@@ -148,7 +148,7 @@ import {
 import { busTouchTest, labelDrawsAsBus } from './connectivity/bus.js';
 import { fieldShownText, fieldBoundingBox, fieldDrawRotation } from './fieldbox.js';
 import { getPageSettings } from './tools/page_settings.js';
-import { ITALIC_TILT } from '@ziroeda/common/font/font_metrics.js';
+import { ITALIC_TILT } from '@vyzorix/common/font/font_metrics.js';
 import type {
   Schematic,
   SchLabel,
@@ -181,25 +181,25 @@ import {
   parseColor4d,
   toCss,
   toCssColor,
-} from '@ziroeda/common';
+} from '@vyzorix/common';
 import {
   interline,
   layoutText,
   measureText,
   splitTextLines,
   type TextHAlign,
-} from '@ziroeda/common/font/stroke_font.js';
+} from '@vyzorix/common/font/stroke_font.js';
 import type { TextEffects as SchTextEffects } from './types.js';
-import { outlineBoundaryLimits } from '@ziroeda/common/font/outline_layout.js';
-import { getOutlineFont } from '@ziroeda/common/font/outline_fonts.js';
-import { drawOutlineText } from '@ziroeda/common/font/draw_outline_text.js';
+import { outlineBoundaryLimits } from '@vyzorix/common/font/outline_layout.js';
+import { getOutlineFont } from '@vyzorix/common/font/outline_fonts.js';
+import { drawOutlineText } from '@vyzorix/common/font/draw_outline_text.js';
 import { globalLabelShape, isEmpty, textPenWidth } from './tools/bbox.js';
 import { contentBBox } from './tools/scene_bbox.js';
 import { tableCellId } from './tools/table_cells.js';
 import { imageDataUrl } from './import_gfx/image_format.js';
 import { libPreviewFields } from './autoplace_fields.js';
 import { drawField } from './symbol_editor/symbol_renderer.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import { altIconBox } from './pin_layout_cache.js';
 
 /**
@@ -4479,7 +4479,7 @@ export function drawingSheetItems(
     fileName: sch.fileName ?? '',
     ...(opts.sheetName !== undefined ? { sheetName: opts.sheetName } : {}),
     sheetPath: opts.sheetPath ?? '/',
-    appVersion: 'ZiroEDA',
+    appVersion: 'Vyzorix EDA',
   };
   return layoutDrawingSheet(
     sheet ?? defaultDrawingSheet(),

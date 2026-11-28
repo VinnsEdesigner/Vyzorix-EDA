@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic editor toolbar layouts. Counterpart: `eeschema/
@@ -16,12 +16,12 @@
  * implemented yet are `disabled` (greyed in place, like the menu bar).
  */
 
-import type { ToolbarDefaults } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import type { ToolbarDefaults } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import { SCH_ACTIONS } from './tools/sch_actions.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const sep: ToolEntry = 'sep';
 

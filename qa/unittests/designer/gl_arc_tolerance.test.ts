@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Arc flattening tolerance is a *length*, so it has to be given in the same
@@ -12,13 +12,13 @@
  * fell straight through to the three-facet floor and rendered as triangles.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_IU_PER_MM, SCH_IU_PER_MM } from '@ziroeda/common/eda_units.js';
+import { PCB_IU_PER_MM, SCH_IU_PER_MM } from '@vyzorix/common/eda_units.js';
 import {
   arcToPolyline,
   facetsForRadius,
   PCB_ARC_TOLERANCE,
   SCH_ARC_TOLERANCE,
-} from '@ziroeda/designer/src/render/gl/tessellate.js';
+} from '@vyzorix/designer/src/render/gl/tessellate.js';
 
 /** The same physical 0.005 mm sagitta, in each editor's own units. */
 describe('the two tolerances are one length', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DISPLAY_FOOTPRINTS_FRAME` (`cvpcb/display_footprints_frame.cpp`): the
@@ -8,42 +8,42 @@
  * Footprints, through the same PCB_DRAW_PANEL_GAL and PCB_PAINTER every
  * PCB frame draws with. The window is `display_footprints_frame_ui.tsx`.
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { WINDOW_SETTINGS, APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { BOARD, BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM_CONTAINER } from '@ziroeda/pcbnew/board_item_container.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { FOOTPRINT_LIBRARY_ADAPTER } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { fpEditKifaceSettings } from '@ziroeda/pcbnew/footprint_editor_settings.js';
-import { PCB_BASE_FRAME } from '@ziroeda/pcbnew/pcb_base_frame.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { WINDOW_SETTINGS, APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { BOARD, BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { FOOTPRINT_LIBRARY_ADAPTER } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { fpEditKifaceSettings } from '@vyzorix/pcbnew/footprint_editor_settings.js';
+import { PCB_BASE_FRAME } from '@vyzorix/pcbnew/pcb_base_frame.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
 import {
   type MAGNETIC_SETTINGS,
   PCBNEW_SETTINGS,
   type PCB_VIEWERS_SETTINGS_BASE,
-} from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_EDITOR_CONDITIONS } from '@ziroeda/pcbnew/tools/pcb_editor_conditions.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
+} from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_EDITOR_CONDITIONS } from '@vyzorix/pcbnew/tools/pcb_editor_conditions.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import { PCB_VIEWER_TOOLS } from '@ziroeda/pcbnew/tools/pcb_viewer_tools.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import { PCB_VIEWER_TOOLS } from '@vyzorix/pcbnew/tools/pcb_viewer_tools.js';
 import { CVPCB_SETTINGS } from './cvpcb_settings.js';
 import { CVPCB_FOOTPRINT_VIEWER_SELECTION_TOOL } from './tools/cvpcb_fpviewer_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FOOTPRINTVIEWER_FRAME_NAME`. */
 export const FOOTPRINTVIEWER_FRAME_NAME = 'ModViewFrame';

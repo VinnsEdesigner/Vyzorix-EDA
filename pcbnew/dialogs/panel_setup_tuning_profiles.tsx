@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Tuning Profiles.
@@ -22,42 +22,42 @@
  * The window is PANEL_SETUP_TUNING_PROFILES_BASE, a PANEL_SETUP_TUNING_PROFILE_INFO_BASE a page.
  */
 import { type JSX, useLayoutEffect, useRef, useState } from 'react';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { GRID_CELL_RUN_FUNCTION_EDITOR } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { GRID_CELL_RUN_FUNCTION_EDITOR } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxGridCellAttr,
   wxGridCellChoiceEditor,
   wxGridSelectionModes,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import { PANEL_SETUP_TUNING_PROFILE_INFO_BASE } from './panel_setup_tuning_profile_info_base.js';
 import { PANEL_SETUP_TUNING_PROFILES_BASE } from './panel_setup_tuning_profiles_base.js';
 import {
   DoubleValueFromStringIn,
   pcbIUScale,
   stringFromValue as stringFromValueIU,
-} from '@ziroeda/common/eda_units.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/eda_units.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD_STACKUP } from '../board_stackup_manager/board_stackup.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { CalculationType, calculateTrackParameters } from './panel_setup_tuning_profile_info.js';
-import { IsCopperLayerLowerThan, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
+import { IsCopperLayerLowerThan, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
 import {
   DELAY_PROFILE_TRACK_PROPAGATION_ENTRY,
   DELAY_PROFILE_VIA_OVERRIDE_ENTRY,
   TUNING_PROFILE,
   TUNING_PROFILE_TYPE,
-} from '@ziroeda/common/project/tuning_profiles.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/project/tuning_profiles.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export type ProfileType = 'Single' | 'Differential';
 

@@ -7,7 +7,7 @@ score build failures separately from survivors.
 """
 import re, subprocess, sys, os
 
-ROOT = '/home/akshay/ziro-designer-1'
+ROOT = '/home/akshay/vyzorix-designer-1'
 os.chdir(ROOT)
 
 MUTANTS = [

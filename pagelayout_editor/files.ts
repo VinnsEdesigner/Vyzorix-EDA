@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Everything `PL_EDITOR_FRAME::Files_io` says, and where it says it
@@ -43,14 +43,14 @@
  * open file dialogs, which are the page's: they stay in the window.
  */
 
-import { DRAWING_SHEET_FILE_EXTENSION } from '@ziroeda/common/common.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { WKS_FILE_VERSION } from '@ziroeda/common/drawing_sheet/types.js';
+import { DRAWING_SHEET_FILE_EXTENSION } from '@vyzorix/common/common.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { WKS_FILE_VERSION } from '@vyzorix/common/drawing_sheet/types.js';
 import type { PL_EDITOR_FRAME, PL_FILES_IO_ID } from './pl_editor_frame.js';
 import { PlDataModel } from './pl_data_model.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `_( "File '%s' loaded" )` — Open Recent only (files.cpp:82). */
 export function dsFileLoadedMsg(path: string): string {

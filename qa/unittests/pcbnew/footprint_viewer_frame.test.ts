@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FOOTPRINT_VIEWER_FRAME (pcbnew/footprint_viewer_frame.cpp): the two list
@@ -11,11 +11,11 @@
  * code under test.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { FOOTPRINT_INFO_IMPL } from '@ziroeda/pcbnew/footprint_info_impl.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { FOOTPRINT_INFO_IMPL } from '@vyzorix/pcbnew/footprint_info_impl.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   FOOTPRINT_VIEWER_FRAME,
   FPVIEWER_CONSTANTS,
@@ -29,17 +29,17 @@ import {
   selectPrevIndex,
   stepFootprintSelection,
   wxIsNumber,
-} from '@ziroeda/pcbnew/footprint_viewer_frame.js';
+} from '@vyzorix/pcbnew/footprint_viewer_frame.js';
 import {
   FPVIEWER_LEFT_TOOLBAR,
   FPVIEWER_TOP_TOOLBAR,
   footprintViewerMenus,
-} from '@ziroeda/pcbnew/toolbars_footprint_viewer.js';
+} from '@vyzorix/pcbnew/toolbars_footprint_viewer.js';
 import {
   WxListBox,
   listBoxFindString,
   listBoxGetBaseString,
-} from '@ziroeda/common/widgets/wx_listbox.js';
+} from '@vyzorix/common/widgets/wx_listbox.js';
 
 const PIN = '☆ ';
 

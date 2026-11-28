@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAuth } from '../auth/AuthProvider.js';
 import { createProjectSyncTransport } from './createProjectSyncTransport.js';
 import type {
   EditorKind,
   ProjectSyncTransport,
-} from '@ziroeda/eeschema/browser/project_sync_transport.js';
+} from '@vyzorix/eeschema/browser/project_sync_transport.js';
 
 const Ctx = createContext<ProjectSyncTransport | null>(null);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Hotkey List (Ctrl+F1). Counterparts: `ACTIONS::listHotKeys`,
@@ -17,9 +17,9 @@
  */
 
 import type { HotkeyOverrides } from './hotkey_bindings.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 import { HOTKEYS, HOTKEY_SECTIONS, actionName } from './hotkeys.js';
-import { acceleratorName, hotkeyListName } from '@ziroeda/common/tool/action_menu_key_names.js';
+import { acceleratorName, hotkeyListName } from '@vyzorix/common/tool/action_menu_key_names.js';
 
 export interface HotkeyRow {
   /** `TOOL_ACTION::GetName()` - `eeschema.save` - for a row the user can rebind. */

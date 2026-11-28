@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_rule_area.h` / `eeschema/sch_rule_area.cpp`: `SCH_RULE_AREA`, a polygon
@@ -10,19 +10,19 @@
  * takes no view (the repaint of directive labels belongs to the painter port).
  */
 
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { PROPERTY, TYPE_BOOL, TYPE_CAST } from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { EDA_SHAPE } from '@ziroeda/common/eda_shape.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { PROPERTY, TYPE_BOOL, TYPE_CAST } from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { EDA_SHAPE } from '@vyzorix/common/eda_shape.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
 import type { SCH_FIELD } from './sch_field.js';
 import { SCH_ITEM } from './sch_item.js';
 import type { SCH_DIRECTIVE_LABEL } from './sch_label.js';
@@ -30,10 +30,10 @@ import type { SCH_LINE } from './sch_line.js';
 import type { SCH_SCREEN } from './sch_screen.js';
 import { SCH_SHAPE } from './sch_shape.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const sameSet = <T>(a: ReadonlySet<T>, b: ReadonlySet<T>): boolean =>
   a.size === b.size && [...a].every((x) => b.has(x));

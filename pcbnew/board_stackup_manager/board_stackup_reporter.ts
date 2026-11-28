@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_stackup_manager/board_stackup_reporter.cpp`: the text the
  * Physical Stackup page's "Export to Clipboard" copies.
  */
-import { type EdaUnits, pcbIUScale, stringFromValue } from '@ziroeda/common/eda_units.js';
+import { type EdaUnits, pcbIUScale, stringFromValue } from '@vyzorix/common/eda_units.js';
 import {
   type BOARD_STACKUP,
   BOARD_STACKUP_ITEM_TYPE,

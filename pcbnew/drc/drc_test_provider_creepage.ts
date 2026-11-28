@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_creepage.cpp`.
@@ -9,12 +9,12 @@
  * Errors generated:
  * - DRCE_CREEPAGE
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { add, equal, Perpendicular, ResizeI, sub } from '@ziroeda/kimath/src/math/vector2.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { add, equal, Perpendicular, ResizeI, sub } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PAD_ATTRIB } from '../pad.js';
 import type { PCB_MARKER } from '../pcb_marker.js';
@@ -29,7 +29,7 @@ import {
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER, ptrOrdinal } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_CREEPAGE extends DRC_TEST_PROVIDER {
   // std::set<std::pair<const BOARD_ITEM*, const BOARD_ITEM*>>: an ORDERED pair

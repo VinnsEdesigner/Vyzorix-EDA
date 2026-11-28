@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::ORIGIN_VIEWITEM::ViewDraw` (`common/origin_viewitem.cpp:70-105`).
@@ -17,17 +17,17 @@
  * axis-aligned and stop exactly on it.
  */
 import { describe, expect, it } from 'vitest';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
 import {
   drawOriginViewItem,
   ORIGIN_VIEWITEM,
   ORIGIN_VIEWITEM_SIZE,
   type OriginMarkerStyle,
-} from '@ziroeda/common/origin_viewitem.js';
+} from '@vyzorix/common/origin_viewitem.js';
 
 interface Call {
   op: string;

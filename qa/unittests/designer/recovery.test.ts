@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Crash recovery, getting the open project out of a broken session
@@ -15,9 +15,9 @@ import {
   recoveryZip,
   setRecoveryProvider,
   type RecoverySnapshot,
-} from '@ziroeda/designer/src/home/recovery.js';
-import { expandArchive } from '@ziroeda/designer/src/home/project_archiver.js';
-import { inArchiveAllowList } from '@ziroeda/designer/src/home/project_tree.js';
+} from '@vyzorix/designer/src/home/recovery.js';
+import { expandArchive } from '@vyzorix/designer/src/home/project_archiver.js';
+import { inArchiveAllowList } from '@vyzorix/designer/src/home/project_tree.js';
 
 const dec = new TextDecoder();
 

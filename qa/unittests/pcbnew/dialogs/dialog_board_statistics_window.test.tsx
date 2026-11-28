@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_BOARD_STATISTICS's window (pcbnew/dialogs/dialog_board_statistics.cpp) on its base:
@@ -9,13 +9,13 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 import {
   DialogBoardStatistics,
   ResetBoardStatisticsState,
-} from '@ziroeda/pcbnew/dialogs/dialog_board_statistics.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_board_statistics.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 afterEach(cleanup);
 beforeEach(() => ResetBoardStatisticsState());

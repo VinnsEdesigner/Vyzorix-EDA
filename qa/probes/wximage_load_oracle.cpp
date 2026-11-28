@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /*
  * What wxImage::LoadFile( stream, wxBITMAP_TYPE_ANY ) makes of an image, on the wxGTK 3.2 KiCad
  * links - the oracle for external/wx's image handlers (BMP, GIF, ...):

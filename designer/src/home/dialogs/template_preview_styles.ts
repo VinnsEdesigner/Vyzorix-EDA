@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GetCommonStyles() from kicad/dialogs/template_default_html.h, which the
@@ -28,7 +28,7 @@
  * preview to scroll sideways.
  *
  * One deliberate difference. Upstream opens with `color-scheme: light dark` and
- * lets light-dark() follow the desktop. ZiroEDA has no light mode: the
+ * lets light-dark() follow the desktop. Vyzorix EDA has no light mode: the
  * shell is dark whatever the desktop says, so following the desktop here would
  * put a white page inside a dark dialog for anyone running a light theme. The
  * declaration is pinned to `dark` and the light halves of each light-dark()

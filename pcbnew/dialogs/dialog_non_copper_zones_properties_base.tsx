@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_NONCOPPER_ZONES_PROPERTIES_BASE`
@@ -8,7 +8,7 @@
  * (dialog_non_copper_zones_properties.tsx).
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import {
   type CHECK,
   type CHOICE,
@@ -17,8 +17,8 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
-import { type DATAVIEW_TOGGLE_ROW, DataViewListCtrl } from '@ziroeda/wx/dataview_ui.js';
+} from '@vyzorix/wx/controls.js';
+import { type DATAVIEW_TOGGLE_ROW, DataViewListCtrl } from '@vyzorix/wx/dataview_ui.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -29,7 +29,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -38,9 +38,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER (or a wxTextCtrl and its unit text): text, unit, Enable(). */
 export interface UNIT_FIELD {

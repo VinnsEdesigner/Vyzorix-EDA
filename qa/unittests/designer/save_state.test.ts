@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the app tells the user about where their work is.
@@ -16,7 +16,7 @@ import {
   emptySnapshot,
   STALE_AFTER_MS,
   type SaveSnapshot,
-} from '@ziroeda/designer/src/home/save_state.js';
+} from '@vyzorix/designer/src/home/save_state.js';
 
 const NOW = 1_700_000_000_000;
 const snap = (over: Partial<SaveSnapshot> = {}): SaveSnapshot => ({

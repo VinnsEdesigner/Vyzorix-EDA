@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_RULE_AREA_PROPERTIES_KEEPOUT_BASE` (pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp):
@@ -7,10 +7,10 @@
  * reads and writes these members itself.
  */
 import type { JSX } from 'react';
-import { type CHECK, CheckBox } from '@ziroeda/wx/controls.js';
-import { wxEXPAND, wxLEFT, wxRIGHT } from '@ziroeda/wx/defs.js';
-import { FlexGridSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { type CHECK, CheckBox } from '@vyzorix/wx/controls.js';
+import { wxEXPAND, wxLEFT, wxRIGHT } from '@vyzorix/wx/defs.js';
+import { FlexGridSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_RULE_AREA_PROPERTIES_KEEPOUT_BASE_PROPS {
   m_cbTracksCtrl: CHECK;

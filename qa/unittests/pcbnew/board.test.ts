@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BOARD over BOARD_ITEM_CONTAINER (`pcbnew/board.cpp`): the collections
@@ -7,29 +7,29 @@
  * expected values were read from KiCad's own `pcbnew` python module.
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { VIATYPE } from '@ziroeda/pcbnew/pcb_track_types.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { HISTORY_FILE_DATA } from '@ziroeda/common/local_history.js';
-import { GetDefaultVariantName } from '@ziroeda/common/string_utils.js';
-import { PCB_DIM_ALIGNED } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { DIM_UNITS_MODE } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { VIATYPE } from '@vyzorix/pcbnew/pcb_track_types.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { HISTORY_FILE_DATA } from '@vyzorix/common/local_history.js';
+import { GetDefaultVariantName } from '@vyzorix/common/string_utils.js';
+import { PCB_DIM_ALIGNED } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { DIM_UNITS_MODE } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
 
 describe('BOARD', () => {
   it('Add files items into the right collection by class', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The per-shape-pair collision table.
@@ -32,7 +32,7 @@ import {
   collideShapes,
   shapeDist,
   type Shape,
-} from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+} from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 
 // ----- fixtures ----------------------------------------------------------------
 
@@ -751,7 +751,7 @@ describe('the actual is truncated the way an int* truncates it', () => {
 
   it('truncates the root and then subtracts, not the other way round', () => {
     // The order is only observable when what comes off is fractional, and a
-    // Ziro `stadium` makes it so: `r` is `width / 2` untruncated, so a track of
+    // Vyzorix `stadium` makes it so: `r` is `width / 2` untruncated, so a track of
     // width 5 has a half-width of 2.5 where KiCad's `( m_width + 1 ) / 2` is 3.
     //
     // Same geometry as above, `dist_sq` = 50, `sqrt` = 7.0710678…:
@@ -769,7 +769,7 @@ describe('the actual is truncated the way an int* truncates it', () => {
   });
 
   it('subtracts after the truncation on the circle pair too', () => {
-    // `shape_collisions.cpp:55` takes *both* radii off after the cast. A Ziro
+    // `shape_collisions.cpp:55` takes *both* radii off after the cast. A Vyzorix
     // `circle` has the same half-integral `r` a `stadium` does — a via or round
     // pad of odd diameter — so the order shows here as well.
     //

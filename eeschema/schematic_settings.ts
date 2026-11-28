@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Project-scoped schematic settings: the data model edited by the Schematic
@@ -13,8 +13,8 @@
  * conventional import site for panel-specific types.
  */
 
-import { netclassPatternMatches } from '@ziroeda/common/eda_pattern_match.js';
-import { LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
+import { netclassPatternMatches } from '@vyzorix/common/eda_pattern_match.js';
+import { LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
 import { defaultErcSettings, type ErcSettings } from './erc/erc_settings.js';
 
 // ---------------------------------------------------------------------------
@@ -203,8 +203,8 @@ export interface FieldTemplate {
 
 // PROJECT_FILE::m_TextVars' rows; declared beside it in
 // common/project/project_file.ts and re-exported here.
-export type { TextVar } from '@ziroeda/common/project/project_file.js';
-import type { TextVar } from '@ziroeda/common/project/project_file.js';
+export type { TextVar } from '@vyzorix/common/project/project_file.js';
+import type { TextVar } from '@vyzorix/common/project/project_file.js';
 
 // ---------------------------------------------------------------------------
 // BOM presets (bom_settings.h BOM_PRESET / BOM_FMT_PRESET; PANEL_BOM_PRESETS
@@ -217,12 +217,12 @@ import {
   type BOM_FIELD,
   BOM_FMT_PRESET,
   BOM_PRESET,
-} from '@ziroeda/common/settings/bom_settings.js';
+} from '@vyzorix/common/settings/bom_settings.js';
 export {
   type BOM_FIELD,
   BOM_FMT_PRESET,
   BOM_PRESET,
-} from '@ziroeda/common/settings/bom_settings.js';
+} from '@vyzorix/common/settings/bom_settings.js';
 
 /** One BOM column (BOM_FIELD): a symbol field or a `${...}` virtual field. */
 export type BomField = BOM_FIELD;
@@ -279,10 +279,10 @@ export function defaultBusAliases(): BusAlias[] {
 // `common/project/net_settings.cpp` — part of PROJECT_FILE, read by pcbnew as
 // well as by eeschema. Re-exported below so this module's own callers are
 // unaffected, while pcbnew asks common/ for them rather than asking eeschema.
-export * from '@ziroeda/common/project/net_settings.js';
+export * from '@vyzorix/common/project/net_settings.js';
 // `export *` re-exports without binding, so the names this module still
 // USES are imported as well.
-import { defaultNetClasses, type NetClassesData } from '@ziroeda/common/project/net_settings.js';
+import { defaultNetClasses, type NetClassesData } from '@vyzorix/common/project/net_settings.js';
 
 // ---------------------------------------------------------------------------
 // Embedded files (PANEL_EMBEDDED_FILES).
@@ -293,8 +293,8 @@ export {
   defaultEmbeddedFiles,
   type EmbeddedFile,
   type EmbeddedFilesData,
-} from '@ziroeda/common/embedded_files.js';
-import { defaultEmbeddedFiles, type EmbeddedFilesData } from '@ziroeda/common/embedded_files.js';
+} from '@vyzorix/common/embedded_files.js';
+import { defaultEmbeddedFiles, type EmbeddedFilesData } from '@vyzorix/common/embedded_files.js';
 
 // ---------------------------------------------------------------------------
 // Derived drawing defaults (SCHEMATIC_SETTINGS helpers).
@@ -388,8 +388,8 @@ export function defaultSchematicSetup(): SchematicSetup {
 // constructor reads its defaults from (none here, so upstream's no-config constants stand).
 // ---------------------------------------------------------------------------
 
-import { schIUScale as schIUScaleE3 } from '@ziroeda/common/eda_units.js';
-import { METRICS as METRICS_E3 } from '@ziroeda/common/font/font_metrics.js';
+import { schIUScale as schIUScaleE3 } from '@vyzorix/common/eda_units.js';
+import { METRICS as METRICS_E3 } from '@vyzorix/common/font/font_metrics.js';
 import {
   DEFAULT_IREF_PREFIX as DEFAULT_IREF_PREFIX_E3,
   DEFAULT_IREF_SUFFIX as DEFAULT_IREF_SUFFIX_E3,
@@ -400,20 +400,20 @@ import {
 } from './default_values.js';
 import { LIB_SYMBOL as LIB_SYMBOL_E3 } from './lib_symbol.js';
 import { REFDES_TRACKER } from './refdes_tracker.js';
-import { TEMPLATES } from '@ziroeda/common/template_fieldnames.js';
+import { TEMPLATES } from '@vyzorix/common/template_fieldnames.js';
 import { currentEeschemaSettings } from './eeschema_settings.js';
-import { NESTED_SETTINGS } from '@ziroeda/common/settings/nested_settings.js';
-import type { JSON_SETTINGS } from '@ziroeda/common/settings/json_settings.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
-import { PARAM, PARAM_LAMBDA, PARAM_SCALED, ref } from '@ziroeda/common/settings/parameters.js';
+import { NESTED_SETTINGS } from '@vyzorix/common/settings/nested_settings.js';
+import type { JSON_SETTINGS } from '@vyzorix/common/settings/json_settings.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
+import { PARAM, PARAM_LAMBDA, PARAM_SCALED, ref } from '@vyzorix/common/settings/parameters.js';
 import {
   BOM_FMT_PRESET_from_json,
   BOM_FMT_PRESET_to_json,
   BOM_PRESET_from_json,
   BOM_PRESET_to_json,
-} from '@ziroeda/common/settings/bom_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/settings/bom_settings.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `DEFAULT_CONNECTION_GRID_MILS` (schematic_settings.h). */
 export const DEFAULT_CONNECTION_GRID_MILS = 50;
@@ -424,7 +424,7 @@ export const MIN_CONNECTION_GRID_MILS = 25;
 /** `ARC_LOW_DEF_MM` (include/base_units.h). */
 const ARC_LOW_DEF_MM_E3 = 0.02;
 
-export type { TEMPLATE_FIELDNAME } from '@ziroeda/common/template_fieldnames.js';
+export type { TEMPLATE_FIELDNAME } from '@vyzorix/common/template_fieldnames.js';
 
 const schSettingsSchemaVersion = 1;
 

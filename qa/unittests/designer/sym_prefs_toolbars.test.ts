@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Toolbars.
@@ -22,20 +22,20 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { TOOLBAR_APPS, toolbarSlice } from '@ziroeda/designer/src/prefs/settings.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
+import { TOOLBAR_APPS, toolbarSlice } from '@vyzorix/designer/src/prefs/settings.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
 import {
   SYM_DEFAULT_TOOLBARS,
   SYM_LEFT_TOOLBAR,
   SYM_RIGHT_TOOLBAR,
   SYM_TOP_TOOLBAR,
-} from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
 import {
   resolveToolbarConfig,
   toolbarLocsOf,
   TOOLBAR_SETTINGS_DEFAULTS,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -134,7 +134,7 @@ describe('the page is the shared panel, constructed for this app', () => {
 
   it('calls common/dialogs/panel_toolbar_customization rather than copying it', () => {
     const src = read(PAGE);
-    expect(src).toContain("from '@ziroeda/common/dialogs/panel_toolbar_customization.js'");
+    expect(src).toContain("from '@vyzorix/common/dialogs/panel_toolbar_customization.js'");
     expect(src).toContain('app="symbol_editor"');
     expect(src).toContain('defaults={SYM_DEFAULT_TOOLBARS}');
     expect(src).toContain('store={ctx.toolbars.symbol_editor}');

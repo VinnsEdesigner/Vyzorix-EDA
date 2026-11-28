@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RC_TREE_MODEL::PrevMarker` / `NextMarker` (common/rc_item.cpp), which DIALOG_ERC and
@@ -7,17 +7,17 @@
  * by accident: neither direction wraps; with nothing selected Next takes the first marker and
  * Prev the last; and a selected child row counts as its marker.
  */
-import { niluuid } from '@ziroeda/common/kiid.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
 import {
   RC_ITEM,
   RC_ITEMS_PROVIDER,
   RC_TREE_MODEL,
   type RC_TREE_FRAME,
   RC_TREE_VIEW_STATE,
-} from '@ziroeda/common/rc_item.js';
-import { RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/rc_item.js';
+import { RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import { describe, expect, it } from 'vitest';
 
 class PROVIDER extends RC_ITEMS_PROVIDER {

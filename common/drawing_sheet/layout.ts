@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Drawing-sheet layout resolver: turn corner-anchored millimetre items into
@@ -26,7 +26,7 @@
  */
 
 import { mmToIU, schIUScale } from '../eda_units.js';
-import type { Vec2 } from '@ziroeda/kimath';
+import type { Vec2 } from '@vyzorix/kimath';
 import { bitmapSizeIu } from '../reference_image.js';
 import { interline, layoutText } from '../font/stroke_font.js';
 import { STRING_INCREMENTER } from '../increment.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The project tree's Git status for a linked project (designer/src/github/git_status.ts) against
  * KiCad's: `GIT_STATUS_HANDLER::ConvertStatus` then `LIBGIT_BACKEND::UpdateRemoteStatus`
@@ -14,9 +14,9 @@ import {
   headFiles,
   rootLabelWithBranch,
   startRemoteChecks,
-} from '@ziroeda/designer/src/github/git_status.js';
-import type { PendingCommit } from '@ziroeda/designer/src/github/github_project.js';
-import { bitmapNames } from '@ziroeda/bitmaps_png';
+} from '@vyzorix/designer/src/github/git_status.js';
+import type { PendingCommit } from '@vyzorix/designer/src/github/github_project.js';
+import { bitmapNames } from '@vyzorix/bitmaps_png';
 
 const m = (o: Record<string, string>) => new Map(Object.entries(o));
 const SYNCED = m({ 'a.kicad_sch': 'A1', 'b.kicad_pcb': 'B1', 'c.txt': 'C1', 'gone.txt': 'G1' });

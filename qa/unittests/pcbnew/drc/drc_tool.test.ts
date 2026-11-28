@@ -1,27 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DRC_TOOL + DIALOG_DRC on the live engine: the dialog's own code
  * (`dialog_drc.tsx`) driven the way the window drives it, over a frame
  * with no canvas. KiCad's creepage board (1 violation) is the fixture.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
-} from '@ziroeda/common/reporter.js';
-import { RC_TREE_NODE_TYPE } from '@ziroeda/common/rc_item.js';
-import type { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { DIALOG_DRC, type DIALOG_DRC_WINDOW } from '@ziroeda/pcbnew/dialogs/dialog_drc.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { DRC_ITEM, PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { DRC_TOOL } from '@ziroeda/pcbnew/tools/drc_tool.js';
+} from '@vyzorix/common/reporter.js';
+import { RC_TREE_NODE_TYPE } from '@vyzorix/common/rc_item.js';
+import type { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { DIALOG_DRC, type DIALOG_DRC_WINDOW } from '@vyzorix/pcbnew/dialogs/dialog_drc.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { DRC_ITEM, PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { DRC_TOOL } from '@vyzorix/pcbnew/tools/drc_tool.js';
 import { readFileSync } from 'node:fs';
 import { HAVE_TEST_DATA, LoadBoard, PCBNEW_TEST_DATA_DIR } from './drc_test_utils.js';
 
@@ -404,7 +404,7 @@ describe('DRC_TOOL: the board the worker gets', () => {
 `;
 
   it('carries every pad on the layers the live board has it on', async () => {
-    const { ParseBoard } = await import('@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js');
+    const { ParseBoard } = await import('@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js');
     const h = makeHarness();
     const board = ParseBoard(FIXTURE, 'transport.kicad_pcb');
 

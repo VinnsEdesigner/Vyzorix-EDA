@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GRID_CELL_COMBOBOX` (common/widgets/grid_combobox.cpp) and
@@ -8,16 +8,16 @@
  * does with a nullable cell (common/widgets/wx_grid.cpp:438-492).
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
 import {
   GRID_CELL_MARK_AS_NULLABLE,
   GRID_CELL_TEXT_EDITOR,
   isNullableEditor,
-} from '@ziroeda/common/widgets/grid_text_helpers.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridCellAttr, wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
+} from '@vyzorix/common/widgets/grid_text_helpers.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridCellAttr, wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 
 describe('GRID_CELL_COMBOBOX', () => {
   it('is a choice editor over its names that also takes typed text (:35, wxComboBox default style)', () => {

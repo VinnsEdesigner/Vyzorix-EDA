@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `qa/tests/common/test_markup_parser.cpp`, transcribed. */
 import { describe, expect, it } from 'vitest';
-import { MARKUP_PARSER, type NODE } from '@ziroeda/common/markup_parser.js';
-import { STROKE_FONT } from '@ziroeda/common/font/stroke_font.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { MARKUP_PARSER, type NODE } from '@vyzorix/common/markup_parser.js';
+import { STROKE_FONT } from '@vyzorix/common/font/stroke_font.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 
 function nodeToString(aNode: NODE, aStringToPopulate: { value: string }): void {
   aStringToPopulate.value += ' {';

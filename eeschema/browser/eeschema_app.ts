@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the program gives the Schematic Editor's window (`SCH_EDIT_FRAME`) —
@@ -13,19 +13,19 @@
  * wires this interface back to what designer actually has.
  */
 import type { ForwardRefExoticComponent, ReactNode, RefAttributes } from 'react';
-import type { CommonSettings } from '@ziroeda/common/settings/common_settings.js';
-import type { FpLibRow } from '@ziroeda/common/fp_lib_table.js';
-import type { HOSTED_LIBRARY } from '@ziroeda/common/libraries/library_manager.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
-import type { ChooserFilter, OpenedFile } from '@ziroeda/wx/filedlg.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import type { ToolbarDefaults, ToolbarLoc } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { KeyLike } from '@ziroeda/common/hotkeys_basic_keys.js';
-import type { Menu } from '@ziroeda/wx/menu.js';
+import type { CommonSettings } from '@vyzorix/common/settings/common_settings.js';
+import type { FpLibRow } from '@vyzorix/common/fp_lib_table.js';
+import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
+import type { ChooserFilter, OpenedFile } from '@vyzorix/wx/filedlg.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import type { ToolbarDefaults, ToolbarLoc } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { KeyLike } from '@vyzorix/common/hotkeys_basic_keys.js';
+import type { Menu } from '@vyzorix/wx/menu.js';
 import type { LibSymbol, Schematic } from '../types.js';
-import type { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import type { ProjectFile } from '@ziroeda/common/project_paths.js';
+import type { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import type { ProjectFile } from '@vyzorix/common/project_paths.js';
 import type { DialogSymbolChooserProps } from '../picksymbol.js';
 import type { SymbolChooserFrameProps } from '../symbol_chooser_frame.js';
 import type { DialogRescueEachProps } from '../project_rescue.js';

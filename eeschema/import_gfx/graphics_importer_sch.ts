@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GRAPHICS_IMPORTER_SCH` (eeschema/import_gfx/graphics_importer_sch.{h,cpp}): graphics imported
@@ -19,16 +19,16 @@ import {
   GRAPHICS_IMPORTER,
   type IMPORTED_STROKE,
   setupSplineOrLine,
-} from '@ziroeda/common/import_gfx/graphics_importer.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { type Color4d, color4dEquals } from '@ziroeda/common/gal/color4d.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcCenterFromAngle, RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/import_gfx/graphics_importer.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { type Color4d, color4dEquals } from '@vyzorix/common/gal/color4d.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcCenterFromAngle, RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import { SCH_LINE } from '../sch_line.js';
 import { SCH_SHAPE } from '../sch_shape.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Common page's appearance settings, on the reader side.
@@ -17,13 +17,13 @@ import {
   TOOLBAR_ICON_MIN,
   TOOLBAR_ICON_SIZES,
   applyCommonAppearance,
-} from '@ziroeda/designer/src/ui/common_appearance.js';
+} from '@vyzorix/designer/src/ui/common_appearance.js';
 import {
   COMMON_DEFAULTS,
   type CommonSettings,
   migrateCommonSettings,
   settings,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 
 const PANEL_SRC = readFileSync(
   resolve(process.cwd(), '../common/dialogs/panel_common_settings.tsx'),
@@ -34,14 +34,14 @@ import {
   edgeCutsContrastFactor,
   hiContrastColor,
   hiContrastFactorFor,
-} from '@ziroeda/common/render_settings.js';
-import { parseColor4d } from '@ziroeda/common/gal/color4d.js';
+} from '@vyzorix/common/render_settings.js';
+import { parseColor4d } from '@vyzorix/common/gal/color4d.js';
 import {
   GAL_SCREEN_DPI,
   scaleForZoomFactor,
   zoomFactorForScale,
-} from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { BASE_SCREEN_DPI } from '@ziroeda/common/widgets/zoom_correction_ctrl.js';
+} from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { BASE_SCREEN_DPI } from '@vyzorix/common/widgets/zoom_correction_ctrl.js';
 
 /** Enough of an element for `applyCommonAppearance`; no DOM needed. */
 function fakeRoot(): HTMLElement {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::DRAG_ALGO`, extending `PNS::ALGO_BASE` (`pns_algo_base.ts`) the way
@@ -21,12 +21,12 @@ import type { NetHandle } from './pns_item.js';
 import type { PnsItem } from './pns_item.js';
 import type { PnsItemSet } from './pns_itemset.js';
 import type { PnsNode } from './pns_node.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import type { LineDragArcFn } from './pns_line.js';
 import { lineDragArc } from './pns_line.js';
 import { DEFAULT_ROUTING_SETTINGS, type RoutingSettings } from './pns_routing_settings.js';
 import type { PnsShoveSettings } from './pns_shove.js';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
 import { PnsAlgoBase } from './pns_algo_base.js';
 
 /**

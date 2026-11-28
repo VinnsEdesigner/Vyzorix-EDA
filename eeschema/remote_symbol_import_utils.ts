@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/remote_symbol_import_utils.{h,cpp}` (KiCad 10): the pieces a
@@ -15,15 +15,15 @@
  * mount covers this path". `LIBRARY_MANAGER` is not ported, so the library
  * tables and the reload come in as a {@link REMOTE_LIBRARY_MANAGER}.
  */
-import { ExpandEnvVarSubstitutions } from '@ziroeda/common/common.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { ExpandEnvVarSubstitutions } from '@vyzorix/common/common.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   type LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   type LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { REMOTE_PROVIDER_SETTINGS } from '@ziroeda/common/remote_provider_settings.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { REMOTE_PROVIDER_SETTINGS } from '@vyzorix/common/remote_provider_settings.js';
 import {
   MEMORY_FILESYSTEM,
   wxCreateTempFileName,
@@ -31,12 +31,12 @@ import {
   wxNormalizePath,
   wxRemoveFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { currentEeschemaSettings } from './eeschema_settings.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import { SCH_IO_KICAD_SEXPR } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `LIBRARY_MANAGER` as the remote import asks it: the table of a type and

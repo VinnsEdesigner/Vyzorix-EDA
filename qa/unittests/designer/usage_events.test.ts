@@ -1,26 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The anonymous usage counts beyond page views (designer/src/telemetry/usage_events.ts) and
  * the seam common/ reports through (common/usage_hooks.ts): the first edit in each kind of
  * editor, edits per active minute, page load timing, and the small-screen card.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { EDA_BASE_FRAME } from '@ziroeda/common/eda_base_frame.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PICKED_ITEMS_LIST } from '@ziroeda/common/undo_redo_container.js';
+import { EDA_BASE_FRAME } from '@vyzorix/common/eda_base_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PICKED_ITEMS_LIST } from '@vyzorix/common/undo_redo_container.js';
 import {
   NoteUsage,
   SetUsageListener,
   type UsageProps,
   WithoutUsage,
-} from '@ziroeda/common/usage_hooks.js';
+} from '@vyzorix/common/usage_hooks.js';
 import {
   loadTiming,
   type NavTiming,
   UsageEvents,
-} from '@ziroeda/designer/src/telemetry/usage_events.js';
+} from '@vyzorix/designer/src/telemetry/usage_events.js';
 
 class PCB_LIKE_FRAME extends EDA_BASE_FRAME {
   constructor() {

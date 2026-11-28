@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The left-drag gesture, end to end: `EDA_BASE_FRAME::LoadSettings` -> `LoadWindowSettings`
@@ -11,16 +11,16 @@
  * the schematic drew a selection box - even one starting on a selected symbol.
  */
 import { resolve } from 'node:path';
-import { MOUSE_DRAG_ACTION } from '@ziroeda/common/mouse_drag_action.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { COMMON_DEFAULTS } from '@ziroeda/common/settings/common_settings.js';
-import { ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { MOUSE_DRAG_ACTION } from '@vyzorix/common/mouse_drag_action.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { COMMON_DEFAULTS } from '@vyzorix/common/settings/common_settings.js';
+import { ENV_VAR_MAP } from '@vyzorix/common/settings/environment.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, drag, MM, openProject, schToolHarness } from './support/sch_tool_harness.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS` (pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp),
@@ -9,18 +9,18 @@
  * one undo entry. The window is dialog_global_edit_tracks_and_vias_ui.tsx.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import {
   DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS_BASE,
   type CHOICE_FIELD,
   type UNIT_FIELD,
 } from './dialog_global_edit_tracks_and_vias_base.js';
-import { PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from '../board.js';
 import { SetTrackSegmentWidth } from '../edit_track_width.js';
 import { UNCONNECTED_LAYER_MODE } from '../padstack.js';
@@ -33,8 +33,8 @@ import {
   IPC4761_PRESET,
   VIA_PROTECTION_UI_MIXIN,
 } from '../via_protection_ui_mixin.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `g_netclassFilter` / `g_netFilter`: the filters a closed dialog leaves for the next. */
 let g_netclassFilter = '';

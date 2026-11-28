@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The user templates directory, as a browser store.
@@ -19,7 +19,7 @@
  * store holding the same three things a template folder holds - the project
  * files, `meta/info.html` and `meta/icon.png`.
  *
- * It is a **separate database** from `ziroeda`/`projects` on purpose. Adding an
+ * It is a **separate database** from `vyzorix`/`projects` on purpose. Adding an
  * object store to that one means bumping its version, and a schema migration on
  * the store that holds the user's actual work is not a risk worth taking to add
  * a template feature beside it.
@@ -35,7 +35,7 @@ import { idbHandle } from './idb_open.js';
 import { isSealed, openRecord, sealRecord } from './local_vault.js';
 import { projectFileText } from './files.js';
 
-const DB_NAME = 'ziroeda-templates';
+const DB_NAME = 'vyzorix-templates';
 const STORE = 'templates';
 /**
  * 1 -> 2 when `user_template_files.ts` joined this database.

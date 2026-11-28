@@ -77,7 +77,7 @@
 					(justify top)
 				)
 			)
-			(property "Supplier" "Ziro Parts"
+			(property "Supplier" "Vyzorix Parts"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -297,7 +297,7 @@
 					(justify left top)
 				)
 			)
-			(property "Supplier" "Ziro Parts"
+			(property "Supplier" "Vyzorix Parts"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -727,7 +727,7 @@
 					(justify top)
 				)
 			)
-			(property "Supplier" "Ziro Parts"
+			(property "Supplier" "Vyzorix Parts"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1753,7 +1753,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 127.62 129.4 0)
 			(hide yes)
 			(show_name no)
@@ -1949,7 +1949,7 @@
 				(justify right top)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 67.62 179.4 0)
 			(hide yes)
 			(show_name no)
@@ -2141,7 +2141,7 @@
 				(justify top)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 67.62 124.32 0)
 			(hide yes)
 			(show_name no)
@@ -2255,7 +2255,7 @@
 				(justify left top)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 167.62 159.4 0)
 			(hide yes)
 			(show_name no)

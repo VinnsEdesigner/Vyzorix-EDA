@@ -10,14 +10,14 @@
  * a faithful stand-in for the receive side without needing a browser.
  */
 import { readFileSync } from 'node:fs';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema';
 import {
   libTreeItem,
   type LibTreeItem,
-} from '@ziroeda/designer/src/editors/schematic/symbols/lib_tree_item.js';
+} from '@vyzorix/designer/src/editors/schematic/symbols/lib_tree_item.js';
 
-const DIR = '/home/akshay/ziro-perf-fixtures/symbols';
+const DIR = '/home/akshay/vyzorix-perf-fixtures/symbols';
 const index: { name: string }[] = JSON.parse(readFileSync(`${DIR}/index.json`, 'utf8'));
 const BUDGET_MB = Number(process.env.BUDGET_MB ?? 3000);
 

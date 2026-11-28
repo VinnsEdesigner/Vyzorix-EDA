@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sim/spice_value.{h,cpp}`: `SPICE_VALUE`, a number with a SPICE unit prefix.
@@ -8,7 +8,7 @@
  * `StripZeros` - what the LTspice importer's `.tran` rewrite calls. Arithmetic, `ToString`, the
  * format struct and the validator are not ported yet.
  */
-import { formatG } from '@ziroeda/common/plotters/fmt.js';
+import { formatG } from '@vyzorix/common/plotters/fmt.js';
 
 export enum UNIT_PREFIX {
   PFX_FEMTO = -15,

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_ZONE_MANAGER's window (zone_manager/dialog_zone_manager_ui.tsx) on a
@@ -11,17 +11,17 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   DialogZoneManager,
   type ZONE_MANAGER_FRAME,
   type ZonePreviewCanvasFactory,
-} from '@ziroeda/pcbnew/zone_manager/dialog_zone_manager.js';
+} from '@vyzorix/pcbnew/zone_manager/dialog_zone_manager.js';
 
 afterEach(cleanup);
 

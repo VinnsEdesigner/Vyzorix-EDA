@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBVIEW_SELECTION` (gerbview/tools/gerbview_selection.h,
  * gerbview_selection.cpp): a SELECTION whose centre and view box come from
  * its items' bounding boxes, or the one item's position.
  */
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class GERBVIEW_SELECTION extends SELECTION {
   override GetCenter(): VECTOR2I {

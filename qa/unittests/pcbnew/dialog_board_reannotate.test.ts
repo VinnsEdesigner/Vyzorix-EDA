@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Geometric reannotation.
@@ -22,11 +22,11 @@ import {
   planBoardReannotate,
   reannotateSortCodes,
   roundToReannotateGrid,
-} from '@ziroeda/pcbnew/dialogs/dialog_board_reannotate.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { BOARD_REANNOTATE_TOOL } from '@ziroeda/pcbnew/tools/board_reannotate_tool.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_board_reannotate.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { BOARD_REANNOTATE_TOOL } from '@vyzorix/pcbnew/tools/board_reannotate_tool.js';
 
 /** 1 mm in board IU (nanometres). */
 const MM = 1_000_000;

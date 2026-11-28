@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `view/view_item.h` / `common/view/view_item.cpp`: `KIGFX::VIEW_ITEM`, the
  * abstract base of everything a `VIEW` can hold.
  */
 
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 // `class VIEW_ITEM_DATA;` is forward-declared in the header; view.cpp defines it.
 import type { VIEW, VIEW_ITEM_DATA } from './view.js';
-import { ptrOrdinal } from '@ziroeda/core/kicad_algo.js';
+import { ptrOrdinal } from '@vyzorix/core/kicad_algo.js';
 import { INSPECTABLE } from '../inspectable.js';
 
 /** Define the how severely the appearance of the item has been changed. */

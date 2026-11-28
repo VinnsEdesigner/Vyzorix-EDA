@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Autoplace fields (O), the AUTOPLACER in eeschema/autoplace_fields.cpp.
@@ -9,11 +9,11 @@
  * at all.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { autoplaceFields } from '@ziroeda/eeschema/autoplace_fields.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { autoplaceFields } from '@vyzorix/eeschema/autoplace_fields.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 /** A resistor: body 2.54 x 7.62 with a pin out of each end (up and down). */
 const LIB = `(lib_symbols

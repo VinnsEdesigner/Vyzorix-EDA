@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * End-to-end parity for the calculator's "High Speed" pages - Wavelength, RF
  * Attenuators and Transmission Lines - against REAL KiCad 10.0.5.
@@ -18,9 +18,9 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { PanelWavelength } from '@ziroeda/designer/src/editors/calculator/panels/panel_wavelength.js';
-import { PanelRfAttenuators } from '@ziroeda/designer/src/editors/calculator/panels/panel_rf_attenuators.js';
-import { PanelTransline } from '@ziroeda/designer/src/editors/calculator/panels/panel_transline.js';
+import { PanelWavelength } from '@vyzorix/designer/src/editors/calculator/panels/panel_wavelength.js';
+import { PanelRfAttenuators } from '@vyzorix/designer/src/editors/calculator/panels/panel_rf_attenuators.js';
+import { PanelTransline } from '@vyzorix/designer/src/editors/calculator/panels/panel_transline.js';
 
 afterEach(() => cleanup());
 

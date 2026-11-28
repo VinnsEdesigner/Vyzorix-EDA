@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Fast Grid Switching — `ACTIONS::gridFast1` / `gridFast2` / `gridFastCycle`,
@@ -29,10 +29,10 @@ import {
   fastGridActionForKey,
   fastGridIndex,
   type FastGridSlice,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');

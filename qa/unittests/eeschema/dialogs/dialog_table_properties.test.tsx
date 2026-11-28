@@ -1,17 +1,17 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_TABLE_PROPERTIES over its _base: the WX_GRID with a covered cell filled and read-only,
  * the width entries labelled in the frame units, onBorderChecked's enables, and the override note.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   DIALOG_TABLE_PROPERTIES,
   DialogTableProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_table_properties.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
+} from '@vyzorix/eeschema/dialogs/dialog_table_properties.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { schFrame, schToolHarness } from '../support/sch_tool_harness.js';

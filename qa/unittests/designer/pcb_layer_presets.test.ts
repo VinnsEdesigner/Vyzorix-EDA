@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The layer presets combo: `rebuildLayerPresetsWidget` (`:2725`) and
@@ -14,7 +14,7 @@ import {
   matchPresetName,
   presetComboItems,
   PRESET_SEPARATOR,
-} from '@ziroeda/pcbnew/widgets/appearance_controls.js';
+} from '@vyzorix/pcbnew/widgets/appearance_controls.js';
 
 const ALL = ['F.Cu', 'In1.Cu', 'B.Cu', 'F.SilkS', 'B.SilkS', 'F.Mask', 'B.Mask', 'Edge.Cuts'];
 const CU = ['F.Cu', 'In1.Cu', 'B.Cu'];

@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/BusAndVectors/BusAndVectors.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/BusAndVectors/BusAndVectors.kicad_sch)
 (Date: 2026-09-29T06:56:36)
 $PACKAGES
 ! 'conn_01x08_pin_connector_pinheader_1_00mm_pinheader_1x08_p1_00mm_horizontal' ! 'Conn_01x08_Pin' ; J1,

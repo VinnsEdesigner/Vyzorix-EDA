@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The geometry of a length-tuning meander: one trombone, and a line made of
@@ -74,12 +74,12 @@
  *  6. the `MT_TURN` / `MT_FINISH` re-fits inside the turning branch ignore
  *     their return value and add the shape regardless.
  */
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
 import { PnsLineChain } from './pns_line.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
-import { segSquaredDistanceToSeg } from '@ziroeda/kimath/src/geometry/seg.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
+import { segSquaredDistanceToSeg } from '@vyzorix/kimath/src/geometry/seg.js';
 import {
   ARC_POLYGONIZATION_MAX_ERROR,
   arcConvertToPolyline,
@@ -88,18 +88,18 @@ import {
   perpendicular,
   resizeD,
   truncVec,
-} from '@ziroeda/kimath/src/geometry/shape_arc.js';
+} from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import {
   segApproxParallel,
   segContains,
   segLength,
   segLineProject,
-} from '@ziroeda/kimath/src/geometry/seg.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { MinOptMax } from '../drc/drc_rule_view.js';
 import type { Seg } from './pns_line.js';
 import type { ShapeArc } from './pns_arc.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ---------------------------------------------------------------------------
 // Enums (pns_meander.h:40-64)

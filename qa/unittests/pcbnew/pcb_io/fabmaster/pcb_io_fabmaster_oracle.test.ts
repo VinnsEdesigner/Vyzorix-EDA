@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_FABMASTER` against KiCad 10.0.6's own reading of the same files.
  *
  * The boards are KiCad's `qa/data/pcbnew/plugins/fabmaster`, gzipped, and
- * `synthetic_ziro_features.txt` (ours; `synthetic_ziro_features.make.py`
+ * `synthetic_vyzorix_features.txt` (ours; `synthetic_vyzorix_features.make.py`
  * writes it): a LAYER_SORT section, FIG_RECTANGLE / DIAMOND / HEXAGON_Y
  * graphics, a circle with unequal radii, blind and buried vias, a refdes
  * placed twice, one that starts with a digit, an unplaced component, orphan
@@ -15,10 +15,10 @@
 
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_IO_FABMASTER } from '@ziroeda/pcbnew/pcb_io/fabmaster/pcb_io_fabmaster.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_IO_FABMASTER } from '@vyzorix/pcbnew/pcb_io/fabmaster/pcb_io_fabmaster.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { installNodeOutlineFaces } from '../../../../perf/node_outline_faces.mjs';
 import {
   firstDifference,
@@ -36,7 +36,7 @@ const BOARDS = [
   'cds2f_issue7732_shape_pads2.txt',
   'cds2f_only_2_comp.txt',
   'cds2f_padstack_test.txt',
-  'synthetic_ziro_features.txt',
+  'synthetic_vyzorix_features.txt',
 ];
 
 function io(aName: string, aData?: Uint8Array): PCB_IO_FABMASTER {
@@ -79,7 +79,7 @@ describe('PCB_IO_FABMASTER::LoadBoard against kicad-cli 10.0.6', () => {
 
 describe('PCB_IO_MGR finds the Fabmaster plugin', () => {
   it('a Fabmaster .txt board is Fabmaster', async () => {
-    const { PCB_IO_MGR, PCB_FILE_T } = await import('@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js');
+    const { PCB_IO_MGR, PCB_FILE_T } = await import('@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js');
     const name = BOARDS[3]!;
     const read = (p: string) => (p === name ? readOracleFile(`${DATA}${name}.gz`) : null);
 

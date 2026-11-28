@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright (C) 2026 ZiroEDA and contributors. */
+/* Copyright (C) 2026 Vyzorix EDA and contributors. */
 /* The translation offer floats over whichever view is up: its placement only. The strip's
    own ink, height and inset are .ze-infobar's (common/widgets/shell.css). */
 .ze-translated-page-bar {

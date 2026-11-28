@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ERC_TESTER::TestFootprintLinkIssues` (erc.cpp:1816) through CvPcb's KIFACE_TEST_FOOTPRINT_LINK
@@ -10,16 +10,16 @@
  * oracle cannot judge these portably - kicad-cli reads the machine's global footprint table -
  * so the table here is a FOOTPRINT_LIBRARY_STORE with that one footprint, plus a disabled row.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { IFACE } from '@ziroeda/cvpcb/cvpcb.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import type { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { IFACE } from '@vyzorix/cvpcb/cvpcb.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import type { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 /** A store whose `Off` library is listed but not enabled (`HasLibrary( nick, true )`). */

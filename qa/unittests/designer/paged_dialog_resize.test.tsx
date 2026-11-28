@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A paged dialog is ONE size, for every page, for its whole life.
@@ -26,7 +26,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { useState, type JSX } from 'react';
 import { act, cleanup, render } from '@testing-library/react';
-import { usePagedDialogSize } from '@ziroeda/common/widgets/paged_dialog_size.js';
+import { usePagedDialogSize } from '@vyzorix/common/widgets/paged_dialog_size.js';
 
 /** What each page would "need" if anything were measuring. */
 const PAGE_SIZE: Record<string, { w: number; h: number }> = {

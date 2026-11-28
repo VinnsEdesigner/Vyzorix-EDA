@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIBRARY_TABLE_PARSER` (common/libraries/library_table_parser.cpp,
@@ -18,7 +18,7 @@
  * both syntax errors; so is `(hidden )`. There is no recovery: one malformed
  * row fails the whole table, which then reports zero libraries rather than the
  * ones it could read. That is why this is a hand-written matcher mirroring the
- * grammar rule for rule rather than a reuse of `@ziroeda/sexpr` (writing goes
+ * grammar rule for rule rather than a reuse of `@vyzorix/sexpr` (writing goes
  * through the shared XNODE / OUTPUTFORMATTER, as upstream's does).
  *
  * `QUOTED_TEXT` is `if_must<one<'"'>, until<one<'"'>>>`, which has no escape
@@ -27,8 +27,8 @@
  * because a table written by KiCad and read back by us has to agree with KiCad.
  */
 import { LIBRARY_TABLE_TYPE } from './library_table.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `LIBRARY_TABLE_ROW_IR`. */
 export interface LIBRARY_TABLE_ROW_IR {

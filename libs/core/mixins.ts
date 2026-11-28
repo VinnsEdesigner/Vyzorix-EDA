@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Multiple inheritance, the TypeScript way: KiCad's `class PCB_GROUP :
  * public BOARD_ITEM, public EDA_GROUP` becomes `class PCB_GROUP extends

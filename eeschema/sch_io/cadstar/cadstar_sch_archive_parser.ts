@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/cadstar/cadstar_sch_archive_parser.cpp` / `.h`: a CADSTAR Schematic
@@ -62,10 +62,10 @@ import {
   type TERMINAL_ID,
   type TEXT_ID,
   type VARIANT_ID,
-} from '@ziroeda/common/io/cadstar/cadstar_archive_parser.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { SCH_IU_PER_MM } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/io/cadstar/cadstar_archive_parser.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { SCH_IU_PER_MM } from '@vyzorix/common/eda_units.js';
 
 export type TERMINALCODE_ID = string;
 export type SYMBOL_ID = string;

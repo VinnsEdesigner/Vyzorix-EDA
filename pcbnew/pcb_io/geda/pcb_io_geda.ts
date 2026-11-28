@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/geda/pcb_io_geda.cpp` / `.h`: gEDA / Lepton EDA PCB — a
@@ -14,29 +14,29 @@
  * `wxLogError` / `wxLogTrace` text is not kept.
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ToCDouble, strtol10 } from '@ziroeda/libc/stdlib.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { LINE_READER } from '@ziroeda/common/richio.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { wxCmpNoCase, wxFormat } from '@ziroeda/wx/wxstring.js';
-import { IGNORE_PARENT_GROUP } from '@ziroeda/common/eda_item.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ToCDouble, strtol10 } from '@vyzorix/libc/stdlib.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { LINE_READER } from '@vyzorix/common/richio.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { wxCmpNoCase, wxFormat } from '@vyzorix/wx/wxstring.js';
+import { IGNORE_PARENT_GROUP } from '@vyzorix/common/eda_item.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
 import {
   ANGLE_180,
   ANGLE_360,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNormI, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNormI, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import { FOOTPRINT } from '../../footprint.js';
@@ -50,8 +50,8 @@ import { PCB_ARC, PCB_TRACK, PCB_VIA } from '../../pcb_track.js';
 import { VIATYPE } from '../../pcb_track_types.js';
 import { ZONE } from '../../zone.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `FILEEXT::GedaPcbFootprintLibFileExtension`. */
 const GedaPcbFootprintLibFileExtension = 'fp';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Gerber Viewer's Preferences pages, handed to the dialog by id.
@@ -12,12 +12,12 @@
  * (re-read when a PCM theme is installed) and the action catalogue.
  */
 import type { JSX } from 'react';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import {
   CreateKiWindow,
   type GBR_PREFS_CONTEXT,
   type GBR_PREFS_PANEL,
-} from '@ziroeda/gerbview/gerbview.js';
+} from '@vyzorix/gerbview/gerbview.js';
 import { usePcmVersion } from '../../../pcm/pcmStore.js';
 import { colorSettingsList } from '../../../prefs/color_settings_list.js';
 import { catalogueFor, ourToolbarId } from '../../../ui/action_catalogue.js';
@@ -26,7 +26,7 @@ import type {
   PrefsPanelFactory,
   PrefsPanelModule,
 } from '../../../dialogs/prefs/types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 
 /** The dialog's page ids, as the KIFACE knows them. */
 const CLASS_ID: Partial<Record<PrefsPageId, FRAME_T>> = {

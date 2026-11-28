@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/easyedapro/sch_io_easyedapro.cpp` / `.h`: the EasyEDA
@@ -14,8 +14,8 @@
  *
  * Not ported: `FONTCONFIG_REPORTER_SCOPE` (the font substitution warnings).
  */
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   EASY_IT_BREAK,
   EASY_IT_CONTINUE,
@@ -25,7 +25,7 @@ import {
   ReadProjectOrDeviceFile,
   ShortenLibName,
   ToKiCadLibID,
-} from '@ziroeda/common/io/easyedapro/easyedapro_import_utils.js';
+} from '@vyzorix/common/io/easyedapro/easyedapro_import_utils.js';
 import {
   type BLOB,
   BLOB_from_json,
@@ -35,11 +35,11 @@ import {
   PRJ_FOOTPRINT_from_json,
   PRJ_SCHEMATIC_from_json,
   PRJ_SYMBOL_from_json,
-} from '@ziroeda/common/io/easyedapro/easyedapro_parser.js';
+} from '@vyzorix/common/io/easyedapro/easyedapro_parser.js';
 import {
   type CHOOSE_PROJECT_HANDLER,
   PROJECT_CHOOSER_PLUGIN,
-} from '@ziroeda/common/io/common/plugin_common_choose_project.js';
+} from '@vyzorix/common/io/common/plugin_common_choose_project.js';
 import {
   codePointCompare,
   isString,
@@ -49,15 +49,15 @@ import {
   jParse,
   jStr,
   type JSON_VALUE,
-} from '@ziroeda/common/json_common.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ESCAPE_CONTEXT, EscapeString } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/json_common.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ESCAPE_CONTEXT, EscapeString } from '@vyzorix/common/string_utils.js';
 import {
   KiCadSchematicFileExtension,
   KiCadSymbolLibFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
 import type { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SymbolLibAdapter } from '../../project_sch.js';
 import { SCH_SCREEN } from '../../sch_screen.js';
@@ -67,9 +67,9 @@ import type { SCHEMATIC } from '../../schematic.js';
 import { PosixPath, SCH_IO_KICAD_SEXPR } from '../kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_IO, type SCH_IO_PROPERTIES } from '../sch_io.js';
 import { SCH_EASYEDAPRO_PARSER, type SYM_INFO } from './sch_easyedapro_parser.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface PRJ_DATA {
   m_Symbols: Map<string, SYM_INFO>;

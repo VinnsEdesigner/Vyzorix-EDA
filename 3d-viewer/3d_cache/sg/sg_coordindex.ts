@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `3d-viewer/3d_cache/sg/sg_coordindex.{h,cpp}`: SGCOORDINDEX, a face set's triangle list. */
 import type { SGNODE } from './sg_node.js';

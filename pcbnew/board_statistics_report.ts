@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_statistics_report.cpp`: the counts behind the Board Statistics
@@ -41,26 +41,26 @@
  * to *both* sides' shapes, because a through hole consumes space on the far
  * side even where no courtyard is drawn.
  */
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   SHAPE_POLY_SET,
   TransformCircleToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from './board.js';
 import { type DrillLineItem, CollectDrillLineItems } from './board_statistics.js';
 import { FP_SMD, FP_THROUGH_HOLE } from './footprint.js';
 import { PAD_ATTRIB, PAD_DRILL_SHAPE, PAD_PROP } from './padstack.js';
 import type { PCB_VIA } from './pcb_track.js';
 import { VIATYPE } from './pcb_track_types.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { EdaDataType } from '@ziroeda/common/eda_units.js';
-import { GENERATOR_APPLICATION, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import { GetISO8601CurrentDateTime } from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { EdaDataType } from '@vyzorix/common/eda_units.js';
+import { GENERATOR_APPLICATION, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import { GetISO8601CurrentDateTime } from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface BoardStatisticsOptions {
   /** `m_checkBoxExcludeComponentsNoPins`. */

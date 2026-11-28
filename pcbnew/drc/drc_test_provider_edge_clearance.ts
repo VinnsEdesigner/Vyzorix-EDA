@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_edge_clearance.cpp`.
@@ -10,18 +10,18 @@
  * - DRCE_EDGE_CLEARANCE
  * - DRCE_SILK_EDGE_CLEARANCE
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import type { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SquaredEuclideanNorm, sub, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import type { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SquaredEuclideanNorm, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PAD } from '../pad.js';
 import { PAD_ATTRIB, PAD_PROP } from '../padstack.js';
@@ -32,7 +32,7 @@ import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_RTREE } from './drc_rtree.js';
 import { DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 enum SILK_DISPOSITION {
   UNKNOWN = 0,

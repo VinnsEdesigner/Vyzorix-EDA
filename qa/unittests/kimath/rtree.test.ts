@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { RTree, RTreeIntReal } from '@ziroeda/kimath/src/thirdparty/rtree.js';
+import { RTree, RTreeIntReal } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 
 type R = [number, number, number, number];
 

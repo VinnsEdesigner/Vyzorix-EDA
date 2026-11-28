@@ -1,7 +1,7 @@
-// Our rtree.ts on the same generated set as ~/ziro-perf/rtree_bench/bench.cpp
+// Our rtree.ts on the same generated set as ~/vyzorix-perf/rtree_bench/bench.cpp
 // (KiCad's rtree.h, g++ -O2): 82k segment-sized rectangles on a 300 mm board
 // in nm, inserted then each searched for.
-import { RTree, RTreeIntReal } from '@ziroeda/kimath/src/thirdparty/rtree.js';
+import { RTree, RTreeIntReal } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 
 let g_s = 12345;
 const next = (): number => {

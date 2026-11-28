@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * MAIL_SCH_GET_NETLIST answered from the frame's live SCHEMATIC (cross-probing.cpp:1028):
@@ -8,25 +8,25 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { symbolLibraryUri } from '@ziroeda/eeschema/cross-probing.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { symbolLibraryUri } from '@vyzorix/eeschema/cross-probing.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
 import {
   ANNOTATE_ALGO_T,
   ANNOTATE_ORDER_T,
   ANNOTATE_SCOPE_T,
-} from '@ziroeda/eeschema/sch_reference_list.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SYMBOL_FILTER } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+} from '@vyzorix/eeschema/sch_reference_list.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SYMBOL_FILTER } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const ORACLE = resolve(__dirname, '../../data/eeschema/netlist_oracle/complex_hierarchy');
 const SHEETS = ['complex_hierarchy.kicad_sch', 'ampli_ht.kicad_sch', 'complex_hierarchy.kicad_pro'];

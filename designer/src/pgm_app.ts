@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The application's program object - KiCad's PGM_KICAD / `PGM_BASE::InitPgm`,
@@ -14,9 +14,9 @@
 import {
   type COMMON_SETTINGS_ENVIRONMENT,
   InitializeEnvironment,
-} from '@ziroeda/common/settings/common_settings.js';
-import { ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
-import { MOUSE_DRAG_ACTION } from '@ziroeda/common/mouse_drag_action.js';
+} from '@vyzorix/common/settings/common_settings.js';
+import { ENV_VAR_MAP } from '@vyzorix/common/settings/environment.js';
+import { MOUSE_DRAG_ACTION } from '@vyzorix/common/mouse_drag_action.js';
 import {
   type COMMON_SETTINGS_INPUT,
   type COMMON_SETTINGS_DO_NOT_SHOW_AGAIN,
@@ -24,25 +24,25 @@ import {
   PGM_BASE,
   PgmOrNull,
   SetPgm,
-} from '@ziroeda/common/pgm_base.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { WXK } from '@ziroeda/wx/wx_event.js';
-import { CROSS_HAIR_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { WINDOW_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
+} from '@vyzorix/common/pgm_base.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { WXK } from '@vyzorix/wx/wx_event.js';
+import { CROSS_HAIR_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { WINDOW_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
 import { colorSettingsById } from './prefs/color_settings_list.js';
 import { type MouseDragAction, type ScrollModifier, settings } from './prefs/settings.js';
-import { setCustomCursorsEnabledProvider } from '@ziroeda/common/gal/kicursors.js';
-import { setColorSettingsByIdProvider } from '@ziroeda/pcbnew/pcbTheme.js';
-import { wxInitAllImageHandlers } from '@ziroeda/wx/wx_image.js';
+import { setCustomCursorsEnabledProvider } from '@vyzorix/common/gal/kicursors.js';
+import { setColorSettingsByIdProvider } from '@vyzorix/pcbnew/pcbTheme.js';
+import { wxInitAllImageHandlers } from '@vyzorix/wx/wx_image.js';
 import { InitLanguage } from './pgm_language.js';
 import {
   commonInputPrefsFromSettings,
   setCommonInputPrefsProvider,
-} from '@ziroeda/common/view/wx_view_controls.js';
+} from '@vyzorix/common/view/wx_view_controls.js';
 import {
   setPcbnewLiveSettingsProvider,
   setUpdatePcbnewLiveSettingsProvider,
-} from '@ziroeda/pcbnew/browser/pcbnew_live_settings.js';
+} from '@vyzorix/pcbnew/browser/pcbnew_live_settings.js';
 
 /** `panel_mouse_settings.cpp:113-119`: the four choices are `WXK_*` codes. */
 const MODIFIER_CODES: Readonly<Record<ScrollModifier, number>> = {

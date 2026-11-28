@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Connection-aware move planning ("rubber-banding").
@@ -18,10 +18,10 @@
  * wire (or symbol) attached to a fixed pin instead of pulling free of it.
  */
 
-import { symbolTransform, localToWorld } from '@ziroeda/kimath/src/transform.js';
+import { symbolTransform, localToWorld } from '@vyzorix/kimath/src/transform.js';
 import type { LibSymbol, SchSymbol, Schematic, Vec2 } from '../types.js';
 import { refId } from './hittest.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
 
 function unitMatches(

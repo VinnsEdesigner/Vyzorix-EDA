@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SCH_IMPORT_SETTINGS_BASE` (eeschema/dialogs/dialog_sch_import_settings_base.cpp): the
@@ -7,9 +7,9 @@
  * DIALOG_SCH_IMPORT_SETTINGS's (dialog_sch_import_settings.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { Button, type CHECK, CheckBox, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { Button, type CHECK, CheckBox, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -20,9 +20,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_SCH_IMPORT_SETTINGS_BASE_PROPS {
   m_filePathCtrl: string;

@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle/test_global_promotion/test_global_promotion.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle/test_global_promotion/test_global_promotion.kicad_sch)
 (Date: 2026-09-29T06:56:12)
 $PACKAGES
 ! 'c_capacitor_tht_cp_axial_l18_0mm_d8_0mm_p25_00mm_horizontal' ! 'C' ; C1

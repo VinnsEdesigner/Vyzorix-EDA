@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Regulators" panel, adjustable-regulator divider with min/typ/max
@@ -11,7 +11,7 @@
  * button works in a sandboxed frame too.
  */
 
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import { useMemo, useRef, useState, type JSX } from 'react';
 import {
   formatRegulatorDataFile,
@@ -24,16 +24,16 @@ import {
   REGULATOR_TYPE_CHOICES,
   printfG,
   solveRegulator,
-} from '@ziroeda/pcb_calculator';
-import { Combo } from '@ziroeda/wx/combobox.js';
+} from '@vyzorix/pcb_calculator';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { Field, Group, Modal, copyText, parseNum } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { CALC_ART_SIZE } from '../art_sizes.js';
 import { settings } from '../../../prefs/settings.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // The tooltips wxFormBuilder attaches, character for character
 // (panel_regulator_base.cpp:29, 88, 108, 113, 118, 236, 258 — note the double
@@ -57,8 +57,8 @@ const TIP_IADJ = _HKI('For 3 terminal regulators only, the  Adjust pin current.'
  * (datafile_read_write.cpp) and named by `regulators.data_file`, while the
  * selection is `regulators.selected_regulator` in the settings file
  * (pcb_calculator_settings.cpp:128-132). A browser has no disk, so both live in
- * `pcb_calculator.json` — the list under the ZiroEDA-only `regulators.library`.
- * They were in a standalone `ziro.calculator.regulators` key until v3 of the
+ * `pcb_calculator.json` — the list under the Vyzorix EDA-only `regulators.library`.
+ * They were in a standalone `vyzorix.calculator.regulators` key until v3 of the
  * settings schema, which migrates it (`migrateRegulatorLibrary`).
  *
  * KiCad ships NO regulators: `REGULATOR_LIST` is empty until the user loads a
@@ -353,7 +353,7 @@ export function PanelRegulator(): JSX.Element {
 
   // PANEL_REGULATOR::WriteDataFile (datafile_read_write.cpp:91-113).
   const exportData = (): void => {
-    const blob = new Blob([formatRegulatorDataFile(store.regulators, 'pcb_calculator (ZiroEDA)')], {
+    const blob = new Blob([formatRegulatorDataFile(store.regulators, 'pcb_calculator (Vyzorix EDA)')], {
       type: 'text/plain',
     });
     const url = URL.createObjectURL(blob);

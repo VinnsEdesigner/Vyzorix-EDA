@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `APPEARANCE_CONTROLS_3D` and `BOARD_ADAPTER::Get/SetVisibleLayers`,
  * `GetLayerColors` (3d-viewer/dialogs/appearance_controls_3D.cpp,
  * 3d_canvas/board_adapter.cpp:598-985) — the pane's model.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { F_Cu, F_Mask, F_SilkS, User_1 } from '@ziroeda/common/layer_ids.js';
-import { pcbLayerIdOf } from '@ziroeda/3d-viewer/board_3d_layers.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { F_Cu, F_Mask, F_SilkS, User_1 } from '@vyzorix/common/layer_ids.js';
+import { pcbLayerIdOf } from '@vyzorix/3d-viewer/board_3d_layers.js';
 import {
   APPEARANCE_ROWS_3D,
   FOLLOW_PCB,
@@ -33,7 +33,7 @@ import {
   userFlag,
   viewportComboItems3d,
   visibleLayers3d,
-} from '@ziroeda/3d-viewer/viewer3d_appearance.js';
+} from '@vyzorix/3d-viewer/viewer3d_appearance.js';
 
 describe('s_layerSettings — the rows', () => {
   it('is the C++ table in order: 14 named layers, 45 user, spacer, 6 model rows, spacer, 4 text rows, spacer, navigator + 2 backgrounds', () => {

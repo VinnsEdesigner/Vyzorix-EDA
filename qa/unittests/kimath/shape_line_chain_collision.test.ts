@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_shape_line_chain_collision.cpp`
  * (SHAPE_LINE_CHAIN_COLLIDE_TEST), transcribed against `SHAPE_LINE_CHAIN`.
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A new tab of an unlocked account opens without the password.
  *
@@ -23,7 +23,7 @@ import {
   askSiblingsForMasterKey,
   onSiblingKeyReady,
   serveMasterKey,
-} from '@ziroeda/designer/src/auth/tab_keys.js';
+} from '@vyzorix/designer/src/auth/tab_keys.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../../designer/src/${rel}`, import.meta.url)), 'utf8');

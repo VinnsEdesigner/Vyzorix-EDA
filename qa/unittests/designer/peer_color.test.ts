@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * peerColor.ts: the same peerId must always land on the same color, for
  * as long as that peer is connected, and different peerIds should
@@ -7,7 +7,7 @@
  * see docs/proposals/pcb-multiplayer-sync.md, "peer colours".
  */
 import { describe, expect, it } from 'vitest';
-import { peerColor } from '@ziroeda/designer/src/sync/peerColor.js';
+import { peerColor } from '@vyzorix/designer/src/sync/peerColor.js';
 
 /** A large, deterministic, distinct-input sample (not `crypto.randomUUID()`):
  *  the palette-coverage checks below need to reliably visit every entry, not

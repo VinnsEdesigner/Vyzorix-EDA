@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What a vertex container costs before it draws anything, and that it grows past that.
@@ -10,8 +10,8 @@
  * Here they start at DEFAULT_SIZE and double as they fill, which changes the memory and not the
  * drawing.
  */
-import { VERTEX_SIZE } from '@ziroeda/common/gal/opengl/vertex_common.js';
-import { VERTEX_CONTAINER } from '@ziroeda/common/gal/opengl/vertex_container.js';
+import { VERTEX_SIZE } from '@vyzorix/common/gal/opengl/vertex_common.js';
+import { VERTEX_CONTAINER } from '@vyzorix/common/gal/opengl/vertex_container.js';
 import { describe, expect, it } from 'vitest';
 
 const gl = {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A board picker with `SetSnapping( false )` keeps its crosshair on the grid.
@@ -11,7 +11,7 @@
  * ratsnest crosshair leapt onto every pad it passed.
  */
 import { describe, expect, it } from 'vitest';
-import { pickerSnapsToGridOnly } from '@ziroeda/pcbnew/tools/pcb_picker_tool.js';
+import { pickerSnapsToGridOnly } from '@vyzorix/pcbnew/tools/pcb_picker_tool.js';
 
 describe('pickers that SetSnapping( false )', () => {
   it.each(['localRatsnestTool', 'deleteTool'])('%s follows the grid only', (tool) => {

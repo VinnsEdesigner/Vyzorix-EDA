@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FILTER_COMBOBOX` and `FILTER_COMBOPOPUP` (`include/widgets/filter_combobox.h`,
@@ -27,7 +27,7 @@
  * parent dialog, which no dialog of ours listens for.
  */
 
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   type CSSProperties,
   type JSX,
@@ -40,7 +40,7 @@ import {
   useState,
 } from 'react';
 import { useModalEscape } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `FILTER_COMBOPOPUP::getListContent`: the (sorted) string list, filtered by a

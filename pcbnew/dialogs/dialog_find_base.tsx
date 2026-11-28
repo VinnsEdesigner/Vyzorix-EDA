@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FIND_BASE` (pcbnew/dialogs/dialog_find_base.cpp): the sizer tree, Add() for Add(). The
  * members are props; the behaviour is DIALOG_FIND's (dialog_find.tsx). The dialog is modeless.
  */
 import { type JSX, type KeyboardEvent, useRef } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { TextCombo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { TextCombo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   type CHECK,
@@ -15,7 +15,7 @@ import {
   HyperlinkCtrl,
   StaticLine,
   StaticText,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_LEFT,
@@ -27,9 +27,9 @@ import {
   wxLEFT,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_FIND_BASE_PROPS {
   /** `m_searchCombo`: wxCB_DROPDOWN | wxTE_PROCESS_ENTER, its history in the list. */

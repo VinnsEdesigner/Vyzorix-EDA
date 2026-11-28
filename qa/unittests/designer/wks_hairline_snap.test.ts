@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hairlines in the drawing sheet land on the device pixel grid.
@@ -16,8 +16,8 @@
  * one editor.
  */
 import { describe, expect, it } from 'vitest';
-import type { DsDrawItem } from '@ziroeda/common';
-import { drawDrawingSheetItems } from '@ziroeda/common';
+import type { DsDrawItem } from '@vyzorix/common';
+import { drawDrawingSheetItems } from '@vyzorix/common';
 
 interface StrokeCall {
   op: 'line' | 'rect';

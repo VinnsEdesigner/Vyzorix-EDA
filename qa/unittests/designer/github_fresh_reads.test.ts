@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Git state is read fresh from GitHub, never from the browser's HTTP cache.
  *
@@ -8,7 +8,7 @@
  * branch created a moment earlier was missing from Switch to Branch (end-to-end test, 11-19).
  */
 import { describe, expect, it } from 'vitest';
-import { getBranchHead } from '@ziroeda/designer/src/github/github_api.js';
+import { getBranchHead } from '@vyzorix/designer/src/github/github_api.js';
 
 describe('GitHub API reads', () => {
   it('ask the browser not to answer from its cache', async () => {

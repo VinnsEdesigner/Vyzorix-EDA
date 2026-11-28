@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Getting from a chooser path back to the demo it names.
@@ -23,13 +23,13 @@
  */
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type DemoMeta, demoAt } from '@ziroeda/designer/src/home/demos.js';
-import { projectAt } from '@ziroeda/designer/src/fs/project_store_fs.js';
+import { type DemoMeta, demoAt } from '@vyzorix/designer/src/home/demos.js';
+import { projectAt } from '@vyzorix/designer/src/fs/project_store_fs.js';
 import {
   deleteProject,
   listProjects,
   saveProject,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 
 const demo = (id: string, files: string[] = []): DemoMeta => ({
   id,

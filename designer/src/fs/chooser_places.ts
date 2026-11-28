@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The places sidebar every file dialog draws.
@@ -21,13 +21,13 @@
  * saying so has gated nothing.
  */
 
-import { PATHS } from '@ziroeda/common/paths.js';
+import { PATHS } from '@vyzorix/common/paths.js';
 import { listProjects } from '../home/projectStore.js';
 import type { ChooserPlace } from './chooser_types.js';
 import { listFileSystem } from './list_fs.js';
 import type { FileSystem } from './filesystem.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `Recent`, as a tree rather than a flat list.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `OUTPUTFORMATTER` and its string-backed subclasses (common/richio.cpp,
@@ -14,7 +14,7 @@
  */
 import { IO_ERROR } from './exceptions.js';
 import { FORMAT_MODE, Prettify, prettifySteps } from './io/kicad/kicad_io_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** How many spaces per nestLevel (richio.cpp:424). */
 const NESTWIDTH = 2;

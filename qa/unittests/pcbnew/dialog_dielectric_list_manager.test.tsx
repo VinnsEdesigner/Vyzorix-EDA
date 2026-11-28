@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_DIELECTRIC_MATERIAL`: the list-select-fills-fields behaviour,
@@ -8,18 +8,18 @@
  * (`TransferDataFromWindow`), and the "No substrate specified" early return
  * upstream's caller makes after `GetSelectedSubstrate()`.
  */
-import { SetMessageDialogPresenter } from '@ziroeda/common/confirm.js';
+import { SetMessageDialogPresenter } from '@vyzorix/common/confirm.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DIELECTRIC_SUBSTRATE,
   DIELECTRIC_SUBSTRATE_LIST,
   DL_MATERIAL_LIST_TYPE,
-} from '@ziroeda/pcbnew/board_stackup_manager/dielectric_material.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/dielectric_material.js';
 import {
   DialogDielectricMaterial,
   substrateRows,
-} from '@ziroeda/pcbnew/board_stackup_manager/dialog_dielectric_list_manager.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/dialog_dielectric_list_manager.js';
 
 afterEach(cleanup);
 

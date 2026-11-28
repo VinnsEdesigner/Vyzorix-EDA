@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Track & Via Properties, headless.
@@ -16,29 +16,29 @@
  * is the window's state and handlers over DIALOG_TRACK_VIA_PROPERTIES_BASE.
  */
 import { type JSX, useEffect, useReducer, useState } from 'react';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import type { CHECK3, CHECK_STATE } from '@ziroeda/wx/wx_checkbox.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import type { CHECK3, CHECK_STATE } from '@vyzorix/wx/wx_checkbox.js';
 import { PCB_LAYER_BOX_SELECTOR } from '../pcb_layer_box_selector.js';
 import {
   DIALOG_TRACK_VIA_PROPERTIES_BASE,
   type LAYERBOX,
   type UNIT,
 } from './dialog_track_via_properties_base.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { pcbIUScale, stringFromValue } from '@ziroeda/common/eda_units.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { NO_NET } from '@ziroeda/common/widgets/net_selector.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { pcbIUScale, stringFromValue } from '@vyzorix/common/eda_units.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { NO_NET } from '@vyzorix/common/widgets/net_selector.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { EXCLUDE_ZONES } from '../connectivity/connectivity_data.js';
@@ -63,8 +63,8 @@ import {
 } from '../via_protection_ui_mixin.js';
 import type { TransferResult } from './dialog_text_properties.js';
 import type { UnconnectedLayerMode } from './dialog_pad_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The `(via …)` kind token the window holds: VIATYPE as the file spells it. */
 export type ViaKind = 'through' | 'blind' | 'buried' | 'micro';

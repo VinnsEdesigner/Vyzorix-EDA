@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider.h` + `.cpp`: the base every DRC test
@@ -7,17 +7,17 @@
  * providers from. A provider module registers itself at load, as the C++'s
  * `static DRC_REGISTER_TEST_PROVIDER<T> dummy;` does.
  */
-import { ptrGreater, ptrOrdinal } from '@ziroeda/core/kicad_algo.js';
-import { type EdaDataType, type EdaUnits, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_INFO, type Reporter } from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ptrGreater, ptrOrdinal } from '@vyzorix/core/kicad_algo.js';
+import { type EdaDataType, type EdaUnits, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_INFO, type Reporter } from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_MARKER } from '../pcb_marker.js';

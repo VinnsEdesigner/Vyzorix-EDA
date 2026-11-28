@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window half of `PROPERTIES_FRAME`
@@ -20,21 +20,21 @@
  * `OnUpdateUI` turns that into one `OnAcceptPrms`, as wx's idle does.
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useEffect, useReducer, useState } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { COLOR4D_UNSPECIFIED, type Color4d, toCss } from '@ziroeda/common/gal/color4d.js';
-import { DialogColorPicker } from '@ziroeda/common/dialogs/dialog_color_picker.js';
-import type { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { BinderField } from '@ziroeda/common/widgets/unit_binder_ui.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { COLOR4D_UNSPECIFIED, type Color4d, toCss } from '@vyzorix/common/gal/color4d.js';
+import { DialogColorPicker } from '@vyzorix/common/dialogs/dialog_color_picker.js';
+import type { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { BinderField } from '@vyzorix/common/widgets/unit_binder_ui.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import {
   CORNER_CHOICES,
   FONT_CHOICES,
   PAGE_OPTION_CHOICES,
   type PROPERTIES_FRAME,
 } from './properties_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // ---- small layout helpers ----------------------------------------------------
 

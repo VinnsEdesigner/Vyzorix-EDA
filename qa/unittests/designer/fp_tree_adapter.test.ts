@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FP_TREE_SYNCHRONIZING_ADAPTER` (`pcbnew/fp_tree_synchronizing_adapter.cpp`),
@@ -17,8 +17,8 @@
  * and applies it only to what is on the canvas.
  */
 import { describe, expect, it } from 'vitest';
-import { FpTreeSynchronizingAdapter } from '@ziroeda/pcbnew/fp_tree_synchronizing_adapter.js';
-import { LibTreeNode, LibTreeNodeType, makeItemNode } from '@ziroeda/common/lib_tree_model.js';
+import { FpTreeSynchronizingAdapter } from '@vyzorix/pcbnew/fp_tree_synchronizing_adapter.js';
+import { LibTreeNode, LibTreeNodeType, makeItemNode } from '@vyzorix/common/lib_tree_model.js';
 
 interface FrameState {
   loaded: string;

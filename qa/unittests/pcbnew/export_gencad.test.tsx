@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * File > Export > GenCAD...: DIALOG_GENCAD_EXPORT_OPTIONS
@@ -11,19 +11,19 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
 import {
   DIALOG_GENCAD_EXPORT_OPTIONS,
   GENCAD_DO_NOT_SHOW_KEYS,
   GENCAD_EXPORT_OPT,
-} from '@ziroeda/pcbnew/dialogs/dialog_gencad_export_options.js';
-import { DialogGencadExportOptions } from '@ziroeda/pcbnew/dialogs/dialog_gencad_export_options.js';
-import { writeGenCad } from '@ziroeda/pcbnew/exporters/export_gencad_writer.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_gencad_export_options.js';
+import { DialogGencadExportOptions } from '@vyzorix/pcbnew/dialogs/dialog_gencad_export_options.js';
+import { writeGenCad } from '@vyzorix/pcbnew/exporters/export_gencad_writer.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 
 afterEach(() => cleanup());
 

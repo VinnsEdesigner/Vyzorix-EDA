@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SPLIT_BUTTON` (`common/widgets/split_button.cpp`) — a labelled button with a
@@ -27,11 +27,11 @@
  * what a capture of the real page shows and what our first attempt got wrong by
  * flattening the seam into one slab.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { StdBitmapButton } from './std_bitmap_button.js';
 import { useRef, useState, type JSX } from 'react';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 export interface SplitButtonProps {
   /** The label the wide half carries; `SetLabel( … )`. With a bitmap, its tooltip. */

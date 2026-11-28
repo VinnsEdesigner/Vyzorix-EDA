@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Field Name Templates — `PANEL_TEMPLATE_FIELDNAMES`
@@ -31,7 +31,7 @@ import { useState } from 'react';
 import {
   PanelTemplateFieldnames,
   type FieldTemplate,
-} from '@ziroeda/eeschema/dialogs/panel_template_fieldnames.js';
+} from '@vyzorix/eeschema/dialogs/panel_template_fieldnames.js';
 
 afterEach(cleanup);
 
@@ -104,7 +104,7 @@ describe('one panel, two titles', () => {
     // The claim this whole change rests on: the prefs page constructs the
     // shared panel rather than owning a table.
     const page = read('editors/schematic/prefs/PanelTemplateFieldnames.tsx');
-    expect(page).toContain("from '@ziroeda/eeschema/dialogs/panel_template_fieldnames.js'");
+    expect(page).toContain("from '@vyzorix/eeschema/dialogs/panel_template_fieldnames.js'");
     expect(page).not.toContain('<table');
   });
 

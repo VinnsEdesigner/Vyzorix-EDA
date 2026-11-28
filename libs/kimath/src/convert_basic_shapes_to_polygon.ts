@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Basic shapes to polygons.
@@ -9,7 +9,7 @@
 
 import { KiROUND, rescale64 } from './math/util.js';
 import { EuclideanNormI, Perpendicular, ResizeI, type VECTOR2I } from './math/vector2.js';
-import { acos, asin, cos, hypot, sin } from '@ziroeda/libc/libm.js';
+import { acos, asin, cos, hypot, sin } from '@vyzorix/libc/libm.js';
 import { EDA_ANGLE, EDA_ANGLE_T } from './geometry/eda_angle.js';
 import { getArcToSegmentCount } from './geometry/geometry_utils.js';
 

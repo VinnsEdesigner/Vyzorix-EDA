@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * SETTINGS_MANAGER's file half (settings_manager.cpp registerSettings / Load /
  * Save / FlushAndRelease) over a SETTINGS_STORE, and KICAD_SETTINGS' params.
  */
 import { describe, expect, it } from 'vitest';
-import { KICAD_SETTINGS } from '@ziroeda/common/settings/kicad_settings.js';
+import { KICAD_SETTINGS } from '@vyzorix/common/settings/kicad_settings.js';
 import {
   SETTINGS_MANAGER,
   type SETTINGS_STORE,
-} from '@ziroeda/common/settings/settings_manager.js';
-import { PGM_BASE, SETTINGS_MANAGER as FROM_PGM } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/settings/settings_manager.js';
+import { PGM_BASE, SETTINGS_MANAGER as FROM_PGM } from '@vyzorix/common/pgm_base.js';
 
 function memoryStore(): SETTINGS_STORE & { files: Map<string, unknown> } {
   const files = new Map<string, unknown>();

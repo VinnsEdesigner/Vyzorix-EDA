@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The project <-> GitHub repository loop (designer/src/github/github_project.ts) against an
  * in-memory GitHub (fake_github.ts) that answers as the REST API does - including the parts that
@@ -38,7 +38,7 @@ import {
   remoteFilesOf,
   repoNameFor,
   syncedFilesOf,
-} from '@ziroeda/designer/src/github/github_project.js';
+} from '@vyzorix/designer/src/github/github_project.js';
 import { FakeGithub, gitBlobId } from './fake_github.js';
 
 const enc = new TextEncoder();

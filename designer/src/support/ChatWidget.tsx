@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The support chat, embedded from another origin on purpose.
  *
@@ -15,7 +15,7 @@
  * encryption. Shipping someone else's script beside the password field would
  * quietly undo the guarantee the product is being built on.
  *
- * Loading the same widget from `ziroeda.com` inside an iframe keeps the chat
+ * Loading the same widget from `vyzorix.com` inside an iframe keeps the chat
  * exactly as usable and puts the vendor's code in a different origin, where the
  * same-origin policy stops it reading this page. That is enforced by the
  * browser rather than promised by us.
@@ -59,11 +59,11 @@
  * row is in every frame's Help menu: common/eda_base_frame_help_menu.ts).
  */
 import { useCallback, useEffect, useRef, useState, type JSX, type PointerEvent } from 'react';
-import { setSupportChatOpener } from '@ziroeda/common/eda_base_frame_help_menu.js';
+import { setSupportChatOpener } from '@vyzorix/common/eda_base_frame_help_menu.js';
 import { useAuth } from '../auth/AuthProvider.js';
 import type { Route } from '../nav/route.js';
 import { useRoute } from '../nav/useRoute.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Where the widget page is served from. Unset — a self-hosted build, or a dev
@@ -74,8 +74,8 @@ const WIDGET_URL: string | undefined = import.meta.env.VITE_CHAT_WIDGET_URL;
 /** The build, for the data panel beside the conversation. */
 const VERSION: string = import.meta.env.VITE_APP_VERSION ?? 'dev';
 
-const POS_KEY = 'ziro.chat.pos';
-const HIDDEN_KEY = 'ziro.chat.hidden';
+const POS_KEY = 'vyzorix.chat.pos';
+const HIDDEN_KEY = 'vyzorix.chat.hidden';
 
 /**
  * The mounted widget's answer to Help > Support Chat. Registered with the Help
@@ -191,7 +191,7 @@ export function ChatWidget(): JSX.Element | null {
       // frame on the page could drive this one.
       if (e.origin !== origin) return;
       const data = e.data as { type?: string; state?: string } | null;
-      if (data?.type !== 'ziro-chat') return;
+      if (data?.type !== 'vyzorix-chat') return;
       setOpen(data.state === 'opened');
     };
     window.addEventListener('message', onMessage);
@@ -207,7 +207,7 @@ export function ChatWidget(): JSX.Element | null {
   const identify = useCallback(() => {
     if (!origin || !loaded.current) return;
     frame.current?.contentWindow?.postMessage(
-      { type: 'ziro-chat-identify', email, screen, version: VERSION },
+      { type: 'vyzorix-chat-identify', email, screen, version: VERSION },
       origin,
     );
   }, [origin, email, screen]);
@@ -222,7 +222,7 @@ export function ChatWidget(): JSX.Element | null {
       storeHidden(false);
       setHidden(false);
     } else if (!open && origin) {
-      frame.current?.contentWindow?.postMessage({ type: 'ziro-chat-toggle' }, origin);
+      frame.current?.contentWindow?.postMessage({ type: 'vyzorix-chat-toggle' }, origin);
     }
   };
 
@@ -262,7 +262,7 @@ export function ChatWidget(): JSX.Element | null {
       }
       return;
     }
-    if (origin) frame.current?.contentWindow?.postMessage({ type: 'ziro-chat-toggle' }, origin);
+    if (origin) frame.current?.contentWindow?.postMessage({ type: 'vyzorix-chat-toggle' }, origin);
   };
 
   if (!WIDGET_URL || hidden) return null;
@@ -285,7 +285,7 @@ export function ChatWidget(): JSX.Element | null {
     <>
       <iframe
         ref={frame}
-        title={_('ZiroEDA support chat')}
+        title={_('Vyzorix EDA support chat')}
         src={src}
         onLoad={() => {
           loaded.current = true;

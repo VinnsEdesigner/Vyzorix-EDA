@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every launcher opens its documents through the ONE file dialog.
@@ -22,13 +22,13 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { extendSelection, selectionToAccept } from '@ziroeda/designer/src/fs/chooser_selection.js';
-import { leafOf, savePathWithExtension } from '@ziroeda/designer/src/fs/save_path.js';
+import { extendSelection, selectionToAccept } from '@vyzorix/designer/src/fs/chooser_selection.js';
+import { leafOf, savePathWithExtension } from '@vyzorix/designer/src/fs/save_path.js';
 import {
   DRAWING_SHEET_FILE_EXTENSION,
   KICAD_SCHEMATIC_FILE_EXTENSION,
   ensureFileExtension,
-} from '@ziroeda/common/common.js';
+} from '@vyzorix/common/common.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const src = (rel: string): string =>

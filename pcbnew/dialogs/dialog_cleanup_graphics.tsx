@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_CLEANUP_GRAPHICS` (pcbnew/dialogs/dialog_cleanup_graphics.cpp): the
@@ -9,17 +9,17 @@
  * is the window, DIALOG_CLEANUP_GRAPHICS_BASE over the class.
  */
 import { type JSX, useEffect, useReducer } from 'react';
-import { pcbIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import { RC_TREE_MODEL, RC_TREE_VIEW_STATE, type RC_TREE_NODE } from '@ziroeda/common/rc_item.js';
-import { RPT_SEVERITY_ACTION } from '@ziroeda/common/reporter.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
+import { pcbIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import { RC_TREE_MODEL, RC_TREE_VIEW_STATE, type RC_TREE_NODE } from '@vyzorix/common/rc_item.js';
+import { RPT_SEVERITY_ACTION } from '@vyzorix/common/reporter.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { type CLEANUP_ITEM, VECTOR_CLEANUP_ITEMS_PROVIDER } from '../cleanup_item.js';
 import { GRAPHICS_CLEANER } from '../graphics_cleaner.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { DIALOG_CLEANUP_GRAPHICS_BASE } from './dialog_cleanup_graphics_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `static int s_defaultTolerance = pcbIUScale.mmToIU( 2 )`: kept across opens. */
 let s_defaultTolerance = pcbIUScale.mmToIU(2);

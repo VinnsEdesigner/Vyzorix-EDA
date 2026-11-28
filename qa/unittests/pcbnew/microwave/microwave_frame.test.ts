@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * MICROWAVE_TOOL over a real PCB_EDIT_FRAME and its live BOARD:
@@ -12,19 +12,19 @@
  * 1.0 mm gap, as `microwave.test.ts` does.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import type { FOOTPRINT_LIBRARY_ADAPTER } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { FOOTPRINT, FP_SMD, FP_THROUGH_HOLE } from '@ziroeda/pcbnew/footprint.js';
-import { MICROWAVE_FOOTPRINT_SHAPE } from '@ziroeda/pcbnew/microwave/microwave_tool.js';
-import { PADSTACK } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { g_PolyEdges } from '@ziroeda/pcbnew/microwave/microwave_polygon.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import type { FOOTPRINT_LIBRARY_ADAPTER } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { FOOTPRINT, FP_SMD, FP_THROUGH_HOLE } from '@vyzorix/pcbnew/footprint.js';
+import { MICROWAVE_FOOTPRINT_SHAPE } from '@vyzorix/pcbnew/microwave/microwave_tool.js';
+import { PADSTACK } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { g_PolyEdges } from '@vyzorix/pcbnew/microwave/microwave_polygon.js';
 
 const TRACK = 250000;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sync_sheet_pin/panel_sync_sheet_pins.h` / `.cpp`: one notebook page of Synchronize
@@ -9,12 +9,12 @@
  * The wx controls are `common/wx` models (selection and enabled state); the page's view is
  * panel_sync_sheet_pins_ui.tsx.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
-import { wxButton } from '@ziroeda/wx/button.js';
-import { type wxDataViewItem, wxDataViewCtrl } from '@ziroeda/wx/dataview.js';
-import type { wxNotebook } from '@ziroeda/wx/notebook.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
+import { wxButton } from '@vyzorix/wx/button.js';
+import { type wxDataViewItem, wxDataViewCtrl } from '@vyzorix/wx/dataview.js';
+import type { wxNotebook } from '@vyzorix/wx/notebook.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_HIERLABEL } from '../sch_label.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';

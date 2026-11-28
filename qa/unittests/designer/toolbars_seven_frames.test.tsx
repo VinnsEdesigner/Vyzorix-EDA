@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Toolbars, for every frame that has one.
@@ -39,17 +39,17 @@ import {
   TOOLBAR_APPS,
   VIEWER3D_DEFAULTS,
   settings,
-} from '@ziroeda/designer/src/prefs/settings.js';
-import { setStoredToolbarConfig } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
+import { setStoredToolbarConfig } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import type {
   ToolbarDefaults,
   ToolbarItemJson,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { ToolButton } from '@ziroeda/common/tool/action_toolbar_types.js';
-import { PAGES } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
-import { toolbarEntries } from '@ziroeda/designer/src/ui/useToolbarEntries.js';
-import { FP_DEFAULT_TOOLBARS } from '@ziroeda/pcbnew/toolbars_footprint_editor.js';
-import { VIEWER3D_DEFAULT_TOOLBARS } from '@ziroeda/3d-viewer/toolbars_3d.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { ToolButton } from '@vyzorix/common/tool/action_toolbar_types.js';
+import { PAGES } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
+import { toolbarEntries } from '@vyzorix/designer/src/ui/useToolbarEntries.js';
+import { FP_DEFAULT_TOOLBARS } from '@vyzorix/pcbnew/toolbars_footprint_editor.js';
+import { VIEWER3D_DEFAULT_TOOLBARS } from '@vyzorix/3d-viewer/toolbars_3d.js';
 
 afterEach(cleanup);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PAGES_SETTINGS` — `common/dialogs/dialog_page_settings.cpp` over the
@@ -50,11 +50,11 @@ import {
   type WksResolveContext,
   type WksSheet,
 } from '../index.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
 import type { EdaUnits } from '../widgets/unit_binder.js';
 import { DIALOG_PAGES_SETTINGS_BASE } from './dialog_page_settings_base.js';
 import { MessageDialogError } from './dialog_message.js';
-import { WxFileDialog } from '@ziroeda/wx/filedlg.js';
+import { WxFileDialog } from '@vyzorix/wx/filedlg.js';
 import { drawingSheetWildcard } from '../wildcards_and_files_ext.js';
 import { PAPER_MM } from '../index.js';
 // The preview's two colours, from the same tables the canvases read. No colour
@@ -68,9 +68,9 @@ import {
 } from '../index.js';
 import { toCssColor } from '../gal/color4d.js';
 import { BUILTIN_DEFAULT_THEME } from '../settings/builtin_color_themes.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** pcbnew's background and sheet ink: the default theme's two layers. */
 const PCB_BACKGROUND_COLOR = toCssColor(BUILTIN_DEFAULT_THEME.LAYER_PCB_BACKGROUND);
@@ -670,7 +670,7 @@ export function DialogPageSettings({
       paper: s.paper,
       fileName: '',
       sheetPath: '',
-      appVersion: 'ZiroEDA',
+      appVersion: 'Vyzorix EDA',
       rawText: false,
     };
     const draws = layoutDrawingSheet(

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The naming of a preserved copy, and the rule that decides when one is made
@@ -19,7 +19,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { localCopyName } from '@ziroeda/designer/src/home/projectStore.js';
+import { localCopyName } from '@vyzorix/designer/src/home/projectStore.js';
 
 describe('the preserved copy’s name', () => {
   it('says what it is and when it was kept', () => {

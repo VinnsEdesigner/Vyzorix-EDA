@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TRACE_MANAGER` / `KI_TRACE` (include/trace_helpers.h, common/trace_helpers.cpp)
@@ -13,7 +13,7 @@
  */
 
 // The timer the traces print, for the packages that reach core through common.
-export { PROF_TIMER } from '@ziroeda/core/profile.js';
+export { PROF_TIMER } from '@vyzorix/core/profile.js';
 
 /** Flag to enable GAL profile tracing (`traceGalProfile`). */
 export const traceGalProfile = 'KICAD_GAL_PROFILE';

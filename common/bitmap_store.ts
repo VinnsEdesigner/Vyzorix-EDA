@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Resolves each toolbar tool id to KiCad's own icon (the dark-theme SVGs
@@ -7,9 +7,9 @@
  * `toolbar_bitmaps.ts`; only the file lookup is here, because `import.meta.glob`
  * is Vite-only and would make the table untestable.
  */
-import { svgUrl } from '@ziroeda/bitmaps_png';
+import { svgUrl } from '@vyzorix/bitmaps_png';
 import { BITMAP } from './bitmap_store_actions.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 
 /** KiCad icon URL for a toolbar tool id, or undefined if none is mapped. */
 export function toolbarIconUrl(id: string): string | undefined {

@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_rule_parser.h` + `.cpp`: the `.kicad_dru` reader.
  * `DRC_RULES_LEXER` is DSNLEXER over `common/drc_rules.keywords`; here a
  * keyword is its text, so `case 'clearance':` is `case T_clearance:`.
  */
-import { DSNLEXER, PARSE_ERROR, T, type Tok } from '@ziroeda/common/dsnlexer.js';
-import type { EdaDataType, EdaUnits } from '@ziroeda/common/eda_units.js';
-import { type PCB_LAYER_ID, PCB_LAYER_ID as LAYER, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
+import { DSNLEXER, PARSE_ERROR, T, type Tok } from '@vyzorix/common/dsnlexer.js';
+import type { EdaDataType, EdaUnits } from '@vyzorix/common/eda_units.js';
+import { type PCB_LAYER_ID, PCB_LAYER_ID as LAYER, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
 import {
   type Reporter,
   RPT_SEVERITY_ERROR,
@@ -20,9 +20,9 @@ import {
   RPT_SEVERITY_UNDEFINED,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/reporter.js';
 
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 import { COMPONENT_CLASS_ASSIGNMENT_RULE } from '../component_classes/component_class_assignment_rule.js';
 import {
   PCBEXPR_EVALUATOR,
@@ -39,8 +39,8 @@ import {
   DRC_RULE,
 } from './drc_rule.js';
 import { DRC_RULE_CONDITION } from './drc_rule_condition.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export const DRC_RULE_FILE_VERSION = 20200610;
 

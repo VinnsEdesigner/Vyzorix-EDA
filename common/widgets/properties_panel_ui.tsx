@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PROPERTIES_PANEL — the docked Properties pane, once, for every launcher.
@@ -60,12 +60,12 @@ import { toHexString } from '../index.js';
 import { PG_CELL_RENDERER } from '../properties/pg_cell_renderer.js';
 import { PG_COLOR_EDITOR } from '../properties/pg_editors.js';
 import { ColorSwatch } from './color_swatch.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { Icon } from './icons.js';
 import './properties_panel.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * One row of the grid.

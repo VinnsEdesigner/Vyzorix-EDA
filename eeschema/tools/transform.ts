@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic's one rotate / mirror path. Counterparts: `SCH_EDIT_TOOL::Rotate`
@@ -47,10 +47,10 @@ import type {
   TextEffects,
   Vec2,
 } from '../types.js';
-import { rotateOrientation, mirrorOrientation } from '@ziroeda/kimath/src/transform.js';
+import { rotateOrientation, mirrorOrientation } from '@vyzorix/kimath/src/transform.js';
 import { reanchorFields } from '../fieldbox.js';
-import { nearestHalfGridPosition } from '@ziroeda/common/eda_draw_frame.js';
-import { CalcArcCenter } from '@ziroeda/kimath/src/trigo.js';
+import { nearestHalfGridPosition } from '@vyzorix/common/eda_draw_frame.js';
+import { CalcArcCenter } from '@vyzorix/kimath/src/trigo.js';
 import { fieldId, refId, sheetPinId } from './hittest.js';
 import { alignBoxes, type ItemBox } from './sch_align_record.js';
 import { normalizeTable } from './table_layout.js';
@@ -64,7 +64,7 @@ import {
 import { schSymbolLibraryName } from '../lib_symbol.js';
 import type { BBox } from './bbox.js';
 import { composeCommands, type EditCommand } from './command.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The schematic's default grid step, 50 mil — what `GetNearestHalfGridPosition`

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PANEL_TEXT_VARIABLES on WX_GRID + GRID_TRICKS (panel_text_variables.cpp):
  * edits reach the project through onChange, Add opens the new name, the name
@@ -10,8 +10,8 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { PanelTextVariables, type TextVar } from '@ziroeda/common/dialogs/panel_text_variables.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { PanelTextVariables, type TextVar } from '@vyzorix/common/dialogs/panel_text_variables.js';
 
 afterEach(cleanup);
 

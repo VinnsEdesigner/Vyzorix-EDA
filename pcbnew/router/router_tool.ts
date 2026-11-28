@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ROUTER_TOOL`'s two size menus — `TRACK_WIDTH_MENU` and `DIFF_PAIR_MENU`
@@ -31,11 +31,11 @@ import { DIALOG_PNS_DIFF_PAIR_DIMENSIONS } from '../dialogs/dialog_pns_diff_pair
 import { DIALOG_TRACK_VIA_SIZE } from '../dialogs/dialog_track_via_size.js';
 import type { BOARD_DESIGN_SETTINGS, DIFF_PAIR_DIMENSION } from '../board_design_settings.js';
 import type { VIA_DIMENSION } from '../board_design_settings.js';
-import { toVECTOR2I, type Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { toVECTOR2I, type Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { PNS_KICAD_IFACE, boardLayerFromPnsLayer } from './pns_kicad_iface.js';
 import type { COMMIT_HOST, PnsDesignSettings } from './pns_kicad_iface.js';
 import type { BOARD } from '../board.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
 import { VIATYPE } from '../pcb_track_types.js';
 import { PnsKind } from './pns_item.js';
 import type { PnsItem } from './pns_item.js';
@@ -55,29 +55,29 @@ import {
 import type { PnsRouterIface } from './pns_router.js';
 import { DEFAULT_ROUTING_SETTINGS, PnsMode } from './pns_routing_settings.js';
 import type { RoutingSettings } from './pns_routing_settings.js';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
 import { PNS_TOOL_BASE, copySizes, newPnsRouter, pickSingleItem } from './pns_tool_base.js';
 import { PnsLayerRange } from './pns_layerset.js';
 import { PnsConstraintType } from './pns_node.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ROUTER_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ROUTER_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
 import {
   TOOL_ACTION,
   TOOL_ACTION_ARGS,
   TOOL_ACTION_FLAGS,
   TOOL_ACTION_SCOPE,
-} from '@ziroeda/common/tool/tool_action.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
+} from '@vyzorix/common/tool/tool_action.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
@@ -86,10 +86,10 @@ import {
   TOOL_ACTIONS,
   TOOL_EVENT_CATEGORY,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
 import { APPEND_UNDO } from '../board_commit.js';
 import { DRC_CONSTRAINT_T } from '../drc/drc_rule.js';
 import type { NETINFO_ITEM } from '../netinfo_item.js';
@@ -100,12 +100,12 @@ import { IsZoneFillAction } from '../tools/pcb_picker_tool.js';
 import { PnsDragMode } from './pns_drag_algo.js';
 import { PnsItemSet } from './pns_itemset.js';
 import type { PnsBoardItem } from './pns_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ENDPOINT, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import { TOOL_EVENT as TOOL_EVENT_CLASS } from '@ziroeda/common/tool/tool_event.js';
-import { GetClampedCoords } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { shapeDist } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import { TOOL_EVENT as TOOL_EVENT_CLASS } from '@vyzorix/common/tool/tool_event.js';
+import { GetClampedCoords } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { shapeDist } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import { GENERAL_COLLECTOR } from '../collectors.js';
@@ -115,15 +115,15 @@ import { DRC_INTERACTIVE_COURTYARD_CLEARANCE } from '../drc/drc_interactive_cour
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { PNS_COORDS_PADDING } from './pns_tool_base.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { VIEW_GROUP } from '@ziroeda/common/view/view_group.js';
-import { KeyNameFromKeyCode, PSEUDO_WXK_CLICK } from '@ziroeda/common/hotkeys_basic.js';
-import { MD_CTRL } from '@ziroeda/common/tool/tool_event.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { VIEW_GROUP } from '@vyzorix/common/view/view_group.js';
+import { KeyNameFromKeyCode, PSEUDO_WXK_CLICK } from '@vyzorix/common/hotkeys_basic.js';
+import { MD_CTRL } from '@vyzorix/common/tool/tool_event.js';
 import { ROUTER_STATUS_VIEW_ITEM } from './router_status_view_item.js';
 import { DIALOG_PNS_SETTINGS } from '../dialogs/dialog_pns_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** One row of either menu. */
 export interface RouterSizeMenuItem {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHEET_PIN_PROPERTIES_BASE` (eeschema/dialogs/dialog_sheet_pin_properties_base.cpp): the
@@ -7,13 +7,13 @@
  * Formatting box. The behaviour is DIALOG_SHEET_PIN_PROPERTIES's.
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { BitmapButton, BitmapButtonSeparator } from '@ziroeda/common/widgets/bitmap_button.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { FontChoice } from '@ziroeda/common/widgets/font_choice.js';
-import { TextCombo } from '@ziroeda/wx/combobox.js';
-import { HyperlinkCtrl, Panel, RadioButton, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { BitmapButton, BitmapButtonSeparator } from '@vyzorix/common/widgets/bitmap_button.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { FontChoice } from '@vyzorix/common/widgets/font_choice.js';
+import { TextCombo } from '@vyzorix/wx/combobox.js';
+import { HyperlinkCtrl, Panel, RadioButton, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -26,7 +26,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -36,9 +36,9 @@ import {
   StaticBoxSizer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `m_input` .. `m_passive`, in the base's order. */
 export const SHEET_PIN_SHAPES = [

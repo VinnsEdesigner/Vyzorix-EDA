@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROJECT_PCB::FootprintLibAdapter( &Prj() )` for the windows that only read
@@ -7,22 +7,22 @@
  * FOOTPRINT_LIBRARY_STORE for the program, its library names from the hosted
  * index, each footprint's file fetched the first time it is asked for.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { IFACE as CVPCB_IFACE } from '@ziroeda/cvpcb/cvpcb.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { IFACE as CVPCB_IFACE } from '@vyzorix/cvpcb/cvpcb.js';
 import { cvpcbKiface, setCvpcbKiface } from './cvpcb_kiface.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { FootprintIndexLibrary } from '@ziroeda/pcbnew/footprint_info_impl.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { FootprintIndexLibrary } from '@vyzorix/pcbnew/footprint_info_impl.js';
 import {
   FOOTPRINT_LIBRARY_STORE,
   type FOOTPRINT_LIBRARY_STORE_IO,
-} from '@ziroeda/pcbnew/footprint_library_adapter.js';
+} from '@vyzorix/pcbnew/footprint_library_adapter.js';
 import { loadFootprintIndex } from '../../widgets/footprint_list.js';
 import { footprintText } from '../../libraryBundleStore.js';
 import { libraryBase } from '../../libraryHosts.js';
 import { settings } from '../../prefs/settings.js';
 import { trackLibraryLoad } from '../../widgets/library_loading.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // The hosted footprint library set, or the bundled subset when it is
 // unreachable (see libraryHosts.ts).

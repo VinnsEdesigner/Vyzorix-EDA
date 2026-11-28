@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Constraints. Counterpart:
@@ -9,13 +9,13 @@
  * `dialog_board_setup.tsx` until it was split out to the file KiCad keeps it in.
  */
 import type { JSX } from 'react';
-import { validateUnitValue, type UnitRange } from '@ziroeda/common/widgets/unit_binder.js';
-import { ARC_HIGH_DEF, pcbIUScale, stringFromValue } from '@ziroeda/common/eda_units.js';
-import type { PagedDialogError } from '@ziroeda/common/widgets/paged_dialog.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
+import { validateUnitValue, type UnitRange } from '@vyzorix/common/widgets/unit_binder.js';
+import { ARC_HIGH_DEF, pcbIUScale, stringFromValue } from '@vyzorix/common/eda_units.js';
+import type { PagedDialogError } from '@vyzorix/common/widgets/paged_dialog.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
 import { pcbUnitTextMM, pcbUnitValueMM, unitLabel } from '../pcb_unit_binder.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from '../board.js';
 import {
   type CONSTRAINT_ROW,
@@ -23,9 +23,9 @@ import {
   PANEL_SETUP_CONSTRAINTS_BASE,
   type PANEL_SETUP_CONSTRAINTS_BASE_PROPS,
 } from './panel_setup_constraints_base.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The page's fields: BOARD_DESIGN_SETTINGS' minimums, in mm as the binders show them. */
 export interface BoardConstraints {

@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCHEMATIC's inter-sheet references and ERC exclusions on the live model
  * (schematic.cpp:557, :1196, :1349, :1375), and SCH_EDIT_FRAME as its
  * SCHEMATIC_HOLDER. Every expectation is read off the C++.
  */
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_GLOBALLABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_GLOBALLABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // SCH_EDIT_FRAME asks Prj() in its constructor, as KiCad's does: KiCad always has a PGM_BASE.

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_nets.cpp` / `.h`: a netlist `net` and its nodes.
  */
 
-import { ESCAPE_CONTEXT, EscapeString } from '@ziroeda/common/string_utils.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
+import { ESCAPE_CONTEXT, EscapeString } from '@vyzorix/common/string_utils.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
 import { FindNode, GetName, TrimLeft, TrimRight } from './pcad2kicad_common.js';
 
 /** `~name~` (P-CAD's overbar) becomes `~{name}`, then the net-name escapes. */

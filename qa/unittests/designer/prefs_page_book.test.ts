@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Preferences book: the same pages, in the same order, with the same
@@ -34,7 +34,7 @@ import {
   ownerOf,
   shippedUnder,
   type PrefsPageEntry,
-} from '@ziroeda/designer/src/dialogs/prefs/registry.js';
+} from '@vyzorix/designer/src/dialogs/prefs/registry.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');

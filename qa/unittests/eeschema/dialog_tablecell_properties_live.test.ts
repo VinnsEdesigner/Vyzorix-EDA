@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TABLECELL_PROPERTIES (dialog_tablecell_properties.cpp) on live cells: a single cell's
@@ -8,17 +8,17 @@
  * Properties' Edit Table... hands over to DIALOG_TABLE_PROPERTIES.
  */
 import { resolve } from 'node:path';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { DIALOG_TABLECELL_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_tablecell_properties.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { TABLECELL_PROPS_RETVALUE } from '@ziroeda/eeschema/tools/sch_edit_tool.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { DIALOG_TABLECELL_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_tablecell_properties.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { TABLECELL_PROPS_RETVALUE } from '@vyzorix/eeschema/tools/sch_edit_tool.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

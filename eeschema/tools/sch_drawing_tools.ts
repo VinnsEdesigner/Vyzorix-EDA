@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_DRAWING_TOOLS` (eeschema/tools/sch_drawing_tools.{h,cpp}): the tool that places items on
@@ -14,8 +14,8 @@ import {
   SHEET_SYNCHRONIZATION_AGENT,
   SHEET_SYNCHRONIZATION_PLACEMENT,
 } from '../sync_sheet_pin/sheet_synchronization_agent.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { IGNORE_PARENT_GROUP, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { IGNORE_PARENT_GROUP, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   ENDPOINT,
   IS_MOVING,
@@ -23,22 +23,22 @@ import {
   SKIP_STRUCT,
   STARTPOINT,
   STRUCT_DELETED,
-} from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { parseColor4d } from '@ziroeda/common/gal/color4d.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { type KIID, newKiid } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { parseColor4d } from '@vyzorix/common/gal/color4d.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { type KIID, newKiid } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
 import {
   imageFileWildcard,
   kicadSchematicWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxCENTER, wxFD_FILE_MUST_EXIST, wxFD_OPEN, wxOK } from '@ziroeda/wx/defs.js';
-import { wxFileExists, wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxCENTER, wxFD_FILE_MUST_EXIST, wxFD_OPEN, wxOK } from '@vyzorix/wx/defs.js';
+import { wxFileExists, wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import { SCH_BITMAP } from '../sch_bitmap.js';
 import { SCH_GROUP } from '../sch_group.js';
 import {
@@ -46,13 +46,13 @@ import {
   TransferImportSheetContents,
 } from '../widgets/sch_design_block_pane.js';
 import { UniqueGroupName, UniqueSheetName } from './sch_tool_utils.js';
-import { NULL_REPORTER } from '@ziroeda/common/reporter.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS, type INCREMENT } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import type { SELECTION_CONDITION } from '@ziroeda/common/tool/selection_conditions.js';
+import { NULL_REPORTER } from '@vyzorix/common/reporter.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS, type INCREMENT } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import type { SELECTION_CONDITION } from '@vyzorix/common/tool/selection_conditions.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
@@ -60,15 +60,15 @@ import {
   TA_CHOICE_MENU_CHOICE,
   TC_COMMAND,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_0, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_0, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { type SCH_BUS_ENTRY_BASE, SCH_BUS_WIRE_ENTRY } from '../sch_bus_entry.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -103,14 +103,14 @@ import { SCH_SHEET_PATH, SYMBOL_FILTER } from '../sch_sheet_path.js';
 import { SCH_SHEET_PIN, SHEET_SIDE } from '../sch_sheet_pin.js';
 import { SCH_TEXT } from '../sch_text.js';
 import type { SCHEMATIC } from '../schematic.js';
-import { type Color4d, COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
+import { type Color4d, COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
 import {
   LeaderMode,
   POLYGON_GEOM_MANAGER,
-} from '@ziroeda/common/preview_items/polygon_geom_manager.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/preview_items/polygon_geom_manager.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import { SCH_SHAPE } from '../sch_shape.js';
 import { SCH_TABLE } from '../sch_table.js';
 import { SCH_TABLECELL } from '../sch_tablecell.js';
@@ -128,8 +128,8 @@ import {
 import { GetUnplacedUnitsForSymbol, IsUnannotatedUnitOccupied } from './sch_tool_utils.js';
 import { SCH_LINE_WIRE_BUS_TOOL } from './sch_line_wire_bus_tool.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FILEEXT::KiCadSchematicFileExtension` (wildcards_and_files_ext.cpp). */
 const KiCadSchematicFileExtension = 'kicad_sch';

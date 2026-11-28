@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_SELECTION_TOOL::OnIdle` (sch_selection_tool.cpp): with nothing running, it reads the
@@ -11,10 +11,10 @@
  * entry for them (Sentry 157822773).
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { WXK, wxGetMouseState, wxSetKeyState } from '@ziroeda/wx/wx_event.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { WXK, wxGetMouseState, wxSetKeyState } from '@vyzorix/wx/wx_event.js';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 
 const keys = (aShift: boolean, aCtrl: boolean, aAlt = false): void => {

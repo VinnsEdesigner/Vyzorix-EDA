@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which unit each drawing frame opens in.
@@ -30,19 +30,19 @@ import {
   type AppSettingsName,
   defaultUnits,
   defaultUnitsToggle,
-} from '@ziroeda/common/settings/app_settings_units.js';
-import { DEFAULT_TOGGLES as SYM_TOGGLES } from '@ziroeda/eeschema/symbol_editor/toggles.js';
+} from '@vyzorix/common/settings/app_settings_units.js';
+import { DEFAULT_TOGGLES as SYM_TOGGLES } from '@vyzorix/eeschema/symbol_editor/toggles.js';
 import {
   ACTION_FOR_ID,
   loadPlEditorSettings,
   uiState,
-} from '@ziroeda/pagelayout_editor/pl_editor_settings_bridge.js';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_settings_bridge.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
 import { makeHarness } from '../pagelayout_editor/pl_editor_fixture.js';
-import { DEFAULT_TOGGLES as FP_TOGGLES } from '@ziroeda/pcbnew/footprint_edit_frame.js';
+import { DEFAULT_TOGGLES as FP_TOGGLES } from '@vyzorix/pcbnew/footprint_edit_frame.js';
 
 /** The three unit buttons every `EDA_DRAW_FRAME` toolbar carries. */
 const UNIT_IDS = ['unitsMm', 'unitsInches', 'unitsMils'] as const;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/ltspice/sch_io_ltspice.{h,cpp}`: `SCH_IO_LTSPICE`, the LTspice (`.asc`)
@@ -10,15 +10,15 @@
  * schematic. A browser has none of those folders, so only the fallback is searched, through the
  * file source: put LTspice's `lib/` (its `sym/`, `sub/` and `cmp/`) beside the `.asc`.
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
 import { SCH_SCREEN } from '../../sch_screen.js';
 import { SCH_SHEET } from '../../sch_sheet.js';
 import type { SCHEMATIC } from '../../schematic.js';
 import { SCH_IO, type SCH_IO_PROPERTIES } from '../sch_io.js';
 import { joinPath, LTSPICE_SCHEMATIC } from './ltspice_schematic.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export class SCH_IO_LTSPICE extends SCH_IO {
   constructor() {

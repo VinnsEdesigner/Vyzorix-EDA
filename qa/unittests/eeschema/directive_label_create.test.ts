@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Creating a netclass directive label, traced against
@@ -24,15 +24,15 @@
  * other field the dialog collected.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { makeDirectiveLabel } from '@ziroeda/eeschema/tools/build.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { makeDirectiveLabel } from '@vyzorix/eeschema/tools/build.js';
 import {
   DIRECTIVE_SYMBOL_SIZE,
   directiveGraphic,
-} from '@ziroeda/eeschema/tools/directive_label.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/directive_label.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const AT = { x: mmToIU(100), y: mmToIU(100) };
 

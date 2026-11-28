@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.{h,cpp}`: `PCB_IO_IPC2581`, the IPC-2581 (revision B or
@@ -18,9 +18,9 @@
  * The file is written through the plugin's file writer (IO_BASE.SetFileWriter); the HistoryRecord
  * and AvlHeader carry the export time, as upstream's do.
  */
-import { SHAPE_T, FILL_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { SHAPE_T, FILL_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import {
   PCB_LAYER_ID,
   FlipLayer,
@@ -28,37 +28,37 @@ import {
   IsFrontLayer,
   IsNonCopperLayer,
   IsValidLayer,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { wxXmlDocumentSave } from '@ziroeda/wx/xml.js';
-import { wxXmlNodeType, XNODE } from '@ziroeda/common/xnode.js';
-import { CALLBACK_GAL } from '@ziroeda/common/callback_gal.js';
-import { setFromHexString } from '@ziroeda/common/gal/color4d.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
-import { GetMajorMinorPatchVersion } from '@ziroeda/common/build_version.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { wxXmlDocumentSave } from '@vyzorix/wx/xml.js';
+import { wxXmlNodeType, XNODE } from '@vyzorix/common/xnode.js';
+import { CALLBACK_GAL } from '@vyzorix/common/callback_gal.js';
+import { setFromHexString } from '@vyzorix/common/gal/color4d.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
+import { GetMajorMinorPatchVersion } from '@vyzorix/common/build_version.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
 import {
   ERROR_LOC,
   RECT_CHAMFER_BOTTOM_LEFT,
   RECT_CHAMFER_BOTTOM_RIGHT,
   RECT_CHAMFER_TOP_LEFT,
   RECT_CHAMFER_TOP_RIGHT,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_90, ANGLE_180 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, ANGLE_90, ANGLE_180 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   SHAPE_POLY_SET,
   type POLYGON,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../../board.js';
 import type { BOARD_ITEM } from '../../board_item.js';
 import {
@@ -68,7 +68,7 @@ import {
   KEY_CORE,
 } from '../../board_stackup_manager/board_stackup.js';
 import { GetStandardColors } from '../../board_stackup_manager/stackup_predefined_prms.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
 import { FOOTPRINT, FOOTPRINT_ATTR_T } from '../../footprint.js';
 import { hash_fp_item, HASH_FLAGS } from '../../hash_eda.js';
 import { PAD, PAD_ATTRIB, PAD_SHAPE } from '../../pad.js';
@@ -86,8 +86,8 @@ import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '../../pcb_track.js';
 import type { ZONE } from '../../zone.js';
 import { PCB_IO, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { auxLayerType, surfaceFinishType } from './ipc2581_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 type wxXmlNode = XNODE;
 

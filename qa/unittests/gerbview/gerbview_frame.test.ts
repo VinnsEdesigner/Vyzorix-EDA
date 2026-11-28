@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GERBVIEW_FRAME with its tools on a real VIEW (a stub GAL, the real
@@ -16,52 +16,52 @@
  *   gbr_layer_box_selector.cpp Resync (:76-129)  one row per LOADED image.
  *   gerbview_control.cpp LayerNext/MoveLayerUp (:334-380).
  */
-import { wxDC } from '@ziroeda/wx/dc.js';
+import { wxDC } from '@vyzorix/wx/dc.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { fakeCanvas, installSurfaceFactory, paints } from '../common/cairo_test_canvas.js';
-import type { EDA_DRAW_PANEL_GAL } from '@ziroeda/common/draw_panel_gal.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { CROSS_HAIR_MODE, GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GERBVIEW_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import type { EDA_DRAW_PANEL_GAL } from '@vyzorix/common/draw_panel_gal.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { CROSS_HAIR_MODE, GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GERBVIEW_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   GERBVIEW_AUTODETECT_FILTERS,
   GERBVIEW_DRILL_FILTERS,
   GERBVIEW_GERBER_FILTERS,
   GERBVIEW_JOB_FILTERS,
   GERBVIEW_ZIP_FILTERS,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { VC_SETTINGS } from '@ziroeda/common/view/view_controls.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
-import { s_tempFileSystem } from '@ziroeda/wx/filefn.js';
-import { ZOOM_MAX_LIMIT_GERBVIEW, ZOOM_MIN_LIMIT_GERBVIEW } from '@ziroeda/common/zoom_defines.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EXCELLON_IMAGE } from '@ziroeda/gerbview/excellon_read_drill_file.js';
-import { MSG_JOB_FILE_AS_PLOT } from '@ziroeda/gerbview/files.js';
-import { GERBER_FILE_IMAGE_LIST } from '@ziroeda/gerbview/gerber_file_image_list.js';
-import { GERBVIEW_FRAME, type GERBVIEW_FRAME_HOST } from '@ziroeda/gerbview/gerbview_frame.js';
-import { GERBVIEW_PAINTER } from '@ziroeda/gerbview/gerbview_painter.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
-import { GERBVIEW_ACTIONS } from '@ziroeda/gerbview/tools/gerbview_actions.js';
-import { DIALOG_PRINT_GERBVIEW } from '@ziroeda/gerbview/dialogs/dialog_print_gerbview.js';
-import { BOARD_PRINTOUT_SETTINGS } from '@ziroeda/common/board_printout.js';
-import type { DIALOG_DRAW_LAYERS_SETTINGS } from '@ziroeda/gerbview/dialogs/dialog_draw_layers_settings.js';
-import { DIALOG_MAP_GERBER_LAYERS_TO_PCB } from '@ziroeda/gerbview/dialogs/dialog_map_gerber_layers_to_pcb.js';
-import type { SELECT_LAYER_DIALOG } from '@ziroeda/gerbview/dialogs/dialog_select_one_pcb_layer.js';
-import { GERBER_LAYER_WIDGET_ID } from '@ziroeda/gerbview/widgets/gerbview_layer_widget.js';
-import { checkedSet } from '@ziroeda/gerbview/gerbview_settings_bridge.js';
-import { DCODE_SELECTION_BOX } from '@ziroeda/gerbview/widgets/dcode_selection_box.js';
-import { GBR_LAYER_BOX_SELECTOR } from '@ziroeda/gerbview/widgets/gbr_layer_box_selector.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { VC_SETTINGS } from '@vyzorix/common/view/view_controls.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
+import { s_tempFileSystem } from '@vyzorix/wx/filefn.js';
+import { ZOOM_MAX_LIMIT_GERBVIEW, ZOOM_MIN_LIMIT_GERBVIEW } from '@vyzorix/common/zoom_defines.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EXCELLON_IMAGE } from '@vyzorix/gerbview/excellon_read_drill_file.js';
+import { MSG_JOB_FILE_AS_PLOT } from '@vyzorix/gerbview/files.js';
+import { GERBER_FILE_IMAGE_LIST } from '@vyzorix/gerbview/gerber_file_image_list.js';
+import { GERBVIEW_FRAME, type GERBVIEW_FRAME_HOST } from '@vyzorix/gerbview/gerbview_frame.js';
+import { GERBVIEW_PAINTER } from '@vyzorix/gerbview/gerbview_painter.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
+import { GERBVIEW_ACTIONS } from '@vyzorix/gerbview/tools/gerbview_actions.js';
+import { DIALOG_PRINT_GERBVIEW } from '@vyzorix/gerbview/dialogs/dialog_print_gerbview.js';
+import { BOARD_PRINTOUT_SETTINGS } from '@vyzorix/common/board_printout.js';
+import type { DIALOG_DRAW_LAYERS_SETTINGS } from '@vyzorix/gerbview/dialogs/dialog_draw_layers_settings.js';
+import { DIALOG_MAP_GERBER_LAYERS_TO_PCB } from '@vyzorix/gerbview/dialogs/dialog_map_gerber_layers_to_pcb.js';
+import type { SELECT_LAYER_DIALOG } from '@vyzorix/gerbview/dialogs/dialog_select_one_pcb_layer.js';
+import { GERBER_LAYER_WIDGET_ID } from '@vyzorix/gerbview/widgets/gerbview_layer_widget.js';
+import { checkedSet } from '@vyzorix/gerbview/gerbview_settings_bridge.js';
+import { DCODE_SELECTION_BOX } from '@vyzorix/gerbview/widgets/dcode_selection_box.js';
+import { GBR_LAYER_BOX_SELECTOR } from '@vyzorix/gerbview/widgets/gbr_layer_box_selector.js';
 
 class STUB_GAL extends GAL {}
 

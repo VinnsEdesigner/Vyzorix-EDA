@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A compact, network-viable patch between two states of one sheet, for
  * schematic live document sync (designer/src/editors/schematic/SchematicEditor.tsx).
@@ -59,7 +59,7 @@ import {
   diffCollection,
   UNSAFE,
   type CollectionPatch,
-} from '@ziroeda/common/collection_diff.js';
+} from '@vyzorix/common/collection_diff.js';
 
 export interface SchematicPatch {
   symbols?: CollectionPatch<SchSymbol>;

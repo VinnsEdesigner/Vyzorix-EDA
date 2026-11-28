@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_ONE_LAYER_SELECTOR` (`pcbnew/sel_layer.cpp`, its base
@@ -43,24 +43,24 @@
  * a real click always fires `OnLeftGridCellClick`/`OnRightGridCellClick`
  * regardless, so hover never changes what a click selects.
  */
-import { CheckBox } from '@ziroeda/wx/controls.js';
+import { CheckBox } from '@vyzorix/wx/controls.js';
 import { type CSSProperties, type JSX, useEffect, useMemo, useState } from 'react';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
-import { hotkeyListKey } from '@ziroeda/common/tool/action_menu_key_names.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LSET_Name } from '@ziroeda/common/layer_ids.js';
-import { IsCopperLayer, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { parseColor4d, swatchOverBackground, toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
+import { hotkeyListKey } from '@vyzorix/common/tool/action_menu_key_names.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LSET_Name } from '@vyzorix/common/layer_ids.js';
+import { IsCopperLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { parseColor4d, swatchOverBackground, toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxEVT_GRID_CELL_LEFT_CLICK,
   type wxGridEvent,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { LAYER_PAIR, LAYER_PAIR_INFO } from '@ziroeda/common/project/board_project_settings.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { LAYER_PAIR, LAYER_PAIR_INFO } from '@vyzorix/common/project/board_project_settings.js';
 import type { BOARD } from './board.js';
 import { PCB_LAYER_HOTKEYS, layerForHotkey } from './pcb_layer_box_selector.js';
 import type { PcbColorTheme } from './pcbTheme.js';
@@ -69,8 +69,8 @@ import {
   DIALOG_COPPER_LAYER_PAIR_SELECTION_BASE,
   DIALOG_LAYER_SELECTION_BASE,
 } from './dialogs/dialog_layer_selection_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** One row of either grid: `buildList()`'s per-layer locals, kept as data. */
 export interface LayerSelectorRow {

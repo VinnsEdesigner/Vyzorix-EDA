@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RENDER_3D_OPENGL`'s lighting model, which is OpenGL 1.x fixed-function
@@ -28,7 +28,7 @@
  * `A_lm` (GL_LIGHT_MODEL_AMBIENT) is set to zero in `init_lights`.
  */
 import * as THREE from 'three';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 
 export type Vec3 = [number, number, number];
 

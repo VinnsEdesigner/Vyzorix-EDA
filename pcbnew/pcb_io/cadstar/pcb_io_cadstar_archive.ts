@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.cpp` / `.h`: the CADSTAR PCB
  * Archive (`.cpa`) board importer, and a `.cpa` read as a footprint library.
  */
 
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { fileStartsWithPrefix } from '@ziroeda/common/io/io_utils.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { atoi } from '@ziroeda/libc/stdlib.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { fileStartsWithPrefix } from '@vyzorix/common/io/io_utils.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { atoi } from '@vyzorix/libc/stdlib.js';
 import { BOARD } from '../../board.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import {
@@ -19,7 +19,7 @@ import {
 } from '../common/plugin_common_layer_mapping.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { CADSTAR_PCB_ARCHIVE_LOADER } from './cadstar_pcb_archive_loader.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export class PCB_IO_CADSTAR_ARCHIVE extends PCB_IO {
   private readonly m_layerMappable = new LAYER_MAPPABLE_PLUGIN();

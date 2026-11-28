@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic connectivity (netlist), a faithful-but-minimal port of KiCad's
@@ -38,8 +38,8 @@
  */
 
 import type { Schematic, SchSymbol, LibSymbol, Vec2 } from '../types.js';
-import { symbolTransform, localToWorld } from '@ziroeda/kimath/src/transform.js';
-import { escapeNetName } from '@ziroeda/common/string_utils.js';
+import { symbolTransform, localToWorld } from '@vyzorix/kimath/src/transform.js';
+import { escapeNetName } from '@vyzorix/common/string_utils.js';
 import { refId } from '../tools/hittest.js';
 import { subReference } from '../fieldbox.js';
 import { expandBusLabel, isBusLabel } from './bus.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `WX_DATAVIEWCTRL`'s tree walks (common/widgets/wx_dataviewctrl.cpp:23-133),
@@ -12,7 +12,7 @@ import {
   GetPrevItem,
   GetPrevSibling,
   type WX_DATAVIEW_MODEL,
-} from '@ziroeda/common/widgets/wx_dataviewctrl.js';
+} from '@vyzorix/common/widgets/wx_dataviewctrl.js';
 
 // A (open) > a1, a2 (open) > u1, u2 ; B (closed) > b1 ; C
 const tree: Record<string, string[]> = {

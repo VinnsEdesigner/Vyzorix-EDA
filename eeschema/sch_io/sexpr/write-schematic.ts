@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Writer: typed Schematic model -> S-expression AST -> text.
@@ -17,10 +17,10 @@
  * nodes (sheet_instances, embedded_fonts, …) are preserved at the end.
  */
 
-import { head, isList, list, atom, str, type SList, type SNode } from '@ziroeda/sexpr/index.js';
-import { arg, childNamed, numArg, stringField } from '@ziroeda/sexpr/query.js';
-import { iuToMM, mmToIU } from '@ziroeda/common/eda_units.js';
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
+import { head, isList, list, atom, str, type SList, type SNode } from '@vyzorix/sexpr/index.js';
+import { arg, childNamed, numArg, stringField } from '@vyzorix/sexpr/query.js';
+import { iuToMM, mmToIU } from '@vyzorix/common/eda_units.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
 import { fieldIsPrivate, readEffects, readField, withRequiredVersion } from './read-schematic.js';
 import { openOutline } from '../../tools/build-graphics.js';
 import { writeLibSymbolNode } from './write-symbol-lib.js';
@@ -1094,7 +1094,7 @@ function writeLabel(l: SchLabel): SList {
  * A text item's hyperlink: `(href "…")` **inside** `(effects …)`, written only
  * while one is set (`EDA_TEXT::Format`, common/eda_text.cpp:1116).
  *
- * ZiroEDA used to append a direct `(hyperlink "…")` child instead. There is no
+ * Vyzorix EDA used to append a direct `(hyperlink "…")` child instead. There is no
  * such token in eeschema/schematic.keywords, and `parseSchText` /
  * `parseSchTextBoxContent` throw a PARSE_ERROR on anything they do not know —
  * so ticking the Hyperlink box and saving produced a file KiCad refuses to

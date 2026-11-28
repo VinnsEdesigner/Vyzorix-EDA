@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_VERTEX_EDITOR_PANE` (`pcbnew/widgets/vertex_editor_pane.cpp`) and the
  * `PCB_SEARCH_PANE` board-listener half (`pcb_search_pane.cpp`).
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
 import {
   PCB_VERTEX_EDITOR_PANE,
   type VertexEditorFrame,
-} from '@ziroeda/pcbnew/widgets/vertex_editor_pane.js';
-import { PCB_SEARCH_PANE } from '@ziroeda/pcbnew/widgets/pcb_search_pane.js';
+} from '@vyzorix/pcbnew/widgets/vertex_editor_pane.js';
+import { PCB_SEARCH_PANE } from '@vyzorix/pcbnew/widgets/pcb_search_pane.js';
 
 const MM = 1_000_000;
 

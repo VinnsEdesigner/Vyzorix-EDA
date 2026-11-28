@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIFONT::OUTLINE_FONT` (common/font/outline_font.cpp, include/font/
@@ -51,8 +51,8 @@
  * without its collapsing-segment guards. It is applied only when
  * `fontconfig` could not find a bold face, exactly as `SetFakeBold` is.
  */
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { OutlineCommand, OutlineFace, ShapedGlyph } from './outline_face.js';
 import { type Contour, outlineToSegments } from './outline_decomposer.js';
 
@@ -484,10 +484,10 @@ function mergeBBox(b: BBox, p: Vec2): void {
 // ---------------------------------------------------------------------------
 // OUTLINE_FONT (font/outline_font.h / common/font/outline_font.cpp)
 
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { FONT, IsSubscript, IsSuperscript, TEXT_STYLE, type TEXT_STYLE_FLAGS } from './font.js';
 import type { METRICS } from './font_metrics.js';
 import { type GLYPH_LIKE, OUTLINE_GLYPH } from './glyph.js';

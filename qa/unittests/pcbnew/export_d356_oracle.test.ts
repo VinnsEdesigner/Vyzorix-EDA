@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The IPC-D-356 bare-board netlist against the one `kicad-cli pcb export
@@ -9,8 +9,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { IPC356D_WRITER } from '@ziroeda/pcbnew/exporters/export_d356.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { IPC356D_WRITER } from '@vyzorix/pcbnew/exporters/export_d356.js';
 
 const DIR = new URL('../../data/pcbnew/exporters_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../data/pcbnew/resave/', import.meta.url).pathname;

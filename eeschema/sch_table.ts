@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_table.h` / `eeschema/sch_table.cpp`: `SCH_TABLE`, a grid of
@@ -18,30 +18,30 @@ import {
   TYPE_CAST,
   TYPE_COLOR4D,
   TYPE_INT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import type { EDA_ITEM, INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { INSPECT_RESULT, type RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KIGEOM_BoxHitTestChain } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import type { EDA_ITEM, INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { INSPECT_RESULT, type RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KIGEOM_BoxHitTestChain } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { SCH_ITEM } from './sch_item.js';
 import { SCH_TABLECELL } from './sch_tablecell.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const samePt = (a: VECTOR2I, b: VECTOR2I): boolean => a.x === b.x && a.y === b.y;
 

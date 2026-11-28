@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The TRANSITIONAL `liveModified` hook (until S7): every SCH_COMMIT push reaches
@@ -7,9 +7,9 @@
  * tools that edit it. A commit flagged SKIP_SET_DIRTY does not.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_COMMIT, SKIP_SET_DIRTY } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_COMMIT, SKIP_SET_DIRTY } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

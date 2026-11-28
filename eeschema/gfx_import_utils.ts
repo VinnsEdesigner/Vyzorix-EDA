@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/gfx_import_utils.cpp`: quantize a raster image into per-colour
@@ -23,13 +23,13 @@
 
 import { drawItemLess, type LIB_SYMBOL } from './lib_symbol.js';
 import { SCH_SHAPE } from './sch_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 
 /**
  * `ConvertImageToPolygons` (gfx_import_utils.cpp:31): quantize `img`'s

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint autoplacer's occupancy and cost grid. Counterpart:
@@ -24,14 +24,14 @@
  * behaviour rather than a value this port could reproduce.
  */
 
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EuclideanNormI, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LSET } from '@ziroeda/common/lset.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EuclideanNormI, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LSET } from '@vyzorix/common/lset.js';
 import type { PAD } from '../pad.js';
 import { PAD_SHAPE, PADSTACK } from '../padstack.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';

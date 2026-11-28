@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * LoadGlobalFootprintTables and the footprint store's global libraries (pcbnew/
@@ -9,21 +9,21 @@
  * library's `.pretty` where its row says.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   FOOTPRINT_LIBRARY_STORE,
   isHostedFootprintLibraryRow,
   LoadGlobalFootprintTables,
   SAVE_T,
-} from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@vyzorix/wx/filefn.js';
 
 const FP = LIBRARY_TABLE_TYPE.FOOTPRINT;
 const enc = new TextEncoder();

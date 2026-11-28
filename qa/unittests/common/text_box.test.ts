@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `EDA_TEXT::GetTextBox` (`common/eda_text.cpp`) and the pieces it is built from.
  *
@@ -24,8 +24,8 @@ import {
   stringBoundaryLimits,
   strokeInterline,
   textBox,
-} from '@ziroeda/common/font/text_box.js';
-import { measureText } from '@ziroeda/common/font/stroke_font.js';
+} from '@vyzorix/common/font/text_box.js';
+import { measureText } from '@vyzorix/common/font/stroke_font.js';
 
 const MM = 1e6; // pcbnew IU = 1 nm
 /** KiCad's default footprint text: 1 mm glyph box, 0.15 mm pen. */

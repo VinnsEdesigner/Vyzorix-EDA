@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Editing Options —
@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));

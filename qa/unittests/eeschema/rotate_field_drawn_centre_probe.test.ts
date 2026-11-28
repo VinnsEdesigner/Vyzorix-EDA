@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where a rotated symbol's field text is actually DRAWN, pinned against KiCad's
@@ -43,11 +43,11 @@
  * autoplacer is not in the loop at all: this pins the box, and only the box.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { fieldBoundingBox, fieldShownText } from '@ziroeda/eeschema/fieldbox.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
-import { mmToIU, iuToMM } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { fieldBoundingBox, fieldShownText } from '@vyzorix/eeschema/fieldbox.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
+import { mmToIU, iuToMM } from '@vyzorix/common/eda_units.js';
 
 const DIODE = `(symbol "Device:D" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes))
     (property "Reference" "D" (at 0 2.54 0))

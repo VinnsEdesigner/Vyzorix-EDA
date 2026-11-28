@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/zone.h` / `zone.cpp`: `ZONE`, a list of polygons defining a copper zone.
@@ -12,15 +12,15 @@
  * no counterpart: the filler runs on one thread here.
  */
 
-import { GetKiCadThreadPool } from '@ziroeda/common/thread_pool.js';
-import { PCB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { COURTYARD_CONFLICT } from '@ziroeda/common/eda_item_flags.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import { FLASHING, GAL_LAYER_ID, IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+import { GetKiCadThreadPool } from '@vyzorix/common/thread_pool.js';
+import { PCB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { COURTYARD_CONFLICT } from '@vyzorix/common/eda_item_flags.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import { FLASHING, GAL_LAYER_ID, IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -36,26 +36,26 @@ import {
   TYPE_STRING,
   TYPE_UNSIGNED,
   type VALIDATOR_RESULT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 import {
   PROPERTY_VALIDATORS,
   VALIDATION_ERROR_MSG,
-} from '@ziroeda/common/properties/property_validators.js';
-import { INT_MAX } from '@ziroeda/kimath/src/math/util.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { AccumulateDescription, unescapeString } from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { longest_common_subset } from '@ziroeda/core/kicad_algo.js';
-import type { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_NULL } from '@ziroeda/kimath/src/geometry/shape_null.js';
+} from '@vyzorix/common/properties/property_validators.js';
+import { INT_MAX } from '@vyzorix/kimath/src/math/util.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { AccumulateDescription, unescapeString } from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { longest_common_subset } from '@vyzorix/core/kicad_algo.js';
+import type { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_NULL } from '@vyzorix/kimath/src/geometry/shape_null.js';
 import {
   CornerStrategy,
   type HASH_128,
@@ -63,9 +63,9 @@ import {
   type TRIANGULATION_RESULT,
   SHAPE_POLY_SET,
   VERTEX_INDEX,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { type VECTOR2I, add, equal, sub } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { type VECTOR2I, add, equal, sub } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
 import { BOARD_ITEM, type BOARD_COMMIT_LIKE } from './board_item.js';
 import type { BOARD_ITEM_CONTAINER } from './board_item_container.js';
@@ -90,9 +90,9 @@ import {
   ZONE_CONNECTION,
   ZONE_THICKNESS_MIN_VALUE_MM,
 } from './zones.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export {
   ISLAND_REMOVAL_MODE,

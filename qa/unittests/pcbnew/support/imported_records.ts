@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GRAPHICS_IMPORTER_PCBNEW builds live PCB_SHAPEs and PCB_TEXTs. The import
@@ -8,16 +8,16 @@
  * back through its own accessors into that record, so those literals keep
  * pinning what the importer builds. Nothing here computes an expectation.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { joinJustify } from '@ziroeda/pcbnew/dialogs/dialog_textbox_properties.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { joinJustify } from '@vyzorix/pcbnew/dialogs/dialog_textbox_properties.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
 
 export interface SHAPE_RECORD {
   kind: 'line' | 'circle' | 'arc' | 'poly' | 'curve' | 'rect';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One straight piece of track.
@@ -17,10 +17,10 @@
  */
 import { PnsKind, PnsLinkedItem, type PnsItem } from './pns_item.js';
 import type { PnsLine } from './pns_line.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { Chain, Seg } from './pns_line.js';
 import type { NetHandle } from './pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `SHAPE_SEGMENT`: a segment plus the width it is stroked with. */
 export interface ShapeSegment {

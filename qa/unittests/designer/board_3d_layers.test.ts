@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `BOARD_ADAPTER::createLayers` (create_layer_items.cpp) as polygons — the
  * 3D viewer's per-layer geometry on a real board.
@@ -7,11 +7,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { type PCB_VIA, VIATYPE } from '@ziroeda/pcbnew/pcb_track.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { type PCB_VIA, VIATYPE } from '@vyzorix/pcbnew/pcb_track.js';
 import {
   B_Cu,
   B_Mask,
@@ -24,8 +24,8 @@ import {
   F_Paste,
   F_SilkS,
   In_Cu,
-} from '@ziroeda/common/layer_ids.js';
-import type { Polygon } from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
+} from '@vyzorix/common/layer_ids.js';
+import type { Polygon } from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
 import {
   DEFAULT_HOLE_PLATING_THICKNESS,
   LAYER_RENUMBER_VERSION,
@@ -36,7 +36,7 @@ import {
   TriangulatePolygon,
   parseLayerSetHex,
   plotLayerSelection,
-} from '@ziroeda/3d-viewer/board_3d_layers.js';
+} from '@vyzorix/3d-viewer/board_3d_layers.js';
 
 const DATA = resolve(__dirname, '../../data/zone_fill');
 const load = (stem: string) =>

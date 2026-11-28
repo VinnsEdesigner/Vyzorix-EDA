@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The visible frame, stamped on the page for the frames' global key handlers: the editors stay
  * mounted behind `display: none`, and a keystroke meant for one must not drive another. Each

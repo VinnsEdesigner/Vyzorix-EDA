@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * File > Import Non-KiCad Project: `KICAD_MANAGER_FRAME::ImportNonKiCadProject`
@@ -17,7 +17,7 @@
  *    `m_TargetProj`, and suffixed `_1`, `_2`... when the name is taken, as
  *    `FindEmptyTargetDir` does for a folder that is not empty.
  */
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import type { PickedHomeFile } from './files.js';
 import { EMPTY_PCB, projectJson } from './new_project.js';
 import {
@@ -28,8 +28,8 @@ import {
   easyEdaProFileWildcard,
   gedaProjectFilesWildcard,
   padsProjectFilesWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The rows of File > Import Non-KiCad Project, in kicad/menubar.cpp's order. */
 export type ImportFormat =

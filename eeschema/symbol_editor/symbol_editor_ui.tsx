@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window half of the dialogs symbol_editor.ts defines (symbol_editor.cpp): today
  * SAVE_SYMBOL_AS_DIALOG.
  */
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { type JSX, useState } from 'react';
 import { LibraryRowValue } from '../sch_base_frame_ui.js';
 import { SAVE_AS_IDS, type SAVE_SYMBOL_AS_DIALOG } from './symbol_editor.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * SAVE_SYMBOL_AS_DIALOG's window: the libraries, "Save in library:", a Name row at the head of the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/tools/pl_actions.h` + `pl_actions.cpp`: `PL_ACTIONS`, the
@@ -10,17 +10,17 @@
  * The header also declares `pickerTool` and `refreshPreview`, which the .cpp
  * never defines; nor do we.
  */
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { DS_ITEM_TYPE } from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { DS_ITEM_TYPE } from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   TOOL_ACTION,
   TOOL_ACTION_ARGS,
   TOOL_ACTION_FLAGS,
   TOOL_ACTION_SCOPE,
   TOOLBAR_STATE,
-} from '@ziroeda/common/tool/tool_action.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/tool/tool_action.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `'M'` in a hotkey: the character's code, as C++ `int` promotion gives it. */
 const ch = (c: string): number => c.charCodeAt(0);

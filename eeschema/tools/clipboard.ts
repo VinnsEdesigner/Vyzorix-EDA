@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Copy / paste / duplicate, ported from KiCad's SCH_EDITOR_CONTROL
@@ -19,12 +19,12 @@
  *  - Duplicate(): doCopy(true) into a local buffer + Paste from it.
  */
 
-import { parse, serialize } from '@ziroeda/sexpr/index.js';
-import { head, isList, str, type SList } from '@ziroeda/sexpr/types.js';
+import { parse, serialize } from '@vyzorix/sexpr/index.js';
+import { head, isList, str, type SList } from '@vyzorix/sexpr/types.js';
 import { readSchematic } from '../sch_io/sexpr/read-schematic.js';
 import type { Schematic, SchSymbol, SchField, LibSymbol, Vec2 } from '../types.js';
 import { writeSchematic } from '../sch_io/sexpr/write-schematic.js';
-import { childNamed } from '@ziroeda/sexpr/query.js';
+import { childNamed } from '@vyzorix/sexpr/query.js';
 import {
   moveBusEntry,
   moveDirectiveLabel,
@@ -42,7 +42,7 @@ import {
   symbolNodeWithFreshUuids,
   symbolNodeWithoutInstances,
 } from './build.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
 import type { EditCommand } from './command.js';
 import type { ItemsBatch } from './mutate.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
@@ -368,7 +368,7 @@ export function parsePastedText(
   try {
     const wrapped = trimmed.startsWith('(kicad_sch')
       ? trimmed
-      : `(kicad_sch (version 20250114) (generator "ziroeda")\n${trimmed}\n)`;
+      : `(kicad_sch (version 20250114) (generator "vyzorix")\n${trimmed}\n)`;
     doc = readSchematic(parse(wrapped));
   } catch {
     return asTextItem();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Per-item netclass render overrides. Counterparts: `SCH_LINE::GetLineColor` /
@@ -15,7 +15,7 @@
 import { computeNetlist, type Netlist } from './connectivity/nets.js';
 import { refId } from './tools/hittest.js';
 import { type LibSymbol, type Schematic } from './types.js';
-import { LINE_STYLE, LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
+import { LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
 import {
   IU_PER_MILS,
   LINE_STYLES,

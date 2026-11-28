@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_PREVIEW_WIDGET` (eeschema/widgets/symbol_preview_widget.{h,cpp}): a live LIB_SYMBOL drawn
@@ -9,24 +9,24 @@
  * SYMBOL_PREVIEW_WIDGET is the class over the panel; `SymbolPreviewWidget` is the wxPanel the
  * window lays out, which owns the canvas and hands the class back once WebGL is up.
  */
-import { DEFAULT_THEME } from '@ziroeda/common/settings/settings_manager.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import type { DRAW_PANEL_GAL_WINDOW } from '@ziroeda/common/draw_panel_gal.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { drawPanelWindow, loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import { GAL_DISPLAY_OPTIONS_IMPL } from '@ziroeda/common/gal_display_options_common.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { toCssString } from '@ziroeda/common/gal/color4d.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import { wxEVT_SIZE } from '@ziroeda/wx/wx_event.js';
+import { DEFAULT_THEME } from '@vyzorix/common/settings/settings_manager.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import type { DRAW_PANEL_GAL_WINDOW } from '@vyzorix/common/draw_panel_gal.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { drawPanelWindow, loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import { GAL_DISPLAY_OPTIONS_IMPL } from '@vyzorix/common/gal_display_options_common.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { toCssString } from '@vyzorix/common/gal/color4d.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import { wxEVT_SIZE } from '@vyzorix/wx/wx_event.js';
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { currentEeschemaSettings, eeschemaKifaceSettings } from '../eeschema_settings.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import { AUTOPLACE_ALGO } from '../sch_item.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { SCH_PREVIEW_PANEL } from '../sch_preview_panel.js';
 import type { SCH_RENDER_SETTINGS } from '../sch_render_settings.js';
 

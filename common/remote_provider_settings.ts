@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/remote_provider_settings.cpp` / `include/remote_provider_settings.h`:
@@ -8,7 +8,7 @@
  * `remote_symbols.*` in `eeschema.json`; the JSON shape is
  * {@link REMOTE_PROVIDER_SETTINGS_JSON}.
  */
-import { hash256_hex_string } from '@ziroeda/picosha2';
+import { hash256_hex_string } from '@vyzorix/picosha2';
 
 /** `REMOTE_PROVIDER_ENTRY`. */
 export interface REMOTE_PROVIDER_ENTRY {

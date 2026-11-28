@@ -1,6 +1,6 @@
-import { ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
+import { ENV_VAR_MAP } from '@vyzorix/common/settings/environment.js';
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PCB_PAINTER` and `PCB_RENDER_SETTINGS` against a recording GAL:
@@ -12,16 +12,16 @@ import { ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
  * a net name takes.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { brightened, brightness, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { brightened, brightness, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import {
   B_Cu,
   F_Cu,
@@ -39,31 +39,31 @@ import {
   VIA_COPPER_LAYER_FOR,
   ZONE_LAYER_FOR,
   CLEARANCE_LAYER_FOR,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   HIGH_CONTRAST_MODE,
   NET_COLOR_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB, PAD_SHAPE } from '@ziroeda/pcbnew/padstack.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB, PAD_SHAPE } from '@vyzorix/pcbnew/padstack.js';
 import {
   PCB_DISPLAY_OPTIONS,
   PCB_PAINTER,
   PCB_RENDER_SETTINGS,
-} from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { PCB_REFERENCE_IMAGE } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { SELECTED, BRIGHTENED } from '@ziroeda/common/eda_item_flags.js';
-import { COMMON_DEFAULTS } from '@ziroeda/common/settings/common_settings.js';
+} from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { PCB_REFERENCE_IMAGE } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { SELECTED, BRIGHTENED } from '@vyzorix/common/eda_item_flags.js';
+import { COMMON_DEFAULTS } from '@vyzorix/common/settings/common_settings.js';
 
 /** A GAL that records the drawing calls the painter makes. */
 class RECORDING_GAL extends GAL {

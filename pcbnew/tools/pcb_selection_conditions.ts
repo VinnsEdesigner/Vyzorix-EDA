@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_SELECTION_CONDITIONS`, the predicates a frame hands to
@@ -10,9 +10,9 @@
  * toolbar reads on every selection change — plus `BOARD::IsEmpty()`, which is
  * what `EDIT_TOOL::Init`'s `noItemsCondition` asks.
  */
-import { LSET } from '@ziroeda/common/lset.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import type { SELECTION_CONDITION } from '@ziroeda/common/tool/selection_conditions.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { SELECTION_CONDITION } from '@vyzorix/common/tool/selection_conditions.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { UNCONNECTED_NET as NETINFO_LIST_UNCONNECTED } from '../netinfo_list.js';

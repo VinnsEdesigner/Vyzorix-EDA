@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * TRACKS_CLEANER (pcbnew/tracks_cleaner.cpp) on the live BOARD: every pass
@@ -10,14 +10,14 @@
  * finds, and a merge refused because of a pad on the shared point.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { CLEANUP_ITEM, CLEANUP_RC_CODE, cleanupErrorText } from '@ziroeda/pcbnew/cleanup_item.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { TRACKS_CLEANER } from '@ziroeda/pcbnew/tracks_cleaner.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { CLEANUP_ITEM, CLEANUP_RC_CODE, cleanupErrorText } from '@vyzorix/pcbnew/cleanup_item.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { TRACKS_CLEANER } from '@vyzorix/pcbnew/tracks_cleaner.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 
 let uid = 0;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // KiIconScale's input on this machine: a frame's ConvertDialogToPixels(
 // wxSize( 0, 8 ) ).y, beside the character height it comes from.

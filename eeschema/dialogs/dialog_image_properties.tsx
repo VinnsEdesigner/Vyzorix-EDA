@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Image properties. Counterparts:
@@ -13,18 +13,18 @@
  * effectively impossible to find on the canvas, and one over 6000 pixels is
  * accepted only after a confirmation, since that is 20 inches of paper.
  */
-import { CheckValues, PANEL_IMAGE_EDITOR } from '@ziroeda/common/dialogs/panel_image_editor.js';
-import { MessageDialogError, MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
+import { CheckValues, PANEL_IMAGE_EDITOR } from '@vyzorix/common/dialogs/panel_image_editor.js';
+import { MessageDialogError, MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
 import { useState, type JSX } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_BITMAP } from '../sch_bitmap.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { DIALOG_IMAGE_PROPERTIES_BASE } from './dialog_image_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface ImagePropsResult {
   /** `m_ModPositionX` / `m_ModPositionY`'s text, read back through their UNIT_BINDERs. */

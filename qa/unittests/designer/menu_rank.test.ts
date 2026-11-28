@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CONDITIONAL_MENU`'s two assembly rules, which decide what a KiCad context
@@ -12,8 +12,8 @@
  * built by pushing items in source order rather than by rank.
  */
 import { describe, it, expect } from 'vitest';
-import { assembleMenu, type RankedItem } from '@ziroeda/common/tool/action_menu_rank.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { assembleMenu, type RankedItem } from '@vyzorix/common/tool/action_menu_rank.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 /** The separators the schematic canvas menu declares. */
 const SEPS = [100, 101, 200, 300, 400, 401, 1000];

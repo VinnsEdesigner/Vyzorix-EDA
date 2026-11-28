@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_MARKER over BOARD_ITEM + MARKER_BASE, with DRC_ITEM/RC_ITEM
@@ -9,17 +9,17 @@
  * BOARD, not derived from our port.
  */
 import { describe, expect, it } from 'vitest';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DRC_ITEM, PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
+} from '@vyzorix/common/reporter.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DRC_ITEM, PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
 
 const A = '11111111-2222-3333-4444-555555555555';
 const B = '66666666-7777-8888-9999-aaaaaaaaaaaa';

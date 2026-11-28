@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * POSITION_RELATIVE_TOOL (pcbnew/tools/position_relative_tool.cpp) driven
@@ -8,15 +8,15 @@
  * read off the C++ line it cites.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { LAYER_ANCHOR, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RULER_ITEM } from '@ziroeda/common/preview_items/ruler_item.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { LAYER_ANCHOR, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RULER_ITEM } from '@vyzorix/common/preview_items/ruler_item.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   AS_GLOBAL,
   BUT_LEFT,
@@ -26,33 +26,33 @@ import {
   TA_MOUSE_UP,
   TC_MOUSE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
+} from '@vyzorix/common/tool/tool_event.js';
 import type {
   TOOL_MANAGER,
   TOOL_MANAGER_VIEW_CONTROLS,
-} from '@ziroeda/common/tool/tool_manager.js';
-import { VC_SETTINGS } from '@ziroeda/common/view/view_controls.js';
-import { LeaderMode } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { DIALOG_OFFSET_ITEM } from '@ziroeda/pcbnew/dialogs/dialog_offset_item.js';
-import type { DIALOG_POSITION_RELATIVE } from '@ziroeda/pcbnew/dialogs/dialog_position_relative.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { FOOTPRINT_EDITOR_SETTINGS_LIKE } from '@ziroeda/pcbnew/pcb_base_frame.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_SELECTION_TOOL } from '@ziroeda/pcbnew/tools/pcb_selection_tool.js';
+} from '@vyzorix/common/tool/tool_manager.js';
+import { VC_SETTINGS } from '@vyzorix/common/view/view_controls.js';
+import { LeaderMode } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { DIALOG_OFFSET_ITEM } from '@vyzorix/pcbnew/dialogs/dialog_offset_item.js';
+import type { DIALOG_POSITION_RELATIVE } from '@vyzorix/pcbnew/dialogs/dialog_position_relative.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { FOOTPRINT_EDITOR_SETTINGS_LIKE } from '@vyzorix/pcbnew/pcb_base_frame.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_SELECTION_TOOL } from '@vyzorix/pcbnew/tools/pcb_selection_tool.js';
 import {
   POSITION_RELATIVE_TOOL,
   type POSITION_RELATIVE_TOOL_FRAME,
-} from '@ziroeda/pcbnew/tools/position_relative_tool.js';
+} from '@vyzorix/pcbnew/tools/position_relative_tool.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = 1_000_000;

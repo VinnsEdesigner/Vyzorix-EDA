@@ -1,23 +1,23 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_EDIT_FRAME`'s `LAYER_PAIR_SETTINGS` plumbing (`pcb_edit_frame.cpp:470-
  * 489`) and `SELECT_COPPER_LAYERS_PAIR_DIALOG` (`sel_layer.cpp:646-789`).
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SetPgm } from '@ziroeda/common/pgm_base.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LAYER_PAIR, LAYER_PAIR_INFO } from '@ziroeda/common/project/board_project_settings.js';
-import { PCB_THEMES } from '@ziroeda/pcbnew/pcbTheme.js';
-import { SelectCopperLayerPairDialog } from '@ziroeda/pcbnew/sel_layer.js';
+import { SetPgm } from '@vyzorix/common/pgm_base.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LAYER_PAIR, LAYER_PAIR_INFO } from '@vyzorix/common/project/board_project_settings.js';
+import { PCB_THEMES } from '@vyzorix/pcbnew/pcbTheme.js';
+import { SelectCopperLayerPairDialog } from '@vyzorix/pcbnew/sel_layer.js';
 
 const theme = PCB_THEMES[0]!;
 

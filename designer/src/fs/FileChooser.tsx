@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The file chooser — our clone of the window every `wxFileDialog` puts up.
@@ -28,23 +28,23 @@
  * The full capture is in `~/chooser-image-measurements.md`.
  */
 
-import { Button, Combo, TextCtrl } from '@ziroeda/wx/controls.js';
+import { Button, Combo, TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TreeIcon } from '../home/project_tree_pane.js';
 import { treeIconFor } from '../home/project_tree.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
 import '../ui/file_chooser.css';
 import { fileExtension, fileTypeLabel } from './file_types.js';
 import type { ChooserFilter, ChooserPlace } from './chooser_types.js';
 import type { Entry, FileSystem } from './filesystem.js';
 import { formatModified, formatSize } from './format.js';
 import { ROOT, ancestors, basename, isValidName, join } from './path.js';
-import { MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
+import { MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
 import { extendSelection, selectionToAccept } from './chooser_selection.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // ChooserFilter and ChooserPlace live in chooser_types.ts so the data modules
 // that name them stay reachable from qa's tsconfig, which compiles .ts only.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `${#}` and `${##}` in the Drawing Sheet Editor, driven through the real
@@ -27,7 +27,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { layoutDrawingSheet, type WksSheet } from '@ziroeda/common';
+import { layoutDrawingSheet, type WksSheet } from '@vyzorix/common';
 
 const A4 = { widthMM: 297, heightMM: 210 };
 

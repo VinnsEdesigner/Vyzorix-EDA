@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SCH_FIND_BASE` (eeschema/dialogs/dialog_sch_find_base.cpp): the sizer tree, Add() for
@@ -7,8 +7,8 @@
  * designators and the two Replace buttons; DIALOG_SCH_FIND shows what its mode and frame want.
  */
 import type { JSX, KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { TextCombo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { TextCombo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   type CHECK,
@@ -17,7 +17,7 @@ import {
   RadioButton,
   StaticLine,
   StaticText,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_RIGHT,
@@ -29,9 +29,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, GridBagSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, GridBagSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A shown/hidden check member. */
 export interface SHOWN_CHECK extends CHECK {

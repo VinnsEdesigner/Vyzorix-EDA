@@ -1,26 +1,26 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_LIB_EDIT_PIN_TABLE (dialog_lib_edit_pin_table.cpp) on a live symbol editor symbol: the
  * filters' setup, adding / deleting / grouping rows, the summary, import and export through the
  * frame's file dialog and the clipboard, OK replacing the symbol's pins, and Cancel's
  * unsaved-changes question.
  */
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
 import {
   COL_ORDER,
   DIALOG_LIB_EDIT_PIN_TABLE,
   DialogLibEditPinTable,
   ID_CROSSPROBE,
-} from '@ziroeda/eeschema/dialogs/dialog_lib_edit_pin_table.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { currentSymbolEditorSettings } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { wxReadFileSync, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/dialogs/dialog_lib_edit_pin_table.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { currentSymbolEditorSettings } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { wxReadFileSync, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SYMBOL_CHOOSER::SetPreselect`, both halves of it.
@@ -30,10 +30,10 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import type { PanelSymbolChooserHandle } from '@ziroeda/eeschema/widgets/panel_symbol_chooser.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import type { PanelSymbolChooserHandle } from '@vyzorix/eeschema/widgets/panel_symbol_chooser.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 
 afterEach(cleanup);
 
@@ -133,17 +133,17 @@ describe('PANEL_SYMBOL_CHOOSER forwards its preselect to the tree', () => {
   ): Promise<Record<string, unknown>> {
     const captured: Record<string, unknown>[] = [];
     vi.resetModules();
-    vi.doMock('@ziroeda/common/widgets/lib_tree.js', () => ({
+    vi.doMock('@vyzorix/common/widgets/lib_tree.js', () => ({
       LibTree: (props: Record<string, unknown>) => {
         captured.push(props);
         return <div data-testid="libtree-stub" />;
       },
     }));
     const { PanelSymbolChooser } = await import(
-      '@ziroeda/eeschema/widgets/panel_symbol_chooser.js'
+      '@vyzorix/eeschema/widgets/panel_symbol_chooser.js'
     );
     const { SYMBOL_CHOOSER_APP } = await import(
-      '@ziroeda/designer/src/editors/schematic/symbol_chooser_app.js'
+      '@vyzorix/designer/src/editors/schematic/symbol_chooser_app.js'
     );
     render(
       <PanelSymbolChooser
@@ -155,7 +155,7 @@ describe('PANEL_SYMBOL_CHOOSER forwards its preselect to the tree', () => {
         onAccept={() => {}}
       />,
     );
-    vi.doUnmock('@ziroeda/common/widgets/lib_tree.js');
+    vi.doUnmock('@vyzorix/common/widgets/lib_tree.js');
     expect(captured.length).toBeGreaterThan(0);
     return captured[captured.length - 1]!;
   }
@@ -163,17 +163,17 @@ describe('PANEL_SYMBOL_CHOOSER forwards its preselect to the tree', () => {
   it("hands the tree's query control up as GetFocusTarget (DIALOG_SYMBOL_CHOOSER's initial focus)", async () => {
     const input = document.createElement('input');
     vi.resetModules();
-    vi.doMock('@ziroeda/common/widgets/lib_tree.js', () => ({
+    vi.doMock('@vyzorix/common/widgets/lib_tree.js', () => ({
       LibTree: (props: { focusTargetRef?: { current: HTMLInputElement | null } }) => {
         if (props.focusTargetRef) props.focusTargetRef.current = input;
         return <div data-testid="libtree-stub" />;
       },
     }));
     const { PanelSymbolChooser } = await import(
-      '@ziroeda/eeschema/widgets/panel_symbol_chooser.js'
+      '@vyzorix/eeschema/widgets/panel_symbol_chooser.js'
     );
     const { SYMBOL_CHOOSER_APP } = await import(
-      '@ziroeda/designer/src/editors/schematic/symbol_chooser_app.js'
+      '@vyzorix/designer/src/editors/schematic/symbol_chooser_app.js'
     );
     const handle = { current: null as PanelSymbolChooserHandle | null };
     render(
@@ -186,7 +186,7 @@ describe('PANEL_SYMBOL_CHOOSER forwards its preselect to the tree', () => {
         onAccept={() => {}}
       />,
     );
-    vi.doUnmock('@ziroeda/common/widgets/lib_tree.js');
+    vi.doUnmock('@vyzorix/common/widgets/lib_tree.js');
     expect(handle.current?.GetFocusTarget()).toBe(input);
   }, 20000);
 

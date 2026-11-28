@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Manage Footprint Libraries. Counterpart: `pcbnew/dialogs/panel_fp_lib_table.cpp`
@@ -19,25 +19,25 @@
  * is the hosted library set and read-only; "Add Existing" lists the `.pretty`
  * folders already in the project instead of opening a directory picker.
  */
-import { footprintLibraryDescription } from '@ziroeda/common/lib_table_descriptions.js';
-import type { HOSTED_LIBRARY } from '@ziroeda/common/libraries/library_manager.js';
+import { footprintLibraryDescription } from '@vyzorix/common/lib_table_descriptions.js';
+import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
 import { type JSX, useRef } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { ChooseLocalFolder } from '@ziroeda/wx/dirdlg.js';
-import { wxDirEnumerate, wxDirExists, wxFileExists, wxMkdir } from '@ziroeda/wx/filefn.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { ChooseLocalFolder } from '@vyzorix/wx/dirdlg.js';
+import { wxDirEnumerate, wxDirExists, wxFileExists, wxMkdir } from '@vyzorix/wx/filefn.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
   type LIBRARY_TABLE_ROW,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 import {
   findProjectFile,
   projectRelativePath,
   projectRoot,
-} from '@ziroeda/common/project_paths.js';
+} from '@vyzorix/common/project_paths.js';
 import {
   AddFootprintLibraryToProject,
   fpLibRowsOf,
@@ -46,17 +46,17 @@ import {
   projectPrettyDirs,
   rowPrettyDir,
   type FpLibRow,
-} from '@ziroeda/common/fp_lib_table.js';
+} from '@vyzorix/common/fp_lib_table.js';
 import {
   hostedLibraryTable,
   LIB_LOADED,
   LibTablePanel,
   libNotFound,
-} from '@ziroeda/common/dialogs/lib_table_panel.js';
+} from '@vyzorix/common/dialogs/lib_table_panel.js';
 
 import { PANEL_FP_LIB_TABLE_BASE } from './panel_fp_lib_table_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 interface Props {
   /**
    * The open project's files (footprints, the table, the `.kicad_pro`); null with no project open, which shows the

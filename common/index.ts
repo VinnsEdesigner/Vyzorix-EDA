@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-/** @ziroeda/common, shared EDA foundations mirroring KiCad's common/. */
+/** @vyzorix/common, shared EDA foundations mirroring KiCad's common/. */
 export * from './eda_units.js';
 export * from './page_info.js';
 export * from './generator.js';
@@ -12,7 +12,7 @@ export * from './common.js';
 export * from './string_utils.js';
 export * from './pin_numbers.js';
 export * from './pin_type.js';
-export * from '@ziroeda/kimath/src/transform.js';
+export * from '@vyzorix/kimath/src/transform.js';
 export * from './eda_shape.js';
 export * from './eda_text.js';
 export * from './font/stroke_font.js';
@@ -113,6 +113,6 @@ export * from './array_axis.js';
 export * from './array_options.js';
 export * from './table.js';
 export * from './reference_image.js';
-export { pngPixelSize, pngPPI, DEFAULT_PPI } from '@ziroeda/wx/png_meta.js';
+export { pngPixelSize, pngPPI, DEFAULT_PPI } from '@vyzorix/wx/png_meta.js';
 
 // `ExpandTextVars` (common/common.cpp) — both editors resolve ${VAR} with it.

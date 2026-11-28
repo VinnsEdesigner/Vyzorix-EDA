@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDIT_TOOL (tools/sch_edit_tool.cpp) on the live model, driven through the frame's
@@ -7,32 +7,32 @@
  * text-type conversion, justification and the properties dialogs.
  */
 import { resolve } from 'node:path';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { type SCH_GLOBALLABEL, SCH_LABEL, SPIN_STYLE } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { AUTOPLACE_ALGO } from '@ziroeda/eeschema/sch_item.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SYMBOL_ORIENTATION_T } from '@ziroeda/eeschema/symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { type SCH_GLOBALLABEL, SCH_LABEL, SPIN_STYLE } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { AUTOPLACE_ALGO } from '@vyzorix/eeschema/sch_item.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SYMBOL_ORIENTATION_T } from '@vyzorix/eeschema/symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import {
   DIALOG_CHANGE_SYMBOLS_MODE,
   SCH_EDIT_TOOL,
   SYMBOL_PROPS_RETVALUE,
-} from '@ziroeda/eeschema/tools/sch_edit_tool.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
+} from '@vyzorix/eeschema/tools/sch_edit_tool.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   openProject,

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_via.cpp` / `.h`: a `via` and its `viaStyleDef`.
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { BOARD } from '../../board.js';
 import type { PCAD_CALLBACKS } from './pcad_callbacks.js';
 import { PCAD_PAD } from './pcad_pad.js';
@@ -21,8 +21,8 @@ import {
   TrimLeft,
   TrimRight,
 } from './pcad2kicad_common.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class PCAD_VIA extends PCAD_PAD {
   constructor(aCallbacks: PCAD_CALLBACKS, aBoard: BOARD) {

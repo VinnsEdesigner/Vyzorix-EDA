@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/pl_editor_undo_redo.cpp`: the `PL_EDITOR_FRAME` members
@@ -8,11 +8,11 @@
  * the data model, so undo is "swap the model back".
  */
 
-import { DS_PROXY_UNDO_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_undo_item.js';
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { DS_PROXY_UNDO_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_undo_item.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { PL_EDITOR_FRAME } from './pl_editor_frame.js';
 import { PL_SELECTION_TOOL } from './tools/pl_selection_tool.js';
 import { PlDataModel } from './pl_data_model.js';

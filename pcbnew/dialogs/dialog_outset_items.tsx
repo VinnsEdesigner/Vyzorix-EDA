@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_OUTSET_ITEMS` (`pcbnew/dialogs/dialog_outset_items.cpp`): CONVERT_TOOL::OutsetItems'
@@ -13,17 +13,17 @@
  * `DialogOutsetItems` below is the window, DIALOG_OUTSET_ITEMS_BASE over the class.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { pcbIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { type PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { pcbIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { type PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { PCB_LAYER_BOX_SELECTOR } from '../pcb_layer_box_selector.js';
 import type { OUTSET_PARAMETERS } from '../tools/item_modification_routine.js';
 import { DIALOG_OUTSET_ITEMS_BASE, type UNIT_COMBO } from './dialog_outset_items_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Some handy preset values for common outset distances. */
 const s_outsetPresetValue: readonly number[] = [

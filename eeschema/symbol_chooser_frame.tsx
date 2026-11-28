@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_CHOOSER_FRAME` (eeschema/symbol_chooser_frame.cpp), the chooser
@@ -41,7 +41,7 @@
  *   - `ShowModal` seeds the selection from the caller's current text (:131),
  *     so browsing a filled-in field starts on that symbol.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useCallback, useRef, useState } from 'react';
 import {
   PanelSymbolChooser,
@@ -49,8 +49,8 @@ import {
   type PanelSymbolChooserHandle,
 } from './widgets/panel_symbol_chooser.js';
 import { type PickedSymbol } from './picksymbol.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface SymbolChooserFrameProps {
   /** What the panel reaches in the app (`PANEL_SYMBOL_CHOOSER_APP`). */

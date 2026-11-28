@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The type combo in GerbView's five open dialogs.
@@ -22,12 +22,12 @@ import {
   GERBVIEW_GERBER_FILTERS,
   GERBVIEW_JOB_FILTERS,
   GERBVIEW_ZIP_FILTERS,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
 import {
   acceptAttribute,
   pickerTypes,
   wantsAllFiles,
-} from '@ziroeda/designer/src/fs/open_file_dialog.js';
+} from '@vyzorix/designer/src/fs/open_file_dialog.js';
 
 const labels = (fs: readonly { label: string }[]): string[] => fs.map((f) => f.label);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `printfG` against C's `printf("%g")`.
@@ -14,7 +14,7 @@
  * on nothing else, which is exactly the range an engineer types into a
  * calculator.
  */
-import { printfF, printfG } from '@ziroeda/pcb_calculator';
+import { printfF, printfG } from '@vyzorix/pcb_calculator';
 import { describe, expect, it } from 'vitest';
 
 describe('printfG is C printf %g', () => {

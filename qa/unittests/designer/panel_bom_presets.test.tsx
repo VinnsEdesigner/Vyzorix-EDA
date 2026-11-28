@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /** PANEL_BOM_PRESETS on two read-only WX_GRIDs (panel_bom_presets.cpp). */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { type BomPresets, PanelBomPresets } from '@ziroeda/eeschema/dialogs/panel_bom_presets.js';
+import { type BomPresets, PanelBomPresets } from '@vyzorix/eeschema/dialogs/panel_bom_presets.js';
 
 afterEach(cleanup);
 

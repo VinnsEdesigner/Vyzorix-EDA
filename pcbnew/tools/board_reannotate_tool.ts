@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_REANNOTATE_TOOL` (pcbnew/tools/board_reannotate_tool.cpp), the part
@@ -9,12 +9,12 @@
  * `dialogs/dialog_board_reannotate.ts`, whose view-model
  * `reannotateDuplicates` this supersedes once the paste path is live.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { GetRefDesNumber, GetRefDesPrefix } from '@ziroeda/common/refdes_utils.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { GetRefDesNumber, GetRefDesPrefix } from '@vyzorix/common/refdes_utils.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { FOOTPRINT } from '../footprint.js';

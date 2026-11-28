@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_screen.h` / `sch_screen.cpp`: `SCH_SCREEN`, one schematic file's items,
@@ -12,44 +12,44 @@
  * RC_ITEM) and connection-graph recalculation.
  */
 
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import type { SCH_COMMIT } from './sch_commit.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
   type Reporter,
-} from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/reporter.js';
 import { SymbolLibAdapter } from './project_sch.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   CANDIDATE,
   IS_DELETED,
   IS_MOVING,
   STRUCT_DELETED,
-} from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import { SCH_SHAPE } from './sch_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { type KIID_PATH, newKiid, type KIID } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { IsPointOnSegment } from '@ziroeda/kimath/src/trigo.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { type KIID_PATH, newKiid, type KIID } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { IsPointOnSegment } from '@vyzorix/kimath/src/trigo.js';
 import { AnalyzePoint } from './junction_helpers.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import { DANGLING_END_ITEM_HELPER, type DANGLING_END_ITEM, type SCH_ITEM } from './sch_item.js';
 import type { SCH_MARKER } from './sch_marker.js';
-import type { MARKER_T } from '@ziroeda/common/marker_base.js';
+import type { MARKER_T } from '@vyzorix/common/marker_base.js';
 
 /** `ERCE_UNSPECIFIED` (erc_settings.h), the value: erc_settings.ts imports this file. */
 const ERCE_UNSPECIFIED = 0;
@@ -70,14 +70,14 @@ import type {
 } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCHEMATIC } from './schematic.js';
-import type { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+import type { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import type { SCH_PLOT_OPTS } from './sch_plotter.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
 import { DEFAULT_LINE_WIDTH_MILS } from './default_values.js';
 import { SCH_FIELD } from './sch_field.js';
 import type { SCH_RENDER_SETTINGS } from './sch_render_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export { EE_RTREE, type EE_RTREE_LIKE } from './sch_rtree.js';
 

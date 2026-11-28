@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_OUTSET_ITEMS_BASE` (pcbnew/dialogs/dialog_outset_items_base.cpp): the sizer tree, Add()
@@ -7,9 +7,9 @@
  * (dialog_outset_items.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Combo, type ComboOption, TextCombo } from '@ziroeda/wx/combobox.js';
-import { Button, type CHECK, CheckBox, StaticLine, StaticText } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Combo, type ComboOption, TextCombo } from '@vyzorix/wx/combobox.js';
+import { Button, type CHECK, CheckBox, StaticLine, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_RIGHT,
@@ -21,15 +21,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   GridBagSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER over a wxComboBox: its text, its SetOptionsList strings, units and Enable(). */
 export interface UNIT_COMBO {

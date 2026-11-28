@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `math/matrix3x3.h`: `MATRIX3x3<T>`, the 3x3 matrix the GAL keeps its
@@ -7,7 +7,7 @@
  * (`MATRIX3x3D`) is used.
  */
 
-import { cos, sin } from '@ziroeda/libc/libm.js';
+import { cos, sin } from '@vyzorix/libc/libm.js';
 import type { Vec2 } from './vector2.js';
 
 export interface VECTOR3D {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Archive / Unarchive: allow-list filtering, project-folder re-nesting, and
@@ -12,8 +12,8 @@ import {
   zipArchive,
   expandArchive,
   relPath,
-} from '@ziroeda/designer/src/home/project_archiver.js';
-import type { PickedHomeFile } from '@ziroeda/designer/src/home/files.js';
+} from '@vyzorix/designer/src/home/project_archiver.js';
+import type { PickedHomeFile } from '@vyzorix/designer/src/home/files.js';
 
 const enc = new TextEncoder();
 const f = (name: string, text = 'x'): PickedHomeFile => ({ name, text, bytes: enc.encode(text) });

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * wxCheckListBox's best height (wxListBox::DoGetBestSize, src/gtk/listbox.cpp): at most ten rows,
  * so a long list does not make its dialog taller than the screen. The Plot dialog's 22 layers made
@@ -9,7 +9,7 @@
  * 290 is measured, not derived: qa/probes/plot_layer_list_probe.cpp builds DIALOG_PLOT's two
  * lists with the 22 layers and asks wxGTK, which answers 290 for both.
  */
-import { CheckListBox, CheckListBoxBestHeight } from '@ziroeda/wx/checklst.js';
+import { CheckListBox, CheckListBoxBestHeight } from '@vyzorix/wx/checklst.js';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 

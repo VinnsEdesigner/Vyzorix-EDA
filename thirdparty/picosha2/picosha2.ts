@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `picosha2::hash256_hex_string`: SHA-256 (FIPS 180-4) of a byte buffer as a
  * lower-case hex string. KiCad keeps picosha2 in `thirdparty/` for the one

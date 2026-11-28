@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_shape_poly_set.cpp` (ShapePolySet),
@@ -11,11 +11,11 @@
  * `SHAPE_POLY_SET` class.
  */
 import { describe, expect, it } from 'vitest';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   BuildHSeg,
   BuildHollowSquare,

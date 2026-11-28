@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Does the file we write actually parse as a `.kicad_sch`?
@@ -32,19 +32,19 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, serialize, isList, head, type SNode } from '@ziroeda/sexpr';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { defaultAnnotateOptions } from '@ziroeda/eeschema/annotate.js';
-import { annotateSymbols } from '@ziroeda/eeschema/sch_reference_list.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse, serialize, isList, head, type SNode } from '@vyzorix/sexpr';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { defaultAnnotateOptions } from '@vyzorix/eeschema/annotate.js';
+import { annotateSymbols } from '@vyzorix/eeschema/sch_reference_list.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 import {
   copySelectionText,
   parsePastedText,
   translatePayload,
   pasteItems,
-} from '@ziroeda/eeschema/tools/clipboard.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
+} from '@vyzorix/eeschema/tools/clipboard.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
 
 /** A whole, loadable document: KiCad needs the header, not just the items. */
 const sch = (body: string): Schematic =>
@@ -73,7 +73,7 @@ const KICAD_CLI = (() => {
  * — `(ref "…")` in it is `SCH_SYMBOL::GetRef` for the sheet path in question.
  */
 function kicadExport(text: string): { net: string } | { error: string } {
-  const dir = mkdtempSync(join(tmpdir(), 'ziro-grammar-'));
+  const dir = mkdtempSync(join(tmpdir(), 'vyzorix-grammar-'));
   try {
     const file = join(dir, 'out.kicad_sch');
     const netFile = join(dir, 'out.net');
@@ -201,7 +201,7 @@ describe('a hyperlink is (href …) inside (effects …)', () => {
   });
 
   it('still reads a (hyperlink …) we wrote before, and rewrites it as href', () => {
-    // Files ZiroEDA already saved carry the bad token. They must keep opening
+    // Files Vyzorix EDA already saved carry the bad token. They must keep opening
     // here, and saving them again must clean them up.
     const d = sch(
       `(text "hi" (at 100 100 0) (effects (font (size 1.27 1.27)))

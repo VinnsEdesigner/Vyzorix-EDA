@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Editing Options —
@@ -69,9 +69,9 @@
  * So every control on this page now reads.
  */
 import type { JSX } from 'react';
-import { Check, Group, Num } from '@ziroeda/common/dialogs/pref_controls.js';
+import { Check, Group, Num } from '@vyzorix/common/dialogs/pref_controls.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `m_widthHelpText`'s string, verbatim, newline and all

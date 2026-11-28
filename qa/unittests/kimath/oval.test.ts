@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_oval.cpp` (Oval), transcribed against
  * `KIGEOM_GetOvalKeyPoints`.
  */
 import { describe, expect, it } from 'vitest';
-import { ANGLE_45 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_GetOvalKeyPoints, OVAL_KEY_POINTS } from '@ziroeda/kimath/src/geometry/oval.js';
+import { ANGLE_45 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_GetOvalKeyPoints, OVAL_KEY_POINTS } from '@vyzorix/kimath/src/geometry/oval.js';
 import {
   PT_CENTER,
   PT_END,
   PT_MID,
   PT_QUADRANT,
   TYPED_POINT2I,
-} from '@ziroeda/kimath/src/geometry/point_types.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { GetRotated } from '@ziroeda/kimath/src/trigo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/point_types.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { GetRotated } from '@vyzorix/kimath/src/trigo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });
 const TP = (p: [number, number], t: number): TYPED_POINT2I => new TYPED_POINT2I(V(p[0], p[1]), t);

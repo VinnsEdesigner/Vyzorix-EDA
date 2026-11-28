@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_rtree.h`: `EE_RTREE`, the container a `SCH_SCREEN` keeps its items in: a
@@ -11,10 +11,10 @@
  * Iteration is the tree's node order (depth first, branches in order), which ERC reports
  * follow: TestMissingUnits, for one, reports on the first unit of a reference it meets.
  */
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { RTree } from '@ziroeda/kimath/src/thirdparty/rtree.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { RTree } from '@vyzorix/kimath/src/thirdparty/rtree.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_ITEM } from './sch_item.js';
 
 const INT_MIN = -2147483648;

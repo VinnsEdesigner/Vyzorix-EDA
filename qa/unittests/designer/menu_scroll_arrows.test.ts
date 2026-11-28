@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A menu that fits shows no scroll arrows.
@@ -18,7 +18,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { NO_ARROWS, submenuEnds } from '@ziroeda/wx/menu_ui.js';
+import { NO_ARROWS, submenuEnds } from '@vyzorix/wx/menu_ui.js';
 
 const MENUBAR = readFileSync(
   fileURLToPath(new URL('../../../external/wx/menu_ui.tsx', import.meta.url)),

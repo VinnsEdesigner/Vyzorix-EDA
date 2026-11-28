@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/board_printout.cpp` + `include/board_printout.h`:
@@ -14,7 +14,7 @@
 import { COLOR4D_BLACK, COLOR4D_WHITE, withAlpha } from './gal/color4d.js';
 import { GAL_DISPLAY_OPTIONS } from './gal/gal_display_options.js';
 import { GAL_PRINT } from './gal/gal_print.js';
-import { wxPrintout } from '@ziroeda/wx/prntbase.js';
+import { wxPrintout } from '@vyzorix/wx/prntbase.js';
 
 export { wxPrintout };
 import { GAL_DRAWING_CONTEXT, type GAL } from './gal/graphics_abstraction_layer.js';
@@ -23,7 +23,7 @@ import { GAL_LAYER_ID, LAYER_ID_COUNT } from './layer_id.js';
 import { LSET } from './lset.js';
 import { RENDER_TARGET } from './gal/definitions.js';
 import { VIEW } from './view/view.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { PAGE_INFO } from './page_info.js';
 import { PRINTOUT_SETTINGS } from './printout.js';
 import type { APP_SETTINGS_BASE } from './settings/app_settings.js';

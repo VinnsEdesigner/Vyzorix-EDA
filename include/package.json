@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/include",
+  "name": "@vyzorix/include",
   "version": "0.0.0",
   "description": "KiCad's include/: the headers with no .cpp of their own.",
   "license": "GPL-3.0-or-later",

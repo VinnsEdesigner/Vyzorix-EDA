@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A TOOL_ACTION's text is stored in English and translated when it is asked
@@ -12,18 +12,18 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TOOL_ACTION, TOOL_ACTION_ARGS } from '@ziroeda/common/tool/tool_action.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TOOL_ACTION, TOOL_ACTION_ARGS } from '@vyzorix/common/tool/tool_action.js';
 import {
   toolbarButtonLabel,
   toolbarButtonTooltip,
-} from '@ziroeda/common/tool/action_toolbar_actions.js';
+} from '@vyzorix/common/tool/action_toolbar_actions.js';
 import {
   buttonTooltipFor,
   tooltipFor,
   translateTooltip,
-} from '@ziroeda/common/tool/tool_action_tooltip.js';
-import { wxMsgCatalog, type wxMsgCatalogData, wxTranslations } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/tool/tool_action_tooltip.js';
+import { wxMsgCatalog, type wxMsgCatalogData, wxTranslations } from '@vyzorix/wx/translation.js';
 
 const GERMAN = JSON.parse(
   readFileSync(

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/drawing_sheet/ds_data_model.h` + `common/drawing_sheet/ds_data_model.cpp`:
@@ -17,7 +17,7 @@
  * has no file to open: `null` is a file that does not exist.
  */
 
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import type { OutStr } from '../font/font.js';
 import type { PAGE_INFO } from '../page_info.js';
 import { defaultDrawingSheet, emptyDrawingSheet } from './default-sheet.js';
@@ -25,7 +25,7 @@ import { type DS_DATA_ITEM, TB_DEFAULT_TEXTSIZE } from './ds_data_item.js';
 import { DRAWING_SHEET_PARSER_Parse, parseDrawingSheet } from './read.js';
 import type { WksSheet } from './types.js';
 import { DS_DATA_MODEL_IO_Format, serializeDrawingSheet } from './write.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Handle the graphic items list to draw/plot the frame and title block.

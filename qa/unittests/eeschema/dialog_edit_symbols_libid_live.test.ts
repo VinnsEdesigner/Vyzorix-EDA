@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_EDIT_SYMBOLS_LIBID (dialog_edit_symbols_libid.cpp) on the live schematic: initDlg's
@@ -10,26 +10,26 @@
  * the fields reset from the new library when the box is ticked.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { SetErrorPresenter, SetInfoPresenter } from '@ziroeda/common/confirm.js';
+import { SetErrorPresenter, SetInfoPresenter } from '@vyzorix/common/confirm.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   COL_CURR_LIBID,
   COL_NEW_LIBID,
   COL_REFS,
   DIALOG_EDIT_SYMBOLS_LIBID,
   getLibIdValue,
-} from '@ziroeda/eeschema/dialogs/dialog_edit_symbols_libid.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { wxEVT_GRID_CELL_LEFT_DCLICK } from '@ziroeda/wx/grid.js';
+} from '@vyzorix/eeschema/dialogs/dialog_edit_symbols_libid.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { wxEVT_GRID_CELL_LEFT_DCLICK } from '@vyzorix/wx/grid.js';
 import { type SCH_HARNESS, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 
 const ROOT = '10000000-0000-0000-0000-000000000001';

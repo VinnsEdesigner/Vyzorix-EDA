@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `utils/idftools/vrml_layer.{h,cpp}`: VRML_LAYER, a set of 2D contours tessellated by GLU into
@@ -25,7 +25,7 @@ import {
   GLU_TESS_WINDING_RULE,
   type GLUtesselator,
   gluNewTess,
-} from '@ziroeda/common/kicad_gl/kiglu.js';
+} from '@vyzorix/common/kicad_gl/kiglu.js';
 
 const M_PI2 = Math.PI / 2.0;
 

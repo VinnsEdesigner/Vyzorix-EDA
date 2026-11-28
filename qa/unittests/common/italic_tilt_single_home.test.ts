@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ITALIC_TILT` is one `constexpr` upstream, and must be one constant here.
@@ -18,9 +18,9 @@
  */
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
-import { ITALIC_TILT } from '@ziroeda/common/font/font_metrics.js';
-import { ITALIC_TILT as VIA_TEXT_BOX } from '@ziroeda/common/font/text_box.js';
-import { ITALIC_TILT as VIA_EESCHEMA } from '@ziroeda/eeschema/fieldbox.js';
+import { ITALIC_TILT } from '@vyzorix/common/font/font_metrics.js';
+import { ITALIC_TILT as VIA_TEXT_BOX } from '@vyzorix/common/font/text_box.js';
+import { ITALIC_TILT as VIA_EESCHEMA } from '@vyzorix/eeschema/fieldbox.js';
 
 /** Repo root: this file is `qa/unittests/common/…`. */
 const ROOT = new URL('../../../', import.meta.url).pathname;

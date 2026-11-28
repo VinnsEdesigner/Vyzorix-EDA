@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_via_shape.cpp` / `.h`: one layer's `viaShape` of
  * a via style.
  */
 
-import type { XNODE } from '@ziroeda/common/xnode.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
 import type { BOARD } from '../../board.js';
 import type { PCAD_CALLBACKS } from './pcad_callbacks.js';
 import { PCAD_PAD_SHAPE } from './pcad_pad_shape.js';

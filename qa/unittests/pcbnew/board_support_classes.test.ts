@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The header-level classes a BOARD carries — `PAGE_INFO`, `BOARD_STACKUP`,
  * `PCB_PLOT_PARAMS` (with its parser) and `EMBEDDED_FILES` — against
@@ -11,28 +11,28 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { DSNLEXER } from '@ziroeda/common/dsnlexer.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { DSNLEXER } from '@vyzorix/common/dsnlexer.js';
 import {
   EMBEDDED_FILES,
   EMBEDDED_FILE,
   FILE_TYPE,
   ParseEmbedded,
-} from '@ziroeda/common/embedded_files.js';
-import { Prettify } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { B_Cu, F_Cu, F_Fab, Edge_Cuts, In1_Cu, In2_Cu } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/embedded_files.js';
+import { Prettify } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { B_Cu, F_Cu, F_Fab, Edge_Cuts, In1_Cu, In2_Cu } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   DXF_OUTLINE_MODE,
   DXF_UNITS,
   PLOT_FORMAT,
   PLOT_TEXT_MODE,
-} from '@ziroeda/common/plotters/plotter.js';
-import { BOARD_DESIGN_SETTINGS } from '@ziroeda/pcbnew/board_design_settings.js';
-import { BOARD_STACKUP } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
-import { PCB_PLOT_PARAMS, PCB_PLOT_PARAMS_PARSER } from '@ziroeda/pcbnew/pcb_plot_params.js';
+} from '@vyzorix/common/plotters/plotter.js';
+import { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
+import { BOARD_STACKUP } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
+import { PCB_PLOT_PARAMS, PCB_PLOT_PARAMS_PARSER } from '@vyzorix/pcbnew/pcb_plot_params.js';
 
 const oracle = JSON.parse(
   readFileSync(

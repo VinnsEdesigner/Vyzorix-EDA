@@ -1,21 +1,21 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SHEET_PROPERTIES over its _base: the Fields grid and its buttons, the Attributes and
  * Style boxes, the hierarchical path beside the buttons, the border width in the frame's units,
  * and the window's values reaching OK; Add field grows the grid.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_SHEET_PROPERTIES,
   DialogSheetProperties,
   type SHEET_DIALOG_VALUES,
-} from '@ziroeda/eeschema/dialogs/dialog_sheet_properties.js';
-import type { SHEET_PROPERTIES_RESULT } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
+} from '@vyzorix/eeschema/dialogs/dialog_sheet_properties.js';
+import type { SHEET_PROPERTIES_RESULT } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from '../support/sch_tool_harness.js';

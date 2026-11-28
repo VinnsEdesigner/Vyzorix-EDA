@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_ADAPTER`'s stackup colours (`3d-viewer/3d_canvas/board_adapter.cpp`)
@@ -25,13 +25,13 @@
  * a single FR4 brown, so the Color column changed nothing in 3D.
  */
 
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { parseColor4d, COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { parseColor4d, COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   type BOARD_STACKUP,
   BOARD_STACKUP_ITEM_TYPE,
-} from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
 
 /** `ADD_COLOR( list, r, g, b, a, name )` — 0-255 channels, 0-1 alpha. */
 const rgba = (r: number, g: number, b: number, a: number): Color4d => ({

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Annotate Schematic dialog. Counterpart: `eeschema/dialogs/dialog_annotate.cpp`
@@ -12,12 +12,12 @@
  */
 import { useState, type JSX } from 'react';
 import type { AnnotateOptions } from '../sch_reference_list.js';
-import type { ReportLine, Severity } from '@ziroeda/common';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
+import type { ReportLine, Severity } from '@vyzorix/common';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
 import type { EESCHEMA_SETTINGS_STORE } from '../browser/eeschema_app.js';
 import { DIALOG_ANNOTATE_BASE } from './dialog_annotate_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The project-persisted slice of the dialog (SCHEMATIC_SETTINGS: sort order,
  *  numbering method, start number, DIALOG_ANNOTATE reads them on open and

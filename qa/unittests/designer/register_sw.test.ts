@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * designer/public/registerSW.js: the service worker registers on load, and a registration the
  * browser refuses (private window, site setting, aborted navigation) is caught, not left as an

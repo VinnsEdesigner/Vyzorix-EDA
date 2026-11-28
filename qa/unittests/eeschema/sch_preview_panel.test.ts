@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_PREVIEW_PANEL's layer setup (sch_preview_panel.cpp): unlike the editor's SCH_DRAW_PANEL
@@ -7,11 +7,11 @@
  * may not draw from a cache - and the two overlays are display-only overlay layers. The panel's
  * constructor needs WebGL2, so the methods run on an object built from its prototype.
  */
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { SCH_PREVIEW_PANEL } from '@ziroeda/eeschema/sch_preview_panel.js';
-import { SCH_LAYER_ORDER } from '@ziroeda/eeschema/sch_view.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { SCH_PREVIEW_PANEL } from '@vyzorix/eeschema/sch_preview_panel.js';
+import { SCH_LAYER_ORDER } from '@vyzorix/eeschema/sch_view.js';
 import { describe, expect, it } from 'vitest';
 
 function panel() {

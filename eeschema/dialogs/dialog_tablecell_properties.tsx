@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLECELL_PROPERTIES` (eeschema/dialogs/dialog_tablecell_properties.cpp) over
@@ -21,23 +21,23 @@
  * indeterminate control writes nothing. Not here: the Scintilla text-variable auto-complete.
  */
 import { type JSX, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { COLOR4D_UNSPECIFIED, type Color4d, color4dEquals } from '@ziroeda/common/gal/color4d.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import type { CHECK_STATE } from '@ziroeda/wx/wx_checkbox.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { COLOR4D_UNSPECIFIED, type Color4d, color4dEquals } from '@vyzorix/common/gal/color4d.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import type { CHECK_STATE } from '@vyzorix/wx/wx_checkbox.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import { DIALOG_TABLECELL_PROPERTIES_BASE } from './dialog_tablecell_properties_base.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_TABLE } from '../sch_table.js';
 import type { SCH_TABLECELL } from '../sch_tablecell.js';
 import { TABLECELL_PROPS_RETVALUE } from '../tools/sch_edit_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** wxCheckBoxState: null is wxCHK_UNDETERMINED. */
 

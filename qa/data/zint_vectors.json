@@ -5,7 +5,7 @@
   {
    "kind": "code39",
    "ecc": "L",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 1,
    "width": 77,
    "grid": [
@@ -65,7 +65,7 @@
   {
    "kind": "code128",
    "ecc": "L",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 1,
    "width": 79,
    "grid": [
@@ -195,7 +195,7 @@
   {
    "kind": "code128",
    "ecc": "L",
-   "text": "ZIROé",
+   "text": "VYZORIXé",
    "rows": 1,
    "width": 101,
    "grid": [
@@ -235,7 +235,7 @@
   {
    "kind": "qr",
    "ecc": "L",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 21,
    "width": 21,
    "grid": [
@@ -787,7 +787,7 @@
   {
    "kind": "qr",
    "ecc": "M",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 21,
    "width": 21,
    "grid": [
@@ -1367,7 +1367,7 @@
   {
    "kind": "qr",
    "ecc": "Q",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 21,
    "width": 21,
    "grid": [
@@ -1975,7 +1975,7 @@
   {
    "kind": "qr",
    "ecc": "H",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 21,
    "width": 21,
    "grid": [
@@ -11734,7 +11734,7 @@
   {
    "kind": "datamatrix",
    "ecc": "L",
-   "text": "ZIRO",
+   "text": "VYZORIX",
    "rows": 12,
    "width": 12,
    "grid": [

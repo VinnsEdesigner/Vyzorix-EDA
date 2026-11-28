@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_BASE_FRAME` (include/eda_base_frame.h, common/eda_base_frame.cpp): the
@@ -13,7 +13,7 @@
  * base.
  */
 import { DisplayErrorMessage } from './confirm.js';
-import { wxDirExists, wxFileExists, wxIsDirWritable } from '@ziroeda/wx/filefn.js';
+import { wxDirExists, wxFileExists, wxIsDirWritable } from '@vyzorix/wx/filefn.js';
 import type { MessageDialogIcon } from './confirm_types.js';
 import type { KIWAY } from './kiway.js';
 import type { EdaIuScale, EdaUnits } from './eda_units.js';
@@ -29,11 +29,11 @@ import { RPT_SEVERITY_UNDEFINED, type Severity } from './reporter.js';
 import type { TOOL_ACTION } from './tool/tool_action.js';
 import type { ACTION_CONDITIONS } from './tool/action_manager.js';
 import { ACTIONS } from './tool/actions.js';
-import type { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
+import type { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
 import type { ACTION_MENU } from './tool/action_menu.js';
 import type { APP_SETTINGS_BASE, WINDOW_SETTINGS } from './settings/app_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export const DEFAULT_MAX_UNDO_ITEMS = 0;
 export const ABS_MAX_UNDO_ITEMS = 65536;
@@ -280,7 +280,7 @@ export abstract class EDA_BASE_FRAME
    */
   PushCommandToUndoList(aNewitem: PICKED_ITEMS_LIST): void {
     this.m_undoList.PushCommand(aNewitem);
-    // ZiroEDA only: every editor's edits arrive here, so the anonymous usage counts learn of
+    // Vyzorix EDA only: every editor's edits arrive here, so the anonymous usage counts learn of
     // one here (which kind of frame, nothing about the edit). See usage_hooks.ts.
     NoteUsage('edit', { frame: FRAME_T[this.m_ident] ?? String(this.m_ident) });
 

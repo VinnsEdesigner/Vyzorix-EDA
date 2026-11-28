@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Import Graphics is reachable and lands on the sheet (#501).
@@ -13,10 +13,10 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { HOTKEYS } from '@ziroeda/designer/src/editors/schematic/hotkeys.js';
-import { buildMenus } from '@ziroeda/eeschema/menubar.js';
-import { eventFromCombo } from '@ziroeda/designer/src/editors/schematic/hotkey_bindings.js';
-import { dispatchMenuHotkey } from '@ziroeda/common/tool/action_menu_hotkeys.js';
+import { HOTKEYS } from '@vyzorix/designer/src/editors/schematic/hotkeys.js';
+import { buildMenus } from '@vyzorix/eeschema/menubar.js';
+import { eventFromCombo } from '@vyzorix/designer/src/editors/schematic/hotkey_bindings.js';
+import { dispatchMenuHotkey } from '@vyzorix/common/tool/action_menu_hotkeys.js';
 
 /** A stand-in event for `eventFromCombo` to build a synthetic keystroke from. */
 const BASE = {

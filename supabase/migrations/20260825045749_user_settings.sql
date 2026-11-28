@@ -1,4 +1,4 @@
--- Ziro Designer, the user's settings following their account.
+-- Vyzorix Designer, the user's settings following their account.
 -- Run once in the Supabase SQL editor (Dashboard → SQL → New query).
 -- Independent of projects.sql / storage.sql / manifest.sql; order does not
 -- matter. Until it is run the app still works: preferences persist in the

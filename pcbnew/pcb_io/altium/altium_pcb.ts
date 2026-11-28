@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/altium/altium_pcb.cpp` / `.h`: `ALTIUM_PCB`, which walks an
@@ -11,55 +11,55 @@
  * plain loop here (the work and its result are the same).
  */
 
-import { AltiumUniqueIdToKiid } from '@ziroeda/common/io/altium/altium_project_variants.js';
+import { AltiumUniqueIdToKiid } from '@vyzorix/common/io/altium/altium_project_variants.js';
 import {
   ALTIUM_BINARY_PARSER,
   FormatPath,
-} from '@ziroeda/common/io/altium/altium_binary_parser.js';
+} from '@vyzorix/common/io/altium/altium_binary_parser.js';
 import {
   AltiumPcbSpecialStringsToKiCadStrings,
   AltiumToKiCadLibID,
-} from '@ziroeda/common/io/altium/altium_parser_utils.js';
-import { ALTIUM_PROPS_UTILS } from '@ziroeda/common/io/altium/altium_props_utils.js';
-import type { COMPOUND_FILE_ENTRY } from '@ziroeda/common/io/altium/compoundfilereader.js';
-import { EDA_SHAPE, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { EMBEDDED_FILE, EMBEDDED_FILES, FILE_TYPE } from '@ziroeda/common/embedded_files.js';
-import { THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { KIID_PATH, kiidFromString } from '@ziroeda/common/kiid.js';
+} from '@vyzorix/common/io/altium/altium_parser_utils.js';
+import { ALTIUM_PROPS_UTILS } from '@vyzorix/common/io/altium/altium_props_utils.js';
+import type { COMPOUND_FILE_ENTRY } from '@vyzorix/common/io/altium/compoundfilereader.js';
+import { EDA_SHAPE, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { EMBEDDED_FILE, EMBEDDED_FILES, FILE_TYPE } from '@vyzorix/common/embedded_files.js';
+import { THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { KIID_PATH, kiidFromString } from '@vyzorix/common/kiid.js';
 import {
   CopperLayerToOrdinal,
   IsCopperLayer,
   MAX_USER_DEFINED_LAYERS,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LAYER_RANGE } from '@ziroeda/common/layer_range.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
+} from '@vyzorix/common/layer_id.js';
+import { LAYER_RANGE } from '@vyzorix/common/layer_range.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
 import {
   type Reporter,
   RPT_SEVERITY_DEBUG,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { inflateZlib } from '@ziroeda/wx/inflate.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
+} from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { inflateZlib } from '@vyzorix/wx/inflate.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
 import {
   ERROR_LOC,
   RECT_CHAMFER_ALL,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_45, ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { cos, sin } from '@ziroeda/libc/libm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_45, ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { cos, sin } from '@vyzorix/libc/libm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   Distance,
   EuclideanNormI,
@@ -69,8 +69,8 @@ import {
   add,
   equal,
   sub,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint, RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint, RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../../board.js';
 import {
   BOARD_STACKUP_ITEM_TYPE,
@@ -100,7 +100,7 @@ import { TEARDROP_TYPE } from '../../teardrop/teardrop_parameters.js';
 import { ZONE } from '../../zone.js';
 import { ZONE_BORDER_DISPLAY_STYLE, ZONE_FILL_MODE } from '../../zone_settings.js';
 import { ZONE_CONNECTION } from '../../zones.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type {
   INPUT_LAYER_DESC,
   LAYER_MAPPING_HANDLER,
@@ -154,8 +154,8 @@ import {
   altiumViaSideIsTented,
 } from './altium_parser_pcb.js';
 import type { ALTIUM_PCB_COMPOUND_FILE } from './altium_pcb_compound_file.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const {
   UNDEFINED_LAYER,

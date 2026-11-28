@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A shape's border and fill, what DIALOG_SHAPE_PROPERTIES edits.
@@ -9,9 +9,9 @@
  * schematic's default line width". The dialog shows that as a checkbox.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic, replaceGraphic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic, replaceGraphic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const read = (body: string) =>
   readSchematic(parse(`(kicad_sch (version 20250114) (generator "x") (lib_symbols) ${body})`));

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/easyedapro/easyedapro_import_utils.cpp` / `.h`: what the Pro
@@ -27,11 +27,11 @@ import {
   jParse,
   jStr,
 } from '../../json_common.js';
-import { wxZipInputStream } from '@ziroeda/wx/zipstrm.js';
+import { wxZipInputStream } from '@vyzorix/wx/zipstrm.js';
 import type { IMPORT_PROJECT_DESC } from '../common/plugin_common_choose_project.js';
 import { PRJ_BOARD_from_json, PRJ_SCHEMATIC_from_json } from './easyedapro_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `EASY_IT_CONTINUE` / `EASY_IT_BREAK`: what an `IterateZipFiles` callback returns. */
 export const EASY_IT_CONTINUE = false;

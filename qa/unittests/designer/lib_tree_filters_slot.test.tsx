@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_TREE`'s filters slot — the seam the two choosers share.
@@ -28,8 +28,8 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
 
 afterEach(cleanup);
 

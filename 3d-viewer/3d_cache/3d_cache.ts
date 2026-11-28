@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `S3D_CACHE`'s side of `3d-viewer/3d_cache/3d_cache.cpp` that finds model files: `load()`
@@ -8,8 +8,8 @@
  * directory. No renderer in this file, so the migration and the editors can resolve model paths
  * without loading three.js.
  */
-import { PATHS } from '@ziroeda/common/paths.js';
-import { type wxFileSystemMount, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { type wxFileSystemMount, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 
 /** The model extensions KiCad's 3D plugins register (plugins/3d/vrml, oce). */
 export const MODEL_FILE = /\.(wrl|wrz|x3d|step|stp|stpz|step\.gz|stp\.gz|iges|igs)$/i;

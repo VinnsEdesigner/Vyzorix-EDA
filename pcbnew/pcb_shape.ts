@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_shape.h` / `pcbnew/pcb_shape.cpp`: `PCB_SHAPE`, a graphic
@@ -12,11 +12,11 @@
  * footprints and their courtyards, which come with FOOTPRINT.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { EDA_SHAPE, FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { EDA_SHAPE, FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import {
   FLASHING,
   GAL_LAYER_ID,
@@ -27,7 +27,7 @@ import {
   IsFrontLayer,
   IsSolderMaskLayer,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/common/layer_id.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -43,41 +43,41 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 
-import { LSET } from '@ziroeda/common/lset.js';
-import type { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import type { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KIGEOM_GetCircleKeyPoints } from '@ziroeda/kimath/src/geometry/shape_utils.js';
-import { type BOX2D, BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import type { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KIGEOM_GetCircleKeyPoints } from '@vyzorix/kimath/src/geometry/shape_utils.js';
+import { type BOX2D, BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_DESIGN_SETTINGS } from './board_design_settings.js';
 import { DEFAULT_LINE_WIDTH } from './board_design_settings_defaults.js';
 import { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
-import type { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
+import type { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
 import { BOARD_ITEM } from './board_item.js';
 import type { BOARD } from './board.js';
 import { DRC_CONSTRAINT_T } from './drc/drc_rule.js';
 import { BOARD_USE } from './board_types.js';
 import { ZONE_THERMAL_RELIEF_COPPER_WIDTH_MM } from './zones.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // `Similarity` and `TransformShapeToPolygon` are overloaded across the two bases in C++; the
 // class carries both forms, so the merged interface leaves the EDA_SHAPE ones out.

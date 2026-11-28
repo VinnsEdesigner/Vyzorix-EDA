@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_PLOTTER` on the live schematic, plotting to SVG as `kicad-cli sch export svg` does
@@ -16,16 +16,16 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { KICAD_FONT_NAME } from '@ziroeda/common/font/font.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import type { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { SCH_PLOT_OPTS, SCH_PLOTTER } from '@ziroeda/eeschema/sch_plotter.js';
-import { SCH_RENDER_SETTINGS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { SCH_SCREENS } from '@ziroeda/eeschema/sch_screen.js';
+import { KICAD_FONT_NAME } from '@vyzorix/common/font/font.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import type { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { SCH_PLOT_OPTS, SCH_PLOTTER } from '@vyzorix/eeschema/sch_plotter.js';
+import { SCH_RENDER_SETTINGS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
 import { describe, expect, it } from 'vitest';
 
 const DIR = resolve(__dirname, '../../data/eeschema/plot_live');
@@ -85,7 +85,7 @@ function withoutProgramName(aSvg: string): string {
   let skipping = false;
 
   for (const line of aSvg.split('\n')) {
-    if (/>KiCad E\.D\.A\. [^<]*<\/text>|>ZiroEDA<\/text>/.test(line)) {
+    if (/>KiCad E\.D\.A\. [^<]*<\/text>|>Vyzorix EDA<\/text>/.test(line)) {
       out.pop(); // the <text ...> head
       out.pop();
       skipping = true;

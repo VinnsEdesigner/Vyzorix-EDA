@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerber_file_image.h` + `.cpp`: `GERBER_FILE_IMAGE`, the data and
@@ -20,18 +20,18 @@
  * `TestFileIsRS274` take the text beside the name, and `m_Current_File` is a
  * `FILE` over it (libc.ts).
  */
-import { EDA_ITEM, INSPECT_RESULT, type INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { type Color4d, COLOR4D_WHITE } from '@ziroeda/common/gal/color4d.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_0, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { EDA_ITEM, INSPECT_RESULT, type INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { type Color4d, COLOR4D_WHITE } from '@vyzorix/common/gal/color4d.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_0, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { APERTURE_MACRO, APERTURE_MACRO_SET } from './aperture_macro.js';
 import { D_CODE } from './dcode.js';
-import { GBR_NETLIST_METADATA } from '@ziroeda/common/gbr_netlist_metadata.js';
+import { GBR_NETLIST_METADATA } from '@vyzorix/common/gbr_netlist_metadata.js';
 import { GERBER_DRAW_ITEM } from './gerber_draw_item.js';
 import { Gerb_Interpolation } from './gerbview.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import { type CHAR_PTR, type FILE, LINE_BUFFER } from './libc.js';
 import { LoadGerberFile, TestFileIsRS274 } from './readgerb.js';
 import { CodeNumber, Execute_DCODE_Command, Execute_G_Command } from './rs274d.js';
@@ -45,7 +45,7 @@ import {
 } from './rs274x.js';
 import { ReadIJCoord, ReadXYCoord, scaletoIU } from './rs274_read_XY_and_IJ_coordinates.js';
 import type { X2_ATTRIBUTE, X2_ATTRIBUTE_FILEFUNCTION } from './X2_gerber_attributes.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `GERBER_DRAW_ITEMS`. */
 export type GERBER_DRAW_ITEMS = GERBER_DRAW_ITEM[];

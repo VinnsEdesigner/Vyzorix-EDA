@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The user's settings, following their account instead of their browser.
@@ -105,7 +105,7 @@
  * window's size, whether Local History is shown) — pane and window geometry.
  * KiCad stores window geometry in `WINDOW_SETTINGS` and it is per-display; a
  * pane width carried from a 4K desktop to a laptop is a worse experience than
- * the default. `ziroeda.settings_version` and `ziroeda.settings_sync` are this
+ * the default. `vyzorix.settings_version` and `vyzorix.settings_sync` are this
  * device's own bookkeeping and are not settings at all.
  *
  * Hotkeys and the User colour theme *do* sync: upstream they are files under
@@ -359,7 +359,7 @@ export async function syncSettings(
   if (result.future.length > 0 && !warnedFutureFormat) {
     warnedFutureFormat = true;
     console.warn(
-      `These settings were written by a newer version of ZiroEDA and are ` +
+      `These settings were written by a newer version of Vyzorix EDA and are ` +
         `read-only on this device: ${result.future.join(', ')}. ` +
         `Changes made here will not reach your account until this device is updated.`,
     );

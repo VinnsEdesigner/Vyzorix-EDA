@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What a launcher does with no project open, against
@@ -19,8 +19,8 @@ import {
   NO_PROJECT_SCHEMATIC_MESSAGE,
   type LauncherId,
   showPlayerRefusal,
-} from '@ziroeda/designer/src/home/show_player.js';
-import { INFO_CAPTION } from '@ziroeda/common/confirm_types.js';
+} from '@vyzorix/designer/src/home/show_player.js';
+import { INFO_CAPTION } from '@vyzorix/common/confirm_types.js';
 
 const ALL: LauncherId[] = [
   'schematic',

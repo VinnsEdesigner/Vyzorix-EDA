@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic grid painting (designer/src/editors/schematic/render/renderer.ts
@@ -21,11 +21,11 @@
  * the schematic is.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { renderSchematic } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS, type RenderOpts } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { renderSchematic } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS, type RenderOpts } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 interface Call {
   op: string;

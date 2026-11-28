@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Import Netlist's reader: dialect sniffing, the legacy/OrcadPCB2 line format
@@ -15,14 +15,14 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { NETLIST } from '@ziroeda/pcbnew/netlist_reader/pcb_netlist.js';
+import { NETLIST } from '@vyzorix/pcbnew/netlist_reader/pcb_netlist.js';
 import {
   NetlistParseError,
   guessNetlistFileType,
   loadCmpFootprintLinks,
   loadLegacyNetlist,
   loadNetlist,
-} from '@ziroeda/pcbnew/netlist_reader/netlist_reader.js';
+} from '@vyzorix/pcbnew/netlist_reader/netlist_reader.js';
 
 const DATA = fileURLToPath(new URL('../../data/', import.meta.url));
 const read = (name: string): string => readFileSync(DATA + name, 'utf8');

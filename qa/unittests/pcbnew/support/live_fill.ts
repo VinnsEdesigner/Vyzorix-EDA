@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A board filled the way pcbnew fills it: parsed, its project (when given)
@@ -7,13 +7,13 @@
  * `ZONE_FILLER::Fill` over every zone - `KI_TEST::LoadBoard` and
  * `ZONE_FILLER_TOOL::FillAllZones` without a frame.
  */
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ZONE_FILLER } from '@ziroeda/pcbnew/zone_filler.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ZONE_FILLER } from '@vyzorix/pcbnew/zone_filler.js';
 
 /** Parse `aText`, give it `aProject` (a .kicad_pro's JSON) and `aRules` (.kicad_dru text). */
 export function loadForFill(aText: string, aProject?: JsonValue, aRules?: string): BOARD {

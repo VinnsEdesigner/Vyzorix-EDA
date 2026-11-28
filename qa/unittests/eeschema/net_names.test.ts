@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * How a net gets its name. Counterparts: `SCH_CONNECTION::recacheName` (which
@@ -11,14 +11,14 @@
  * with no net re-connected.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { computeNetlist, computeHierarchyNetlist, readSchematic } from '@ziroeda/eeschema';
-import type { Schematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { computeNetlist, computeHierarchyNetlist, readSchematic } from '@vyzorix/eeschema';
+import type { Schematic } from '@vyzorix/eeschema';
 
 const doc = (body: string): Schematic =>
   readSchematic(parse(`(kicad_sch (version 20230121) (generator eeschema) ${body})`));
 
-const libsOf = (d: Schematic): Map<string, import('@ziroeda/eeschema').LibSymbol> =>
+const libsOf = (d: Schematic): Map<string, import('@vyzorix/eeschema').LibSymbol> =>
   new Map(d.libSymbols.map((l) => [l.libId, l]));
 
 /** A 2-pin part whose pins are named, plus a power symbol and a global-power part. */

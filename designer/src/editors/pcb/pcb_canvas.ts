@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two pieces of `PCB_EDIT_FRAME`'s canvas construction that `pcbnew/`
@@ -16,13 +16,13 @@
  */
 
 import { commonSettingsOf, InitPgm } from '../../pgm_app.js';
-import { type PGM_BASE, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { loadPcbnewSettings, pcbnewSettingsOf } from '@ziroeda/pcbnew/pcb_edit_frame.js';
+import { type PGM_BASE, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { loadPcbnewSettings, pcbnewSettingsOf } from '@vyzorix/pcbnew/pcb_edit_frame.js';
 import {
   fpEditKifaceSettings,
   loadFpEditSettings,
-} from '@ziroeda/pcbnew/footprint_editor_settings.js';
-import type { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/pcbnew/footprint_editor_settings.js';
+import type { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 import { settings } from '../../prefs/settings.js';
 
 /**

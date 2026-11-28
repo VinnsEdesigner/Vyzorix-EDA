@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_EXPORT_VRML_BASE` (dialog_export_vrml_base.cpp): the sizer tree, Add() for Add().
@@ -7,9 +7,9 @@
  * (dialog_export_vrml.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { CheckBox, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { CheckBox, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -20,17 +20,17 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { FilePickerCtrl } from '@ziroeda/wx/filepicker.js';
+} from '@vyzorix/wx/defs.js';
+import { FilePickerCtrl } from '@vyzorix/wx/filepicker.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `m_unitsChoiceChoices`. */
 export const VRML_UNITS_CHOICES = [

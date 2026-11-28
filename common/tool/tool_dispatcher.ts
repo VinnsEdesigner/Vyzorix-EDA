@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/tool/tool_dispatcher.h` + `.cpp`: `TOOL_DISPATCHER`, which turns
@@ -14,8 +14,8 @@
  * that branch has nothing to receive.
  */
 
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import type { VIEW } from '../view/view.js';
 import { WX_VIEW_CONTROLS } from '../view/wx_view_controls.js';
 import { KIUI_IsInputControlEditable, KIUI_IsInputControlFocused } from '../widgets/ui_common.js';
@@ -52,7 +52,7 @@ import {
   wxMOD_META,
   wxMOD_SHIFT,
   wxMOD_WIN,
-} from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/wx/wx_event.js';
 import {
   AS_GLOBAL,
   BUT_AUX1,

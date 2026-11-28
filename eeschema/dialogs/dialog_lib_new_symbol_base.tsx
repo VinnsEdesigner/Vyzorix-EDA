@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIB_NEW_SYMBOL_BASE` (eeschema/dialogs/dialog_lib_new_symbol_base.cpp): the sizer tree,
  * Add() for Add(). The behaviour is DIALOG_LIB_NEW_SYMBOL's (dialog_lib_new_symbol.tsx).
  */
 import type { JSX, RefObject } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -18,11 +18,11 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
 import { SymbolFilterComboBox } from '../widgets/symbol_filter_combobox.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A control's value and, after DIALOG_LIB_NEW_SYMBOL's handlers, whether it is enabled. */
 export interface NEW_SYMBOL_CONTROL<T> {

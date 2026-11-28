@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME::SetCurSymbol` (symbol_edit_frame.cpp:939-1100) beyond the canvas: the tree
@@ -7,9 +7,9 @@
  * be done with it - a derived symbol, a read-only library - with its links. All three were
  * missing: the Properties pane stayed empty until the first edit, and the infobar said nothing.
  */
-import type { WX_INFOBAR_HYPERLINK } from '@ziroeda/common/eda_base_frame.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
+import type { WX_INFOBAR_HYPERLINK } from '@vyzorix/common/eda_base_frame.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   LIB_TEXT,

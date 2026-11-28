@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_SETUP_TUNING_PATTERNS (pcbnew/dialogs/panel_setup_tuning_patterns.cpp) on its base: the
@@ -12,8 +12,8 @@ import {
   PANEL_SETUP_TUNING_PATTERNS,
   PanelPcbTuning,
   type TuningSetup,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_tuning_patterns.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_tuning_patterns.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 afterEach(cleanup);
 

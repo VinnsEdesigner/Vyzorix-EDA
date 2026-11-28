@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `cvpcb/tools/cvpcb_association_tool.cpp` (`CVPCB_ASSOCIATION_TOOL`):
@@ -9,7 +9,7 @@
 
 // LIB_ID's own rules, from the one module that holds its character table. See
 // `copyAssoc` / `pasteAssoc` below for which of Parse and IsValid each asks.
-import { isValidLibId, libIdParseOffset, libItemName, libNickname } from '@ziroeda/eeschema';
+import { isValidLibId, libIdParseOffset, libItemName, libNickname } from '@vyzorix/eeschema';
 import {
   associateFootprint,
   footprintOf,
@@ -19,7 +19,7 @@ import {
   type CvpcbControl,
 } from '../cvpcb_mainframe.js';
 import { gotoNA } from './cvpcb_control.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `CVPCB_ASSOCIATION_TOOL::Associate` — assign the selected footprint to

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Connection-aware component move (counterpart eeschema/tools/
@@ -8,7 +8,7 @@
  * free mode, gaining 90° bends in H/V mode.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import {
   readSchematic,
   readSymbolLib,
@@ -16,7 +16,7 @@ import {
   planMove,
   moveWithConnections,
   refId,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

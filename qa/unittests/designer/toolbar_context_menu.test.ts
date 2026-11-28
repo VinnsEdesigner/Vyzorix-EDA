@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOLBAR_CONTEXT_MENU_REGISTRY` — which toolbar buttons carry a right-click
@@ -32,12 +32,12 @@ import {
   TOOLBAR_CONTEXT_MENUS,
   toolbarContextMenu,
   toolbarContextMenuRows,
-} from '@ziroeda/common/tool/ui/toolbar_context_menu_registry.js';
+} from '@vyzorix/common/tool/ui/toolbar_context_menu_registry.js';
 import {
   COMMON_TOOLBAR_ACTIONS,
   toolbarActionMenuLabel,
   toolbarActionTooltip,
-} from '@ziroeda/common/tool/action_toolbar_actions.js';
+} from '@vyzorix/common/tool/action_toolbar_actions.js';
 
 /** The exact rows of each frame's registered menu, as the C++ writes them. */
 const EXPECTED: Record<string, Record<string, string[]>> = {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The places sidebar, and where a save is allowed to land.
@@ -38,7 +38,7 @@ import {
   type AssetKind,
   USER_DIRS,
   chooserPlacesFor,
-} from '@ziroeda/designer/src/fs/chooser_places.js';
+} from '@vyzorix/designer/src/fs/chooser_places.js';
 
 const ids = (places: readonly { id: string }[]): string[] => places.map((p) => p.id);
 

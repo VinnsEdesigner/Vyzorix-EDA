@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DSP-17 — `DS_DRAW_ITEM_BASE::GetMsgPanelInfo`
@@ -33,7 +33,7 @@ import {
   type WksItem,
   type WksText,
   type WksLine,
-} from '@ziroeda/common';
+} from '@vyzorix/common';
 
 /** `MessageTextFromValue` in mils with its unit label, as the frame passes it. */
 const mils = (mm: number): string => `${((mm / 25.4) * 1000).toFixed(2)} mils`;

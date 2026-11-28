@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hit-testing the drawing sheet, against
@@ -22,9 +22,9 @@ import {
   layoutDrawingSheet,
   hitTestDrawingSheet,
   drawItemBBox,
-} from '@ziroeda/common/drawing_sheet/index.js';
-import type { WksBitmap, WksSheet } from '@ziroeda/common/drawing_sheet/index.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/drawing_sheet/index.js';
+import type { WksBitmap, WksSheet } from '@vyzorix/common/drawing_sheet/index.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const A4 = { widthMM: 297, heightMM: 210 };
 const CTX = {
@@ -33,12 +33,12 @@ const CTX = {
   title: 'A Title',
   rev: '1',
   date: '2026-01-01',
-  company: 'ZiroEDA',
+  company: 'Vyzorix EDA',
   comments: ['', '', '', ''],
   paper: 'A4',
   fileName: 'sheet.kicad_sch',
   sheetPath: '/',
-  appVersion: 'ZiroEDA',
+  appVersion: 'Vyzorix EDA',
 };
 
 const draws = layoutDrawingSheet(defaultDrawingSheet(), A4, CTX);

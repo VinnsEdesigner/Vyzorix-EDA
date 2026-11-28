@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * FOOTPRINT::FootprintNeedsUpdate lives in the library-parity provider's file,
  * as upstream, so the frame and the Exchange Footprints dialog import that
@@ -10,10 +10,10 @@
  * This file imports the provider FIRST, before the module that registers the
  * rest.
  */
-import '@ziroeda/pcbnew/drc/drc_test_provider_library_parity.js';
-import '@ziroeda/pcbnew/browser/drc_test_providers.js';
+import '@vyzorix/pcbnew/drc/drc_test_provider_library_parity.js';
+import '@vyzorix/pcbnew/browser/drc_test_providers.js';
 import { describe, expect, it } from 'vitest';
-import { DRC_TEST_PROVIDER_REGISTRY } from '@ziroeda/pcbnew/drc/drc_test_provider.js';
+import { DRC_TEST_PROVIDER_REGISTRY } from '@vyzorix/pcbnew/drc/drc_test_provider.js';
 
 describe('a provider imported early keeps its initialisation-order place', () => {
   it('lists library_parity after schematic_parity and before hole_size', () => {

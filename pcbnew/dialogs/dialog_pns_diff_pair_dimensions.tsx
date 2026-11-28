@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PNS_DIFF_PAIR_DIMENSIONS` (pcbnew/dialogs/dialog_pns_diff_pair_dimensions.cpp): what
@@ -15,18 +15,18 @@
  * the class.
  */
 import { type JSX, useReducer, useRef, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
 import {
   UNIT_BINDER,
   type UNIT_BINDER_UNITS_PROVIDER,
-} from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/widgets/unit_binder.js';
 import type { PnsRouterSizes } from '../router/pns_router.js';
 import {
   DIALOG_PNS_DIFF_PAIR_DIMENSIONS_BASE,
   type UNIT,
 } from './dialog_pns_diff_pair_dimensions_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `SIZES_SETTINGS::DiffPairViaGap()`: the trace gap while "same as trace gap" holds. */
 function DiffPairViaGap(aSizes: PnsRouterSizes): number {

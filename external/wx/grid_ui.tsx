@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The page's half of `wxGrid`: it draws a grid model (`grid.ts`, a WX_GRID
  * for KiCad's grids) as the shared `.ze-grid` table, and turns the page's

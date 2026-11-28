@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Routing a line around an obstacle.
@@ -19,10 +19,10 @@
  * answer without changing which way round it went would be worse than useless.
  */
 import { describe, expect, it } from 'vitest';
-import { walkaround } from '@ziroeda/pcbnew/router/pns_walkaround.js';
-import { pointInside, pointOnEdge } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { segmentHull, viaHull } from '@ziroeda/pcbnew/router/pns_utils.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { walkaround } from '@vyzorix/pcbnew/router/pns_walkaround.js';
+import { pointInside, pointOnEdge } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { segmentHull, viaHull } from '@vyzorix/pcbnew/router/pns_utils.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const P = (x: number, y: number): Vec2 => ({ x, y });
 const at = (c: readonly Vec2[] | null): string[] => (c ?? []).map((p) => `${p.x},${p.y}`);

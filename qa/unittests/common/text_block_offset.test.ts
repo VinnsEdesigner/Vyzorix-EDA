@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where a laid-out block sits relative to the text's position —
@@ -20,7 +20,7 @@
  * and the pour's knockout hull inherited the error.
  */
 import { describe, it, expect } from 'vitest';
-import { interline, textBlockOffset } from '@ziroeda/common/font/stroke_font.js';
+import { interline, textBlockOffset } from '@vyzorix/common/font/stroke_font.js';
 
 const SIZE = 2032000; // 2.032 mm in pcbnew IU
 const PEN = 304800; // 0.3048 mm

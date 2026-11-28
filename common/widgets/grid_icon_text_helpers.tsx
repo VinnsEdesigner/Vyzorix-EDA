@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/widgets/grid_icon_text_helpers.h` + `common/widgets/grid_icon_text_helpers.cpp`:
@@ -15,7 +15,7 @@ import {
   type wxGridCellDrawn,
   wxGridCellChoiceEditor,
   wxGridCellRenderer,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 
 export class GRID_CELL_ICON_TEXT_RENDERER extends wxGridCellRenderer implements wxGridCellDrawn {
   constructor(

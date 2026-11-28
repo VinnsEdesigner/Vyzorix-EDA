@@ -1,6 +1,6 @@
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { routeHeadless } from '@ziroeda/pcbnew/router/route_headless.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { routeHeadless } from '@vyzorix/pcbnew/router/route_headless.js';
 import { describe, expect, it } from 'vitest';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 

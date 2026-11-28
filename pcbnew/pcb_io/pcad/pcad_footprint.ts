@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_footprint.cpp` / `.h`: a placed `pattern`, read
@@ -10,11 +10,11 @@
  * kept.
  */
 
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import { FOOTPRINT } from '../../footprint.js';

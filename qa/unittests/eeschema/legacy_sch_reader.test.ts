@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The legacy `.sch` reader, against KiCad's own conversion of the same project.
@@ -36,9 +36,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { computeNetlist, readSchematic } from '@ziroeda/eeschema';
-import { readLegacySymbolLibrary } from '@ziroeda/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { computeNetlist, readSchematic } from '@vyzorix/eeschema';
+import { readLegacySymbolLibrary } from '@vyzorix/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
 import {
   legacyLibrarySymbols,
   legacyRootFile,
@@ -46,8 +46,8 @@ import {
   modernSheetFile,
   readLegacyProject,
   transformToOrientation,
-} from '@ziroeda/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const data = (name: string): string =>
   readFileSync(

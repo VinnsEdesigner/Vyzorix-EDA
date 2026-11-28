@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets (wxWindows Library Licence).
 /**
  * `wxSimplebook`: a book with no tabs and no frame, showing one page. Every page stays in the

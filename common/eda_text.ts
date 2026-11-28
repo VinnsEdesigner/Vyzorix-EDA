@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eda_text.h` / `common/eda_text.cpp`: `EDA_TEXT`, the mix-in that handles
@@ -19,17 +19,17 @@
  * …>`), and a mapped type carries only public members.
  */
 
-import { IsEeschemaType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_0, EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { GetRotated, RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { IsEeschemaType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_0, EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { GetRotated, RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { CALLBACK_GAL } from './callback_gal.js';
 import { type Color4d, COLOR4D_UNSPECIFIED } from './gal/color4d.js';
 import { CTL_OMIT_COLOR, CTL_OMIT_HYPERLINK } from './ctl_flags.js';
@@ -73,8 +73,8 @@ import {
   TYPE_STRING,
 } from './properties/property.js';
 import { PROPERTY_MANAGER, REGISTER_TYPE } from './properties/property_mgr.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // `eda_text.h` includes `font/text_attributes.h`; an importer of this module sees the enums too.
 export { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from './font/text_attributes.js';

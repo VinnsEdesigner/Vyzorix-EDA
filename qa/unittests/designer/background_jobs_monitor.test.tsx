@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BACKGROUND_JOBS_MONITOR`, its status-bar panes and `BACKGROUND_JOB_LIST`,
@@ -12,9 +12,9 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import {
   BackgroundJobsMonitor,
   backgroundJobsMonitor,
-} from '@ziroeda/common/background_jobs_monitor.js';
-import { BackgroundJobList } from '@ziroeda/common/background_jobs_monitor_ui.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
+} from '@vyzorix/common/background_jobs_monitor.js';
+import { BackgroundJobList } from '@vyzorix/common/background_jobs_monitor_ui.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
 
 afterEach(() => {
   cleanup();

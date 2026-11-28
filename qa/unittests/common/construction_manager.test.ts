@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/tool/construction_manager.h` + `common/tool/construction_manager.cpp`
@@ -8,25 +8,25 @@
  * `drawConstructionGeom`). Every expectation is worked by hand from the C++,
  * never read back off the code under test.
  */
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { HALF_LINE } from '@ziroeda/kimath/src/geometry/half_line.js';
-import { LINE } from '@ziroeda/kimath/src/geometry/line.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EDA_ITEM, type INSPECTOR, INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { HALF_LINE } from '@vyzorix/kimath/src/geometry/half_line.js';
+import { LINE } from '@vyzorix/kimath/src/geometry/line.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EDA_ITEM, type INSPECTOR, INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
 import {
   CONSTRUCTION_MANAGER_SOURCE,
   type CONSTRUCTION_ITEM_BATCH,
   SNAP_MANAGER,
-} from '@ziroeda/common/tool/construction_manager.js';
+} from '@vyzorix/common/tool/construction_manager.js';
 import {
   CONSTRUCTION_GEOM,
   drawConstructionGeom,
-} from '@ziroeda/common/preview_items/construction_geom.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { KICAD_T as KT } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/preview_items/construction_geom.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { KICAD_T as KT } from '@vyzorix/core/typeinfo.js';
 import { describe, expect, it, vi } from 'vitest';
 
 /** A bare EDA_ITEM: only identity (`Item` in a `CONSTRUCTION_ITEM`) matters here. */

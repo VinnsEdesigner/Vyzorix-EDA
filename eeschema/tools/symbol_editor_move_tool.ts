@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDITOR_MOVE_TOOL` (eeschema/tools/symbol_editor_move_tool.{h,cpp}): the symbol editor's
  * interactive move of its selection, and Align Items to Grid.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IS_MOVING, IS_PASTED } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { ACTIONS, CURSOR_EVENT_TYPE } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IS_MOVING, IS_PASTED } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { ACTIONS, CURSOR_EVENT_TYPE } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
@@ -25,13 +25,13 @@ import {
   SYNCRONOUS_TOOL_STATE,
   TA_UNDO_REDO_PRE,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import { SCH_PIN } from '../sch_pin.js';
@@ -40,7 +40,7 @@ import { EE_GRID_HELPER } from './ee_grid_helper.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
 import { SYMBOL_EDITOR_PIN_TOOL } from './symbol_editor_pin_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 enum AXIS_LOCK {
   NONE,

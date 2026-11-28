@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol-level operations on a library definition. Counterpart:
@@ -15,52 +15,52 @@ import {
   TYPE_BOOL,
   TYPE_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { type Reporter, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { isList, head, str, atom, type SList } from '@ziroeda/sexpr/types.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { type Reporter, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { isList, head, str, atom, type SList } from '@vyzorix/sexpr/types.js';
 import type { LibGraphic, LibPin, LibSymbol, LibSymbolUnit, SchField, Vec2 } from './types.js';
 import { writeLibSymbolNode } from './sch_io/sexpr/write-symbol-lib.js';
 import { MANDATORY_FIELDS } from './tools/properties.js';
 import { symbolUnitCount, unitDisplayName } from './tools/symbol_unit.js';
-import { expandStackedPinNotation } from '@ziroeda/common/string_utils.js';
-import { ResolveTextVars as resolveTextVarsE3 } from '@ziroeda/common/common.js';
-import type { EDA_ITEM, INSPECTOR, OutStr } from '@ziroeda/common/eda_item.js';
+import { expandStackedPinNotation } from '@vyzorix/common/string_utils.js';
+import { ResolveTextVars as resolveTextVarsE3 } from '@vyzorix/common/common.js';
+import type { EDA_ITEM, INSPECTOR, OutStr } from '@vyzorix/common/eda_item.js';
 import {
   IGNORE_PARENT_GROUP,
   INSPECT_RESULT,
   type RECURSE_MODE,
-} from '@ziroeda/common/eda_item.js';
-import { IS_NEW, STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { newKiid as newKiidE3 } from '@ziroeda/common/kiid.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { EMBEDDED_FILE, EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { type SearchTerm, searchTerm } from '@ziroeda/common/eda_pattern_match.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+} from '@vyzorix/common/eda_item.js';
+import { IS_NEW, STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { newKiid as newKiidE3 } from '@vyzorix/common/kiid.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { EMBEDDED_FILE, EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { type SearchTerm, searchTerm } from '@vyzorix/common/eda_pattern_match.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import {
   COLOR4D_UNSPECIFIED,
   COLOR4D_WHITE,
   color4dEquals,
   desaturate,
   mix,
-} from '@ziroeda/common/gal/color4d.js';
+} from '@vyzorix/common/gal/color4d.js';
 import type { SCH_PLOT_OPTS } from './sch_plotter.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   FIELD_T,
   MANDATORY_FIELDS as MANDATORY_FIELD_IDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { wxCmp, wxFormat } from '@ziroeda/wx/wxstring.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { MULTIVECTOR } from '@ziroeda/core/multivector.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { wxCmp, wxFormat } from '@vyzorix/wx/wxstring.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { MULTIVECTOR } from '@vyzorix/core/multivector.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import { DEFAULT_PIN_NAME_OFFSET } from './default_values.js';
 import { SCH_FIELD } from './sch_field.js';
 import { AUTOPLACE_ALGO, BODY_STYLE, SCH_ITEM } from './sch_item.js';
@@ -70,8 +70,8 @@ import { SCH_SHAPE } from './sch_shape.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import { SCH_TEXT } from './sch_text.js';
 import { SYMBOL } from './symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The two properties a `.kicad_sym` writes as fields but KiCad does not keep as

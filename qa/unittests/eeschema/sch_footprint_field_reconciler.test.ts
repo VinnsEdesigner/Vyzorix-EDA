@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SCH_FOOTPRINT_FIELD_RECONCILER` (eeschema/sch_footprint_field_reconciler.cpp,
  * 10.0.6), after `qa/tests/eeschema/test_sch_footprint_field_reconciler.cpp`.
@@ -10,19 +10,19 @@
  * walk is exercised.
  */
 import { describe, expect, it } from 'vitest';
-import { IMPORT_PROJ_PROPS } from '@ziroeda/common/import_proj_properties.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { RPT_SEVERITY_INFO, Reporter } from '@ziroeda/common/reporter.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ReconcileImportedFootprintFields } from '@ziroeda/eeschema/files-io.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_FOOTPRINT_FIELD_RECONCILER } from '@ziroeda/eeschema/sch_footprint_field_reconciler.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { IMPORT_PROJ_PROPS } from '@vyzorix/common/import_proj_properties.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { RPT_SEVERITY_INFO, Reporter } from '@vyzorix/common/reporter.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ReconcileImportedFootprintFields } from '@vyzorix/eeschema/files-io.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_FOOTPRINT_FIELD_RECONCILER } from '@vyzorix/eeschema/sch_footprint_field_reconciler.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 function build(footprints: string[][]): { schematic: SCHEMATIC; symbols: SCH_SYMBOL[] } {
   const project = new PROJECT();

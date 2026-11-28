@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The toolbar ids routed to the frame's TOOL_MANAGER on the live canvas (W2): each
@@ -7,10 +7,10 @@
  * tool registered for it, so a click does something.
  */
 import { resolve } from 'node:path';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { GAL_ROUTED_IDS, schToolbarAction } from '@ziroeda/eeschema/toolbars_sch_editor.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { GAL_ROUTED_IDS, schToolbarAction } from '@vyzorix/eeschema/toolbars_sch_editor.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

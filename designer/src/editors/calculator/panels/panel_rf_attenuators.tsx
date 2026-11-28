@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "RF Attenuators" panel, PI, Tee, bridged Tee and resistive splitter.
@@ -7,7 +7,7 @@
  */
 
 import { useMemo, useState, type JSX } from 'react';
-import { ATTENUATORS, AttenuatorType, calculateAttenuator, printfG } from '@ziroeda/pcb_calculator';
+import { ATTENUATORS, AttenuatorType, calculateAttenuator, printfG } from '@vyzorix/pcb_calculator';
 import { Field, Group, parseNum } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { CALC_ART_SIZE } from '../art_sizes.js';
@@ -17,9 +17,9 @@ import {
   type CalcAttenuatorName,
   type PcbCalculatorAttenuator,
 } from '../../../prefs/settings.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The radio selection is `attenuators.type` and it indexes this list, which is

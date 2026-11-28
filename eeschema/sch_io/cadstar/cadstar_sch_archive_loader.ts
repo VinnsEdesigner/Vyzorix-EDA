@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp` / `.h`: converts a parsed CADSTAR
@@ -53,33 +53,33 @@ import {
   type SYMDEF_ID,
   type TERMINAL_ID,
   type TEXTCODE_ID,
-} from '@ziroeda/common/io/cadstar/cadstar_archive_parser.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { SCH_IU_PER_MM, schIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
+} from '@vyzorix/common/io/cadstar/cadstar_archive_parser.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { SCH_IU_PER_MM, schIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
 import {
   type Reporter,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
+} from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
 import {
   ESCAPE_CONTEXT,
   EscapeString,
   ReplaceIllegalFileNameChars,
   wxStringSplit,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KiCadSchematicFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import { MIRROR } from '@ziroeda/kimath/src/core/mirror.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KiCadSchematicFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import { MIRROR } from '@vyzorix/kimath/src/core/mirror.js';
 import {
   ANGLE_0,
   ANGLE_45,
@@ -91,12 +91,12 @@ import {
   ANGLE_VERTICAL,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNorm, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNorm, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { BUS_ALIAS } from '../../bus_alias.js';
 import { drawItemLess, LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_BUS_WIRE_ENTRY } from '../../sch_bus_entry.js';
@@ -132,8 +132,8 @@ import {
   type BUS_ID,
   type SYMBOL_ID,
 } from './cadstar_sch_archive_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export const PartNameFieldName = 'Part Name';
 export const PartNumberFieldName = 'Part Number';

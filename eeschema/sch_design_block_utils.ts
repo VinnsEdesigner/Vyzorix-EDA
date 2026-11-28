@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_design_block_utils.cpp`: the schematic editor's half of design
@@ -18,16 +18,16 @@
  * The modals are the design block pane's (`DESIGN_BLOCK_PANE_DIALOGS`), all
  * asynchronous here.
  */
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { SAVE_T } from '@ziroeda/common/design_block_library_adapter.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { wxGetTempDir, wxRemoveFile, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { SAVE_T } from '@vyzorix/common/design_block_library_adapter.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { wxGetTempDir, wxRemoveFile, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_COMMIT } from './sch_commit.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import { SCH_GROUP } from './sch_group.js';
@@ -36,8 +36,8 @@ import { SCH_IO_KICAD_SEXPR } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_SCREEN } from './sch_screen.js';
 import { SCH_SHEET } from './sch_sheet.js';
 import { SCH_SHEET_PATH } from './sch_sheet_path.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 let s_tempCounter = 0;
 

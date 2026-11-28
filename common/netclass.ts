@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/netclass.h` / `common/netclass.cpp`: `NETCLASS`, a collection of
@@ -10,8 +10,8 @@
 import { type Color4d, COLOR4D_UNSPECIFIED } from './gal/color4d.js';
 import { pcbIUScale, schIUScale } from './eda_units.js';
 import { wildCompareString } from './string_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // Initial values for netclass initialization
 // track to track and track to pads clearance.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Table cells wired into the mechanisms that walk item kinds: hit-testing,
@@ -10,14 +10,14 @@
  * audit on #178 turned up.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { deleteByIds } from '@ziroeda/eeschema/tools/mutate.js';
-import { moveItems } from '@ziroeda/eeschema/tools/move.js';
-import { copySelectionText } from '@ziroeda/eeschema/tools/clipboard.js';
-import { tableCellId } from '@ziroeda/eeschema/tools/table_cells.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { deleteByIds } from '@vyzorix/eeschema/tools/mutate.js';
+import { moveItems } from '@vyzorix/eeschema/tools/move.js';
+import { copySelectionText } from '@vyzorix/eeschema/tools/clipboard.js';
+import { tableCellId } from '@vyzorix/eeschema/tools/table_cells.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const mm = (n: number): number => n * 10000;
 const TABLE = 't-1';

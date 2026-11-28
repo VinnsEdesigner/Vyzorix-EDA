@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLECELL_PROPERTIES` (pcbnew/dialogs/dialog_tablecell_properties.cpp): one or more cells
@@ -7,14 +7,14 @@
  * "Edit Table Cell Properties" commit; and its window on DIALOG_TABLECELL_PROPERTIES_BASE.
  */
 import { type JSX, useState } from 'react';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { IN_EDIT } from '@ziroeda/common/eda_item_flags.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { GetPenSizeForBold, GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { GetPenSizeForBold, GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
 import { BOARD_COMMIT, SKIP_CONNECTIVITY } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { PCB_TABLE } from '../pcb_table.js';
@@ -22,7 +22,7 @@ import type { PCB_TABLECELL } from '../pcb_tablecell.js';
 import { PCB_TEXT_SYNTAX_HELP } from '../pcb_text_help_md.js';
 import { DIALOG_TABLECELL_PROPERTIES_BASE } from './dialog_tablecell_properties_base.js';
 import type { HALIGN, VALIGN } from './dialog_text_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export enum TABLECELL_PROPS_RETVALUE {
   TABLECELL_PROPS_CANCEL,

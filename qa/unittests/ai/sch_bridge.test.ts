@@ -9,19 +9,19 @@ import {
   readZsch,
   schBridge,
   searchIndex,
-} from '@ziroeda/ai/sch_bridge.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { loadRecordsDetached } from '@ziroeda/eeschema/sch_record_bridge.js';
-import { schErcLines } from '@ziroeda/eeschema/sch_script_api.js';
-import { enumeratePins, symbolBodyBBox } from '@ziroeda/eeschema';
-import { serializeSchematic } from '@ziroeda/eeschema/index.js';
-import type { SchScriptApi } from '@ziroeda/eeschema/sch_script_api.js';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import type { EditCommand } from '@ziroeda/eeschema/tools/command.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
-import { parse } from '@ziroeda/sexpr/index.js';
+} from '@vyzorix/ai/sch_bridge.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { loadRecordsDetached } from '@vyzorix/eeschema/sch_record_bridge.js';
+import { schErcLines } from '@vyzorix/eeschema/sch_script_api.js';
+import { enumeratePins, symbolBodyBBox } from '@vyzorix/eeschema';
+import { serializeSchematic } from '@vyzorix/eeschema/index.js';
+import type { SchScriptApi } from '@vyzorix/eeschema/sch_script_api.js';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import type { EditCommand } from '@vyzorix/eeschema/tools/command.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const lib = (file: string, qualified: string): LibSymbol => {

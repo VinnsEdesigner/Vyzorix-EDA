@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The local store at rest: every record sealed under a key that exists only
  * while the account is open.
@@ -30,7 +30,7 @@ import { ab, decryptSecret, encryptSecret } from '../cloud/crypto.js';
 
 let vaultKey: Uint8Array | null = null;
 
-const LABEL = new TextEncoder().encode('ziro-local-vault-v1');
+const LABEL = new TextEncoder().encode('vyzorix-local-vault-v1');
 
 /** Derive the vault key from the master key and install it; null locks. */
 export async function setLocalVaultFromMasterKey(masterKey: Uint8Array | null): Promise<void> {

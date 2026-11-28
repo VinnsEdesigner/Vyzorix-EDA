@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHIM` (common/dialog_shim.cpp), the base every KiCad dialog derives
@@ -19,7 +19,7 @@ import type {
   CSSProperties,
   Ref,
 } from 'react';
-import { Dialog, isSingleLineEntry, pressDefaultButton } from '@ziroeda/wx/dialog.js';
+import { Dialog, isSingleLineEntry, pressDefaultButton } from '@vyzorix/wx/dialog.js';
 import { PgmOrNull } from './pgm_base.js';
 import { DIALOG_GEOMETRY_KEY } from './settings/common_settings.js';
 
@@ -136,7 +136,7 @@ export {
   pushModalCancel,
   resetModalStack,
   useModalEscape,
-} from '@ziroeda/wx/dialog.js';
+} from '@vyzorix/wx/dialog.js';
 
 // ---------------------------------------------------------------------------
 // The standard button row: `wxStdDialogButtonSizer`, which is wx's (wx/sizer.h), so it lives in
@@ -145,7 +145,7 @@ export {
 export {
   StdDialogButtonSizer as StdDialogButtons,
   type StdDialogButtonSizerProps as StdDialogButtonsProps,
-} from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/sizer.js';
 
 // ---------------------------------------------------------------------------
 // The dialog window.

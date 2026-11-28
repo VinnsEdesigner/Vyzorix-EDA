@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * CONVERT_SETTINGS_DIALOG's window (pcbnew/tools/convert_tool.cpp:66-237): the radios the caller
@@ -8,11 +8,11 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CONVERT_SETTINGS, CONVERT_STRATEGY } from '@ziroeda/pcbnew/pcbnew_settings.js';
+import { CONVERT_SETTINGS, CONVERT_STRATEGY } from '@vyzorix/pcbnew/pcbnew_settings.js';
 import {
   CONVERT_SETTINGS_DIALOG,
   ConvertSettingsDialog,
-} from '@ziroeda/pcbnew/tools/convert_settings_dialog.js';
+} from '@vyzorix/pcbnew/tools/convert_settings_dialog.js';
 
 afterEach(cleanup);
 

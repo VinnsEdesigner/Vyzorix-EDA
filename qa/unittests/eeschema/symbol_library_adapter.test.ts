@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_LIBRARY_ADAPTER (libraries/symbol_library_adapter.cpp) and SCH_IO_MGR (sch_io_mgr.cpp):
@@ -7,29 +7,29 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { KICTL_CREATE } from '@ziroeda/common/kiway_player.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LIBRARY_MANAGER, LOAD_STATUS } from '@ziroeda/common/libraries/library_manager.js';
+import { KICTL_CREATE } from '@vyzorix/common/kiway_player.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LIBRARY_MANAGER, LOAD_STATUS } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 import {
   MEMORY_FILESYSTEM,
   wxFileExists,
   wxMountFileSystem,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
+} from '@vyzorix/wx/filefn.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
 import {
   SAVE_T,
   SYMBOL_LIBRARY_ADAPTER,
   SYMBOL_TYPE,
-} from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { SCH_FILE_T, SCH_IO_MGR } from '@ziroeda/eeschema/sch_io/sch_io_mgr.js';
+} from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import { SCH_FILE_T, SCH_IO_MGR } from '@vyzorix/eeschema/sch_io/sch_io_mgr.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const DATA = resolve(__dirname, '../../data');

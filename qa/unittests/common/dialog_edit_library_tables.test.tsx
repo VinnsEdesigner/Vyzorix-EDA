@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /** DIALOG_EDIT_LIBRARY_TABLES (common/dialogs/dialog_edit_library_tables.cpp). */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DIALOG_EDIT_LIBRARY_TABLES } from '@ziroeda/common/dialogs/dialog_edit_library_tables.js';
+import { DIALOG_EDIT_LIBRARY_TABLES } from '@vyzorix/common/dialogs/dialog_edit_library_tables.js';
 import { unmarked } from '../translation/unmarked.js';
 
 afterEach(cleanup);

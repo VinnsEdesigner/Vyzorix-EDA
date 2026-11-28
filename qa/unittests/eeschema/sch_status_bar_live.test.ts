@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_BASE_FRAME::UpdateStatusBar` (sch_base_frame.cpp:252), which TOOL_MANAGER::UpdateUI runs
@@ -7,8 +7,8 @@
  * 3. Unported, the schematic's X/Y and dx/dy panes never moved off their placeholders.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MM, mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

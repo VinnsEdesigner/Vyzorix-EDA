@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A read-only mount - KiCad's installed libraries, here the hosted symbol downloads - is read by
  * KiCad's code but never written through the wx helpers, and reports nothing in it writable.
@@ -15,7 +15,7 @@ import {
   wxRemoveFile,
   wxRenameFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { afterEach, expect, it } from 'vitest';
 
 let unmount: (() => void) | null = null;

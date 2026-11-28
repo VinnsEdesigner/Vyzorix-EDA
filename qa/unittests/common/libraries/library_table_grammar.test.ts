@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The library table on the live classes: LIBRARY_TABLE over the PEGTL grammar
@@ -12,13 +12,13 @@
  * all, so those are reproduced, not smoothed over.
  */
 import { describe, expect, it } from 'vitest';
-import { ExpandEnvVarSubstitutions, type TextVarResolverFn } from '@ziroeda/common/common.js';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
+import { ExpandEnvVarSubstitutions, type TextVarResolverFn } from '@vyzorix/common/common.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 
 const REAL_TABLE = `(fp_lib_table
   (version 7)

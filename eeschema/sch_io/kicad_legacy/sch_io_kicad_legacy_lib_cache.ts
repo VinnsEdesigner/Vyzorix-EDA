@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The legacy `.lib` symbol library reader — `SCH_IO_KICAD_LEGACY_LIB_CACHE`
@@ -37,11 +37,11 @@
  * both exact, so nothing is lost on the way through.
  */
 
-import { atom, list, str, type SList, type SNode } from '@ziroeda/sexpr/index.js';
+import { atom, list, str, type SList, type SNode } from '@vyzorix/sexpr/index.js';
 import { fx, fy, kiRound, mil, mm, ParseError, Scanner } from './sch_io_kicad_legacy_helpers.js';
-import { convertToNewOverbarNotation } from '@ziroeda/common/string_utils.js';
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
+import { convertToNewOverbarNotation } from '@vyzorix/common/string_utils.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
 import type { LibSymbol } from '../../types.js';
 import { readSymbolLib } from '../sexpr/read-schematic.js';
 

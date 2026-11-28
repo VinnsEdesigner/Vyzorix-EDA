@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_ASSIGN_COMPONENT_CLASSES and its assignment / condition panels
@@ -9,15 +9,15 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { CONDITION_TYPE } from '@ziroeda/common/project/component_class_settings.js';
-import { COMPONENT_CLASS_MANAGER } from '@ziroeda/pcbnew/component_classes/component_class_manager.js';
+import { CONDITION_TYPE } from '@vyzorix/common/project/component_class_settings.js';
+import { COMPONENT_CLASS_MANAGER } from '@vyzorix/pcbnew/component_classes/component_class_manager.js';
 import {
   type ComponentClassesData,
   GenerateAssignmentData,
   PANEL_ASSIGN_COMPONENT_CLASSES,
   PanelPcbComponentClasses,
-} from '@ziroeda/pcbnew/dialogs/panel_assign_component_classes.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/panel_assign_component_classes.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 afterEach(cleanup);
 

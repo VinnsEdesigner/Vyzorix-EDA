@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2001-2017 Peter Selinger. Ported by ZiroEDA and contributors.
+// Copyright (C) 2001-2017 Peter Selinger. Ported by Vyzorix EDA and contributors.
 /**
  * `thirdparty/potrace/src/decompose.cpp`: decompose a bitmap into closed
  * boundary paths, then order them into a tree (`pathlist_to_tree`) so that

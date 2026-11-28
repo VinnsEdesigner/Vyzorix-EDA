@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/drawing_sheet/ds_painter.h` + `common/drawing_sheet/ds_painter.cpp`
@@ -16,10 +16,10 @@
  * units (`SCH_IU_PER_MM`); `m_iuScale` converts to the host's.
  */
 
-import { BOX2I, BOX2ISafe } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 as VECTOR2D, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BOX2I, BOX2ISafe } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 as VECTOR2D, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { brightened, brightness, type Color4d, LEGACY_COLORS } from '../gal/color4d.js';
 import { EDA_ITEM } from '../eda_item.js';
 import { type EdaIuScale, SCH_IU_PER_MM } from '../eda_units.js';

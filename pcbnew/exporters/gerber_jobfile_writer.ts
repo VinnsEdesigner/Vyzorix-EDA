@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBER_JOBFILE_WRITER` — `pcbnew/exporters/gerber_jobfile_writer.cpp` and
@@ -15,25 +15,25 @@
  * `SetDate`'s. `GenerationSoftware` names us, not KiCad (common/generator.ts).
  */
 
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { ExpandTextVars } from '@ziroeda/common/common.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { parseColor4d } from '@ziroeda/common/gal/color4d.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { parseColor4d } from '@vyzorix/common/gal/color4d.js';
 import {
   GBR_NC_STRING_FORMAT,
   GbrMakeCreationDateAttributeString,
   GbrMakeProjectGUIDfromString,
-} from '@ziroeda/common/gbr_metadata.js';
-import { GENERATOR_APPLICATION, GENERATOR_VENDOR } from '@ziroeda/common/generator.js';
-import { IsCopperLayer, IsUserLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
+} from '@vyzorix/common/gbr_metadata.js';
+import { GENERATOR_APPLICATION, GENERATOR_VENDOR } from '@vyzorix/common/generator.js';
+import { IsCopperLayer, IsUserLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
 import {
   type Reporter,
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
-} from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from '../board.js';
 import {
   BOARD_STACKUP,
@@ -43,8 +43,8 @@ import {
 } from '../board_stackup_manager/board_stackup.js';
 import { GetStandardColors } from '../board_stackup_manager/stackup_predefined_prms.js';
 import { splitFileName } from './gendrill_writer_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // A helper enum to handle sides of some layers (silk, mask)
 export enum ONSIDE {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_group.h` / `eeschema/sch_group.cpp`: `SCH_GROUP`, a named set of
@@ -9,28 +9,28 @@
  * Not here: `ViewGetLOD`, `Plot`, `GetMenuImage`, `SCH_GROUP_DESC`.
  */
 
-import { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import { PROPERTY, TYPE_CAST, TYPE_STRING } from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import type { EDA_ITEM, INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { IGNORE_PARENT_GROUP, INSPECT_RESULT, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { ENDPOINT, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import { PROPERTY, TYPE_CAST, TYPE_STRING } from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import type { EDA_ITEM, INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { IGNORE_PARENT_GROUP, INSPECT_RESULT, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { type SCH_COMMIT_LIKE, SCH_ITEM } from './sch_item.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface SCH_GROUP extends EDA_GROUP {}
 

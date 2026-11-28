@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Snap to grid" — `GAL_DISPLAY_OPTIONS::m_gridSnapping`, and the one method
@@ -37,11 +37,11 @@ import { join } from 'node:path';
 import {
   gridSnappingEnabled,
   type GridSnapping,
-} from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import { GRID_SNAP_CHOICES } from '@ziroeda/common/dialogs/panel_gal_options.js';
-import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import { GRID_SNAP_CHOICES } from '@vyzorix/common/dialogs/panel_gal_options.js';
+import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');

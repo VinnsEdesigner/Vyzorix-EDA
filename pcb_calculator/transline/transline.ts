@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Shared transmission-line infrastructure: physical constants, skin depth,
@@ -24,7 +24,7 @@ export interface TranslineElectrical {
   murC: number;
 }
 
-export type { TranslineAnalysis } from '@ziroeda/common/transline_calculations/tc_common.js';
+export type { TranslineAnalysis } from '@vyzorix/common/transline_calculations/tc_common.js';
 
 /** Skin depth δ = sqrt(1/(π·f·µ·σ)). */
 export function skinDepth(frequencyHz: number, sigma: number, murC: number): number {

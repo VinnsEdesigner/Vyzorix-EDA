@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FP_LIB_TABLE_BASE` (pcbnew/dialogs/panel_fp_lib_table_base.cpp): the tables' notebook, the row buttons, and the read-only grid of path
@@ -10,9 +10,9 @@
  * table is the user's own, chaining the hosted set, and Reset makes it again as a new install has it.
  */
 import type { JSX } from 'react';
-import type { LIB_TABLE_BASE_PROPS } from '@ziroeda/common/dialogs/lib_table_panel.js';
-import { SplitButton } from '@ziroeda/common/widgets/split_button.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
+import type { LIB_TABLE_BASE_PROPS } from '@vyzorix/common/dialogs/lib_table_panel.js';
+import { SplitButton } from '@vyzorix/common/widgets/split_button.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -23,10 +23,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { Button } from '@ziroeda/wx/controls.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { Button } from '@vyzorix/wx/controls.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PANEL_FP_LIB_TABLE_BASE(p: LIB_TABLE_BASE_PROPS): JSX.Element {
   return (

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/io/io_base.h` / `common/io/io_base.cpp`: the base of every
@@ -13,7 +13,7 @@
 
 import { IO_ERROR } from '../exceptions.js';
 import { fileFilter } from '../wildcards_and_files_ext.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import type { PROGRESS_REPORTER } from '../progress_reporter.js';
 import type { Reporter } from '../reporter.js';
 import { RPT_SEVERITY_UNDEFINED, type Severity } from '../reporter.js';

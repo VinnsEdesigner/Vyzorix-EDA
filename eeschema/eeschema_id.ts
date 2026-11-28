@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/eeschema_id.h`: the schematic editor's own command ids, after common/id.ts's.
  */
-import { main_id } from '@ziroeda/common/id.js';
+import { main_id } from '@vyzorix/common/id.js';
 
 /**
  * The maximum number of units per package.

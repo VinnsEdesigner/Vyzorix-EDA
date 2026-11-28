@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Geometric reannotation: renumber every footprint from where it sits.
@@ -73,9 +73,9 @@
  * does not reserve 3 under `F_R`.
  */
 import { type JSX, useState } from 'react';
-import { IsOK } from '@ziroeda/common/confirm.js';
-import { pcbIUScale, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { IsOK } from '@vyzorix/common/confirm.js';
+import { pcbIUScale, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
@@ -83,17 +83,17 @@ import {
   RPT_SEVERITY_WARNING,
   type ReportLine,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { GRID_MENU } from '@ziroeda/common/tool/grid_menu.js';
-import { parseUnitValue } from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/reporter.js';
+import { GRID_MENU } from '@vyzorix/common/tool/grid_menu.js';
+import { parseUnitValue } from '@vyzorix/common/widgets/unit_binder.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import { DIALOG_BOARD_REANNOTATE_BASE } from './dialog_board_reannotate_base.js';
-import { strNumCmp, wildCompareString } from '@ziroeda/common/string_utils.js';
+import { strNumCmp, wildCompareString } from '@vyzorix/common/string_utils.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { FOOTPRINT } from '../footprint.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `MINGRID`, the grid `RoundToGrid` falls back to when it is handed 0. */
 export const REANNOTATE_MIN_GRID = 1000;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
- * The tab's link to the AI agent running on the user's machine (`npx ziroeda-agent`): whether
+ * The tab's link to the AI agent running on the user's machine (`npx vyzorix-agent`): whether
  * it is there and which AI it drives, and - while it is - a live link over which tool calls from
  * the user's own AI app (Claude Code, Cursor, Codex... connected to the agent as an MCP server)
  * reach this tab. Each runs like a panel tool call (runAiTool) and its answer goes back.
@@ -92,7 +92,7 @@ export function AgentStatus({ agent }: { agent: AgentState }): JSX.Element {
   if (!agent.connected)
     return (
       <div className="ze-ai-agent ze-ai-agent-off" data-testid="ai-agent-status">
-        Connect your AI: run <code>npx ziroeda-agent</code> in a terminal.
+        Connect your AI: run <code>npx vyzorix-agent</code> in a terminal.
       </div>
     );
 
@@ -100,7 +100,7 @@ export function AgentStatus({ agent }: { agent: AgentState }): JSX.Element {
     <div className="ze-ai-agent ze-ai-agent-on" data-testid="ai-agent-status">
       Connected
       {agent.engine ? `: ${agent.engine === 'claude-code' ? 'Claude Code' : agent.engine}` : ''}.{' '}
-      From your own AI app, add the MCP server <code>npx ziroeda-agent --mcp</code>.
+      From your own AI app, add the MCP server <code>npx vyzorix-agent --mcp</code>.
     </div>
   );
 }

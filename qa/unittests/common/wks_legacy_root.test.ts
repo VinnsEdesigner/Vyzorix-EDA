@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A drawing sheet with a legacy root token.
@@ -28,8 +28,8 @@ import {
   serializeDrawingSheet,
   type WksText,
   type WksSheet,
-} from '@ziroeda/common/drawing_sheet/index.js';
-import { WKS_FILE_VERSION } from '@ziroeda/common/drawing_sheet/types.js';
+} from '@vyzorix/common/drawing_sheet/index.js';
+import { WKS_FILE_VERSION } from '@vyzorix/common/drawing_sheet/types.js';
 
 const LEGACY = readFileSync(
   join(import.meta.dirname, '../../data/pagelayout_logo.kicad_wks'),

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DISPLAY_FOOTPRINTS_FRAME` (cvpcb/display_footprints_frame.cpp): the frame
@@ -7,21 +7,21 @@
  * `InitDisplay` shows, titles, reports and writes in status pane 0.
  */
 import { describe, expect, it } from 'vitest';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { DISPLAY_FOOTPRINTS_FRAME } from '@ziroeda/cvpcb/display_footprints_frame.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import type { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { DISPLAY_FOOTPRINTS_FRAME } from '@vyzorix/cvpcb/display_footprints_frame.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import type { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
 import { attachFootprintFrameCanvas } from '../pcbnew/support/footprint_frame_canvas.js';
-import { BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import { fpEditKifaceSettings } from '@ziroeda/pcbnew/footprint_editor_settings.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { PCB_VIEWER_TOOLS } from '@ziroeda/pcbnew/tools/pcb_viewer_tools.js';
-import { MAGNETIC_OPTIONS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { CVPCB_SETTINGS } from '@ziroeda/cvpcb/cvpcb_settings.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import { fpEditKifaceSettings } from '@vyzorix/pcbnew/footprint_editor_settings.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { PCB_VIEWER_TOOLS } from '@vyzorix/pcbnew/tools/pcb_viewer_tools.js';
+import { MAGNETIC_OPTIONS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { CVPCB_SETTINGS } from '@vyzorix/cvpcb/cvpcb_settings.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 
 /** DISPLAY_FOOTPRINTS_FRAME on a one-library adapter, recording its title, infobar and pane 0. */
 function displayFrame(): {

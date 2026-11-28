@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MergeZonesWithSameOutline` and `AutoAssignZonePriorities`
@@ -9,16 +9,16 @@
  * the overlap and gives the zone with more of them the higher priority.
  */
 import { describe, expect, it } from 'vitest';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB, PAD_SHAPE } from '@ziroeda/pcbnew/padstack.js';
-import { AutoAssignZonePriorities, MergeZonesWithSameOutline } from '@ziroeda/pcbnew/zone_utils.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB, PAD_SHAPE } from '@vyzorix/pcbnew/padstack.js';
+import { AutoAssignZonePriorities, MergeZonesWithSameOutline } from '@vyzorix/pcbnew/zone_utils.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
 
 const MM = 1_000_000;
 

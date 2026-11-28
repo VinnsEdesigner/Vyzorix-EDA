@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Layers manager, `GERBER_LAYER_WIDGET` over `LAYER_WIDGET`.
@@ -18,7 +18,7 @@ import {
   layerContextMenu,
   renderRows,
   type RenderRow,
-} from '@ziroeda/gerbview/widgets/gerbview_layer_widget.js';
+} from '@vyzorix/gerbview/widgets/gerbview_layer_widget.js';
 import {
   GERBER_BG_COLOR,
   GERBER_DCODE_COLOR,

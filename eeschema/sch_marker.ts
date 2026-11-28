@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_marker.h` / `sch_marker.cpp`: `SCH_MARKER`, an ERC marker on a
@@ -10,36 +10,36 @@
  * `GetColorSettings( DEFAULT_THEME )` does.
  */
 
-import type { EDA_DRAW_FRAME_LIKE, EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { asEdaText } from '@ziroeda/common/eda_text.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { type KIID, KIID_PATH, kiidFromString, niluuid } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { MARKER_BASE, MARKER_T } from '@ziroeda/common/marker_base.js';
+import type { EDA_DRAW_FRAME_LIKE, EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { asEdaText } from '@vyzorix/common/eda_text.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { type KIID, KIID_PATH, kiidFromString, niluuid } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { MARKER_BASE, MARKER_T } from '@vyzorix/common/marker_base.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/reporter.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { ERC_ITEM } from './erc/erc_item.js';
 import { ERCE_T } from './erc/erc_settings.js';
 import { SCH_ITEM } from './sch_item.js';
 import type { SCH_SHEET_LIST } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /// Factor to convert the maker unit shape to internal units:
 const SCALING_FACTOR = schIUScale.mmToIU(0.15);

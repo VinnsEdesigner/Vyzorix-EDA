@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerber_draw_item.h` + `.cpp`: `GERBER_DRAW_ITEM`, one graphic
@@ -15,35 +15,35 @@
  * Not ported: `Print` / `PrintGerberPoly` (the legacy wxDC path; the GAL
  * painter draws), `Show` (a DEBUG dump).
  */
-import { EDA_ITEM, INSPECT_RESULT, type INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { type EdaUnits, toUserUnit } from '@ziroeda/common/eda_units.js';
-import { GERBER_DCODE_LAYER, GERBER_DRAW_LAYER, IsDCodeLayer } from '@ziroeda/common/layer_id.js';
-import { unescapeString as UnescapeString } from '@ziroeda/common/string_utils.js';
-import { VIEW_ITEM, type VIEW_FOR_LOD } from '@ziroeda/common/view/view_item.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
+import { EDA_ITEM, INSPECT_RESULT, type INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { type EdaUnits, toUserUnit } from '@vyzorix/common/eda_units.js';
+import { GERBER_DCODE_LAYER, GERBER_DRAW_LAYER, IsDCodeLayer } from '@vyzorix/common/layer_id.js';
+import { unescapeString as UnescapeString } from '@vyzorix/common/string_utils.js';
+import { VIEW_ITEM, type VIEW_FOR_LOD } from '@vyzorix/common/view/view_item.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
 import {
   ANGLE_0,
   ANGLE_360,
   ANGLE_HORIZONTAL,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint, TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint, TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
 import { D_CODE, APERTURE_T } from './dcode.js';
-import { GBR_NETLIST_METADATA, GBR_NETINFO_TYPE } from '@ziroeda/common/gbr_netlist_metadata.js';
+import { GBR_NETLIST_METADATA, GBR_NETINFO_TYPE } from '@vyzorix/common/gbr_netlist_metadata.js';
 import type { GERBER_FILE_IMAGE } from './gerber_file_image.js';
 import { GERBER_FILE_IMAGE_LIST } from './gerber_file_image_list.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `GBR_BASIC_SHAPE_TYPE` (`gerber_draw_item.h:50-61`), `m_ShapeType`. */
 export enum GBR_BASIC_SHAPE_TYPE {

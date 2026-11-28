@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/preview_items/angle_item.h` + `common/preview_items/angle_item.cpp`:
@@ -9,10 +9,10 @@
  * two of the shown angles are equal.
  */
 
-import { ANGLE_HORIZONTAL, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ANGLE_HORIZONTAL, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { FONT } from '../font/font.js';
 import { METRICS } from '../font/font_metrics.js';
 import { GAL_LAYER_ID } from '../layer_id.js';

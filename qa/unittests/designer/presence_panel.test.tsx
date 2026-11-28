@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PresencePanel.tsx, rendered rather than read as source text — a row that
  * is actually colored and one that just imports `peerColor` and never
@@ -8,9 +8,9 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { PresencePanel } from '@ziroeda/designer/src/ui/PresencePanel.js';
-import { peerColor } from '@ziroeda/designer/src/sync/peerColor.js';
-import type { PresenceInfo } from '@ziroeda/eeschema/browser/project_sync_transport.js';
+import { PresencePanel } from '@vyzorix/designer/src/ui/PresencePanel.js';
+import { peerColor } from '@vyzorix/designer/src/sync/peerColor.js';
+import type { PresenceInfo } from '@vyzorix/eeschema/browser/project_sync_transport.js';
 
 afterEach(cleanup);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_EDIT_FRAME's tools are initialised before the frame has its board, so the
@@ -8,20 +8,20 @@
  * comes, and MainLoop read `m_router` as null - the editor crashed on X.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   TA_MOUSE_CLICK,
   TA_MOUSE_DBLCLICK,
   TA_MOUSE_MOTION,
-} from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ROUTER_TOOL } from '@ziroeda/pcbnew/router/router_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ROUTER_TOOL } from '@vyzorix/pcbnew/router/router_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { mm, mouse, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

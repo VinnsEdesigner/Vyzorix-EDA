@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FIND's window (dialog_find.cpp) on its base: each option box reaching onOptionChanged
@@ -13,7 +13,7 @@ import {
   DEFAULT_FIND_OPTIONS,
   type DIALOG_FIND,
   DialogPcbFind,
-} from '@ziroeda/pcbnew/dialogs/dialog_find.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_find.js';
 
 afterEach(cleanup);
 

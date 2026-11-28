@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_COURTYARD_INDEX` (`pcbnew/footprint_courtyard_index.cpp`, new in
@@ -13,15 +13,15 @@
  * the downstream collision check applies.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT_COURTYARD_INDEX } from '@ziroeda/pcbnew/footprint_courtyard_index.js';
-import { DRC_CONSTRAINT_T } from '@ziroeda/pcbnew/drc/drc_rule.js';
-import { DRC_RULE_CONDITION } from '@ziroeda/pcbnew/drc/drc_rule_condition.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT_COURTYARD_INDEX } from '@vyzorix/pcbnew/footprint_courtyard_index.js';
+import { DRC_CONSTRAINT_T } from '@vyzorix/pcbnew/drc/drc_rule.js';
+import { DRC_RULE_CONDITION } from '@vyzorix/pcbnew/drc/drc_rule_condition.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const mm = (aMillimetres: number): number => pcbIUScale.mmToIU(aMillimetres);
 

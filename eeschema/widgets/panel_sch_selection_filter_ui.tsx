@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SCH_SELECTION_FILTER` (`eeschema/widgets/panel_sch_selection_filter.cpp`).
@@ -13,7 +13,7 @@
  * (`eeschema/sch_base_frame.cpp`), the same `EDA_PANE().Name( "SelectionFilter" )`
  * both frames add.
  */
-import { CheckBox } from '@ziroeda/wx/controls.js';
+import { CheckBox } from '@vyzorix/wx/controls.js';
 import type { JSX } from 'react';
 import type { SelectionFilterOptions } from '../tools/sch_selection_filter.js';
 import { selectionFilterAll } from '../tools/sch_selection_filter.js';
@@ -22,7 +22,7 @@ import {
   setAllSelectionFilterCategories,
   type SelectionFilterFrame,
 } from './panel_sch_selection_filter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function SelectionFilterPanel({
   frame,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_ITEM_DESC` (sch_item.cpp:844): the properties every schematic item has - Unit and Body
@@ -7,38 +7,38 @@
  * editor, and Private - over EDA_ITEM's.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { TYPE_HASH, TYPE_INT } from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_SHEET_PIN } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_BITMAP } from '@ziroeda/eeschema/sch_bitmap.js';
-import { GetFieldValidationErrorMessage } from '@ziroeda/common/validators.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { SCH_BUS_WIRE_ENTRY } from '@ziroeda/eeschema/sch_bus_entry.js';
-import { SCH_RULE_AREA } from '@ziroeda/eeschema/sch_rule_area.js';
-import { SCH_TEXTBOX } from '@ziroeda/eeschema/sch_textbox.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { EDA_SHAPE, FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { TYPE_HASH, TYPE_INT } from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_SHEET_PIN } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_BITMAP } from '@vyzorix/eeschema/sch_bitmap.js';
+import { GetFieldValidationErrorMessage } from '@vyzorix/common/validators.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
+import { SCH_RULE_AREA } from '@vyzorix/eeschema/sch_rule_area.js';
+import { SCH_TEXTBOX } from '@vyzorix/eeschema/sch_textbox.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { EDA_SHAPE, FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   SCH_DIRECTIVE_LABEL,
   SCH_GLOBALLABEL,
   SCH_HIERLABEL,
   SCH_LABEL,
-} from '@ziroeda/eeschema/sch_label.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+} from '@vyzorix/eeschema/sch_label.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

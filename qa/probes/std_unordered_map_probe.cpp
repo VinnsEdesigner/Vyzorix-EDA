@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // What libstdc++ answers for the three things an emulation of std::unordered_map<std::string, T>
 // iteration order needs (common/libc/unordered_map.ts):

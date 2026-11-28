@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reader: S-expression AST -> typed Schematic model.
@@ -10,9 +10,9 @@
  * children (they stay in `source`) so newer/foreign fields never cause data loss.
  */
 
-import { head, isList, type SList } from '@ziroeda/sexpr/types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { type Reporter, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
+import { head, isList, type SList } from '@vyzorix/sexpr/types.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { type Reporter, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
 import { closedOutline } from '../../tools/build-graphics.js';
 import {
   arg,
@@ -24,7 +24,7 @@ import {
   numArg,
   numberField,
   stringField,
-} from '@ziroeda/sexpr/query.js';
+} from '@vyzorix/sexpr/query.js';
 import type {
   Fill,
   LabelKind,
@@ -58,8 +58,8 @@ import type {
   TitleBlock,
   Vec2,
 } from '../../types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `SCH_IO_KICAD_SEXPR_PARSER::parseMaybeAbsentBool( aDefaultValue )`
@@ -167,7 +167,7 @@ export function readEffects(node: SList): TextEffects | undefined {
  *
  * `EDA_TEXT::Format` (common/eda_text.cpp:1116) writes it there, and
  * `parseEDA_TEXT` (sch_io_kicad_sexpr_parser.cpp:869) is the only place that
- * reads it. ZiroEDA used to write a direct `(hyperlink "…")` child instead,
+ * reads it. Vyzorix EDA used to write a direct `(hyperlink "…")` child instead,
  * which is not in the schematic grammar at all — so those files are still read
  * here, to keep them openable, but the writer never emits that form again.
  */

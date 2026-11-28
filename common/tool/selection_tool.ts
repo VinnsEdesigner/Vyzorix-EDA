@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/tool/selection_tool.cpp` + `include/tool/selection_tool.h`:
@@ -8,16 +8,16 @@
  * actions, and the disambiguation menu shown when a click hits several items.
  */
 
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import type { COLLECTOR } from '../collector.js';
 import type { EDA_DRAW_FRAME } from '../eda_draw_frame.js';
 import type { EDA_ITEM } from '../eda_item.js';
 import { BRIGHTENED } from '../eda_item_flags.js';
 import type { KIID } from '../kiid.js';
 import { GAL_LAYER_ID } from '../layer_id.js';
-import { wxTimer } from '@ziroeda/wx/wx_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { wxTimer } from '@vyzorix/wx/wx_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { ACTION_MENU } from './action_menu.js';
 import { CONDITIONAL_MENU } from './conditional_menu.js';
 import type { COROUTINE_BODY } from './coroutine.js';
@@ -31,7 +31,7 @@ import {
   type TOOL_EVENT,
 } from './tool_event.js';
 import { TOOL_INTERACTIVE } from './tool_interactive.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export enum SELECTION_MODE {
   INSIDE_RECTANGLE,

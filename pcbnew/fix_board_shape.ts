@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/fix_board_shape.h` / `.cpp`: `ConnectBoardShapes`, which welds a set
@@ -19,11 +19,11 @@
  * within `aChainingEpsilon`.
  */
 
-import { ANGLE_45 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG, type OPT_VECTOR2I } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SquaredEuclideanNorm, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SKIP_STRUCT } from '@ziroeda/common/eda_item_flags.js';
+import { ANGLE_45 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG, type OPT_VECTOR2I } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SquaredEuclideanNorm, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SKIP_STRUCT } from '@vyzorix/common/eda_item_flags.js';
 import type { PCB_SHAPE } from './pcb_shape.js';
 
 interface ENDPOINT {

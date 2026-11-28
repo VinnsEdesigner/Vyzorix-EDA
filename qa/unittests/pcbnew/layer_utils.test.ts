@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LAYER_UTILS` (`pcbnew/layer_utils.cpp`). Cases derived from the C++:
@@ -12,13 +12,13 @@
  * drops Rescue.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { LAYER_UTILS } from '@ziroeda/pcbnew/layer_utils.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { LAYER_UTILS } from '@vyzorix/pcbnew/layer_utils.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
 
 describe('LAYER_UTILS.AccumulateNames', () => {
   it('joins with ", " and uses the stock name with no board', () => {

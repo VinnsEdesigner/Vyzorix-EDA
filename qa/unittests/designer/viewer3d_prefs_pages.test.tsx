@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > 3D Viewer — `PANEL_3D_DISPLAY_OPTIONS` ("General") and
@@ -17,24 +17,24 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PreferencesDialog } from '@ziroeda/designer/src/dialogs/PreferencesDialog.js';
-import { resetPrefsPanelCache } from '@ziroeda/designer/src/dialogs/prefs/lazy_pages.js';
-import { shippedUnder, OMITTED_PAGES } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
+import { PreferencesDialog } from '@vyzorix/designer/src/dialogs/PreferencesDialog.js';
+import { resetPrefsPanelCache } from '@vyzorix/designer/src/dialogs/prefs/lazy_pages.js';
+import { shippedUnder, OMITTED_PAGES } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
 import {
   VIEWER3D_CAMERA_DEFAULTS,
   VIEWER3D_DEFAULTS,
   VIEWER3D_RENDER_DEFAULTS,
   settings,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 import {
   resetViewer3dGeneral,
   resetViewer3dOpengl,
-} from '@ziroeda/designer/src/editors/pcb/prefs/resets.js';
+} from '@vyzorix/designer/src/editors/pcb/prefs/resets.js';
 import {
   MATERIAL_MODE_CHOICES,
   REDRAW_SPEED_RANGE,
-} from '@ziroeda/designer/src/editors/pcb/prefs/PanelViewer3dGeneral.js';
-import { ANTI_ALIASING_CHOICES } from '@ziroeda/designer/src/editors/pcb/prefs/PanelViewer3dOpengl.js';
+} from '@vyzorix/designer/src/editors/pcb/prefs/PanelViewer3dGeneral.js';
+import { ANTI_ALIASING_CHOICES } from '@vyzorix/designer/src/editors/pcb/prefs/PanelViewer3dOpengl.js';
 
 const SLOW = 60000;
 

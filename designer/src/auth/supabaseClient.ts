@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { captureInviteFromUrl, rememberProjectLink } from '../cloud/invites.js';

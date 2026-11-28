@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A junction dot on a bus is a BUS junction, and takes the bus-junction colour.
@@ -16,9 +16,9 @@
  * for, they all looked the same.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { busJunctionIds } from '@ziroeda/eeschema/connectivity/bus.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { busJunctionIds } from '@vyzorix/eeschema/connectivity/bus.js';
 
 const doc = (body: string) =>
   readSchematic(

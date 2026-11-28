@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TWO_POINT_GEOMETRY_MANAGER` (`include/preview_items/two_point_geom_manager.h`)
@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import {
   LeaderMode,
   TWO_POINT_GEOMETRY_MANAGER,
-} from '@ziroeda/common/preview_items/two_point_geom_manager.js';
+} from '@vyzorix/common/preview_items/two_point_geom_manager.js';
 
 describe('the unconstrained case', () => {
   it('takes the end exactly as given', () => {

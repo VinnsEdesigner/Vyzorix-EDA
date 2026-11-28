@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * What the server is allowed to see of a live session.
  *
@@ -17,7 +17,7 @@
  * transports genuinely talk to each other.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ProjectSyncPayload } from '@ziroeda/eeschema/browser/project_sync_transport.js';
+import type { ProjectSyncPayload } from '@vyzorix/eeschema/browser/project_sync_transport.js';
 
 /** The project key both peers hold, unless a test says otherwise. */
 const KEY = new Uint8Array(32).fill(7);
@@ -38,7 +38,7 @@ vi.mock('../../../designer/src/cloud/cloudStore.js', () => ({
 }));
 
 const { SupabaseRealtimeTransport } = await import(
-  '@ziroeda/designer/src/sync/SupabaseRealtimeTransport.js'
+  '@vyzorix/designer/src/sync/SupabaseRealtimeTransport.js'
 );
 
 type Payload = { from?: string; enc?: string };

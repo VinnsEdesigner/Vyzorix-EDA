@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/tool/edit_constraints.h` + `common/tool/edit_constraints.cpp`: the
@@ -15,17 +15,17 @@
  * origin (`grid_helper.cpp:51-53`) - is {@link DEFAULT_GRID_HELPER}.
  */
 
-import { vectorSnapped45, vectorSnapped90 } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { vectorSnapped45, vectorSnapped90 } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   EuclideanNorm,
   EuclideanNormI,
   Perpendicular,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { EDIT_LINE, EDIT_POINT, EDIT_POINTS } from './edit_points.js';
 import { computeNearest } from './grid_helper.js';
 

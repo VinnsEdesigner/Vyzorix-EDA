@@ -212,7 +212,7 @@ console.log(
 console.log(
   'stored system.language',
   await evalJs(
-    `(() => { try { return JSON.parse(localStorage.getItem('ziroeda.common') ?? '{}').system?.language ?? '(nothing stored)'; } catch (e) { return String(e); } })()`,
+    `(() => { try { return JSON.parse(localStorage.getItem('vyzorix.common') ?? '{}').system?.language ?? '(nothing stored)'; } catch (e) { return String(e); } })()`,
   ),
 );
 await capture('th_detected');
@@ -235,7 +235,7 @@ for (const [tag, label] of [
 console.log(
   'stored system.language',
   await evalJs(
-    `(() => { try { return JSON.parse(localStorage.getItem('ziroeda.common') ?? '{}').system?.language ?? '(nothing stored)'; } catch (e) { return String(e); } })()`,
+    `(() => { try { return JSON.parse(localStorage.getItem('vyzorix.common') ?? '{}').system?.language ?? '(nothing stored)'; } catch (e) { return String(e); } })()`,
   ),
 );
 // The choice is remembered: reload, still Chinese although the browser says Thai.

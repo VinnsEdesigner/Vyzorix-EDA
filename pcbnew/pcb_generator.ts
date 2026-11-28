@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_generator.h` / `pcb_generator.cpp`: `PCB_GENERATOR`, a
@@ -14,17 +14,17 @@
  * compiled out upstream.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { STRING_ANY_MAP } from '@ziroeda/common/string_any_map.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { FLIP_DIRECTION, MIRRORVAL } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { type VECTOR2I, add } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { STRING_ANY_MAP } from '@vyzorix/common/string_any_map.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { FLIP_DIRECTION, MIRRORVAL } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { type VECTOR2I, add } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from './board.js';
 import { type BOARD_COMMIT_LIKE, BOARD_ITEM } from './board_item.js';
 import {
@@ -42,12 +42,12 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 
 import { PCB_GROUP } from './pcb_group.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The `GENERATOR_TOOL` the hooks take. -- GENERATOR_TOOL pending (#636 stage 3) */
 export type GENERATOR_TOOL_LIKE = object;

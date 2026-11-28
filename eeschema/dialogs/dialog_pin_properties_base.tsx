@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PIN_PROPERTIES_BASE` (eeschema/dialogs/dialog_pin_properties_base.cpp): the sizer tree,
  * Add() for Add(). The behaviour is DIALOG_PIN_PROPERTIES's (dialog_pin_properties.tsx).
  */
 import type { JSX, ReactNode, RefObject } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE } from '@ziroeda/common/pin_type.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { WxCollapsiblePane } from '@ziroeda/common/widgets/wx_collapsible_pane.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { CheckBox, Panel, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE } from '@vyzorix/common/pin_type.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { WxCollapsiblePane } from '@vyzorix/common/widgets/wx_collapsible_pane.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { CheckBox, Panel, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -23,18 +23,18 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   GridBagSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/sizer.js';
 import { PinShapeComboBox } from '../widgets/pinshape_combobox.js';
 import { PinTypeComboBox } from '../widgets/pintype_combobox.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A checkbox's value and whether it is enabled, with its tooltip. */
 export interface PIN_DIALOG_CHECK {

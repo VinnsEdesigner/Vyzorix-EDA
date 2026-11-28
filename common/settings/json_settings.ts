@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/settings/json_settings.cpp` + `include/settings/json_settings.h`:
@@ -30,7 +30,7 @@ import {
   wxMkdir,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { DumpJson } from './json_dump.js';
 import { PARAM, type PARAM_BASE } from './parameters.js';
 import type { NESTED_SETTINGS } from './nested_settings.js';

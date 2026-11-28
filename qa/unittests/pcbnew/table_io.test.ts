@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Tables in the board model, and their file format.
@@ -25,16 +25,16 @@
  * footprint-embedded one, so it is the case this reader actually handles.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { head, isList, type SList } from '@ziroeda/sexpr/types.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_TABLE } from '@ziroeda/pcbnew/pcb_table.js';
-import { PCB_TABLECELL } from '@ziroeda/pcbnew/pcb_tablecell.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { head, isList, type SList } from '@vyzorix/sexpr/types.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_TABLE } from '@vyzorix/pcbnew/pcb_table.js';
+import { PCB_TABLECELL } from '@vyzorix/pcbnew/pcb_tablecell.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { flatText, writtenNode } from './support/written_node.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

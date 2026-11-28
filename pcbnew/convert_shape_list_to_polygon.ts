@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/convert_shape_list_to_polygon.h` / `.cpp`: `ConvertOutlineToPolygon`,
@@ -12,36 +12,36 @@
  *
  */
 
-import { SKIP_STRUCT } from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ANGLE_360 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ROUNDRECT } from '@ziroeda/kimath/src/geometry/roundrect.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+import { SKIP_STRUCT } from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ANGLE_360 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ROUNDRECT } from '@vyzorix/kimath/src/geometry/roundrect.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import {
   type INTERSECTIONS,
   SHAPE_LINE_CHAIN,
-} from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
+} from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
 import {
   LexicographicalCompare,
   type VECTOR2I,
   equal,
   sub,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { EuclideanNormI } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { EuclideanNormI } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM } from './board_item.js';
 import { PCB_TYPE_COLLECTOR } from './collectors.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { PCB_SHAPE } from './pcb_shape.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type OUTLINE_ERROR_HANDLER = (
   msg: string,

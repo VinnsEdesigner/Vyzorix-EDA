@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_SYMBOL`, `SYMBOL` and `SCH_PIN` of the live model (eeschema stage E3), against
@@ -8,15 +8,15 @@
  * `SCH_ITEM::operator<`).
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
 
 const pin = (sym: LIB_SYMBOL, num: string, unit = 1, x = 0): SCH_PIN =>
   SCH_PIN.makeLibPin(

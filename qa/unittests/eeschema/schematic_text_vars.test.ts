@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A schematic text's `${VAR}` resolution: `ResolveShownText` (the tail of
@@ -8,8 +8,8 @@
  * then the title block, then the project.
  */
 import { describe, expect, it } from 'vitest';
-import { ResolveShownText, type TextVarResolverFn } from '@ziroeda/common/common.js';
-import { schematicTextVarResolver } from '@ziroeda/eeschema/schematic.js';
+import { ResolveShownText, type TextVarResolverFn } from '@vyzorix/common/common.js';
+import { schematicTextVarResolver } from '@vyzorix/eeschema/schematic.js';
 
 /** A resolver over a table, in KiCad's `bool( wxString* )` shape. */
 const table =
@@ -28,10 +28,10 @@ const ask = (r: TextVarResolverFn, name: string): string | undefined => {
 };
 
 describe('ResolveShownText', () => {
-  const resolve = table({ REV: 'B2', WHO: 'ZiroEDA', NESTED: 'rev ${REV}', EMPTY: '' });
+  const resolve = table({ REV: 'B2', WHO: 'Vyzorix EDA', NESTED: 'rev ${REV}', EMPTY: '' });
 
   it('substitutes known variables and keeps unknown tokens verbatim', () => {
-    expect(ResolveShownText('rev ${REV} by ${WHO}', resolve)).toBe('rev B2 by ZiroEDA');
+    expect(ResolveShownText('rev ${REV} by ${WHO}', resolve)).toBe('rev B2 by Vyzorix EDA');
     expect(ResolveShownText('${NOPE} stays', resolve)).toBe('${NOPE} stays');
   });
 

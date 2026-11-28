@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_MASK_AND_PASTE` (pcbnew/dialogs/panel_setup_mask_and_paste.cpp), Board Setup >
@@ -9,14 +9,14 @@
  */
 
 import { useState, type JSX } from 'react';
-import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { MARGIN_OFFSET_BINDER } from '@ziroeda/common/widgets/margin_offset_binder.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { MARGIN_OFFSET_BINDER } from '@vyzorix/common/widgets/margin_offset_binder.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { type FIELD, PANEL_SETUP_MASK_AND_PASTE_BASE } from './panel_setup_mask_and_paste_base.js';
 import type { BOARD } from '../board.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export interface MaskPaste {
   maskExpansionMM: number;

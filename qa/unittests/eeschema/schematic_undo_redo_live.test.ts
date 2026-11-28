@@ -1,28 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDIT_FRAME's undo list on the live items (schematic_undo_redo.ts, eeschema stage
  * E3b), driven the way the editor drives it: SCH_COMMITs pushed through the frame, then
  * rolled back.  Every expectation is read off schematic_undo_redo.cpp / sch_commit.cpp.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { PICKED_ITEMS_LIST, ITEM_PICKER, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { PICKED_ITEMS_LIST, ITEM_PICKER, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 // SCH_EDIT_FRAME asks Prj() in its constructor, as KiCad's does: KiCad always has a PGM_BASE.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

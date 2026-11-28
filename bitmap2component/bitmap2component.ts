@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `bitmap2component/bitmap2component.cpp` + `.h`: `BITMAPCONV_INFO`, which
@@ -16,14 +16,14 @@
  * drawing sheet: bitmap2component hardcodes them, and pcbnew, eeschema and
  * pl_editor all read that dialect.
  */
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { KiROUND, toInt } from '@ziroeda/kimath/src/math/util.js';
-import { PCB_IU_PER_MM, PL_IU_PER_MM, SCH_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
-import { fixed, formatG, shortest } from '@ziroeda/common/plotters/fmt.js';
-import { RPT_SEVERITY_ERROR, type Reporter } from '@ziroeda/common/reporter.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { KiROUND, toInt } from '@vyzorix/kimath/src/math/util.js';
+import { PCB_IU_PER_MM, PL_IU_PER_MM, SCH_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
+import { fixed, formatG, shortest } from '@vyzorix/common/plotters/fmt.js';
+import { RPT_SEVERITY_ERROR, type Reporter } from '@vyzorix/common/reporter.js';
 import {
   POTRACE_CORNER,
   POTRACE_CURVETO,
@@ -36,8 +36,8 @@ import {
   type potrace_bitmap_t,
   type potrace_dpoint_t,
   type potrace_path_t,
-} from '@ziroeda/potrace';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/potrace';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export enum OUTPUT_FMT_ID {
   SYMBOL_FMT,

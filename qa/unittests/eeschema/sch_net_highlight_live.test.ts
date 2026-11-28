@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Net highlighting and cross-probing on the live model: SCH_EDITOR_CONTROL's highlightNet,
@@ -7,28 +7,28 @@
  * (sch_editor_control.cpp, cross-probing.cpp) and SCH_EDIT_FRAME::ExecuteRemoteCommand.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import type { SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_EDITOR_CONTROL } from '@ziroeda/eeschema/tools/sch_editor_control.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import type { SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_EDITOR_CONTROL } from '@vyzorix/eeschema/tools/sch_editor_control.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import {
   AS_GLOBAL,
   TA_CANCEL_TOOL,
   TC_COMMAND,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
+} from '@vyzorix/common/tool/tool_event.js';
 import {
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

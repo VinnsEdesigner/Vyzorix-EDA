@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DRAWING_TOOL::DrawBezier` and `drawOneBezier` — the click sequence, the
@@ -45,45 +45,45 @@
  * be the odd behaviour.
  */
 
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
   MD_CTRL,
   MD_SHIFT,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { TEXT_ATTRIBUTES } from '@ziroeda/common/font/text_attributes.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { InferBold } from '@ziroeda/common/gr_text.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { ARC_ASSISTANT } from '@ziroeda/common/preview_items/arc_assistant.js';
-import { ARC_GEOM_MANAGER, ARC_STEPS } from '@ziroeda/common/preview_items/arc_geom_manager.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { TEXT_ATTRIBUTES } from '@vyzorix/common/font/text_attributes.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { InferBold } from '@vyzorix/common/gr_text.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { ARC_ASSISTANT } from '@vyzorix/common/preview_items/arc_assistant.js';
+import { ARC_GEOM_MANAGER, ARC_STEPS } from '@vyzorix/common/preview_items/arc_geom_manager.js';
 import {
   GEOM_SHAPE,
   TWO_POINT_ASSISTANT,
-} from '@ziroeda/common/preview_items/two_point_assistant.js';
-import { TWO_POINT_GEOMETRY_MANAGER } from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import { ANGLE_0, ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/common/preview_items/two_point_assistant.js';
+import { TWO_POINT_GEOMETRY_MANAGER } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import { ANGLE_0, ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   GetClampedCoords,
   LeaderMode,
   vectorSnapped45,
   vectorSnapped90,
-} from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+} from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import {
   toVECTOR2I,
   add,
@@ -91,8 +91,8 @@ import {
   sub,
   type Vec2 as VECTOR2D,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
@@ -102,8 +102,8 @@ import { PCB_GRID_HELPER } from './pcb_grid_helper.js';
 import { IsZoneFillAction } from './pcb_picker_tool.js';
 import { PCB_SELECTION } from './pcb_selection.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { NoPrintableChars } from '@ziroeda/common/string_utils.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { NoPrintableChars } from '@vyzorix/common/string_utils.js';
 import { DIALOG_TEXT_PROPERTIES } from '../dialogs/dialog_text_properties.js';
 import { PCB_TEXT } from '../pcb_text.js';
 import type { ZONE } from '../zone.js';
@@ -116,34 +116,34 @@ import {
   type PCB_DIMENSION_BASE,
 } from '../pcb_dimension.js';
 import { DIM_ARROW_DIRECTION } from '../pcb_dimension.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { PCB_POINT } from '../pcb_point.js';
 import { PCB_TEXTBOX } from '../pcb_textbox.js';
 import { PCB_BARCODE } from '../pcb_barcode.js';
 import { PCB_REFERENCE_IMAGE } from '../pcb_reference_image.js';
-import { IS_MOVING } from '@ziroeda/common/eda_item_flags.js';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
+import { IS_MOVING } from '@vyzorix/common/eda_item_flags.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
 import { PCB_TABLE } from '../pcb_table.js';
 import { PCB_TABLECELL } from '../pcb_tablecell.js';
-import { BEZIER_ASSISTANT } from '@ziroeda/common/preview_items/bezier_assistant.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { BEZIER_ASSISTANT } from '@vyzorix/common/preview_items/bezier_assistant.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import {
   CONTEXT_MENU_TRIGGER,
   TA_CHOICE_MENU_CHOICE,
   TA_CHOICE_MENU_CLOSED,
   TA_CHOICE_MENU_UPDATE,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { PARSE_ERROR } from '@ziroeda/common/exceptions.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { IsCopperLayer } from '@ziroeda/common/layer_id.js';
-import { ARC_LOW_DEF } from '@ziroeda/common/eda_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { EuclideanNormI, SquaredEuclideanNorm } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { PARSE_ERROR } from '@vyzorix/common/exceptions.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { IsCopperLayer } from '@vyzorix/common/layer_id.js';
+import { ARC_LOW_DEF } from '@vyzorix/common/eda_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { EuclideanNormI, SquaredEuclideanNorm } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import { BOARD_ITEM } from '../board_item.js';
 import { type DRC_CONSTRAINT, DRC_CONSTRAINT_T } from '../drc/drc_rule.js';
@@ -155,20 +155,20 @@ import { VIATYPE } from '../pcb_track_types.js';
 import { MAGNETIC_OPTIONS } from '../pcbnew_settings.js';
 import { ORPHANED_NET } from '../netinfo_list.js';
 import { INTERACTIVE_PLACEMENT_OPTIONS, INTERACTIVE_PLACER_BASE } from './pcb_tool_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { POLYGON_GEOM_MANAGER } from '@ziroeda/common/preview_items/polygon_geom_manager.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { POLYGON_GEOM_MANAGER } from '@vyzorix/common/preview_items/polygon_geom_manager.js';
 import { ZONE_MODE } from './pcb_actions.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { ZONE_CREATE_HELPER, type ZONE_CREATE_PARAMS } from './zone_create_helper.js';
-import { BEZIER_GEOM_MANAGER, BEZIER_STEPS } from '@ziroeda/common/index.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
+import { BEZIER_GEOM_MANAGER, BEZIER_STEPS } from '@vyzorix/common/index.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
 import { ConnectBoardShapes } from '../fix_board_shape.js';
 import { PCB_GROUP } from '../pcb_group.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The four control points of a `(gr_curve (pts …))`, in file order. */
 export type BezierPoints = [Vec2, Vec2, Vec2, Vec2];

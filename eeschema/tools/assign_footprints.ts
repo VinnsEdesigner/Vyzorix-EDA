@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/tools/assign_footprints.cpp`: `SCH_EDITOR_CONTROL::AssignFootprints`,
@@ -12,31 +12,31 @@
  * changes come back as one EditCommand per sheet file, pushed together as the
  * one "Assign Footprints" commit.
  */
-import { head, parse } from '@ziroeda/sexpr';
-import { arg, childNamed, childrenNamed } from '@ziroeda/sexpr/query.js';
+import { head, parse } from '@vyzorix/sexpr';
+import { arg, childNamed, childrenNamed } from '@vyzorix/sexpr/query.js';
 import type { Schematic, SchField, SchSymbol } from '../types.js';
 import { buildPropertyNode } from '../sch_io/sexpr/write-schematic.js';
 import type { EditCommand } from './command.js';
 import { refId } from './hittest.js';
-import { DSNLEXER } from '@ziroeda/common/dsnlexer.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { PTREE, PTREE_ERROR, Scan } from '@ziroeda/common/ptree.js';
-import { LINE_READER } from '@ziroeda/common/richio.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { footprintAssignmentWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxFD_FILE_MUST_EXIST, wxFD_OPEN } from '@ziroeda/wx/defs.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+import { DSNLEXER } from '@vyzorix/common/dsnlexer.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { PTREE, PTREE_ERROR, Scan } from '@vyzorix/common/ptree.js';
+import { LINE_READER } from '@vyzorix/common/richio.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { footprintAssignmentWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxFD_FILE_MUST_EXIST, wxFD_OPEN } from '@vyzorix/wx/defs.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { SCH_REFERENCE_LIST } from '../sch_reference_list.js';
 import { SYMBOL_FILTER } from '../sch_sheet_path.js';
 import type { SCH_EDITOR_CONTROL } from './sch_editor_control.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `wxSingleChoiceDialog`'s answer, which the window fills on OK. */
 export interface SINGLE_CHOICE_ARG {

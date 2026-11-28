@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DRC_INTERACTIVE_COURTYARD_CLEARANCE: the live courtyard-collision feedback
@@ -13,17 +13,17 @@
  * area that disallows footprints.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { COURTYARD_CONFLICT } from '@ziroeda/common/eda_item_flags.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { DRC_INTERACTIVE_COURTYARD_CLEARANCE } from '@ziroeda/pcbnew/drc/drc_interactive_courtyard_clearance.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { COURTYARD_CONFLICT } from '@vyzorix/common/eda_item_flags.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { DRC_INTERACTIVE_COURTYARD_CLEARANCE } from '@vyzorix/pcbnew/drc/drc_interactive_courtyard_clearance.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 

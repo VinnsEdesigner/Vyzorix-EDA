@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/widgets/search_handlers.cpp`: `SCH_SEARCH_HANDLER` and the five handlers
@@ -12,16 +12,16 @@
  * search pane's settings ask for.
  */
 
-import { EDA_SEARCH_MATCH_MODE, SCH_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { SEARCH_PANE_SELECTION_ZOOM } from '@ziroeda/common/settings/app_settings.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { SearchColumn, SearchHandler } from '@ziroeda/common/widgets/search_pane_types.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { EDA_SEARCH_MATCH_MODE, SCH_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { SEARCH_PANE_SELECTION_ZOOM } from '@vyzorix/common/settings/app_settings.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { SearchColumn, SearchHandler } from '@vyzorix/common/widgets/search_pane_types.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_GROUP } from '../sch_group.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import type { SCH_LABEL_BASE } from '../sch_label.js';
@@ -32,7 +32,7 @@ import type { SCH_TEXT } from '../sch_text.js';
 import type { SCH_TEXTBOX } from '../sch_textbox.js';
 import type { SCHEMATIC } from '../schematic.js';
 import { SCH_ACTIONS } from '../tools/sch_actions.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `SCH_EDIT_FRAME`, as far as `search_handlers.cpp` reads it. */
 export interface SchSearchFrame {

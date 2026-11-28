@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDIT_FRAME::SetActiveLayer` (pcb_edit_frame.cpp:1823-1876): the
@@ -11,11 +11,11 @@
  * (seen on CM5_MINIMA_3, 2026-09-18).
  */
 import { describe, expect, it } from 'vitest';
-import { CLEARANCE_LAYER_FOR, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
+import { CLEARANCE_LAYER_FOR, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 function makeFrame() {
   const frame = new PCB_EDIT_FRAME({

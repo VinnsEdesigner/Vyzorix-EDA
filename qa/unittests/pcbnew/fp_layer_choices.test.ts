@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What a layer cell on the footprint editor's Preferences pages offers.
@@ -25,10 +25,10 @@
  * this control shows. Akshay spotted it beside a live 10.0.5.
  */
 import { describe, expect, it } from 'vitest';
-import { allLayerChoices, userLayerChoices } from '@ziroeda/pcbnew/grid_layer_box_helpers.js';
-import { layerColor } from '@ziroeda/pcbnew/pcbTheme.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
+import { allLayerChoices, userLayerChoices } from '@vyzorix/pcbnew/grid_layer_box_helpers.js';
+import { layerColor } from '@vyzorix/pcbnew/pcbTheme.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
 
 const values = (rows: readonly { value: string }[]): string[] => rows.map((r) => r.value);
 const labels = (rows: readonly { label: string }[]): string[] => rows.map((r) => r.label);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The delete-account form's rules, which are ente's (DeleteAccount.tsx
  * `validate`): a reason from the fixed list, feedback that is not blank, and
@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DELETE_REASONS,
   validateDeleteAccountForm,
-} from '@ziroeda/designer/src/auth/delete_account_form.js';
+} from '@vyzorix/designer/src/auth/delete_account_form.js';
 
 describe('validateDeleteAccountForm', () => {
   it('needs a reason from the list', () => {

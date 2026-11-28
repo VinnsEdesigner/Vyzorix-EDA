@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_PUSH_PAD_PROPERTIES (pcbnew/dialogs/dialog_push_pad_properties.cpp) and
@@ -7,16 +7,16 @@
  * expectation is read off the C++ line it cites.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import {
   DEFAULT_PAD_ENUMERATION_PARAMS,
   DIALOG_ENUM_PADS,
-} from '@ziroeda/pcbnew/dialogs/dialog_enum_pads.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_enum_pads.js';
 import {
   DIALOG_PUSH_PAD_PROPERTIES,
   wxID_CANCEL,
-} from '@ziroeda/pcbnew/dialogs/dialog_push_pad_properties.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_push_pad_properties.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const frame = (aType: FRAME_T): TEST_PCB_FRAME => {

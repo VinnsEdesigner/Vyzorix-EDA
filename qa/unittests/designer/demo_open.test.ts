@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The per-file fallback delivers the WHOLE demo.
@@ -21,7 +21,7 @@
  * one now.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { openDemo, type DemoMeta } from '@ziroeda/designer/src/home/demos.js';
+import { openDemo, type DemoMeta } from '@vyzorix/designer/src/home/demos.js';
 
 /** No `bundleBytes`, so `openDemo` takes the per-file path this file is about. */
 const demo: DemoMeta = {

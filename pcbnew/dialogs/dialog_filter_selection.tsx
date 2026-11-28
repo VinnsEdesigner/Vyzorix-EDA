@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FILTER_SELECTION` (pcbnew/dialogs/dialog_filter_selection.cpp): which kinds of item
@@ -9,8 +9,8 @@
  * `DialogFilterSelection` below is the window, DIALOG_FILTER_SELECTION_BASE over the class.
  */
 import { type JSX, useState } from 'react';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import type { CHECK_STATE } from '@ziroeda/wx/wx_checkbox.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import type { CHECK_STATE } from '@vyzorix/wx/wx_checkbox.js';
 import { DIALOG_FILTER_SELECTION_BASE } from './dialog_filter_selection_base.js';
 
 /** `DIALOG_FILTER_SELECTION::OPTIONS` (dialog_filter_selection.h:36-46), every one true by default. */

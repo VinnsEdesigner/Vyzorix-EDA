@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EDIT_TOOL (pcbnew/tools/edit_tool.cpp, edit_tool_move_fct.cpp) driven
@@ -8,24 +8,24 @@
  * read off the C++ line it cites.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_CLICK, TA_MOUSE_DOWN, TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import type { DIALOG_MOVE_EXACT } from '@ziroeda/pcbnew/dialogs/dialog_move_exact.js';
-import { EDIT_TOOL, type EDIT_TOOL_FRAME } from '@ziroeda/pcbnew/tools/edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_PICKER_TOOL } from '@ziroeda/pcbnew/tools/pcb_picker_tool.js';
-import { PCB_POINT_EDITOR } from '@ziroeda/pcbnew/tools/pcb_point_editor.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_CLICK, TA_MOUSE_DOWN, TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import type { DIALOG_MOVE_EXACT } from '@vyzorix/pcbnew/dialogs/dialog_move_exact.js';
+import { EDIT_TOOL, type EDIT_TOOL_FRAME } from '@vyzorix/pcbnew/tools/edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_PICKER_TOOL } from '@vyzorix/pcbnew/tools/pcb_picker_tool.js';
+import { PCB_POINT_EDITOR } from '@vyzorix/pcbnew/tools/pcb_point_editor.js';
 import {
   byUuid,
   ids,
@@ -38,7 +38,7 @@ import {
   U,
 } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
-import type { DIALOG_GET_FOOTPRINT_BY_NAME } from '@ziroeda/pcbnew/dialogs/dialog_get_footprint_by_name.js';
+import type { DIALOG_GET_FOOTPRINT_BY_NAME } from '@vyzorix/pcbnew/dialogs/dialog_get_footprint_by_name.js';
 
 const BOARD_TEXT = `(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
   (general (thickness 1.6) (legacy_teardrops no))

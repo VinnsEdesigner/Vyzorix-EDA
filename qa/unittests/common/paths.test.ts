@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PATHS` (common/paths.cpp), the Linux build's branches, over a page with no
  * home: the documents folder is `/.local/share`, the config one `/.config`.
  * Each expectation is the C++ walked with the installed build's CMake values.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { wxSetEnv, wxUnsetEnv } from '@ziroeda/wx/utils.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { wxSetEnv, wxUnsetEnv } from '@vyzorix/wx/utils.js';
 
 afterEach(() => {
   for (const v of ['KICAD_STOCK_DATA_HOME', 'KICAD_CONFIG_HOME', 'APPDIR']) wxUnsetEnv(v);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The account's Symbols folder, `GetDefaultUserSymbolsPath()`'s, as a file system KiCad's code reads
@@ -13,7 +13,7 @@
  * A library may be a FILE or a FOLDER (KiCad 10 keeps a symbol directory as one `.kicad_sym` per
  * symbol), so the load walks the folder all the way down.
  */
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { USER_DIRS } from './chooser_places.js';
 import type { FileSystem } from './filesystem.js';
 

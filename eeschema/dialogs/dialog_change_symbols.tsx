@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_CHANGE_SYMBOLS` (eeschema/dialogs/dialog_change_symbols.cpp) over
@@ -12,29 +12,29 @@
  * columns of Update Options, the WX_HTML_REPORT_PANEL, and Close / Update.
  */
 import { type JSX, useEffect, useReducer, useState } from 'react';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   GetRefDesNumber,
   GetRefDesPrefix,
   GetRefDesUnannotated,
-} from '@ziroeda/common/refdes_utils.js';
-import { Reporter, RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/refdes_utils.js';
+import { Reporter, RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
 import {
   ESCAPE_CONTEXT,
   EscapeString,
   unescapeString,
   wildCompareString,
-} from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
   FIELD_T,
   GetCanonicalFieldName,
   GetDefaultFieldName,
   MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
 import { DIALOG_CHANGE_SYMBOLS_BASE } from './dialog_change_symbols_base.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import { currentEeschemaSettings, updateEeschemaSettings } from '../eeschema_settings.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -42,10 +42,10 @@ import { SCH_FIELD } from '../sch_field.js';
 import { AUTOPLACE_ALGO } from '../sch_item.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import { SCH_SYMBOL } from '../sch_symbol.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { DIALOG_CHANGE_SYMBOLS_MODE } from '../tools/sch_edit_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `SYMBOL_CHANGE_INFO` (dialog_change_symbols.h): the instances of one symbol and its new id. */
 interface SYMBOL_CHANGE_INFO {

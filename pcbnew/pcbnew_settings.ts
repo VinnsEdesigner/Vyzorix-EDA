@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbnew_settings.h` + `pcbnew_settings.cpp`: the in-memory pcbnew
@@ -7,13 +7,13 @@
  * `PcbnewSettings` slice; the PARAM mapping between the two is pending with the
  * frame wiring (#636 stage 6).
  */
-import { ANGLE_90, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ARC_EDIT_MODE } from '@ziroeda/common/frame_type.js';
-import { APP_SETTINGS_BASE, WINDOW_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import { RATSNEST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { DEFAULT_GRID_INDEX } from '@ziroeda/common/settings/grid_settings_ui.js';
+import { ANGLE_90, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ARC_EDIT_MODE } from '@vyzorix/common/frame_type.js';
+import { APP_SETTINGS_BASE, WINDOW_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import { RATSNEST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { DEFAULT_GRID_INDEX } from '@vyzorix/common/settings/grid_settings_ui.js';
 import type { RoutingSettings } from './router/pns_routing_settings.js';
 
 // Settings for the CONVERT_TOOL.

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Field Name Templates, from the page to the
@@ -26,19 +26,19 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PanelTemplateFieldnames } from '@ziroeda/designer/src/editors/schematic/prefs/PanelTemplateFieldnames.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { PrefsContext } from '@ziroeda/designer/src/dialogs/prefs/types.js';
-import { transferTemplateFieldnamesPage } from '@ziroeda/designer/src/editors/schematic/prefs/resets.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PanelTemplateFieldnames } from '@vyzorix/designer/src/editors/schematic/prefs/PanelTemplateFieldnames.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { PrefsContext } from '@vyzorix/designer/src/dialogs/prefs/types.js';
+import { transferTemplateFieldnamesPage } from '@vyzorix/designer/src/editors/schematic/prefs/resets.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_SYMBOL_FIELDS_TABLE,
   type DIALOG_SYMBOL_FIELDS_TABLE_WINDOW,
-} from '@ziroeda/eeschema/dialogs/dialog_symbol_fields_table.js';
-import { setEeschemaSettingsProvider } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+} from '@vyzorix/eeschema/dialogs/dialog_symbol_fields_table.js';
+import { setEeschemaSettingsProvider } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { schFrame } from '../eeschema/support/sch_tool_harness.js';
 
 afterEach(cleanup);
@@ -252,7 +252,7 @@ describe('the page’s TransferDataFromWindow, which is what OK runs', () => {
   /** The page is `sch-fields`, and its factory is what hands the shell the hook. */
   it('is the function the schematic factory registers for that page', async () => {
     const { createPrefsPanel } = await import(
-      '@ziroeda/designer/src/editors/schematic/prefs/index.js'
+      '@vyzorix/designer/src/editors/schematic/prefs/index.js'
     );
     expect(createPrefsPanel('sch-fields')?.transfer).toBe(transferTemplateFieldnamesPage);
     // …and the page still has no reset, which is a different virtual.

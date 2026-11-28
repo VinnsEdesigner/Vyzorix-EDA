@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/pads/pads_sch_parser.cpp` / `.h`: the PADS Logic ASCII schematic
@@ -9,9 +9,9 @@
  * `>>` goes through ISTRINGSTREAM (common/libc/sstream.ts) so its failures land where the
  * C++'s do. Text is decoded later, by the importer, as upstream does.
  */
-import { ParseDouble, ParseInt, byteString } from '@ziroeda/common/io/pads/pads_common.js';
-import { ISTRINGSTREAM } from '@ziroeda/libc/sstream.js';
-import { type Reporter, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
+import { ParseDouble, ParseInt, byteString } from '@vyzorix/common/io/pads/pads_common.js';
+import { ISTRINGSTREAM } from '@vyzorix/libc/sstream.js';
+import { type Reporter, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
 
 export enum UNIT_TYPE {
   MILS,

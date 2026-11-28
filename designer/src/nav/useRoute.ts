@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The address bar, as React state.
@@ -50,7 +50,7 @@ export interface Nav {
  * address back and undo it. Two owners of one address bar have to hear each
  * other.
  */
-const NAV_EVENT = 'ziro:navigate';
+const NAV_EVENT = 'vyzorix:navigate';
 
 export function useRoute(): Nav {
   const [route, setRoute] = useState<Route>(here);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/ltspice/ltspice_schematic.{h,cpp}`: `LTSPICE_SCHEMATIC`, which reads an
@@ -13,20 +13,20 @@
  * walks them with wxDir, whose order is the file system's - so when two library folders hold a
  * symbol of the same bare name, the one kept here (the lister's order) may differ.
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { IO_DIR_LISTER, IO_FILE_READER } from '@ziroeda/common/io/io_base.js';
-import { RPT_SEVERITY_ERROR, type Reporter } from '@ziroeda/common/reporter.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { IO_DIR_LISTER, IO_FILE_READER } from '@vyzorix/common/io/io_base.js';
+import { RPT_SEVERITY_ERROR, type Reporter } from '@vyzorix/common/reporter.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_SCREEN } from '../../sch_screen.js';
 import { SCH_SHEET } from '../../sch_sheet.js';
 import { SCH_SHEET_PATH } from '../../sch_sheet_path.js';
 import type { SCHEMATIC } from '../../schematic.js';
 import { SCH_IO_LTSPICE_PARSER } from './sch_io_ltspice_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const INT_MAX = 2147483647;
 

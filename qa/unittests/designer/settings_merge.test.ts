@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Loading settings from localStorage.
@@ -15,12 +15,12 @@
  * localStorage.
  */
 import { describe, it, expect } from 'vitest';
-import { PCBNEW_DEFAULTS, deepMerge } from '@ziroeda/designer/src/prefs/settings.js';
+import { PCBNEW_DEFAULTS, deepMerge } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   PnsMode,
   readRoutingSettings,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
 
 describe('what a stored value is allowed to override', () => {
   it('takes a stored value of the same type', () => {

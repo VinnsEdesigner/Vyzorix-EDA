@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_IO_KICAD_SEXPR` (eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp): the KiCad
@@ -15,35 +15,35 @@
  */
 
 import type { SCH_IO_PROPERTIES } from '../sch_io.js';
-import { GetMajorMinorVersion } from '@ziroeda/common/build_version.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+import { GetMajorMinorVersion } from '@vyzorix/common/build_version.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import type { SCH_ITEM } from '../../sch_item.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { FormatAngle, FormatInternalUnits, schIUScale } from '@ziroeda/common/eda_units.js';
-import { GENERATOR } from '@ziroeda/common/generator.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { FormatAngle, FormatInternalUnits, schIUScale } from '@vyzorix/common/eda_units.js';
+import { GENERATOR } from '@vyzorix/common/generator.js';
 import {
   FormatBool,
   FormatStreamData,
   FormatUuid,
-} from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { type KIID, type KIID_PATH, niluuid } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { type OUTPUTFORMATTER, PRETTIFIED_STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
+} from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { type KIID, type KIID_PATH, niluuid } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { type OUTPUTFORMATTER, PRETTIFIED_STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
 import {
   ESCAPE_CONTEXT,
   EscapeString,
   EscapedUTF8,
   FormatDouble2Str,
   formatG,
-} from '@ziroeda/common/string_utils.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+} from '@vyzorix/common/string_utils.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   KiCadSchematicFileExtension,
   KiCadSymbolLibFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import {
   wxDirEnumerate,
   wxDirExists,
@@ -52,19 +52,19 @@ import {
   wxIsFileWritable,
   wxRemoveDirTree,
   wxRemoveFile,
-} from '@ziroeda/wx/filefn.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { SKIP_STRUCT, STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/wx/filefn.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { SKIP_STRUCT, STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_0,
   ANGLE_180,
   ANGLE_270,
   ANGLE_90,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { DEFAULT_SIZE_TEXT } from '@ziroeda/common/eda_text.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { DEFAULT_SIZE_TEXT } from '@vyzorix/common/eda_text.js';
 import type { LIB_SYMBOL } from '../../lib_symbol.js';
 import type { SCH_BITMAP } from '../../sch_bitmap.js';
 import type { SCH_BUS_ENTRY_BASE } from '../../sch_bus_entry.js';
@@ -106,9 +106,9 @@ import {
 } from './sch_io_kicad_sexpr_common.js';
 import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from './sch_io_kicad_sexpr_lib_cache.js';
 import { type LIB_SYMBOL_MAP, SCH_IO_KICAD_SEXPR_PARSER } from './sch_io_kicad_sexpr_parser.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A file's text by absolute path, or null when there is no such file. */
 export type SCH_FILE_READER = (aAbsolutePath: string) => string | null;

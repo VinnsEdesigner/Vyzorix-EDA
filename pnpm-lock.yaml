@@ -20,22 +20,22 @@ importers:
 
   3d-viewer:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/pcbnew':
+      '@vyzorix/pcbnew':
         specifier: workspace:*
         version: link:../pcbnew
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       earcut:
@@ -66,19 +66,19 @@ importers:
 
   ai:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/eeschema':
+      '@vyzorix/eeschema':
         specifier: workspace:*
         version: link:../eeschema
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/pcbnew':
+      '@vyzorix/pcbnew':
         specifier: workspace:*
         version: link:../pcbnew
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       react:
@@ -109,19 +109,19 @@ importers:
 
   bitmap2component:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/potrace':
+      '@vyzorix/potrace':
         specifier: workspace:*
         version: link:../thirdparty/potrace
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       react:
@@ -146,37 +146,37 @@ importers:
       '@bokuweb/zstd-wasm':
         specifier: ^0.0.27
         version: 0.0.27
-      '@ziroeda/bitmaps_png':
+      '@vyzorix/bitmaps_png':
         specifier: workspace:*
         version: link:../bitmaps_png
-      '@ziroeda/cairo':
+      '@vyzorix/cairo':
         specifier: workspace:*
         version: link:../external/cairo
-      '@ziroeda/clipper2':
+      '@vyzorix/clipper2':
         specifier: workspace:*
         version: link:../thirdparty/clipper2
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/kiplatform':
+      '@vyzorix/kiplatform':
         specifier: workspace:*
         version: link:../libs/kiplatform
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../external/libc
-      '@ziroeda/picosha2':
+      '@vyzorix/picosha2':
         specifier: workspace:*
         version: link:../thirdparty/picosha2
-      '@ziroeda/sexpr':
+      '@vyzorix/sexpr':
         specifier: workspace:*
         version: link:../libs/sexpr
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       opentype.js:
@@ -204,25 +204,25 @@ importers:
 
   cvpcb:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/eeschema':
+      '@vyzorix/eeschema':
         specifier: workspace:*
         version: link:../eeschema
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/pcbnew':
+      '@vyzorix/pcbnew':
         specifier: workspace:*
         version: link:../pcbnew
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       react:
@@ -244,49 +244,49 @@ importers:
       '@supabase/supabase-js':
         specifier: ^2.110.0
         version: 2.110.1
-      '@ziroeda/3d-viewer':
+      '@vyzorix/3d-viewer':
         specifier: workspace:*
         version: link:../3d-viewer
-      '@ziroeda/ai':
+      '@vyzorix/ai':
         specifier: workspace:*
         version: link:../ai
-      '@ziroeda/bitmap2component':
+      '@vyzorix/bitmap2component':
         specifier: workspace:*
         version: link:../bitmap2component
-      '@ziroeda/bitmaps_png':
+      '@vyzorix/bitmaps_png':
         specifier: workspace:*
         version: link:../bitmaps_png
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/cvpcb':
+      '@vyzorix/cvpcb':
         specifier: workspace:*
         version: link:../cvpcb
-      '@ziroeda/eeschema':
+      '@vyzorix/eeschema':
         specifier: workspace:*
         version: link:../eeschema
-      '@ziroeda/gerbview':
+      '@vyzorix/gerbview':
         specifier: workspace:*
         version: link:../gerbview
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/pagelayout_editor':
+      '@vyzorix/pagelayout_editor':
         specifier: workspace:*
         version: link:../pagelayout_editor
-      '@ziroeda/pcb_calculator':
+      '@vyzorix/pcb_calculator':
         specifier: workspace:*
         version: link:../pcb_calculator
-      '@ziroeda/pcbnew':
+      '@vyzorix/pcbnew':
         specifier: workspace:*
         version: link:../pcbnew
-      '@ziroeda/sexpr':
+      '@vyzorix/sexpr':
         specifier: workspace:*
         version: link:../libs/sexpr
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       '@zxcvbn-ts/core':
@@ -359,34 +359,34 @@ importers:
       '@bokuweb/zstd-wasm':
         specifier: ^0.0.27
         version: 0.0.27
-      '@ziroeda/clipper2':
+      '@vyzorix/clipper2':
         specifier: workspace:*
         version: link:../thirdparty/clipper2
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/kiplatform':
+      '@vyzorix/kiplatform':
         specifier: workspace:*
         version: link:../libs/kiplatform
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../external/libc
-      '@ziroeda/picosha2':
+      '@vyzorix/picosha2':
         specifier: workspace:*
         version: link:../thirdparty/picosha2
-      '@ziroeda/sexpr':
+      '@vyzorix/sexpr':
         specifier: workspace:*
         version: link:../libs/sexpr
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       fflate:
@@ -409,7 +409,7 @@ importers:
 
   external/wx:
     dependencies:
-      '@ziroeda/cairo':
+      '@vyzorix/cairo':
         specifier: workspace:*
         version: link:../cairo
       fflate:
@@ -434,25 +434,25 @@ importers:
 
   gerbview:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../external/libc
-      '@ziroeda/pcbnew':
+      '@vyzorix/pcbnew':
         specifier: workspace:*
         version: link:../pcbnew
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       fflate:
@@ -473,16 +473,16 @@ importers:
 
   libs/core:
     dependencies:
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../kimath
 
   libs/kimath:
     dependencies:
-      '@ziroeda/clipper2':
+      '@vyzorix/clipper2':
         specifier: workspace:*
         version: link:../../thirdparty/clipper2
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../../external/libc
       clipper-lib:
@@ -491,7 +491,7 @@ importers:
 
   libs/kiplatform:
     dependencies:
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../../external/wx
 
@@ -499,19 +499,19 @@ importers:
 
   pagelayout_editor:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
       react:
@@ -527,58 +527,58 @@ importers:
 
   pcb_calculator:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
 
   pcbnew:
     dependencies:
-      '@ziroeda/3d-viewer':
+      '@vyzorix/3d-viewer':
         specifier: workspace:*
         version: link:../3d-viewer
-      '@ziroeda/bitmaps_png':
+      '@vyzorix/bitmaps_png':
         specifier: workspace:*
         version: link:../bitmaps_png
-      '@ziroeda/clipper2':
+      '@vyzorix/clipper2':
         specifier: workspace:*
         version: link:../thirdparty/clipper2
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/idftools':
+      '@vyzorix/idftools':
         specifier: workspace:*
         version: link:../utils/idftools
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/kiplatform':
+      '@vyzorix/kiplatform':
         specifier: workspace:*
         version: link:../libs/kiplatform
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../external/libc
-      '@ziroeda/rectpack2d':
+      '@vyzorix/rectpack2d':
         specifier: workspace:*
         version: link:../thirdparty/rectpack2d
-      '@ziroeda/sexpr':
+      '@vyzorix/sexpr':
         specifier: workspace:*
         version: link:../libs/sexpr
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
-      '@ziroeda/zint':
+      '@vyzorix/zint':
         specifier: workspace:*
         version: link:../thirdparty/zint
       clipper-lib:
@@ -603,73 +603,73 @@ importers:
 
   qa:
     dependencies:
-      '@ziroeda/3d-viewer':
+      '@vyzorix/3d-viewer':
         specifier: workspace:*
         version: link:../3d-viewer
-      '@ziroeda/ai':
+      '@vyzorix/ai':
         specifier: workspace:*
         version: link:../ai
-      '@ziroeda/bitmap2component':
+      '@vyzorix/bitmap2component':
         specifier: workspace:*
         version: link:../bitmap2component
-      '@ziroeda/bitmaps_png':
+      '@vyzorix/bitmaps_png':
         specifier: workspace:*
         version: link:../bitmaps_png
-      '@ziroeda/cairo':
+      '@vyzorix/cairo':
         specifier: workspace:*
         version: link:../external/cairo
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../common
-      '@ziroeda/core':
+      '@vyzorix/core':
         specifier: workspace:*
         version: link:../libs/core
-      '@ziroeda/cvpcb':
+      '@vyzorix/cvpcb':
         specifier: workspace:*
         version: link:../cvpcb
-      '@ziroeda/designer':
+      '@vyzorix/designer':
         specifier: workspace:*
         version: link:../designer
-      '@ziroeda/eeschema':
+      '@vyzorix/eeschema':
         specifier: workspace:*
         version: link:../eeschema
-      '@ziroeda/gerbview':
+      '@vyzorix/gerbview':
         specifier: workspace:*
         version: link:../gerbview
-      '@ziroeda/idftools':
+      '@vyzorix/idftools':
         specifier: workspace:*
         version: link:../utils/idftools
-      '@ziroeda/include':
+      '@vyzorix/include':
         specifier: workspace:*
         version: link:../include
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../libs/kimath
-      '@ziroeda/kiplatform':
+      '@vyzorix/kiplatform':
         specifier: workspace:*
         version: link:../libs/kiplatform
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../external/libc
-      '@ziroeda/pagelayout_editor':
+      '@vyzorix/pagelayout_editor':
         specifier: workspace:*
         version: link:../pagelayout_editor
-      '@ziroeda/pcb_calculator':
+      '@vyzorix/pcb_calculator':
         specifier: workspace:*
         version: link:../pcb_calculator
-      '@ziroeda/pcbnew':
+      '@vyzorix/pcbnew':
         specifier: workspace:*
         version: link:../pcbnew
-      '@ziroeda/potrace':
+      '@vyzorix/potrace':
         specifier: workspace:*
         version: link:../thirdparty/potrace
-      '@ziroeda/sexpr':
+      '@vyzorix/sexpr':
         specifier: workspace:*
         version: link:../libs/sexpr
-      '@ziroeda/wx':
+      '@vyzorix/wx':
         specifier: workspace:*
         version: link:../external/wx
-      '@ziroeda/zint':
+      '@vyzorix/zint':
         specifier: workspace:*
         version: link:../thirdparty/zint
     devDependencies:
@@ -703,7 +703,7 @@ importers:
 
   thirdparty/clipper2:
     dependencies:
-      '@ziroeda/libc':
+      '@vyzorix/libc':
         specifier: workspace:*
         version: link:../../external/libc
 
@@ -717,10 +717,10 @@ importers:
 
   utils/idftools:
     dependencies:
-      '@ziroeda/common':
+      '@vyzorix/common':
         specifier: workspace:*
         version: link:../../common
-      '@ziroeda/kimath':
+      '@vyzorix/kimath':
         specifier: workspace:*
         version: link:../../libs/kimath
 

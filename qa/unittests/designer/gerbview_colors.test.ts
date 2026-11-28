@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GerbView's default colours against `s_defaultTheme`
@@ -21,9 +21,9 @@ import {
   LEGACY_COLORS,
   parseColor4d,
   toCssColor,
-} from '@ziroeda/common/gal/color4d.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { GBR_DISPLAY_OPTIONS } from '@ziroeda/gerbview/gbr_display_options.js';
+} from '@vyzorix/common/gal/color4d.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { GBR_DISPLAY_OPTIONS } from '@vyzorix/gerbview/gbr_display_options.js';
 
 // What the product draws with, read where the product reads it: common's
 // copy of s_defaultTheme, the GAL's axes colour, GBR_DISPLAY_OPTIONS and

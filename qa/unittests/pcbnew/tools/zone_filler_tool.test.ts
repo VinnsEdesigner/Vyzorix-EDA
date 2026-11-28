@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ZONE_FILLER_TOOL (pcbnew/tools/zone_filler_tool.cpp) on a live BOARD, driven
@@ -8,15 +8,15 @@
  * KiCad has no qa for the tool; each expectation cites its line.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import {
   ZONE_FILLER_TOOL,
   type ZONE_FILLER_TOOL_FRAME,
-} from '@ziroeda/pcbnew/tools/zone_filler_tool.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
+} from '@vyzorix/pcbnew/tools/zone_filler_tool.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
 import { byUuid, select, type TOOL_HARNESS, toolHarness, U } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

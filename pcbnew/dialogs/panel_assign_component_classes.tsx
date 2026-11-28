@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_ASSIGN_COMPONENT_CLASSES`, `PANEL_COMPONENT_CLASS_ASSIGNMENT` and the seven
@@ -17,13 +17,13 @@ import {
   COMPONENT_CLASS_ASSIGNMENT_DATA,
   CONDITION_TYPE,
   CONDITIONS_OPERATOR,
-} from '@ziroeda/common/project/component_class_settings.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT } from '@ziroeda/wx/defs.js';
-import { SizerItem } from '@ziroeda/wx/sizer.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/project/component_class_settings.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT } from '@vyzorix/wx/defs.js';
+import { SizerItem } from '@vyzorix/wx/sizer.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { COMPONENT_CLASS_MANAGER } from '../component_classes/component_class_manager.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
@@ -38,9 +38,9 @@ import {
   PANEL_COMPONENT_CLASS_CONDITION_SHEET_BASE,
   PANEL_COMPONENT_CLASS_CONDITION_SIDE_BASE,
 } from './panel_assign_component_classes_base.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** One condition panel's CONDITION_DATA: its type and the two controls' text. */
 export interface ClassCondition {

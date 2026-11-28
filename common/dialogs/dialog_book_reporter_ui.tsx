@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_BOOK_REPORTER` (common/dialogs/dialog_book_reporter.cpp) with its
@@ -14,17 +14,17 @@
  * The sizer tree (dialog_book_reporter_base.cpp): the notebook, minimum
  * 550 x 480, wxEXPAND|wxALL 10; the button sizer wxEXPAND|wxALL 5.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useEffect, useState, type JSX, type Ref } from 'react';
 import { WX_HTML_REPORT_BOX } from '../widgets/wx_html_report_box.js';
 import { DialogShim } from '../dialog_shim.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import type {
   BOOK_REPORTER_PAGE,
   BOOK_REPORTER_PANEL_ITEM,
   DIALOG_BOOK_REPORTER,
 } from './dialog_book_reporter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export type { BOOK_REPORTER_PAGE };
 

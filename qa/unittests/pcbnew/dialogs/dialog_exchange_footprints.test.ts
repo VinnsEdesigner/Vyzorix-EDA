@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Tools > Update Footprints from Library and Edit > Change Footprints:
@@ -13,29 +13,29 @@ import {
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
-} from '@ziroeda/common/reporter.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
+} from '@vyzorix/common/reporter.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
 import {
   type DIALOG_EXCHANGE_FOOTPRINTS,
   ID_MATCH_FP_ALL,
   ID_MATCH_FP_REF,
   ID_MATCH_FP_SELECTED,
-} from '@ziroeda/pcbnew/dialogs/dialog_exchange_footprints.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_exchange_footprints.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
 import { harnessCanvas } from '../support/pcb_tool_harness.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { FP_SMD } from '@ziroeda/pcbnew/footprint.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { FP_SMD } from '@vyzorix/pcbnew/footprint.js';
 
 const U = (n: number): string => `00000000-0000-0000-0000-${String(n).padStart(12, '0')}`;
 const MM = (n: number): number => Math.round(n * 1_000_000);

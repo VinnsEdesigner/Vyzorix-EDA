@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LINE_PROPERTIES` (eeschema/dialogs/dialog_line_properties.cpp) over
@@ -13,19 +13,19 @@
  * lands on LINE_STYLE::DEFAULT.
  */
 import { type JSX, useRef, useState } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
 import {
   DEFAULT_LINE_STYLE_LABEL,
   INDETERMINATE_STYLE,
   LINE_STYLE,
   LINE_STYLE_NAMES,
-} from '@ziroeda/common/stroke_params.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/stroke_params.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_LINE } from '../sch_line.js';
@@ -33,7 +33,7 @@ import {
   type BITMAP_COMBO_ITEM,
   DIALOG_LINE_PROPERTIES_BASE,
 } from './dialog_line_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const sameColor = (a: Color4d, b: Color4d): boolean =>
   a.r === b.r && a.g === b.g && a.b === b.b && a.a === b.a;

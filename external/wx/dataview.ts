@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets, copyright the wxWidgets team (wxWindows Library Licence).
 /**
  * `wx/dataview.h`'s list-model half: `wxDataViewItem`, the opaque row handle, and

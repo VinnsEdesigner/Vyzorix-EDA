@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two dialogs behind the router size menus' "Use Custom Values..." rows:
@@ -18,18 +18,18 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale, pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import type { BOARD_DESIGN_SETTINGS } from '@ziroeda/pcbnew/board_design_settings.js';
+import { pcbIUScale, pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import type { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
 import {
   DIALOG_PNS_DIFF_PAIR_DIMENSIONS,
   DialogPnsDiffPairDimensions,
-} from '@ziroeda/pcbnew/dialogs/dialog_pns_diff_pair_dimensions.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_pns_diff_pair_dimensions.js';
 import {
   DIALOG_TRACK_VIA_SIZE,
   DialogTrackViaSize,
-} from '@ziroeda/pcbnew/dialogs/dialog_track_via_size.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DEFAULT_ROUTER_SIZES, type PnsRouterSizes } from '@ziroeda/pcbnew/router/pns_router.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_track_via_size.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DEFAULT_ROUTER_SIZES, type PnsRouterSizes } from '@vyzorix/pcbnew/router/pns_router.js';
 
 afterEach(cleanup);
 

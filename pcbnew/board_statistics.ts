@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_statistics.cpp`: `CollectDrillLineItems`, the drill table
@@ -19,8 +19,8 @@
  * layer at all reports `UNDEFINED_LAYER` at both ends rather than being
  * skipped: it is still a hole somebody has to drill.
  */
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from './board.js';
 import { PAD_ATTRIB, PAD_DRILL_SHAPE } from './padstack.js';
 import type { PCB_VIA } from './pcb_track.js';

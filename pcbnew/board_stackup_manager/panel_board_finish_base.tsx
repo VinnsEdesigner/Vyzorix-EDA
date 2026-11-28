@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_BOARD_FINISH_BASE` (pcbnew/board_stackup_manager/panel_board_finish_base.cpp): the
  * plated edge, the copper finish (whose choices the class appends) and the edge card connectors.
  */
 import type { JSX } from 'react';
-import { type CHECK, type CHOICE, CheckBox, Choice, StaticText } from '@ziroeda/wx/controls.js';
+import { type CHECK, type CHOICE, CheckBox, Choice, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxBOTTOM,
@@ -15,9 +15,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_SETUP_BOARD_FINISH_BASE_PROPS {
   m_cbEgdesPlated: CHECK;

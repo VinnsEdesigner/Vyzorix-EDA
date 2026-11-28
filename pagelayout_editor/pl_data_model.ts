@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The page layout editor's `DS_DATA_MODEL::GetTheInstance()`.
@@ -11,7 +11,7 @@
  * mode on was why ERC flagged every title block field of a correct schematic as an unresolved
  * text variable.
  */
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
 
 let s_model: DS_DATA_MODEL | null = null;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The program's `SENTRY_BACKEND` (`common/app_monitor.ts`): the browser Sentry
@@ -21,7 +21,7 @@
  * before it do are queued, and dropped if reporting is switched off first.
  */
 import type * as SentryNs from '@sentry/browser';
-import type { SENTRY_BACKEND } from '@ziroeda/common/app_monitor.js';
+import type { SENTRY_BACKEND } from '@vyzorix/common/app_monitor.js';
 import { settings } from '../prefs/settings.js';
 import { buildIsStale, updateWaiting } from '../sw_update.js';
 import { isInjected } from './global_handlers.js';
@@ -38,7 +38,7 @@ const DSN: string | undefined = env.VITE_SENTRY_DSN;
 /** What the build stamps as the release, `GetCommitHash()` upstream. */
 export const SENTRY_RELEASE: string = env.VITE_RELEASE ?? 'dev';
 
-const UID_KEY = 'ziroeda.installId';
+const UID_KEY = 'vyzorix.installId';
 
 let sdk: Sdk | null = null;
 let closed = false;

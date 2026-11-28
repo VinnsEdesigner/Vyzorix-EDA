@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A file moved INTO a package keeps importing that package through its own
-// alias (`@ziroeda/eeschema`, `@ziroeda/eeschema/x.js`). Inside the package
+// alias (`@vyzorix/eeschema`, `@vyzorix/eeschema/x.js`). Inside the package
 // that goes through index.ts and risks cycles, so rewrite each such import to
 // the relative path of the module that actually declares the name.
 //

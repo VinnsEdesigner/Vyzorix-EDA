@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROPERTIES_FRAME` has no control, string, tooltip or limit that
@@ -23,7 +23,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { fmtInt, fmtRotation } from '@ziroeda/pagelayout_editor/dialogs/properties_frame.js';
+import { fmtInt, fmtRotation } from '@vyzorix/pagelayout_editor/dialogs/properties_frame.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const PANEL = unmarked(

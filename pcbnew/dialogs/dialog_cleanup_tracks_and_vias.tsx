@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_CLEANUP_TRACKS_AND_VIAS` (pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp):
@@ -12,24 +12,24 @@
  * yet; the checkboxes start cleared each time, as on a first run upstream.
  */
 import { type JSX, useEffect, useReducer, useState } from 'react';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { NetInfoList } from '@ziroeda/common/widgets/net_selector.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { NetInfoList } from '@vyzorix/common/widgets/net_selector.js';
 import { DIALOG_CLEANUP_TRACKS_AND_VIAS_BASE } from './dialog_cleanup_tracks_and_vias_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RC_TREE_MODEL, RC_TREE_VIEW_STATE, type RC_TREE_NODE } from '@ziroeda/common/rc_item.js';
-import { Reporter, RPT_SEVERITY_ACTION } from '@ziroeda/common/reporter.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RC_TREE_MODEL, RC_TREE_VIEW_STATE, type RC_TREE_NODE } from '@vyzorix/common/rc_item.js';
+import { Reporter, RPT_SEVERITY_ACTION } from '@vyzorix/common/reporter.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import { type CLEANUP_ITEM, VECTOR_CLEANUP_ITEMS_PROVIDER } from '../cleanup_item.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { PCB_LAYER_BOX_SELECTOR } from '../pcb_layer_box_selector.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import { TRACKS_CLEANER } from '../tracks_cleaner.js';
 import type { ZONE_FILLER_TOOL } from '../tools/zone_filler_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** WX_TEXT_CTRL_REPORTER over `m_tcReport`: each Report is a line. */
 class TEXT_CTRL_REPORTER extends Reporter {

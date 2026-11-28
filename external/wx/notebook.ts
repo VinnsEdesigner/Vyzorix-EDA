@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets, copyright the wxWidgets team (wxWindows Library Licence).
 /**
  * `wxNotebook` (wxBookCtrlBase), the model half: pages, their text, their image from the

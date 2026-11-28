@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Board Classes" memo panel, typical fabrication limits per class.
@@ -15,13 +15,13 @@
  * through `%g` (panel_board_class.cpp:130-135).
  */
 
-import { BOARD_CLASS_COUNT, BOARD_CLASS_ROWS, printfG } from '@ziroeda/pcb_calculator';
+import { BOARD_CLASS_COUNT, BOARD_CLASS_ROWS, printfG } from '@vyzorix/pcb_calculator';
 import { type JSX, useState } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { LEN_UNITS } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { settings } from '../../../prefs/settings.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 export function PanelBoardClass(): JSX.Element {
   // PANEL_BOARD_CLASS::LoadSettings / SaveSettings — `m_BoardClassUnits`, the

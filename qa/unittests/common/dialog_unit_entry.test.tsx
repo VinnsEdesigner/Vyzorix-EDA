@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * WX_UNIT_ENTRY_DIALOG / WX_PT_ENTRY_DIALOG (dialog_unit_entry.cpp) and
  * WX_MULTI_ENTRY_DIALOG (dialog_multi_unit_entry.cpp).
@@ -9,12 +9,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   WX_PT_ENTRY_DIALOG,
   WX_UNIT_ENTRY_DIALOG,
-} from '@ziroeda/common/dialogs/dialog_unit_entry.js';
-import { WX_MULTI_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_multi_unit_entry.js';
+} from '@vyzorix/common/dialogs/dialog_unit_entry.js';
+import { WX_MULTI_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_multi_unit_entry.js';
 
 afterEach(cleanup);
 

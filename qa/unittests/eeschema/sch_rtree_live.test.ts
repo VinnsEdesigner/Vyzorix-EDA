@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EE_RTREE (sch_rtree.h): the box is taken at insertion, so an item moved without
  * SCH_SCREEN::Update is found where it was; remove and a robust contains search the tree.
  */
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { EE_RTREE } from '@ziroeda/eeschema/sch_rtree.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { EE_RTREE } from '@vyzorix/eeschema/sch_rtree.js';
 import { describe, expect, it } from 'vitest';
 
 /**

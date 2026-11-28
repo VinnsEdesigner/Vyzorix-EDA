@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbnew.cpp`, the part of the KIFACE other frames ask across kiway:
  * `filterFootprints`, which the symbol chooser's FOOTPRINT_SELECT_WIDGET
  * sends its request to.
  */
-import { EDA_PATTERN_MATCH_WILDCARD_ANCHORED } from '@ziroeda/common/eda_pattern_match.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
+import { EDA_PATTERN_MATCH_WILDCARD_ANCHORED } from '@vyzorix/common/eda_pattern_match.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
 import type { FootprintIndexLibrary } from './footprint_info_impl.js';
 
 /** `{"pin_count": N, "filters": [...], "zero_filters": bool, "max_results": N}`. */

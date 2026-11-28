@@ -1,7 +1,7 @@
 (CADSTARSCM
  (HEADER
   (FORMAT SCHEMATIC 1 9)
-  (JOBFILE "C:\\ziro\\basic.scm")
+  (JOBFILE "C:\\vyzorix\\basic.scm")
   (JOBTITLE "Basic import test")
   (GENERATOR "CADSTAR Schematic Editor 2018.0")
   (RESOLUTION
@@ -190,7 +190,7 @@
      (PINTYPE OUTPUT_NOT_OR)
     )
     (ATTR AT0 "10k")
-    (ATTR AT2 "Ziro Parts")
+    (ATTR AT2 "Vyzorix Parts")
    )
    (PARTPIN 1)
    (PARTPIN 2)
@@ -211,7 +211,7 @@
      (PINTYPE OUTPUT_NOT_OR)
     )
     (ATTR AT0 "100n")
-    (ATTR AT2 "Ziro Parts")
+    (ATTR AT2 "Vyzorix Parts")
     (ATTR AT1 "10%")
    )
    (PARTPIN 1)
@@ -233,7 +233,7 @@
    (ATTR AT0 "10k"
     (ATTRLOC TC1 SHT1 (PT 6508000 15254000) (ALIGN CENTERRIGHT))
    )
-   (ATTR AT2 "Ziro Parts"
+   (ATTR AT2 "Vyzorix Parts"
     (ATTRLOC TC1 SHT1 (PT 6000000 15508000))
    )
   )

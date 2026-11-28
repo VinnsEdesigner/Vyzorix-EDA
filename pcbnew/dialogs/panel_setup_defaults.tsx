@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Text & Graphics > Defaults. Counterpart:
@@ -9,11 +9,11 @@
  * first two are `PanelPcbTextGraphics`; the third is `PanelPcbZones`.
  */
 import type { JSX } from 'react';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import { type DimensionDefaults, PanelSetupDimensions } from './panel_setup_dimensions.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { wxEXPAND } from '@ziroeda/wx/defs.js';
-import { SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { wxEXPAND } from '@vyzorix/wx/defs.js';
+import { SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
 import { PANEL_SETUP_DEFAULTS_BASE } from './panel_setup_defaults_base.js';
 import { PanelPcbTextGraphics, type TextGfxDefaults } from './panel_setup_text_and_graphics.js';
 import { PanelPcbZones, type ZoneDefaults } from './panel_setup_zones.js';

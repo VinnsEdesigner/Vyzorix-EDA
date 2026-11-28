@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::RULER_ITEM`'s graduations.
@@ -17,8 +17,8 @@
  * the climb was seeded at one millimetre instead of one internal unit.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_IU_PER_MM } from '@ziroeda/common';
-import { rulerTicks, MINOR_TICK_PX } from '@ziroeda/common/preview_items/ruler_item.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common';
+import { rulerTicks, MINOR_TICK_PX } from '@vyzorix/common/preview_items/ruler_item.js';
 
 /** The scale in Akshay's capture: 965 device px across 10 mm. */
 const CAPTURE_PX_PER_IU = 965 / (10 * PCB_IU_PER_MM);

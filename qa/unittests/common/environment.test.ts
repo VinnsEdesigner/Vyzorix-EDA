@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KiCad's environment variables end to end: `ENV_VAR_ITEM` / `ENV_VAR_MAP`
@@ -11,13 +11,13 @@
  * `PATHS` getters: `KICAD_LIBRARY_DATA` plus the subdirectory, with the
  * trailing separator `GetPathWithSep` gives.
  */
-import { PGM_BASE, type COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, type COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 import {
   type COMMON_SETTINGS_ENVIRONMENT,
   InitializeEnvironment,
-} from '@ziroeda/common/settings/common_settings.js';
-import { ENV_VAR_ITEM, ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
-import { SetEnvVarLookup, wxGetEnv, wxSetEnv, wxUnsetEnv } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/common/settings/common_settings.js';
+import { ENV_VAR_ITEM, ENV_VAR_MAP } from '@vyzorix/common/settings/environment.js';
+import { SetEnvVarLookup, wxGetEnv, wxSetEnv, wxUnsetEnv } from '@vyzorix/wx/utils.js';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const NAMES = [

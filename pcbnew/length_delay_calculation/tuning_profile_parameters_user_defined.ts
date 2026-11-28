@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `pcbnew/length_delay_calculation/tuning_profile_parameters_user_defined.h` / `.cpp`. */
-import { PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { IsCopperLayerLowerThan, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { TUNING_PROFILE } from '@ziroeda/common/project/tuning_profiles.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { IsCopperLayerLowerThan, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { TUNING_PROFILE } from '@vyzorix/common/project/tuning_profiles.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import type { BOARD } from '../board.js';
 import {
   type LENGTH_DELAY_CALCULATION_ITEM,

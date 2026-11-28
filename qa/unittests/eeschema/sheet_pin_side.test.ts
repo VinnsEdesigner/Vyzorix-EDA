@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A sheet pin faces *into* its sheet.
@@ -18,11 +18,11 @@
  * pin on the top or bottom border pointed and measured outwards.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { sheetPinBBox } from '@ziroeda/eeschema/tools/bbox.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { sheetPinBBox } from '@vyzorix/eeschema/tools/bbox.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 /** A 40 x 40 sheet at (100,50) with one pin on each of its four borders. */
 const doc: Schematic = readSchematic(

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Route Differential Pair, armed through the TOOL_MANAGER as the menu, the toolbar and the `6`
@@ -11,17 +11,17 @@
  * mode and the "pair" routed one track (uartbridge, U-14).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   TA_MOUSE_CLICK,
   TA_MOUSE_DBLCLICK,
   TA_MOUSE_MOTION,
-} from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { ROUTER_TOOL } from '@ziroeda/pcbnew/router/router_tool.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { ROUTER_TOOL } from '@vyzorix/pcbnew/router/router_tool.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import { mm, mouse, type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

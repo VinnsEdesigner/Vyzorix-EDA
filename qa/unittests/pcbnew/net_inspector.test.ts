@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Net Inspector's rows on a live BOARD.
@@ -7,13 +7,13 @@
  * `calculateNets` (pcb_net_inspector_panel.cpp:513-760) and LIST_ITEM.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   DEFAULT_NET_INSPECTOR_FILTER,
   netInspectorRows,
-} from '@ziroeda/pcbnew/widgets/pcb_net_inspector_panel.js';
+} from '@vyzorix/pcbnew/widgets/pcb_net_inspector_panel.js';
 
 const MM = (n: number): number => mmToIU(n);
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;

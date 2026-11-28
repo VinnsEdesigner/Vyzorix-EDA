@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Board Stackup > Physical Stackup — `PANEL_SETUP_BOARD_STACKUP`
@@ -18,7 +18,7 @@
  * other way round. Ours had both of those wrong, which is invisible to any
  * check that only counts columns — so these assert per row, by layer name.
  */
-import { SetMessageDialogPresenter } from '@ziroeda/common/confirm.js';
+import { SetMessageDialogPresenter } from '@vyzorix/common/confirm.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { useState, type JSX } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -26,7 +26,7 @@ import {
   PANEL_SETUP_BOARD_STACKUP,
   PanelPcbStackup,
   type PhysicalStackup,
-} from '@ziroeda/pcbnew/board_stackup_manager/panel_board_stackup.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/panel_board_stackup.js';
 import { freshBoardSetup, readSetup, writeSetup } from './board_setup_test_utils.js';
 
 afterEach(cleanup);

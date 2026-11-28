@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BRDITEMS_PLOTTER` — `pcbnew/plot_brditems_plotter.cpp`, declared in
@@ -13,16 +13,16 @@ import {
   COLOR4D_WHITE,
   type Color4d,
   LEGACY_COLORS,
-} from '@ziroeda/common/gal/color4d.js';
-import { CALLBACK_GAL } from '@ziroeda/common/callback_gal.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { TEXT_ATTRIBUTES } from '@ziroeda/common/font/text_attributes.js';
-import { GBR_APERTURE_ATTRIB, GBR_METADATA } from '@ziroeda/common/gbr_metadata.js';
-import { GBR_NETINFO_TYPE } from '@ziroeda/common/gbr_netlist_metadata.js';
-import { IsCopperLayer, IsExternalCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/gal/color4d.js';
+import { CALLBACK_GAL } from '@vyzorix/common/callback_gal.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { TEXT_ATTRIBUTES } from '@vyzorix/common/font/text_attributes.js';
+import { GBR_APERTURE_ATTRIB, GBR_METADATA } from '@vyzorix/common/gbr_metadata.js';
+import { GBR_NETINFO_TYPE } from '@vyzorix/common/gbr_netlist_metadata.js';
+import { IsCopperLayer, IsExternalCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   DXF_OUTLINE_MODE,
   FILL_T,
@@ -31,28 +31,28 @@ import {
   PLOT_TEXT_MODE,
   type PLOTTER,
   plotterFont,
-} from '@ziroeda/common/plotters/plotter.js';
-import type { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
-import { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { printableCharCount, unescapeString, wxStringSplit } from '@ziroeda/common/string_utils.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_90, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET, CornerStrategy } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import type { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
+} from '@vyzorix/common/plotters/plotter.js';
+import type { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
+import { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { printableCharCount, unescapeString, wxStringSplit } from '@vyzorix/common/string_utils.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, ANGLE_90, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET, CornerStrategy } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import type { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';

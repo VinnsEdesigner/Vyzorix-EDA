@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SHAPE_ARC::ConvertToPolyline` passes its double external radius to
  * `GetArcToSegmentCount( int aRadius, … )` and `CircleToEndSegmentDeltaRadius(
@@ -15,7 +15,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 
 const CASES: { s: number[]; m: number[]; e: number[]; kicad: number[][] }[] = [
   {

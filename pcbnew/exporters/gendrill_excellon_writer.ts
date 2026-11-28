@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EXCELLON_WRITER` — `pcbnew/exporters/gendrill_excellon_writer.cpp` and
@@ -11,19 +11,19 @@
  * `common/generator.ts` gives.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   GBR_NC_STRING_FORMAT,
   GbrMakeCreationDateAttributeString,
-} from '@ziroeda/common/gbr_metadata.js';
-import { GENERATOR_APPLICATION, GENERATOR_VENDOR } from '@ziroeda/common/generator.js';
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
-import { type Reporter, RPT_SEVERITY_ACTION, RPT_SEVERITY_INFO } from '@ziroeda/common/reporter.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/gbr_metadata.js';
+import { GENERATOR_APPLICATION, GENERATOR_VENDOR } from '@vyzorix/common/generator.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
+import { type Reporter, RPT_SEVERITY_ACTION, RPT_SEVERITY_INFO } from '@vyzorix/common/reporter.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../board.js';
 import { PAD_DRILL_POST_MACHINING_MODE } from '../padstack.js';
 import {
@@ -38,8 +38,8 @@ import {
   USE_ATTRIB_FOR_HOLES,
   ZEROS_FMT,
 } from './gendrill_writer_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FILEEXT::DrillFileExtension`. */
 export const DrillFileExtension = 'drl';

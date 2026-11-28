@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_LIST_DIALOG_BASE` (common/dialogs/eda_list_dialog_base.cpp): the sizer tree, Add() for
@@ -9,7 +9,7 @@
  */
 import type { JSX, ReactNode, RefObject } from 'react';
 import { DialogShim } from '../dialog_shim.js';
-import { Button, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { Button, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -20,9 +20,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface EDA_LIST_DIALOG_BASE_PROPS {
   title: string;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hit-testing for selection, grounded in KiCad's `HitTest(point, accuracy)`:
@@ -18,8 +18,8 @@ import { imageSizeIU } from './image_size.js';
 // avoiding it.
 import { cellAt, tableCellId } from './table_cells.js';
 import { symbolFieldBoxes, type Box } from '../fieldbox.js';
-import { symbolTransform, localToWorld } from '@ziroeda/kimath/src/transform.js';
-import { measureText } from '@ziroeda/common/font/stroke_font.js';
+import { symbolTransform, localToWorld } from '@vyzorix/kimath/src/transform.js';
+import { measureText } from '@vyzorix/common/font/stroke_font.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
 
 /** The id of a placed symbol's field: `<symbolRefId>:field<k>`, as sheet pins

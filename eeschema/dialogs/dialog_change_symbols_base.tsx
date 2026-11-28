@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_CHANGE_SYMBOLS_BASE` (eeschema/dialogs/dialog_change_symbols_base.cpp): the sizer tree,
@@ -9,11 +9,11 @@
  * hides what that mode does not use; those labels and flags arrive as props.
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { ReportLine, Severity } from '@ziroeda/common/reporter.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { HtmlReportPanel } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import { CheckListBox } from '@ziroeda/wx/checklst.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { ReportLine, Severity } from '@vyzorix/common/reporter.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { HtmlReportPanel } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import { CheckListBox } from '@vyzorix/wx/checklst.js';
 import {
   Button,
   type CHECK,
@@ -22,7 +22,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -33,7 +33,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   GridBagSizer,
@@ -41,8 +41,8 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A wxTextCtrl with wxTE_PROCESS_ENTER, and the kill-focus handler the dialog connects. */
 export interface MATCH_ENTRY {

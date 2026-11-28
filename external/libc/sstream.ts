@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `std::istringstream` as libstdc++ reads one, for the importers that parse
  * a line with `>>`: the stream is a byte string (one JS character per byte),

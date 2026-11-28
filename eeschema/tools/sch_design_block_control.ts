@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_DESIGN_BLOCK_CONTROL` (eeschema/tools/sch_design_block_control.cpp) on
@@ -8,25 +8,25 @@
  * pointer — and the commands behind them, each run on the frame and followed
  * by `notifyOtherFrames` (a `MAIL_RELOAD_LIB` to the board editor).
  */
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { DESIGN_BLOCK_CONTROL, TreeNodeLibId } from '@ziroeda/common/tool/design_block_control.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { DESIGN_BLOCK_PANE } from '@ziroeda/common/widgets/design_block_pane.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { DESIGN_BLOCK_CONTROL, TreeNodeLibId } from '@vyzorix/common/tool/design_block_control.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { DESIGN_BLOCK_PANE } from '@vyzorix/common/widgets/design_block_pane.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { SCH_ACTIONS } from './sch_actions.js';
-import { type LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { type LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import {
   type ConditionalEntry,
   evaluateConditionalMenu,
   menuEntry,
   menuSeparator,
-} from '@ziroeda/common/tool/conditional_menu.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/tool/conditional_menu.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `SCH_ACTIONS` / `ACTIONS` names, FriendlyName and the id the handler receives. [data] */
 export const SCH_DESIGN_BLOCK_ACTIONS = {

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Zoom to Selected Objects viewport math (fitToBBox): the box (plus padding)
  * is centred and scaled to fit the canvas.
  */
 import { describe, it, expect } from 'vitest';
-import { fitToBBox } from '@ziroeda/eeschema/sch_painter.js';
+import { fitToBBox } from '@vyzorix/eeschema/sch_painter.js';
 
 describe('fitToBBox', () => {
   it('centres the box in the canvas', () => {

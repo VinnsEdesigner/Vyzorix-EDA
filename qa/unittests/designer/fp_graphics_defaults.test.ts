@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FP_EDITOR_GRAPHICS_DEFAULTS::TransferDataFromWindow`
@@ -18,9 +18,9 @@ import {
   TEXT_MAX_SIZE_MM,
   TEXT_MIN_SIZE_MM,
   checkFpGraphicsRow,
-} from '@ziroeda/pcbnew/footprint_editor_settings.js';
-import { stringFromValue } from '@ziroeda/common/widgets/unit_binder.js';
-import { pcbIUScale } from '@ziroeda/common';
+} from '@vyzorix/pcbnew/footprint_editor_settings.js';
+import { stringFromValue } from '@vyzorix/common/widgets/unit_binder.js';
+import { pcbIUScale } from '@vyzorix/common';
 
 /** `m_unitProvider->StringFromValue( v, true )` for a millimetre frame. */
 const describeMM = (mm: number): string => stringFromValue(mm, 'mm', true, pcbIUScale);

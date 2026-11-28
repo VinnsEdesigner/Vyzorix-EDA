@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Placing a symbol autoplaces its fields.
@@ -24,16 +24,16 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
 import {
   autoplacedFields,
   autoplacedLibFields,
   autoplacePlacedSymbol,
   libPreviewFields,
-} from '@ziroeda/eeschema/autoplace_fields.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { SchField, Vec2 } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/autoplace_fields.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { SchField, Vec2 } from '@vyzorix/eeschema/types.js';
 
 const LIB = `(lib_symbols
   (symbol "Connector:Screw_Terminal_01x02" (pin_names (offset 1.016) hide)

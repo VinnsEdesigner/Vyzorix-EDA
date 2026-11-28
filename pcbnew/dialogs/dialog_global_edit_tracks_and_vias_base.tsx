@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS_BASE`
@@ -8,9 +8,9 @@
  * (dialog_global_edit_tracks_and_vias.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { type NetInfoList, NetSelector } from '@ziroeda/common/widgets/net_selector.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { type NetInfoList, NetSelector } from '@vyzorix/common/widgets/net_selector.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -19,8 +19,8 @@ import {
   RadioButton,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
-import { type CHECK_STATE, TriStateCheck } from '@ziroeda/wx/wx_checkbox.js';
+} from '@vyzorix/wx/controls.js';
+import { type CHECK_STATE, TriStateCheck } from '@vyzorix/wx/wx_checkbox.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -31,7 +31,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -39,9 +39,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A wxChoice: its strings, the selection and Enable(). */
 export interface CHOICE_FIELD {

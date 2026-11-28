@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // GERBER_FILE_IMAGE_LIST::SortImagesByFileExtension is `std::sort` with
 // `sortFileExtension` (gerber_file_image_list.cpp:329-382). Every `.gbr` maps

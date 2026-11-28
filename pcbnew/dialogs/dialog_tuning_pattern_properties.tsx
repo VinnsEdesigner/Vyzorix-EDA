@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Length Tuning Settings, over the `_base.cpp` sizer tree ported in
@@ -22,9 +22,9 @@
  */
 
 import { type JSX, useState } from 'react';
-import { KiBitmapBundle } from '@ziroeda/common/bitmap.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { KiBitmapBundle } from '@vyzorix/common/bitmap.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import {
   DIALOG_TUNING_PATTERN_PROPERTIES_BASE,
@@ -48,8 +48,8 @@ import {
 } from '../router/pns_meander.js';
 import { PnsRouterMode } from '../router/pns_router.js';
 import type { MinOptMax } from '../drc/drc_rule_view.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The three tuning modes `DIALOG_TUNING_PATTERN_PROPERTIES` is built for. */
 export type TuningPatternMode =

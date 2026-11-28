@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Walking the connectivity graph past the end of a single line.
@@ -69,12 +69,12 @@ import {
   getShapeCollider,
   shapeBBox,
   shapeDist,
-} from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+} from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { commonParallelProjection, DiffPair } from './pns_diff_pair.js';
 import type { PnsLineChain } from './pns_line.js';
-import { segApproxParallel } from '@ziroeda/kimath/src/geometry/seg.js';
-import { arcRadius, shapeArcCenter } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { segSquaredDistanceToSeg } from '@ziroeda/kimath/src/geometry/seg.js';
+import { segApproxParallel } from '@vyzorix/kimath/src/geometry/seg.js';
+import { arcRadius, shapeArcCenter } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { segSquaredDistanceToSeg } from '@vyzorix/kimath/src/geometry/seg.js';
 import type { PnsArc } from './pns_arc.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsJoint } from './pns_joint.js';
@@ -85,9 +85,9 @@ import type { PnsNode } from './pns_node.js';
 import type { PnsSegment } from './pns_segment.js';
 import type { PnsSolid } from './pns_solid.js';
 import type { PnsVia } from './pns_via.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import { EuclideanNormI } from '@ziroeda/kimath/src/math/vector2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import { EuclideanNormI } from '@vyzorix/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const samePoint = (a: Vec2, b: Vec2): boolean => a.x === b.x && a.y === b.y;
 

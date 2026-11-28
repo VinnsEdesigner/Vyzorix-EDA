@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/exporters/board_exporter_base.h`: `BOARD_EXPORTER_BASE`, what an exporter that is not a
@@ -8,9 +8,9 @@
  * `m_outputFilePath` names the file; the bytes go through `m_writeFile`, as IO_BASE's do, since
  * there is no filesystem to open it on.
  */
-import type { IO_FILE_WRITER } from '@ziroeda/common/io/io_base.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
+import type { IO_FILE_WRITER } from '@vyzorix/common/io/io_base.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
 import type { BOARD } from '../board.js';
 
 export abstract class BOARD_EXPORTER_BASE {

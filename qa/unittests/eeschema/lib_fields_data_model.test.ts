@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_FIELDS_EDITOR_GRID_DATA_MODEL` (lib_fields_data_model.cpp), the library Symbol Fields
@@ -7,14 +7,14 @@
  * grouping and sorting, expanding groups on a live grid, the cell colours and stripes, ApplyData
  * writing back, and derived-symbol creation.
  */
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { STRIPED_STRING_RENDERER } from '@ziroeda/common/widgets/grid_striped_renderer.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { GROUP_TYPE, WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { LIB_FIELDS_EDITOR_GRID_DATA_MODEL } from '@ziroeda/eeschema/lib_fields_data_model.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { wxGRID_VALUE_BOOL, wxGridCellAttr, wxGridSelectionModes } from '@ziroeda/wx/grid.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { STRIPED_STRING_RENDERER } from '@vyzorix/common/widgets/grid_striped_renderer.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { GROUP_TYPE, WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { LIB_FIELDS_EDITOR_GRID_DATA_MODEL } from '@vyzorix/eeschema/lib_fields_data_model.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { wxGRID_VALUE_BOOL, wxGridCellAttr, wxGridSelectionModes } from '@vyzorix/wx/grid.js';
 import { describe, expect, it } from 'vitest';
 
 const { SYMBOL_NAME } = LIB_FIELDS_EDITOR_GRID_DATA_MODEL;

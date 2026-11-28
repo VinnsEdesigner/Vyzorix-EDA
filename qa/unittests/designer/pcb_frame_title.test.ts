@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDIT_FRAME::UpdateTitle` (pcbnew/pcb_edit_frame.cpp:2168-2194) — row 1
@@ -11,7 +11,7 @@ import {
   PCB_FRAME_NAME,
   VIEWER_3D_FRAME_NAME,
   pcbFrameTitle,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 describe('pcbFrameTitle', () => {
   /**

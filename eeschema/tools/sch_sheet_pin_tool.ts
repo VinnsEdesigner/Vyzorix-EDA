@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Editing a sheet's hierarchical pins. Counterpart: `eeschema/sch_sheet_pin.cpp`
@@ -20,10 +20,10 @@
 
 import type { LabelShape, Schematic, SchSheet, SheetPin, Vec2 } from '../types.js';
 import { addSheetPin } from './build-graphics.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 import { refId, sheetPinId } from './hittest.js';
 import type { EditCommand } from './command.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /**
  * Which border a pin sits on, by name. The file stores it as an angle (the pin's

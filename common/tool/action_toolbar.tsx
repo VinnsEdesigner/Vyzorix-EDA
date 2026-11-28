@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import {
   useCallback,
@@ -14,11 +14,11 @@ import {
 import { Icon } from '../widgets/icons.js';
 import { toolbarIconUrl } from '../bitmap_store.js';
 import { toolbarButtonLabel, toolbarButtonTooltip } from './action_toolbar_actions.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import { toolbarContextMenu } from './ui/toolbar_context_menu_registry.js';
 import { OVERFLOW_SIZE, visibleCount } from './action_toolbar_overflow.js';
-import { useTranslations } from '@ziroeda/wx/translation_ui.js';
+import { useTranslations } from '@vyzorix/wx/translation_ui.js';
 
 // The data types live in toolbar_types.ts so toolbar inventory modules stay
 // reachable from qa's tsconfig, which compiles .ts only. Re-exported here so
@@ -31,7 +31,7 @@ import type {
   ToolSpacer,
   ToolEntry,
 } from './action_toolbar_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 export type { ToolButton, ToolGroup, ToolControl, ToolSpacer, ToolEntry };
 
 interface Props {

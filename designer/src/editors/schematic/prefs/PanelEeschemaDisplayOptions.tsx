@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Display Options — `PANEL_EESCHEMA_DISPLAY_OPTIONS`
@@ -12,11 +12,11 @@
  * at 5d6a2f40, in prefs/PreferencesDialog.tsx); no behaviour change.
  */
 import type { JSX } from 'react';
-import { Check, Group, Num, Sel } from '@ziroeda/common/dialogs/pref_controls.js';
-import { CrossProbingGroup } from '@ziroeda/common/dialogs/cross_probing_group.js';
-import { PanelGalOptions } from '@ziroeda/common/dialogs/panel_gal_options.js';
+import { Check, Group, Num, Sel } from '@vyzorix/common/dialogs/pref_controls.js';
+import { CrossProbingGroup } from '@vyzorix/common/dialogs/cross_probing_group.js';
+import { PanelGalOptions } from '@vyzorix/common/dialogs/panel_gal_options.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PanelEeschemaDisplayOptions({ ctx }: { ctx: PrefsContext }): JSX.Element {
   const { eeschema, upE } = ctx;

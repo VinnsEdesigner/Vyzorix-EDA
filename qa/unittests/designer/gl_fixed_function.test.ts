@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `RENDER_3D_OPENGL`'s materials and lights (render_3d_opengl.cpp:190-450,
  * common_ogl/ogl_utils.cpp OglSetMaterial) — the fixed-function set the 3D
@@ -14,7 +14,7 @@
  * (0.7, 0.61, 0.0) it comes out 0.277.
  */
 import { describe, expect, it } from 'vitest';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
 import {
   LIGHT1_DIR,
   LIGHT2_DIR,
@@ -30,7 +30,7 @@ import {
   sphericalToCartesian,
   stepFaceMaterial,
   type AdapterColors,
-} from '@ziroeda/3d-viewer/gl_fixed_function.js';
+} from '@vyzorix/3d-viewer/gl_fixed_function.js';
 
 const near = (a: ArrayLike<number>, b: ArrayLike<number>, digits = 6): void => {
   expect(a.length).toBe(b.length);

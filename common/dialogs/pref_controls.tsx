@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The bordered form helpers the Preferences panels were hand-built from (Check, Num, Sel, Group,
@@ -8,8 +8,8 @@
  * wx sizers (external/wx/sizer.tsx); until then they live here, out of the wx layer.
  */
 import type { JSX, ReactNode } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
 import { ColorSwatch } from '../widgets/color_swatch.js';
 import { parseColor4d, toCssColor } from '../gal/color4d.js';
 

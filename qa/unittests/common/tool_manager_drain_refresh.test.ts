@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * An event drained after a dialog closes repaints the canvas, as EDA_DRAW_PANEL_GAL::OnEvent's
  * Refresh() does upstream (draw_panel_gal.cpp:727-732).
@@ -9,9 +9,9 @@
  * "Untitled Sheet" preview on the canvas until the mouse moved (uartbridge, U-3).
  */
 import { describe, expect, it } from 'vitest';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { TC_MESSAGE, TA_ACTION, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { TOOLS_HOLDER } from '@ziroeda/common/tool/tools_holder.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { TC_MESSAGE, TA_ACTION, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { TOOLS_HOLDER } from '@vyzorix/common/tool/tools_holder.js';
 
 /** A frame that answers every other TOOLS_HOLDER call with nothing. */
 function frameWith(aParts: Record<string, unknown>): TOOLS_HOLDER {

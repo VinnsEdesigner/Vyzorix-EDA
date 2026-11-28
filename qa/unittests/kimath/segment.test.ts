@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_segment.cpp` (Segment), transcribed
@@ -7,8 +7,8 @@
  * directions, as the C++ helpers do.
  */
 import { describe, expect, it } from 'vitest';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 type P = [number, number];
 const S = (a: P, b: P): SEG => new SEG({ x: a[0], y: a[1] }, { x: b[0], y: b[1] });

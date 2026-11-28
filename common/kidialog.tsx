@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIDIALOG` (`include/kidialog.h`, `common/kidialog.cpp`) — the message box
@@ -44,7 +44,7 @@
  * (`.ze-kidialog`), measured by `qa/probes/kidialog_probe.cpp`, rather than
  * borrowing `.ze-msgdlg`'s.
  */
-import { CheckBox, StaticText } from '@ziroeda/wx/controls.js';
+import { CheckBox, StaticText } from '@vyzorix/wx/controls.js';
 import { WxCollapsiblePane } from './widgets/wx_collapsible_pane.js';
 import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import { DialogIcon } from './dialogs/dialog_message.js';
@@ -56,7 +56,7 @@ import {
   rememberDoNotShowAgain,
 } from './kidialog_do_not_show.js';
 import { DialogShim } from './dialog_shim.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `ShowCheckBox( _( "Do not show again" ), false )` (`kidialog.cpp:57`). [data] */
 export const DO_NOT_SHOW_AGAIN_LABEL = _HKI('Do not show again');

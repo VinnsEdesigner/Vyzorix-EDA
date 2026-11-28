@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The PCB editor threw "Pgm() called before the PGM_BASE was set" whenever it
  * was the first frame to open. `PCB_EDIT_FRAME::SetBoard` joins the board to
@@ -11,11 +11,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { SetPgm } from '@ziroeda/common/pgm_base.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
+import { SetPgm } from '@vyzorix/common/pgm_base.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 afterEach(() => SetPgm(null));
 
@@ -78,7 +78,7 @@ describe('PGM_BASE::InitPgm runs at program start, before any frame', () => {
   });
 
   it('is installed once, and the PCB editor builds on the same object', async () => {
-    const { InitPgm } = await import('@ziroeda/designer/src/pgm_app.js');
+    const { InitPgm } = await import('@vyzorix/designer/src/pgm_app.js');
     SetPgm(null);
     const first = InitPgm();
     expect(InitPgm()).toBe(first);

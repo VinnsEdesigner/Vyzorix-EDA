@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Sign-up and sign-in on the key hierarchy (docs/encryption-design.md §2).
  *
@@ -16,9 +16,9 @@ import { describe, expect, it } from 'vitest';
 import {
   fetchWrappedAccount,
   storeWrappedAccount,
-} from '@ziroeda/designer/src/auth/account_keys.js';
-import { createAccount } from '@ziroeda/designer/src/cloud/crypto.js';
-import { gateView, type GateState } from '@ziroeda/designer/src/auth/explore.js';
+} from '@vyzorix/designer/src/auth/account_keys.js';
+import { createAccount } from '@vyzorix/designer/src/cloud/crypto.js';
+import { gateView, type GateState } from '@vyzorix/designer/src/auth/explore.js';
 import { unmarked } from '../translation/unmarked.js';
 
 /** A signed-in user who never explored, in the state given: AuthGate's decision. */
@@ -230,7 +230,7 @@ describe('the screens say what the reference design says', () => {
     expect(CONTENTS).toContain("We don't store this key, so please save this in a safe place");
     expect(CONTENTS).toContain('label="Do this later"');
     expect(CONTENTS).toContain('Save Key');
-    expect(CONTENTS).toContain("a.download = 'ziroeda-recovery-key.txt';");
+    expect(CONTENTS).toContain("a.download = 'vyzorix-recovery-key.txt';");
   });
 
   it('"No recovery key?" is answered honestly, in the panel, with the one true sentence and a way out', () => {

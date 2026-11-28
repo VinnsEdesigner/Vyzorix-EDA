@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The `Path2D`-shaped recorder behind the board's WebGL port.
@@ -14,7 +14,7 @@
  * unit-agnostic and testing it in millimetres would only add noise.
  */
 import { describe, expect, it } from 'vitest';
-import { GlPath } from '@ziroeda/designer/src/render/gl/gl_path.js';
+import { GlPath } from '@vyzorix/designer/src/render/gl/gl_path.js';
 
 const near = (a: number, b: number, eps = 1e-6): boolean => Math.abs(a - b) < eps;
 

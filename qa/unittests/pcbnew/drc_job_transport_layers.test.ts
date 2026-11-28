@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `*.Cu` is lossy for a pad, and the DRC job round-trips the board through it.
  *
@@ -19,14 +19,14 @@
  * two answers differed - which is how the round trip was caught.
  */
 import { describe, expect, it } from 'vitest';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { GENERATOR } from '@ziroeda/common/generator.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { GENERATOR } from '@vyzorix/common/generator.js';
 import {
   CTL_ENUMERATE_LAYERS,
   CTL_FOR_BOARD,
   FormatBoard,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 /**
  * Four copper layers, so "front and back" and "all copper" are different

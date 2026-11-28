@@ -1,27 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_PAINTER's text items (sch_painter.cpp, S4-3): SCH_TEXT, the four labels,
  * SCH_FIELD and SCH_TEXTBOX on a recording GAL, each expectation read off the C++.
  */
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
 import {
   LABEL_FLAG_SHAPE,
   SCH_DIRECTIVE_LABEL,
   SCH_GLOBALLABEL,
   SCH_HIERLABEL,
   SCH_LABEL,
-} from '@ziroeda/eeschema/sch_label.js';
-import { SCH_PAINTER } from '@ziroeda/eeschema/sch_painter.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_TEXTBOX } from '@ziroeda/eeschema/sch_textbox.js';
+} from '@vyzorix/eeschema/sch_label.js';
+import { SCH_PAINTER } from '@vyzorix/eeschema/sch_painter.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_TEXTBOX } from '@vyzorix/eeschema/sch_textbox.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { RECORDING_GAL } from './support/recording_gal.js';
 

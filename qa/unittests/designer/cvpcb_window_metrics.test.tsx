@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Assign Footprints window's chrome: the row pitch of its three panes, the
@@ -39,10 +39,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { JSX } from 'react';
 import { cleanup, render } from '@testing-library/react';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { DialogAssignFootprints } from '@ziroeda/cvpcb/cvpcb_mainframe_ui.js';
-import { useCvpcbApp } from '@ziroeda/designer/src/editors/schematic/cvpcb_app.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { DialogAssignFootprints } from '@vyzorix/cvpcb/cvpcb_mainframe_ui.js';
+import { useCvpcbApp } from '@vyzorix/designer/src/editors/schematic/cvpcb_app.js';
 
 /** `DialogAssignFootprints` with the real program: `cvpcb` never imports
  *  `designer`, so the window is handed its `CVPCB_APP` the way

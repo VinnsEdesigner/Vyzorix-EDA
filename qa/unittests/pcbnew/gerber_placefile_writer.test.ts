@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Gerber X3 placement files (PLACEFILE_GERBER_WRITER,
@@ -14,9 +14,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PLACEFILE_GERBER_WRITER } from '@ziroeda/pcbnew/exporters/gerber_placefile_writer.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PLACEFILE_GERBER_WRITER } from '@vyzorix/pcbnew/exporters/gerber_placefile_writer.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DATA = resolve(__dirname, '../../data/pcbnew');
 const PNP = resolve(DATA, 'exporters_oracle/pnp');

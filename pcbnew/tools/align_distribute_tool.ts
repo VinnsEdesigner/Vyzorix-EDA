@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ALIGN_DISTRIBUTE_TOOL` (`pcbnew/tools/align_distribute_tool.cpp`,
@@ -13,20 +13,20 @@
  * can differ. Upstream's lists here are small enough (< 16) that libstdc++
  * insertion-sorts them, which is stable, so the two agree.
  */
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { CHANGE_TYPE } from '@ziroeda/common/commit.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { CHANGE_TYPE } from '@vyzorix/common/commit.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   deltasForDistributeByGaps as GetDeltasForDistributeByGaps,
   deltasForDistributeByPoints as GetDeltasForDistributeByPoints,
-} from '@ziroeda/kimath/src/geometry/distribute.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/kimath/src/geometry/distribute.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { BOARD_ITEM_CONTAINER } from '../board_item_container.js';
@@ -34,8 +34,8 @@ import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 type ITEM_BOX = [BOARD_ITEM, BOX2I];
 type COMPARE = (lhs: ITEM_BOX, rhs: ITEM_BOX) => boolean;

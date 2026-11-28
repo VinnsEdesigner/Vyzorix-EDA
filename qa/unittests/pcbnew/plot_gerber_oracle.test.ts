@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Gerber output against KiCad's own: `qa/data/pcbnew/plot/gerber_oracle/`
@@ -13,18 +13,18 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@ziroeda/pcbnew/pcb_plot_params.js';
-import { PCB_PLOTTER } from '@ziroeda/pcbnew/pcb_plotter.js';
-import { PlotBoardLayers, StartPlotBoard } from '@ziroeda/pcbnew/plot_board_layers.js';
-import { GetGerberProtelExtension } from '@ziroeda/pcbnew/pcbplot.js';
-import type { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@vyzorix/pcbnew/pcb_plot_params.js';
+import { PCB_PLOTTER } from '@vyzorix/pcbnew/pcb_plotter.js';
+import { PlotBoardLayers, StartPlotBoard } from '@vyzorix/pcbnew/plot_board_layers.js';
+import { GetGerberProtelExtension } from '@vyzorix/pcbnew/pcbplot.js';
+import type { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
 
 const DIR = resolve(__dirname, '../../data/pcbnew/plot');
 
-/** The lines that name the program and the moment: ours say ZiroEDA and now. */
+/** The lines that name the program and the moment: ours say Vyzorix EDA and now. */
 const IDENTITY =
   /^(%TF\.GenerationSoftware,|G04 #@! TF\.GenerationSoftware,|%TF\.CreationDate,|G04 #@! TF\.CreationDate,|G04 Created by )/;
 

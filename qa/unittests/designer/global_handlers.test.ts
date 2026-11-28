@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Global error and unhandled-rejection reporting.
  *
@@ -10,7 +10,7 @@
  * every pointer move must not turn a bug into a flood.
  */
 import { describe, it, expect } from 'vitest';
-import { installGlobalErrorHandlers } from '@ziroeda/designer/src/telemetry/global_handlers.js';
+import { installGlobalErrorHandlers } from '@vyzorix/designer/src/telemetry/global_handlers.js';
 
 interface Captured {
   err: unknown;
@@ -217,7 +217,7 @@ describe("a browser's own injected script", () => {
     ).toBe(false);
     expect(
       reported(
-        'Error: x\n    at ours (https://designer.ziroeda.com/assets/a.js:1:2)\n    at iabjs://x:1:2',
+        'Error: x\n    at ours (https://designer.vyzorix.com/assets/a.js:1:2)\n    at iabjs://x:1:2',
       ),
     ).toBe(true);
     expect(reported('Error: no frames at all')).toBe(true);
@@ -237,15 +237,15 @@ describe("a browser's own injected script", () => {
     expect(
       reported(
         'RangeError: Maximum call stack size exceeded.\n' +
-          '    at https://designer.ziroeda.com/:202:11\n' +
-          '    at xk (https://designer.ziroeda.com/:230:88)\n' +
-          '    at vk (https://designer.ziroeda.com/:230:140)',
+          '    at https://designer.vyzorix.com/:202:11\n' +
+          '    at xk (https://designer.vyzorix.com/:230:88)\n' +
+          '    at vk (https://designer.vyzorix.com/:230:140)',
       ),
     ).toBe(false);
     // Safari: the de-DE `strings[key]` beside an extension's masked script and native code.
     expect(
       reported(
-        '@https://designer.ziroeda.com/p/abc/pcb:205:27\n' +
+        '@https://designer.vyzorix.com/p/abc/pcb:205:27\n' +
           '[native code]\n' +
           'h@webkit-masked-url://hidden/:72:356',
       ),
@@ -253,8 +253,8 @@ describe("a browser's own injected script", () => {
     // One frame in a chunk of ours keeps it, as does a dev module.
     expect(
       reported(
-        'Error: x\n    at https://designer.ziroeda.com/:202:11\n' +
-          '    at ours (https://designer.ziroeda.com/assets/index-DOU2pZqU.js:2:4)',
+        'Error: x\n    at https://designer.vyzorix.com/:202:11\n' +
+          '    at ours (https://designer.vyzorix.com/assets/index-DOU2pZqU.js:2:4)',
       ),
     ).toBe(true);
     expect(reported('fn@http://127.0.0.1:5199/@fs/home/x/pcbnew/board.ts?t=1:3:4')).toBe(true);
@@ -268,7 +268,7 @@ describe("a browser's own injected script", () => {
       h.target.fire('unhandledrejection', { reason: err });
       return h.captured.length === 1;
     };
-    const OURS = 'https://designer.ziroeda.com/assets/index-DOU2pZqU.js';
+    const OURS = 'https://designer.vyzorix.com/assets/index-DOU2pZqU.js';
     // Innermost first: the SDK's fetch wrapper (bundled with ours), the extension's two frames,
     // then the usage counts' send() and the interval that called it.
     const THROUGH_EXTENSION =
@@ -331,7 +331,7 @@ describe("a browser's own injected script", () => {
     expect(
       reported(
         'Extension context invalidated.',
-        '    at ours (https://designer.ziroeda.com/assets/index-DOU2pZqU.js:2:4)',
+        '    at ours (https://designer.vyzorix.com/assets/index-DOU2pZqU.js:2:4)',
       ),
     ).toBe(true);
     expect(reported('Tab not found.')).toBe(true);
@@ -360,7 +360,7 @@ describe("a browser's own injected script", () => {
     expect(
       reported(
         'Error: x\n    at <anonymous>:1:1\n' +
-          '    at ours (https://designer.ziroeda.com/assets/index-DOU2pZqU.js:2:4)',
+          '    at ours (https://designer.vyzorix.com/assets/index-DOU2pZqU.js:2:4)',
       ),
     ).toBe(true);
   });

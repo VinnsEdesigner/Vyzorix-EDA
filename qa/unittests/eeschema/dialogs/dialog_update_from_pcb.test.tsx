@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_UPDATE_FROM_PCB (dialog_update_from_pcb.cpp): the dry run on open and on every option,
  * re-link clearing and disabling References, and Update Schematic applying, disabling OK and
@@ -8,15 +8,15 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CTL_OMIT_FILTERS } from '@ziroeda/common/ctl_flags.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { setHeadlessPcbNetlistProvider } from '@ziroeda/eeschema/browser/headless_pcb_netlist.js';
-import { DIALOG_UPDATE_FROM_PCB } from '@ziroeda/eeschema/dialogs/dialog_update_from_pcb.js';
-import { SCH_REFERENCE_LIST } from '@ziroeda/eeschema/sch_reference_list.js';
-import { SYMBOL_FILTER } from '@ziroeda/eeschema/sch_sheet_path.js';
-import { loadKicadNetlist } from '@ziroeda/pcbnew/netlist_reader/kicad_netlist_reader.js';
+import { CTL_OMIT_FILTERS } from '@vyzorix/common/ctl_flags.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { setHeadlessPcbNetlistProvider } from '@vyzorix/eeschema/browser/headless_pcb_netlist.js';
+import { DIALOG_UPDATE_FROM_PCB } from '@vyzorix/eeschema/dialogs/dialog_update_from_pcb.js';
+import { SCH_REFERENCE_LIST } from '@vyzorix/eeschema/sch_reference_list.js';
+import { SYMBOL_FILTER } from '@vyzorix/eeschema/sch_sheet_path.js';
+import { loadKicadNetlist } from '@vyzorix/pcbnew/netlist_reader/kicad_netlist_reader.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame } from '../support/sch_tool_harness.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Colors — `PANEL_SYM_COLOR_SETTINGS`
@@ -47,15 +47,15 @@
  * (`panel_sym_color_settings.cpp:56`) where `PANEL_COLOR_SETTINGS` goes through
  * `GetSettingsDropdownName` and adds "(read-only)".
  */
-import { RadioButton } from '@ziroeda/wx/controls.js';
+import { RadioButton } from '@vyzorix/wx/controls.js';
 import { useEffect, useRef, useState, type JSX } from 'react';
-import { measureTextWidth } from '@ziroeda/common/widgets/text_ctrl_width.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { colorThemeOptions } from '@ziroeda/common/dialogs/panel_color_settings.js';
+import { measureTextWidth } from '@vyzorix/common/widgets/text_ctrl_width.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { colorThemeOptions } from '@vyzorix/common/dialogs/panel_color_settings.js';
 import { usePcmVersion } from '../../../pcm/pcmStore.js';
 import { colorSettingsList } from '../../../prefs/color_settings_list.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `wxRadioButton`'s group name — the two are one `wxRB_GROUP`. */
 const GROUP = 'sym-colors-source';

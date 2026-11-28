@@ -10,7 +10,7 @@ Paths are repo-relative. Written for the file-structure stages
  1. a relative import INSIDE a moved file is resolved against its OLD
     directory, then re-expressed from the new one;
  2. an import that lands in the file's own package is relative, never
-    `@ziroeda/<own>/...`; one that crosses packages is `@ziroeda/<pkg>/...`;
+    `@vyzorix/<own>/...`; one that crosses packages is `@vyzorix/<pkg>/...`;
  3. a `.css` import keeps `.css`; a TS import is spelled `.js`;
  4. a file PATH in a string (qa tests reading source from disk) is rewritten
     as a path with the real extension, never as a specifier;
@@ -62,12 +62,12 @@ def resolve_spec(importer, spec):
     """Repo-relative source path an import specifier points at, or None."""
     if spec.startswith('.'):
         base = os.path.normpath(os.path.join(os.path.dirname(importer), spec))
-    elif spec.startswith('@ziroeda/'):
-        name, _, rest = spec[len('@ziroeda/'):].partition('/')
-        d = next((k for k, v in PKGS.items() if v == '@ziroeda/' + name), None)
+    elif spec.startswith('@vyzorix/'):
+        name, _, rest = spec[len('@vyzorix/'):].partition('/')
+        d = next((k for k, v in PKGS.items() if v == '@vyzorix/' + name), None)
         if d is None:
             return None
-        # The bare package (`@ziroeda/common`) is its index; a file that
+        # The bare package (`@vyzorix/common`) is its index; a file that
         # lands inside that package must not import itself by name (trap 2).
         base = os.path.join(d, rest or 'index.ts')
     else:
@@ -156,8 +156,8 @@ def main(pairs):
     # Refuse a common -> designer import (the package cycle).
     for f, out in plans.items():
         dest = moves.get(f, f)
-        if pkg_of(dest) == 'common' and '@ziroeda/designer' in out:
-            sys.exit(f'CYCLE: {dest} would import @ziroeda/designer')
+        if pkg_of(dest) == 'common' and '@vyzorix/designer' in out:
+            sys.exit(f'CYCLE: {dest} would import @vyzorix/designer')
 
     for f, out in plans.items():
         open(f, 'w', encoding='utf-8').write(out)

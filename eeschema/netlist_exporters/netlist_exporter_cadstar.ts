@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/netlist_exporters/netlist_exporter_cadstar.cpp` (`NETLIST_EXPORTER_CADSTAR`):
@@ -15,8 +15,8 @@
  * `designer/netlist_formats_oracle.test.ts`.
  */
 
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { GetISO8601CurrentDateTime } from '@ziroeda/common/string_utils.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { GetISO8601CurrentDateTime } from '@vyzorix/common/string_utils.js';
 import { NETLIST_EXPORTER_BASE } from './netlist_exporter_base.js';
 
 /** `NETLIST_EXPORTER_CADSTAR`, over the live model. */

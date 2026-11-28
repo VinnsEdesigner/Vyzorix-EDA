@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_CHOOSER_FRAME` (`pcbnew/footprint_chooser_frame.tsx`), handed
@@ -12,7 +12,7 @@ import {
   FootprintChooserFrame as FootprintChooserFrameUi,
   type FOOTPRINT_CHOOSER_FRAME_APP,
   type FootprintChooserFrameProps as FootprintChooserFrameUiProps,
-} from '@ziroeda/pcbnew/footprint_chooser_frame.js';
+} from '@vyzorix/pcbnew/footprint_chooser_frame.js';
 import { FootprintPreview3D, useFootprintHolderBoard } from '../widgets/footprint_preview_3d.js';
 import { loadLibraryFootprint } from '../footprint_lib_adapter_app.js';
 import { Viewer3DFrame } from '../Viewer3DFrame.js';

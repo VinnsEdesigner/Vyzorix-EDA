@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/view/wx_view_controls.h` + `common/view/wx_view_controls.cpp`:
@@ -8,18 +8,18 @@
  * through the same handler chain wx would.
  */
 
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { GetClampedCoords } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { GetClampedCoords } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import {
   EuclideanNorm,
   ResizeD,
   type Vec2 as VECTOR2D,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import { FRAME_T } from '../frame_type.js';
 import type { ScrollModifier } from '../settings/common_settings.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
 import { MOUSE_DRAG_ACTION } from '../mouse_drag_action.js';
 import { Pgm } from '../pgm_base.js';
 import { KIUI_IsInputControlFocused, KIUI_IsModalDialogFocused } from '../widgets/ui_common.js';
@@ -57,7 +57,7 @@ import {
   wxTimer,
   type wxTimerEvent,
   type wxZoomGestureEvent,
-} from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/wx/wx_event.js';
 import type { VIEW } from './view.js';
 import { VIEW_CONTROLS } from './view_controls.js';
 import {

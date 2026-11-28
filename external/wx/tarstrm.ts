@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets (src/common/tarstrm.cpp), wxWindows Library Licence.
 /**
  * `wxTarOutputStream`, the writing half: `PutNextDirEntry`, `PutNextEntry` with the entry's bytes,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_PRINTOUT (`eeschema/printing/sch_printout.cpp`) on a live hierarchy: one page per active
@@ -9,11 +9,11 @@
  * PrintPage needs a page-sized canvas (GAL_PRINT), so a subclass records what it was handed.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_PRINTOUT } from '@ziroeda/eeschema/printing/sch_printout.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import type { SCH_VIEW } from '@ziroeda/eeschema/sch_view.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_PRINTOUT } from '@vyzorix/eeschema/printing/sch_printout.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import type { SCH_VIEW } from '@vyzorix/eeschema/sch_view.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schToolHarness } from './support/sch_tool_harness.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A placed symbol's Reference and Value take the LIBRARY field's style.
@@ -31,12 +31,12 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { serialize } from '@ziroeda/sexpr/serializer.js';
-import { readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { makeSymbol } from '@ziroeda/eeschema/tools/build.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { LibSymbol } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { serialize } from '@vyzorix/sexpr/serializer.js';
+import { readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { makeSymbol } from '@vyzorix/eeschema/tools/build.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { LibSymbol } from '@vyzorix/eeschema/types.js';
 
 /**
  * Stock `power:GND`, copied verbatim from /usr/share/kicad/symbols/power.kicad_sym

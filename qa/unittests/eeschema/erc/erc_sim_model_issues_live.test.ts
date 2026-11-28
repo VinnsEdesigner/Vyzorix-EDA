@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ERC_TESTER::TestSimModelIssues` (erc.cpp:2054) against kicad-cli 10.0.6's own report for
@@ -12,15 +12,15 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import type { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { SCH_SCREENS } from '@ziroeda/eeschema/sch_screen.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import type { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const DIR = resolve(__dirname, '../../../data/eeschema/erc_cases/sim_models');

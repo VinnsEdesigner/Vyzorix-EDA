@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FIELD_PROPERTIES (dialog_field_properties.cpp) on live fields, opened by
@@ -8,22 +8,22 @@
  * autoplaced flag, and the symbol netlist handed to the footprint chooser.
  */
 import { resolve } from 'node:path';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { DIALOG_FIELD_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_field_properties.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { AUTOPLACE_ALGO } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { DIALOG_FIELD_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_field_properties.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { AUTOPLACE_ALGO } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

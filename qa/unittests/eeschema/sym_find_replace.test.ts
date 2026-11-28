@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What Find searches in the SYMBOL EDITOR, which is not what it searches in
@@ -25,15 +25,15 @@
  * on a sheet. None of them is derived by calling the code under test.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib } from '@ziroeda/eeschema';
-import type { LibSymbol } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema';
+import type { LibSymbol } from '@vyzorix/eeschema/types.js';
 import {
   defaultSearchData,
   findMatchesInSymbol,
   replaceInSymbol,
   type SchSearchData,
-} from '@ziroeda/eeschema/tools/sch_find_replace_tool.js';
+} from '@vyzorix/eeschema/tools/sch_find_replace_tool.js';
 
 /**
  * One symbol carrying one of everything the walk can reach: visible and hidden

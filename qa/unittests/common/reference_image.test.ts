@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `REFERENCE_IMAGE::updatePixelSizeInIU` (common/reference_image.cpp:89-93):
@@ -12,9 +12,9 @@
  * editor's constant.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale, pixelSizeIu, schIUScale } from '@ziroeda/common';
-import { iuPerPixel as schIuPerPixel } from '@ziroeda/eeschema/tools/image_size.js';
-import { iuPerPixel as pcbIuPerPixel } from '@ziroeda/pcbnew/pcb_reference_image.js';
+import { pcbIUScale, pixelSizeIu, schIUScale } from '@vyzorix/common';
+import { iuPerPixel as schIuPerPixel } from '@vyzorix/eeschema/tools/image_size.js';
+import { iuPerPixel as pcbIuPerPixel } from '@vyzorix/pcbnew/pcb_reference_image.js';
 
 describe('pixelSizeIu', () => {
   it('is an inch of the given scale over the resolution', () => {

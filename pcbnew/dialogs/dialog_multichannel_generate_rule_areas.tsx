@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MULTICHANNEL_GENERATE_RULE_AREAS` (pcbnew/dialogs/dialog_multichannel_generate_rule_
@@ -7,19 +7,19 @@
  * candidate rule area to generate, written back into MULTICHANNEL_TOOL's RULE_AREAS_DATA.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxGridCellBoolEditor,
   wxGridCellBoolRenderer,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import type { MULTICHANNEL_TOOL } from '../tools/multichannel_tool.js';
 import { PLACEMENT_SOURCE_T } from '../zone_settings.js';
 import { DIALOG_MULTICHANNEL_GENERATE_RULE_AREAS_BASE } from './dialog_multichannel_generate_rule_areas_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A source grid: the "Generate" checkbox column, then the source's names. */
 function sourceGrid(aLabels: readonly string[]): { grid: WX_GRID; tricks: GRID_TRICKS } {

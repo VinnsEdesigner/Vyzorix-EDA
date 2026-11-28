@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_WIRE_BUS_PROPERTIES (dialog_wire_bus_properties.cpp) on live items: the common stroke
  * shown, indeterminate values left alone, wires and bus entries edited in one commit.
  */
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { DIALOG_WIRE_BUS_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_wire_bus_properties.js';
-import { SCH_BUS_WIRE_ENTRY } from '@ziroeda/eeschema/sch_bus_entry.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { DIALOG_WIRE_BUS_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_wire_bus_properties.js';
+import { SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

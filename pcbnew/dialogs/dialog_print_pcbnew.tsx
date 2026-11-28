@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/dialogs/dialog_print_pcbnew.cpp`: DIALOG_PRINT_PCBNEW, the controls'
@@ -10,9 +10,9 @@
  */
 
 import { type JSX, useState } from 'react';
-import { DIALOG_PRINT_GENERIC } from '@ziroeda/common/dialogs/dialog_print_generic.js';
-import { CheckListBox } from '@ziroeda/wx/checklst.js';
-import { CheckBox, Choice, StaticText } from '@ziroeda/wx/controls.js';
+import { DIALOG_PRINT_GENERIC } from '@vyzorix/common/dialogs/dialog_print_generic.js';
+import { CheckListBox } from '@vyzorix/wx/checklst.js';
+import { CheckBox, Choice, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -21,27 +21,27 @@ import {
   wxLEFT,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import { SizerItem, StaticBoxSizer } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/defs.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import { SizerItem, StaticBoxSizer } from '@vyzorix/wx/sizer.js';
 import {
   getScaleValue,
   type PrintScaleMode,
   setScaleValue,
-} from '@ziroeda/common/dialogs/dialog_print_generic.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { LSEQ } from '@ziroeda/common/lseq.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+} from '@vyzorix/common/dialogs/dialog_print_generic.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { LSEQ } from '@vyzorix/common/lseq.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { DRILL_MARKS } from '../pcb_plot_params.js';
 import { PAGINATION_T, PCBNEW_PRINTOUT, PCBNEW_PRINTOUT_SETTINGS } from '../pcbnew_printout.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `onPopUpLayers`' menu ids. */
 export enum PRINT_LAYER_MENU {

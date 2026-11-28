@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * With the axes on, the grid line that would sit under an axis is not drawn.
@@ -39,7 +39,7 @@ import {
   worldToDeviceY,
   type GridStyle,
   type GridView,
-} from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
+} from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
 
 // ---------------------------------------------------------------------------
 // A recording canvas

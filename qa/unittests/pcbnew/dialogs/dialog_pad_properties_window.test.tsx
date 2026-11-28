@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_PAD_PROPERTIES' window (dialog_pad_properties.cpp) on DIALOG_PAD_PROPERTIES_BASE: the
@@ -9,13 +9,13 @@
  */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   DIALOG_PAD_PROPERTIES,
   DialogPadProperties,
-} from '@ziroeda/pcbnew/dialogs/dialog_pad_properties.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_pad_properties.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 afterEach(cleanup);

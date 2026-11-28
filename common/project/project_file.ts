@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/project/project_file.h` + `common/project/project_file.cpp`: the
@@ -11,7 +11,7 @@
  * through `wxFileExists`.
  */
 import { type KIID, niluuid } from '../kiid.js';
-import { wxFileExists } from '@ziroeda/wx/filefn.js';
+import { wxFileExists } from '@vyzorix/wx/filefn.js';
 import {
   JSON_SETTINGS,
   type JsonObject,

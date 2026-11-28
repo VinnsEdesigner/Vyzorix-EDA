@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_ANNOTATE over its _base (dialog_annotate.cpp): with an info-bar message only "Entire
  * schematic" is disabled, and set; Regroup symbol units follows Reset (OnOptionChanged); the
  * start number is read with ToLong (0 when it does not parse); Close writes the preferences back.
  */
-import { DialogAnnotate } from '@ziroeda/eeschema/dialogs/dialog_annotate.js';
-import { EESCHEMA_DEFAULTS, type EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
+import { DialogAnnotate } from '@vyzorix/eeschema/dialogs/dialog_annotate.js';
+import { EESCHEMA_DEFAULTS, type EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A via, and the virtual via the router invents to pin a track down.
@@ -32,13 +32,13 @@
 import { PnsHole } from './pns_hole.js';
 import { PnsKind, PnsLinkedItem, type PnsItem, type PnsViaLike } from './pns_item.js';
 import { PnsLayerRange } from './pns_layerset.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { NetHandle } from './pns_item.js';
 import { UNCONNECTED_LAYER_MODE } from '../padstack.js';
 import { VIATYPE } from '../pcb_track_types.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { EuclideanNormI, ResizeI } from '@ziroeda/kimath/src/math/vector2.js';
-import { collideShapes } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { EuclideanNormI, ResizeI } from '@vyzorix/kimath/src/math/vector2.js';
+import { collideShapes } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 // Type-only, and therefore erased: `pns_node.ts` imports `PnsVVia` from this
 // module as a value, so a value import back would close a runtime cycle.
 import type { PnsNode } from './pns_node.js';

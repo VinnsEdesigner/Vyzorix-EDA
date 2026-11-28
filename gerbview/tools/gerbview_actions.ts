@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBVIEW_ACTIONS` (gerbview/tools/gerbview_actions.h, gerbview_actions.cpp):
@@ -11,17 +11,17 @@
  *
  * The header also declares `properties`, which the .cpp never defines; nor do we.
  */
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   TOOL_ACTION,
   TOOL_ACTION_ARGS,
   TOOL_ACTION_FLAGS,
   TOOL_ACTION_SCOPE,
   TOOLBAR_STATE,
-} from '@ziroeda/common/tool/tool_action.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/tool/tool_action.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `'N'` in a hotkey: the character's code, as C++ `int` promotion gives it. */
 const ch = (c: string): number => c.charCodeAt(0);

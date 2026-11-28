@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/altium/altium_binary_parser.cpp` / `.h`: the compound-file wrapper
@@ -16,7 +16,7 @@
  * rule: what is left is skipped, the error flag is set, and 0 comes back.
  */
 
-import { inflateZlib } from '@ziroeda/wx/inflate.js';
+import { inflateZlib } from '@vyzorix/wx/inflate.js';
 import { IO_ERROR } from '../../exceptions.js';
 import {
   CFBException,

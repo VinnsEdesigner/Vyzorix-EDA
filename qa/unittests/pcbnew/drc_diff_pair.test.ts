@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Differential pair discovery and coupling geometry.
@@ -17,10 +17,10 @@
  *    actually run alongside each other before anything is measured.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { commonParallelProjection } from '@ziroeda/pcbnew/router/pns_diff_pair.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { commonParallelProjection } from '@vyzorix/pcbnew/router/pns_diff_pair.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const MM = (n: number): number => mmToIU(n);
 /** The view-side spelling of `DRC_ENGINE::MatchDpSuffix`'s answer. */

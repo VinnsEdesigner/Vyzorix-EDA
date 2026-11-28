@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KiCad's built-in colour themes, `common/settings/builtin_color_themes.h`.
@@ -23,7 +23,7 @@ import {
   LEGACY_COLORS,
   toCssColor,
   USER_LOOP_COLORS,
-} from '@ziroeda/common';
+} from '@vyzorix/common';
 
 /** Every entry as `LAYER: rgb(...)`, sorted — a one-channel edit moves a line. */
 const fingerprint = (theme: Readonly<Record<string, Color4d>>): string =>
@@ -82,7 +82,7 @@ describe('the ported table is complete', () => {
   });
 
   it('has not drifted from the header', () => {
-    // Regenerate with ziro-colortheme-gen.py and diff before touching these.
+    // Regenerate with vyzorix-colortheme-gen.py and diff before touching these.
     expect(digest(fingerprint(BUILTIN_DEFAULT_THEME))).toMatchInlineSnapshot(`"7bf93904-1cbd3400"`);
     expect(digest(fingerprint(BUILTIN_CLASSIC_THEME))).toMatchInlineSnapshot(`"9af4059c-67ccea80"`);
   });

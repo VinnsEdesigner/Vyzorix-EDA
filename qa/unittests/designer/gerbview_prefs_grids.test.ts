@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Grids — the shared `PANEL_GRID_SETTINGS` with
@@ -14,12 +14,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { GERBVIEW_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { OVERRIDE_ROWS } from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import { DEFAULT_GRID_INDEX, GRID_SIZE_LIST } from '@ziroeda/common/settings/grid_settings_ui.js';
-import { gerbIUScale, GERB_IU_PER_MM } from '@ziroeda/common';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { CreateKiWindow, type GBR_PREFS_CONTEXT } from '@ziroeda/gerbview/gerbview.js';
+import { GERBVIEW_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { OVERRIDE_ROWS } from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import { DEFAULT_GRID_INDEX, GRID_SIZE_LIST } from '@vyzorix/common/settings/grid_settings_ui.js';
+import { gerbIUScale, GERB_IU_PER_MM } from '@vyzorix/common';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { CreateKiWindow, type GBR_PREFS_CONTEXT } from '@vyzorix/gerbview/gerbview.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../../designer/src/${rel}`, import.meta.url)), 'utf8');

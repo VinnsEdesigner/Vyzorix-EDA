@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_MAP_LAYERS (dialog_map_layers.cpp): the mapping state machine, the
@@ -8,14 +8,14 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   DIALOG_MAP_LAYERS,
   DialogMapLayers,
   UNMATCHED_REQUIRED_MESSAGE,
-} from '@ziroeda/pcbnew/dialogs/dialog_map_layers.js';
-import type { INPUT_LAYER_DESC } from '@ziroeda/pcbnew/pcb_io/common/plugin_common_layer_mapping.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_map_layers.js';
+import type { INPUT_LAYER_DESC } from '@vyzorix/pcbnew/pcb_io/common/plugin_common_layer_mapping.js';
 
 afterEach(cleanup);
 

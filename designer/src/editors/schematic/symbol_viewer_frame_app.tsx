@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The program's side of the Symbol Library Browser: what `eeschema/symbol_viewer_frame_ui.tsx`'s
@@ -8,11 +8,11 @@
  * that answers it, as `footprint_viewer_frame_app.tsx` answers the Footprint Library Browser.
  */
 import { type JSX, useMemo } from 'react';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import {
   SymbolViewerFrame,
   type SYMBOL_VIEWER_FRAME_APP,
-} from '@ziroeda/eeschema/symbol_viewer_frame_ui.js';
+} from '@vyzorix/eeschema/symbol_viewer_frame_ui.js';
 import { useSchematicTheme } from '../../prefs/useSettings.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { LibraryLoadingPanel } from '../../widgets/library_loading_panel.js';

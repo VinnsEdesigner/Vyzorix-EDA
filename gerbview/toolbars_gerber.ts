@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Gerber Viewer toolbar layouts — `GERBVIEW_TOOLBAR_SETTINGS::DefaultToolbarConfig`
@@ -18,14 +18,14 @@
  * is the parity target as much as the membership is.
  */
 
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import type { ToolbarDefaults } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import type { ToolbarDefaults } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import { D_CODE } from './dcode.js';
 import { SortedKeys } from './gerber_file_image.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const sep: ToolEntry = 'sep';
 

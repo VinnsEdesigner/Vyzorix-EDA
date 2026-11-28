@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Opening a share link.
@@ -68,7 +68,7 @@ export const INVITE_PARAM = 'join';
  * nothing, which is what "off" has to mean.
  */
 const KEY_FRAGMENT = 'k';
-const KEY_STASH = 'ziro.pendingProjectKey';
+const KEY_STASH = 'vyzorix.pendingProjectKey';
 
 const b64url = (bytes: Uint8Array): string =>
   btoa(String.fromCharCode(...bytes))
@@ -136,7 +136,7 @@ function stripFragment(): void {
 }
 
 /** Where the token waits while the reader signs in. */
-const STASH_KEY = 'ziro.pendingInvite';
+const STASH_KEY = 'vyzorix.pendingInvite';
 
 /**
  * Where the *project* a link named waits while the reader signs in.
@@ -148,7 +148,7 @@ const STASH_KEY = 'ziro.pendingInvite';
  * The exposure is a project id sitting in one browser for half an hour, which
  * is what the address bar would have held anyway.
  */
-const LINK_KEY = 'ziro.pendingProjectLink';
+const LINK_KEY = 'vyzorix.pendingProjectLink';
 
 /**
  * How long a remembered link stays worth acting on.

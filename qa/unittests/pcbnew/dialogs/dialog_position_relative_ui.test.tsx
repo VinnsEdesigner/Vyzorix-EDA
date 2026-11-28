@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window of DIALOG_POSITION_RELATIVE and DIALOG_OFFSET_ITEM
@@ -9,19 +9,19 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { DIALOG_OFFSET_ITEM } from '@ziroeda/pcbnew/dialogs/dialog_offset_item.js';
-import { DialogOffsetItem } from '@ziroeda/pcbnew/dialogs/dialog_offset_item.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { DIALOG_OFFSET_ITEM } from '@vyzorix/pcbnew/dialogs/dialog_offset_item.js';
+import { DialogOffsetItem } from '@vyzorix/pcbnew/dialogs/dialog_offset_item.js';
 import {
   ANCHOR_TYPE,
   DIALOG_POSITION_RELATIVE,
-} from '@ziroeda/pcbnew/dialogs/dialog_position_relative.js';
-import { DialogPositionRelativeModeless } from '@ziroeda/pcbnew/dialogs/dialog_position_relative.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_position_relative.js';
+import { DialogPositionRelativeModeless } from '@vyzorix/pcbnew/dialogs/dialog_position_relative.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = 1_000_000;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GerbView's "Export to Pcbnew" — `GBR_TO_PCB_EXPORTER`
@@ -14,38 +14,38 @@
  * wrong.
  */
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LAYER_T } from '@ziroeda/pcbnew/board_types.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PAD_SHAPE } from '@ziroeda/pcbnew/padstack.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LAYER_T } from '@vyzorix/pcbnew/board_types.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PAD_SHAPE } from '@vyzorix/pcbnew/padstack.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 import {
   EXCELLON_IMAGE,
   GERBER_FILE_IMAGE,
   X2_ATTRIBUTE,
   X2_ATTRIBUTE_FILEFUNCTION,
-} from '@ziroeda/gerbview';
-import { CHAR_PTR, LINE_BUFFER } from '@ziroeda/gerbview/libc.js';
-import { GBR_TO_PCB_EXPORTER } from '@ziroeda/gerbview/export_to_pcbnew.js';
-import { GERBER_FILE_IMAGE_LIST } from '@ziroeda/gerbview/gerber_file_image_list.js';
-import type { GERBVIEW_FRAME } from '@ziroeda/gerbview/gerbview_frame.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
+} from '@vyzorix/gerbview';
+import { CHAR_PTR, LINE_BUFFER } from '@vyzorix/gerbview/libc.js';
+import { GBR_TO_PCB_EXPORTER } from '@vyzorix/gerbview/export_to_pcbnew.js';
+import { GERBER_FILE_IMAGE_LIST } from '@vyzorix/gerbview/gerber_file_image_list.js';
+import type { GERBVIEW_FRAME } from '@vyzorix/gerbview/gerbview_frame.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
 import { parseExcellon, parseGerber } from './load_image.js';
 import {
   DIALOG_MAP_GERBER_LAYERS_TO_PCB,
   findKnownGerberLayer,
-} from '@ziroeda/gerbview/dialogs/dialog_map_gerber_layers_to_pcb.js';
+} from '@vyzorix/gerbview/dialogs/dialog_map_gerber_layers_to_pcb.js';
 import {
   Dwgs_User,
   F_Cu,
   LSET_Name,
   UNDEFINED_LAYER,
   UNSELECTED_LAYER,
-} from '@ziroeda/common/layer_ids.js';
+} from '@vyzorix/common/layer_ids.js';
 
 // ---------------------------------------------------------------------------
 // helpers

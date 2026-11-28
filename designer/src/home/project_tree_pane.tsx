@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The launcher's project-files pane (upstream counterpart:
@@ -25,9 +25,9 @@ import {
   type VcsMenuState,
   projectTreeMenu,
 } from './project_tree_menu.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _ } from '@ziroeda/wx/translation.js';
-import { MenuEntry, type MenuItem } from '@ziroeda/wx/menu_ui.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _ } from '@vyzorix/wx/translation.js';
+import { MenuEntry, type MenuItem } from '@vyzorix/wx/menu_ui.js';
 import { GIT_STATE_BITMAP, type GitFileStatus, rootLabelWithBranch } from '../github/git_status.js';
 
 // KiCad's own dark-theme manager icons (GPL), vendored under assets/.

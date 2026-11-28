@@ -1,27 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * assign_footprints.cpp on the live model: SCH_EDITOR_CONTROL::AssignFootprints (CvPcb's
  * MAIL_ASSIGN_FOOTPRINTS) and ImportFPAssignments over a `.cmp` file; common/ptree.cpp's Scan.
  */
 import { resolve } from 'node:path';
-import { DSNLEXER } from '@ziroeda/common/dsnlexer.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PTREE, PTREE_ERROR, Scan } from '@ziroeda/common/ptree.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import type { SINGLE_CHOICE_ARG } from '@ziroeda/eeschema/tools/assign_footprints.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_EDITOR_CONTROL } from '@ziroeda/eeschema/tools/sch_editor_control.js';
+import { DSNLEXER } from '@vyzorix/common/dsnlexer.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PTREE, PTREE_ERROR, Scan } from '@vyzorix/common/ptree.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import type { SINGLE_CHOICE_ARG } from '@vyzorix/eeschema/tools/assign_footprints.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_EDITOR_CONTROL } from '@vyzorix/eeschema/tools/sch_editor_control.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

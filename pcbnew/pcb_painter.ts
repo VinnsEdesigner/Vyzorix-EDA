@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_painter.h` + `.cpp`: `KIGFX::PCB_RENDER_SETTINGS` and
@@ -7,35 +7,35 @@
  * GAL, and `PCB_DISPLAY_OPTIONS` (`include/pcb_display_options.h`).
  */
 
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import {
   ANGLE_90,
   ANGLE_360,
   ANGLE_HORIZONTAL,
   ANGLE_VERTICAL,
   EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ROUNDRECT } from '@ziroeda/kimath/src/geometry/roundrect.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { type SHAPE, SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import type { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import type { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import type { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ROUNDRECT } from '@vyzorix/kimath/src/geometry/roundrect.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { type SHAPE, SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import type { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import type { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import type { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   Perpendicular,
   ResizeI,
   type Vec2,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
 import {
   brightened,
   type Color4d,
@@ -46,24 +46,24 @@ import {
   brightness,
   mix,
   withAlpha,
-} from '@ziroeda/common/gal/color4d.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import type { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import type { GLYPH_LIKE } from '@ziroeda/common/font/glyph.js';
+} from '@vyzorix/common/gal/color4d.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import type { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import type { GLYPH_LIKE } from '@vyzorix/common/font/glyph.js';
 import {
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
   TEXT_ATTRIBUTES,
-} from '@ziroeda/common/font/text_attributes.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import {
   GAL_SCOPED_ATTRS,
   GAL_SCOPED_ATTRS_FLAGS,
-} from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { PAINTER } from '@ziroeda/common/gal/painter.js';
-import { GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
+} from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { PAINTER } from '@vyzorix/common/gal/painter.js';
+import { GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
 import {
   B_Cu,
   B_Mask,
@@ -117,16 +117,16 @@ import {
   NETNAMES_LAYER_ID,
   PCB_LAYER_ID,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import { fpEditKifaceSettings } from './footprint_editor_settings.js';
-import { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { printableCharCount, unescapeString } from '@ziroeda/common/string_utils.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { printableCharCount, unescapeString } from '@vyzorix/common/string_utils.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
 import { BOARD_ITEM } from './board_item.js';
 import { BOARD_USE } from './board.js';
@@ -134,7 +134,7 @@ import {
   HIGH_CONTRAST_MODE,
   NET_COLOR_MODE,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
+} from '@vyzorix/common/project/board_project_settings.js';
 import type { FOOTPRINT } from './footprint.js';
 import { NETINFO_LIST } from './netinfo.js';
 import { PAD } from './pad.js';
@@ -159,7 +159,7 @@ import {
   PCBNEW_SETTINGS,
   SHOW_WITH_VIA_ALWAYS,
 } from './pcbnew_settings.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import type { ZONE } from './zone.js';
 import { ZONE_BORDER_DISPLAY_STYLE } from './zone_settings.js';
 

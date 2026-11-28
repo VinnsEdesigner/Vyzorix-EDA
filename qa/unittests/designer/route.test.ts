@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The address bar, as data.
@@ -21,10 +21,10 @@ import {
   routeHref,
   sameRoute,
   type Route,
-} from '@ziroeda/designer/src/nav/route.js';
+} from '@vyzorix/designer/src/nav/route.js';
 
 const UID = '11111111-2222-3333-4444-555555555555';
-const AT = 'https://designer.ziroeda.com';
+const AT = 'https://designer.vyzorix.com';
 
 describe('reading an address', () => {
   it('names the project and the frame', () => {

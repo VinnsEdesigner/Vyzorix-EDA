@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DESIGN_BLOCK_CONTROL (tools/sch_design_block_control.cpp) on DESIGN_BLOCK_CONTROL
@@ -7,13 +7,13 @@
  * current node.
  */
 import { resolve } from 'node:path';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_DESIGN_BLOCK_PANE } from '@ziroeda/eeschema/widgets/sch_design_block_pane.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_DESIGN_BLOCK_PANE } from '@vyzorix/eeschema/widgets/sch_design_block_pane.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

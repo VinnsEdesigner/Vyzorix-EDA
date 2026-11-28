@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Counterpart: `eeschema/files-io.cpp`, the parts of it that are decisions
@@ -10,20 +10,20 @@
  * component knows is untestable by construction.
  */
 import { SymbolLibAdapter } from './project_sch.js';
-import type { KICAD_MESSAGE_DIALOG_ARG } from '@ziroeda/common/confirm.js';
-import { IMPORT_PROJ_PROPS } from '@ziroeda/common/import_proj_properties.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
+import type { KICAD_MESSAGE_DIALOG_ARG } from '@vyzorix/common/confirm.js';
+import { IMPORT_PROJ_PROPS } from '@vyzorix/common/import_proj_properties.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
 import {
   SCH_FOOTPRINT_FIELD_RECONCILER,
   type SCH_FP_FIELD_RECONCILE_RESULT,
 } from './sch_footprint_field_reconciler.js';
-import { KICTL_CREATE } from '@ziroeda/common/kiway_player.js';
-import { ensureFileExtension } from '@ziroeda/common/common.js';
-import { PROJECT_FILE_EXTENSION } from '@ziroeda/common/project/project_file.js';
+import { KICTL_CREATE } from '@vyzorix/common/kiway_player.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
+import { PROJECT_FILE_EXTENSION } from '@vyzorix/common/project/project_file.js';
 import {
   KiCadSchematicFileExtension,
   kicadSchematicWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
 import {
   wxCANCEL,
   wxCANCEL_DEFAULT,
@@ -33,20 +33,20 @@ import {
   wxICON_EXCLAMATION,
   wxICON_WARNING,
   wxOK,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   wxDirExists,
   wxFileExists,
   wxIsDirWritable,
   wxMkdir,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { wxID_CANCEL } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/wx/filefn.js';
+import { wxID_CANCEL } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SEXPR_SCHEMATIC_FILE_VERSION } from './sch_file_versions.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
 import type { SCH_NAVIGATE_TOOL } from './tools/sch_navigate_tool.js';
 import { SCH_COMMIT } from './sch_commit.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
@@ -58,9 +58,9 @@ import {
 import { type SCH_SCREEN, SCH_SCREENS } from './sch_screen.js';
 import type { SCH_SHEET } from './sch_sheet.js';
 import { SCH_CLEANUP_FLAGS, SCHEMATIC } from './schematic.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `SCH_EDIT_FRAME::saveSchematicFile`'s success message

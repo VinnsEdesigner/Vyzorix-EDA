@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_LINE_PROPERTIES (dialog_line_properties.cpp) on live graphic lines: the width through
@@ -7,12 +7,12 @@
  * style rows (lineTypeNames, then "Leave unchanged" when styles differ), Default, and OK as one
  * "Edit Line(s)" commit that skips a line still being drawn (IS_NEW).
  */
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { DIALOG_LINE_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_line_properties.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { DIALOG_LINE_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_line_properties.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

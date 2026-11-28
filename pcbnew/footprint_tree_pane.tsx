@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_TREE_PANE` (`pcbnew/footprint_tree_pane.cpp`): the Footprint
@@ -13,9 +13,9 @@
  * `FocusOnLibID`, the context menu, the settings writes and the AUI sash.
  */
 import { useCallback, useState, type JSX, type ReactNode } from 'react';
-import { LibTree, type LibTreeProps } from '@ziroeda/common/widgets/lib_tree.js';
-import { LibTreeNodeType, type LibTreeNode } from '@ziroeda/common/lib_tree_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { LibTree, type LibTreeProps } from '@vyzorix/common/widgets/lib_tree.js';
+import { LibTreeNodeType, type LibTreeNode } from '@vyzorix/common/lib_tree_model.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface FootprintTreePaneProps
   extends Pick<

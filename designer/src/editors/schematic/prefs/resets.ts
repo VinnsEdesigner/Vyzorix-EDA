@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RESETTABLE_PANEL::ResetPanel` for the Schematic Editor's Preferences pages.
@@ -17,17 +17,17 @@
  * is a plain `wxPanel` (`eeschema/dialogs/panel_template_fieldnames_base.h:36`),
  * so upstream greys the button out on that page.
  */
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
 import { MOUSE_DEFAULTS } from './PanelSimulatorPreferences.js';
 import {
   templateNamesNeedingTrim,
   transferTemplateFieldnames,
-} from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/common/template_fieldnames.js';
 import type { PrefsContext, PrefsTransferPrompt } from '../../../dialogs/prefs/types.js';
-import { resetToolbarsPanel } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { resetToolbarsPanel } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `PANEL_EESCHEMA_DISPLAY_OPTIONS::ResetPanel`

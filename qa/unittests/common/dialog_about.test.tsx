@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/dialog_about/`: DIALOG_ABOUT, ABOUT_APP_INFO and ShowAboutDialog.
  *
@@ -15,17 +15,17 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { ABOUT_APP_INFO, CONTRIBUTOR } from '@ziroeda/common/dialog_about/aboutinfo.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { ABOUT_APP_INFO, CONTRIBUTOR } from '@vyzorix/common/dialog_about/aboutinfo.js';
 import {
   IMAGES,
   contributorsHtml,
   createNotebooks,
   DIALOG_ABOUT,
-} from '@ziroeda/common/dialog_about/dialog_about.js';
-import { GetVersionInfoData } from '@ziroeda/common/build_version.js';
-import { HtmlWindow } from '@ziroeda/common/widgets/html_window.js';
+} from '@vyzorix/common/dialog_about/dialog_about.js';
+import { GetVersionInfoData } from '@vyzorix/common/build_version.js';
+import { HtmlWindow } from '@vyzorix/common/widgets/html_window.js';
 
 afterEach(() => {
   cleanup();
@@ -39,7 +39,7 @@ const liCount = (page: HTMLElement): number => page.querySelectorAll('li').lengt
 
 describe('ShowAboutDialog', () => {
   it('shows the nine pages in createNotebooks order', () => {
-    render(<ShowAboutDialog title="ZiroEDA PCB Editor" onClose={() => {}} />);
+    render(<ShowAboutDialog title="Vyzorix EDA PCB Editor" onClose={() => {}} />);
     expect(tabs()).toEqual([
       'About',
       'Version',
@@ -56,9 +56,9 @@ describe('ShowAboutDialog', () => {
   });
 
   it('titles itself "About <frame>" and names the frame in its header', () => {
-    render(<ShowAboutDialog title="ZiroEDA PCB Editor" onClose={() => {}} />);
-    expect(screen.getByText('About ZiroEDA PCB Editor')).toBeTruthy();
-    expect(screen.getByText('ZiroEDA PCB Editor', { selector: '.ze-about-name' })).toBeTruthy();
+    render(<ShowAboutDialog title="Vyzorix EDA PCB Editor" onClose={() => {}} />);
+    expect(screen.getByText('About Vyzorix EDA PCB Editor')).toBeTruthy();
+    expect(screen.getByText('Vyzorix EDA PCB Editor', { selector: '.ze-about-name' })).toBeTruthy();
     expect(screen.getByText(/^Version: .*, release build$/)).toBeTruthy();
   });
 

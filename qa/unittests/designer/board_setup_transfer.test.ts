@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup, the board side: the layers table, the stackup, mask & paste,
@@ -8,10 +8,10 @@
  * the board writer (each panel's PANEL_X pair, composed in dialog_board_setup.tsx).
  */
 import { describe, it, expect } from 'vitest';
-import { parse, head, isList, type SList } from '@ziroeda/sexpr';
-import { childNamed, childrenNamed } from '@ziroeda/sexpr/query.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { EMPTY_PCB } from '@ziroeda/designer/src/home/new_project.js';
+import { parse, head, isList, type SList } from '@vyzorix/sexpr';
+import { childNamed, childrenNamed } from '@vyzorix/sexpr/query.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { EMPTY_PCB } from '@vyzorix/designer/src/home/new_project.js';
 import { readSetup, writeSetup } from './board_setup_test_utils.js';
 
 /** A KiCad-authored 4-layer board with a full setup block. */

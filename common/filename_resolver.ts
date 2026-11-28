@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FILENAME_RESOLVER` (include/filename_resolver.h, common/filename_resolver.cpp):
@@ -12,15 +12,15 @@
  * directory, the hosted 3D library at `${KICAD10_3DMODEL_DIR}`, embedded files
  * in the temp directory.
  */
-import { wxFormat, wxMatches } from '@ziroeda/wx/wxstring.js';
+import { wxFormat, wxMatches } from '@vyzorix/wx/wxstring.js';
 import { ExpandEnvVarSubstitutions, type TextVarResolverFn } from './common.js';
 import { DisplayErrorMessage } from './confirm.js';
 import { KiCadUriPrefix, type EMBEDDED_FILES } from './embedded_files.js';
 import { ENV_VAR } from './env_vars.js';
 import type { PGM_BASE } from './pgm_base.js';
 import type { PROJECT } from './project.js';
-import { wxDirExists, wxFileExists, wxNormalizePath } from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { wxDirExists, wxFileExists, wxNormalizePath } from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // flag bits used to track different one-off messages to users
 const ERRFLG_ALIAS = 1;

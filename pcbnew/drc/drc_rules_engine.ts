@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Resolving a constraint from the rule set.
@@ -21,7 +21,7 @@
  * copies the three values independently, so they resolve independently too.
  */
 
-import { wildCompareString } from '@ziroeda/common/string_utils.js';
+import { wildCompareString } from '@vyzorix/common/string_utils.js';
 import { testDrcCondition, type DrcExprContext } from '../pcbexpr_evaluator.js';
 import type {
   DrcConstraint,
@@ -32,8 +32,8 @@ import type {
   DrcSeverity,
   MinOptMax,
 } from './drc_rule_view.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The item kinds `A.Type` can report, spelled as upstream spells them. */
 export type DrcItemType =

@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_NON_COPPER_ZONES_EDITOR on a live ZONE, as
  * PCB_EDIT_FRAME::Edit_Zone_Params drives it (edit_zone_helpers.cpp:41-85).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_NON_COPPER_ZONES_EDITOR,
   NO_LAYER_SELECTED,
-} from '@ziroeda/pcbnew/dialogs/dialog_non_copper_zones_properties.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_non_copper_zones_properties.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
 import {
   ZONE_BORDER_DISPLAY_STYLE,
   ZONE_FILL_MODE,
   ZONE_SETTINGS,
-} from '@ziroeda/pcbnew/zone_settings.js';
+} from '@vyzorix/pcbnew/zone_settings.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

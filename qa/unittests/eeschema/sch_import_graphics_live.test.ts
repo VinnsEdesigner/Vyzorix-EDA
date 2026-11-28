@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_DRAWING_TOOLS::ImportGraphics` (sch_drawing_tools.cpp:1382) on the live schematic:
@@ -8,19 +8,19 @@
  * each placement is one undo step; a drag and drop hands the dropped file to the dialog.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   TA_MOUSE_MOTION,
   TA_NONE,
   TC_MESSAGE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { IMPORT_GFX_RESULT } from '@ziroeda/eeschema/import_gfx/dialog_import_gfx_sch.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { IMPORT_GFX_RESULT } from '@vyzorix/eeschema/import_gfx/dialog_import_gfx_sch.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import {
   type SCH_HARNESS,
   click,

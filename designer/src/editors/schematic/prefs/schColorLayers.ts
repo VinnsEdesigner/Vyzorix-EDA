@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_EESCHEMA_COLOR_SETTINGS`' `m_validLayers` and `createSwatches`
@@ -12,8 +12,8 @@
  * is how the footprint editor's Colors page ended up unable to write a theme
  * file at all.
  */
-import type { Theme } from '@ziroeda/eeschema/sch_render_settings.js';
-import type { SchLayerId } from '@ziroeda/common/settings/color_theme_file.js';
+import type { Theme } from '@vyzorix/eeschema/sch_render_settings.js';
+import type { SchLayerId } from '@vyzorix/common/settings/color_theme_file.js';
 
 /** One row of `m_colorsGridSizer`: a swatch and the layer's name. */
 export interface ColorRowSpec {

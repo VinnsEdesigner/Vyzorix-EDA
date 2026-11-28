@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_CHOICE` — `common/widgets/footprint_choice.cpp`.
@@ -23,7 +23,7 @@
  * `wxOwnerDrawnComboBox` — and the function below is its `OnDrawItem`.
  */
 import type { JSX, ReactNode } from 'react';
-import { OwnerDrawnCombo, type DrawItemFlags, type OwnerDrawnItem } from '@ziroeda/wx/odcombo.js';
+import { OwnerDrawnCombo, type DrawItemFlags, type OwnerDrawnItem } from '@vyzorix/wx/odcombo.js';
 
 /**
  * The half of `FOOTPRINT_CHOICE::OnDrawItem` that decides *what* is greyed

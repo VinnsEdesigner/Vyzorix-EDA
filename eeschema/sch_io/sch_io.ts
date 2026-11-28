@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/sch_io.h` / `.cpp`: `SCH_IO`, the base every schematic and symbol library
@@ -12,8 +12,8 @@
  * and a text reader, and return the text, where these take the file name (the same state as
  * pcbnew's `PCB_IO_KICAD_SEXPR` beside `PCB_IO`).
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IO_BASE, IO_FILE_DESC, fileNameExt } from '@ziroeda/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IO_BASE, IO_FILE_DESC, fileNameExt } from '@vyzorix/common/io/io_base.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import type { SYMBOL_LIBRARY_ADAPTER } from '../libraries/symbol_library_adapter.js';
 import type { SCH_SHEET } from '../sch_sheet.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_CONTROL's file and library commands (eeschema/tools/symbol_editor_control.cpp),
@@ -7,21 +7,21 @@
  * Edit Library Symbol from a schematic copy, Save / Save All, Revert, Cut / Copy / Delete,
  * Duplicate and Paste - and the infobar errors that refuse a missing or read-only library.
  */
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { SetErrorPresenter, SetMessageDialogPresenter } from '@ziroeda/common/confirm.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SetRenameDialogPresenter } from '@ziroeda/common/tool/library_editor_control.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { NEW_SYMBOL_PROPERTIES } from '@ziroeda/eeschema/symbol_editor/lib_symbol_library_manager.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { type PLACE_SYMBOL_PARAMS, SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { SetErrorPresenter, SetMessageDialogPresenter } from '@vyzorix/common/confirm.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SetRenameDialogPresenter } from '@vyzorix/common/tool/library_editor_control.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { NEW_SYMBOL_PROPERTIES } from '@vyzorix/eeschema/symbol_editor/lib_symbol_library_manager.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { type PLACE_SYMBOL_PARAMS, SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

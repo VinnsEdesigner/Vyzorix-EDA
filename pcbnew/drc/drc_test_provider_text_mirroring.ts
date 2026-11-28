@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_text_mirroring.cpp`.
@@ -9,14 +9,14 @@
  * - DRCE_MIRRORED_TEXT_ON_FRONT_LAYER
  * - DRCE_NONMIRRORED_TEXT_ON_BACK_LAYER
  */
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_TEXT_MIRRORING extends DRC_TEST_PROVIDER {
   override GetName(): string {

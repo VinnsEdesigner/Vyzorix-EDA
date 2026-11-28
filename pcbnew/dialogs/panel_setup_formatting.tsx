@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Text & Graphics > Formatting. Counterpart:
@@ -19,7 +19,7 @@
  */
 
 import { type JSX, useState } from 'react';
-import { DoubleValueFromString, stringFromValue, unityScale } from '@ziroeda/common/eda_units.js';
+import { DoubleValueFromString, stringFromValue, unityScale } from '@vyzorix/common/eda_units.js';
 import { PANEL_SETUP_FORMATTING_BASE } from './panel_setup_formatting_base.js';
 import type { BOARD } from '../board.js';
 

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_SWAP_LAYERS' window (dialog_swap_layers.cpp) on its base: LAYER_GRID_TABLE's two
@@ -8,12 +8,12 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   DIALOG_SWAP_LAYERS,
   DialogSwapLayers,
-} from '@ziroeda/pcbnew/dialogs/dialog_swap_layers.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_swap_layers.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 afterEach(cleanup);
 

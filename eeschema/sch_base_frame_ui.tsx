@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window half of the dialogs SCH_BASE_FRAME opens itself (sch_base_frame.ts): today the
  * EDA_LIST_DIALOG of SelectLibrary.
  */
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import type { JSX } from 'react';
 import { type EDA_LIST_DIALOG_ARG, PINNING_SYMBOL } from './sch_base_frame.js';
 

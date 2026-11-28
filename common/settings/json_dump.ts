@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `buffer << std::setw( 2 ) << json << std::endl` — how `JSON_SETTINGS::SaveToFile`
@@ -13,7 +13,7 @@
  * net_settings.cpp, tuning_profiles.cpp and project_local_settings.cpp).
  */
 import type { JsonValue } from './json_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * [data] Keys whose value is a C++ `double` in the project and local-settings

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor and Footprint Editor menu bars, row by row.
@@ -23,15 +23,15 @@ import { describe, expect, it } from 'vitest';
 import {
   symbolEditorMenus,
   type SymbolMenuHandlers,
-} from '@ziroeda/eeschema/symbol_editor/menubar_symbol_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/menubar_symbol_editor.js';
 import {
   footprintEditorMenus,
   type FootprintMenuConditions,
   type FootprintMenuHandlers,
-} from '@ziroeda/pcbnew/menubar_footprint_editor.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/pcbnew/menubar_footprint_editor.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 const noop = (): void => {};
 

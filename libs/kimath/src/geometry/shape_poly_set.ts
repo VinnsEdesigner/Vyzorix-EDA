@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_POLY_SET` (`geometry/shape_poly_set.h`, `src/geometry/shape_poly_set.cpp`):
@@ -36,15 +36,15 @@ import {
   type Path64,
   type Paths64,
   stdSort,
-} from '@ziroeda/clipper2/clipper.core.js';
+} from '@vyzorix/clipper2/clipper.core.js';
 import {
   Clipper64,
   PolyPath64,
   type PolyTree64,
   type ZCallback64,
-} from '@ziroeda/clipper2/clipper.engine.js';
-import { ClipperOffset } from '@ziroeda/clipper2/clipper.offset.js';
-import { acos, atan2, cos, hypot, sin } from '@ziroeda/libc/libm.js';
+} from '@vyzorix/clipper2/clipper.engine.js';
+import { ClipperOffset } from '@vyzorix/clipper2/clipper.offset.js';
+import { acos, atan2, cos, hypot, sin } from '@vyzorix/libc/libm.js';
 import { mmh3HashToString } from '../mmh3_hash.js';
 import { SEG } from './seg.js';
 import { type OutInt, SHAPE, SHAPE_HOOKS, SHAPE_LINE_CHAIN_BASE, SHAPE_TYPE } from './shape.js';

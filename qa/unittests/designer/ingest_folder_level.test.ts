@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A picked folder must not become a folder inside a folder.
@@ -22,7 +22,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stripCommonFolder } from '@ziroeda/designer/src/home/project_picker.js';
+import { stripCommonFolder } from '@vyzorix/designer/src/home/project_picker.js';
 
 const file = (name: string) => ({ name, bytesOf: async () => new Uint8Array() });
 const names = (out: { name: string }[]) => out.map((f) => f.name);

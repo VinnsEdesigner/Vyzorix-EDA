@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The GerbView message panel, `GERBER_FILE_IMAGE::DisplayImageInfo`
@@ -30,13 +30,13 @@
  * too, not just the three that were missing.
  */
 import { describe, expect, it } from 'vitest';
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { GERBER_FILE_IMAGE } from '@ziroeda/gerbview/gerber_file_image.js';
-import { GERBVIEW_FRAME } from '@ziroeda/gerbview/gerbview_frame.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { GERBER_FILE_IMAGE } from '@vyzorix/gerbview/gerber_file_image.js';
+import { GERBVIEW_FRAME } from '@vyzorix/gerbview/gerbview_frame.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
 import { parseGerber } from '../gerbview/load_image.js';
-import { IU_PER_MM } from '@ziroeda/gerbview';
+import { IU_PER_MM } from '@vyzorix/gerbview';
 
 /**
  * The rows `GERBER_FILE_IMAGE::DisplayImageInfo` writes to a real

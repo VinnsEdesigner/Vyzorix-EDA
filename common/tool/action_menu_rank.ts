@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Ranked context menus, KiCad's `CONDITIONAL_MENU`.
@@ -27,7 +27,7 @@
  *     which is what collapses the gap a hidden block would otherwise leave —
  *     and why a menu whose middle conditions all fail has no double lines in it.
  */
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 /** An entry and the rank it was filed under. */
 export interface RankedItem {

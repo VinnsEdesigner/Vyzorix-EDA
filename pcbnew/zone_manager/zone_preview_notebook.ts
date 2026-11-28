@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZONE_PREVIEW_NOTEBOOK` and `ZONE_PREVIEW_NOTEBOOK_PAGE` -
@@ -14,8 +14,8 @@
  * A page's canvas is made by the host (`ZONE_PREVIEW_NOTEBOOK_HOST.CreateCanvas`),
  * which owns the window it draws into.
  */
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { BOARD } from '../board.js';
 import type { ZONE } from '../zone.js';
 

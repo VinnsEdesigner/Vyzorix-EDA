@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FOOTPRINT_ASSOCIATIONS (dialog_footprint_associations.cpp): what TransferDataToWindow
@@ -9,18 +9,18 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import type { MAIL_PAYLOAD } from '@ziroeda/common/kiway_mail.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import type { MAIL_PAYLOAD } from '@vyzorix/common/kiway_mail.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_FOOTPRINT_ASSOCIATIONS,
   DialogFootprintAssociations,
-} from '@ziroeda/pcbnew/dialogs/dialog_footprint_associations.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { FOOTPRINT_LIBRARY_ADAPTER } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import type { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_footprint_associations.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { FOOTPRINT_LIBRARY_ADAPTER } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import type { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 afterEach(cleanup);
 

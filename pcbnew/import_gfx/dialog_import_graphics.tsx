@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Import Vector Graphics File. Counterpart: `DIALOG_IMPORT_GRAPHICS`
@@ -32,26 +32,26 @@ import { useRef, useState, type JSX } from 'react';
 import { GRAPHICS_IMPORTER_PCBNEW } from './graphics_importer_pcbnew.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { BOARD_ITEM_CONTAINER } from '../board_item_container.js';
-import { LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
+import { LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
 import {
   fileExtension,
   getImportableFileTypes,
   getPlugin,
   getPluginByExt,
-} from '@ziroeda/common/import_gfx/graphics_import_mgr.js';
+} from '@vyzorix/common/import_gfx/graphics_import_mgr.js';
 import {
   DXF_IMPORT_PLUGIN,
   DXF_IMPORT_UNITS,
-} from '@ziroeda/common/import_gfx/dxf_import_plugin.js';
+} from '@vyzorix/common/import_gfx/dxf_import_plugin.js';
 import { DIALOG_IMPORT_GRAPHICS_BASE } from './dialog_import_graphics_base.js';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
 import { pcbUnitTextMM, pcbUnitValueMM, unitLabel } from '../pcb_unit_binder.js';
-import { DoubleValueFromString } from '@ziroeda/common/eda_units.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import type { PCB_LAYER_NAME } from '@ziroeda/common/layer_ids.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { DoubleValueFromString } from '@vyzorix/common/eda_units.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import type { PCB_LAYER_NAME } from '@vyzorix/common/layer_ids.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The units the DXF group offers. `dxfUnitsMap` (`:44-50`) is a `std::map`

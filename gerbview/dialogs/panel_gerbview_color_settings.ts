@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_GERBVIEW_COLOR_SETTINGS`' `m_validLayers` and `createSwatches`
@@ -43,12 +43,12 @@
  * and not 0.
  */
 import type { GBR_PREFS_CONTEXT } from '../gerbview.js';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { GERBER_DRAWLAYERS_COUNT } from '@ziroeda/common/layer_id.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { GERBER_DRAWLAYERS_COUNT } from '@vyzorix/common/layer_id.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `s_defaultTheme`'s entry for `key`, as the `rgb( r, g, b )` string the

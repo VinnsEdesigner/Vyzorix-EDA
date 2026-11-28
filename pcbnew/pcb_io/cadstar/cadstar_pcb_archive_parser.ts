@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/cadstar/cadstar_pcb_archive_parser.cpp` / `.h`: the CADSTAR
@@ -77,10 +77,10 @@ import {
   type REUSEBLOCK_ID,
   type DOCUMENTATION_SYMBOL_ID,
   type VARIANT_ID,
-} from '@ziroeda/common/io/cadstar/cadstar_archive_parser.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
+} from '@vyzorix/common/io/cadstar/cadstar_archive_parser.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
 
 export type MATERIAL_ID = string;
 export type PHYSICAL_LAYER_ID = number;

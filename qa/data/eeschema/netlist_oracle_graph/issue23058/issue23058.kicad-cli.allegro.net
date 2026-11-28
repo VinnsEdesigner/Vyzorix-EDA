@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue23058/issue23058.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue23058/issue23058.kicad_sch)
 (Date: 2026-09-29T06:57:41)
 $PACKAGES
 ! 'sw_spst_button_switch_smd_panasonic_evqpuj_evqpua' ! 'SW_SPST' ; SW1

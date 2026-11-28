@@ -1,15 +1,15 @@
 # Third-party notices
 
-ZiroEDA is a browser-native reimplementation of the KiCad workflow, and it
+Vyzorix EDA is a browser-native reimplementation of the KiCad workflow, and it
 reuses a substantial amount of KiCad's own work. This file records what came
 from where, and under which terms.
 
-ZiroEDA is distributed under the GNU General Public License, version 3 or
+Vyzorix EDA is distributed under the GNU General Public License, version 3 or
 later (see [LICENSE](./LICENSE)). Every licence below is compatible with that,
 so the combined work is governed by the GPL. Attribution, however, is required
 independently of compatibility, which is what this file provides.
 
-ZiroEDA is not affiliated with or endorsed by the KiCad project. "KiCad" is a
+Vyzorix EDA is not affiliated with or endorsed by the KiCad project. "KiCad" is a
 trademark of its respective owners.
 
 ## KiCad source code
@@ -53,9 +53,9 @@ This applies to:
 - the symbol libraries bundled in `designer/src/pcm/defaultRepo.ts`, which are
   reproduced verbatim from KiCad's official libraries;
 - the symbol, footprint and 3D model libraries the application downloads at
-  runtime from ZiroEDA's library host.
+  runtime from Vyzorix EDA's library host.
 
-ZiroEDA packages and hosts this content. It did not author it.
+Vyzorix EDA packages and hosts this content. It did not author it.
 
 ## KiCad colour themes
 

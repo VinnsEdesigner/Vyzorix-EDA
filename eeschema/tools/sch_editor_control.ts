@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_EDITOR_CONTROL` (eeschema/tools/sch_editor_control.{h,cpp}): the schematic editor's
@@ -8,26 +8,26 @@
  *
  * Ported a section at a time; setTransitions lists what each section has not reached yet.
  */
-import { DS_PROXY_UNDO_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_undo_item.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
+import { DS_PROXY_UNDO_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_undo_item.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
 import {
   AS_GLOBAL,
   TA_UNDO_REDO_PRE,
   TC_MESSAGE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { updateEeschemaSettings } from '../eeschema_settings.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   type ANNOTATE_ALGO_T,
   type ANNOTATE_ORDER_T,
@@ -50,25 +50,25 @@ import {
   SaveClipboard,
   SetClipboardData,
   wxDataObjectComposite,
-} from '@ziroeda/common/clipboard.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import type { PasteSpecialMode } from '@ziroeda/common/dialogs/dialog_paste_special_types.js';
+} from '@vyzorix/common/clipboard.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import type { PasteSpecialMode } from '@vyzorix/common/dialogs/dialog_paste_special_types.js';
 import {
   ENDPOINT,
   IS_MOVING,
   IS_NEW,
   IS_PASTED,
   STARTPOINT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KIID_PATH, newKiid } from '@ziroeda/common/kiid.js';
-import { strNumCmp, unescapeString } from '@ziroeda/common/string_utils.js';
-import { INT_MAX } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNormI, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KIID_PATH, newKiid } from '@vyzorix/common/kiid.js';
+import { strNumCmp, unescapeString } from '@vyzorix/common/string_utils.js';
+import { INT_MAX } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNormI, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import { SCH_IO_MGR } from '../sch_io/sch_io_mgr.js';
 import { RESCUER, SYMBOL_LIB_TABLE_RESCUER } from '../project_rescue.js';
@@ -77,24 +77,24 @@ import type { SCH_LINE } from '../sch_line.js';
 import type { SCH_SHAPE } from '../sch_shape.js';
 import type { SCH_TABLE } from '../sch_table.js';
 import { SCH_TEXT } from '../sch_text.js';
-import { FORMAT_MODE, Prettify } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
+import { FORMAT_MODE, Prettify } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import { PosixPath, SCH_IO_KICAD_SEXPR } from '../sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { GetSelectedItemsAsText, UniqueGroupName } from './sch_tool_utils.js';
 import { SCH_EDIT_TABLE_TOOL } from './sch_edit_table_tool.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
 import { SCH_ASSIGN_FOOTPRINTS_MIXIN } from './assign_footprints.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { CONNECTION_SUBGRAPH } from '../connection_graph.js';
 import { ERC_TESTER } from '../erc/erc.js';
 import type { SCH_CONNECTION } from '../sch_connection.js';
@@ -105,17 +105,17 @@ import type { SCH_PIN } from '../sch_pin.js';
 import { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { SCH_CLEANUP_FLAGS } from '../schematic.js';
-import { ensureFileExtension } from '@ziroeda/common/common.js';
-import { KICTL_REVERT } from '@ziroeda/common/kiway_player.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
+import { KICTL_REVERT } from '@vyzorix/common/kiway_player.js';
 import {
   KiCadSchematicFileExtension,
   kicadSchematicWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxFD_OVERWRITE_PROMPT, wxFD_SAVE } from '@ziroeda/wx/defs.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxFD_OVERWRITE_PROMPT, wxFD_SAVE } from '@vyzorix/wx/defs.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import { SCH_SCREEN, SCH_SCREENS } from '../sch_screen.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `MAX_PAGE_SIZE_EESCHEMA_MILS` (page_info.h). [data] */
 const MAX_PAGE_SIZE_EESCHEMA_MILS = 120000;

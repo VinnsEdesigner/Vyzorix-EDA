@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/specctra_import_export/specctra_import.cpp`: applying a SPECCTRA
@@ -12,14 +12,14 @@
  * `Error`s here.
  */
 
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcMid } from '@ziroeda/kimath/src/trigo.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcMid } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../board.js';
 import { PADSTACK as KI_PADSTACK } from '../padstack.js';
 import { PCB_ARC, PCB_TRACK, PCB_VIA } from '../pcb_track.js';
@@ -36,8 +36,8 @@ import {
   type WIRE,
   type WIRE_VIA,
 } from './specctra.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** Convert a session file distance to KiCad internal units (nanometers). */
 function scale(distance: number, aResolution: UNIT_RES): number {

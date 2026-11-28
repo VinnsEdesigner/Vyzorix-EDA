@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::TIME_LIMIT`. The one thing worth pinning is {@link TimeLimit.expired}'s
  * boundary: `>=`, not `>` — a limit of exactly the elapsed time has expired.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TimeLimit } from '@ziroeda/pcbnew/router/time_limit.js';
+import { TimeLimit } from '@vyzorix/pcbnew/router/time_limit.js';
 
 beforeEach(() => {
   vi.useFakeTimers();

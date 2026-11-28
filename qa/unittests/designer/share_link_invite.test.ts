@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * @vitest-environment happy-dom
@@ -39,8 +39,8 @@ import {
   keyInFragment,
   takePendingProjectKey,
   withKeyFragment,
-} from '@ziroeda/designer/src/cloud/invites.js';
-import type { CloudBackend } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/invites.js';
+import type { CloudBackend } from '@vyzorix/designer/src/cloud/backend.js';
 
 const TOKEN = '99999999-9999-9999-9999-999999999999';
 /**
@@ -214,7 +214,7 @@ describe('a share link followed through a sign-in', () => {
     const key = new Uint8Array(32).fill(7);
     window.history.replaceState(null, '', withKeyFragment(`${BASE}p/${UID}?join=${TOKEN}`, key));
     vi.resetModules();
-    await import('@ziroeda/designer/src/auth/supabaseClient.js');
+    await import('@vyzorix/designer/src/auth/supabaseClient.js');
 
     // What the router then does, whatever the token did or did not survive.
     window.history.replaceState(null, '', `${BASE}p/${UID}`);
@@ -246,7 +246,7 @@ describe('a share link followed through a sign-in', () => {
     (be as unknown as { openByLink: () => Promise<string> }).openByLink = async () => 'viewer';
 
     window.localStorage.setItem(
-      'ziro.pendingProjectLink',
+      'vyzorix.pendingProjectLink',
       // Half an hour is the cutoff: long enough for a sign-up with an emailed
       // code, short enough that a link followed and abandoned last week does
       // not silently join a project on the next sign-in.
@@ -254,10 +254,10 @@ describe('a share link followed through a sign-in', () => {
     );
     expect(await openProjectLink(be)).toBeNull();
 
-    window.localStorage.setItem('ziro.pendingProjectLink', 'not json at all');
+    window.localStorage.setItem('vyzorix.pendingProjectLink', 'not json at all');
     expect(await openProjectLink(be)).toBeNull();
 
-    window.localStorage.setItem('ziro.pendingProjectLink', JSON.stringify({ uid: '../../etc' }));
+    window.localStorage.setItem('vyzorix.pendingProjectLink', JSON.stringify({ uid: '../../etc' }));
     expect(await openProjectLink(be)).toBeNull();
   });
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/validators.cpp`: KiCad's text validators. Each is a
@@ -13,11 +13,11 @@ import {
   wxFILTER_EMPTY,
   wxFILTER_EXCLUDE_CHAR_LIST,
   wxTextValidator,
-} from '@ziroeda/wx/valtext.js';
+} from '@vyzorix/wx/valtext.js';
 import { GetRefDesPrefix } from './refdes_utils.js';
 import { FIELD_T } from './template_fieldnames.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // `wxTextValidator` and its filter styles are wx's (external/wx/valtext.ts).
 export { wxFILTER_EMPTY, wxFILTER_EXCLUDE_CHAR_LIST, wxTextValidator };

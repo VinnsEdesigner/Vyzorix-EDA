@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_DRC_BASE` (pcbnew/dialogs/dialog_drc_base.cpp): the sizer tree, Add() for Add(), plus
@@ -8,17 +8,17 @@
  * (dialog_drc.tsx). Modeless: DRC_TOOL `Show()`s it over the live canvas.
  */
 import type { JSX, MouseEvent, Ref } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { RC_TREE_MODEL, RC_TREE_NODE, RC_TREE_VIEW_STATE } from '@ziroeda/common/rc_item.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { RC_TREE_MODEL, RC_TREE_NODE, RC_TREE_VIEW_STATE } from '@vyzorix/common/rc_item.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { NumberBadge } from '@ziroeda/common/widgets/number_badge.js';
-import { RcTreeView } from '@ziroeda/common/widgets/rc_tree_view.js';
-import { WX_HTML_REPORT_BOX } from '@ziroeda/common/widgets/wx_html_report_box.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
+} from '@vyzorix/common/reporter.js';
+import { NumberBadge } from '@vyzorix/common/widgets/number_badge.js';
+import { RcTreeView } from '@vyzorix/common/widgets/rc_tree_view.js';
+import { WX_HTML_REPORT_BOX } from '@vyzorix/common/widgets/wx_html_report_box.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
 import {
   Button,
   type CHECK,
@@ -28,7 +28,7 @@ import {
   ListCtrl,
   StaticText,
   StatusBar,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -39,17 +39,17 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
-import { Simplebook } from '@ziroeda/wx/simplebook.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
+import { Simplebook } from '@vyzorix/wx/simplebook.js';
 import {
   BoxSizer,
   GridBagSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A wxDataViewCtrl over an RC_TREE_MODEL, with its three connected events. */
 export interface DATA_VIEW {

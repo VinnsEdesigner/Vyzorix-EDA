@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * How this application identifies itself inside the files it writes.
@@ -28,20 +28,20 @@
  * answer. Prose that named both was rewritten to name one; see
  * `place_file_exporter.ts`.
  */
-export const GENERATOR_VENDOR = 'ZiroEDA';
+export const GENERATOR_VENDOR = 'Vyzorix EDA';
 
 /** The application, in prose. */
-export const GENERATOR_APPLICATION = 'ZiroEDA';
+export const GENERATOR_APPLICATION = 'Vyzorix EDA';
 
 /**
  * The application as a `(generator ...)` token. Lowercase and underscored to
  * match the style of the values KiCad writes ("pcbnew", "kicad_symbol_editor").
  *
  * One name for every editor, unlike KiCad, whose editors are separate programs
- * and so identify separately. ZiroEDA is a single application, and
+ * and so identify separately. Vyzorix EDA is a single application, and
  * claiming otherwise in the file would be its own small fiction.
  */
-export const GENERATOR = 'ziroeda';
+export const GENERATOR = 'vyzorix';
 
 /**
  * Our version, not KiCad's. The format revision is carried separately by each

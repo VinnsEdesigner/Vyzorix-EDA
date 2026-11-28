@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `qa/tests/common/test_layer_range.cpp`, transcribed. */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LAYER_RANGE } from '@ziroeda/common/layer_range.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LAYER_RANGE } from '@vyzorix/common/layer_range.js';
 
 const { F_Cu, B_Cu, In1_Cu, In2_Cu, In3_Cu, In4_Cu, F_Mask, B_Mask, PCB_LAYER_ID_COUNT } =
   PCB_LAYER_ID;

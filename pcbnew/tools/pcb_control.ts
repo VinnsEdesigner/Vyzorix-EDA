@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_CONTROL` (pcbnew/tools/pcb_control.cpp): the tool both board frames
@@ -10,22 +10,22 @@
  * the two board tables. The display-mode cycles, layer switching, Paste and
  * AppendBoard follow.
  */
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { brightened, brightness, darkened, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { ORIGIN_VIEWITEM } from '@ziroeda/common/origin_viewitem.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { brightened, brightness, darkened, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { ORIGIN_VIEWITEM } from '@vyzorix/common/origin_viewitem.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { PCB_CONTROL_Print, type PRINT_FRAME_HOST } from '../dialogs/dialog_print_pcbnew.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { type RESET_REASON, RESET_REASON as RESET } from '@ziroeda/common/tool/tool_base.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { INT_MAX, KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { type RESET_REASON, RESET_REASON as RESET } from '@vyzorix/common/tool/tool_base.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { INT_MAX, KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_ITEM } from '../board_item.js';
 import { GENERAL_COLLECTOR } from '../collectors.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
@@ -35,25 +35,25 @@ import type { PCB_PICKER_TOOL } from './pcb_picker_tool.js';
 import { PCB_SELECTION } from './pcb_selection.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { GetClipboardUTF8, GetImageFromClipboard } from '@ziroeda/common/clipboard.js';
-import { DisplayErrorMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { IS_NEW, MCT_SKIP_STRUCT, SKIP_STRUCT } from '@ziroeda/common/eda_item_flags.js';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { wxFileExists, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { buildConvexHull } from '@ziroeda/kimath/src/geometry/convex_hull.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import { GetClipboardUTF8, GetImageFromClipboard } from '@vyzorix/common/clipboard.js';
+import { DisplayErrorMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { IS_NEW, MCT_SKIP_STRUCT, SKIP_STRUCT } from '@vyzorix/common/eda_item_flags.js';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { wxFileExists, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { buildConvexHull } from '@vyzorix/kimath/src/geometry/convex_hull.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   KIGEOM_CollectBoxCorners,
   KIGEOM_RectifyPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_utils.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_utils.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 import { PLACEMENT_SOURCE_T, ZONE_BORDER_DISPLAY_STYLE } from '../zone_settings.js';
 import { MULTICHANNEL_TOOL, RULE_AREA, type REPEAT_LAYOUT_OPTIONS } from './multichannel_tool.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import type { FOOTPRINT_VIEWER_FRAME } from '../footprint_viewer_frame.js';
 import type { BOARD } from '../board.js';
 import { CLIPBOARD_IO } from '../kicad_clipboard.js';
@@ -69,26 +69,26 @@ import { Build_Board_Stackup_Table } from '../board_tables/board_stackup_table.j
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_DIMENSION_BASE } from '../pcb_dimension.js';
 import { ZONE } from '../zone.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { DoSetGridOrigin } from './pcb_origins.js';
-import { GetMsgPanelDisplayUuid, MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
+import { GetMsgPanelDisplayUuid, MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
 import { DRC_CONSTRAINT_T } from '../drc/drc_rule.js';
 import { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import {
   SHAPE_POLY_SET,
   TransformCircleToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import { PADSTACK } from '../padstack.js';
 import type { PAD } from '../pad.js';
 import { PCB_GROUP } from '../pcb_group.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   GAL_LAYER_ID,
   UNDEFINED_LAYER,
@@ -96,25 +96,25 @@ import {
   IsCopperLayer,
   PCB_LAYER_ID,
   ZONE_LAYER_FOR,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
 import { PCB_LAYER_PRESENTATION } from '../pcb_layer_presentation.js';
-import { KeyNameFromKeyCode } from '@ziroeda/common/hotkeys_basic.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
+import { KeyNameFromKeyCode } from '@vyzorix/common/hotkeys_basic.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import {
   HIGH_CONTRAST_MODE,
   NET_COLOR_MODE,
   RATSNEST_MODE,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import { PCB_DISPLAY_OPTIONS } from '../pcb_painter.js';
 import { MAGNETIC_SETTINGS } from '../pcbnew_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `HITTEST_THRESHOLD_PIXELS` (pcb_control.cpp:817). */
 // It'd be nice to share the min/max with the DIALOG_COLOR_PICKER, but those are

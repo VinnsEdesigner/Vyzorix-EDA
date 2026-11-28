@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DRAWING_TOOL's shape tools on a live BOARD: DrawLine, DrawRectangle,
@@ -7,13 +7,13 @@
  * driven by mouse events through the TOOL_MANAGER. Each expectation cites
  * its line.
  */
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   AS_GLOBAL,
   MD_CTRL,
@@ -23,22 +23,22 @@ import {
   TA_MOUSE_CLICK,
   TA_MOUSE_DBLCLICK,
   TA_MOUSE_MOTION,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { DIALOG_TEXT_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_text_properties.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import { DIALOG_NON_COPPER_ZONES_EDITOR } from '@ziroeda/pcbnew/dialogs/dialog_non_copper_zones_properties.js';
-import { DIALOG_RULE_AREA_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_rule_area_properties.js';
-import { DIALOG_COPPER_ZONE } from '@ziroeda/pcbnew/dialogs/dialog_copper_zones.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import type { PCB_TABLE } from '@ziroeda/pcbnew/pcb_table.js';
-import { PCB_TEXTBOX as PcbTextboxClass, type PCB_TEXTBOX } from '@ziroeda/pcbnew/pcb_textbox.js';
-import type { PCB_REFERENCE_IMAGE } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import type { PCB_BARCODE } from '@ziroeda/pcbnew/pcb_barcode.js';
-import type { IMPORT_GRAPHICS_RESULT } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { DIALOG_TEXT_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_text_properties.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import { DIALOG_NON_COPPER_ZONES_EDITOR } from '@vyzorix/pcbnew/dialogs/dialog_non_copper_zones_properties.js';
+import { DIALOG_RULE_AREA_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_rule_area_properties.js';
+import { DIALOG_COPPER_ZONE } from '@vyzorix/pcbnew/dialogs/dialog_copper_zones.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import type { PCB_TABLE } from '@vyzorix/pcbnew/pcb_table.js';
+import { PCB_TEXTBOX as PcbTextboxClass, type PCB_TEXTBOX } from '@vyzorix/pcbnew/pcb_textbox.js';
+import type { PCB_REFERENCE_IMAGE } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import type { PCB_BARCODE } from '@vyzorix/pcbnew/pcb_barcode.js';
+import type { IMPORT_GRAPHICS_RESULT } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
@@ -46,16 +46,16 @@ import {
   type PCB_DIM_ALIGNED,
   PCB_DIM_ORTHOGONAL,
   type PCB_DIM_RADIAL,
-} from '@ziroeda/pcbnew/pcb_dimension.js';
-import { DIM_ARROW_DIRECTION, DIM_UNITS_FORMAT } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { sub } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_TRACK, type PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { VIATYPE } from '@ziroeda/pcbnew/pcb_track_types.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { DRAWING_MODE, DRAWING_TOOL } from '@ziroeda/pcbnew/tools/drawing_tool.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/pcbnew/pcb_dimension.js';
+import { DIM_ARROW_DIRECTION, DIM_UNITS_FORMAT } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { sub } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_TRACK, type PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { VIATYPE } from '@vyzorix/pcbnew/pcb_track_types.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { DRAWING_MODE, DRAWING_TOOL } from '@vyzorix/pcbnew/tools/drawing_tool.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { mouse, type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
@@ -98,7 +98,7 @@ class TEXT_FRAME extends TEST_PCB_FRAME {
   }
   override ShowBarcodePropertiesDialog(aBarcode: PCB_BARCODE): Promise<boolean> {
     if (barcodeOk) {
-      aBarcode.SetText('ZIRO');
+      aBarcode.SetText('VYZORIX');
       aBarcode.AssembleBarcode();
     }
     return Promise.resolve(barcodeOk);
@@ -1225,7 +1225,7 @@ describe('DRAWING_TOOL::DrawBarcode (drawing_tool.cpp:1425-1577)', () => {
     expect(b.GetPosition()).toEqual(mm(30, 20));
     expect(b.GetLayer()).toBe(PCB_LAYER_ID.F_SilkS);
     expect(b.GetTextSize()).toBe(h.board.GetDesignSettings().GetTextSize(PCB_LAYER_ID.F_SilkS).y);
-    expect(b.GetText()).toBe('ZIRO');
+    expect(b.GetText()).toBe('VYZORIX');
     expect(b.IsSelected()).toBe(true);
     expect(b.IsNew()).toBe(false);
     // one dialog per click: the tool stays armed for the next barcode

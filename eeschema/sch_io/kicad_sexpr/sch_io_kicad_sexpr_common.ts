@@ -1,30 +1,30 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_common.cpp`: the token and shape
  * formatters the schematic writer and the symbol library cache share (eeschema stage E3).
  */
 
-import type { EDA_SHAPE } from '@ziroeda/common/eda_shape.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { FormatInternalUnits, schIUScale } from '@ziroeda/common/eda_units.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { type KIID, niluuid } from '@ziroeda/common/kiid.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import type { OUTPUTFORMATTER } from '@ziroeda/common/richio.js';
-import type { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { FormatDouble2Str } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { EDA_SHAPE } from '@vyzorix/common/eda_shape.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { FormatInternalUnits, schIUScale } from '@vyzorix/common/eda_units.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { type KIID, niluuid } from '@vyzorix/common/kiid.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import type { OUTPUTFORMATTER } from '@vyzorix/common/richio.js';
+import type { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { FormatDouble2Str } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_0,
   ANGLE_180,
   ANGLE_270,
   ANGLE_90,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { LABEL_FLAG_SHAPE } from '../../sch_label.js';
 import { SHEET_SIDE } from '../../sch_sheet_pin.js';
 

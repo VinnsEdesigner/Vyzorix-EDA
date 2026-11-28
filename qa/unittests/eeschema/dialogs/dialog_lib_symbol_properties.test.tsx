@@ -1,29 +1,29 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_LIB_SYMBOL_PROPERTIES (dialog_lib_symbol_properties.cpp) on a live symbol editor symbol:
  * the controls filled from the symbol, a derived symbol's inherited fields and parent list,
  * Validate's refusals and questions, what OK writes back, and the handlers that change other
  * controls (power, unit count, body styles, filters, jumper groups).
  */
-import { SetErrorPresenter, SetQuestionPresenter } from '@ziroeda/common/confirm.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
+import { SetErrorPresenter, SetQuestionPresenter } from '@vyzorix/common/confirm.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
 import {
   DIALOG_LIB_SYMBOL_PROPERTIES,
   DialogLibSymbolProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_lib_symbol_properties.js';
+} from '@vyzorix/eeschema/dialogs/dialog_lib_symbol_properties.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { FIELDS_DATA_COL_ORDER } from '@ziroeda/eeschema/fields_grid_table.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { FIELDS_DATA_COL_ORDER } from '@vyzorix/eeschema/fields_grid_table.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';

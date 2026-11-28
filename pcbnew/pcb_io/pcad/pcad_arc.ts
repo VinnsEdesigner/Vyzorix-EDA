@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_arc.cpp` / `.h`: an `arc` or `triplePointArc`.
  */
 
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { ANGLE_360, EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { ANGLE_360, EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from '../../board.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import { PCB_SHAPE } from '../../pcb_shape.js';

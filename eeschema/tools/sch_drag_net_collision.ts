@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/tools/sch_drag_net_collision.{h,cpp}`: SCH_DRAG_NET_COLLISION_MONITOR on the live
@@ -10,15 +10,15 @@
  * `std::unordered_map<const SCH_ITEM*, …>` is a Map; the one place the C++ compares two item
  * pointers (recordOriginalConnections' canonical pair order) uses ptrOrdinal.
  */
-import { COLOR4D_UNSPECIFIED, type Color4d, withAlpha } from '@ziroeda/common/gal/color4d.js';
-import { IS_PASTED } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { VIEW_OVERLAY } from '@ziroeda/common/view/view_overlay.js';
-import { ptrOrdinal } from '@ziroeda/core/kicad_algo.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { COLOR4D_UNSPECIFIED, type Color4d, withAlpha } from '@vyzorix/common/gal/color4d.js';
+import { IS_PASTED } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { VIEW_OVERLAY } from '@vyzorix/common/view/view_overlay.js';
+import { ptrOrdinal } from '@vyzorix/core/kicad_algo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import type { SCH_JUNCTION } from '../sch_junction.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Preferences book: which pages exist, in what order, under what headings,
@@ -24,8 +24,8 @@
  * another's. Enforced by `qa/unittests/designer/prefs_registry.test.ts`.
  */
 import type { PrefsPageOwner } from './types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** A row in the page tree. `id === null` is a heading — upstream's empty `wxPanel`. */
 export interface PrefsPageEntry {

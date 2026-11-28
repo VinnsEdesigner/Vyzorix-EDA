@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The listing filesystems behind the chooser's sidebar places.
@@ -15,9 +15,9 @@
  * folder.
  */
 import { describe, expect, it } from 'vitest';
-import { type FileSystem, FsErrorCode } from '@ziroeda/designer/src/fs/filesystem.js';
-import { formatModified } from '@ziroeda/designer/src/fs/format.js';
-import { listFileSystem } from '@ziroeda/designer/src/fs/list_fs.js';
+import { type FileSystem, FsErrorCode } from '@vyzorix/designer/src/fs/filesystem.js';
+import { formatModified } from '@vyzorix/designer/src/fs/format.js';
+import { listFileSystem } from '@vyzorix/designer/src/fs/list_fs.js';
 
 /** The two demos that made the bug visible, with a file each. */
 const DEMOS = [

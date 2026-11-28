@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * What a sign-in or sign-up is doing while it takes seconds, said as it happens.
  *
@@ -11,9 +11,9 @@
  * unlock or make the key.
  */
 import { type JSX, useEffect, useState } from 'react';
-import { Gauge } from '@ziroeda/wx/controls.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { Gauge } from '@vyzorix/wx/controls.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export interface AuthStage {
   label: string;
@@ -31,17 +31,17 @@ export const AUTH_STAGE = {
   },
   check: {
     label: _HKI('Checking your account'),
-    why: "Confirming it's you with ZiroEDA's server.",
+    why: "Confirming it's you with Vyzorix EDA's server.",
     expectMs: 1500,
   },
   unlock: {
     label: _HKI('Unlocking your encrypted projects'),
-    why: 'Your projects are end-to-end encrypted: only your password opens them, not even ZiroEDA can.',
+    why: 'Your projects are end-to-end encrypted: only your password opens them, not even Vyzorix EDA can.',
     expectMs: 3000,
   },
   create: {
     label: _HKI('Creating your account'),
-    why: 'Registering your email with ZiroEDA.',
+    why: 'Registering your email with Vyzorix EDA.',
     expectMs: 1500,
   },
   confirm: {

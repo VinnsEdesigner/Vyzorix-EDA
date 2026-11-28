@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_BASE_FRAME` (include/pcb_base_frame.h, pcbnew/pcb_base_frame.cpp): the
@@ -9,42 +9,42 @@
  * designer's; the settings objects come through two abstract accessors so
  * the designer's stores supply them.
  */
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import type { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import type { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
 import { LOAD_SELECT_FOOTPRINT_MIXIN } from './load_select_footprint.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { PCB_ACTIONS } from './tools/pcb_actions.js';
-import { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common';
-import { fromPaperToken, pageSizeMM } from '@ziroeda/common/dialogs/dialog_page_settings.js';
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { type ARC_EDIT_MODE, FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { RPT_SEVERITY_ACTION, type Severity } from '@ziroeda/common/reporter.js';
-import type { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common';
+import { fromPaperToken, pageSizeMM } from '@vyzorix/common/dialogs/dialog_page_settings.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { type ARC_EDIT_MODE, FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { RPT_SEVERITY_ACTION, type Severity } from '@vyzorix/common/reporter.js';
+import type { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import { CLEANUP_FIRST } from './cleanup_item.js';
-import type { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import type { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { add, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2D, type BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import type { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import type { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { add, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2D, type BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { FOOTPRINT, FP_SMD } from './footprint.js';
 import { PCB_TEXT } from './pcb_text.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import { ADD_MODE } from './board_item_container.js';
 import type { ZONE } from './zone.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { TOOL_DISPATCHER } from '@ziroeda/common/draw_panel_gal.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { TOOL_DISPATCHER } from '@vyzorix/common/draw_panel_gal.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import type { BOARD } from './board.js';
 import { PCB_DISPLAY_OPTIONS, type PCB_PAINTER } from './pcb_painter.js';
 import type { PCB_DRAW_PANEL_GAL } from './pcb_draw_panel_gal.js';
@@ -60,9 +60,9 @@ import {
   PCBNEW_SETTINGS,
   type PCB_VIEWERS_SETTINGS_BASE,
 } from './pcbnew_settings.js';
-import { GRID } from '@ziroeda/common/settings/grid_settings.js';
+import { GRID } from '@vyzorix/common/settings/grid_settings.js';
 import { fpEditKifaceSettings } from './footprint_editor_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `FOOTPRINT_EDITOR_SETTINGS` as the base frame reads it; the class lands with

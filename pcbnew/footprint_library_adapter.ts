@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `FOOTPRINT_LIBRARY_ADAPTER` (pcbnew/footprint_library_adapter.h), the face
  * of the project's footprint libraries that the board-side code asks: which
@@ -14,13 +14,13 @@ import {
   hostedLibraryTable,
   LIBRARY_MANAGER,
   SetStockLibraryTable,
-} from '@ziroeda/common/libraries/library_manager.js';
+} from '@vyzorix/common/libraries/library_manager.js';
 import {
   type LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import {
   wxDirEnumerate,
   wxDirExists,
@@ -28,9 +28,9 @@ import {
   wxReadFileSync,
   wxRemoveFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { projectFpLibTable, projectLibraryNickname } from '@ziroeda/common/fp_lib_table.js';
+} from '@vyzorix/wx/filefn.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { projectFpLibTable, projectLibraryNickname } from '@vyzorix/common/fp_lib_table.js';
 import { DO_NOT_INCLUDE_NPTH, FOOTPRINT } from './footprint.js';
 import type { FootprintIndexLibrary } from './footprint_info_impl.js';
 import {
@@ -39,7 +39,7 @@ import {
   footprintSaveClone,
   ParseFootprintFile,
 } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The `LIBRARY_TABLE_ROW` fields the callers read. */
 export interface LIBRARY_TABLE_ROW {

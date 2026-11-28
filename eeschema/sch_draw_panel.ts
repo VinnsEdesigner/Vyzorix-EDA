@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DRAW_PANEL (`eeschema/sch_draw_panel.{h,cpp}`): the schematic canvas's
@@ -15,22 +15,22 @@ import {
   GAL_TYPE,
   type DRAW_PANEL_GAL_PARENT,
   type DRAW_PANEL_GAL_WINDOW,
-} from '@ziroeda/common/draw_panel_gal.js';
-import type { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import type { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { WX_VIEW_CONTROLS } from '@ziroeda/common/view/wx_view_controls.js';
-import { ZOOM_MAX_LIMIT_EESCHEMA, ZOOM_MIN_LIMIT_EESCHEMA } from '@ziroeda/common/zoom_defines.js';
+} from '@vyzorix/common/draw_panel_gal.js';
+import type { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import type { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { WX_VIEW_CONTROLS } from '@vyzorix/common/view/wx_view_controls.js';
+import { ZOOM_MAX_LIMIT_EESCHEMA, ZOOM_MIN_LIMIT_EESCHEMA } from '@vyzorix/common/zoom_defines.js';
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import type { SCH_BASE_FRAME } from './sch_base_frame.js';
 import { SCH_PAINTER } from './sch_painter.js';
 import type { SCH_SCREEN } from './sch_screen.js';
 import { SCH_LAYER_ORDER, SCH_VIEW, SCH_WORLD_UNIT } from './sch_view.js';
-import type { Vec2 } from '@ziroeda/kimath';
-import type { InputPrefs } from '@ziroeda/common/view/wx_view_controls.js';
+import type { Vec2 } from '@vyzorix/kimath';
+import type { InputPrefs } from '@vyzorix/common/view/wx_view_controls.js';
 import type {
   ArcEditMode,
   BBox,

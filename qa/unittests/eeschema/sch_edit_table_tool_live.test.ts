@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDIT_TABLE_TOOL (tools/sch_edit_table_tool.cpp) and EDIT_TABLE_TOOL_BASE
  * (include/tool/edit_table_tool_base.h) on the TOOL_MANAGER, against a live SCH_TABLE.
  */
 import { resolve } from 'node:path';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { wxFD_OVERWRITE_PROMPT, wxFD_SAVE, wxICON_ERROR, wxOK } from '@ziroeda/wx/defs.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { wxFD_OVERWRITE_PROMPT, wxFD_SAVE, wxICON_ERROR, wxOK } from '@vyzorix/wx/defs.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

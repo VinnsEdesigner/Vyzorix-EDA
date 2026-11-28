@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/widgets/dcode_selection_box.h` + `.cpp`: `DCODE_SELECTION_BOX`,
@@ -10,7 +10,7 @@
  * draws it through the shared `Combo`.
  */
 
-import { wxChoice } from '@ziroeda/wx/choice.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
 
 /**
  * `wxString::ToLong`: the whole string must be a base-10 integer (`strtol`

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_UPDATE_SYMBOL_FIELDS` (eeschema/dialogs/dialog_update_symbol_fields.{h,cpp}): a derived
@@ -8,21 +8,21 @@
  * `LIB_SYMBOL::SyncFieldsFromParent`.
  */
 import { type JSX, useEffect, useState } from 'react';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
   FIELD_T,
   GetCanonicalFieldName,
   GetDefaultFieldName,
   MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import type { LIB_FIELD_SYNC_OPTIONS, LIB_SYMBOL } from '../lib_symbol.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_FIELD } from '../sch_field.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { DIALOG_UPDATE_SYMBOL_FIELDS_BASE } from './dialog_update_symbol_fields_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DIALOG_UPDATE_SYMBOL_FIELDS {
   private readonly m_editFrame: SYMBOL_EDIT_FRAME;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Inter-sheet reference rendering: the renderer draws the implicit
@@ -9,13 +9,13 @@
  * `<path>` elements).
  */
 
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { sheetToSvg } from '@ziroeda/eeschema/sch_plotter.js';
-import type { PlotOpts } from '@ziroeda/eeschema/sch_plotter.js';
-import { KICAD_CLASSIC } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { sheetToSvg } from '@vyzorix/eeschema/sch_plotter.js';
+import type { PlotOpts } from '@vyzorix/eeschema/sch_plotter.js';
+import { KICAD_CLASSIC } from '@vyzorix/eeschema/sch_render_settings.js';
 
 // SCH_EDIT_FRAME asks Prj() in its constructor, as KiCad's does: KiCad always has a PGM_BASE.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

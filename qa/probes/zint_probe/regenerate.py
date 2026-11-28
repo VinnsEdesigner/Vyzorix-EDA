@@ -14,22 +14,22 @@ PROBE = 'qa/probes/zint_probe/zint_probe'
 ECC_N = {'L': 1, 'M': 2, 'Q': 3, 'H': 4}
 
 LINEAR = [
-    'ZIRO', '0', 'ABC-123', 'A B.C$D/E+F%G', 'abc',
+    'VYZORIX', '0', 'ABC-123', 'A B.C$D/E+F%G', 'abc',
     '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',
 ]
 CODE128_ONLY = [
     '1234567890', 'a', 'Hello, World!', '12345678901234567890', 'AB12CD34',
-    '\x01\x02control', 'MiXeD123case456', 'ZIROé', 'éèê', '99',
+    '\x01\x02control', 'MiXeD123case456', 'VYZORIXé', 'éèê', '99',
     'X999999999999Y',
 ]
 TWO_D = [
-    'ZIRO', '1', '12345', 'HELLO WORLD', 'https://example.com/a/b?c=1',
+    'VYZORIX', '1', '12345', 'HELLO WORLD', 'https://example.com/a/b?c=1',
     'abcdefghijklmnop', '0123456789012345678901234567890123456789',
     'MiXeD 123 TEXT.', 'A' * 100, '9' * 200, 'x' * 300, 'Ω unicode ✓',
     'a', 'AB', '  ', '%$*+-./:',
 ]
 DMATRIX = [
-    'A', '1', '12', '123', '1234', 'ZIRO', 'ABC-123', 'Hello, World!',
+    'A', '1', '12', '123', '1234', 'VYZORIX', 'ABC-123', 'Hello, World!',
     'abcdefghij', 'ABCDEFGHIJKLMNOP', '0123456789012345678901234567890',
     'https://example.com/x?y=1', 'A' * 50, '9' * 100, 'x' * 200, 'a' * 7,
     'A1B2C3', '  ', '>*\r', '@ABC', 'Ω unicode ✓', 'MiXeD 123 TEXT.',

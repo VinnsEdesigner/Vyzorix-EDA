@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A public GitHub repository's KiCad project, opened read-only like a demo
  * (#640): `/gh/<owner>/<repo>`, or `/gh/<owner>/<repo>/tree/<ref>/<path>`.

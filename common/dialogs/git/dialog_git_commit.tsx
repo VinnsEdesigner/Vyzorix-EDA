@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GIT_COMMIT` (common/dialogs/git/dialog_git_commit.cpp), "Commit Changes": the files to
@@ -23,10 +23,10 @@
  *   field shows it and does not take an edit.
  */
 import { useRef, useState, type JSX } from 'react';
-import { ListCtrl, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { wxALL, wxEXPAND, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { ListCtrl, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { wxALL, wxEXPAND, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { _ } from '@vyzorix/wx/translation.js';
 import { DialogShim, StdDialogButtons } from '../../dialog_shim.js';
 
 /** One file: its path, and `New` / `Modified` / `Deleted`. */

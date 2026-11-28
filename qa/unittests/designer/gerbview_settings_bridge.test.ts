@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview.json` both ways: the page's settings slice into the
@@ -12,18 +12,18 @@
  * list, the current row - and write the row back when its selector changes.
  */
 import { describe, expect, it } from 'vitest';
-import { CROSS_HAIR_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
-import { GERBER_DRAW_LAYER, GERBVIEW_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { graphicLayerKey } from '@ziroeda/gerbview/dialogs/panel_gerbview_color_settings.js';
-import type { GERBVIEW_FRAME } from '@ziroeda/gerbview/gerbview_frame.js';
+import { CROSS_HAIR_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
+import { GERBER_DRAW_LAYER, GERBVIEW_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { graphicLayerKey } from '@vyzorix/gerbview/dialogs/panel_gerbview_color_settings.js';
+import type { GERBVIEW_FRAME } from '@vyzorix/gerbview/gerbview_frame.js';
 import {
   loadGerbviewColors,
   loadGerbviewSettings,
   storeGerbviewSettings,
-} from '@ziroeda/gerbview/gerbview_settings_bridge.js';
-import { GERBVIEW_DEFAULTS, type GerbviewSettings } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/gerbview/gerbview_settings_bridge.js';
+import { GERBVIEW_DEFAULTS, type GerbviewSettings } from '@vyzorix/designer/src/prefs/settings.js';
 
 const slice = (): GerbviewSettings => structuredClone(GERBVIEW_DEFAULTS);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What `SETTINGS_MANAGER::GetColorSettingsPath()` holds, as this app holds it.
@@ -16,10 +16,10 @@
  * file (`COLOR_BUILTIN_DEFAULT`, `color_settings.cpp:34-35`).
  */
 import { pcm } from '../pcm/pcmStore.js';
-import { KICAD_DEFAULT, type Theme } from '@ziroeda/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT, type Theme } from '@vyzorix/eeschema/sch_render_settings.js';
 import { themeByLayer } from '../editors/schematic/prefs/schColorLayers.js';
-import type { ThemeFile } from '@ziroeda/common/launch_ext.js';
-import { BOARD_COLOR_KEYS, type ThemeLayerId } from '@ziroeda/common/settings/color_theme_file.js';
+import type { ThemeFile } from '@vyzorix/common/launch_ext.js';
+import { BOARD_COLOR_KEYS, type ThemeLayerId } from '@vyzorix/common/settings/color_theme_file.js';
 
 /**
  * The `board` section of the writable theme.

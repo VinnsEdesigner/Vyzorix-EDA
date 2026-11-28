@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DISPLAY_FOOTPRINTS_TOOLBAR_SETTINGS::DefaultToolbarConfig`
@@ -21,8 +21,8 @@
  * one. Hotkeys are left off, as they are everywhere else in this port.
  */
 
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const sep: ToolEntry = 'sep';
 

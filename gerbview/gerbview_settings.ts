@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerbview_settings.h` + `.cpp`: `GERBVIEW_SETTINGS`, the Gerber
@@ -12,16 +12,16 @@
  * the PARAMs would load it. `MigrateFromLegacy` (wxConfig) is n/a;
  * `GetFileHistories` waits on the file histories.
  */
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { defaultUnits } from '@ziroeda/common/settings/app_settings_units.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { defaultUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   DEFAULT_GRID_INDEX,
   GRID_SIZE_LIST,
   type GridEntry,
   type GridOverride,
   gridEntryOf,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
 import { EXCELLON_DEFAULTS } from './excellon_defaults.js';
 import { GBR_DISPLAY_OPTIONS } from './gbr_display_options.js';
 

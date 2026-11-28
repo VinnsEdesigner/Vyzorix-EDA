@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::LINE_PLACER` — interactive single-track placement.
  *
  * Counterpart: `pcbnew/router/pns_line_placer.{h,cpp}` (421 + 2209 lines).
  * A full porting spec, with every upstream oddity cited by line, lives at
- * `/var/tmp/ziro-router-specs/pns_line_placer_impl.md`.
+ * `/var/tmp/vyzorix-router-specs/pns_line_placer_impl.md`.
  *
  * `NODE` is the world, `WALKAROUND` and `SHOVE` are the two ways past something
  * in it. This is the piece a *person* drives: it holds the half-finished track,
@@ -38,11 +38,11 @@
  * ## What is not ported, and why
  *
  * - `PNS_DBG` / `DEBUG_DECORATOR` / `LOGGER`: no-ops in a release build.
- * - `OPTIMIZER::SMART_PADS` and `FANOUT_CLEANUP` passes: absent from Ziro's
+ * - `OPTIMIZER::SMART_PADS` and `FANOUT_CLEANUP` passes: absent from Vyzorix's
  *   optimizer (see its docblock — both need the joint model). The *effort
  *   flags* are computed exactly and threaded through, so the decision logic is
  *   here even though those two passes do nothing.
- * - `TOPOLOGY::LeadingRatLine`: not on Ziro's `PnsTopology`.
+ * - `TOPOLOGY::LeadingRatLine`: not on Vyzorix's `PnsTopology`.
  *   `updateLeadingRatLine` is ported and calls an optional hook on the router
  *   interface, so the call site and its timing are real.
  */
@@ -52,7 +52,7 @@ import {
   CornerMode,
   Direction45,
   isCornerMode90,
-} from '@ziroeda/kimath/src/geometry/direction45.js';
+} from '@vyzorix/kimath/src/geometry/direction45.js';
 import { PnsArc } from './pns_arc.js';
 import { PnsKind, type PnsItem, type PnsLinkedItem } from './pns_item.js';
 import { PnsLayerRange } from './pns_layerset.js';
@@ -70,18 +70,18 @@ import { PnsSizesSettings, type PnsPlainSizes } from './pns_sizes_settings.js';
 import { PnsItemSet } from './pns_itemset.js';
 import { PnsMouseTrailTracer } from './pns_mouse_trail_tracer.js';
 import { PnsVia, viaPushoutForce } from './pns_via.js';
-import { segNearestPoint } from '@ziroeda/kimath/src/geometry/seg.js';
-import { arcCenterI, arcIsCCW } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+import { segNearestPoint } from '@vyzorix/kimath/src/geometry/seg.js';
+import { arcCenterI, arcIsCCW } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import { itemHull } from './pns_utils.js';
 import { mergeColinear, mergeFull, mergeObtuse } from './pns_optimizer.js';
 import { walkaround } from './pns_walkaround.js';
 import { PnsShovePolicy, PnsShoveStatus } from './pns_shove.js';
-import { segContains, segLength, segLineProject } from '@ziroeda/kimath/src/geometry/seg.js';
+import { segContains, segLength, segLineProject } from '@vyzorix/kimath/src/geometry/seg.js';
 import { lineDistance } from './pns_line.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsNode } from './pns_node.js';
 import type { Seg } from './pns_line.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // =============================================================================
 // The SHOVE boundary
@@ -179,7 +179,7 @@ export interface PnsPlacerIface {
 
   /**
    * `DisplayRatline( aLine, aNet )`. Optional: `updateLeadingRatLine` needs
-   * `TOPOLOGY::LeadingRatLine`, which Ziro's `PnsTopology` does not have, so the
+   * `TOPOLOGY::LeadingRatLine`, which Vyzorix's `PnsTopology` does not have, so the
    * call site is ported and the hook is left for the router PR to fill.
    */
   displayRatline?(aLine: PnsLineChain, aNet: NetHandle): void;
@@ -294,7 +294,7 @@ export enum PnsOptimizerEffort {
 
 /**
  * `OPTIMIZER::Optimize( LINE*, int aEffortLevel, NODE* )`
- * (`pns_optimizer.h:116-117`), adapted onto Ziro's function-shaped optimizer.
+ * (`pns_optimizer.h:116-117`), adapted onto Vyzorix's function-shaped optimizer.
  *
  * Returns whether the line changed, which is the boolean upstream's callers
  * branch on — `optimizeTailHeadTransition` treats "the optimizer found
@@ -978,7 +978,7 @@ export class PnsLinePlacer {
    * notes at `:1055` that this can override the posture setting, which is why it
    * is skipped when the user has forced a posture by hand.
    *
-   * Ziro's optimizer has no `FANOUT_CLEANUP` pass, so this arm never fires here.
+   * Vyzorix's optimizer has no `FANOUT_CLEANUP` pass, so this arm never fires here.
    * It is written out anyway: the arm's *effect on state* is the part a reader
    * needs, and when the pass lands it must be wired to exactly this.
    *
@@ -2773,7 +2773,7 @@ export class PnsLinePlacer {
    * `updateLeadingRatLine()` (`:2032-2040`): draw the rats-nest line from the
    * end of the track to the nearest thing still unrouted on this net.
    *
-   * `TOPOLOGY::LeadingRatLine` is not on Ziro's `PnsTopology`, so the geometry
+   * `TOPOLOGY::LeadingRatLine` is not on Vyzorix's `PnsTopology`, so the geometry
    * cannot be computed here; the call site and its position in `Move` are
    * ported, and the display hook is optional on the router interface.
    */
@@ -2858,7 +2858,7 @@ function arcMidFromStartEndCentre(
 
 /**
  * `static_cast<SOLID*>( aStartItem )->GetOrientation().AsDegrees()`
- * (`:1426`). Optional on Ziro's `PnsSolid`; null when it has no orientation.
+ * (`:1426`). Optional on Vyzorix's `PnsSolid`; null when it has no orientation.
  */
 function solidOrientationDegrees(aItem: PnsItem): number | null {
   const withOrientation = aItem as PnsItem & { orientationDegrees?: () => number };

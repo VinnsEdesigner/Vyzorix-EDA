@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets (wxWindows Library Licence).
 /**
  * `wxDirDialog` (wx/dirdlg.h), as the browser has it: where KiCad asks GTK for a folder on the

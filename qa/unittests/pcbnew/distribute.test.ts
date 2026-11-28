@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Distributing items evenly.
@@ -18,7 +18,7 @@ import { describe, expect, it } from 'vitest';
 import {
   deltasForDistributeByGaps,
   deltasForDistributeByPoints,
-} from '@ziroeda/kimath/src/geometry/distribute.js';
+} from '@vyzorix/kimath/src/geometry/distribute.js';
 
 describe('the maths', () => {
   it('leaves fewer than three items alone', () => {

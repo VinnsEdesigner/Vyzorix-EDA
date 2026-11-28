@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The units under `readgerb`: `Evaluate` and `AM_PARAM`, `D_CODE`'s shape
@@ -11,8 +11,8 @@
  * read back out of the module.
  */
 import { describe, expect, it } from 'vitest';
-import { AM_PARAM, APERTURE_T } from '@ziroeda/gerbview';
-import { CHAR_PTR, LINE_BUFFER } from '@ziroeda/gerbview/libc.js';
+import { AM_PARAM, APERTURE_T } from '@vyzorix/gerbview';
+import { CHAR_PTR, LINE_BUFFER } from '@vyzorix/gerbview/libc.js';
 import { parseGerber } from './load_image.js';
 
 /** `AM_PARAM::ReadParamFromAmDef` over `text`, then its value with no macro. */

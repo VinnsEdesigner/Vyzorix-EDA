@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The jobs a `thread_pool` thread can run.
@@ -14,7 +14,7 @@ import {
   SHAPE_POLY_SET,
   type TRIANGULATION_JOB,
   type TRIANGULATION_RESULT,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 
 export interface POOL_JOBS {
   /** `SHAPE_POLY_SET::CacheTriangulation` on another thread. */

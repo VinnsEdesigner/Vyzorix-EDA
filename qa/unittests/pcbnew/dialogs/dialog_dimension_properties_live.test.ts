@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_DIMENSION_PROPERTIES on a live dimension (dialog_dimension_properties.cpp).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DIALOG_DIMENSION_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_dimension_properties.js';
-import type { PCB_DIM_ALIGNED, PCB_DIM_LEADER } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { DIM_ARROW_DIRECTION, DIM_UNITS_MODE } from '@ziroeda/pcbnew/pcb_dimension.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DIALOG_DIMENSION_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_dimension_properties.js';
+import type { PCB_DIM_ALIGNED, PCB_DIM_LEADER } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { DIM_ARROW_DIRECTION, DIM_UNITS_MODE } from '@vyzorix/pcbnew/pcb_dimension.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `UNDO_REDO`, `ITEM_PICKER`, `PICKED_ITEMS_LIST` and `UNDO_REDO_CONTAINER`
@@ -13,7 +13,7 @@ import { asEdaGroup } from './eda_group.js';
 import type { EDA_ITEM } from './eda_item.js';
 import { UR_TRANSIENT, type EDA_ITEM_FLAGS } from './eda_item_flags.js';
 import { type KIID, niluuid } from './kiid.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 
 /** The screen an item belongs to: eeschema's BASE_SCREEN; a board passes null. */
 export type BASE_SCREEN_LIKE = object;

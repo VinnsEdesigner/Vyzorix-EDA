@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHAPE_PROPERTIES` (eeschema/dialogs/dialog_shape_properties.cpp) over
@@ -11,19 +11,19 @@
  * exclude/DNP flags.
  */
 import { type JSX, useRef, useState } from 'react';
-import { FILL_MODE_NAMES } from '@ziroeda/common';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { LINE_STYLE, LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+import { FILL_MODE_NAMES } from '@vyzorix/common';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import { SCH_COMMIT } from '../sch_commit.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { COLOR4D_UNSPECIFIED, color4dEquals } from '@ziroeda/common/gal/color4d.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { COLOR4D_UNSPECIFIED, color4dEquals } from '@vyzorix/common/gal/color4d.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { currentSymbolEditorSettings } from '../symbol_editor/symbol_editor_settings.js';
@@ -34,8 +34,8 @@ import {
   DIALOG_SHAPE_PROPERTIES_BASE,
   type FILL_RADIO,
 } from './dialog_shape_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `lineTypeNames`, as the constructor fills `m_borderStyleCombo`. */
 const BORDER_STYLES: BITMAP_COMBO_ITEM[] = LINE_STYLE_NAMES.map((d) => ({

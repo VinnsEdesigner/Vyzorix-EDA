@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Automatic footprint association from `.equ` files. Counterpart:
@@ -80,16 +80,16 @@
  * footprint filters to the symbol, not to reorder the files.
  */
 
-import type { FOOTPRINT_LIST } from '@ziroeda/common/footprint_info.js';
+import type { FOOTPRINT_LIST } from '@vyzorix/common/footprint_info.js';
 import {
   associateFootprint,
   footprintOf,
   type CvpcbAssociations,
   type CvpcbComponent,
 } from './cvpcb_mainframe.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** One line of a `.equ` file (`FOOTPRINT_EQUIVALENCE`, auto_associate.h:35-42). */
 export interface FootprintEquivalence {

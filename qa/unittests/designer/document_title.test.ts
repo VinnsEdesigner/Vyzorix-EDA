@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The browser tab title (the frames' `UpdateTitle()`): the open document first,
@@ -8,7 +8,7 @@
  * hidden editor's placeholder can no longer own the tab.
  */
 import { describe, it, expect } from 'vitest';
-import { APP_NAME, formatTitle } from '@ziroeda/common/use_document_title.js';
+import { APP_NAME, formatTitle } from '@vyzorix/common/use_document_title.js';
 
 describe('formatTitle', () => {
   it('names the document, then the editor', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_LAYERS_BASE` (pcbnew/dialogs/panel_setup_layers_base.cpp): the Add User Defined
@@ -8,7 +8,7 @@
  * sizer empty; PANEL_SETUP_LAYERS Add()s a checkbox / name / type row per layer.
  */
 import type { JSX, ReactNode } from 'react';
-import { Button, StaticLine } from '@ziroeda/wx/controls.js';
+import { Button, StaticLine } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxEXPAND,
@@ -17,10 +17,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { ScrolledWindow } from '@ziroeda/wx/scrolwin.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { ScrolledWindow } from '@vyzorix/wx/scrolwin.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_SETUP_LAYERS_BASE_PROPS {
   onAddUserDefinedLayer: () => void;

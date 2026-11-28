@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_tables/board_stackup_table.cpp`: the `PCB_TABLE` that
@@ -10,11 +10,11 @@ import {
   pcbIUScale,
   stringFromValue,
   unityScale,
-} from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { IsValidLayer } from '@ziroeda/common/layer_id.js';
-import { InitialCaps } from '@ziroeda/common/string_utils.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
+} from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { IsValidLayer } from '@vyzorix/common/layer_id.js';
+import { InitialCaps } from '@vyzorix/common/string_utils.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 import type { BOARD } from '../board.js';
 import { DEFAULT_LINE_WIDTH } from '../board_design_settings_defaults.js';
 import {
@@ -24,7 +24,7 @@ import {
 } from '../board_stackup_manager/board_stackup.js';
 import { PCB_TABLE } from '../pcb_table.js';
 import { PCB_TABLECELL } from '../pcb_tablecell.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function Build_Board_Stackup_Table(aBoard: BOARD, aDisplayUnits: EdaUnits): PCB_TABLE {
   const settings = aBoard.GetDesignSettings();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/footprint_import_reconciler.h` / `.cpp` (new in 10.0.6):
@@ -27,21 +27,21 @@
  * - `wxDir::Exists` / `wxRenameFile` are `wxDirExists` / `wxRenameFile` of the
  *   same layer.
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { LIBRARY_TABLE_SCOPE } from '@ziroeda/common/libraries/library_table.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { LIBRARY_TABLE_SCOPE } from '@vyzorix/common/libraries/library_table.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
   type Reporter,
   type Severity,
-} from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/reporter.js';
 import {
   wxDirExists,
   wxNormalizePath,
   wxRemoveDirTree,
   wxRenameFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import type { BOARD } from './board.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { FOOTPRINT_LIBRARY_ADAPTER } from './footprint_library_adapter.js';
@@ -49,8 +49,8 @@ import {
   FormatFootprintForLibrary,
   footprintSaveClone,
 } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FILEEXT::KiCadFootprintLibPathExtension` and `KiCadFootprintFileExtension`. */
 const KICAD_FOOTPRINT_LIB_PATH_EXTENSION = 'pretty';

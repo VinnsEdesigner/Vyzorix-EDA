@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GRAPHICS_IMPORTER_LIB_SYMBOL` (graphics_importer_lib_symbol.cpp): imported graphics as
@@ -7,18 +7,18 @@
  * coordinates scaled, offset and taken to IU with no flip; zero-length lines skipped; a polygon
  * closed and checked; a flat spline demoted to a line; ellipses (not in 10.0.6) reported.
  */
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { COLOR4D_BLACK } from '@ziroeda/common/gal/color4d.js';
-import { IMPORTED_STROKE } from '@ziroeda/common/import_gfx/graphics_importer.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { GRAPHICS_IMPORTER_LIB_SYMBOL } from '@ziroeda/eeschema/import_gfx/graphics_importer_lib_symbol.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import type { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { COLOR4D_BLACK } from '@vyzorix/common/gal/color4d.js';
+import { IMPORTED_STROKE } from '@vyzorix/common/import_gfx/graphics_importer.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { GRAPHICS_IMPORTER_LIB_SYMBOL } from '@vyzorix/eeschema/import_gfx/graphics_importer_lib_symbol.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import type { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { describe, expect, it } from 'vitest';
 
 const plain = () => new IMPORTED_STROKE(0.2, LINE_STYLE.SOLID);

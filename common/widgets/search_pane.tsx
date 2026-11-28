@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SEARCH_PANE` (`include/widgets/search_pane.h`, `common/widgets/
@@ -43,13 +43,13 @@
  */
 import { useMemo, useRef, useState, type JSX } from 'react';
 import { bitmapUrl } from '../bitmap_store.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import { SearchPaneTab } from './search_pane_tab.js';
 import type { SearchHandler, SearchPaneMenuState } from './search_pane_types.js';
 import type { APP_SETTINGS_BASE } from '../settings/app_settings.js';
 import { SEARCH_PANE, SEARCH_PANE_SELECTION_ZOOM } from '../settings/app_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The data types (`SearchColumnAlign`, `SearchColumn`, `SearchHandler`,

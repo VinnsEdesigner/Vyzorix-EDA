@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDIT_TOOL` (pcbnew/tools/edit_tool.h, edit_tool.cpp): the interactive edit
@@ -22,45 +22,45 @@ import {
   type MOVE_EXACT_VALUES,
   ROTATION_ANCHOR,
 } from '../dialogs/dialog_move_exact.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IS_NEW, STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T as GR_TEXT_H_ALIGN } from '@ziroeda/common/font/text_attributes.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { STRING_INCREMENTER } from '@ziroeda/common/increment.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { LAYER_DRAWINGSHEET, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS, EVENTS, type INCREMENT, REMOVE_FLAGS } from '@ziroeda/common/tool/actions.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import { SELECTION as SELECTION_CLASS } from '@ziroeda/common/tool/selection.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IS_NEW, STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T as GR_TEXT_H_ALIGN } from '@vyzorix/common/font/text_attributes.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { STRING_INCREMENTER } from '@vyzorix/common/increment.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { LAYER_DRAWINGSHEET, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS, EVENTS, type INCREMENT, REMOVE_FLAGS } from '@vyzorix/common/tool/actions.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import { SELECTION as SELECTION_CLASS } from '@vyzorix/common/tool/selection.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_ACTION_SCOPE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import type { wxMenuEvent } from '@ziroeda/wx/menu.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION, MIRROR } from '@ziroeda/kimath/src/core/mirror.js';
-import { ANGLE_0, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 as VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_ACTION_SCOPE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import type { wxMenuEvent } from '@vyzorix/wx/menu.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION, MIRROR } from '@vyzorix/kimath/src/core/mirror.js';
+import { ANGLE_0, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 as VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../board.js';
 import { APPEND_UNDO, BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
@@ -106,11 +106,11 @@ import type { PCB_SELECTION } from './pcb_selection.js';
 import type { CLIENT_SELECTION_FILTER, PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
 import { EDIT_TOOL_MOVE_FCT } from './edit_tool_move_fct.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
 import { DIALOG_GET_FOOTPRINT_BY_NAME } from '../dialogs/dialog_get_footprint_by_name.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `ID_END_LIST` (common/id.h), where `pcbnew_ids` starts. */
 const ID_END_LIST = 10557;

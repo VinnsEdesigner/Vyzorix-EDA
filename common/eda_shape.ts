@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eda_shape.h` / `common/eda_shape.cpp`: `EDA_SHAPE`, the graphic-shape
@@ -15,11 +15,11 @@
  * …>`), and a mapped type carries only public members.
  */
 
-import { longest_common_subset } from '@ziroeda/core/kicad_algo.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { type FLIP_DIRECTION, MIRROR } from '@ziroeda/core/mirror.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
+import { longest_common_subset } from '@vyzorix/core/kicad_algo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { type FLIP_DIRECTION, MIRROR } from '@vyzorix/core/mirror.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
 import {
   ANGLE_0,
   ANGLE_180,
@@ -29,15 +29,15 @@ import {
   ANGLE_90,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_ShapeHitTest } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { ROUNDRECT } from '@ziroeda/kimath/src/geometry/roundrect.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { type SHAPE, SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_ShapeHitTest } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { ROUNDRECT } from '@vyzorix/kimath/src/geometry/roundrect.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { type SHAPE, SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   SHAPE_POLY_SET,
@@ -46,20 +46,20 @@ import {
   TransformOvalToPolygon,
   TransformRingToPolygon,
   TransformRoundChamferedRectToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { INT_MAX, KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { INT_MAX, KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   Distance,
   EuclideanNormI,
   type Vec2,
   type VECTOR2I,
   divideI,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcCenterI, RotatePoint, TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcCenterI, RotatePoint, TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
 import { type Color4d, COLOR4D_UNSPECIFIED } from './gal/color4d.js';
 import { messageTextFromAngle } from './eda_units.js';
 import { LINE_STYLE, STROKE_PARAMS } from './stroke_params.js';
@@ -83,8 +83,8 @@ import {
   VALIDATION_ERROR_TOO_LARGE,
   VALIDATION_ERROR_TOO_SMALL,
 } from './properties/property_validators.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export enum SHAPE_T {
   UNDEFINED = -1,

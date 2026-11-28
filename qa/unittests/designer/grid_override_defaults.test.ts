@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Whether the per-item grid overrides are ON when a frame first opens.
@@ -30,7 +30,7 @@
  * here calls the module to work out what it should have said.
  */
 import { describe, expect, it } from 'vitest';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 describe('grid overrides are enabled by default', () => {
   it('eeschema opens with the overrides on', () => {

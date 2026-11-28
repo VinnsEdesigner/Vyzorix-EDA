@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `GetAppSettings<EESCHEMA_SETTINGS>( "eeschema" )` (eeschema_settings.ts): one object, reloaded
  * from eeschema.json only when the file changed, and stored back on the frame's idle pass - so
@@ -15,7 +15,7 @@ import {
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
   storeEeschemaKifaceSettings,
-} from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
 
 let file: EeschemaSettings;
 

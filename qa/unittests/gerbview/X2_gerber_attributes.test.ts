@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `X2_ATTRIBUTE::ParseAttribCmd` and `X2_ATTRIBUTE_FILEFUNCTION`
@@ -7,8 +7,8 @@
  * C++, not off our output.
  */
 import { describe, expect, it } from 'vitest';
-import { CHAR_PTR, FILE, LINE_BUFFER } from '@ziroeda/gerbview/libc.js';
-import { X2_ATTRIBUTE, X2_ATTRIBUTE_FILEFUNCTION } from '@ziroeda/gerbview/X2_gerber_attributes.js';
+import { CHAR_PTR, FILE, LINE_BUFFER } from '@vyzorix/gerbview/libc.js';
+import { X2_ATTRIBUTE, X2_ATTRIBUTE_FILEFUNCTION } from '@vyzorix/gerbview/X2_gerber_attributes.js';
 
 /** Parse the text after `%TF` with no file behind it, as a `G04 #@!` comment does. */
 function parse(text: string): { attr: X2_ATTRIBUTE; ok: boolean; rest: string } {

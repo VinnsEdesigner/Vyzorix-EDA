@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_connectivity.cpp`.
@@ -10,17 +10,17 @@
  * - DRCE_DANGLING_VIA
  * - DRCE_ISOLATED_COPPER
  */
-import { IS_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { IsCopperLayer, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { add, divideI, equal, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IS_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { IsCopperLayer, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { add, divideI, equal, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PAD } from '../pad.js';
 import type { PCB_TRACK, PCB_VIA } from '../pcb_track.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_CONNECTIVITY extends DRC_TEST_PROVIDER {
   override GetName(): string {

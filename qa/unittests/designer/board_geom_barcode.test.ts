@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A barcode in the 3D view and in the STEP export.
@@ -18,10 +18,10 @@
  * plotter, DRC and convert are covered elsewhere.
  */
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { buildBoard3dLayers } from '@ziroeda/3d-viewer/board_3d_layers.js';
-import type { Polygon } from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { buildBoard3dLayers } from '@vyzorix/3d-viewer/board_3d_layers.js';
+import type { Polygon } from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 
 const MM = 1e6;
 const BOX = { minX: 0, minY: 0, maxX: 40 * MM, maxY: 40 * MM };
@@ -38,7 +38,7 @@ const boardWith = (items: string): BOARD =>
   );
 
 const barcodeOn = (layer: string): string =>
-  `(barcode (at 10 20 0) (layer "${layer}") (size 8 8) (text "ZIRO") (text_height 1.27)
+  `(barcode (at 10 20 0) (layer "${layer}") (size 8 8) (text "VYZORIX") (text_height 1.27)
      (type qr) (ecc_level L) (hide yes) (knockout no))`;
 
 /** Area of a polygon set's outlines less its holes, IU². */

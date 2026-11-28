@@ -13,7 +13,7 @@
  * `startNew`, which is the method that tags the owner.
  */
 import { describe, expect, it } from 'vitest';
-import { GlPath, setPathOwner } from '@ziroeda/designer/src/render/gl/gl_path.js';
+import { GlPath, setPathOwner } from '@vyzorix/designer/src/render/gl/gl_path.js';
 
 const _MM = 1e6;
 

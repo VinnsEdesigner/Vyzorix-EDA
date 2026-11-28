@@ -1,31 +1,31 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/erc/erc_report.cpp` / `.h`: `ERC_REPORT`, the text and JSON ERC reports. The
  * `Write*Report` calls return the file's text; the caller writes it where it goes.
  */
-import { GetMajorMinorPatchVersion } from '@ziroeda/common/build_version.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { type EdaUnits, pcbIUScale, schIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import type { RC_ITEMS_PROVIDER } from '@ziroeda/common/rc_item.js';
+import { GetMajorMinorPatchVersion } from '@vyzorix/common/build_version.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { type EdaUnits, pcbIUScale, schIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import type { RC_ITEMS_PROVIDER } from '@vyzorix/common/rc_item.js';
 import {
   type ERC_REPORT as RC_JSON_ERC_REPORT,
   type ERC_SHEET,
   type IGNORED_CHECK,
   type VIOLATION,
   violationToJson,
-} from '@ziroeda/common/rc_json_schema.js';
+} from '@vyzorix/common/rc_json_schema.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { GetISO8601CurrentDateTime } from '@ziroeda/common/string_utils.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { formatSeverities } from '@ziroeda/common/widgets/report_severity.js';
+} from '@vyzorix/common/reporter.js';
+import { GetISO8601CurrentDateTime } from '@vyzorix/common/string_utils.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { formatSeverities } from '@vyzorix/common/widgets/report_severity.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import type { SCHEMATIC } from '../schematic.js';

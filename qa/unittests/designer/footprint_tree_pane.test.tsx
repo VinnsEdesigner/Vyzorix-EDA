@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Footprint Editor's Libraries pane is the SHARED tree widget, and behaves
@@ -30,10 +30,10 @@
  * menu, and the empty state.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { FootprintEditor } from '@ziroeda/designer/src/editors/footprint/footprint_edit_frame_app.js';
-import { mergeFpEdit, settings, SETTINGS_SLICES } from '@ziroeda/designer/src/prefs/settings.js';
+import { FootprintEditor } from '@vyzorix/designer/src/editors/footprint/footprint_edit_frame_app.js';
+import { mergeFpEdit, settings, SETTINGS_SLICES } from '@vyzorix/designer/src/prefs/settings.js';
 
 afterEach(cleanup);
 

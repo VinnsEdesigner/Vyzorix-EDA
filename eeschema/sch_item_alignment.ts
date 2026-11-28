@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The grid-snap geometry of `AlignSchematicItemsToGrid` —
@@ -17,11 +17,11 @@
  * alignment.
  */
 
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ENDPOINT, SELECTED, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import type { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ENDPOINT, SELECTED, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import type { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_ITEM } from './sch_item.js';
 import type { SCH_LINE } from './sch_line.js';
 import type { SCH_SCREEN } from './sch_screen.js';

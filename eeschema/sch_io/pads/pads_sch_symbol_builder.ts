@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/pads/pads_sch_symbol_builder.cpp` / `.h`: LIB_SYMBOLs from PADS Logic
  * CAEDECALs and PARTTYPEs, and the KiCad-style power symbols the importer substitutes.
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FromUTF8, PadsLineStyleToKiCad } from '@ziroeda/common/io/pads/pads_common.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FromUTF8, PadsLineStyleToKiCad } from '@vyzorix/common/io/pads/pads_common.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_PIN } from '../../sch_pin.js';
 import { SCH_SHAPE } from '../../sch_shape.js';

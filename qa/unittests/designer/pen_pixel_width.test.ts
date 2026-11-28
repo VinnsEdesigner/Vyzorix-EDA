@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Why KiCad looks sharp and a Canvas2D transcription of the same geometry does
@@ -34,13 +34,13 @@
  * draws the Colors preview, the items under a drag, and the halo pass.
  */
 import { describe, expect, it } from 'vitest';
-import { paperSizeIU, renderSchematic, setVectorText } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { paperSizeIU, renderSchematic, setVectorText } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 import {
   COLOR_PREVIEW_SCHEMATIC,
   COLOR_PREVIEW_SELECTION,
-} from '@ziroeda/designer/src/editors/schematic/prefs/color_preview_schematic.js';
+} from '@vyzorix/designer/src/editors/schematic/prefs/color_preview_schematic.js';
 
 class Path2DStub {
   moveTo(): void {}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pl_editor.json` — the Drawing Sheet Editor's own settings file.
@@ -28,21 +28,21 @@ import {
   PL_EDITOR_DEFAULTS,
   SettingsManager,
   type PlEditorSettings,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 import {
   ACTION_FOR_ID,
   loadPlEditorSettings,
   storePlEditorSettings,
   uiState,
-} from '@ziroeda/pagelayout_editor/pl_editor_settings_bridge.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { CROSS_HAIR_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { toggleIdUnits, unitsToggleId } from '@ziroeda/common/settings/app_settings_units.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { PL_ACTIONS } from '@ziroeda/pagelayout_editor/tools/pl_actions.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_settings_bridge.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { CROSS_HAIR_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { toggleIdUnits, unitsToggleId } from '@vyzorix/common/settings/app_settings_units.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { PL_ACTIONS } from '@vyzorix/pagelayout_editor/tools/pl_actions.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { type Harness, makeHarness } from '../pagelayout_editor/pl_editor_fixture.js';

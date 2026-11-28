@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * File > Import Non-KiCad Project: what is imported from the files chosen
  * (designer/src/home/import_project.ts). The flow end to end - menu, chooser,
@@ -17,7 +17,7 @@ import {
   planImport,
   targetProjectName,
   type PickedImportFile,
-} from '@ziroeda/designer/src/home/import_project.js';
+} from '@vyzorix/designer/src/home/import_project.js';
 
 const f = (name: string, text = ''): PickedImportFile => ({
   name,

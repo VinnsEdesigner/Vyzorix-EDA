@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME::SVGPlotSymbol` (eeschema/symbol_editor/symbol_editor_plotter.cpp): the
@@ -10,9 +10,9 @@
  * frame hands it to WriteOutputFile, which downloads it like every generated output.
  */
 
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { SCH_PLOT_OPTS } from '../sch_plotter.js';
 import { SCH_RENDER_SETTINGS } from '../sch_render_settings.js';
 import type { SYMBOL_EDIT_FRAME } from './symbol_edit_frame.js';

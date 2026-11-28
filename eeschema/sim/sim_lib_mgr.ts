@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sim/sim_lib_mgr.cpp`: SIM_LIB_MGR, the project's simulation-model libraries.
@@ -10,17 +10,17 @@
  * walks upstream's library branch, and `sim_model.ts` answers what building the model would
  * report (SPICE_LIBRARY_PARSER's model names, ReadTypeFromFields' failure).
  */
-import { ExpandEnvVarSubstitutions } from '@ziroeda/common/common.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
-import { wxFileExists, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+import { ExpandEnvVarSubstitutions } from '@vyzorix/common/common.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
+import { wxFileExists, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { findSpiceModel, simModelTypeIssue } from './sim_model.js';
 import { SIM_LIBRARY_FIELD, SIM_NAME_FIELD } from './sim_model_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class SIM_LIB_MGR {
   private readonly m_project: PROJECT | null;

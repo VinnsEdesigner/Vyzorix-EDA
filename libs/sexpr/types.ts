@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * S-expression AST for KiCad-format files.
  *
  * KiCad stores schematics, symbols, boards, etc. as S-expressions. To guarantee
- * lossless round-tripping (so saving never silently drops fields ZiroEDA doesn't
+ * lossless round-tripping (so saving never silently drops fields Vyzorix EDA doesn't
  * yet model), this AST preserves *everything*:
  *
  *   - The distinction between a bare token (`yes`, `161.29`) and a quoted string

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Filled areas with holes in them, for the board's WebGL renderer.
@@ -17,8 +17,8 @@
  * every incorrect one.
  */
 import { describe, expect, it } from 'vitest';
-import { triangulateRings } from '@ziroeda/designer/src/render/gl/holes.js';
-import type { Pt } from '@ziroeda/designer/src/render/gl/tessellate.js';
+import { triangulateRings } from '@vyzorix/designer/src/render/gl/holes.js';
+import type { Pt } from '@vyzorix/designer/src/render/gl/tessellate.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

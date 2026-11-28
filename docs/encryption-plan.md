@@ -26,7 +26,7 @@ boards.
 | `project_blobs` | the index the RLS uses to grant a member a blob | hashes |
 | `user_settings` | preferences | preferences (not design data) |
 | `account_keys` | the wrapped account keys | nothing usable (done) |
-| IndexedDB `ziroeda` (local) | every project, compressed, with names | everything |
+| IndexedDB `vyzorix` (local) | every project, compressed, with names | everything |
 | IndexedDB local history | snapshots of every edit | everything |
 | IndexedDB user templates, library bundles, 3D model cache | the user's own templates; the public library bundle; tessellated models | user templates and user models |
 | The four user-data folders `/Symbols`, `/Footprints`, `/3D Models`, `/Templates` | custom libraries, uploaded models, templates. They are records of the same store as projects and sync the same way. | everything |
@@ -38,7 +38,7 @@ in the clear.
 
 ## The mapping
 
-| Reference design | ZiroEDA |
+| Reference design | Vyzorix EDA |
 |---|---|
 | master key, KEK, recovery key, key pair | done: `account_keys`, Argon2id, 24-word recovery key |
 | collection | a **project**; and each of the four user-data folders is a collection of its own |

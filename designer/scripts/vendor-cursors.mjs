@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Vendor KiCad's cursor art, verbatim, as PNGs.
@@ -28,7 +28,7 @@ const SRC = join(KICAD, 'resources/bitmaps_png/cursors');
 const OUT = join(HERE, '../../bitmaps_png/sources/cursors');
 
 /**
- * The cursors ZiroEDA uses, by their `common/gal/cursors.cpp` file name.
+ * The cursors Vyzorix EDA uses, by their `common/gal/cursors.cpp` file name.
  *
  * This is `cursors_defs` (`common/gal/cursors.cpp:114-322`), every entry. Upstream has ONE table and one
  * `CURSOR_STORE` in front of every canvas, which is why a pencil in

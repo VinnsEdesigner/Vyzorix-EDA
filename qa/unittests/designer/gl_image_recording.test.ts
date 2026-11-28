@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Bitmaps reach the GL scene.
  *
@@ -16,13 +16,13 @@
  * silently went missing.
  */
 import { describe, expect, it } from 'vitest';
-import { GlRecorder } from '@ziroeda/designer/src/render/gl/recorder.js';
+import { GlRecorder } from '@vyzorix/designer/src/render/gl/recorder.js';
 import {
   IMAGE_VERTEX_STRIDE,
   IMAGE_VERTICES,
   type ImageSource,
   Scene,
-} from '@ziroeda/designer/src/render/gl/scene.js';
+} from '@vyzorix/designer/src/render/gl/scene.js';
 
 /** Stands in for a decoded bitmap; only its identity is used before upload. */
 const bitmap = (tag: string): ImageSource => ({ tag }) as unknown as ImageSource;

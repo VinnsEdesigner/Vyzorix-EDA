@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/edit_track_width.cpp`: `PCB_EDIT_FRAME::SetTrackSegmentWidth`, the
@@ -24,12 +24,12 @@
  * being retired separately (see `pcbnew-live-board-architecture` / #636) —
  * left untouched to avoid fighting that migration.
  */
-import type { MINOPTMAX } from '@ziroeda/core/minoptmax.js';
+import type { MINOPTMAX } from '@vyzorix/core/minoptmax.js';
 import {
   ITEM_PICKER,
   type PICKED_ITEMS_LIST,
   UNDO_REDO,
-} from '@ziroeda/common/undo_redo_container.js';
+} from '@vyzorix/common/undo_redo_container.js';
 import { VIATYPE } from './pcb_track_types.js';
 import { PCB_VIA, type PCB_TRACK } from './pcb_track.js';
 

@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_BARCODE_PROPERTIES on a live PCB_BARCODE (dialog_barcode_properties.cpp).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_BARCODE_PROPERTIES,
   barcodePreview,
   barcodeUiState,
   correctEccForKind,
-} from '@ziroeda/pcbnew/dialogs/dialog_barcode_properties.js';
-import { BARCODE_ECC_T, BARCODE_T, PCB_BARCODE } from '@ziroeda/pcbnew/pcb_barcode.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_barcode_properties.js';
+import { BARCODE_ECC_T, BARCODE_T, PCB_BARCODE } from '@vyzorix/pcbnew/pcb_barcode.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
@@ -30,7 +30,7 @@ beforeEach(() => {
   board = ParseBoard(`(kicad_pcb (version 20241229) (generator "test")
   (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (5 "F.SilkS" user "F.Silkscreen"))
   (net 0 "")
-  (barcode (at 20 30 0) (layer "F.SilkS") (size 8 8) (text "ZIRO-1") (text_height 1.5)
+  (barcode (at 20 30 0) (layer "F.SilkS") (size 8 8) (text "VYZORIX-1") (text_height 1.5)
     (type qr) (ecc_level M) (hide no) (knockout no) (uuid "aaaaaaaa-0000-4000-8000-000000000001"))
 )`);
   frame = new TEST_PCB_FRAME(board);
@@ -39,7 +39,7 @@ beforeEach(() => {
 describe('DIALOG_BARCODE_PROPERTIES', () => {
   it('reads the barcode', () => {
     expect(dlg().TransferDataToWindow()).toMatchObject({
-      text: 'ZIRO-1',
+      text: 'VYZORIX-1',
       layer: 'F.SilkS',
       at: { x: MM(20), y: MM(30) },
       textHeight: MM(1.5),
@@ -65,7 +65,7 @@ describe('DIALOG_BARCODE_PROPERTIES', () => {
     expect(bc().GetSymbolPoly().OutlineCount()).toBeGreaterThan(0);
     expect(frame.GetUndoCommandCount()).toBe(1);
     frame.RestoreCopyFromUndoList();
-    expect(bc().GetText()).toBe('ZIRO-1');
+    expect(bc().GetText()).toBe('VYZORIX-1');
   });
 
   it('refuses a text the symbology cannot encode, with Zint’s own message, changing nothing', () => {
@@ -95,7 +95,7 @@ describe('DIALOG_BARCODE_PROPERTIES', () => {
     expect(p).not.toBe(bc());
     expect(p.GetText()).toBe('OTHER');
     expect(p.GetSymbolPoly().OutlineCount()).toBeGreaterThan(0);
-    expect(bc().GetText()).toBe('ZIRO-1');
+    expect(bc().GetText()).toBe('VYZORIX-1');
     const g = barcodePreview(p);
     expect(g.rings.length).toBeGreaterThan(0);
     expect(g.bbox.x2 - g.bbox.x1).toBeGreaterThanOrEqual(MM(12));

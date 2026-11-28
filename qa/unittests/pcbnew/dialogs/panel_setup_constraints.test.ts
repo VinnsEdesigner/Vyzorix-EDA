@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_SETUP_CONSTRAINTS::TransferDataFromWindow (panel_setup_constraints.cpp
@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import {
   constraintFieldId,
   validateConstraints,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_constraints.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_constraints.js';
 import { freshBoardSetup } from '../../designer/board_setup_test_utils.js';
 
 const base = () => freshBoardSetup().constraints;

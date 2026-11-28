@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board editor's menu bar, against `pcbnew/menubar_pcb_editor.cpp`.
@@ -22,8 +22,8 @@ import {
   buildPcbMenus,
   type PcbMenuChecks,
   type PcbMenuState,
-} from '@ziroeda/pcbnew/menubar_pcb_editor.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/pcbnew/menubar_pcb_editor.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 /** A board with nothing selected and both sibling editors reachable. */
 const STATE: PcbMenuState = {

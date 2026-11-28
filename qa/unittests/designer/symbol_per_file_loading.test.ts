@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Placing a symbol fetches that symbol, not its library.
@@ -16,7 +16,7 @@ const LIB = 'Device';
 
 /** A one-symbol library file, as tools/libraries/upload.mjs emits. */
 const oneSymbolFile = (blocks: string[]): string =>
-  `(kicad_symbol_lib\n\t(version 20241209)\n\t(generator "ziro_library_split")\n\t(generator_version "1.0")\n${blocks.join('\n')}\n)\n`;
+  `(kicad_symbol_lib\n\t(version 20241209)\n\t(generator "vyzorix_library_split")\n\t(generator_version "1.0")\n${blocks.join('\n')}\n)\n`;
 
 const R_SMALL = `\t(symbol "R_Small"
 \t\t(pin_numbers (hide yes))
@@ -44,10 +44,10 @@ const WHOLE_LIB = oneSymbolFile([R_SMALL, R_SMALL_US]);
 /** Fresh module state per test: the loader caches libraries and symbols, and
  *  remembers when a host turned out not to serve symbols individually. */
 async function freshLoader(): Promise<
-  typeof import('@ziroeda/designer/src/editors/schematic/symbols/index.js')
+  typeof import('@vyzorix/designer/src/editors/schematic/symbols/index.js')
 > {
   vi.resetModules();
-  return import('@ziroeda/designer/src/editors/schematic/symbols/index.js');
+  return import('@vyzorix/designer/src/editors/schematic/symbols/index.js');
 }
 
 let requested: string[] = [];

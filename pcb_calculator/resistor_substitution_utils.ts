@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Resistor-substitution search: approximate a required resistance with 2 to 4
@@ -11,8 +11,8 @@
  */
 
 import { ESeriesId, eseriesValues } from './eseries.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** Search-space bounds, as in KiCad (`RES_EQUIV_CALC_FIRST/LAST_VALUE`). */
 export const RES_EQUIV_FIRST_VALUE = 10;

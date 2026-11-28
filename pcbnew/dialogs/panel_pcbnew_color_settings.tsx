@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_PCBNEW_COLOR_SETTINGS` (`pcbnew/dialogs/panel_pcbnew_color_settings.cpp`),
@@ -11,35 +11,35 @@
  * belongs to the WebGL stage, not to this file.
  */
 import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { type COMMON_SETTINGS_LIKE, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { type COMMON_SETTINGS_LIKE, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
 import { BOARD_USE } from '../board.js';
 import { FOOTPRINT_PREVIEW_PANEL } from '../footprint_preview_panel.js';
 import type { PCB_RENDER_SETTINGS } from '../pcb_painter.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
-import { parseColor4d, toCssColor, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { LayerName, LayerSelectorUIOrder, LSET_Name } from '@ziroeda/common/layer_ids.js';
-import { BOARD_COLOR_KEYS } from '@ziroeda/common/settings/color_theme_file.js';
+import { parseColor4d, toCssColor, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { LayerName, LayerSelectorUIOrder, LSET_Name } from '@vyzorix/common/layer_ids.js';
+import { BOARD_COLOR_KEYS } from '@vyzorix/common/settings/color_theme_file.js';
 import {
   PanelColorSettings,
   type ColorSwatchRow,
   type ColorThemeIo,
-} from '@ziroeda/common/dialogs/panel_color_settings.js';
+} from '@vyzorix/common/dialogs/panel_color_settings.js';
 import {
   GAL_COLOR_ROWS,
   type FpColorLayer,
   type PANEL_COLOR_SETTINGS_CTX_BASE,
   type PANEL_COLOR_SETTINGS_HOST,
 } from './panel_fp_editor_color_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // ---------------------------------------------------------------------------
 // The layer table (was pcbColorLayers.ts)

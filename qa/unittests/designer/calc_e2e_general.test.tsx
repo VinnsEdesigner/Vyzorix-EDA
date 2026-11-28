@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * End-to-end parity for the calculator's "General system design" pages -
  * Regulators and Resistor Calculator - against REAL KiCad 10.0.5.
@@ -18,8 +18,8 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PanelRegulator } from '@ziroeda/designer/src/editors/calculator/panels/panel_regulator.js';
-import { PanelRCalculator } from '@ziroeda/designer/src/editors/calculator/panels/panel_r_calculator.js';
+import { PanelRegulator } from '@vyzorix/designer/src/editors/calculator/panels/panel_regulator.js';
+import { PanelRCalculator } from '@vyzorix/designer/src/editors/calculator/panels/panel_r_calculator.js';
 
 afterEach(() => cleanup());
 

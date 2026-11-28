@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A project file's `text` is decoded only when it is text: a binary (git's test, a NUL in the first
  * 8000 bytes) gets ''. Decoding KiCad's backup zips and `.history` objects as UTF-8 put a string
  * twice their size in the V8 heap and crashed the tab in every editor.
  */
-import { isBinaryBytes, projectFileText } from '@ziroeda/designer/src/home/files.js';
-import { isToolingPath } from '@ziroeda/designer/src/home/project_picker.js';
+import { isBinaryBytes, projectFileText } from '@vyzorix/designer/src/home/files.js';
+import { isToolingPath } from '@vyzorix/designer/src/home/project_picker.js';
 import { describe, expect, it } from 'vitest';
 
 const enc = new TextEncoder();

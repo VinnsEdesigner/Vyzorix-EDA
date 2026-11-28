@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_IMPORT_SETTINGS's window (dialog_import_settings.cpp) on its base: the base file's rows
@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DIALOG_IMPORT_SETTINGS,
   DialogImportSettings,
-} from '@ziroeda/pcbnew/dialogs/dialog_import_settings.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_import_settings.js';
 
 afterEach(cleanup);
 

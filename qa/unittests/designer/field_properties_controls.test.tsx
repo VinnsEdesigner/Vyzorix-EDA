@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FIELD_PROPERTIES, control by control against
@@ -27,20 +27,20 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { schIUScale } from '@ziroeda/common';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { schIUScale } from '@vyzorix/common';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   DIALOG_FIELD_PROPERTIES,
   DialogFieldProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_field_properties.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
+} from '@vyzorix/eeschema/dialogs/dialog_field_properties.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
 import { resolve } from 'node:path';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { openProject, schFrame } from '../eeschema/support/sch_tool_harness.js';
 
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

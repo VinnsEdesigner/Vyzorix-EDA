@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `POSITION_RELATIVE_TOOL` (pcbnew/tools/position_relative_tool.h,
@@ -15,25 +15,25 @@
  * modal one answers a promise, as EDIT_TOOL_FRAME's dialogs do, so
  * `InteractiveOffset` finishes its click in the answer.
  */
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { LAYER_ANCHOR } from '@ziroeda/common/layer_id.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { EVENTS } from '@ziroeda/common/tool/actions.js';
-import { MD_SHIFT, BUT_LEFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { type RESET_REASON, RESET_REASON as RESET } from '@ziroeda/common/tool/tool_base.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { RULER_ITEM } from '@ziroeda/common/preview_items/ruler_item.js';
-import { TWO_POINT_GEOMETRY_MANAGER } from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type Vec2 as VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { LAYER_ANCHOR } from '@vyzorix/common/layer_id.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { EVENTS } from '@vyzorix/common/tool/actions.js';
+import { MD_SHIFT, BUT_LEFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { type RESET_REASON, RESET_REASON as RESET } from '@vyzorix/common/tool/tool_base.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { RULER_ITEM } from '@vyzorix/common/preview_items/ruler_item.js';
+import { TWO_POINT_GEOMETRY_MANAGER } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type Vec2 as VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { DIALOG_OFFSET_ITEM, type OFFSET_VECTOR } from '../dialogs/dialog_offset_item.js';
@@ -44,7 +44,7 @@ import { PCB_GRID_HELPER } from './pcb_grid_helper.js';
 import { PCB_SELECTION } from './pcb_selection.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The window half of the tool: the two dialogs `POSITION_RELATIVE_TOOL` shows,

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `IMPORT_PROJ_PROPS` (`include/import_proj_properties.h`, new in 10.0.6): the
  * codec the import manager encodes with and both editor frames decode with.
  */
 import { describe, expect, it } from 'vitest';
-import { IMPORT_PROJ_PROPS } from '@ziroeda/common/import_proj_properties.js';
+import { IMPORT_PROJ_PROPS } from '@vyzorix/common/import_proj_properties.js';
 
 describe('IMPORT_PROJ_PROPS', () => {
   it('joins list values with the unit separator, which no nickname can contain', () => {

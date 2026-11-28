@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/tools/pl_edit_tool.h` + `pl_edit_tool.cpp`:
@@ -8,43 +8,43 @@
  *
  * `InteractiveDelete` (`ACTIONS::deleteTool`) drives common's `PICKER_TOOL`.
  */
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
 import {
   GetClipboardUTF8,
   GetImageFromClipboard,
   SaveClipboard,
-} from '@ziroeda/common/clipboard.js';
+} from '@vyzorix/common/clipboard.js';
 import {
   type DS_DATA_ITEM,
   DS_DATA_ITEM_BITMAP,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { DS_DRAW_ITEM_BASE } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { IS_MOVING, IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { DS_DRAW_ITEM_BASE } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { IS_MOVING, IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
   EVENTS,
   TA_UNDO_REDO_PRE,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_ACTIONS } from './pl_actions.js';
 import type { PL_SELECTION } from './pl_selection.js';
 import { PL_SELECTION_TOOL } from './pl_selection_tool.js';
 import { PlDataModel } from '../pl_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `#define HITTEST_THRESHOLD_PIXELS 5` (pl_edit_tool.cpp:414), the delete picker's. [data] */
 const DELETE_HITTEST_THRESHOLD_PIXELS = 5;

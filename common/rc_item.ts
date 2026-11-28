@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/rc_item.h` / `common/rc_item.cpp`: `RC_ITEMS_PROVIDER` and
@@ -28,7 +28,7 @@ import {
 import { brightness as colorBrightness, type Color4d } from './gal/color4d.js';
 import type { UNITS_PROVIDER } from './units_provider.js';
 import { toUserUnit } from './eda_units.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Provide a set of #RC_ITEMs (for populating a #RC_TREE_MODEL).

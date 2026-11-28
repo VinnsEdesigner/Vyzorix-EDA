@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CVPCB_SETTINGS` (`common/settings/cvpcb_settings.cpp`): `cvpcb.json`.
@@ -7,14 +7,14 @@
  * derives from; ours of that base is pcbnew's (`pcbnew_settings.ts`), which
  * common/ cannot import, so this lives with its one reader.
  */
-import { WINDOW_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { WINDOW_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import {
   MAGNETIC_OPTIONS,
   MAGNETIC_SETTINGS,
   PCB_VIEWERS_SETTINGS_BASE,
-} from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_DISPLAY_OPTIONS } from '@ziroeda/pcbnew/pcb_painter.js';
+} from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_DISPLAY_OPTIONS } from '@vyzorix/pcbnew/pcb_painter.js';
 
 const cvpcbSchemaVersion = 0;
 

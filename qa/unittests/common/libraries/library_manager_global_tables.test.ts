@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The user's global library tables (common/libraries/library_manager.cpp:437-580): a file in the
@@ -8,25 +8,25 @@
  * the install's - here the hosted set's, written into a read-only mount at the stock path.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_ROW,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 import {
   hostedLibraryTable,
   SetStockLibraryTable,
-} from '@ziroeda/common/libraries/library_manager.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_manager.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   MEMORY_FILESYSTEM,
   wxMountFileSystem,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 
 const SYM = LIBRARY_TABLE_TYPE.SYMBOL;
 const dec = new TextDecoder();

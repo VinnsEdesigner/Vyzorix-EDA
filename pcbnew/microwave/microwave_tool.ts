@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MICROWAVE_TOOL` - `pcbnew/microwave/microwave_tool.{h,cpp}`: adds microwave
@@ -12,16 +12,16 @@
  * footprint, the commit). The dialogs are awaited here, so a generator is a
  * Promise, run from the tool's coroutine through `RunMainStackModal`.
  */
-import { BUT_LEFT, BUT_RIGHT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { CENTRELINE_RECT_ITEM } from '@ziroeda/common/preview_items/centreline_rect_item.js';
-import { TWO_POINT_GEOMETRY_MANAGER } from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { wxTextValidator } from '@ziroeda/common/validators.js';
+import { BUT_LEFT, BUT_RIGHT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { CENTRELINE_RECT_ITEM } from '@vyzorix/common/preview_items/centreline_rect_item.js';
+import { TWO_POINT_GEOMETRY_MANAGER } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { wxTextValidator } from '@vyzorix/common/validators.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { FOOTPRINT } from '../footprint.js';
 import { MICROWAVE_FOOTPRINT_SHAPE, PCB_ACTIONS } from '../tools/pcb_actions.js';
@@ -33,7 +33,7 @@ import {
 import { createBaseFootprint, createFootprint } from './microwave_footprint.js';
 import { createInductorBetween, createMicrowaveInductor } from './microwave_inductor.js';
 import { createPolygonShape } from './microwave_polygon.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export { MICROWAVE_FOOTPRINT_SHAPE };
 

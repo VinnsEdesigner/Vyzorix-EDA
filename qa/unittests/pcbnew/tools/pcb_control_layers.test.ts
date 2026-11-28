@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_CONTROL's layer control (pcbnew/tools/pcb_control.cpp:473-677): the
@@ -7,10 +7,10 @@
  * toggle and the active layer's alpha.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_CONTROL } from '@ziroeda/pcbnew/tools/pcb_control.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_CONTROL } from '@vyzorix/pcbnew/tools/pcb_control.js';
 import { type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

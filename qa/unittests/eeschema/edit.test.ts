@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
-import { moveItems, moveWithConnections } from '@ziroeda/eeschema/tools/move.js';
-import { planMove, symbolPinPositions } from '@ziroeda/eeschema/tools/connect.js';
-import { symbolBodyBBox } from '@ziroeda/eeschema/tools/bbox.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
+import { moveItems, moveWithConnections } from '@vyzorix/eeschema/tools/move.js';
+import { planMove, symbolPinPositions } from '@vyzorix/eeschema/tools/connect.js';
+import { symbolBodyBBox } from '@vyzorix/eeschema/tools/bbox.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const fixture = (name: string): string =>
   readFileSync(fileURLToPath(new URL(`../../data/${name}`, import.meta.url)), 'utf8');

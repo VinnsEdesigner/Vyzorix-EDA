@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/board_design_settings.h` / `pcbnew/board_design_settings.cpp`:
@@ -11,16 +11,16 @@
  * value the board file parser set.
  */
 
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   DIM_PRECISION,
   DIM_TEXT_POSITION,
   DIM_UNITS_FORMAT,
   DIM_UNITS_MODE,
 } from './pcb_dimension.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import { VIATYPE } from './pcb_track_types.js';
 import {
   RPT_SEVERITY_ERROR,
@@ -29,10 +29,10 @@ import {
   type Severity,
   SeverityFromString,
   SeverityToString,
-} from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/reporter.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc/drc_item.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
 import {
   type JSON_SETTINGS,
   type JsonObject,
@@ -42,10 +42,10 @@ import {
   PARAM_LAMBDA,
   PARAM_SCALED,
   ref,
-} from '@ziroeda/common/settings/json_settings.js';
-import { NESTED_SETTINGS } from '@ziroeda/common/settings/nested_settings.js';
-import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@ziroeda/common/eda_text.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/common/settings/json_settings.js';
+import { NESTED_SETTINGS } from '@vyzorix/common/settings/nested_settings.js';
+import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@vyzorix/common/eda_text.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   ZONE_BORDER_HATCH_DIST_MM,
   ZONE_BORDER_HATCH_MAXDIST_MM,
@@ -68,7 +68,7 @@ import {
   type MeanderSettings,
   MeanderStyle,
 } from './router/pns_meander.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { TEARDROP_PARAMETERS_LIST } from './teardrop/teardrop_parameters.js';
 import { ZONE_SETTINGS, type ZONE_LAYER_PROPERTIES } from './zone_settings.js';
 import { BOARD_STACKUP } from './board_stackup_manager/board_stackup.js';
@@ -76,7 +76,7 @@ import { PAD } from './pad.js';
 import type { DRC_ENGINE } from './drc/drc_engine.js';
 import { DRC_CONSTRAINT_T } from './drc/drc_rule.js';
 import { PAD_DRILL_SHAPE, PAD_SHAPE, PADSTACK } from './padstack.js';
-import { ANGLE_45, ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { ANGLE_45, ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   DEFAULT_COPPER_LINE_WIDTH,
   DEFAULT_COPPER_TEXT_SIZE,

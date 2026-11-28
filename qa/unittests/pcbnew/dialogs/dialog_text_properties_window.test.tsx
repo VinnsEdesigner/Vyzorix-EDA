@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TEXT_PROPERTIES's window (dialog_text_properties.cpp) on its base: what the constructor
@@ -9,14 +9,14 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GetPenSizeForBold, GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { layerBoxName } from '@ziroeda/pcbnew/pcb_layer_box_selector.js';
+import { GetPenSizeForBold, GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { layerBoxName } from '@vyzorix/pcbnew/pcb_layer_box_selector.js';
 import {
   DialogTextProperties,
   type TextValues,
   type TextWindowShape,
-} from '@ziroeda/pcbnew/dialogs/dialog_text_properties.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_text_properties.js';
 
 afterEach(cleanup);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * An in-memory GitHub for the Git loop's tests: the REST endpoints
  * designer/src/github/github_api.ts calls, answering as GitHub's documentation
@@ -68,7 +68,7 @@ export class FakeGithub {
   /** Serve every blob with its last byte flipped: a download damaged on the way. */
   damageBlobs = false;
   /**
-   * The ZiroEDA App's installations this person can reach (`GET /user/installations`). Null is
+   * The Vyzorix EDA App's installations this person can reach (`GET /user/installations`). Null is
    * the usual case: one, on their own account, for all repositories.
    */
   installations: { id: number; login: string; selected?: string[]; html_url?: string }[] | null =

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PDF plotting, counterpart `SCH_PLOTTER::createPDFFile`.
@@ -16,17 +16,17 @@
  * KiCad writes them; the tests inflate them to read the operators back.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import { unzlibSync } from '../../../designer/node_modules/fflate/esm/index.mjs';
 import {
   plotPdf,
   plotPdfSheets,
   sheetsToPdf,
   type PlotOpts,
-} from '@ziroeda/eeschema/sch_plotter.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/sch_plotter.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 /** A tiny canvas stand-in: the renderer draws into it, we only need its bytes. */
 class FakeCanvas {

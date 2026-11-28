@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Chooser footprint list (counterparts common/footprint_info.cpp and
@@ -9,16 +9,16 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { FOOTPRINT_FILTER } from '@ziroeda/common/footprint_filter.js';
+import { FOOTPRINT_FILTER } from '@vyzorix/common/footprint_filter.js';
 import {
   FOOTPRINT_INFO_IMPL,
   FOOTPRINT_LIST_IMPL,
   type FootprintIndexLibrary,
-} from '@ziroeda/pcbnew/footprint_info_impl.js';
-import { filterFootprints as pcbnewFilterFootprints } from '@ziroeda/pcbnew/pcbnew.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/footprint_info_impl.js';
+import { filterFootprints as pcbnewFilterFootprints } from '@vyzorix/pcbnew/pcbnew.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { footprintIndexInfo } from '../../../tools/libraries/fp_index.mjs';
-import type { SearchTerm } from '@ziroeda/common';
+import type { SearchTerm } from '@vyzorix/common';
 
 // Repo-relative so the fixture resolves on any checkout (CI runs elsewhere).
 const CM5IO_DIR = fileURLToPath(

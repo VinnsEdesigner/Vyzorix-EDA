@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `CIRCLE::IntersectLine` and `CIRCLE::ConstructFromTanTanPt`, plus the `SEG`
  * members and `CalcArcMid` they are built on.
@@ -17,8 +17,8 @@ import {
   type Circle,
   circleIntersectLine,
   constructFromTanTanPt,
-} from '@ziroeda/kimath/src/geometry/circle.js';
-import type { Seg } from '@ziroeda/kimath/src/geometry/corner_operations.js';
+} from '@vyzorix/kimath/src/geometry/circle.js';
+import type { Seg } from '@vyzorix/kimath/src/geometry/corner_operations.js';
 import {
   segApproxParallel,
   segCenter,
@@ -26,9 +26,9 @@ import {
   segLineProject,
   segParallelSeg,
   segPerpendicularSeg,
-} from '@ziroeda/kimath/src/geometry/seg.js';
-import { CalcArcMid } from '@ziroeda/kimath/src/trigo.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
+import { CalcArcMid } from '@vyzorix/kimath/src/trigo.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 const S = (ax: number, ay: number, bx: number, by: number): Seg => ({ a: V(ax, ay), b: V(bx, by) });

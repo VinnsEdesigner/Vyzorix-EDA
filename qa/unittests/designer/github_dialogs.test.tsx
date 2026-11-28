@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The GitHub dialogs as drawn and clicked: Open Project from GitHub (its three states - not
  * connected, connected with the person's projects listed, a pasted link), Push to GitHub (a new or
@@ -8,15 +8,15 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { GithubRepo } from '@ziroeda/designer/src/github/github_api.js';
+import type { GithubRepo } from '@vyzorix/designer/src/github/github_api.js';
 import {
   DialogOpenFromGithub,
   type GithubRepoList,
   projectRows,
   repoListStatus,
-} from '@ziroeda/designer/src/github/dialog_open_from_github.js';
-import { DialogPushToGithub } from '@ziroeda/designer/src/github/dialog_push_to_github.js';
-import { DialogGithubNotice } from '@ziroeda/designer/src/github/dialog_github_notice.js';
+} from '@vyzorix/designer/src/github/dialog_open_from_github.js';
+import { DialogPushToGithub } from '@vyzorix/designer/src/github/dialog_push_to_github.js';
+import { DialogGithubNotice } from '@vyzorix/designer/src/github/dialog_github_notice.js';
 
 afterEach(cleanup);
 
@@ -169,10 +169,10 @@ describe('Open Project from GitHub: connected', () => {
       repoListStatus({ all: [AMP, FIRMWARE], found: [], status: 'scanning', done: 1, total: 2 }),
     ).toBe('Looking for KiCad projects: 1 of 2 repositories...');
     expect(repoListStatus({ all: [], found: [], status: 'ready' })).toBe(
-      'ZiroEDA cannot use any of your repositories yet.',
+      'Vyzorix EDA cannot use any of your repositories yet.',
     );
     expect(repoListStatus({ all: [FIRMWARE], found: [], status: 'ready' })).toBe(
-      'None of the repositories ZiroEDA can use holds a KiCad project.',
+      'None of the repositories Vyzorix EDA can use holds a KiCad project.',
     );
   });
 });
@@ -217,7 +217,7 @@ describe('a notice whose button takes the step', () => {
     render(
       <DialogGithubNotice
         caption="Connect GitHub"
-        message="ZiroEDA is not installed on your account yet."
+        message="Vyzorix EDA is not installed on your account yet."
         action={{ label: 'Install on GitHub...', run }}
         onClose={onClose}
       />,

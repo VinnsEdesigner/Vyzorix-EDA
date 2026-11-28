@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_VIEWER_TOOLS' display modes, NextLineMode and FootprintAutoZoom
@@ -7,21 +7,21 @@
  * frame's settings object and repaints exactly the items that read it.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   FOOTPRINT_EDITOR_SETTINGS,
   fpEditKifaceSettings,
-} from '@ziroeda/pcbnew/footprint_editor_settings.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_VIEWER_TOOLS } from '@ziroeda/pcbnew/tools/pcb_viewer_tools.js';
+} from '@vyzorix/pcbnew/footprint_editor_settings.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_VIEWER_TOOLS } from '@vyzorix/pcbnew/tools/pcb_viewer_tools.js';
 import { type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

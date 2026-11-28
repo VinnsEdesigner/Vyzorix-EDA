@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Common > "Disable custom cursors" actually reaches the canvas.
@@ -46,9 +46,9 @@
  * more, so it is exercised here alongside the store itself.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { kiCursor, setCustomCursorsEnabledProvider } from '@ziroeda/common/gal/kicursors.js';
-import { toolCursor } from '@ziroeda/designer/src/editors/schematic/cursors.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
+import { kiCursor, setCustomCursorsEnabledProvider } from '@vyzorix/common/gal/kicursors.js';
+import { toolCursor } from '@vyzorix/designer/src/editors/schematic/cursors.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
 
 /** `wxCURSOR_ARROW`, in CSS. [data] */
 const ARROW = 'default';

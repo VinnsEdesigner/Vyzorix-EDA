@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Choose Symbol dialog shows no loading indicator, because upstream's does
@@ -26,11 +26,11 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { SymbolPreviewWidget } from '@ziroeda/designer/src/editors/schematic/widgets/symbol_preview_widget.js';
-import { FootprintPreviewWidget } from '@ziroeda/common/widgets/footprint_preview_widget.js';
-import { PCB_FOOTPRINT_PREVIEW_PANEL } from '@ziroeda/designer/src/editors/pcb/footprint_preview_panel.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { SymbolPreviewWidget } from '@vyzorix/designer/src/editors/schematic/widgets/symbol_preview_widget.js';
+import { FootprintPreviewWidget } from '@vyzorix/common/widgets/footprint_preview_widget.js';
+import { PCB_FOOTPRINT_PREVIEW_PANEL } from '@vyzorix/designer/src/editors/pcb/footprint_preview_panel.js';
 
 afterEach(cleanup);
 

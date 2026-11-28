@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Spreading freshly added footprints out. Counterpart:
@@ -21,12 +21,12 @@
  * same compact arrangement KiCad produces.
  */
 
-import { getTrailingInt } from '@ziroeda/common/string_utils.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { findBestPacking, type RectWH } from '@ziroeda/rectpack2d';
+import { getTrailingInt } from '@vyzorix/common/string_utils.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { findBestPacking, type RectWH } from '@vyzorix/rectpack2d';
 import type { FOOTPRINT } from '../footprint.js';
-import { kiidPathAsString } from '@ziroeda/common/kiid.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { kiidPathAsString } from '@vyzorix/common/kiid.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** Placement is calculated in 0.01 mm units, to keep the search cheap. */
 const SCALE = mmToIU(0.01);

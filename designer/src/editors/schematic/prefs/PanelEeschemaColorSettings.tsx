@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Colors — `PANEL_EESCHEMA_COLOR_SETTINGS`
@@ -26,7 +26,7 @@ import {
   PanelColorSettings,
   type ColorSwatchRow,
   type ColorThemeIo,
-} from '@ziroeda/common/dialogs/panel_color_settings.js';
+} from '@vyzorix/common/dialogs/panel_color_settings.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
 import { usePcmVersion } from '../../../pcm/pcmStore.js';
 import { colorSettingsById } from '../../../prefs/color_settings_list.js';
@@ -35,11 +35,11 @@ import {
   KICAD_DEFAULT,
   type Theme,
   themeFromLayerCss,
-} from '@ziroeda/eeschema/sch_render_settings.js';
+} from '@vyzorix/eeschema/sch_render_settings.js';
 import { ColorPreviewPanel } from './ColorPreviewPanel.js';
-import { BUILTIN_CLASSIC_THEME, BUILTIN_DEFAULT_THEME, type Color4d } from '@ziroeda/common';
-import { COLOR4D_UNSPECIFIED, parseColor4d, toCssColor } from '@ziroeda/common/gal/color4d.js';
-import type { SchLayerId } from '@ziroeda/common/settings/color_theme_file.js';
+import { BUILTIN_CLASSIC_THEME, BUILTIN_DEFAULT_THEME, type Color4d } from '@vyzorix/common';
+import { COLOR4D_UNSPECIFIED, parseColor4d, toCssColor } from '@vyzorix/common/gal/color4d.js';
+import type { SchLayerId } from '@vyzorix/common/settings/color_theme_file.js';
 import { COLOR_LAYERS } from './schColorLayers.js';
 import { themeFilesFor } from '../../../prefs/theme_files.js';
 

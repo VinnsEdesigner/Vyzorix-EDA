@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SegmentIndex (eeschema/connectivity/segment_index.ts), the point-on-segment
@@ -13,8 +13,8 @@
  * with a segment without touching it.
  */
 import { describe, it, expect } from 'vitest';
-import { SegmentIndex, onSegment } from '@ziroeda/eeschema/connectivity/segment_index.js';
-import type { Vec2 } from '@ziroeda/eeschema/types.js';
+import { SegmentIndex, onSegment } from '@vyzorix/eeschema/connectivity/segment_index.js';
+import type { Vec2 } from '@vyzorix/eeschema/types.js';
 
 interface Seg {
   item: number;

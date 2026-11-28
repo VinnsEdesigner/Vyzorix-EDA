@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse, serialize } from '@ziroeda/sexpr/index.js';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { moveItems } from '@ziroeda/eeschema/tools/move.js';
-import { placeSymbol } from '@ziroeda/eeschema/tools/mutate.js';
-import { readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
+import { parse, serialize } from '@vyzorix/sexpr/index.js';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { moveItems } from '@vyzorix/eeschema/tools/move.js';
+import { placeSymbol } from '@vyzorix/eeschema/tools/mutate.js';
+import { readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
 
 const fixture = readFileSync(
   fileURLToPath(new URL('../../data/nfc-antenna.kicad_sch', import.meta.url)),

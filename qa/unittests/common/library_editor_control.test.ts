@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * LIBRARY_EDITOR_CONTROL (`common/tool/library_editor_control.cpp`): the
  * actions run through a TOOL_MANAGER against a frame's LIB_TREE, the tree-menu
@@ -7,23 +7,23 @@
  * `KIWAY::KifaceType`, which picks the project's pinned-library list.
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_BASE_FRAME } from '@ziroeda/common/eda_base_frame.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { FACE_T, KIWAY } from '@ziroeda/common/kiway.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { LIB_TYPE_T } from '@ziroeda/common/project.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
+import { EDA_BASE_FRAME } from '@vyzorix/common/eda_base_frame.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { FACE_T, KIWAY } from '@vyzorix/common/kiway.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { LIB_TYPE_T } from '@vyzorix/common/project.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
 import {
   CheckPinnedStatus,
   LIBRARY_EDITOR_CONTROL,
   RENAME_DIALOG,
   SetRenameDialogPresenter,
-} from '@ziroeda/common/tool/library_editor_control.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+} from '@vyzorix/common/tool/library_editor_control.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 
 function node(type: LibTreeNodeType, lib: string, pinned = false): LibTreeNode {
   const n = new LibTreeNode();

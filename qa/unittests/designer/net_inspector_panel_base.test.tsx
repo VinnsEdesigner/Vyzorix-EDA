@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `NET_INSPECTOR_PANEL`'s constructor widgets and its inline virtual defaults. */
 import { fireEvent, render } from '@testing-library/react';
@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   NET_INSPECTOR_PANEL,
   NetInspectorPanelView,
-} from '@ziroeda/pcbnew/widgets/net_inspector_panel.js';
+} from '@vyzorix/pcbnew/widgets/net_inspector_panel.js';
 
 describe('NetInspectorPanelView', () => {
   it('has the Filter search control, the config button, and the list', () => {

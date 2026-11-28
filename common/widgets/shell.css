@@ -49,7 +49,7 @@
      WX_ELLIPSIZED_STATIC_TEXT (`gerbview/widgets/layer_widget.cpp:358`) — a
      widget label, which takes the widget foreground, not a listbox row. */
   --chrome-fg: #f7f7f7;
-  /* [css] Secondary/subdued text on a ZiroEDA product surface (auth, nudges):
+  /* [css] Secondary/subdued text on a Vyzorix EDA product surface (auth, nudges):
      the foreground, stepped down but kept legible. Not a wx colour — KiCad has
      no such surfaces — so it is chosen, not measured, and exists so those
      rules cite one source instead of each inventing its own grey. */
@@ -8064,7 +8064,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="
 }
 /* `ShowMessage( wxJoin( msgs, '\n' ) )`: several messages are several lines. And the sizer's
    spacer, on every bar: everything after the message goes to the right edge, the buttons in order
-   with the close button last ("A new version of ZiroEDA is available" had its x beside its
+   with the close button last ("A new version of Vyzorix EDA is available" had its x beside its
    Reload Now button, 11-17 - the spacer was on the read-only bar alone). */
 .ze-infobar .msg {
   white-space: pre-line;
@@ -9743,7 +9743,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="
      shows two small tabs tucked against the left edge. */
   flex: 0 0 auto;
   /* The wxNotebook tab strip is --tab-strip-height. [px] re-measured on this
-     launcher's own capture (ziro-dsp/shots/k_tab.png, a 3.2x crop of a real
+     launcher's own capture (vyzorix-dsp/shots/k_tab.png, a 3.2x crop of a real
      pane): the strip runs y189..300, i.e. 35 px, against the token's 36 — the
      same widget, so the token stands. 17 px of label + 8 px above and below +
      the 3 px marker = 36. Ours was 24 px, from a 6 px pad and an invented 2 px

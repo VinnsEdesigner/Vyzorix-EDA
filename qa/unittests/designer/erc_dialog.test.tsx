@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Electrical Rules Checker dialog: `DIALOG_ERC` on a live SCH_EDIT_FRAME, rendered through
@@ -20,23 +20,23 @@
  *   5. the config button carries BITMAPS::config and its menu is the three checks.
  */
 import { resolve } from 'node:path';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { RPT_SEVERITY_IGNORE, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { RPT_SEVERITY_IGNORE, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_ERC,
   type DIALOG_ERC_WINDOW,
   DialogErc,
   ERC_BADGE_MAX,
   ercBadge,
-} from '@ziroeda/eeschema/dialogs/dialog_erc.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { SCH_EDIT_TOOL } from '@ziroeda/eeschema/tools/sch_edit_tool.js';
-import { SCH_INSPECTION_TOOL } from '@ziroeda/eeschema/tools/sch_inspection_tool.js';
+} from '@vyzorix/eeschema/dialogs/dialog_erc.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { SCH_EDIT_TOOL } from '@vyzorix/eeschema/tools/sch_edit_tool.js';
+import { SCH_INSPECTION_TOOL } from '@vyzorix/eeschema/tools/sch_inspection_tool.js';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from '../eeschema/support/sch_tool_harness.js';

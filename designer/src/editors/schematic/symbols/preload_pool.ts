@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GetKiCadThreadPool()` (common/thread_pool.cpp:31-51) for the symbol preload:
@@ -15,7 +15,7 @@
  * when it was six `fetch`es feeding one thread.)
  */
 import { loadLibraryItems, type PreloadRequest, type PreloadResult } from './preload_worker.js';
-import type { LibTreeItem } from '@ziroeda/eeschema/lib_tree_item.js';
+import type { LibTreeItem } from '@vyzorix/eeschema/lib_tree_item.js';
 
 /**
  * The cap on the pool.

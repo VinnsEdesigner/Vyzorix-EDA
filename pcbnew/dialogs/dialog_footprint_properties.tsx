@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FOOTPRINT_PROPERTIES` (pcbnew/dialogs/dialog_footprint_properties.cpp), board side.
@@ -14,20 +14,20 @@
  * from the board (`FOOTPRINT_EDIT_FRAME::LoadFootprintFromBoard` is unported).
  */
 import { type JSX, type ReactNode, useReducer, useRef, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@ziroeda/common/eda_text.js';
-import { pcbIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import { KiCadUriPrefix } from '@ziroeda/common/embedded_files.js';
-import { ClampTextPenSize } from '@ziroeda/common/gr_text.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { FIELD_T, GetUserFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { MARGIN_OFFSET_BINDER } from '@ziroeda/common/widgets/margin_offset_binder.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridSelectionModes, wxGridTableRequest } from '@ziroeda/wx/grid.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@vyzorix/common/eda_text.js';
+import { pcbIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import { KiCadUriPrefix } from '@vyzorix/common/embedded_files.js';
+import { ClampTextPenSize } from '@vyzorix/common/gr_text.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { FIELD_T, GetUserFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { MARGIN_OFFSET_BINDER } from '@vyzorix/common/widgets/margin_offset_binder.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridSelectionModes, wxGridTableRequest } from '@vyzorix/wx/grid.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import {
   type FOOTPRINT,
@@ -54,8 +54,8 @@ import {
   type PANEL_3D_MODEL_API,
   PanelFpProperties3dModel,
 } from './panel_fp_properties_3d_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FP_PROPS_RETVALUE`: the option that closed the dialog. */
 export enum FP_PROPS_RETVALUE {

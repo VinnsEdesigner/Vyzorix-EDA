@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_footprint_checks.cpp`.
@@ -13,13 +13,13 @@
  * - DRCE_FOOTPRINT (unknown or duplicate pads in net-tie pad groups),
  * - DRCE_SHORTING_ITEMS
  */
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PAD } from '../pad.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_FOOTPRINT_CHECKS extends DRC_TEST_PROVIDER {
   constructor() {

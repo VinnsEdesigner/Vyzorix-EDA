@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Drawing Sheet Editor > Colors has to change what is DRAWN:
@@ -18,15 +18,15 @@
  * Classic is WHITE / DARKGRAY / RED (`builtin_color_themes.h`).
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { parseColor4d, toCss } from '@ziroeda/common/gal/color4d.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { DS_RENDER_SETTINGS } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { loadPlEditorColors } from '@ziroeda/pagelayout_editor/pl_editor_settings_bridge.js';
-import { colorSettingsFor } from '@ziroeda/designer/src/editors/drawingsheet/DrawingSheetEditor.js';
-import { KICAD_CLASSIC, KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
+import { parseColor4d, toCss } from '@vyzorix/common/gal/color4d.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { DS_RENDER_SETTINGS } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { loadPlEditorColors } from '@vyzorix/pagelayout_editor/pl_editor_settings_bridge.js';
+import { colorSettingsFor } from '@vyzorix/designer/src/editors/drawingsheet/DrawingSheetEditor.js';
+import { KICAD_CLASSIC, KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
 import { type Harness, makeHarness } from '../pagelayout_editor/pl_editor_fixture.js';
 
 beforeEach(() => {

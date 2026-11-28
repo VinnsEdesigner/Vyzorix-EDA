@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `LIBRARY_MANAGER::LoadProjectTables` (common/libraries/library_manager.cpp:893-935) over a
  * project mounted on the page's file system: the project's table read from its directory, and
@@ -7,15 +7,15 @@
  * dropping the libraries it loaded from the old table.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import '@ziroeda/common/design_block_library_adapter.js';
+import '@vyzorix/common/design_block_library_adapter.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 
 const DB = LIBRARY_TABLE_TYPE.DESIGN_BLOCK;
 const table = (names: string[]): string =>

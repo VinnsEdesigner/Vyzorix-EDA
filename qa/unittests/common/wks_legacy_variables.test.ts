@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The legacy `%` variable syntax in a drawing sheet, and the file version that
@@ -36,9 +36,9 @@ import {
   layoutDrawingSheet,
   type DsTextItem,
   type WksText,
-} from '@ziroeda/common/drawing_sheet/index.js';
-import { WKS_FILE_VERSION } from '@ziroeda/common/drawing_sheet/types.js';
-import { convertToNewOverbarNotation } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/drawing_sheet/index.js';
+import { WKS_FILE_VERSION } from '@vyzorix/common/drawing_sheet/types.js';
+import { convertToNewOverbarNotation } from '@vyzorix/common/string_utils.js';
 
 const DATA = join(import.meta.dirname, '../../data');
 const fixture = (name: string): string => readFileSync(join(DATA, name), 'utf8');
@@ -351,7 +351,7 @@ describe('the rendered title block', () => {
     title: 'Power Supply',
     rev: 'B',
     date: '2026-08-19',
-    company: 'ZiroEDA',
+    company: 'Vyzorix EDA',
     comments: ['Comment one', 'Comment two', 'Comment three', 'Comment four'],
     paper: 'A4',
     fileName: 'psu.kicad_sch',
@@ -370,7 +370,7 @@ describe('the rendered title block', () => {
     const texts = rendered('A4_ISO5457-1999_ISO7200-2004_EN.kicad_wks');
     expect(texts).toContain('2026-08-19');
     expect(texts).toContain('Power Supply');
-    expect(texts).toContain('ZiroEDA');
+    expect(texts).toContain('Vyzorix EDA');
     expect(texts).toContain('B');
     // `%S/%N` is one string with two refs in it.
     expect(texts).toContain('2/7');

@@ -1,32 +1,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_EDIT_TABLE_TOOL` (eeschema/tools/sch_edit_table_tool.{h,cpp}): rows, columns, merging,
  * the table properties dialog and the CSV export, on EDIT_TABLE_TOOL_BASE's shared algorithms.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { EDIT_TABLE_TOOL_BASE } from '@ziroeda/common/tool/edit_table_tool_base.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { BASE_SCREEN_LIKE } from '@ziroeda/common/undo_redo_container.js';
-import { wxFD_OVERWRITE_PROMPT, wxFD_SAVE, wxICON_ERROR, wxOK } from '@ziroeda/wx/defs.js';
-import { wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { EDIT_TABLE_TOOL_BASE } from '@vyzorix/common/tool/edit_table_tool_base.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { BASE_SCREEN_LIKE } from '@vyzorix/common/undo_redo_container.js';
+import { wxFD_OVERWRITE_PROMPT, wxFD_SAVE, wxICON_ERROR, wxOK } from '@vyzorix/wx/defs.js';
+import { wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_COLLECTOR } from '../sch_collectors.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_TABLE } from '../sch_table.js';
 import { SCH_TABLECELL } from '../sch_tablecell.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // biome-ignore lint/suspicious/noUnsafeDeclarationMerging: TS multiple inheritance (EDIT_TABLE_TOOL_BASE, see libs/core/mixins.ts)
 export class SCH_EDIT_TABLE_TOOL extends SCH_TOOL_BASE<SCH_EDIT_FRAME> {

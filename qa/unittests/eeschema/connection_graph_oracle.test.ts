@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live CONNECTION_GRAPH against the `(nets …)` section `kicad-cli sch export netlist`
@@ -18,20 +18,20 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { PRETTIFIED_STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { strNumCmp, unescapeString } from '@ziroeda/common/string_utils.js';
-import { XNODE, wxXmlNodeType } from '@ziroeda/common/xnode.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { CONNECTION_GRAPH } from '@ziroeda/eeschema/connection_graph.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_RULE_AREA } from '@ziroeda/eeschema/sch_rule_area.js';
-import { SCH_SCREENS } from '@ziroeda/eeschema/sch_screen.js';
-import type { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { PRETTIFIED_STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { strNumCmp, unescapeString } from '@vyzorix/common/string_utils.js';
+import { XNODE, wxXmlNodeType } from '@vyzorix/common/xnode.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { CONNECTION_GRAPH } from '@vyzorix/eeschema/connection_graph.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_RULE_AREA } from '@vyzorix/eeschema/sch_rule_area.js';
+import { SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
+import type { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 const DATA = new URL('../../data/eeschema/', import.meta.url).pathname;
 const ORACLES = [`${DATA}netlist_oracle/`, `${DATA}netlist_oracle_graph/`];

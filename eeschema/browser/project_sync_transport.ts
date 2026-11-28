@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Live cross-viewer sync for a project. No upstream KiCad counterpart —
  * KiCad is single-process. Adapted from KiOnline's ProjectSyncTransport,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_DIELECTRIC_MATERIAL_BASE` (pcbnew/board_stackup_manager/dialog_dielectric_list_manager_base.cpp):
@@ -7,8 +7,8 @@
  * behaviour is DIALOG_DIELECTRIC_MATERIAL's (dialog_dielectric_list_manager.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { ListCtrl, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { ListCtrl, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALL,
   wxBOTTOM,
@@ -18,9 +18,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type ENTRY = { value: string; onChange: (aText: string) => void };
 

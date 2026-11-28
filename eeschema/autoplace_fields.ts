@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Autoplace a symbol's fields (O). Counterpart: `eeschema/autoplace_fields.cpp`
@@ -46,7 +46,7 @@ import {
   type HJustify,
   type SymbolFieldBox,
 } from './fieldbox.js';
-import { measureText } from '@ziroeda/common/font/stroke_font.js';
+import { measureText } from '@vyzorix/common/font/stroke_font.js';
 import { libPinBoundingBox } from './pin_layout_cache.js';
 import {
   symbolTransform,
@@ -57,25 +57,25 @@ import {
   SYM_ORIENT_90,
   SYM_ORIENT_180,
   SYM_ORIENT_270,
-} from '@ziroeda/kimath/src/transform.js';
-import { mmToIU, schIUScale } from '@ziroeda/common/eda_units.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
+} from '@vyzorix/kimath/src/transform.js';
+import { mmToIU, schIUScale } from '@vyzorix/common/eda_units.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
 import {
   GetFlippedHAlignment,
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
   ToHAlignment,
-} from '@ziroeda/common/font/text_attributes.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_HORIZONTAL,
   ANGLE_VERTICAL,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { currentEeschemaSettings } from './eeschema_settings.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
 import type { SCH_FIELD } from './sch_field.js';
 import { AUTOPLACE_ALGO, type SCH_ITEM } from './sch_item.js';
 import type { SCH_LINE } from './sch_line.js';

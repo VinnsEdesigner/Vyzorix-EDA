@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A derived symbol (`extends`) placed on a schematic, written, and read back.
@@ -17,20 +17,20 @@
  * alone misses the writer, which is where this bug actually lived.
  */
 import { describe, it, expect } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { serialize } from '@ziroeda/sexpr/serializer.js';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { writeSchematic } from '@ziroeda/eeschema/sch_io/sexpr/write-schematic.js';
-import { writeSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/write-symbol-lib.js';
-import { flattenLibSymbol } from '@ziroeda/eeschema/lib_symbol.js';
-import { placeSymbol } from '@ziroeda/eeschema/tools/mutate.js';
-import { makeSymbol } from '@ziroeda/eeschema/tools/build.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { Reporter, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { serialize } from '@vyzorix/sexpr/serializer.js';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { writeSchematic } from '@vyzorix/eeschema/sch_io/sexpr/write-schematic.js';
+import { writeSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/write-symbol-lib.js';
+import { flattenLibSymbol } from '@vyzorix/eeschema/lib_symbol.js';
+import { placeSymbol } from '@vyzorix/eeschema/tools/mutate.js';
+import { makeSymbol } from '@vyzorix/eeschema/tools/build.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { Reporter, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 /**
  * Shaped like Diode.kicad_sym's 1N4001/1N4007 pair, the part that lost its body:

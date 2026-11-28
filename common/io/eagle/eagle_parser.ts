@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/eagle/eagle_parser.cpp` / `.h`: the Eagle XML document model the
@@ -11,9 +11,9 @@
  * conversion throws `XML_PARSER_ERROR`, as upstream's `Set` does).
  */
 
-import { atoi, strtodPrefix, ToCDoubleOk } from '@ziroeda/libc/stdlib.js';
-import { tan } from '@ziroeda/libc/libm.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { atoi, strtodPrefix, ToCDoubleOk } from '@vyzorix/libc/stdlib.js';
+import { tan } from '@vyzorix/libc/libm.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { IO_ERROR } from '../../exceptions.js';
 import type { IO_BASE } from '../io_base.js';
 import { RPT_SEVERITY_UNDEFINED, type Severity } from '../../reporter.js';
@@ -22,9 +22,9 @@ import {
   RemoveHTMLTags,
   ReplaceIllegalFileNameChars,
 } from '../../string_utils.js';
-import type { wxXmlNode } from '@ziroeda/wx/xml.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import type { wxXmlNode } from '@vyzorix/wx/xml.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `NODE_MAP`: `std::unordered_map<wxString, wxXmlNode*>`. */
 export type NODE_MAP = Map<string, wxXmlNode>;

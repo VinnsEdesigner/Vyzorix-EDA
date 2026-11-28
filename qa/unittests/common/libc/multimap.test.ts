@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * STD_MULTIMAP against libstdc++ itself: every expectation is what
  * qa/probes/std_multimap_probe.cpp printed on this machine, replaying the calls
@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { type MULTIMAP_ENTRY, STD_MULTIMAP } from '@ziroeda/libc/multimap.js';
+import { type MULTIMAP_ENTRY, STD_MULTIMAP } from '@vyzorix/libc/multimap.js';
 import { describe, expect, it } from 'vitest';
 
 type Op =

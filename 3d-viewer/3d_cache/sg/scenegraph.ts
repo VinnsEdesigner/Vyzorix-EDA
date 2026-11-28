@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `3d-viewer/3d_cache/sg/scenegraph.{h,cpp}`: SCENEGRAPH, the Transform node. */
 import { SGPOINT, SGVECTOR } from './sg_base.js';

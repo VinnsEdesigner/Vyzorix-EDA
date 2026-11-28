@@ -1,18 +1,18 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS over its _base: Scope / Filter Items / Set To, the small
  * italic "(fields only)" notes, typing a filter ticking its option, the tri-state boxes and the
  * choices reaching TransferDataFromWindow, and OK / Apply / Cancel.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS,
   DialogGlobalEditTextAndGraphics,
   type GLOBAL_EDIT_VALUES,
-} from '@ziroeda/eeschema/dialogs/dialog_global_edit_text_and_graphics.js';
+} from '@vyzorix/eeschema/dialogs/dialog_global_edit_text_and_graphics.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schToolHarness } from '../support/sch_tool_harness.js';

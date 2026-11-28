@@ -1,16 +1,16 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/eda_doc.ts`: `GetAssociatedDocument`, branch by branch as
  * `common/eda_doc.cpp` takes them - a URL, a `kicad-embed://` name, a file.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { GetAssociatedDocument, ResolveUriByEnvVars } from '@ziroeda/common/eda_doc.js';
-import { EMBEDDED_FILE, EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { wxSetEnv, wxUnsetEnv } from '@ziroeda/wx/utils.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { GetAssociatedDocument, ResolveUriByEnvVars } from '@vyzorix/common/eda_doc.js';
+import { EMBEDDED_FILE, EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { wxSetEnv, wxUnsetEnv } from '@vyzorix/wx/utils.js';
 
 const DOCS = '/docs-test';
 let unmount: () => void;

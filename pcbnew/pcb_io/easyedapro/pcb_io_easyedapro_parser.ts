@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_parser.cpp` / `.h`: EasyEDA
@@ -11,12 +11,12 @@
  * the same `JSON_EXCEPTION`s.
  */
 
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { ToKiCadLibID } from '@ziroeda/common/io/easyedapro/easyedapro_import_utils.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { ToKiCadLibID } from '@vyzorix/common/io/easyedapro/easyedapro_import_utils.js';
 import {
   type BLOB,
   IMPORT_POURED,
@@ -24,7 +24,7 @@ import {
   PRJ_DEVICE_from_json,
   type POURED,
   POURED_from_json,
-} from '@ziroeda/common/io/easyedapro/easyedapro_parser.js';
+} from '@vyzorix/common/io/easyedapro/easyedapro_parser.js';
 import {
   isArray,
   isNull,
@@ -44,7 +44,7 @@ import {
   jStr,
   jValue,
   jValues,
-} from '@ziroeda/common/json_common.js';
+} from '@vyzorix/common/json_common.js';
 import {
   B_Cu,
   B_Fab,
@@ -69,36 +69,36 @@ import {
   User_5,
   User_6,
   User_7,
-} from '@ziroeda/common/layer_id.js';
-import { strtodPrefix, ToCDoubleOk } from '@ziroeda/libc/stdlib.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ESCAPE_CONTEXT, EscapeString, formatG, wxSplit } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
+} from '@vyzorix/common/layer_id.js';
+import { strtodPrefix, ToCDoubleOk } from '@vyzorix/libc/stdlib.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ESCAPE_CONTEXT, EscapeString, formatG, wxSplit } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
 import {
   ERROR_LOC,
   transformCircleToPolygonSet,
   transformOvalToPolygon,
   transformRoundChamferedRectToPolygon,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { FLIP_DIRECTION, MIRRORVAL } from '@ziroeda/kimath/src/core/mirror.js';
-import { ANGLE_0, ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { hypot, tan } from '@ziroeda/libc/libm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { FLIP_DIRECTION, MIRRORVAL } from '@vyzorix/kimath/src/core/mirror.js';
+import { ANGLE_0, ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { hypot, tan } from '@vyzorix/libc/libm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   Perpendicular,
   ResizeD,
   type Vec2,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import { DEFAULT_COURTYARD_WIDTH } from '../../board_design_settings_defaults.js';
@@ -115,8 +115,8 @@ import { PCB_TEXT } from '../../pcb_text.js';
 import { PCB_ARC, PCB_TRACK, PCB_VIA } from '../../pcb_track.js';
 import { TEARDROP_TYPE } from '../../teardrop/teardrop_parameters.js';
 import { ZONE } from '../../zone.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const QUERY_MODEL_UUID_KEY = 'JLC_3DModel_Q';
 const MODEL_SIZE_KEY = 'JLC_3D_Size';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The master key, remembered on this device.
  *
@@ -20,7 +20,7 @@
  * there.
  */
 
-const DB = 'ziro-device-key';
+const DB = 'vyzorix-device-key';
 const STORE = 'key';
 const ID = 'account';
 

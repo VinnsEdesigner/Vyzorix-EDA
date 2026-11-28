@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FILEDLG_HOOK_NEW_LIBRARY` (include/widgets/filedlg_hook_new_library.h): the two radio buttons a
@@ -8,8 +8,8 @@
  * it did.
  */
 import { type JSX, useState } from 'react';
-import { RadioButton } from '@ziroeda/wx/controls.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { RadioButton } from '@vyzorix/wx/controls.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `wxFileDialogCustomizeHook`: what every customize hook shares. */
 export interface wxFileDialogCustomizeHook {

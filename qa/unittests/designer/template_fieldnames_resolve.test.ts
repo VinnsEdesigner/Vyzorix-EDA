@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TEMPLATES::resolveTemplates` (`common/template_fieldnames.cpp:249-274`), on TEMPLATES itself.
@@ -17,8 +17,8 @@ import {
   templateNamesNeedingTrim,
   transferTemplateFieldnames,
   type TemplateFieldname,
-} from '@ziroeda/common/template_fieldnames.js';
-import { MANDATORY_FIELDS } from '@ziroeda/eeschema/tools/properties.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { MANDATORY_FIELDS } from '@vyzorix/eeschema/tools/properties.js';
 
 const t = (name: string, visible = false, url = false): TemplateFieldname => ({
   name,

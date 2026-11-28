@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where the hosted libraries live.
@@ -62,7 +62,7 @@ export const libraryBase: { symbols: string; footprints: string } = {
  * Versioned in the name so a change to what we store here is a new bucket
  * rather than a migration; the old one is deleted on first use.
  */
-const INDEX_CACHE = 'ziroeda-library-index-v1';
+const INDEX_CACHE = 'vyzorix-library-index-v1';
 
 /** Cache Storage, or null where it is not available (insecure context, tests). */
 async function indexCache(): Promise<Cache | null> {

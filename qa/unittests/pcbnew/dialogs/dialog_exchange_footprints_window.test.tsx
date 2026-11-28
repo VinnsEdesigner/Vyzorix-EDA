@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_EXCHANGE_FOOTPRINTS's window (dialog_exchange_footprints.cpp) on its base: typing in a
@@ -14,7 +14,7 @@ import {
   DialogExchangeFootprints,
   ID_MATCH_FP_REF,
   ID_MATCH_FP_VAL,
-} from '@ziroeda/pcbnew/dialogs/dialog_exchange_footprints.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_exchange_footprints.js';
 
 afterEach(cleanup);
 

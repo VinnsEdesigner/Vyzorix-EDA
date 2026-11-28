@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_SYMBOL_LIBRARY_MANAGER` (eeschema/symbol_editor/lib_symbol_library_manager.cpp): the
@@ -9,7 +9,7 @@
  * Upstream it also owns the library tree's SYMBOL_TREE_SYNCHRONIZING_ADAPTER (`m_adapter`,
  * `Sync`); the tree here is still the window's, so that half arrives when the window does.
  */
-import { FIELD_T, MANDATORY_FIELDS } from '@ziroeda/common/template_fieldnames.js';
+import { FIELD_T, MANDATORY_FIELDS } from '@vyzorix/common/template_fieldnames.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import { SCH_FIELD } from '../sch_field.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';

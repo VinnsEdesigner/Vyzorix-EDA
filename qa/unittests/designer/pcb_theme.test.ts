@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB color themes (pcbnew/pcbTheme.ts): the two built-in
@@ -12,7 +12,7 @@ import {
   PCB_LAYER_COLORS,
   PCB_THEMES,
   themeByFilename,
-} from '@ziroeda/pcbnew/pcbTheme.js';
+} from '@vyzorix/pcbnew/pcbTheme.js';
 
 describe('pcb color themes', () => {
   it('registers the two KiCad built-ins under their COLOR_SETTINGS filenames', () => {

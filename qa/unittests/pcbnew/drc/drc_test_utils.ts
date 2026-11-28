@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `qa/pcbnew_utils/board_test_utils.cpp`'s `KI_TEST::LoadBoard`, for the DRC
  * regression suites: KiCad's own `qa/data/pcbnew` boards, read from the
  * pinned reference tree. A suite skips itself when the tree is not on disk.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PgmOrNull, SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import '@ziroeda/pcbnew/browser/drc_test_providers.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PgmOrNull, SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import '@vyzorix/pcbnew/browser/drc_test_providers.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 /** `GetPcbnewTestDataDir()`: the reference tree's `qa/data/pcbnew/`. */
 export const PCBNEW_TEST_DATA_DIR = '/home/akshay/kicad-reference/qa/data/pcbnew/';

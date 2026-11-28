@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_zone_connections.cpp`.
@@ -10,14 +10,14 @@
  * Errors generated:
  * - DRCE_STARVED_THERMAL
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { INTERSECTION } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { add, divideI, equal, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { INTERSECTION } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { add, divideI, equal, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { EXCLUDE_ZONES } from '../connectivity/connectivity_data.js';
 import { PAD_SHAPE } from '../padstack.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
@@ -26,7 +26,7 @@ import { ZONE_CONNECTION } from '../zones.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { type DRC_CONSTRAINT, DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_ZONE_CONNECTIONS extends DRC_TEST_PROVIDER {
   override GetName(): string {

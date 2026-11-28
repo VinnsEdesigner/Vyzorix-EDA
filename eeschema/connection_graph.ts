@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/connection_graph.h` / `connection_graph.cpp`: `CONNECTION_SUBGRAPH` and
@@ -25,14 +25,14 @@
  * reporter.
  */
 
-import { STD_UNORDERED_MAP, hashInt, hashWString } from '@ziroeda/libc/unordered_map.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { CONNECTIVITY_CANDIDATE } from '@ziroeda/common/eda_item_flags.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { STD_UNORDERED_MAP, hashInt, hashWString } from '@vyzorix/libc/unordered_map.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { CONNECTIVITY_CANDIDATE } from '@vyzorix/common/eda_item_flags.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BUS_ALIAS } from './bus_alias.js';
 import { ERC_ITEM } from './erc/erc_item.js';
 import { ERCE_T } from './erc/erc_settings.js';
@@ -50,8 +50,8 @@ import { type SCH_SHEET_LIST, SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCH_TEXT } from './sch_text.js';
 import type { SCHEMATIC } from './schematic.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The key a sheet path is looked up by (`std::hash<SCH_SHEET_PATH>` / `operator==`). */
 function sheetKey(aSheet: SCH_SHEET_PATH): string {

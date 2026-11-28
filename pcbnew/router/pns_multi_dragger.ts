@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::MULTI_DRAGGER`, dragging a bundle of tracks together. Counterpart:
@@ -39,8 +39,8 @@
  * - `SetMode` is empty and `Mode()` always answers `DM_CORNER`.
  */
 
-import { Direction45, Directions, AngleType } from '@ziroeda/kimath/src/geometry/direction45.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { Direction45, Directions, AngleType } from '@vyzorix/kimath/src/geometry/direction45.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { ObstacleSet, makeCollisionSearchContext } from './pns_node.js';
 import { type NetHandle } from './pns_item.js';
 import { PnsDragAlgo, PnsDragMode, toShoveSettings } from './pns_drag_algo.js';
@@ -61,7 +61,7 @@ import {
   segIntersectLines,
   segLineDistance,
   segLineProject,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 
 /** `MULTI_DRAGGER::MDRAG_LINE`, field for field. */
 interface MdragLine {
@@ -165,7 +165,7 @@ export {
   segIntersectLines,
   segLineDistance,
   segLineProject,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 
 /**
  * `DIRECTION_45::Opposite()`.
@@ -209,7 +209,7 @@ export function chainPointAlong(aChain: PnsLineChain, aPathLength: number): Vec2
  * it stops touching `aRef`, by binary search on its length.
  *
  * The probe is `l.Collide( &aRef, aNode, l.Layer(), &ctx )`, upstream's
- * spelling. It carried a local pairwise-segment stand-in until ZiroEDA issue
+ * spelling. It carried a local pairwise-segment stand-in until Vyzorix EDA issue
  * #484 was fixed — `PnsLine.shape()` answered null, `collideSimple` bailed
  * before it looked at any geometry, and `clipToOtherLine` therefore never
  * clipped. `PnsItem.shapes()` now hands the collision path the line's chain.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_field.h` / `pcbnew/pcb_field.cpp`: `PCB_FIELD`, a footprint
@@ -8,9 +8,9 @@
  * Not here: `Serialize`/`Deserialize` (protobuf) and `PCB_FIELD_DESC`.
  */
 
-import { ResolveTextVars, type TextVarResolverFn } from '@ziroeda/common/common.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+import { ResolveTextVars, type TextVarResolverFn } from '@vyzorix/common/common.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -26,27 +26,27 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { GetDefaultVariantName, IsURL, unescapeString } from '@ziroeda/common/string_utils.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { GetDefaultVariantName, IsURL, unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   FIELD_T,
   GetCanonicalFieldName,
   GetUserFieldName,
   DO_TRANSLATE,
-} from '@ziroeda/common/template_fieldnames.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KIUI_EllipsizeMenuText } from '@ziroeda/common/widgets/ui_common.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KIUI_EllipsizeMenuText } from '@vyzorix/common/widgets/ui_common.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_ITEM } from './board_item.js';
 import type { PCB_VIEW_FOR_LOD } from './pcb_shape.js';
 import type { FOOTPRINT } from './footprint.js';
 import { PCB_TEXT } from './pcb_text.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `wxString::CmpNoCase`. */
 function cmpNoCase(a: string, b: string): number {

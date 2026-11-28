@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/tool/edit_points.cpp`, `edit_constraints.cpp` and
  * `preview_items/angle_item.cpp`. Every expectation is worked by hand from the
  * C++, never read back off the code.
  */
 import { describe, expect, it } from 'vitest';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import '@ziroeda/common/font/stroke_font.js';
-import { ANGLE_ITEM } from '@ziroeda/common/preview_items/angle_item.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import '@vyzorix/common/font/stroke_font.js';
+import { ANGLE_ITEM } from '@vyzorix/common/preview_items/angle_item.js';
 import {
   computeNearest,
   EC_45DEGREE,
@@ -21,11 +21,11 @@ import {
   EC_VERTICAL,
   GRID_CONSTRAINT_TYPE,
   type GRID_HELPER,
-} from '@ziroeda/common/tool/edit_constraints.js';
-import { EDIT_LINE, EDIT_POINT, EDIT_POINTS } from '@ziroeda/common/tool/edit_points.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/edit_constraints.js';
+import { EDIT_LINE, EDIT_POINT, EDIT_POINTS } from '@vyzorix/common/tool/edit_points.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const pos = (p: EDIT_POINT): VECTOR2I => p.GetPosition();
 

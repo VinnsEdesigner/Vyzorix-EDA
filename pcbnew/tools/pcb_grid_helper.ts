@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_GRID_HELPER` — `pcbnew/tools/pcb_grid_helper.{h,cpp}`, a subclass of
@@ -47,33 +47,33 @@
  * a {@link PcbGridState} — see {@link PCB_GRID_HELPER.SetState}.
  */
 
-import { segIntersectLines, segSquaredDistanceToPoint } from '@ziroeda/kimath/src/geometry/seg.js';
-import { circleIntersectLine } from '@ziroeda/kimath/src/geometry/circle.js';
-import { toVECTOR2I, type Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { type ANCHOR, ANCHOR_FLAGS, GRID_HELPER } from '@ziroeda/common/tool/grid_helper.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { CONSTRUCTION_GEOM_DRAWABLE } from '@ziroeda/common/preview_items/construction_geom.js';
+import { segIntersectLines, segSquaredDistanceToPoint } from '@vyzorix/kimath/src/geometry/seg.js';
+import { circleIntersectLine } from '@vyzorix/kimath/src/geometry/circle.js';
+import { toVECTOR2I, type Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { type ANCHOR, ANCHOR_FLAGS, GRID_HELPER } from '@vyzorix/common/tool/grid_helper.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { CONSTRUCTION_GEOM_DRAWABLE } from '@vyzorix/common/preview_items/construction_geom.js';
 import {
   type CONSTRUCTION_ITEM_BATCH,
   CONSTRUCTION_MANAGER_SOURCE,
-} from '@ziroeda/common/tool/construction_manager.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import { HALF_LINE } from '@ziroeda/kimath/src/geometry/half_line.js';
-import { LINE } from '@ziroeda/kimath/src/geometry/line.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+} from '@vyzorix/common/tool/construction_manager.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import { HALF_LINE } from '@vyzorix/kimath/src/geometry/half_line.js';
+import { LINE } from '@vyzorix/kimath/src/geometry/line.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import {
   INTERSECTION_VISITOR,
   type INTERSECTABLE_GEOM,
-} from '@ziroeda/kimath/src/geometry/intersection.js';
+} from '@vyzorix/kimath/src/geometry/intersection.js';
 import {
   GetNearestPoint,
   GetNearestPointOfAny,
   type NEARABLE_GEOM,
-} from '@ziroeda/kimath/src/geometry/nearest.js';
+} from '@vyzorix/kimath/src/geometry/nearest.js';
 import {
   PT_CENTER,
   PT_CORNER,
@@ -84,23 +84,23 @@ import {
   PT_ON_ELEMENT,
   PT_QUADRANT,
   TYPED_POINT2I,
-} from '@ziroeda/kimath/src/geometry/point_types.js';
-import { BOX2ISafe } from '@ziroeda/kimath/src/math/box2.js';
-import { KIGEOM_GetOvalKeyPoints, OVAL_KEY_POINTS } from '@ziroeda/kimath/src/geometry/oval.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { LAYER_ITEM_PAIR } from '@ziroeda/common/view/view.js';
+} from '@vyzorix/kimath/src/geometry/point_types.js';
+import { BOX2ISafe } from '@vyzorix/kimath/src/math/box2.js';
+import { KIGEOM_GetOvalKeyPoints, OVAL_KEY_POINTS } from '@vyzorix/kimath/src/geometry/oval.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { LAYER_ITEM_PAIR } from '@vyzorix/common/view/view.js';
 import {
   GAL_LAYER_ID,
   IsCopperLayer,
   IsInnerCopperLayer,
   IsPcbLayer,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/common/layer_id.js';
 import { PAD_SHAPE, PADSTACK, PADSTACK_MODE } from '../padstack.js';
 import type { FOOTPRINT } from '../footprint.js';
 import type { PCB_ARC, PCB_TRACK } from '../pcb_track.js';
@@ -115,22 +115,22 @@ import type {
 import type { PCB_BARCODE } from '../pcb_barcode.js';
 import type { PCB_GROUP } from '../pcb_group.js';
 import type { BOARD_ITEM } from '../board_item.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   KIGEOM_BoxToSegs,
   KIGEOM_GetCircleKeyPoints,
-} from '@ziroeda/kimath/src/geometry/shape_utils.js';
+} from '@vyzorix/kimath/src/geometry/shape_utils.js';
 import type { PCB_REFERENCE_IMAGE } from '../pcb_reference_image.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import type { PAD } from '../pad.js';
 import type { MAGNETIC_SETTINGS } from '../pcbnew_settings.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
 import { MAGNETIC_OPTIONS } from '../pcbnew_settings.js';
-import { arcSliceContainsPoint } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import { arcCenterI } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+import { arcSliceContainsPoint } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import { arcCenterI } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 
 /** `SEG`, and the shape every segment type in this tree already has. */
 export interface GridSeg {

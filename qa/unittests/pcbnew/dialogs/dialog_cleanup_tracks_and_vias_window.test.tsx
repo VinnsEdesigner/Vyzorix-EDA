@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_CLEANUP_TRACKS_AND_VIAS's window (dialog_cleanup_tracks_and_vias.cpp) on its base: the
@@ -12,8 +12,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DIALOG_CLEANUP_TRACKS_AND_VIAS,
   DialogCleanupTracksAndVias,
-} from '@ziroeda/pcbnew/dialogs/dialog_cleanup_tracks_and_vias.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_cleanup_tracks_and_vias.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
 import { GLOBAL_EDIT_TEST_FRAME } from '../support/global_edit_test_frame.js';
 import { toolHarness, U } from '../support/pcb_tool_harness.js';
 

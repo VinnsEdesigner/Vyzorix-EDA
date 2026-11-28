@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GerbView's "Crosshair modes" group is THREE modes, not a two-way toggle.
@@ -25,7 +25,7 @@
  * wiring was two-valued, which is why this is a frame fix and not a GAL one.
  */
 import { describe, expect, it } from 'vitest';
-import { crosshairSegments } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
+import { crosshairSegments } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
 
 describe('the geometry each mode draws', () => {
   const cursor = { x: 100, y: 50 };

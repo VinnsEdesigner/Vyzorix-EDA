@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Display Options — `PANEL_SYM_DISPLAY_OPTIONS`
@@ -22,7 +22,7 @@ import { join } from 'node:path';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
 import {
   crosshairToggleId,
   crosshairToggleMode,
@@ -30,7 +30,7 @@ import {
   persistSymbolToggle,
   SESSION_TOGGLES,
   symbolTogglesFromSettings,
-} from '@ziroeda/eeschema/symbol_editor/toggles.js';
+} from '@vyzorix/eeschema/symbol_editor/toggles.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -173,7 +173,7 @@ describe('the embedded PANEL_GAL_OPTIONS is live', () => {
 
   it('passes the symbol editor’s own window slice, not eeschema’s', () => {
     const src = read('editors/symbol/prefs/PanelSymbolEditorDisplayOptions.tsx');
-    expect(src).toContain("from '@ziroeda/common/dialogs/panel_gal_options.js'");
+    expect(src).toContain("from '@vyzorix/common/dialogs/panel_gal_options.js'");
     expect(src).toContain('win={symbolEditor.window}');
     expect(src).not.toContain('ctx.eeschema');
   });

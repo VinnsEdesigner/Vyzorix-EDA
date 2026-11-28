@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * MAIL_PCB_GET_NETLIST (cross-probing.cpp:539-587) as `formatPcbNetlist`: one (ref …) per
@@ -8,9 +8,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { formatPcbNetlist } from '@ziroeda/pcbnew/cross-probing.js';
-import { FOOTPRINT_ATTR_T } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { formatPcbNetlist } from '@vyzorix/pcbnew/cross-probing.js';
+import { FOOTPRINT_ATTR_T } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const SOURCE = readFileSync(
   resolve(__dirname, '../../data/pcbnew/plot/gerber_oracle.kicad_pcb'),

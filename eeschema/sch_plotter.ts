@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_PLOTTER: schematic print/plot output (was `designer/src/editors/schematic/
@@ -20,45 +20,45 @@ import {
   ExpandTextVars,
   ResolveShownText,
   type TextVarResolverFn,
-} from '@ziroeda/common/common.js';
+} from '@vyzorix/common/common.js';
 import type { LibSymbol, SchField, SchLabel, SchSymbol, Schematic } from './index.js';
 import { busJunctionIds } from './connectivity/bus.js';
-import type { WksSheet } from '@ziroeda/common';
+import type { WksSheet } from '@vyzorix/common';
 import type { Theme } from './sch_render_settings.js';
 import { renderSchematic, paperSizeIU, setVectorText } from './sch_painter.js';
 import type { RenderOpts } from './sch_render_settings.js';
 import { zlibSync } from 'fflate';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { fracture, type Polygon } from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { COLOR4D_BLACK, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { plotterRenderSettings } from '@ziroeda/common/render_settings.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { fracture, type Polygon } from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { COLOR4D_BLACK, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { plotterRenderSettings } from '@vyzorix/common/render_settings.js';
 import {
   DXF_UNITS,
   FILL_T,
   PLOT_FORMAT,
   type PLOTTER,
   plotterPageInfo,
-} from '@ziroeda/common/plotters/plotter.js';
-import { DXF_PLOTTER } from '@ziroeda/common/plotters/DXF_plotter.js';
+} from '@vyzorix/common/plotters/plotter.js';
+import { DXF_PLOTTER } from '@vyzorix/common/plotters/DXF_plotter.js';
 import {
   PDF_PLOTTER,
   pdfRenderSettings,
   type PdfBox2,
-} from '@ziroeda/common/plotters/PDF_plotter.js';
-import { PS_PLOTTER } from '@ziroeda/common/plotters/PS_plotter.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
-import { PlotDrawingSheet } from '@ziroeda/common/plotters/common_plot_functions.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { serializeDrawingSheet } from '@ziroeda/common/drawing_sheet/write.js';
+} from '@vyzorix/common/plotters/PDF_plotter.js';
+import { PS_PLOTTER } from '@vyzorix/common/plotters/PS_plotter.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
+import { PlotDrawingSheet } from '@vyzorix/common/plotters/common_plot_functions.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { serializeDrawingSheet } from '@vyzorix/common/drawing_sheet/write.js';
 import {
   MAX_PAGE_SIZE_EESCHEMA_MM,
   MIN_PAGE_SIZE_MM,
   PAGE_INFO,
   PAGE_SIZE_TYPE,
-} from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+} from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 import { getPageSettings } from './tools/page_settings.js';
 import { refId } from './tools/hittest.js';
 import { schSymbolLibraryName } from './lib_symbol.js';
@@ -76,15 +76,15 @@ import type { SCHEMATIC } from './schematic.js';
 import { SCH_SHEET_LIST, type SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_SCREEN } from './sch_screen.js';
 import type { SCH_RENDER_SETTINGS } from './sch_render_settings.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   type Reporter,
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
-} from '@ziroeda/common/reporter.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/reporter.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const MM = 10000; // IU per mm (matches the renderer)
 

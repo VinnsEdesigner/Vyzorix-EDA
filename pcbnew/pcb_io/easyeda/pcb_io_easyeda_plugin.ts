@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp` / `.h`: the EasyEDA
@@ -18,23 +18,23 @@ import {
   JSON_EXCEPTION,
   type JSON_VALUE,
   parseJsonDiscarding,
-} from '@ziroeda/common/io/easyeda/easyeda_parser_structs.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { F_Cu, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { atoi } from '@ziroeda/libc/stdlib.js';
-import { wxSplit } from '@ziroeda/common/string_utils.js';
-import { wxZipInputStream } from '@ziroeda/wx/zipstrm.js';
-import { ANGLE_0, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/io/easyeda/easyeda_parser_structs.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { F_Cu, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { atoi } from '@vyzorix/libc/stdlib.js';
+import { wxSplit } from '@vyzorix/common/string_utils.js';
+import { wxZipInputStream } from '@vyzorix/wx/zipstrm.js';
+import { ANGLE_0, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import { BOARD } from '../../board.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { type FOOTPRINT_MAP, PCB_IO_EASYEDA_PARSER } from './pcb_io_easyeda_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface FOUND {
   js: JSON_VALUE;

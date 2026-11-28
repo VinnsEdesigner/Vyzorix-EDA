@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/tool/grid_helper.cpp` and `common/preview_items/snap_indicator.cpp`.
  * Every expectation is worked by hand from the C++, never read back off the
  * code under test.
  */
 import { describe, expect, it } from 'vitest';
-import { computeNearest, GRID_HELPER } from '@ziroeda/common/tool/grid_helper.js';
+import { computeNearest, GRID_HELPER } from '@vyzorix/common/tool/grid_helper.js';
 import {
   cornerIconPlan,
   pickSnapIcon,
   quadrantPointIconPlan,
-} from '@ziroeda/common/preview_items/snap_indicator.js';
+} from '@vyzorix/common/preview_items/snap_indicator.js';
 import {
   PT_CORNER,
   PT_END,
@@ -19,7 +19,7 @@ import {
   PT_NONE,
   PT_ON_ELEMENT,
   PT_QUADRANT,
-} from '@ziroeda/kimath/src/geometry/point_types.js';
+} from '@vyzorix/kimath/src/geometry/point_types.js';
 
 describe('computeNearest (GRID_HELPER::computeNearest, grid_helper.cpp:445-450)', () => {
   it('rounds half away from zero, both directions', () => {

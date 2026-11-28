@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Tuning Profiles page's calculator button
@@ -7,8 +7,8 @@
  * reads off the stackup, and the four line calculations.
  */
 import { describe, expect, it } from 'vitest';
-import { FromUserUnit, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { FromUserUnit, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   CalculationType,
   RHO,
@@ -16,15 +16,15 @@ import {
   getMicrostripBoardParameters,
   getStackupLayerId,
   getStriplineBoardParameters,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_tuning_profile_info.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_tuning_profile_info.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   coupledMicrostripAnalyze,
   coupledStriplineAnalyze,
   microstripAnalyze,
   striplineAnalyze,
   unitPropagationDelay,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 
 /** A 4-layer default stackup: 0.035 mm copper, FR4 dielectrics at εr 4.5, tanδ 0.02. */
 function fourLayer(): BOARD {

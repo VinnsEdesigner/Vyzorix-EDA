@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The master key, between this origin's tabs.
  *
@@ -28,7 +28,7 @@
 
 import { base64ToBytes, bytesToBase64 } from '../cloud/crypto.js';
 
-const CHANNEL = 'ziro.mk';
+const CHANNEL = 'vyzorix.mk';
 
 /** How long a tab waits to hear from a sibling before concluding it is alone. */
 export const ASK_TIMEOUT_MS = 300;

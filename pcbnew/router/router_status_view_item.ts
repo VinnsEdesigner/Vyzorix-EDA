@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ROUTER_STATUS_VIEW_ITEM` — `pcbnew/router/router_status_view_item.{h,cpp}`.
@@ -43,20 +43,20 @@
  * when a hint grows it; only the bottom edge (`offset.y + size.y`) does.
  */
 
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { type Color4d, parseColor4d, withAlpha } from '@ziroeda/common/gal/color4d.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { GR_TEXT_H_ALIGN_T, TEXT_ATTRIBUTES } from '@ziroeda/common/font/text_attributes.js';
-import { GRTextWidth } from '@ziroeda/common/gr_text.js';
-import { GetConstantGlyphHeight } from '@ziroeda/common/preview_items/preview_utils.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { type Color4d, parseColor4d, withAlpha } from '@vyzorix/common/gal/color4d.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { GR_TEXT_H_ALIGN_T, TEXT_ATTRIBUTES } from '@vyzorix/common/font/text_attributes.js';
+import { GRTextWidth } from '@vyzorix/common/gr_text.js';
+import { GetConstantGlyphHeight } from '@vyzorix/common/preview_items/preview_utils.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
 
 /** `wxSYS_COLOUR_BTNFACE` — see the module doc comment for the citation. */
 const BTNFACE: Color4d = parseColor4d('#373737');

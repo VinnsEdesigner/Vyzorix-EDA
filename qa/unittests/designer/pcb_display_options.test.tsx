@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > PCB Editor > Display Options — `PANEL_DISPLAY_OPTIONS` with
@@ -13,23 +13,23 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PreferencesDialog } from '@ziroeda/designer/src/dialogs/PreferencesDialog.js';
-import { resetPrefsPanelCache } from '@ziroeda/designer/src/dialogs/prefs/lazy_pages.js';
+import { PreferencesDialog } from '@vyzorix/designer/src/dialogs/PreferencesDialog.js';
+import { resetPrefsPanelCache } from '@vyzorix/designer/src/dialogs/prefs/lazy_pages.js';
 import {
   PCBNEW_DEFAULTS,
   PCB_DISPLAY_DEFAULTS,
   settings,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 import {
   NET_NAMES_CHOICES,
   TRACK_CLEARANCE_CHOICES,
-} from '@ziroeda/pcbnew/dialogs/panel_display_options.js';
+} from '@vyzorix/pcbnew/dialogs/panel_display_options.js';
 import {
   crosshairToggleId,
   foldPcbToggle,
   isStoredPcbToggle,
   pcbTogglesFromSettings,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 const SLOW = 60000;
 

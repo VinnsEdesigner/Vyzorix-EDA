@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/remote_provider_metadata.cpp` / `include/remote_provider_metadata.h`:
@@ -15,8 +15,8 @@ import {
   RemoteProviderJsonString,
   ValidateRemoteUrlSecurity,
 } from './remote_provider_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export enum REMOTE_PROVIDER_AUTH_TYPE {
   NONE,

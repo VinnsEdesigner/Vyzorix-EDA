@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_3D_VIEWER_FRAME` — the ONE 3D viewer window the suite has.
@@ -29,8 +29,8 @@
  * `DISPLAY_FOOTPRINTS_FRAME` owns a one-footprint `BOARD` and `Update3DView`
  * ships that.
  */
-import { ShowTextEntryModal } from '@ziroeda/common/dialogs/dialog_text_entry.js';
-import { IsOK } from '@ziroeda/common/confirm.js';
+import { ShowTextEntryModal } from '@vyzorix/common/dialogs/dialog_text_entry.js';
+import { IsOK } from '@vyzorix/common/confirm.js';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   useCommonSettings,
@@ -38,14 +38,14 @@ import {
   useViewer3dSettings,
 } from '../../prefs/useSettings.js';
 import { VIEWER3D_DEFAULTS } from '../../prefs/settings.js';
-import { registerAiBridge } from '@ziroeda/ai';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import type { BOARD_3D_HANDLE } from '@ziroeda/3d-viewer/viewer3d_types.js';
-import { MenuBar } from '@ziroeda/wx/menu_ui.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
+import { registerAiBridge } from '@vyzorix/ai';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import type { BOARD_3D_HANDLE } from '@vyzorix/3d-viewer/viewer3d_types.js';
+import { MenuBar } from '@vyzorix/wx/menu_ui.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
 // From the types module, NOT from pcb3d.js: naming a type out of that file
 // makes tsc resolve its three.js / occt-import-js chain, which qa has no types
 // for. The runtime import below stays lazy, which is the point — three.js only
@@ -56,21 +56,21 @@ import type {
   Grid3D,
   View3DDir,
   Viewer3dRenderOptions,
-} from '@ziroeda/3d-viewer/viewer3d_types.js';
-import { VIEWER3D_DEFAULT_TOOLBARS } from '@ziroeda/3d-viewer/toolbars_3d.js';
+} from '@vyzorix/3d-viewer/viewer3d_types.js';
+import { VIEWER3D_DEFAULT_TOOLBARS } from '@vyzorix/3d-viewer/toolbars_3d.js';
 import { useToolbarEntries } from '../../ui/useToolbarEntries.js';
-import { buildViewer3DMenus } from '@ziroeda/3d-viewer/3d_menubar.js';
-import { VIEWER_3D_FRAME_NAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { stackupColors } from '@ziroeda/3d-viewer/board_adapter_colors.js';
+import { buildViewer3DMenus } from '@vyzorix/3d-viewer/3d_menubar.js';
+import { VIEWER_3D_FRAME_NAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { stackupColors } from '@vyzorix/3d-viewer/board_adapter_colors.js';
 import { MODELS3D_HOST } from '../../libraryHosts.js';
 import './viewer3d_cache_shim.js';
-import { Appearance3DPanel } from '@ziroeda/3d-viewer/dialogs/appearance_controls_3d.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
+import { Appearance3DPanel } from '@vyzorix/3d-viewer/dialogs/appearance_controls_3d.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
 import { settings } from '../../prefs/settings.js';
-import { parseColor4d, toCssColor, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { pcbLayerIdOf, plotLayerSelection } from '@ziroeda/3d-viewer/board_3d_layers.js';
-import { PCB_LAYER_COLORS } from '@ziroeda/pcbnew/pcbTheme.js';
+import { parseColor4d, toCssColor, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { pcbLayerIdOf, plotLayerSelection } from '@vyzorix/3d-viewer/board_3d_layers.js';
+import { PCB_LAYER_COLORS } from '@vyzorix/pcbnew/pcbTheme.js';
 import {
   FOLLOW_PCB,
   FOLLOW_PLOT_SETTINGS,
@@ -90,8 +90,8 @@ import {
   type Layer3dFlag,
   type LayerPreset3d,
   type PcbEditorVisibility,
-} from '@ziroeda/3d-viewer/viewer3d_appearance.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/3d-viewer/viewer3d_appearance.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `EDA_PANE().Name( "LayersManager" ).Right()…MinSize( FromDIP( 180 ), -1 )
@@ -498,7 +498,7 @@ export function Viewer3DFrame({
     let cancelled = false;
     setReady(false);
     const el = hostRef.current;
-    void import('@ziroeda/3d-viewer/pcb3d.js').then(({ mount3DViewer }) => {
+    void import('@vyzorix/3d-viewer/pcb3d.js').then(({ mount3DViewer }) => {
       if (cancelled) return;
       const opts = sceneOptionsRef.current;
       try {

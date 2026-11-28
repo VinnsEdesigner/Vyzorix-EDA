@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME::ImportSymbol` (eeschema/symbol_editor/symbol_editor_import_export.cpp): symbols
@@ -10,17 +10,17 @@
  * methods. DIALOG_IMPORT_SYMBOL_SELECT is the window's: it fills the selection and the conflict
  * resolutions of the IMPORT_SYMBOL_SELECT this hands it (SYMBOL_IMPORT_MANAGER is its logic).
  */
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { ESCAPE_CONTEXT, EscapeString } from '@ziroeda/common/string_utils.js';
-import { wxFD_FILE_MUST_EXIST, wxFD_OPEN } from '@ziroeda/wx/defs.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { ESCAPE_CONTEXT, EscapeString } from '@vyzorix/common/string_utils.js';
+import { wxFD_FILE_MUST_EXIST, wxFD_OPEN } from '@vyzorix/wx/defs.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { SCH_FILE_T, SCH_FILE_T_vector, SCH_IO_MGR } from '../sch_io/sch_io_mgr.js';
 import { CONFLICT_RESOLUTION } from '../symbol_import_manager.js';
 import type { SYMBOL_EDIT_FRAME } from './symbol_edit_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `DIALOG_IMPORT_SYMBOL_SELECT( this, aFilePath, aDestLibrary, aPluginType )`'s inputs, and what its

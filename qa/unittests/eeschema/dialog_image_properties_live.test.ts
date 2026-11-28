@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_IMAGE_PROPERTIES (dialog_image_properties.cpp) on a live bitmap: the position through
@@ -7,10 +7,10 @@
  * is 0.254 mm and 10 mils), scale, the image as the editor's PNG; OK as one "Image Properties"
  * commit, a changed PNG read back.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { DIALOG_IMAGE_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_image_properties.js';
-import { SCH_BITMAP } from '@ziroeda/eeschema/sch_bitmap.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { DIALOG_IMAGE_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_image_properties.js';
+import { SCH_BITMAP } from '@vyzorix/eeschema/sch_bitmap.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

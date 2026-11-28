@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Four details of KiCad's fill that a whole-board fixture only pins by
  * accident, each re-derived from the C++ (and, where noted, from KiCad's own
@@ -20,16 +20,16 @@
  *    sits exactly on the end of the spoke beside it (hackrf-one's U21).
  */
 
-import { ErrorLoc } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ErrorLoc } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import {
   chainPointInside,
   simplify,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ConvertOutlineToPolygon } from '@ziroeda/pcbnew/convert_shape_list_to_polygon.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { arcConvertToPolyline } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ConvertOutlineToPolygon } from '@vyzorix/pcbnew/convert_shape_list_to_polygon.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { arcConvertToPolyline } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import { describe, expect, it } from 'vitest';
 
 const MM = (v: number): number => Math.round(v * 1_000_000);

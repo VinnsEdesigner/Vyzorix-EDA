@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Diffing and splicing a keyed collection, shared by every document type that
  * syncs live: `pcb_diff.ts` for boards, `sch_diff.ts` for sheets.

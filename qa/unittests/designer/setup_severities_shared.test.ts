@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One Violation Severity panel, the way KiCad has one.
@@ -21,12 +21,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ERC_ITEMS } from '@ziroeda/eeschema';
+import { ERC_ITEMS } from '@vyzorix/eeschema';
 import {
   groupSeverityItems,
   type SeverityGroup,
-} from '@ziroeda/common/dialogs/panel_setup_severities.js';
-import { DRC_CATEGORIES } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
+} from '@vyzorix/common/dialogs/panel_setup_severities.js';
+import { DRC_CATEGORIES } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
@@ -42,7 +42,7 @@ describe('the two Setup dialogs share one severities panel', () => {
       ['schematic', SCH],
       ['pcb', PCB],
     ] as const) {
-      expect(src, name).toContain('@ziroeda/common/dialogs/panel_setup_severities.js');
+      expect(src, name).toContain('@vyzorix/common/dialogs/panel_setup_severities.js');
       // Neither copy may grow its own radio buttons again.
       expect(src, name).not.toContain('type="radio"');
       expect(src, name).not.toContain("label: 'Warning'");

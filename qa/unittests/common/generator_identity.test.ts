@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * We must not identify ourselves as KiCad or any of its programs
@@ -22,7 +22,7 @@ import {
   GENERATOR_APPLICATION,
   GENERATOR_VENDOR,
   GENERATOR_VERSION,
-} from '@ziroeda/common/generator.js';
+} from '@vyzorix/common/generator.js';
 
 /** KiCad's own program names, as they appear in `(generator ...)` tokens. */
 const KICAD_PROGRAM_NAMES = [
@@ -108,14 +108,14 @@ function emittedGenerators(text: string): string[] {
 
 describe('generator identity', () => {
   it('names the application, not the company', () => {
-    // The company and the application are both ZiroEDA now -- the app was
+    // The company and the application are both Vyzorix EDA now -- the app was
     // renamed to the company's name. The format still asks the two questions
     // separately (Gerber X2's `.GenerationSoftware`), and gets one answer
     // twice, which is honest. The generator
     // token names the program that wrote the file, so it is the application.
-    expect(GENERATOR).toBe('ziroeda');
-    expect(GENERATOR_APPLICATION).toBe('ZiroEDA');
-    expect(GENERATOR_VENDOR).toBe('ZiroEDA');
+    expect(GENERATOR).toBe('vyzorix');
+    expect(GENERATOR_APPLICATION).toBe('Vyzorix EDA');
+    expect(GENERATOR_VENDOR).toBe('Vyzorix EDA');
   });
 
   it('reads every package it names', () => {

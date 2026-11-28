@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * An account's wrapped keys, between the crypto core and the `account_keys`
  * table (supabase/migrations/20260910120000_account_keys.sql).
@@ -88,7 +88,7 @@ export async function storeWrappedAccount(
  * A new tab has no copy of its own and asks its siblings for one first
  * (`tab_keys.ts`); only a tab with no unlocked sibling asks for the password.
  */
-const MASTER_KEY = 'ziro.mk';
+const MASTER_KEY = 'vyzorix.mk';
 
 export function rememberMasterKey(masterKey: Uint8Array): void {
   try {

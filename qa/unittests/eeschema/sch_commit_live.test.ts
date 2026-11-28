@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_COMMIT (eeschema stage E3b).  The cases marked "qa:" are KiCad's own
@@ -7,26 +7,26 @@
  * recording frame standing in for SCH_EDIT_FRAME as the tool manager's holder.
  */
 import { describe, expect, it } from 'vitest';
-import { CHANGE_TYPE } from '@ziroeda/common/commit.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IS_MOVING, SELECTED, SELECTED_BY_DRAG } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { TOOLS_HOLDER } from '@ziroeda/common/tool/tools_holder.js';
-import { type PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_COMMIT, SKIP_UNDO } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { CHANGE_TYPE } from '@vyzorix/common/commit.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IS_MOVING, SELECTED, SELECTED_BY_DRAG } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { TOOLS_HOLDER } from '@vyzorix/common/tool/tools_holder.js';
+import { type PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_COMMIT, SKIP_UNDO } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 describe('SCH_COMMIT (qa: test_sch_commit.cpp)', () => {
   it('RecursesThroughGroups', () => {

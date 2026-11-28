@@ -12,12 +12,12 @@
  * already-normalised terms, which is the whole of the change.
  */
 import { readFileSync } from 'node:fs';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib } from '@ziroeda/eeschema';
-import { searchTerm, type SearchTerm } from '@ziroeda/common';
-import { libTreeItem } from '@ziroeda/designer/src/editors/schematic/symbols/lib_tree_item.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema';
+import { searchTerm, type SearchTerm } from '@vyzorix/common';
+import { libTreeItem } from '@vyzorix/designer/src/editors/schematic/symbols/lib_tree_item.js';
 
-const DIR = '/home/akshay/ziro-perf-fixtures/symbols';
+const DIR = '/home/akshay/vyzorix-perf-fixtures/symbols';
 interface Entry {
   name: string;
   symbols: string[];

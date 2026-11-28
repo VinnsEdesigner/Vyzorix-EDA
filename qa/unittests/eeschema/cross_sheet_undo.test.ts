@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One undo stack for the whole project, on the frame — not one per sheet.
@@ -24,13 +24,13 @@
  *     items on two sheets, which is worse than the edit it meant to revert.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { ProjectHistory, History, type EditCommand } from '@ziroeda/eeschema/tools/command.js';
-import { addItems, deleteByIds } from '@ziroeda/eeschema/tools/mutate.js';
-import { setPageSettingsCommand, getPageSettings } from '@ziroeda/eeschema/tools/page_settings.js';
-import { makeJunctionWithUuid } from '@ziroeda/eeschema/tools/build.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { ProjectHistory, History, type EditCommand } from '@vyzorix/eeschema/tools/command.js';
+import { addItems, deleteByIds } from '@vyzorix/eeschema/tools/mutate.js';
+import { setPageSettingsCommand, getPageSettings } from '@vyzorix/eeschema/tools/page_settings.js';
+import { makeJunctionWithUuid } from '@vyzorix/eeschema/tools/build.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const doc = (body: string): Schematic =>
   readSchematic(

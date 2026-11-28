@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SEG`, the single implementation.
@@ -13,7 +13,7 @@
  * rounding direction or an overflow is one those copies got wrong.
  */
 import { describe, expect, it } from 'vitest';
-import type { Seg } from '@ziroeda/kimath/src/geometry/corner_operations.js';
+import type { Seg } from '@vyzorix/kimath/src/geometry/corner_operations.js';
 import {
   segCollinear,
   segContains,
@@ -27,8 +27,8 @@ import {
   segNearestPoint,
   segNearestPointToSeg,
   segSquaredDistanceToPoint,
-} from '@ziroeda/kimath/src/geometry/seg.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const S = (ax: number, ay: number, bx: number, by: number): Seg => ({
   a: { x: ax, y: ay },

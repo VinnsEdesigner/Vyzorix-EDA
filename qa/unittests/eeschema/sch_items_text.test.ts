@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The text and shape classes of the live model (eeschema stage E3): `SCH_TEXT`,
@@ -9,12 +9,12 @@
  * 50 mil = 12700 IU high.
  */
 import { describe, expect, it } from 'vitest';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   LABEL_FLAG_SHAPE,
   SCH_DIRECTIVE_LABEL,
@@ -22,10 +22,10 @@ import {
   SCH_HIERLABEL,
   SCH_LABEL,
   SPIN_STYLE,
-} from '@ziroeda/eeschema/sch_label.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_TEXTBOX } from '@ziroeda/eeschema/sch_textbox.js';
+} from '@vyzorix/eeschema/sch_label.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_TEXTBOX } from '@vyzorix/eeschema/sch_textbox.js';
 
 describe('SPIN_STYLE', () => {
   it('rotates and mirrors as the C++ switch tables do', () => {

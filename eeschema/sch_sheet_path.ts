@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Sheet-path page numbers. Counterpart: `eeschema/sch_sheet_path.cpp`
@@ -19,9 +19,9 @@
 import type { LEGACY_SYMBOL_INSTANCE, SchSheet, SheetInstance, Schematic } from './types.js';
 import { AddHierarchicalReference, GetRef, GetUnitSelection } from './sch_symbol.js';
 import type { EditCommand } from './tools/command.js';
-import { str } from '@ziroeda/sexpr';
-import type { SList } from '@ziroeda/sexpr';
-import { strNumCmp } from '@ziroeda/common';
+import { str } from '@vyzorix/sexpr';
+import type { SList } from '@vyzorix/sexpr';
+import { strNumCmp } from '@vyzorix/common';
 
 /**
  * The instance key for the sheet identified by `chain` (the sheet-symbol uuids
@@ -249,13 +249,13 @@ export function SheetInstanceView(doc: Schematic, aInstancePath: string): Schema
 // that text instead.
 // ---------------------------------------------------------------------------
 
-import { ESCAPE_CONTEXT, EscapeString } from '@ziroeda/common/string_utils.js';
-import { type KIID, KIID_PATH, niluuid } from '@ziroeda/common/kiid.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ESCAPE_CONTEXT, EscapeString } from '@vyzorix/common/string_utils.js';
+import { type KIID, KIID_PATH, niluuid } from '@vyzorix/common/kiid.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { AUTOPLACE_ALGO, SCH_ITEM } from './sch_item.js';
 import type { SCH_SCREEN } from './sch_screen.js';
 import type { SCH_SHEET } from './sch_sheet.js';
@@ -266,7 +266,7 @@ import {
   multiUnitEntries,
   type SCH_MULTI_UNIT_REFERENCE_MAP,
 } from './sch_reference_list.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `SYMBOL_FILTER`. */
 export enum SYMBOL_FILTER {

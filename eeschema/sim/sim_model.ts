@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Simulation model resolution for ERC. Counterpart: `eeschema/sim/sim_model.cpp`
@@ -20,7 +20,7 @@
  * reading the type.
  */
 
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
 import {
   SIM_DEVICE_FIELD,
   SIM_DEVICE_FIELD_VALUES,
@@ -31,7 +31,7 @@ import {
   SIM_TYPE_FIELD,
   SIM_TYPES,
 } from './sim_model_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** One diagnostic, as the reporter would have collected it. */
 export interface SimModelIssue {

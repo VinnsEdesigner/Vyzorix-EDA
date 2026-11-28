@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two content sniffs GerbView's Open Autodetected File(s) runs.
@@ -11,7 +11,7 @@
  * GerbView refuses it and names it in an Errors box.
  */
 import { describe, expect, it } from 'vitest';
-import { detectFileType, EXCELLON_IMAGE, GERBER_FILE_IMAGE } from '@ziroeda/gerbview';
+import { detectFileType, EXCELLON_IMAGE, GERBER_FILE_IMAGE } from '@vyzorix/gerbview';
 
 const testFileIsRS274 = (t: string): boolean => GERBER_FILE_IMAGE.TestFileIsRS274(t);
 const testFileIsExcellon = (t: string): boolean => EXCELLON_IMAGE.TestFileIsExcellon(t);

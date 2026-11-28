@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_DESIGN_BLOCK_PROPERTIES` (common/dialogs/dialog_design_block_properties.cpp),
@@ -9,9 +9,9 @@
  */
 import type { DESIGN_BLOCK } from '../design_block.js';
 import { LIB_ID } from '../lib_id.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What the dialog shows: the three text controls and the grid's rows. */
 export interface DESIGN_BLOCK_PROPERTIES_VALUES {

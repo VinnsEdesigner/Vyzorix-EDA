@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The preview assistants as VIEW items drawn through the GAL:
@@ -8,23 +8,23 @@
  * items DRAWING_TOOL puts on the overlay. Each expectation cites its line.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ARC_ASSISTANT } from '@ziroeda/common/preview_items/arc_assistant.js';
-import { ARC_GEOM_MANAGER, ARC_STEPS } from '@ziroeda/common/preview_items/arc_geom_manager.js';
-import { DRAW_CONTEXT } from '@ziroeda/common/preview_items/draw_context.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ARC_ASSISTANT } from '@vyzorix/common/preview_items/arc_assistant.js';
+import { ARC_GEOM_MANAGER, ARC_STEPS } from '@vyzorix/common/preview_items/arc_geom_manager.js';
+import { DRAW_CONTEXT } from '@vyzorix/common/preview_items/draw_context.js';
 import {
   GEOM_SHAPE,
   TWO_POINT_ASSISTANT,
-} from '@ziroeda/common/preview_items/two_point_assistant.js';
-import { TWO_POINT_GEOMETRY_MANAGER } from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/preview_items/two_point_assistant.js';
+import { TWO_POINT_GEOMETRY_MANAGER } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 const AUX: Color4d = { r: 1, g: 1, b: 1, a: 1 };

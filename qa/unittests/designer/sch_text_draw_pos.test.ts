@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where a plain SCH_TEXT is drawn from: `SCH_TEXT::GetSchematicTextOffset`'s
@@ -13,12 +13,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { schTextDrawPos } from '@ziroeda/eeschema/sch_painter.js';
+import { schTextDrawPos } from '@vyzorix/eeschema/sch_painter.js';
 import {
   getOutlineFont,
   resetOutlineFonts,
   setFaceFetcher,
-} from '@ziroeda/common/font/outline_fonts.js';
+} from '@vyzorix/common/font/outline_fonts.js';
 
 const FONTS = fileURLToPath(new URL('../../../designer/public/fonts/', import.meta.url));
 

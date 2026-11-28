@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ARRAY_TOOL (array_tool.cpp) as a tool: Create Array on the selection, the dialog's options
@@ -7,26 +7,26 @@
  * the footprint editor's - and BOARD_REANNOTATE_TOOL::ReannotateDuplicates.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { ARRAY_OPTIONS } from '@ziroeda/common/array_options.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { PCB_FIELD } from '@ziroeda/pcbnew/pcb_field.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@ziroeda/common/array_options.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { PCB_FIELD } from '@vyzorix/pcbnew/pcb_field.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@vyzorix/common/array_options.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_CREATE_ARRAY,
   ResetCreateArrayOptions,
-} from '@ziroeda/pcbnew/dialogs/dialog_create_array.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { ARRAY_TOOL } from '@ziroeda/pcbnew/tools/array_tool.js';
-import { BOARD_REANNOTATE_TOOL } from '@ziroeda/pcbnew/tools/board_reannotate_tool.js';
-import { PCB_SELECTION } from '@ziroeda/pcbnew/tools/pcb_selection.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_create_array.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { ARRAY_TOOL } from '@vyzorix/pcbnew/tools/array_tool.js';
+import { BOARD_REANNOTATE_TOOL } from '@vyzorix/pcbnew/tools/board_reannotate_tool.js';
+import { PCB_SELECTION } from '@vyzorix/pcbnew/tools/pcb_selection.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

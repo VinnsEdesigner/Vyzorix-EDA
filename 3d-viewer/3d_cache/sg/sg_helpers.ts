@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `3d-viewer/3d_cache/sg/sg_helpers.{h,cpp}`: the VRML number formats. */
-import { formatG } from '@ziroeda/common/plotters/fmt.js';
+import { formatG } from '@vyzorix/common/plotters/fmt.js';
 import type { SGPOINT, SGVECTOR } from './sg_base.js';
 
 /**

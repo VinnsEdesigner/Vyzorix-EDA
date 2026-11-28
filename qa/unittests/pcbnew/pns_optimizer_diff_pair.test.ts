@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `OPTIMIZER::Optimize( DIFF_PAIR* )` and the passes underneath it.
@@ -53,18 +53,18 @@ import {
   mergeDpStep,
   optimizeDiffPair,
   verifyDpBypass,
-} from '@ziroeda/pcbnew/router/pns_optimizer.js';
-import { DiffPair } from '@ziroeda/pcbnew/router/pns_diff_pair.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { itemHull } from '@ziroeda/pcbnew/router/pns_utils.js';
-import type { PnsRuleResolver } from '@ziroeda/pcbnew/router/pns_node.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_optimizer.js';
+import { DiffPair } from '@vyzorix/pcbnew/router/pns_diff_pair.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { itemHull } from '@vyzorix/pcbnew/router/pns_utils.js';
+import type { PnsRuleResolver } from '@vyzorix/pcbnew/router/pns_node.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 const NET_P: NetHandle = { name: 'P' };

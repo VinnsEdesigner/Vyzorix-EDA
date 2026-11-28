@@ -1,25 +1,25 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The Drawing Sheet Editor's window (`pagelayout_editor/pl_editor_frame_ui.tsx`),
  * mounted with a program of the test's own - the `PL_EDITOR_APP` designer
  * supplies in the app. The GL window never arrives, so no WebGL is needed.
  */
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { DRAW_PANEL_GAL_WINDOW } from '@ziroeda/common/draw_panel_gal.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { DRAW_PANEL_GAL_WINDOW } from '@vyzorix/common/draw_panel_gal.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import {
   type PL_EDITOR_APP,
   PlEditorFrameWindow,
-} from '@ziroeda/pagelayout_editor/pl_editor_frame_ui.js';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/pagelayout_editor/pl_editor_settings.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_frame_ui.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/pagelayout_editor/pl_editor_settings.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PlDataModel, SetPlDataModel } from '@ziroeda/pagelayout_editor/pl_data_model.js';
+import { PlDataModel, SetPlDataModel } from '@vyzorix/pagelayout_editor/pl_data_model.js';
 
 beforeEach(() => {
   SetPlDataModel(new DS_DATA_MODEL());

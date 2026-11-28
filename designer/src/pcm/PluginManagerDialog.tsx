@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Plugin and Content Manager dialog.
@@ -16,18 +16,18 @@
  * cannot host yet, so those tabs explain that and list packages read-only.
  */
 
-import { IsOK } from '@ziroeda/common/confirm.js';
-import { Button, Combo } from '@ziroeda/wx/controls.js';
+import { IsOK } from '@vyzorix/common/confirm.js';
+import { Button, Combo } from '@vyzorix/wx/controls.js';
 import { useMemo, useState, type JSX } from 'react';
 import { settings } from '../prefs/settings.js';
 import { isRuntimeKind, latestVersion, pcm, pcmThemeId, usePcmVersion } from './pcmStore.js';
-import { themeFromLayerCss } from '@ziroeda/eeschema/sch_render_settings.js';
+import { themeFromLayerCss } from '@vyzorix/eeschema/sch_render_settings.js';
 import type { PackageKind, PackageState, RepoPackage, Repository } from './types.js';
 import './pcm.css';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 type Tab = PackageKind | 'installed' | 'pending';
 

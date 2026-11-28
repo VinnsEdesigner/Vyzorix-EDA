@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Layers manager, `GERBER_LAYER_WIDGET` over `LAYER_WIDGET`
@@ -33,18 +33,18 @@
  */
 
 import { useState, type JSX } from 'react';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
 import {
   type GERBER_LAYER_WIDGET_ID,
   layerContextMenu,
   type LayerInfo,
   type RenderRow,
 } from './gerbview_layer_widget.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { parseColor4d, toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { IndicatorIcon, ROW_ICON_STATE } from '@ziroeda/common/widgets/indicator_icon.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { parseColor4d, toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { IndicatorIcon, ROW_ICON_STATE } from '@vyzorix/common/widgets/indicator_icon.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type { LayerInfo, RenderRow } from './gerbview_layer_widget.js';
 export { renderRows, layerContextMenu } from './gerbview_layer_widget.js';

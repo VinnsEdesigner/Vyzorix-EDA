@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor's wxFileDialog with wxFD_SAVE - New Library, Save Library As - as its window
@@ -10,32 +10,32 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { MakeFileDlgHookNewLibrary } from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { SymbolEditorMount as SymbolEditor } from '@ziroeda/designer/src/editors/symbol/symbol_edit_frame_app.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { MakeFileDlgHookNewLibrary } from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { SymbolEditorMount as SymbolEditor } from '@vyzorix/designer/src/editors/symbol/symbol_edit_frame_app.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
 import {
   SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK,
   SYMBOL_SAVEAS_TYPE,
-} from '@ziroeda/eeschema/widgets/symbol_library_save_as_filedlg_hook.js';
-import { wxFD_OPEN, wxFD_OVERWRITE_PROMPT, wxFD_SAVE } from '@ziroeda/wx/defs.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
+} from '@vyzorix/eeschema/widgets/symbol_library_save_as_filedlg_hook.js';
+import { wxFD_OPEN, wxFD_OVERWRITE_PROMPT, wxFD_SAVE } from '@vyzorix/wx/defs.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
 import {
   SetFileDialog,
   SetSaveFileDialog,
   type WxFileDialogProps,
   type WxSaveFileDialogProps,
-} from '@ziroeda/wx/filedlg.js';
+} from '@vyzorix/wx/filedlg.js';
 
-vi.mock('@ziroeda/common/gal/gal_window.js', async (orig) => ({
-  ...(await orig<typeof import('@ziroeda/common/gal/gal_window.js')>()),
+vi.mock('@vyzorix/common/gal/gal_window.js', async (orig) => ({
+  ...(await orig<typeof import('@vyzorix/common/gal/gal_window.js')>()),
   loadBitmapFontImage: () => Promise.resolve({} as ImageBitmap),
 }));
-vi.mock('@ziroeda/eeschema/browser/sch_canvas.js', async () => {
+vi.mock('@vyzorix/eeschema/browser/sch_canvas.js', async () => {
   const { schToolHarness } = await import('../eeschema/support/sch_tool_harness.js');
   return {
     createSchDrawPanel: (aFrame: NonNullable<Parameters<typeof schToolHarness>[0]>) => {

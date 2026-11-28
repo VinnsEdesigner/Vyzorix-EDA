@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Footprint Library Browser's window, driven as a user would: the frame
@@ -15,13 +15,13 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { FootprintIndexLibrary } from '@ziroeda/pcbnew/footprint_info_impl.js';
-import type { FOOTPRINT_VIEWER_JSON_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { FootprintIndexLibrary } from '@vyzorix/pcbnew/footprint_info_impl.js';
+import type { FOOTPRINT_VIEWER_JSON_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 
-vi.mock('@ziroeda/pcbnew/browser/pcb_draw_panel_gal_host.js', () => ({
+vi.mock('@vyzorix/pcbnew/browser/pcb_draw_panel_gal_host.js', () => ({
   usePcbDrawPanel: () => null,
 }));
 
@@ -30,8 +30,8 @@ const MOD = (
   aName: string,
 ): string => `(footprint "${aName}" (version 20241229) (generator "pcbnew") (layer "F.Cu")
   (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu" "F.Paste" "F.Mask")))`;
-const { FootprintViewerFrame } = await import('@ziroeda/pcbnew/footprint_viewer_frame_ui.js');
-const { FOOTPRINT_VIEWER_FRAME } = await import('@ziroeda/pcbnew/footprint_viewer_frame.js');
+const { FootprintViewerFrame } = await import('@vyzorix/pcbnew/footprint_viewer_frame_ui.js');
+const { FOOTPRINT_VIEWER_FRAME } = await import('@vyzorix/pcbnew/footprint_viewer_frame.js');
 
 afterEach(cleanup);
 

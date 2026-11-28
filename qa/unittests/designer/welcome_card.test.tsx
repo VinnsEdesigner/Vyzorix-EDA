@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The project manager's welcome card (designer/src/home/WelcomeCard.tsx): the three ways in
  * while no project is open, each reported to the anonymous usage counts.
@@ -9,9 +9,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { WELCOME_DEMOS, WelcomeCard } from '@ziroeda/designer/src/home/WelcomeCard.js';
-import { SetUsageListener } from '@ziroeda/common/usage_hooks.js';
-import { UsageEvents } from '@ziroeda/designer/src/telemetry/usage_events.js';
+import { WELCOME_DEMOS, WelcomeCard } from '@vyzorix/designer/src/home/WelcomeCard.js';
+import { SetUsageListener } from '@vyzorix/common/usage_hooks.js';
+import { UsageEvents } from '@vyzorix/designer/src/telemetry/usage_events.js';
 
 let heard: string[] = [];
 beforeEach(() => {

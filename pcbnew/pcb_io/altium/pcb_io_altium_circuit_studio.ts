@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/altium/pcb_io_altium_circuit_studio.cpp`: `PCB_IO_ALTIUM_CIRCUIT_STUDIO`, the Altium board plugin for
@@ -7,7 +7,7 @@
  * directory names (`loadAltiumBoard`, see pcb_io_altium_designer.ts).
  */
 
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import { BOARD } from '../../board.js';
 import {
   LAYER_MAPPABLE_PLUGIN,
@@ -16,7 +16,7 @@ import {
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { ALTIUM_PCB_DIR } from './altium_pcb.js';
 import { PCB_IO_ALTIUM_DESIGNER, loadAltiumBoard } from './pcb_io_altium_designer.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export class PCB_IO_ALTIUM_CIRCUIT_STUDIO extends PCB_IO {
   private readonly m_layerMappable = new LAYER_MAPPABLE_PLUGIN();

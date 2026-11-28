@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/rs274x.cpp`: the RS274X extended commands, the `%…%` blocks —
@@ -16,17 +16,17 @@
  * The GERBER_FILE_IMAGE methods here take the image as their first argument;
  * see gerber_file_image.ts.
  */
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import { AM_PARAM } from './am_param.js';
 import { AM_PRIMITIVE, AM_PRIMITIVE_ID } from './am_primitive.js';
 import { APERTURE_MACRO } from './aperture_macro.js';
 import { APERTURE_DEF_HOLETYPE, APERTURE_T } from './dcode.js';
-import { FormatStringFromGerber } from '@ziroeda/common/gbr_metadata.js';
-import { GBR_NETINFO_TYPE } from '@ziroeda/common/gbr_netlist_metadata.js';
+import { FormatStringFromGerber } from '@vyzorix/common/gbr_metadata.js';
+import { GBR_NETINFO_TYPE } from '@vyzorix/common/gbr_netlist_metadata.js';
 import { GERBER_BUFZ, GERBER_FILE_IMAGE } from './gerber_file_image.js';
 import { Gerb_Analyse_Cmd, Gerb_Interpolation } from './gerbview.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   type CHAR_PTR,
   type FILE,
@@ -38,8 +38,8 @@ import {
 } from './libc.js';
 import { ReadDouble, ReadInt } from './rs274_read_XY_and_IJ_coordinates.js';
 import { X2_ATTRIBUTE, X2_ATTRIBUTE_FILEFUNCTION } from './X2_gerber_attributes.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `CODE( x, y )`: two chars as a 16-bit command identifier. */
 const CODE = (x: string, y: string): number => (x.charCodeAt(0) << 8) + y.charCodeAt(0);

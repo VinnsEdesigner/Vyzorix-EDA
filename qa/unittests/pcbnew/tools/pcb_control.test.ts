@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_CONTROL's grid origin, Interactive Delete and board tables
@@ -8,29 +8,29 @@
  * and EDIT_TOOL on the live BOARD.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SetClipboardFromText } from '@ziroeda/common/clipboard.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { PASTE_MODE } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { BUT_LEFT, TA_MOUSE_CLICK, TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { BOARD_EDITOR_CONTROL } from '@ziroeda/pcbnew/tools/board_editor_control.js';
-import { EDIT_TOOL } from '@ziroeda/pcbnew/tools/edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_CONTROL } from '@ziroeda/pcbnew/tools/pcb_control.js';
-import { PCB_PICKER_TOOL } from '@ziroeda/pcbnew/tools/pcb_picker_tool.js';
+import { SetClipboardFromText } from '@vyzorix/common/clipboard.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { PASTE_MODE } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { BUT_LEFT, TA_MOUSE_CLICK, TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { BOARD_EDITOR_CONTROL } from '@vyzorix/pcbnew/tools/board_editor_control.js';
+import { EDIT_TOOL } from '@vyzorix/pcbnew/tools/edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_CONTROL } from '@vyzorix/pcbnew/tools/pcb_control.js';
+import { PCB_PICKER_TOOL } from '@vyzorix/pcbnew/tools/pcb_picker_tool.js';
 import {
   byUuid,
   U,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What a SYMBOL_EDIT_FRAME looks like with no symbol loaded.
@@ -26,27 +26,27 @@ import {
   defaultUnits,
   defaultUnitsToggle,
   type AppSettingsName,
-} from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/settings/app_settings_units.js';
 import {
   selectionFilterGrid,
   setAllSelectionFilterCategories,
   symSelectionFilterShown,
-} from '@ziroeda/eeschema/widgets/panel_sch_selection_filter.js';
-import { LISTBOX_WIDTH } from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
+} from '@vyzorix/eeschema/widgets/panel_sch_selection_filter.js';
+import { LISTBOX_WIDTH } from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
 import {
   applyToggle,
   DEFAULT_TOGGLES,
   RADIO_GROUPS,
-} from '@ziroeda/eeschema/symbol_editor/toggles.js';
+} from '@vyzorix/eeschema/symbol_editor/toggles.js';
 import {
   renderSymbolScene,
   type SymbolViewOptions,
-} from '@ziroeda/eeschema/symbol_editor/symbol_renderer.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_renderer.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 import {
   defaultSelectionFilter,
   selectionFilterAll,
-} from '@ziroeda/eeschema/tools/sch_selection_filter.js';
+} from '@vyzorix/eeschema/tools/sch_selection_filter.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');

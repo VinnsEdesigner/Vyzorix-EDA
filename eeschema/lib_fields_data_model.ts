@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_FIELDS_EDITOR_GRID_DATA_MODEL` (eeschema/lib_fields_data_model.{h,cpp}): the grid table of
@@ -10,21 +10,21 @@
  * Not here: the bold font of a modified cell (wxGridCellAttr carries no font here, as in
  * FIELDS_GRID_TABLE); the trace logging.
  */
-import { IsGeneratedField } from '@ziroeda/common/common.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
-import { strNumCmp, wildCompareString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T, FieldNamesAreDuplicates } from '@ziroeda/common/template_fieldnames.js';
-import { STRIPED_STRING_RENDERER } from '@ziroeda/common/widgets/grid_striped_renderer.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { GROUP_TYPE, type WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
-import { GetTextExtent } from '@ziroeda/wx/controls.js';
+import { IsGeneratedField } from '@vyzorix/common/common.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
+import { strNumCmp, wildCompareString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T, FieldNamesAreDuplicates } from '@vyzorix/common/template_fieldnames.js';
+import { STRIPED_STRING_RENDERER } from '@vyzorix/common/widgets/grid_striped_renderer.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { GROUP_TYPE, type WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
+import { GetTextExtent } from '@vyzorix/wx/controls.js';
 import {
   type wxAttrKind,
   wxGRID_VALUE_BOOL,
   wxGridCellAttr,
   type wxGridCellRenderer,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import { SCH_FIELD } from './sch_field.js';
 

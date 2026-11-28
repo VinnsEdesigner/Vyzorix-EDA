@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * End-to-end parity for the calculator's "Memo" pages - E-Series, Colour Code,
  * Board Classes and Galvanic Corrosion - against REAL KiCad 10.0.5.
@@ -21,10 +21,10 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PanelEseriesDisplay } from '@ziroeda/designer/src/editors/calculator/panels/panel_eseries_display.js';
-import { PanelColorCode } from '@ziroeda/designer/src/editors/calculator/panels/panel_color_code.js';
-import { PanelBoardClass } from '@ziroeda/designer/src/editors/calculator/panels/panel_board_class.js';
-import { PanelGalvanicCorrosion } from '@ziroeda/designer/src/editors/calculator/panels/panel_galvanic_corrosion.js';
+import { PanelEseriesDisplay } from '@vyzorix/designer/src/editors/calculator/panels/panel_eseries_display.js';
+import { PanelColorCode } from '@vyzorix/designer/src/editors/calculator/panels/panel_color_code.js';
+import { PanelBoardClass } from '@vyzorix/designer/src/editors/calculator/panels/panel_board_class.js';
+import { PanelGalvanicCorrosion } from '@vyzorix/designer/src/editors/calculator/panels/panel_galvanic_corrosion.js';
 
 afterEach(() => cleanup());
 

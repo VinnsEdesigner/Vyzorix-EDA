@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_ARC::ConstructFromStartEndCenter` and the `SHAPE_LINE_CHAIN` surgery
@@ -18,7 +18,7 @@
  * second test for the arithmetic.
  */
 import { describe, expect, it } from 'vitest';
-import { PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
+import { PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
 import {
   arcIsCCW,
   arcIsClockwise,
@@ -27,10 +27,10 @@ import {
   shapeArcCenter,
   arcCentralAngle,
   arcRadius,
-} from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { chainSplit } from '@ziroeda/pcbnew/router/pns_line.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { chainSplit } from '@vyzorix/pcbnew/router/pns_line.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

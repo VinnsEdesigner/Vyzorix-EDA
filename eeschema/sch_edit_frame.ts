@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_EDIT_FRAME` (eeschema/sch_edit_frame.h), on `SCH_BASE_FRAME`
@@ -14,10 +14,10 @@
  * (`SCH_UNDO_REDO_MIXIN`, mixed in below) need.
  */
 import { eeschemaKifaceSettings, storeEeschemaKifaceSettings } from './eeschema_settings.js';
-import { IsOK } from '@ziroeda/common/confirm.js';
-import { IS_MOVING, SKIP_STRUCT, STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { IsPointOnSegment } from '@ziroeda/kimath/src/trigo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IsOK } from '@vyzorix/common/confirm.js';
+import { IS_MOVING, SKIP_STRUCT, STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { IsPointOnSegment } from '@vyzorix/kimath/src/trigo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_LINE } from './sch_line.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCH_PIN } from './sch_pin.js';
@@ -29,27 +29,27 @@ import { SCH_EDIT_TOOL } from './tools/sch_edit_tool.js';
 import { SCH_GROUP_TOOL } from './tools/sch_group_tool.js';
 import { SCH_INSPECTION_TOOL } from './tools/sch_inspection_tool.js';
 import type { SCH_MARKER } from './sch_marker.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { GetDefaultVariantName } from '@ziroeda/common/string_utils.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { GetDefaultVariantName } from '@vyzorix/common/string_utils.js';
 import type { SINGLE_CHOICE_ARG } from './tools/assign_footprints.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import {
   PROJECT_FILE_EXTENSION,
   TOP_LEVEL_SHEET_INFO,
-} from '@ziroeda/common/project/project_file.js';
-import type { SCH_SELECTION_FILTER_OPTIONS } from '@ziroeda/common/project/project_local_settings.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { wxDirExists, wxFileExists, wxIsDirWritable, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/project/project_file.js';
+import type { SCH_SELECTION_FILTER_OPTIONS } from '@vyzorix/common/project/project_local_settings.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { wxDirExists, wxFileExists, wxIsDirWritable, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import type { SCHEMATIC_SETTINGS } from './schematic_settings.js';
 import type { FILEDLG_HOOK_SAVE_PROJECT } from './files-io.js';
 import type {
   FILEDLG_HOOK_NEW_LIBRARY,
   wxFileDialogCustomizeHook,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
 import type { FILEDLG_IMPORT_SHEET_CONTENTS } from './widgets/sch_design_block_pane.js';
 
 /** The customize hooks a file dialog of this frame can carry; the window tells them apart. */
@@ -58,21 +58,21 @@ export type FILEDLG_HOOK =
   | FILEDLG_HOOK_NEW_LIBRARY
   | FILEDLG_IMPORT_SHEET_CONTENTS;
 import { PosixPath } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { TEXTVARS_CHANGED } from '@ziroeda/common/tool/tools_holder.js';
-import { DIALOG_BOOK_REPORTER } from '@ziroeda/common/dialogs/dialog_book_reporter.js';
+import { TEXTVARS_CHANGED } from '@vyzorix/common/tool/tools_holder.js';
+import { DIALOG_BOOK_REPORTER } from '@vyzorix/common/dialogs/dialog_book_reporter.js';
 import { SCH_NAVIGATE_TOOL } from './tools/sch_navigate_tool.js';
 import { SCH_POINT_EDITOR } from './tools/sch_point_editor.js';
 import { SCH_DESIGN_BLOCK_CONTROL } from './tools/sch_design_block_control.js';
 import { SCH_EDITOR_CONTROL } from './tools/sch_editor_control.js';
-import { PROPERTIES_TOOL } from '@ziroeda/common/tool/properties_tool.js';
-import { EMBED_TOOL } from '@ziroeda/common/tool/embed_tool.js';
+import { PROPERTIES_TOOL } from '@vyzorix/common/tool/properties_tool.js';
+import { EMBED_TOOL } from '@vyzorix/common/tool/embed_tool.js';
 import { SCH_FIND_REPLACE_TOOL } from './tools/sch_find_replace_tool.js';
 import { SCH_EDIT_TABLE_TOOL } from './tools/sch_edit_table_tool.js';
 import { SCH_MOVE_TOOL } from './tools/sch_move_tool.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_SHEET_MIXIN } from './sheet.js';
 import { SCH_ANNOTATE_MIXIN } from './annotate.js';
 import { SCH_NETLIST_GENERATOR_MIXIN } from './netlist_exporters/netlist_generator.js';
@@ -83,45 +83,45 @@ import {
   type NETLIST_LIBRARY_URI,
 } from './netlist_exporters/netlist_exporter_xml.js';
 import { SCH_FILES_IO_MIXIN } from './files-io.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { SCH_GLOBALLABEL, SCH_LABEL_BASE } from './sch_label.js';
 import type { SCHEMATIC_HOLDER } from './schematic_holder.js';
 import {
   frameTitle,
   type FrameTitleParts,
   READ_ONLY_SUFFIX,
-} from '@ziroeda/common/use_document_title.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { STRTOK, strncpyLine } from '@ziroeda/libc/string.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
+} from '@vyzorix/common/use_document_title.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { STRTOK, strncpyLine } from '@vyzorix/libc/string.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
 import type {
   APP_SETTINGS_BASE,
   CROSS_PROBING_SETTINGS,
-} from '@ziroeda/common/settings/app_settings.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+} from '@vyzorix/common/settings/app_settings.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { SCH_ACTIONS } from './tools/sch_actions.js';
 import type { SCH_CONNECTION } from './sch_connection.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
-import type { wxEvent } from '@ziroeda/wx/wx_event.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
+import type { wxEvent } from '@vyzorix/wx/wx_event.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
 import { SCH_SELECTION_TOOL } from './tools/sch_selection_tool.js';
 import { findItemsFromSyncSelection } from './cross-probing.js';
-import { type KIID, kiidFromString, niluuid } from '@ziroeda/common/kiid.js';
-import type { Severity } from '@ziroeda/common/reporter.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { EVENTS } from '@ziroeda/common/tool/tool_event.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
+import { type KIID, kiidFromString, niluuid } from '@vyzorix/common/kiid.js';
+import type { Severity } from '@vyzorix/common/reporter.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { EVENTS } from '@vyzorix/common/tool/tool_event.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
 import { NET_NAVIGATOR_ITEM_DATA, NET_NAVIGATOR_MIXIN } from './net_navigator.js';
-import { wxGenericTreeCtrl } from '@ziroeda/wx/treectrl.js';
-import { wxSearchCtrl } from '@ziroeda/wx/wx_search_ctrl.js';
+import { wxGenericTreeCtrl } from '@vyzorix/wx/treectrl.js';
+import { wxSearchCtrl } from '@vyzorix/wx/wx_search_ctrl.js';
 
 export { NET_NAVIGATOR_ITEM_DATA };
 import { SCH_BASE_FRAME } from './sch_base_frame.js';
@@ -131,7 +131,7 @@ import { SCH_SCREEN } from './sch_screen.js';
 import type { SYMBOL_LIBRARY_FILTER } from './symbol_library_common.js';
 import type { PICKED_SYMBOL } from './sch_screen.js';
 import type { LIB_SYMBOL } from './lib_symbol.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import type { SCH_SHEET } from './sch_sheet.js';
 import { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import { SCH_CLEANUP_FLAGS, SCHEMATIC } from './schematic.js';
@@ -139,9 +139,9 @@ import { SCH_UNDO_REDO_MIXIN } from './schematic_undo_redo.js';
 import { SCH_DESIGN_BLOCK_UTILS_MIXIN } from './sch_design_block_utils.js';
 import type { SCH_DESIGN_BLOCK_PANE } from './widgets/sch_design_block_pane.js';
 import type { SCH_GROUP } from './sch_group.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `EditSheetProperties`' out-parameters (sheet.cpp): what OK left to be done. */
 export interface SHEET_PROPERTIES_RESULT {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GRAPHICS_IMPORTER_SCH` (graphics_importer_sch.cpp) on live items: lines are SCH_LINEs, the
@@ -9,24 +9,24 @@
  * between a circle and a polygon.
  */
 import { describe, it, expect } from 'vitest';
-import { GRAPHICS_IMPORTER_SCH } from '@ziroeda/eeschema/import_gfx/graphics_importer_sch.js';
+import { GRAPHICS_IMPORTER_SCH } from '@vyzorix/eeschema/import_gfx/graphics_importer_sch.js';
 import {
   type GRAPHICS_IMPORTER,
   IMPORTED_STROKE,
-} from '@ziroeda/common/import_gfx/graphics_importer.js';
-import { DXF_IMPORT_PLUGIN } from '@ziroeda/common/import_gfx/dxf_import_plugin.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { COLOR4D_BLACK } from '@ziroeda/common/gal/color4d.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import type { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import type { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import type { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
+} from '@vyzorix/common/import_gfx/graphics_importer.js';
+import { DXF_IMPORT_PLUGIN } from '@vyzorix/common/import_gfx/dxf_import_plugin.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { COLOR4D_BLACK } from '@vyzorix/common/gal/color4d.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import type { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import type { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import type { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
 
 const plain = () => new IMPORTED_STROKE(0.2, LINE_STYLE.SOLID);
 

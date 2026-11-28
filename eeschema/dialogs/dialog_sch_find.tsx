@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Modeless Find / Find and Replace dialog. Counterpart:
@@ -69,15 +69,15 @@
  * (wxFR_REPLACEDIALOG). Enter = Find, F3 / Shift+F3 = OnCharHook, Esc = close.
  */
 import { useEffect, useRef, useState, type JSX } from 'react';
-import { KeyNameFromKeyCode } from '@ziroeda/common/hotkeys_basic.js';
+import { KeyNameFromKeyCode } from '@vyzorix/common/hotkeys_basic.js';
 import { DIALOG_SCH_FIND_BASE } from './dialog_sch_find_base.js';
 import type { MatchMode, SchSearchData } from '../tools/sch_find_replace_tool.js';
 import type { SCH_FIND_REPLACE_TOOL } from '../tools/sch_find_replace_tool.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
-import { EDA_SEARCH_MATCH_MODE, type SCH_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { EDA_SEARCH_MATCH_MODE, type SCH_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `EDA_BASE_FRAME::GetFrameType()`, the only thing the dialog branches on. */
 export type SchFindFrame = 'FRAME_SCH' | 'FRAME_SCH_SYMBOL_EDITOR';

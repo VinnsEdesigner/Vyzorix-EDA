@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Opening an IndexedDB connection, and the three events every opener must
  * handle but none of ours did.
  *
- * There are three databases — `ziroeda` (projects), `ziroeda-templates` and
- * `ziroeda-history` — and each had its own `openDB` caching a promise forever
+ * There are three databases — `vyzorix` (projects), `vyzorix-templates` and
+ * `vyzorix-history` — and each had its own `openDB` caching a promise forever
  * with no event handlers at all. That is fine until any of these happens, and
  * then it is permanent:
  *

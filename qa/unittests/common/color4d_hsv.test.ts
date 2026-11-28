@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `COLOR4D::ToHSV`, `FromHSV`, `ToHexString` and `SetFromHexString`
@@ -12,7 +12,7 @@
  * picker and opens off-screen on a control near the window edge.
  */
 import { describe, expect, it } from 'vitest';
-import { fromHSV, setFromHexString, toHexString, toHSV } from '@ziroeda/common/gal/color4d.js';
+import { fromHSV, setFromHexString, toHexString, toHSV } from '@vyzorix/common/gal/color4d.js';
 
 const near = (a: number, b: number, eps = 1e-9): void => expect(Math.abs(a - b)).toBeLessThan(eps);
 

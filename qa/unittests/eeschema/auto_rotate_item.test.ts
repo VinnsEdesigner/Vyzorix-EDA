@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDIT_FRAME::AutoRotateItem (sch_edit_frame.cpp:1792), SCH_SCREEN::GetLabelOrientationForPoint
  * (sch_screen.cpp:563) and GetPinSpinStyle (symb_transforms_utils.cpp:108): a label placed with
  * auto-rotate turns away from the pin or along the wire end it lands on.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_HIERLABEL, SCH_LABEL, SPIN_STYLE } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { GetPinSpinStyle } from '@ziroeda/eeschema/symb_transforms_utils.js';
-import { SYMBOL_ORIENTATION_T } from '@ziroeda/eeschema/symbol.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_HIERLABEL, SCH_LABEL, SPIN_STYLE } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { GetPinSpinStyle } from '@vyzorix/eeschema/symb_transforms_utils.js';
+import { SYMBOL_ORIENTATION_T } from '@vyzorix/eeschema/symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const MIL = 254;

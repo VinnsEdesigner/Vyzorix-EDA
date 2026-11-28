@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_IO_KICAD_SEXPR::FootprintSave` (pcb_io_kicad_sexpr.cpp:3450-3462):
@@ -15,27 +15,27 @@
  * is the C++ method's arithmetic, not our output.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { head, isList, type SList } from '@ziroeda/sexpr/types.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { head, isList, type SList } from '@vyzorix/sexpr/types.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   FLIP_DIRECTION,
   FormatFootprintForLibrary,
   footprintSaveClone,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID as LAYER } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { FlipLayer, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LAYER_T } from '@ziroeda/pcbnew/board_types.js';
-import { B_Cu, F_Cu, In_Cu, User_1 } from '@ziroeda/common/layer_ids.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID as LAYER } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { FlipLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LAYER_T } from '@vyzorix/pcbnew/board_types.js';
+import { B_Cu, F_Cu, In_Cu, User_1 } from '@vyzorix/common/layer_ids.js';
 import { emptyBOARD } from './support/written_node.js';
-import { BOARD_USE } from '@ziroeda/pcbnew/board.js';
+import { BOARD_USE } from '@vyzorix/pcbnew/board.js';
 
 const MM = (n: number): number => mmToIU(n);
 

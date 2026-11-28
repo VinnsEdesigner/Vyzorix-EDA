@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A live SYMBOL_EDIT_FRAME on schToolHarness's canvas, with a library "mine" in an in-memory
  * project table, for the symbol editor's tool tests.
@@ -8,16 +8,16 @@ import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
 import {
   SYMBOL_EDIT_FRAME,
   type SYMBOL_EDIT_FRAME_HOOKS,
-} from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { type SCH_HARNESS, schToolHarness } from './sch_tool_harness.js';
 
 const prop = (aName: string, aValue: string) =>

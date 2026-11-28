@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Zoom to Fit versus Zoom to All Objects (ACTIONS::zoomFitScreen and
@@ -12,9 +12,9 @@
  * mapping both to the same call made Ctrl+Home do nothing useful.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { fitToContent } from '@ziroeda/eeschema/sch_painter.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { fitToContent } from '@vyzorix/eeschema/sch_painter.js';
 
 // One small symbol in the top-left of an A4 page: the page is far bigger than
 // the content, so the two fits must disagree.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Ambiguous-click collection (counterpart SCH_SELECTION_TOOL::
@@ -8,14 +8,14 @@
  * genuinely-overlapping items surface for the Clarify Selection menu.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { addItems, makeWire, makeJunction } from '@ziroeda/eeschema/tools/index.js';
-import { collectAndGuess } from '@ziroeda/eeschema/sch_collectors.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { addItems, makeWire, makeJunction } from '@vyzorix/eeschema/tools/index.js';
+import { collectAndGuess } from '@vyzorix/eeschema/sch_collectors.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const at = (x: number, y: number) => ({ x: mmToIU(x), y: mmToIU(y) });
 const ACC = mmToIU(0.5);

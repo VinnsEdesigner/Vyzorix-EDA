@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/connectivity/connectivity_algo.h` + `.cpp`: the connectivity search
@@ -10,12 +10,12 @@
  * same graph. The deferred via-net list is sorted by item afterwards (by
  * `m_id`, the pointer order), exactly as the C++ sorts it by pointer.
  */
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import { FLASHING, IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { EuclideanNormI, sub, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import { FLASHING, IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { EuclideanNormI, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BACK_ANNOTATE (eeschema/tools/backannotate.cpp) on the live model, against KiCad's own
@@ -10,27 +10,27 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CTL_OMIT_FILTERS } from '@ziroeda/common/ctl_flags.js';
-import { COMPONENT, type NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { CTL_OMIT_FILTERS } from '@vyzorix/common/ctl_flags.js';
+import { COMPONENT, type NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
   Reporter,
-} from '@ziroeda/common/reporter.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_REFERENCE_LIST } from '@ziroeda/eeschema/sch_reference_list.js';
-import { SYMBOL_FILTER } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { BACK_ANNOTATE } from '@ziroeda/eeschema/tools/backannotate.js';
-import { formatPcbNetlist } from '@ziroeda/pcbnew/cross-probing.js';
-import { loadKicadNetlist } from '@ziroeda/pcbnew/netlist_reader/kicad_netlist_reader.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/common/reporter.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_REFERENCE_LIST } from '@vyzorix/eeschema/sch_reference_list.js';
+import { SYMBOL_FILTER } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { BACK_ANNOTATE } from '@vyzorix/eeschema/tools/backannotate.js';
+import { formatPcbNetlist } from '@vyzorix/pcbnew/cross-probing.js';
+import { loadKicadNetlist } from '@vyzorix/pcbnew/netlist_reader/kicad_netlist_reader.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame } from './support/sch_tool_harness.js';
 

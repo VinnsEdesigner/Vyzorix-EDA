@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The recovery key, shown to a person: once at sign-up, and again from the
  * account menu for whoever chose "Do this later".
@@ -12,13 +12,13 @@
  * place is a password manager. (Copy sat inside the words, top right, over
  * the first line's last word.)
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Copy and Save Key, for whichever surface shows the key: the sign-up wall's page, or the account
- * menu's dialog. Save Key writes `ziroeda-recovery-key.txt` and then calls `onSaved`.
+ * menu's dialog. Save Key writes `vyzorix-recovery-key.txt` and then calls `onSaved`.
  */
 export function useRecoveryKeyActions(
   recoveryKey: string,
@@ -41,7 +41,7 @@ export function useRecoveryKeyActions(
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ziroeda-recovery-key.txt';
+    a.download = 'vyzorix-recovery-key.txt';
     a.click();
     URL.revokeObjectURL(url);
     onSaved();

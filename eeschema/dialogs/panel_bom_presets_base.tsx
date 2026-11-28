@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_BOM_PRESETS_BASE` (eeschema/dialogs/panel_bom_presets_base.cpp): the panel's sizer tree,
@@ -7,11 +7,11 @@
  * Setup page: the paged dialog owns the frame and the buttons.
  */
 import type { JSX, ReactNode } from 'react';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { StaticText } from '@ziroeda/wx/controls.js';
-import { wxBOTTOM, wxEXPAND, wxLEFT, wxTOP, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { StaticText } from '@vyzorix/wx/controls.js';
+import { wxBOTTOM, wxEXPAND, wxLEFT, wxTOP, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_BOM_PRESETS_BASE_PROPS {
   m_bomPresetsGrid: ReactNode;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One worker of the symbol preload's pool — our `GetKiCadThreadPool()` thread.
@@ -22,7 +22,7 @@
  * lib_tree_item.ts for why the parsed form cannot be kept.
  */
 import { symbolLibraryText } from '../../../libraryBundleStore.js';
-import { readLibTreeItems, type LibTreeItem } from '@ziroeda/eeschema/lib_tree_item.js';
+import { readLibTreeItems, type LibTreeItem } from '@vyzorix/eeschema/lib_tree_item.js';
 
 /** `submit_task`'s argument: which library, and where it is served from. */
 export interface PreloadRequest {

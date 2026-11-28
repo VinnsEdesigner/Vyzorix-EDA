@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/marker_base.h` / `common/marker_base.cpp`: `MARKER_BASE`, the
@@ -10,10 +10,10 @@
 
 import type { Color4d } from './gal/color4d.js';
 import type { KIID } from './kiid.js';
-import { KIGEOM_ShapeHitTest } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KIGEOM_ShapeHitTest } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { RC_ITEM } from './rc_item.js';
 import { RPT_SEVERITY_EXCLUSION, RPT_SEVERITY_UNDEFINED, type Severity } from './reporter.js';
 

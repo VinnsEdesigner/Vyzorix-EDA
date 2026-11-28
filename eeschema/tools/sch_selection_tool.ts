@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/tools/sch_selection_tool.{h,cpp}`: SCH_SELECTION_TOOL, the schematic and symbol
@@ -24,8 +24,8 @@
  *  - The net navigator is the window's; its commands are reached through the frame when it has
  *    them.
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   BRIGHTENED,
   ENDPOINT,
@@ -36,30 +36,30 @@ import {
   SELECTION_CANDIDATE,
   SHOW_ELEC_TYPE,
   STARTPOINT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { EDA_SHAPE, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { type KIID, niluuid } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { MOUSE_DRAG_ACTION } from '@ziroeda/common/mouse_drag_action.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { SELECTION_AREA } from '@ziroeda/common/preview_items/selection_area.js';
-import { SCH_SELECTION_FILTER_OPTIONS } from '@ziroeda/common/project/project_local_settings.js';
-import { ACTIONS, type INCREMENT } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { TOOL_BASE } from '@ziroeda/common/tool/tool_base.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { EDA_SHAPE, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { type KIID, niluuid } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { MOUSE_DRAG_ACTION } from '@vyzorix/common/mouse_drag_action.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { SELECTION_AREA } from '@vyzorix/common/preview_items/selection_area.js';
+import { SCH_SELECTION_FILTER_OPTIONS } from '@vyzorix/common/project/project_local_settings.js';
+import { ACTIONS, type INCREMENT } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { TOOL_BASE } from '@vyzorix/common/tool/tool_base.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import { SELECTION_MODE, SELECTION_TOOL } from '@ziroeda/common/tool/selection_tool.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import { SELECTION_MODE, SELECTION_TOOL } from '@vyzorix/common/tool/selection_tool.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_AUX1,
   BUT_AUX2,
@@ -76,30 +76,30 @@ import {
   TA_UNDO_REDO_PRE,
   TC_COMMAND,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import type { LAYER_ITEM_PAIR } from '@ziroeda/common/view/view.js';
-import { VIEW_GROUP } from '@ziroeda/common/view/view_group.js';
-import { wxGetMouseState } from '@ziroeda/wx/wx_event.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_BoxHitTestChain } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { OutInt } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import type { LAYER_ITEM_PAIR } from '@vyzorix/common/view/view.js';
+import { VIEW_GROUP } from '@vyzorix/common/view/view_group.js';
+import { wxGetMouseState } from '@vyzorix/wx/wx_event.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_BoxHitTestChain } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { OutInt } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   toVECTOR2I,
   type Vec2 as VECTOR2D,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import { DEFAULT_TEXT_SIZE } from '../default_values.js';
 import { id_eeschema_frm } from '../eeschema_id.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';

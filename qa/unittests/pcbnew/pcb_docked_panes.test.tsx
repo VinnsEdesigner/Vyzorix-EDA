@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDIT_FRAME`'s three docked panes, wired: the View > Panels rows that
@@ -13,38 +13,38 @@ import { resolve } from 'node:path';
 import { useState } from 'react';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { itemHasEditableCorners } from '@ziroeda/pcbnew/tools/edit_tool.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { SEARCH_PANE } from '@ziroeda/common/settings/app_settings.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM_CONTAINER } from '@ziroeda/pcbnew/board_item_container.js';
-import { buildPcbMenus } from '@ziroeda/pcbnew/menubar_pcb_editor.js';
-import { PCB_BASE_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { itemHasEditableCorners } from '@vyzorix/pcbnew/tools/edit_tool.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { SEARCH_PANE } from '@vyzorix/common/settings/app_settings.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
+import { buildPcbMenus } from '@vyzorix/pcbnew/menubar_pcb_editor.js';
+import { PCB_BASE_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
 import {
   applyToggle,
   foldPcbToggle,
   isStoredPcbToggle,
   pcbTogglesFromSettings,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_IO_KICAD_SEXPR_PARSER } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PcbNetInspectorPane } from '@ziroeda/pcbnew/widgets/pcb_net_inspector_panel_ui.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PcbNetInspectorPane } from '@vyzorix/pcbnew/widgets/pcb_net_inspector_panel_ui.js';
 import {
   PcbBottomDock,
   bottomDockHeight,
   makePcbSearchWiring,
   makeVertexEditorFrame,
-} from '@ziroeda/pcbnew/pcb_edit_frame_ui.js';
-import { PcbSearchPane } from '@ziroeda/pcbnew/widgets/pcb_search_pane.js';
-import type { PcbSearchWiring } from '@ziroeda/pcbnew/widgets/search_handlers.js';
-import { PCB_VERTEX_EDITOR_PANE } from '@ziroeda/pcbnew/widgets/vertex_editor_pane.js';
-import { PCBNEW_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
+import { PcbSearchPane } from '@vyzorix/pcbnew/widgets/pcb_search_pane.js';
+import type { PcbSearchWiring } from '@vyzorix/pcbnew/widgets/search_handlers.js';
+import { PCB_VERTEX_EDITOR_PANE } from '@vyzorix/pcbnew/widgets/vertex_editor_pane.js';
+import { PCBNEW_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 
 afterEach(cleanup);
 

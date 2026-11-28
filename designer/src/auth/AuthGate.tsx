@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { useEffect, useRef, type JSX, type ReactNode } from 'react';
 import { authEnabled } from './supabaseClient.js';
@@ -104,7 +104,7 @@ export function AuthGate({ children }: { children: ReactNode }): JSX.Element {
   if (g.view === 'splash') {
     return (
       <div className="ze-auth">
-        <div className="ze-auth-splash">ZiroEDA...</div>
+        <div className="ze-auth-splash">Vyzorix EDA...</div>
       </div>
     );
   }

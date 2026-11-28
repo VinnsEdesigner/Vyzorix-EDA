@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The account, bottom-left, with everything about it behind one button - there signed out too.
@@ -41,9 +41,9 @@ import {
 } from './account_menu_icons.js';
 import { avatarColorFor } from '../auth/avatar_color.js';
 import { profileInitial } from '../auth/profile.js';
-import { useDismissOnOutside } from '@ziroeda/common/widgets/use_dismiss_on_outside.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { useDismissOnOutside } from '@vyzorix/common/widgets/use_dismiss_on_outside.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export function AccountButton({
   email,

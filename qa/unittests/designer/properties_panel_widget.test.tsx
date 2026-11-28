@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PROPERTIES_PANEL, the docked Properties pane — the shared widget.
@@ -35,8 +35,8 @@ import {
   PropertiesPanel,
   propertiesPanelCaption,
   UNSPECIFIED_GROUP_CAPTION,
-} from '@ziroeda/common/widgets/properties_panel_ui.js';
-import type { PropertyGridRow } from '@ziroeda/common/widgets/properties_panel_ui.js';
+} from '@vyzorix/common/widgets/properties_panel_ui.js';
+import type { PropertyGridRow } from '@vyzorix/common/widgets/properties_panel_ui.js';
 
 afterEach(cleanup);
 

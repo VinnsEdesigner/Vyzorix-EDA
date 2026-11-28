@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { AuthProgressPanel } from './auth_progress.js';
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useEffect, useRef, useState, type FormEvent, type JSX } from 'react';
 import { RecoveryKeyContents } from './RecoveryKeyContents.js';
 import { useAuth } from './AuthProvider.js';
 import { primeLoginSecret } from './login_secret_cache.js';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
 import { ACCOUNT_EXISTS_MESSAGE, INCORRECT_PASSWORD_MESSAGE } from './signup_outcome.js';
-import { ZiroLogo } from '../ui/ZiroLogo.js';
+import { VyzorixLogo } from '../ui/VyzorixLogo.js';
 import type { AuthStep } from '../nav/route.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Sign-in / sign-up. **Email and password, and nothing else.**
@@ -45,7 +45,7 @@ import { _ } from '@ziroeda/wx/translation.js';
  * the project manager, which opens on sign-in.
  */
 /** Where the address being verified waits, so `/verify` survives a reload. */
-const PENDING_EMAIL_KEY = 'ziro.pendingSignupEmail';
+const PENDING_EMAIL_KEY = 'vyzorix.pendingSignupEmail';
 
 export function SignInDialog({
   onClose,
@@ -309,7 +309,7 @@ export function SignInDialog({
           </span>
         )}
         <div className="ze-auth-head">
-          <ZiroLogo size={52} />
+          <VyzorixLogo size={52} />
           <div className="ze-auth-title">
             {/* The brand belongs in this line rather than as a second wordmark
                 under the mark: the logo is an abstract glyph, so without the
@@ -318,14 +318,14 @@ export function SignInDialog({
             {codeSent
               ? _('Confirm your email')
               : mode === 'signup'
-                ? _('Create your free ZiroEDA account')
+                ? _('Create your free Vyzorix EDA account')
                 : mode === 'recovery-key'
                   ? _('Recovery key')
                   : mode === 'recover'
                     ? noRecoveryKey
                       ? _('Sorry')
                       : _('Recover account')
-                    : _('Sign in to ZiroEDA')}
+                    : _('Sign in to Vyzorix EDA')}
           </div>
         </div>
 
@@ -597,7 +597,7 @@ export function SignInDialog({
               </button>
             </div>
             <div className="ze-auth-toggle">
-              {_('New to ZiroEDA?')}{' '}
+              {_('New to Vyzorix EDA?')}{' '}
               <button
                 type="button"
                 className="ze-auth-switch"

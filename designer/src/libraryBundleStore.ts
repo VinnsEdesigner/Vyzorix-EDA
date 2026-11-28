@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The stock catalogue, fetched once as one object and kept on the device.
@@ -37,7 +37,7 @@ import { idbHandle } from './home/idb_open.js';
 import { gunzip } from './home/gzip.js';
 import { LIBRARY_HOST } from './libraryHosts.js';
 
-const DB_NAME = 'ziroeda-libraries';
+const DB_NAME = 'vyzorix-libraries';
 const VERSION = 1;
 /** `<kind>/<library>` -> the library's gzip bytes, exactly as shipped. */
 const BLOBS = 'blobs';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One action, one cursor, in every editor that offers it.
@@ -25,10 +25,10 @@
  * how the five drifted apart in the first place.
  */
 import { describe, expect, it } from 'vitest';
-import { sharedToolCursorName, toolCursorCss } from '@ziroeda/common/tool/tool_cursors.js';
-import { kiCursor } from '@ziroeda/common/gal/kicursors.js';
-import { boardToolCursor } from '@ziroeda/pcbnew/browser/cursors.js';
-import { toolCursorName } from '@ziroeda/designer/src/editors/schematic/cursors.js';
+import { sharedToolCursorName, toolCursorCss } from '@vyzorix/common/tool/tool_cursors.js';
+import { kiCursor } from '@vyzorix/common/gal/kicursors.js';
+import { boardToolCursor } from '@vyzorix/pcbnew/browser/cursors.js';
+import { toolCursorName } from '@vyzorix/designer/src/editors/schematic/cursors.js';
 
 describe('the delete tool wears the eraser everywhere', () => {
   // Our own three spellings for the one action. Upstream every one of these

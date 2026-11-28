@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window's hierarchy helpers beside SCH_NAVIGATE_TOOL (sch_navigate_tool.cpp): the
@@ -11,8 +11,8 @@ import {
   firstInstanceOf,
   flattenHierarchy,
   parentPath,
-} from '@ziroeda/eeschema/tools/sch_navigate_tool.js';
-import type { SheetTreeNode } from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema/tools/sch_navigate_tool.js';
+import type { SheetTreeNode } from '@vyzorix/eeschema';
 
 // Page numbers are the ones SetInitialPageNumbers would seed: a depth-first
 // walk numbered from the root. flattenHierarchy follows child order, not the

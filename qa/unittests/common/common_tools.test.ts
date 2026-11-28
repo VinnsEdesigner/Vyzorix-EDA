@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `COMMON_TOOLS` and the `EDA_DRAW_FRAME` members it drives, run through a
@@ -21,20 +21,20 @@
  *   GRID::MessageText (grid_settings.cpp:27-41)  "x x y", or one value when
  *       the two print the same.
  */
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { EDA_DRAW_PANEL_GAL } from '@ziroeda/common/draw_panel_gal.js';
-import { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import type { ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import { GRID } from '@ziroeda/common/settings/grid_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
+import type { EDA_DRAW_PANEL_GAL } from '@vyzorix/common/draw_panel_gal.js';
+import { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import type { ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import { GRID } from '@vyzorix/common/settings/grid_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
 import {
   AS_GLOBAL,
   BUT_LEFT,
@@ -43,18 +43,18 @@ import {
   TA_MOUSE_UP,
   TC_MOUSE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
+} from '@vyzorix/common/tool/tool_event.js';
 import {
   TOOL_MANAGER,
   type TOOL_MANAGER_VIEW_CONTROLS,
-} from '@ziroeda/common/tool/tool_manager.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { VC_SETTINGS } from '@ziroeda/common/view/view_controls.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
-import { ZOOM_MAX_LIMIT_GERBVIEW, ZOOM_MIN_LIMIT_GERBVIEW } from '@ziroeda/common/zoom_defines.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
+} from '@vyzorix/common/tool/tool_manager.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { VC_SETTINGS } from '@vyzorix/common/view/view_controls.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
+import { ZOOM_MAX_LIMIT_GERBVIEW, ZOOM_MIN_LIMIT_GERBVIEW } from '@vyzorix/common/zoom_defines.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
 
 class STUB_GAL extends GAL {}
 

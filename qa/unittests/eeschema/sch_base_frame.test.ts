@@ -1,39 +1,39 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SCH_BASE_FRAME` (eeschema/sch_base_frame.cpp): `SchGetLibSymbol`, the colour
  * theme `GetColorSettings` picks, `GetLibraryItemsForListDialog`, and the item
  * bookkeeping (`AddToScreen` / `RemoveFromScreen` / `UpdateItem`) with and
  * without a view, on both frames that now extend it.
  */
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { EDA_DRAW_PANEL_GAL } from '@ziroeda/common/draw_panel_gal.js';
-import { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
+import type { EDA_DRAW_PANEL_GAL } from '@vyzorix/common/draw_panel_gal.js';
+import { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
 import {
   GetLibraryItemsForListDialog,
   PINNING_SYMBOL,
   SCH_BASE_FRAME,
   SchColorThemeName,
   SchGetLibSymbol,
-} from '@ziroeda/eeschema/sch_base_frame.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SHEET_PIN } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
+} from '@vyzorix/eeschema/sch_base_frame.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SHEET_PIN } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
 
 // SCH_EDIT_FRAME asks Prj() in its constructor, as KiCad's does: KiCad always has a PGM_BASE.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

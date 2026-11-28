@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/kiway.h`, `common/kiway.cpp`: KIWAY, the way between the frames of
@@ -22,8 +22,8 @@ import { FRAME_T } from './frame_type.js';
 import type { KIWAY_PLAYER } from './kiway_player.js';
 import { KIWAY_MAIL_EVENT, type MAIL_PAYLOAD } from './kiway_mail.js';
 import type { MAIL_T } from './mail_type.js';
-import type { wxEvent } from '@ziroeda/wx/wx_event.js';
-import type { KIFACE_ADDR_ID } from '@ziroeda/include/kiface_ids.js';
+import type { wxEvent } from '@vyzorix/wx/wx_event.js';
+import type { KIFACE_ADDR_ID } from '@vyzorix/include/kiface_ids.js';
 
 /**
  * `struct KIFACE` (kiway.h:155): what one kiface offers the others. Here only

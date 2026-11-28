@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/widgets/grid_text_helpers.h` + `common/widgets/grid_text_helpers.cpp`:
@@ -16,7 +16,7 @@ import {
   type wxGridCellDrawn,
   wxGridCellStringRenderer,
   wxGridCellTextEditor,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 // wx_grid imports this file: the two are read only inside DrawValue, never as the modules load.
 import { GROUP_TYPE, WX_GRID_TABLE_BASE } from './wx_grid.js';
 import { BLANK_INDICATOR_URL, ROW_ICON_STATE, turndownIconUrl } from './indicator_icon.js';

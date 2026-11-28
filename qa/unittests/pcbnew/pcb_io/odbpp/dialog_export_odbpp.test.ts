@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_EXPORT_ODBPP: OnFmtChoiceOptionChanged's names, and GenerateODBPPFiles' three packagings
  * - a zip of the tree (folders and files), a gzipped tar rooted at "odb/", and the files themselves
@@ -8,15 +8,15 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { JOB_EXPORT_PCB_ODB, ODB_COMPRESSION } from '@ziroeda/common/jobs/job_export_pcb_odb.js';
-import { wxZipInputStream } from '@ziroeda/wx/zipstrm.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { JOB_EXPORT_PCB_ODB, ODB_COMPRESSION } from '@vyzorix/common/jobs/job_export_pcb_odb.js';
+import { wxZipInputStream } from '@vyzorix/wx/zipstrm.js';
 import {
   GenerateODBPPFiles,
   OnFmtChoiceOptionChanged,
-} from '@ziroeda/pcbnew/dialogs/dialog_export_odbpp.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_export_odbpp.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const BOARD = new URL(
   '../../../../data/pcbnew/resave/blindvias_kicad_cli.kicad_pcb',

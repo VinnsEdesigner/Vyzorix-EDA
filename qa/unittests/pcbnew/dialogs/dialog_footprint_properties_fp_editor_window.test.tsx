@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR's window on its base: the solder paste field the
@@ -9,15 +9,15 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR,
   DialogFootprintPropertiesFpEditor,
-} from '@ziroeda/pcbnew/dialogs/dialog_footprint_properties_fp_editor.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_footprint_properties_fp_editor.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
 import { attachFootprintFrameCanvas } from '../support/footprint_frame_canvas.js';
 
 afterEach(() => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_table.h` / `pcb_table.cpp`: `PCB_TABLE`, a `BOARD_ITEM_CONTAINER`
@@ -9,22 +9,22 @@
  * Not here: `PCB_TABLE_DESC`, the `PROPERTY_MANAGER` registration.
  */
 
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
 import {
   type EDA_DRAW_FRAME_LIKE,
   type INSPECTOR,
   INSPECT_RESULT,
   RECURSE_MODE,
-} from '@ziroeda/common/eda_item.js';
-import { STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { EDA_SHAPE } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FLASHING, IsFrontLayer, GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { type RENDER_SETTINGS, plotterRenderSettings } from '@ziroeda/common/render_settings.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+} from '@vyzorix/common/eda_item.js';
+import { STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { EDA_SHAPE } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FLASHING, IsFrontLayer, GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { type RENDER_SETTINGS, plotterRenderSettings } from '@vyzorix/common/render_settings.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 import {
   ENUM_MAP,
   PROPERTY,
@@ -34,38 +34,38 @@ import {
   TYPE_CAST,
   TYPE_COLOR4D,
   TYPE_INT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_180, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_ShapeHitTest } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, ANGLE_180, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_ShapeHitTest } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   SHAPE_POLY_SET,
   TransformCircleToPolygon,
   TransformOvalToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { type VECTOR2I, add, equal, sub } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { type VECTOR2I, add, equal, sub } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { BOARD_ITEM } from './board_item.js';
 import { ADD_MODE, BOARD_ITEM_CONTAINER, REMOVE_MODE } from './board_item_container.js';
 import type { PCB_VIEW_FOR_LOD } from './pcb_shape.js';
 import { PCB_TABLECELL } from './pcb_tablecell.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `std::map<int, int>` compared as a whole: the same keys with the same values. */
 function mapEquals(a: ReadonlyMap<number, number>, b: ReadonlyMap<number, number>): boolean {

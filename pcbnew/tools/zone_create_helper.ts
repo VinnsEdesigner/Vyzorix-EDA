@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZONE_CREATE_HELPER` (pcbnew/tools/zone_create_helper.cpp): the
@@ -13,23 +13,23 @@
  * runs before the first corner is handed to the manager, as
  * `PrepareFirstPoint`; `OnFirstPoint` then finds the zone made or refused.
  */
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { COLOR4D_WHITE } from '@ziroeda/common/gal/color4d.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { POLYGON_ITEM } from '@ziroeda/common/preview_items/polygon_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { COLOR4D_WHITE } from '@vyzorix/common/gal/color4d.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { POLYGON_ITEM } from '@vyzorix/common/preview_items/polygon_item.js';
 import {
   LeaderMode,
   type POLYGON_GEOM_MANAGER,
   type POLYGON_GEOM_MANAGER_CLIENT,
-} from '@ziroeda/common/preview_items/polygon_geom_manager.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/common/preview_items/polygon_geom_manager.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
@@ -45,8 +45,8 @@ import { ZONE } from '../zone.js';
 import type { ZONE_SETTINGS } from '../zone_settings.js';
 import { ZONE_MODE } from './pcb_actions.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `ZONE_CREATE_HELPER::PARAMS`. */
 export interface ZONE_CREATE_PARAMS {

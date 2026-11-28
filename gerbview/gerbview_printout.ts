@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerbview_printout.cpp` + `.h`: GERBVIEW_PRINTOUT, one gerber
  * layer per page, drawn by GERBVIEW_PAINTER on CAIRO_PRINT_GAL.
  */
 
-import { BOARD_PRINTOUT, type BOARD_PRINTOUT_SETTINGS } from '@ziroeda/common/board_printout.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import type { PAINTER } from '@ziroeda/common/gal/painter.js';
-import { GERBVIEW_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { BOARD_PRINTOUT, type BOARD_PRINTOUT_SETTINGS } from '@vyzorix/common/board_printout.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import type { PAINTER } from '@vyzorix/common/gal/painter.js';
+import { GERBVIEW_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { GBR_LAYOUT } from './gbr_layout.js';
 import { GERBER_FILE_IMAGE_LIST } from './gerber_file_image_list.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import { GERBVIEW_PAINTER } from './gerbview_painter.js';
 
 export class GERBVIEW_PRINTOUT extends BOARD_PRINTOUT {

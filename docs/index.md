@@ -1,3 +1,3 @@
-# ZiroEDA Documentation
+# Vyzorix EDA Documentation
 
 Documentation is being written. Check back soon.

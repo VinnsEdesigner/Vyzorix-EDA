@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbnew_config.cpp`: `PCB_EDIT_FRAME`'s project-settings half —
@@ -24,13 +24,13 @@
  * - `DS_DATA_MODEL::LoadDrawingSheet` takes the file's text; the resolved
  *   name is looked up in the project's files through `aReadFile`.
  */
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { PCB_SELECTION_FILTER_OPTIONS } from '@ziroeda/common/project/board_project_settings.js';
-import type { JsonObject } from '@ziroeda/common/settings/json_settings.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { PCB_SELECTION_FILTER_OPTIONS } from '@vyzorix/common/project/board_project_settings.js';
+import type { JsonObject } from '@vyzorix/common/settings/json_settings.js';
 import type { NETINFO_LIST } from './netinfo_list.js';
 import type { PCB_EDIT_FRAME } from './pcb_edit_frame.js';
 import { PCB_DISPLAY_OPTIONS, type PCB_PAINTER } from './pcb_painter.js';

@@ -7,7 +7,7 @@ folder is closed when its row says so, and is not reopened.
 There is no `src/`: since 09-26 the sources sit at the package root, beside
 `package.json`, the way KiCad's `common/` holds its `.cpp` files beside
 `CMakeLists.txt` (pcbnew did the same on 09-20). Import as
-`@ziroeda/common/widgets/...`, never `/src/`. `node_modules` now sits beside
+`@vyzorix/common/widgets/...`, never `/src/`. `node_modules` now sits beside
 the sources too, so any test that walks this directory must skip it.
 
 ## The layering, and why the screens are here
@@ -60,7 +60,7 @@ units is NOT claimed by this row — each is audited when its screen is.
 
 Divergences, each written once here:
 
-- **The product half says ZiroEDA.** Description, licence line, window title
+- **The product half says Vyzorix EDA.** Description, licence line, window title
   and version are about the program running, which must not claim to be KiCad.
   The description adds a "Built on KiCad's work" section: the attribution the
   GPL and CC-BY-SA require wherever the work is conveyed.

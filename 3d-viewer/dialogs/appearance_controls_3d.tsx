@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `APPEARANCE_CONTROLS_3D` (3d-viewer/dialogs/appearance_controls_3D_base.cpp
@@ -34,14 +34,14 @@
  * says so in its tooltip; and the Ctrl+Tab / Shift+Tab cycling popups.
  */
 import type { JSX } from 'react';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { Check } from '@ziroeda/common/dialogs/pref_controls.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { BitmapToggle } from '@ziroeda/common/widgets/bitmap_toggle.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { Check } from '@vyzorix/common/dialogs/pref_controls.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { BitmapToggle } from '@vyzorix/common/widgets/bitmap_toggle.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import {
   APPEARANCE_ROWS_3D,
   COLORED_FLAGS,
@@ -51,8 +51,8 @@ import {
   pcbLayerOfFlag,
   userFlagIndex,
 } from '../viewer3d_appearance.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `COLOR4D::WHITE`, the `aBackground` every swatch of this pane is built with (`.cpp:475`). */
 const SWATCH_BACKGROUND: Color4d = { r: 1, g: 1, b: 1, a: 1 };

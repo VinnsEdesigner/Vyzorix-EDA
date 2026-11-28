@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/easyeda/easyeda_parser_structs.cpp` / `.h`: the EasyEDA Std
@@ -22,7 +22,7 @@ import {
   jStr,
   typeName,
 } from '../../json_common.js';
-import { strtodPrefix, ToLong } from '@ziroeda/libc/stdlib.js';
+import { strtodPrefix, ToLong } from '@vyzorix/libc/stdlib.js';
 
 export { isObject, JSON_EXCEPTION, type JSON_VALUE };
 

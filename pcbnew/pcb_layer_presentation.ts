@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_LAYER_PRESENTATION` (`pcbnew/pcb_layer_presentation.h`, its bodies in
@@ -18,12 +18,12 @@
  * name, the shown name, and `DrawColorSwatch( aLayer )` as CSS.
  */
 
-import { LayerName, LSET_Name } from '@ziroeda/common/layer_ids.js';
-import { type Color4d, parseColor4d, toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LAYER_PAIR } from '@ziroeda/common/project/board_project_settings.js';
+import { LayerName, LSET_Name } from '@vyzorix/common/layer_ids.js';
+import { type Color4d, parseColor4d, toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LAYER_PAIR } from '@vyzorix/common/project/board_project_settings.js';
 import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
-import { LAYER_PRESENTATION } from '@ziroeda/common/widgets/layer_presentation.js';
+import { LAYER_PRESENTATION } from '@vyzorix/common/widgets/layer_presentation.js';
 import { layerColor } from './pcbTheme.js';
 
 /**

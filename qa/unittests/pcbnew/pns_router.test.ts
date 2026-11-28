@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::ROUTER` — the state machine, the mode dispatch, and the commit path.
@@ -36,7 +36,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
 import {
   DEFAULT_ROUTER_SIZES,
   PNS_HEAD_TRACE,
@@ -47,28 +47,28 @@ import {
   type PnsRouterAlgoFactory,
   type PnsRouterIface,
   type PnsRouterSizes,
-} from '@ziroeda/pcbnew/router/pns_router.js';
-import { DEFAULT_ROUTING_SETTINGS } from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { PnsLoggerEventType } from '@ziroeda/pcbnew/router/pns_logger.js';
+} from '@vyzorix/pcbnew/router/pns_router.js';
+import { DEFAULT_ROUTING_SETTINGS } from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { PnsLoggerEventType } from '@vyzorix/pcbnew/router/pns_logger.js';
 import {
   PnsDragAlgo,
   PnsDragMode,
   makePnsRouterHost,
-} from '@ziroeda/pcbnew/router/pns_drag_algo.js';
-import type { PnsDiffPairPlacer } from '@ziroeda/pcbnew/router/pns_diff_pair_placer.js';
-import type { PnsDpMeanderPlacer } from '@ziroeda/pcbnew/router/pns_dp_meander_placer.js';
-import { PnsItemSet } from '@ziroeda/pcbnew/router/pns_itemset.js';
-import { PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import type { PnsMeanderPlacer } from '@ziroeda/pcbnew/router/pns_meander_placer.js';
-import type { PnsMeanderSkewPlacer } from '@ziroeda/pcbnew/router/pns_meander_skew_placer.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { RoutingSettings } from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_drag_algo.js';
+import type { PnsDiffPairPlacer } from '@vyzorix/pcbnew/router/pns_diff_pair_placer.js';
+import type { PnsDpMeanderPlacer } from '@vyzorix/pcbnew/router/pns_dp_meander_placer.js';
+import { PnsItemSet } from '@vyzorix/pcbnew/router/pns_itemset.js';
+import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import type { PnsMeanderPlacer } from '@vyzorix/pcbnew/router/pns_meander_placer.js';
+import type { PnsMeanderSkewPlacer } from '@vyzorix/pcbnew/router/pns_meander_skew_placer.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { RoutingSettings } from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ---------------------------------------------------------------------------
 // The declaration this port exists to define: every placer already in the tree

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDITOR_CONTROL` (eeschema/tools/symbol_editor_control.{h,cpp}): the symbol editor's
@@ -8,22 +8,22 @@
  * Still to come, with the library tree and what they call: Init's tree context menu,
  * OpenWithTextEditor and OpenDirectory. Their actions are not bound until they are.
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LIBRARY_EDITOR_CONTROL } from '@ziroeda/common/tool/library_editor_control.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LIBRARY_EDITOR_CONTROL } from '@vyzorix/common/tool/library_editor_control.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { SVGFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { BITMAP_TYPE } from '@ziroeda/common/bitmap.js';
-import { wxICON_ERROR, wxOK } from '@ziroeda/wx/defs.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { SVGFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { BITMAP_TYPE } from '@vyzorix/common/bitmap.js';
+import { wxICON_ERROR, wxOK } from '@vyzorix/wx/defs.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import {
   currentSymbolEditorSettings,
@@ -36,9 +36,9 @@ import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { SCH_SYMBOL } from '../sch_symbol.js';
 import { AUTOPLACE_ALGO } from '../sch_item.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `DIALOG_LIB_FIELDS_TABLE::SCOPE`. */
 export enum DIALOG_LIB_FIELDS_TABLE_SCOPE {

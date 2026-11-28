@@ -81,7 +81,7 @@ function resolveSpec(file, spec) {
   let abs;
   if (spec.startsWith('.')) abs = resolve(dirname(file), spec);
   else {
-    const m = /^(@ziroeda\/[^/]+)(\/.*)?$/.exec(spec);
+    const m = /^(@vyzorix\/[^/]+)(\/.*)?$/.exec(spec);
     if (!m || !aliasMap.has(m[1])) return null;
     abs = join(aliasMap.get(m[1]), m[2] ?? '');
   }

@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * `SYMBOL_EDIT_FRAME_APP` (`@ziroeda/eeschema/symbol_editor/symbol_edit_frame_app.ts`):
+ * `SYMBOL_EDIT_FRAME_APP` (`@vyzorix/eeschema/symbol_editor/symbol_edit_frame_app.ts`):
  * what the Symbol Editor's window reaches through the app object, wired to
  * what designer actually has — the job `schematic/eeschema_app.tsx` does for
  * `EESCHEMA_APP`. `eeschema` never imports `designer`; this is the one file
  * that answers its interface.
  */
 import { useMemo, type ComponentProps, type JSX } from 'react';
-import type { SYMBOL_EDIT_FRAME_APP } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame_app.js';
+import type { SYMBOL_EDIT_FRAME_APP } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame_app.js';
 import { settings } from '../../prefs/settings.js';
 import {
   useCommonSettings,
@@ -26,7 +26,7 @@ import { HomeLink } from '../../ui/HomeLink.js';
 import { LibraryLoadingPanel } from '../../widgets/library_loading_panel.js';
 import { FootprintChooserFrame } from '../pcb/dialogs/footprint_chooser_frame.js';
 import { loadFootprintIndex } from '../../widgets/footprint_list.js';
-import { SymbolEditor } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame_ui.js';
+import { SymbolEditor } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame_ui.js';
 
 /** One object per mount; every member is stable across renders. */
 export function useSymbolEditFrameApp(): SYMBOL_EDIT_FRAME_APP {

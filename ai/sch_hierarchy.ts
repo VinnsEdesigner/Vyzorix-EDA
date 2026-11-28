@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * zsch's hierarchy lines, run on the live model (KiCad's own classes) through the frame:
  *
@@ -15,28 +15,28 @@
  * Every edit is one KiCad does from its own tools; the edits come back to the window as one undo
  * step (SchScriptApi.editLive). Positions are mm on the 50 mil grid, as in the rest of zsch.
  */
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { IS_MOVING, IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { parseColor4d } from '@ziroeda/common/gal/color4d.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { currentEeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { AUTOPLACE_ALGO } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { IS_MOVING, IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { parseColor4d } from '@vyzorix/common/gal/color4d.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { currentEeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { AUTOPLACE_ALGO } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
 import {
   LABEL_FLAG_SHAPE,
   SCH_HIERLABEL,
   SCH_LABEL,
   type SCH_LABEL_BASE,
   SPIN_STYLE,
-} from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SHEET_SIDE } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import type { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_DRAWING_TOOLS } from '@ziroeda/eeschema/tools/sch_drawing_tools.js';
+} from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SHEET_SIDE } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import type { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_DRAWING_TOOLS } from '@vyzorix/eeschema/tools/sch_drawing_tools.js';
 
 const IU_PER_MM = 10000;
 /** KiCad's default schematic grid, 50 mil. */

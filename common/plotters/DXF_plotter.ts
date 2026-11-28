@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DXF_PLOTTER, the AutoCAD R2004 (AC1018) plot back-end, transcribed from
@@ -41,15 +41,15 @@
  * allocates in that order (qa/data/pcbnew/plot/fmt_oracle pins it).
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import {
   SHAPE_POLY_SET,
   TransformRoundChamferedRectToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '../eda_text.js';
 import { COLOR4D_BLACK, COLOR4D_WHITE, type Color4d } from '../gal/color4d.js';
 import type { PlotterRenderSettings } from '../render_settings.js';

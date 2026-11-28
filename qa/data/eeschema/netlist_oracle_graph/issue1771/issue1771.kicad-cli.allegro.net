@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue1771/issue1771.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue1771/issue1771.kicad_sch)
 (Date: 2026-09-29T06:57:16)
 $PACKAGES
 ! 'tst-01025' ! 'TST-01025' ; TP101,

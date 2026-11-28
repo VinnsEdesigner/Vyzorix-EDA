@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Attribute pointers must land in the VAO they belong to.
@@ -24,8 +24,8 @@
  * thing that matters: attribute state is per-VAO.
  */
 import { describe, expect, it } from 'vitest';
-import { createGlDevice } from '@ziroeda/designer/src/render/gl/device.js';
-import { Scene } from '@ziroeda/designer/src/render/gl/scene.js';
+import { createGlDevice } from '@vyzorix/designer/src/render/gl/device.js';
+import { Scene } from '@vyzorix/designer/src/render/gl/scene.js';
 
 interface AttrState {
   buffer: unknown;

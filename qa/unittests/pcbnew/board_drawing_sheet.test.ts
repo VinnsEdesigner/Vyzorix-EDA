@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PCB editor's drawing sheet, as `PCB_EDIT_FRAME::SetPageSettings` (pcb_edit_frame.cpp:887-922)
@@ -9,10 +9,10 @@
  * "File:" with nothing after it; `loadBoardForDrc` now names it as `PCB_IO_KICAD_SEXPR::LoadBoard`
  * does.
  */
-import { loadBoardForDrc } from '@ziroeda/pcbnew/browser/drc_job.js';
-import { attachBoardToPanel } from '@ziroeda/pcbnew/browser/pcb_canvas.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { boardDrawingSheet } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
+import { loadBoardForDrc } from '@vyzorix/pcbnew/browser/drc_job.js';
+import { attachBoardToPanel } from '@vyzorix/pcbnew/browser/pcb_canvas.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { boardDrawingSheet } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
 import { describe, expect, it } from 'vitest';
 
 const BOARD_TEXT = `(kicad_pcb (version 20241229) (generator "test")

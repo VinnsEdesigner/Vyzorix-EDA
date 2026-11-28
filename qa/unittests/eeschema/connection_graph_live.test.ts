@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * CONNECTION_SUBGRAPH / CONNECTION_GRAPH on the live items (eeschema stage E3b).  The cases
@@ -9,29 +9,29 @@
  * pin is connection_graph_oracle.test.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import type { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { CONNECTION_GRAPH, CONNECTION_SUBGRAPH } from '@ziroeda/eeschema/connection_graph.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@ziroeda/eeschema/sch_bus_entry.js';
-import { SCH_CONNECTION } from '@ziroeda/eeschema/sch_connection.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import { LABEL_FLAG_SHAPE, SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import { SCH_SHEET_PIN } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import type { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { CONNECTION_GRAPH, CONNECTION_SUBGRAPH } from '@vyzorix/eeschema/connection_graph.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from '@vyzorix/eeschema/sch_bus_entry.js';
+import { SCH_CONNECTION } from '@vyzorix/eeschema/sch_connection.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import { LABEL_FLAG_SHAPE, SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import { SCH_SHEET_PIN } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 /** The private members upstream's QA reaches as a friend. */
 interface GRAPH_INTERNALS {

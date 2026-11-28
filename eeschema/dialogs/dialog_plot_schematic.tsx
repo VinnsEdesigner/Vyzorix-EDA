@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Plot dialog. Counterpart: `eeschema/dialogs/dialog_plot_schematic_base.cpp` +
@@ -25,17 +25,17 @@
  * anti-aliases).
  */
 
-import { Button, Combo } from '@ziroeda/wx/controls.js';
+import { Button, Combo } from '@vyzorix/wx/controls.js';
 import { useRef, useState, type JSX } from 'react';
-import { mmToIU, iuToMM, type ReportLine } from '@ziroeda/common';
+import { mmToIU, iuToMM, type ReportLine } from '@vyzorix/common';
 import type { PlotOpts, PlotPageSize } from '../sch_plotter.js';
 import { IU_PER_MILS } from '../schematic_settings.js';
 import { BUILTIN_THEMES } from '../sch_render_settings.js';
 import type { EESCHEMA_SETTINGS_STORE } from '../browser/eeschema_app.js';
-import { HtmlReportPanel, RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { HtmlReportPanel, RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export type PlotFormat = 'ps' | 'pdf' | 'svg' | 'dxf' | 'png';
 

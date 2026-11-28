@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_TREE_MODEL_ADAPTER` (eeschema/symbol_tree_model_adapter.{h,cpp}): the
@@ -19,15 +19,15 @@
  * `LIB_TREE_ITEM` — `LIB_SYMBOL::cacheSearchTerms` / `cacheChooserFields` over
  * the projection the preload keeps.
  */
-import { searchTerm } from '@ziroeda/common';
-import { LibTreeModelAdapter, type SortMode } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
+import { searchTerm } from '@vyzorix/common';
+import { LibTreeModelAdapter, type SortMode } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 import { letterSubReference } from './fieldbox.js';
 import { libTreeItem, type LibTreeItem, libTreeItemSearchTerms } from './lib_tree_item.js';
 import type { LibIndexEntry } from './libraries/symbol_library_adapter.js';
 import type { LibSymbol } from './types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `m_check_pending_libraries_timer->Start( 1000 )`

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live model back into the window's records (sch_record_bridge.ts liveScreensToRecords,
@@ -7,12 +7,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { LABEL_FLAG_SHAPE } from '@ziroeda/eeschema/sch_label.js';
-import { liveScreensToRecords } from '@ziroeda/eeschema/sch_record_bridge.js';
-import { drawSheet, newHierLabel } from '@ziroeda/ai/sch_hierarchy.js';
-import { SCH_DRAWING_TOOLS } from '@ziroeda/eeschema/tools/sch_drawing_tools.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { LABEL_FLAG_SHAPE } from '@vyzorix/eeschema/sch_label.js';
+import { liveScreensToRecords } from '@vyzorix/eeschema/sch_record_bridge.js';
+import { drawSheet, newHierLabel } from '@vyzorix/ai/sch_hierarchy.js';
+import { SCH_DRAWING_TOOLS } from '@vyzorix/eeschema/tools/sch_drawing_tools.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const ORACLE = resolve(__dirname, '../../data/eeschema/netlist_oracle/complex_hierarchy');

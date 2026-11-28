@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic half of Select on PCB, `SCH_EDIT_FRAME::SendSelectItemsToPcb`
@@ -24,12 +24,12 @@
  * and a path is split on slashes, so a reference containing either would tear
  * the packet apart.
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
 import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from './sch_edit_frame.js';
-import { escapeIpc, unescapeString } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { escapeIpc, unescapeString } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_ITEM } from './sch_item.js';
 import type { SCH_PIN } from './sch_pin.js';
 import { type SCH_REFERENCE, SCH_REFERENCE_LIST } from './sch_reference_list.js';
@@ -38,12 +38,12 @@ import { resolvePadNumbers, symbolField } from './netlist_exporters/netlist_expo
 import { schSymbolLibraryName } from './lib_symbol.js';
 import { refId } from './tools/hittest.js';
 import type { LibSymbol, Schematic, SchSymbol } from './types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { RawFile } from '@ziroeda/common';
-import { ENV_VAR } from '@ziroeda/common/env_vars.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import type { NetlistTextResult } from '@ziroeda/common/mail_sch_get_netlist.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { RawFile } from '@vyzorix/common';
+import { ENV_VAR } from '@vyzorix/common/env_vars.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import type { NetlistTextResult } from '@vyzorix/common/mail_sch_get_netlist.js';
 import { findProjectPro } from './project_settings.js';
 import { projectSymLibTable } from './project_sym_lib_table.js';
 import { GLOBAL_SYM_LIB_NICKNAMES } from './browser/global_sym_lib_table.js';
@@ -51,8 +51,8 @@ import { GNL_ALL, GNL_T } from './netlist_exporters/netlist_exporter_xml.js';
 import { NETLIST_EXPORTER_KICAD } from './netlist_exporters/netlist_exporter_kicad.js';
 import { LoadSchematic } from './eeschema_helpers.js';
 import type { SCHEMATIC } from './schematic.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
 
 // ---------------------------------------------------------------------------
 // MAIL_SCH_GET_NETLIST (cross-probing.cpp:1027-1045): the headless handler,

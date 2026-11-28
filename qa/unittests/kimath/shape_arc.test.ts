@@ -1,26 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_shape_arc.cpp` (ShapeArc), transcribed
  * against the `SHAPE_ARC` class.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   SHAPE_POLY_SET,
   TransformArcToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { INT_MAX } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNormI, type Vec2, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { INT_MAX } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNormI, type Vec2, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { IsWithin } from './fixtures_geometry.js';
 import { ArePointsNearCircle } from './geom_test_utils.js';
 

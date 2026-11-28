@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GAL::DrawGrid` + `GAL::blitCursor` — the one grid and crosshair every editor
@@ -35,7 +35,7 @@
  * passes the colour its own theme resolved.
  */
 import { parseColor4d, toCss, withAlpha } from './index.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `KIGFX::GRID_STYLE` (include/gal/gal_display_options.h:46-51). */
 export type GridStyle = 'dots' | 'lines' | 'crosses';

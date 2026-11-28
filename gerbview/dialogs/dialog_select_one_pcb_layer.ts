@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/dialogs/dialog_select_one_pcb_layer.cpp`: `SELECT_LAYER_DIALOG`,
@@ -15,11 +15,11 @@
  * posts `wxID_OK` (`:163-166`).
  */
 
-import { UNDEFINED_LAYER, UNSELECTED_LAYER } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { UNDEFINED_LAYER, UNSELECTED_LAYER } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The radio box's major dimension: `std::min( int( m_layerId.size() ), 12 )`

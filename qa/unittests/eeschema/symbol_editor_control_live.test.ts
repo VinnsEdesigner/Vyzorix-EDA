@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_CONTROL (eeschema/tools/symbol_editor_control.cpp), live on the symbol editor's
  * frame: the view toggles (the render settings, and symbol_editor.json for the three it
  * remembers), unit stepping, flattening a derived symbol in the buffer, the fields table.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
   setSymbolEditorSettingsProvider,
   setUpdateSymbolEditorSettingsProvider,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

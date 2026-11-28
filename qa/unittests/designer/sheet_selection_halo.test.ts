@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Selecting a sheet lights everything the sheet owns, not just its box.
@@ -25,13 +25,13 @@
  * unselected, so on a sheet covered in pins there was almost nothing to see.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { renderSchematic, setVectorText } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { renderSchematic, setVectorText } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 /** One recorded stroke: its colour and the box it covered, in canvas space. */
 interface Stroke {

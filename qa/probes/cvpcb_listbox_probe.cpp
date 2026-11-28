@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // The three panes of CVPCB's "Assign Footprints" window are wxListView built
 // with cvpcb/listboxes.h's LISTBOX_STYLE and carrying KIUI::GetMonospacedUIFont()

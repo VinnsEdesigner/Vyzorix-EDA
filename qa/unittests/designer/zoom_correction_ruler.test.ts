@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZOOM_CORRECTION_RULER::OnPaint` (`common/widgets/zoom_correction_ctrl.cpp:47-134`),
@@ -15,7 +15,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { BASE_SCREEN_DPI, rulerTicks } from '@ziroeda/common/widgets/zoom_correction_ctrl.js';
+import { BASE_SCREEN_DPI, rulerTicks } from '@vyzorix/common/widgets/zoom_correction_ctrl.js';
 
 const CSS = readFileSync(resolve(process.cwd(), '../common/widgets/shell.css'), 'utf8');
 const CTRL = readFileSync(

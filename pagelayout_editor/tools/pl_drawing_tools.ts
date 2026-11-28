@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/tools/pl_drawing_tools.h` + `pl_drawing_tools.cpp`:
  * `PL_DRAWING_TOOLS`, the tool responsible for drawing/placing items (lines,
  * rectangles, text, images).
  */
-import { type DS_DATA_ITEM, DS_ITEM_TYPE } from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import type { DS_DRAW_ITEM_BASE } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import { IS_MOVING, IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import { type DS_DATA_ITEM, DS_ITEM_TYPE } from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import type { DS_DRAW_ITEM_BASE } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import { IS_MOVING, IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
@@ -21,10 +21,10 @@ import {
   TA_NONE,
   TC_MESSAGE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_ACTIONS } from './pl_actions.js';
 import { PL_SELECTION_TOOL } from './pl_selection_tool.js';

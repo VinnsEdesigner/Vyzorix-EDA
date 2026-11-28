@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_MANAGER` (include/tool/tool_manager.h, common/tool/tool_manager.cpp):
@@ -14,7 +14,7 @@
  * modal `PopupMenu` — the context menu is a promise the designer's menu
  * resolves, which is stage 3's `ACTION_MENU`.
  */
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import type { COMMIT } from '../commit.js';
 import type { EDA_ITEM } from '../eda_item.js';
 import type { VIEW } from '../view/view.js';

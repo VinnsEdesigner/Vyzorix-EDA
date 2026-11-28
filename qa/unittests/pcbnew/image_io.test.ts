@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reference images in the board model, and their file format.
@@ -24,15 +24,15 @@
  * base64 is the shape the format actually carries.
  */
 import { describe, expect, it } from 'vitest';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SList } from '@ziroeda/sexpr/types.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_REFERENCE_IMAGE } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import { base64Decode } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_items.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SList } from '@vyzorix/sexpr/types.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_REFERENCE_IMAGE } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import { base64Decode } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_items.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { childNode, flatText, writtenNode } from './support/written_node.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

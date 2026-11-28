@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A COLOR_SETTINGS file, checked against one KiCad itself wrote.
@@ -29,7 +29,7 @@ import {
   colorThemeFromFile,
   colorThemeToFile,
   type SchLayerId,
-} from '@ziroeda/common/settings/color_theme_file.js';
+} from '@vyzorix/common/settings/color_theme_file.js';
 
 const KICAD = JSON.parse(
   readFileSync(resolve(process.cwd(), 'data/settings/kicad_10_0_5_default_theme.json'), 'utf8'),

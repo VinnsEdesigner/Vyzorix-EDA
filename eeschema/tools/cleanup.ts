@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Post-edit schematic cleanup, ported from KiCad's `SCHEMATIC::CleanUp` and
@@ -18,7 +18,7 @@
 
 import type { Schematic, SchLine, SchJunction, Vec2, LibSymbol } from '../types.js';
 import { makeWireWithUuid, makeBus, makeJunction } from './build.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
 import { pruneGroupMembers } from './sch_group_tool.js';
 import type { EditCommand } from './command.js';
 import { isExplicitJunction, isExplicitJunctionNeeded } from '../junction_helpers.js';

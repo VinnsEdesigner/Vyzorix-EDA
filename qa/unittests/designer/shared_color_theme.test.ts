@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board and schematic palettes are derived from the one shared table, not
@@ -22,7 +22,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { BUILTIN_CLASSIC_THEME, BUILTIN_DEFAULT_THEME, toCssColor } from '@ziroeda/common';
+import { BUILTIN_CLASSIC_THEME, BUILTIN_DEFAULT_THEME, toCssColor } from '@vyzorix/common';
 import {
   PCB_BACKGROUND,
   PCB_CURSOR,
@@ -33,8 +33,8 @@ import {
   PCB_SPECIAL,
   PCB_THEMES,
   themeByFilename,
-} from '@ziroeda/pcbnew/pcbTheme.js';
-import { KICAD_CLASSIC, KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+} from '@vyzorix/pcbnew/pcbTheme.js';
+import { KICAD_CLASSIC, KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
@@ -71,7 +71,7 @@ describe('the per-editor colour tables are gone', () => {
 
   it('has both editors reading the shared module', () => {
     for (const src of [PCB_SRC, SCH_SRC]) {
-      expect(src).toContain("from '@ziroeda/common'");
+      expect(src).toContain("from '@vyzorix/common'");
       expect(src).toContain('BUILTIN_DEFAULT_THEME');
       expect(src).toContain('BUILTIN_CLASSIC_THEME');
     }

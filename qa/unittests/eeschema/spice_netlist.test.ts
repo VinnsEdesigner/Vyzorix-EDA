@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SPICE netlist export, NETLIST_EXPORTER_SPICE + SIM_MODEL::InferSimModel
@@ -9,15 +9,15 @@
  * directive collection, and the assembled netlist order.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   collectSpiceDirectives,
   convertToSpiceMarkup,
   generateSpiceNetlist,
   inferSimModel,
   toSpice,
-} from '@ziroeda/eeschema/netlist_exporters/netlist_exporter_spice.js';
+} from '@vyzorix/eeschema/netlist_exporters/netlist_exporter_spice.js';
 
 describe('convertToSpiceMarkup', () => {
   it('flattens markup and replaces ngspice-hostile characters', () => {

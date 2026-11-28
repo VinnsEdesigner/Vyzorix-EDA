@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What you can click matches where the item is, for every item kind.
@@ -34,11 +34,11 @@
  * multi-line text and every geometric consumer was wrong for it.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { alignBoxes } from '@ziroeda/eeschema/tools/sch_align_record.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { alignBoxes } from '@vyzorix/eeschema/tools/sch_align_record.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const FIXTURE = `(kicad_sch (version 20250114) (generator "test") (paper "A4")
   (lib_symbols

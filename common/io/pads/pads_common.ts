@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/pads/pads_common.cpp` / `.h`: what the PADS board and schematic
@@ -13,7 +13,7 @@
  */
 
 import { LINE_STYLE } from '../../stroke_params.js';
-import { strtodPrefix } from '@ziroeda/libc/stdlib.js';
+import { strtodPrefix } from '@vyzorix/libc/stdlib.js';
 
 /** A byte string's bytes. */
 export function bytesOf(aByteString: string): Uint8Array {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/files.cpp`, the engine half: what
@@ -32,27 +32,27 @@
 
 import { EXCELLON_IMAGE } from './excellon_read_drill_file.js';
 import { GERBER_FILE_IMAGE } from './gerber_file_image.js';
-import { GERBER_DRAW_LAYER } from '@ziroeda/common/layer_id.js';
+import { GERBER_DRAW_LAYER } from '@vyzorix/common/layer_id.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
   WX_STRING_REPORTER,
-} from '@ziroeda/common/reporter.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+} from '@vyzorix/common/reporter.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import {
   GERBVIEW_AUTODETECT_FILTERS,
   GERBVIEW_DRILL_FILTERS,
   GERBVIEW_GERBER_FILTERS,
   GERBVIEW_ZIP_FILTERS,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxFileExists, wxReadFileSync, wxRemoveFile, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxFileExists, wxReadFileSync, wxRemoveFile, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import { unzipSync } from 'fflate';
 import { ReadFileText } from './libc.js';
 import { GERBER_FILE_IMAGE_LIST, GERBER_ORDER_ENUM } from './gerber_file_image_list.js';
 import { type GERBVIEW_FRAME, NO_AVAILABLE_LAYERS } from './gerbview_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The file types `LoadListOfGerberAndDrillFiles` switches on (`aFileType`):

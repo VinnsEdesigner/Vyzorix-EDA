@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Counterpart: `pcbnew/netlist_reader/netlist.cpp`, which is three
@@ -8,19 +8,19 @@
  * function over a small `NETLIST_FRAME` host (what the frame is asked for), and
  * the frame in `pcb_edit_frame_ui.tsx` supplies the host.
  */
-import { KIID_PATH, type KIID } from '@ziroeda/common/kiid.js';
-import type { NETLIST, COMPONENT } from '@ziroeda/common/netlist_reader/netlist.js';
-import { fpidIsLegacy, fpidItemName } from '@ziroeda/common/netlist_reader/netlist.js';
-import { loadNetlist } from '@ziroeda/common/netlist_reader/netlist_reader.js';
+import { KIID_PATH, type KIID } from '@vyzorix/common/kiid.js';
+import type { NETLIST, COMPONENT } from '@vyzorix/common/netlist_reader/netlist.js';
+import { fpidIsLegacy, fpidItemName } from '@vyzorix/common/netlist_reader/netlist.js';
+import { loadNetlist } from '@vyzorix/common/netlist_reader/netlist_reader.js';
 import {
   type Reporter,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/reporter.js';
 import { FOOTPRINT } from '../footprint.js';
 import { PCB_COMPONENT } from './pcb_component.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What netlist.cpp asks its PCB_EDIT_FRAME for. */
 export interface NETLIST_FRAME {

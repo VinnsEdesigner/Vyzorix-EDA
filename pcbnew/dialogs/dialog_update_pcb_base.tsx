@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_UPDATE_PCB_BASE` (pcbnew/dialogs/dialog_update_pcb_base.cpp): the sizer tree, Add() for
  * Add(). The members are props; the behaviour is DIALOG_UPDATE_PCB's (dialog_update_pcb.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { ReportLine, Severity } from '@ziroeda/common/reporter.js';
-import { HtmlReportPanel } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import { type CHECK, CheckBox } from '@ziroeda/wx/controls.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@ziroeda/wx/defs.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { ReportLine, Severity } from '@vyzorix/common/reporter.js';
+import { HtmlReportPanel } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import { type CHECK, CheckBox } from '@vyzorix/wx/controls.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   SizerItem,
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_UPDATE_PCB_BASE_PROPS {
   m_cbRelinkFootprints: CHECK;

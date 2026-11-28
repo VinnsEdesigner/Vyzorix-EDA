@@ -78,7 +78,7 @@
 					(justify top)
 				)
 			)
-			(property "Supplier" "Ziro Parts"
+			(property "Supplier" "Vyzorix Parts"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -342,7 +342,7 @@
 		)
 		(uuid "00fb4217-c7e8-4a44-8452-0df1b1d31f05")
 	)
-	(text "Ziro test board"
+	(text "Vyzorix test board"
 		(exclude_from_sim no)
 		(at 153.8915 116.8521 0)
 		(effects
@@ -567,7 +567,7 @@
 				(justify right top)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 65.08 22.24 0)
 			(hide yes)
 			(show_name no)

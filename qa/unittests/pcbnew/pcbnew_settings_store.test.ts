@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `Kiface().KifaceSettings()` for pcbnew: ONE PCBNEW_SETTINGS object, loaded
@@ -8,22 +8,22 @@
  * next reader sees, and what the next session opens on.
  */
 import { describe, expect, it } from 'vitest';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { ARC_EDIT_MODE } from '@ziroeda/common/frame_type.js';
-import { CROSS_HAIR_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCBNEW_DEFAULTS, deepMerge } from '@ziroeda/designer/src/prefs/settings.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { ARC_EDIT_MODE } from '@vyzorix/common/frame_type.js';
+import { CROSS_HAIR_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCBNEW_DEFAULTS, deepMerge } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   loadPcbnewSettings,
   PCBNEW_SETTINGS_DRY_RUN,
   pcbnewSettingsOf,
   storePcbnewSettings,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import type { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import type { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 const fresh = (): typeof PCBNEW_DEFAULTS => structuredClone(PCBNEW_DEFAULTS);
 

@@ -7,10 +7,10 @@
  * far it got rather than thrashing the machine to death.
  */
 import { readFileSync } from 'node:fs';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib, type LibSymbol } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib, type LibSymbol } from '@vyzorix/eeschema';
 
-const DIR = '/home/akshay/ziro-perf-fixtures/symbols';
+const DIR = '/home/akshay/vyzorix-perf-fixtures/symbols';
 const index: { name: string }[] = JSON.parse(readFileSync(`${DIR}/index.json`, 'utf8'));
 const keep = process.env.KEEP !== '0';
 const BUDGET_MB = Number(process.env.BUDGET_MB ?? 1800);

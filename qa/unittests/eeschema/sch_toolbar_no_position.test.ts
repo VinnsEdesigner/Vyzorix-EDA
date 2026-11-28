@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reported: clicking the rectangle or line button started the shape right there, under the
@@ -13,10 +13,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { TA_MOUSE_CLICK, TA_MOUSE_DOWN, TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { schToolbarAction } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { TA_MOUSE_CLICK, TA_MOUSE_DOWN, TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { schToolbarAction } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

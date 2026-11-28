@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `HTML_WINDOW` (`common/widgets/html_window.cpp`): KiCad's wxHtmlWindow, the
@@ -26,8 +26,8 @@
  * `HTML_MESSAGE_BOX`'s `messages` path exists for those.
  */
 import { type JSX, useRef, useState } from 'react';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function HtmlWindow({
   html,

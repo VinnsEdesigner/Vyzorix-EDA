@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/gal/cairo/cairo_print.h` + `common/gal/cairo/cairo_print.cpp`:
@@ -14,10 +14,10 @@
  * branch.
  */
 
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { MATRIX3x3D } from '@ziroeda/kimath/src/math/matrix3x3.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { MATRIX3x3D } from '@vyzorix/kimath/src/math/matrix3x3.js';
 import type { Color4d } from '../color4d.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import type { GAL_DISPLAY_OPTIONS } from '../gal_display_options.js';
 import type { GAL_PRINT, PRINT_CONTEXT, wxDC } from '../gal_print.js';
 import type { GAL } from '../graphics_abstraction_layer.js';
@@ -35,7 +35,7 @@ import {
   cairo_surface_reference,
   type cairo_surface_t,
   type cairo_t,
-} from '@ziroeda/cairo/cairo.js';
+} from '@vyzorix/cairo/cairo.js';
 import { CAIRO_GAL_BASE } from './cairo_gal.js';
 
 const COLOR4D = (r: number, g: number, b: number, a: number): Color4d => ({ r, g, b, a });

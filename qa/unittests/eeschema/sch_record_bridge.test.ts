@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The transitional record -> live bridge (eeschema/sch_record_bridge.ts, stage S1a):
  * the window's records opened through OpenProjectFiles must be the live model KiCad's own
@@ -7,34 +7,34 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_SCREENS, type SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_SCREENS, type SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
 import {
   LIVE_SCHEMATIC_MIRROR,
   openRecordsLive,
   recordProjectLocation,
   type RecordProject,
-} from '@ziroeda/eeschema/sch_record_bridge.js';
+} from '@vyzorix/eeschema/sch_record_bridge.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
-import { getPageSettings, setPageSettingsCommand } from '@ziroeda/eeschema';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_NAVIGATE_TOOL } from '@ziroeda/eeschema/tools/sch_navigate_tool.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
+import { getPageSettings, setPageSettingsCommand } from '@vyzorix/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_NAVIGATE_TOOL } from '@vyzorix/eeschema/tools/sch_navigate_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

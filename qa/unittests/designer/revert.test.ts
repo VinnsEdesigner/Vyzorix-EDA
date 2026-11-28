@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ACTIONS::revert` — SCH_EDITOR_CONTROL::Revert
@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CONFIRMATION_CAPTION, revertPromptMessage } from '@ziroeda/eeschema/files-io.js';
+import { CONFIRMATION_CAPTION, revertPromptMessage } from '@vyzorix/eeschema/files-io.js';
 
 const SRC = join(__dirname, '../../../designer/src');
 const SCH = readFileSync(join(SRC, '../../eeschema/sch_edit_frame_ui.tsx'), 'utf8');

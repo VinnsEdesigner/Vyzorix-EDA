@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Not KiCad's: the bar that offers the interface's own translation when the browser is
  * translating the page (page_translation.ts says why).
@@ -12,11 +12,11 @@
  * `pagehide` (home/flush_on_hide.ts).
  */
 import { useEffect, useState, useSyncExternalStore, type JSX } from 'react';
-import { effectiveLanguage } from '@ziroeda/common/pgm_base.js';
-import { NoteUsage } from '@ziroeda/common/usage_hooks.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { effectiveLanguage } from '@vyzorix/common/pgm_base.js';
+import { NoteUsage } from '@vyzorix/common/usage_hooks.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import { settings } from '../prefs/settings.js';
 import { useCommonSettings } from '../prefs/useSettings.js';
 import { languageToOffer, subscribePageTranslation, translatedTo } from './page_translation.js';
@@ -56,7 +56,7 @@ export function TranslatedPageBar({
     <Infobar
       className="ze-translated-page-bar"
       icon="information"
-      message={wxFormat(_('ZiroEDA has its own %s translation.'), offer.label)}
+      message={wxFormat(_('Vyzorix EDA has its own %s translation.'), offer.label)}
       actionLabel={wxFormat(_('Switch to %s'), offer.label)}
       onAction={() => {
         NoteUsage('translate_bar', { action: 'switch', lang: catalog });

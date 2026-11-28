@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_IMPORT_NETLIST` (`pcbnew/dialogs/dialog_import_netlist.cpp` over
@@ -32,20 +32,20 @@
  * just chosen with Browse.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   type ReportLine,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import { type ChooserFilter, WxFileDialog } from '@ziroeda/wx/filedlg.js';
+} from '@vyzorix/common/reporter.js';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import { type ChooserFilter, WxFileDialog } from '@vyzorix/wx/filedlg.js';
 import { DIALOG_IMPORT_NETLIST_BASE } from './dialog_import_netlist_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FILEEXT::NetlistFileWildcard()`. */
 export const NETLIST_FILE_FILTER: ChooserFilter = {

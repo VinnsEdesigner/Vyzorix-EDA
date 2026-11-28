@@ -80,7 +80,7 @@ def is_record(stem):
         p = os.path.join(O, stem + e)
         if os.path.exists(p):
             t = open(p, errors='ignore').read()
-            if re.search(r"from '(\.\.?/)+types\.js'|@ziroeda/eeschema/types", t) or \
+            if re.search(r"from '(\.\.?/)+types\.js'|@vyzorix/eeschema/types", t) or \
                     os.path.basename(stem) == 'types':
                 return True
     return False

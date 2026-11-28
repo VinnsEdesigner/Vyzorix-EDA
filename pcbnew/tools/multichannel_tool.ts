@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MULTICHANNEL_TOOL` (pcbnew/tools/multichannel_tool.cpp): Tools > Multi-Channel. Generate
@@ -10,29 +10,29 @@
  * The compatibility check runs on this thread; KiCad runs it on its thread pool behind a
  * progress dialog that appears after one second.
  */
-import { AccumulateDescription } from '@ziroeda/common/string_utils.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { buildConvexHull } from '@ziroeda/kimath/src/geometry/convex_hull.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { AccumulateDescription } from '@vyzorix/common/string_utils.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { buildConvexHull } from '@vyzorix/kimath/src/geometry/convex_hull.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   KIGEOM_CollectBoxCorners,
   KIGEOM_RectifyPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_utils.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_utils.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
-import type { COMMIT } from '@ziroeda/common/commit.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
 import {
   CONNECTION_GRAPH,
   type COMPONENT_MATCHES,
@@ -56,8 +56,8 @@ import { ZONE } from '../zone.js';
 import { PLACEMENT_SOURCE_T, ZONE_BORDER_DISPLAY_STYLE } from '../zone_settings.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `REPEAT_LAYOUT_OPTIONS`. */
 export interface REPEAT_LAYOUT_OPTIONS {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Wavelength" panel, frequency/period/wavelength conversions in a medium.
@@ -12,7 +12,7 @@
  * them" means (panel_wavelength.cpp:85-125).
  */
 
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useState } from 'react';
 import {
   STANDARD_EPSILON_R_LIST,
@@ -22,9 +22,9 @@ import {
   fromWavelengthMedium,
   fromWavelengthVacuum,
   printfG,
-} from '@ziroeda/pcb_calculator';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
+} from '@vyzorix/pcb_calculator';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
 import {
   CABLE_LEN_UNITS,
   FREQ_UNITS,
@@ -35,7 +35,7 @@ import {
 } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { settings } from '../../../prefs/settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // The five UNIT_SELECTORs this page uses come from `fields.tsx`; each opens on
 // index 0 (widgets/unit_selector.cpp:95, 205, 283, 311). They were four local

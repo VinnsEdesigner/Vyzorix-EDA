@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pl_editor.json` both ways: the page's settings slice (`prefs/settings.ts`,
@@ -17,14 +17,14 @@
  * `wxEVT_UPDATE_UI`.
  */
 
-import { EdaUnitsFromInt, EdaUnitsToInt } from '@ziroeda/common/settings/app_settings.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { GRID } from '@ziroeda/common/settings/grid_settings.js';
-import { CROSS_HAIR_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
+import { EdaUnitsFromInt, EdaUnitsToInt } from '@vyzorix/common/settings/app_settings.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { GRID } from '@vyzorix/common/settings/grid_settings.js';
+import { CROSS_HAIR_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
 import type { PL_EDITOR_FRAME } from './pl_editor_frame.js';
 import type { PL_EDITOR_SETTINGS, PlEditorSettings } from './pl_editor_settings.js';
 import { PL_ACTIONS } from './tools/pl_actions.js';

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * NET_SETTINGS::GetEffectiveNetClass's pattern half, and the constituent set
  * NETCLASS::ContainsNetclassWithName searches.
  */
 import { describe, it, expect } from 'vitest';
-import { netClassFor, netclassesForNet } from '@ziroeda/common/netclass_resolve.js';
+import { netClassFor, netclassesForNet } from '@vyzorix/common/netclass_resolve.js';
 
 const ASSIGNMENTS = [
   { pattern: 'VBUS', netClass: 'Power' },

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What R / Shift+R / X / Y do to a symbol's fields, pinned against one run of
@@ -51,12 +51,12 @@
  *    back across the symbol.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { transformItems, type TransformOp } from '@ziroeda/eeschema/tools/transform.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import type { Schematic, SchSymbol } from '@ziroeda/eeschema/types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { transformItems, type TransformOp } from '@vyzorix/eeschema/tools/transform.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import type { Schematic, SchSymbol } from '@vyzorix/eeschema/types.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 /**
  * `Device:D` as the probe file carried it — the same polylines, the same two

@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ENV_VAR` (common/env_vars.cpp). Expectations are read off the C++, not the
  * port: the predefined list at :38-47, the versioned-name format at :82, and
  * the help strings at :121-164.
  */
-import { ENV_VAR } from '@ziroeda/common/env_vars.js';
-import { ENV_VAR_ITEM, ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
-import { SetEnvVarLookup } from '@ziroeda/wx/utils.js';
+import { ENV_VAR } from '@vyzorix/common/env_vars.js';
+import { ENV_VAR_ITEM, ENV_VAR_MAP } from '@vyzorix/common/settings/environment.js';
+import { SetEnvVarLookup } from '@vyzorix/wx/utils.js';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const item = (v: string) => new ENV_VAR_ITEM('', v);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR (`pcbnew/dialogs/dialog_footprint_properties_fp_editor.cpp`)
@@ -7,26 +7,26 @@
  * (`footprint_editor_utils.cpp`) routing each item to its dialog.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
 import {
   DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR,
   type FootprintFpEditorValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_footprint_properties_fp_editor.js';
-import { DIALOG_PAD_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_pad_properties.js';
-import { DIALOG_TEXT_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_text_properties.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_footprint_properties_fp_editor.js';
+import { DIALOG_PAD_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_pad_properties.js';
+import { DIALOG_TEXT_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_text_properties.js';
 import {
   FOOTPRINT,
   FP_BOARD_ONLY,
   FP_DNP,
   FP_SMD,
   FP_THROUGH_HOLE,
-} from '@ziroeda/pcbnew/footprint.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { ZONE_CONNECTION } from '@ziroeda/pcbnew/zones.js';
-import { PCB_FIELD } from '@ziroeda/pcbnew/pcb_field.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/pcbnew/footprint.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { ZONE_CONNECTION } from '@vyzorix/pcbnew/zones.js';
+import { PCB_FIELD } from '@vyzorix/pcbnew/pcb_field.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { attachFootprintFrameCanvas } from '../support/footprint_frame_canvas.js';
 
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;

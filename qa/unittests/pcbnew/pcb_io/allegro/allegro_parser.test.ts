@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The Allegro binary parser (convert/allegro_parser.ts), phase 1 of
  * `PCB_IO_ALLEGRO::LoadBoardFromData`, against the reference dumps KiCad
@@ -16,9 +16,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PARSER } from '@ziroeda/pcbnew/pcb_io/allegro/convert/allegro_parser.js';
-import { FMT_VER } from '@ziroeda/pcbnew/pcb_io/allegro/convert/allegro_pcb_structs.js';
-import { FILE_STREAM } from '@ziroeda/pcbnew/pcb_io/allegro/convert/allegro_stream.js';
+import { PARSER } from '@vyzorix/pcbnew/pcb_io/allegro/convert/allegro_parser.js';
+import { FMT_VER } from '@vyzorix/pcbnew/pcb_io/allegro/convert/allegro_pcb_structs.js';
+import { FILE_STREAM } from '@vyzorix/pcbnew/pcb_io/allegro/convert/allegro_stream.js';
 
 const DATA = fileURLToPath(
   new URL('../../../../data/pcbnew/pcb_io_oracle/allegro/', import.meta.url),

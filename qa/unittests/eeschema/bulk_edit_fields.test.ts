@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Bulk field edit (Symbol Fields Table edit view): bulkEditFieldsCommand sets
@@ -8,10 +8,10 @@
  * round-trips through the writer.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic, refId } from '@ziroeda/eeschema';
-import { bulkEditFieldsCommand } from '@ziroeda/eeschema/tools/properties.js';
-import { History, composeCommands } from '@ziroeda/eeschema/tools/command.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic, refId } from '@vyzorix/eeschema';
+import { bulkEditFieldsCommand } from '@vyzorix/eeschema/tools/properties.js';
+import { History, composeCommands } from '@vyzorix/eeschema/tools/command.js';
 
 const SCH = `(kicad_sch (version 20231120) (generator "test") (lib_symbols)
   (symbol (lib_id "Device:R") (at 10 10 0) (unit 1) (uuid "r1")

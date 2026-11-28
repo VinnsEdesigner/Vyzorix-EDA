@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_cases/offwire/offwire.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_cases/offwire/offwire.kicad_sch)
 (Date: 2026-09-29T07:21:18)
 $PACKAGES
 ! '10k_resistor_smd_r_0805' ! '10k' ; R2

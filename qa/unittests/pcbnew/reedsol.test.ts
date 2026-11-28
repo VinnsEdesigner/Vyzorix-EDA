@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Galois-field log tables our Reed-Solomon coder builds, against the ones
@@ -19,7 +19,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GF_DATAMATRIX, GF_QR, ReedSolomon } from '@ziroeda/zint';
+import { GF_DATAMATRIX, GF_QR, ReedSolomon } from '@vyzorix/zint';
 
 const LOGS: Record<string, number[]> = JSON.parse(
   readFileSync(resolve(process.cwd(), 'data/zint_reedsol_logs.json'), 'utf8'),

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `itemRefById` is the lookup between a SELECTED ID and everything that asks
@@ -26,11 +26,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { itemRefById, refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { tableCellId } from '@ziroeda/eeschema/tools/table_cells.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { itemRefById, refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { tableCellId } from '@vyzorix/eeschema/tools/table_cells.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const SRC = resolve(process.cwd(), '../eeschema');
 

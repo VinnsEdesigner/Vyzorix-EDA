@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_REORDERABLE_LIST_DIALOG` (common/dialogs/eda_reorderable_list_dialog.cpp):
@@ -8,10 +8,10 @@
  * tree's header menu opens it as `EDA_REORDERABLE_LIST_DIALOG dlg( m_parent,
  * _( "Select Columns" ), ... )` (widgets/lib_tree.cpp:1105).
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useState } from 'react';
 import { DialogShim } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface EDA_REORDERABLE_LIST_DIALOG_PROPS {
   /** `aTitle`. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A layer set as the `(layers …)` tokens of the board file, and back: what
@@ -8,9 +8,9 @@
  * grammar - `PCB_IO_KICAD_SEXPR::formatLayers` writes them and the parser's
  * own layer-name map reads them - so the two ends stay KiCad's.
  */
-import { B_Cu, F_Cu } from '@ziroeda/common/layer_ids.js';
-import { LSET_Name } from '@ziroeda/common/layer_ids.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { B_Cu, F_Cu } from '@vyzorix/common/layer_ids.js';
+import { LSET_Name } from '@vyzorix/common/layer_ids.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 
 /**

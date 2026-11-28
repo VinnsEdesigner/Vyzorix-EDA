@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What decides the order of GerbView's layers manager.
@@ -21,8 +21,8 @@ import {
   sortZorder,
   X2_ATTRIBUTE,
   X2_ATTRIBUTE_FILEFUNCTION,
-} from '@ziroeda/gerbview';
-import { CHAR_PTR, LINE_BUFFER } from '@ziroeda/gerbview/libc.js';
+} from '@vyzorix/gerbview';
+import { CHAR_PTR, LINE_BUFFER } from '@vyzorix/gerbview/libc.js';
 
 /**
  * `GERBER_FILE_IMAGE_LIST::GetDisplayName( aIdx, aNameOnly, aFullName )`

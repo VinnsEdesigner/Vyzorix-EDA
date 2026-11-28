@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * KiCad 10's design blocks, the shared half (common/design_block*.cpp,
  * common/widgets/design_block_pane.cpp, common/dialogs/dialog_design_block_properties.cpp):
@@ -8,36 +8,36 @@
  * commands.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
+import { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
 import {
   DESIGN_BLOCK_FILE_T,
   DESIGN_BLOCK_IO,
   DESIGN_BLOCK_IO_MGR,
-} from '@ziroeda/common/design_block_io.js';
+} from '@vyzorix/common/design_block_io.js';
 import {
   DESIGN_BLOCK_LIBRARY_ADAPTER,
   SAVE_T,
-} from '@ziroeda/common/design_block_library_adapter.js';
-import { DESIGN_BLOCK_TREE_MODEL_ADAPTER } from '@ziroeda/common/design_block_tree_model_adapter.js';
+} from '@vyzorix/common/design_block_library_adapter.js';
+import { DESIGN_BLOCK_TREE_MODEL_ADAPTER } from '@vyzorix/common/design_block_tree_model_adapter.js';
 import {
   DesignBlockPropertiesFromWindow,
   DesignBlockPropertiesToWindow,
-} from '@ziroeda/common/dialogs/dialog_design_block_properties.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { LIBRARY_MANAGER, LOAD_STATUS } from '@ziroeda/common/libraries/library_manager.js';
+} from '@vyzorix/common/dialogs/dialog_design_block_properties.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { LIBRARY_MANAGER, LOAD_STATUS } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LinkifyHTML } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LinkifyHTML } from '@vyzorix/common/string_utils.js';
 import {
   DESIGN_BLOCK_PANE,
   type DESIGN_BLOCK_PANE_DIALOGS,
-} from '@ziroeda/common/widgets/design_block_pane.js';
+} from '@vyzorix/common/widgets/design_block_pane.js';
 import {
   wxDirEnumerate,
   wxDirExists,
@@ -46,7 +46,7 @@ import {
   wxMkdir,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 
 const enc = (s: string): Uint8Array => new TextEncoder().encode(s);
 const text = (p: string): string => new TextDecoder().decode(wxReadFileSync(p)!);

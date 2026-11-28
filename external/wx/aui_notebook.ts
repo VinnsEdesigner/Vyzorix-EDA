@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxAuiNotebook`, the model half: pages, their tab text and the selection.
  * wxWidgets, not KiCad code; only what the library-table panels call. A view

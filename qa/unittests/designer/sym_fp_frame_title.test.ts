@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Rows 3 and 4 of `docs/frame-titles.md`: `SYMBOL_EDIT_FRAME::UpdateTitle`
@@ -14,22 +14,22 @@
  * noticed.
  */
 import { describe, expect, it } from 'vitest';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   FROM_SCHEMATIC_SUFFIX,
   READ_ONLY_LIBRARY_SUFFIX,
   SYM_FRAME_NAME,
   SYM_NO_DOCUMENT,
   symFrameTitle,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor.js';
 import {
   FP_FRAME_NAME,
   FP_NO_DOCUMENT,
   fpFrameTitle,
   fromBoardSuffix,
   PCB_FILE_EXTENSION,
-} from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { READ_ONLY_SUFFIX, UNSAVED_SUFFIX } from '@ziroeda/common/use_document_title.js';
+} from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { READ_ONLY_SUFFIX, UNSAVED_SUFFIX } from '@vyzorix/common/use_document_title.js';
 
 /** The one call shape the symbol editor's own module needs. */
 const sym = (spec: Parameters<typeof symFrameTitle>[0]): string =>

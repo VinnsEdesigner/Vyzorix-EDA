@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The three PCB Editor pages that were declared as gaps and are now shipped —
@@ -15,25 +15,25 @@
  * variant has that the footprint editor's does not.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PreferencesDialog } from '@ziroeda/designer/src/dialogs/PreferencesDialog.js';
-import { resetPrefsPanelCache } from '@ziroeda/designer/src/dialogs/prefs/lazy_pages.js';
-import { shippedUnder } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
+import { PreferencesDialog } from '@vyzorix/designer/src/dialogs/PreferencesDialog.js';
+import { resetPrefsPanelCache } from '@vyzorix/designer/src/dialogs/prefs/lazy_pages.js';
+import { shippedUnder } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
 import {
   PCBNEW_DEFAULTS,
   PCB_DISPLAY_DEFAULTS,
   PCB_EDITING_DEFAULTS,
   settings,
-} from '@ziroeda/designer/src/prefs/settings.js';
-import { resetPcbColors } from '@ziroeda/designer/src/editors/pcb/prefs/resets.js';
-import { pcbColorRows } from '@ziroeda/pcbnew/dialogs/panel_pcbnew_color_settings.js';
-import { fpColorRows } from '@ziroeda/pcbnew/dialogs/panel_fp_editor_color_settings.js';
-import { pageSizeMM } from '@ziroeda/common';
-import { DISPLAY_ORIGIN_CHOICES } from '@ziroeda/pcbnew/dialogs/panel_pcbnew_display_origin.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
+import { resetPcbColors } from '@vyzorix/designer/src/editors/pcb/prefs/resets.js';
+import { pcbColorRows } from '@vyzorix/pcbnew/dialogs/panel_pcbnew_color_settings.js';
+import { fpColorRows } from '@vyzorix/pcbnew/dialogs/panel_fp_editor_color_settings.js';
+import { pageSizeMM } from '@vyzorix/common';
+import { DISPLAY_ORIGIN_CHOICES } from '@vyzorix/pcbnew/dialogs/panel_pcbnew_display_origin.js';
 import {
   foldPcbToggle,
   isStoredPcbToggle,
@@ -44,7 +44,7 @@ import {
   pcbnewSettingsOf,
   pcbTogglesFromSettings,
   storePcbnewSettings,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 const SLOW = 60000;
 

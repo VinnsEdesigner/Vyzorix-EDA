@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcb_io.cpp` / `.h`: `PCB_IO`, the base every board loading
@@ -9,11 +9,11 @@
  * Paths are read through `IO_BASE::m_readFile` (see `common/io/io_base.ts`).
  */
 
-import { IO_BASE, IO_FILE_DESC, fileNameExt } from '@ziroeda/common/io/io_base.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { IO_BASE, IO_FILE_DESC, fileNameExt } from '@vyzorix/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import type { BOARD } from '../board.js';
 import type { FOOTPRINT } from '../footprint.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `std::map<std::string, UTF8>`: a plugin's properties. */
 export type PCB_IO_PROPERTIES = ReadonlyMap<string, string>;

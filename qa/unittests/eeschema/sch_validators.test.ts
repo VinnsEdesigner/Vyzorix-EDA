@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_NETNAME_VALIDATOR::IsValid` (sch_validators.cpp): the base
@@ -7,7 +7,7 @@
  * bus-group/bus-vector refinement.
  */
 import { describe, expect, it } from 'vitest';
-import { SCH_NETNAME_VALIDATOR } from '@ziroeda/eeschema/sch_validators.js';
+import { SCH_NETNAME_VALIDATOR } from '@vyzorix/eeschema/sch_validators.js';
 
 describe('SCH_NETNAME_VALIDATOR', () => {
   it('accepts a plain signal name', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_COMMIT` (pcbnew/board_commit.h, board_commit.cpp): the one way a
@@ -14,26 +14,26 @@
  * up by their tool names, absent until registered — the C++ guards the
  * selection tool the same way in Push. PCBNEW_SETTINGS comes from the frame.
  */
-import { CHANGE_TYPE, COMMIT, type COMMIT_LINE } from '@ziroeda/common/commit.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { STRUCT_DELETED, UR_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { CHANGE_TYPE, COMMIT, type COMMIT_LINE } from '@vyzorix/common/commit.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { STRUCT_DELETED, UR_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   EVENTS,
   TOOL_ACTIONS,
   TOOL_EVENT,
   TOOL_EVENT_CATEGORY,
-} from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_ACTION_SCOPE } from '@ziroeda/common/tool/tool_action.js';
-import type { TOOL_BASE } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import type { BASE_SCREEN_LIKE } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_ACTION_SCOPE } from '@vyzorix/common/tool/tool_action.js';
+import type { TOOL_BASE } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import type { BASE_SCREEN_LIKE } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { BOARD } from './board.js';
 import type { PCB_VIEW } from './pcb_view.js';
 import type { BOARD_ITEM } from './board_item.js';

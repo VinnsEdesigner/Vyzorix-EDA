@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `NET_INSPECTOR_PANEL` (`pcbnew/widgets/net_inspector_panel.cpp`): the base of
@@ -24,8 +24,8 @@
  */
 
 import type { JSX, ReactNode } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `NET_INSPECTOR_PANEL`'s virtual interface. */
 export abstract class NET_INSPECTOR_PANEL {

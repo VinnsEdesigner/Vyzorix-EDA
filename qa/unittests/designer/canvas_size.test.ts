@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A canvas's backing store must be exactly `dpr` times its CSS size.
@@ -28,7 +28,7 @@ import {
   backingSizeFor,
   isMeasured,
   type CanvasBackingSize,
-} from '@ziroeda/common/widgets/canvas_size.js';
+} from '@vyzorix/common/widgets/canvas_size.js';
 
 /** Does this size force the browser to rescale the bitmap when it paints? */
 const resamples = (s: CanvasBackingSize, dpr: number): boolean =>

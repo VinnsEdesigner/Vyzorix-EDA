@@ -1,6 +1,6 @@
 (kicad_symbol_lib
 	(version 20241209)
-	(generator "ziroeda")
+	(generator "vyzorix")
 	(symbol "CXA1034P"
 			(exclude_from_sim no)
 			(in_bom yes)

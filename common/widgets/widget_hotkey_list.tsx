@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `WIDGET_HOTKEY_LIST` (`include/widgets/widget_hotkey_list.h`,
@@ -12,17 +12,17 @@
  * overrides map, which is the `HOTKEY_STORE` both share upstream.
  */
 
-import { Button, StaticLine } from '@ziroeda/wx/controls.js';
+import { Button, StaticLine } from '@vyzorix/wx/controls.js';
 import { useEffect, useMemo, useState, type JSX } from 'react';
 import { filterHotkeys, hotkeyConflicts, type HotkeySection } from '../hotkey_store.js';
 import { isBrowserReserved } from '../browser_hotkeys.js';
 import { comboFromEvent, isReservedHotkey } from '../hotkeys_basic_keys.js';
 import { DialogShim } from '../dialog_shim.js';
 import { DisplayErrorMessage, ShowKicadMessageDialog } from '../confirm.js';
-import { wxNO_DEFAULT, wxYES_NO } from '@ziroeda/wx/defs.js';
-import { wxID_YES } from '@ziroeda/wx/menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxNO_DEFAULT, wxYES_NO } from '@vyzorix/wx/defs.js';
+import { wxID_YES } from '@vyzorix/wx/menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A row being rebound: HK_PROMPT_DIALOG's subject. */
 interface Prompt {
@@ -241,7 +241,7 @@ export function WidgetHotkeyList({
                             isBrowserReserved(e.keys)
                               ? wxFormat(
                                   _(
-                                    '%s belongs to the browser and cannot be intercepted by a page. It reaches ZiroEDA only in fullscreen.',
+                                    '%s belongs to the browser and cannot be intercepted by a page. It reaches Vyzorix EDA only in fullscreen.',
                                   ),
                                   e.keys,
                                 )

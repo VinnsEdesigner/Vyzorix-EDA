@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Alternate pin functions: the model, the round trip, and the resolution rules
@@ -7,17 +7,17 @@
  * "Clear alternate pins as required" pass.
  */
 import { describe, it, expect } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { writeSchematic } from '@ziroeda/eeschema/sch_io/sexpr/write-schematic.js';
+import { parse, serialize } from '@vyzorix/sexpr';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { writeSchematic } from '@vyzorix/eeschema/sch_io/sexpr/write-schematic.js';
 import {
   clearAlternates,
   isUsableAlternate,
   pinAlternate,
   resolvePin,
   symbolPin,
-} from '@ziroeda/eeschema/tools/pin_alternates.js';
-import type { LibPin, Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/pin_alternates.js';
+import type { LibPin, Schematic } from '@vyzorix/eeschema/types.js';
 
 /**
  * A two-pin part whose pin 2 can also serve as an SPI clock or a reset — and,

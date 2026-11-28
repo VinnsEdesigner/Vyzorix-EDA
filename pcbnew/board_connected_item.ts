@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_connected_item.h` / `.cpp`: `BOARD_CONNECTED_ITEM`, a base
@@ -12,10 +12,10 @@
  * the C++ does without one.
  */
 
-import { ROUTER_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
+import { ROUTER_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -27,16 +27,16 @@ import {
   TYPE_DOUBLE,
   TYPE_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { PROPERTY_VALIDATORS } from '@ziroeda/common/properties/property_validators.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { PROPERTY_VALIDATORS } from '@vyzorix/common/properties/property_validators.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_ITEM } from './board_item.js';
 import { type NETINFO_ITEM, NETINFO_LIST } from './netinfo.js';
 import { TEARDROP_PARAMETERS } from './teardrop/teardrop_parameters.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // Static fallback netclass for items without a valid board (e.g., during DRC evaluation
 // of dummy items, or items not yet added to a board).

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_callbacks.h`: what an object parser asks the board
  * being read (the layer map and the netlist).
  */
 
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 
 export enum LAYER_TYPE_T {
   LAYER_TYPE_SIGNAL, // signal layer

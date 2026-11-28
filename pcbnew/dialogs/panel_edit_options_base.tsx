@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_EDIT_OPTIONS_BASE` (pcbnew/dialogs/panel_edit_options_base.cpp): the board and footprint
@@ -20,7 +20,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -31,11 +31,11 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Simplebook } from '@ziroeda/wx/simplebook.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { Simplebook } from '@vyzorix/wx/simplebook.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A radio pair: which of the two is set. */
 type PAIR = { first: boolean; onFirst: () => void; onSecond: () => void };

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_PREVIEW_PANEL::New` (pcbnew/footprint_preview_panel.cpp:278-312):
@@ -10,27 +10,27 @@
  * PCB_DRAW_PANEL_GAL that draws on a GAL with no output.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
-import { DoubleValueFromStringIn, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { NET_COLOR_MODE } from '@ziroeda/common/project/board_project_settings.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
+import { DoubleValueFromStringIn, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { NET_COLOR_MODE } from '@vyzorix/common/project/board_project_settings.js';
 
 const built = vi.hoisted(() => ({
   options: null as GAL_DISPLAY_OPTIONS | null,
   parent: 1 as unknown,
 }));
 
-vi.mock('@ziroeda/common/gal/gal_window.js', () => ({
+vi.mock('@vyzorix/common/gal/gal_window.js', () => ({
   drawPanelWindow: () => ({}),
   loadBitmapFontImage: () => Promise.reject(new Error('none')),
 }));
 
-vi.mock('@ziroeda/pcbnew/pcb_draw_panel_gal.js', async () => {
-  const { PCB_VIEW } = await import('@ziroeda/pcbnew/pcb_view.js');
-  const { PCB_PAINTER } = await import('@ziroeda/pcbnew/pcb_painter.js');
-  const { GAL } = await import('@ziroeda/common/gal/graphics_abstraction_layer.js');
-  const { FRAME_T } = await import('@ziroeda/common/frame_type.js');
+vi.mock('@vyzorix/pcbnew/pcb_draw_panel_gal.js', async () => {
+  const { PCB_VIEW } = await import('@vyzorix/pcbnew/pcb_view.js');
+  const { PCB_PAINTER } = await import('@vyzorix/pcbnew/pcb_painter.js');
+  const { GAL } = await import('@vyzorix/common/gal/graphics_abstraction_layer.js');
+  const { FRAME_T } = await import('@vyzorix/common/frame_type.js');
 
   class STUB_GAL extends GAL {
     override ResizeScreen(aWidth: number, aHeight: number): void {
@@ -69,8 +69,8 @@ vi.mock('@ziroeda/pcbnew/pcb_draw_panel_gal.js', async () => {
   return { PCB_DRAW_PANEL_GAL };
 });
 
-const { FOOTPRINT_PREVIEW_PANEL } = await import('@ziroeda/pcbnew/footprint_preview_panel.js');
-const { PCBNEW_SETTINGS } = await import('@ziroeda/pcbnew/pcbnew_settings.js');
+const { FOOTPRINT_PREVIEW_PANEL } = await import('@vyzorix/pcbnew/footprint_preview_panel.js');
+const { PCBNEW_SETTINGS } = await import('@vyzorix/pcbnew/pcbnew_settings.js');
 
 afterEach(() => SetPgm(null));
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PAGES_SETTINGS_BASE` (common/dialogs/dialog_page_settings_base.cpp): the sizer tree, Add()
@@ -12,7 +12,7 @@ import type { JSX, ReactNode } from 'react';
 import { DialogShim } from '../dialog_shim.js';
 import { StdBitmapButton } from '../widgets/std_bitmap_button.js';
 import { UnitField } from '../widgets/unit_binder_ui.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   type CHECK,
@@ -21,8 +21,8 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
-import { DatePickerCtrl } from '@ziroeda/wx/datectrl.js';
+} from '@vyzorix/wx/controls.js';
+import { DatePickerCtrl } from '@vyzorix/wx/datectrl.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -34,16 +34,16 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 type UNIT_FIELD = Parameters<typeof UnitField>[0];
 

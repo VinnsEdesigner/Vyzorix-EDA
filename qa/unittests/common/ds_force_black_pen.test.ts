@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GRForceBlackPen( true )` — what a printed drawing sheet is drawn with.
@@ -16,7 +16,7 @@
  * that can tell the two apart: it needs an item that HAS its own colour.
  */
 import { describe, expect, it } from 'vitest';
-import { drawDrawingSheetItems, type DsDrawItem } from '@ziroeda/common';
+import { drawDrawingSheetItems, type DsDrawItem } from '@vyzorix/common';
 
 /** Records the colour each draw call was made with. */
 function recorder() {

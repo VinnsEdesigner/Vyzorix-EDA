@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * TMATCH (`connectivity/topo_match.cpp`): the footprint-set isomorphism behind
@@ -8,16 +8,16 @@
  * mismatch, a reason string that does not say why.
  */
 import { describe, expect, it } from 'vitest';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   COMPONENT,
   CONNECTION_GRAPH,
   type COMPONENT_MATCHES,
   TOPOLOGY_MISMATCH_REASON,
-} from '@ziroeda/pcbnew/connectivity/topo_match.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
+} from '@vyzorix/pcbnew/connectivity/topo_match.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
 
 const U_A = '11111111-1111-1111-1111-111111111111';
 const U_B = '22222222-2222-2222-2222-222222222222';

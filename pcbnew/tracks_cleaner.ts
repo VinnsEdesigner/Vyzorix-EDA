@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TRACKS_CLEANER` (pcbnew/tracks_cleaner.h, pcbnew/tracks_cleaner.cpp), whole,
@@ -26,13 +26,13 @@
  *    applied block by block in index order. Run in one block it applies the
  *    same pairs in the same order; there is no thread pool here.
  */
-import { SKIP_STRUCT, IS_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_UNDEFINED, type Reporter } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { type VECTOR2I, equal } from '@ziroeda/kimath/src/math/vector2.js';
+import { SKIP_STRUCT, IS_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_UNDEFINED, type Reporter } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { type VECTOR2I, equal } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from './board.js';
 import type { BOARD_COMMIT } from './board_commit.js';
 import type { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
@@ -41,7 +41,7 @@ import { CLEANUP_ITEM, CLEANUP_RC_CODE } from './cleanup_item.js';
 import type { CN_CONNECTIVITY_ALGO } from './connectivity/connectivity_algo.js';
 import { DRC_RTREE } from './drc/drc_rtree.js';
 import { PCB_TRACK, type PCB_VIA } from './pcb_track.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const popcount = (v: number): number => {
   let n = 0;

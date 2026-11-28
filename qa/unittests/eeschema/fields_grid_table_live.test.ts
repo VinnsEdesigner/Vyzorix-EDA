@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FIELDS_GRID_TABLE (fields_grid_table.cpp) over live SCH_FIELD copies: each column's GetValue /
  * SetValue, the private rows the schematic editor hides, and which cells GetAttr makes read-only or
  * gives the netclass combobox.
  */
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxAttrKind } from '@ziroeda/wx/grid.js';
-import { FIELDS_DATA_COL_ORDER, FIELDS_GRID_TABLE } from '@ziroeda/eeschema/fields_grid_table.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_GLOBALLABEL, SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxAttrKind } from '@vyzorix/wx/grid.js';
+import { FIELDS_DATA_COL_ORDER, FIELDS_GRID_TABLE } from '@vyzorix/eeschema/fields_grid_table.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_GLOBALLABEL, SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame } from './support/sch_tool_harness.js';
 

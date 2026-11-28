@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp` / `.h`: builds a
@@ -55,48 +55,48 @@ import {
   VERTEX_TYPE,
   sortedKeys,
   type SYMDEF_ID,
-} from '@ziroeda/common/io/cadstar/cadstar_archive_parser.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IGNORE_PARENT_GROUP } from '@ziroeda/common/eda_item.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
+} from '@vyzorix/common/io/cadstar/cadstar_archive_parser.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IGNORE_PARENT_GROUP } from '@vyzorix/common/eda_item.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
 import {
   ERROR_LOC,
   RECT_CHAMFER_ALL,
   RECT_CHAMFER_BOTTOM_LEFT,
   RECT_CHAMFER_TOP_LEFT,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
 import {
   ANGLE_180,
   ANGLE_90,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   SHAPE_POLY_SET,
   TransformArcToPolygon,
   TransformOvalToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { cos, sin } from '@ziroeda/libc/libm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNormI, ResizeI, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { cos, sin } from '@vyzorix/libc/libm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNormI, ResizeI, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE, type BOARD_ITEM_CONTAINER } from '../../board_item_container.js';
 import type { BOARD_ITEM } from '../../board_item.js';
@@ -168,8 +168,8 @@ import {
   VIACODE,
   type VIACODE_ID,
 } from './cadstar_pcb_archive_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const INT_MAX = 2147483647;
 const PCB_IU_PER_MM = pcbIUScale.IU_PER_MM;

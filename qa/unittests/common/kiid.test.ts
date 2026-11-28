@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KIID::FromName, the deterministic name -> UUID mapping the netlist reader uses
@@ -9,7 +9,7 @@
  */
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { kiidFromName, kiidPathAsString, newKiid } from '@ziroeda/common';
+import { kiidFromName, kiidPathAsString, newKiid } from '@vyzorix/common';
 
 /** KiCad's fixed namespace (common/kiid.cpp). */
 const NS = '8b8b58e2-3d21-4a24-9dcf-42e0f14001a2';

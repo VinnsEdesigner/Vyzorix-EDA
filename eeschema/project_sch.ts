@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROJECT_SCH` — `eeschema/project_sch.cpp`. Per-project accessors the frame
@@ -18,16 +18,16 @@
  */
 
 import type { LibSymbol } from './types.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
 import { SYMBOL_LIBRARY_ADAPTER } from './libraries/symbol_library_adapter.js';
 import {
   legacyCacheFileNames,
   readLegacySymbolLibrary,
 } from './sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The shape `legacySchLibs` needs from a project's file list — a structural
  *  subset of `PickedFile` (`designer/.../SchematicEditor.tsx`), so this stays

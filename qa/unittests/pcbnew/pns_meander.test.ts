@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The meander geometry: one trombone, and a line made of them.
@@ -50,7 +50,7 @@ import {
   setTargetSkewDelay,
   type MeanderPlacer,
   type MeanderSettings,
-} from '@ziroeda/pcbnew/router/pns_meander.js';
+} from '@vyzorix/pcbnew/router/pns_meander.js';
 import {
   arcConvertToPolyline,
   arcCentralAngle,
@@ -59,17 +59,17 @@ import {
   constructArcFromStartEndAngle,
   resizeD,
   shapeArcCenter,
-} from '@ziroeda/kimath/src/geometry/shape_arc.js';
+} from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import {
   segApproxParallel,
   segContains,
   segLength,
   segLineProject,
   segReflectPoint,
-} from '@ziroeda/kimath/src/geometry/seg.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Seg } from '@ziroeda/pcbnew/router/pns_line.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Seg } from '@vyzorix/pcbnew/router/pns_line.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** A 20 mm horizontal base segment, comfortably longer than any meander. */
 const LONG: Seg = { a: { x: 0, y: 0 }, b: { x: 20000000, y: 0 } };

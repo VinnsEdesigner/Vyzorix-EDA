@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2001-2017 Peter Selinger. Ported by ZiroEDA and contributors.
+// Copyright (C) 2001-2017 Peter Selinger. Ported by Vyzorix EDA and contributors.
 /**
  * `thirdparty/potrace/src/potracelib.cpp` + `include/potracelib.h`: the
  * public API KiCad's `BITMAPCONV_INFO::ConvertBitmap` calls —

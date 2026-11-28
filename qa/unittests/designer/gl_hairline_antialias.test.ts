@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A hairline is drawn solid only when it runs along a device axis.
@@ -16,7 +16,7 @@
  * "a hairline is solid". Ours was the second, which left every diagonal in the
  * drawing sheet, schematic, board and Gerber view a hard staircase.
  *
- * Measured from a pl_editor screenshot and a ZiroEDA one of the same selected
+ * Measured from a pl_editor screenshot and a Vyzorix EDA one of the same selected
  * diagonal at the same page (2026-08-24): KiCad varies per row —
  * `0 4 3` / `. 0 4 1` / `. . 3 3` in ninths of coverage — while ours put a
  * single pixel per row at exactly rgb(194,128,128), DS_SELECTED_COLOR at full
@@ -38,7 +38,7 @@ import {
   GLYPH_VERT,
   TRIANGLE_FRAG,
   TRIANGLE_VERT,
-} from '@ziroeda/designer/src/render/gl/shaders.js';
+} from '@vyzorix/designer/src/render/gl/shaders.js';
 
 describe('the solid-hairline branch', () => {
   it('is gated on the segment being axis-aligned', () => {

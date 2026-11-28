@@ -1,27 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-import type { HOSTED_LIBRARY } from '@ziroeda/common/libraries/library_manager.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
+import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
 import type { INCREMENT_ANNOTATIONS_VALUES } from './tools/sch_editor_control.js';
 import { ANNOTATE_ALGO_T, ANNOTATE_ORDER_T, ANNOTATE_SCOPE_T } from './sch_reference_list.js';
 import { SYMBOL_FILTER } from './sch_sheet_path.js';
-import { PANEL_EMBEDDED_FILES } from '@ziroeda/common/dialogs/panel_embedded_files.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
+import { PANEL_EMBEDDED_FILES } from '@vyzorix/common/dialogs/panel_embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import { SCH_ACTIONS } from './tools/sch_actions.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { toCss } from '@ziroeda/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { toCss } from '@vyzorix/common/gal/color4d.js';
 import { NET_NAVIGATOR_ITEM_DATA } from './net_navigator.js';
 import {
   GetClipboardText,
   SetClipboardFromPaste,
   SetClipboardFromText,
-} from '@ziroeda/common/clipboard.js';
-import { defaultUnitsToggle } from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/clipboard.js';
+import { defaultUnitsToggle } from '@vyzorix/common/settings/app_settings_units.js';
 import { SCH_SELECTION_TOOL } from './tools/sch_selection_tool.js';
 import { SCH_DRAWING_TOOLS } from './tools/sch_drawing_tools.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import type { SCH_TEXT } from './sch_text.js';
 import type { SCH_TEXTBOX } from './sch_textbox.js';
 import type { SCH_SHEET_PIN } from './sch_sheet_pin.js';
@@ -48,14 +48,14 @@ import {
   type JUNCTION_DIALOG_VALUES,
 } from './dialogs/dialog_junction_props.js';
 import type { SCH_JUNCTION } from './sch_junction.js';
-import { type ChooserFilter, WxFileDialog, wxFileDialogGetPath } from '@ziroeda/wx/filedlg.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
+import { type ChooserFilter, WxFileDialog, wxFileDialogGetPath } from '@vyzorix/wx/filedlg.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
 import {
   type FILEDLG_HOOK_NEW_LIBRARY,
   FileDlgHookNewLibraryControls,
   type wxFileDialogCustomizeHook,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { WX_TEXT_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_text_entry.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { WX_TEXT_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_text_entry.js';
 import {
   wxCANCEL,
   wxFD_FILE_MUST_EXIST,
@@ -63,8 +63,8 @@ import {
   wxFD_SAVE,
   wxICON_WARNING,
   wxOK,
-} from '@ziroeda/wx/defs.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/defs.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import {
   DisplayErrorMessage as DbDisplayErrorMessage,
   handleUnsavedChanges,
@@ -73,30 +73,30 @@ import {
   OKOrCancelDialog as DbOKOrCancelDialog,
   ShowKicadMessageDialog,
   type UnsavedChangesResult,
-} from '@ziroeda/common/confirm.js';
-import { DialogDesignBlockProperties } from '@ziroeda/common/dialogs/dialog_design_block_properties_ui.js';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
+} from '@vyzorix/common/confirm.js';
+import { DialogDesignBlockProperties } from '@vyzorix/common/dialogs/dialog_design_block_properties_ui.js';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
 import {
   GetUseGlobalTable,
   MakeFileDlgHookNewLibrary,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { KiCadDesignBlockLibPathExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { KiCadDesignBlockLibPathExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
 import { SCH_DESIGN_BLOCK_PANE } from './widgets/sch_design_block_pane.js';
 import { SchDesignBlockPane } from './widgets/sch_design_block_pane_ui.js';
 import { SchDesignBlockPreviewWidget } from './widgets/sch_design_block_preview_widget.js';
 import { SCH_DESIGN_BLOCK_CONTROL } from './tools/sch_design_block_control.js';
 import { eeschemaKifaceSettings } from './eeschema_settings.js';
-import { UnsavedChangesDialog } from '@ziroeda/common/dialogs/dialog_unsaved_changes.js';
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
+import { UnsavedChangesDialog } from '@vyzorix/common/dialogs/dialog_unsaved_changes.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
 import type { PICKED_SYMBOL } from './sch_screen.js';
 import type { SYMBOL_LIBRARY_FILTER } from './symbol_library_common.js';
 import type { SchScriptApi } from './sch_script_api.js';
-import { GetAssociatedDocument } from '@ziroeda/common/eda_doc.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import type { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
+import { GetAssociatedDocument } from '@vyzorix/common/eda_doc.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import type { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
 import {
   ensureFileExtension,
   iuToMM,
@@ -107,14 +107,14 @@ import {
   type ReportLine,
   SCH_IU_PER_MM,
   type WksSheet,
-} from '@ziroeda/common';
-import { resolveActiveSheet, readSheetRef, writeSheetRefText } from '@ziroeda/common';
+} from '@vyzorix/common';
+import { resolveActiveSheet, readSheetRef, writeSheetRefText } from '@vyzorix/common';
 import { Fragment, useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import {
   applySchematicPatch,
   diffSchematic,
@@ -126,7 +126,7 @@ import type {
   PresenceInfo,
   ProjectSyncTransport,
 } from './browser/project_sync_transport.js';
-import { ReadOnlyNotice } from '@ziroeda/common/widgets/wx_infobar.js';
+import { ReadOnlyNotice } from '@vyzorix/common/widgets/wx_infobar.js';
 import {
   type ArcEditMode,
   incrementArcEditMode,
@@ -173,7 +173,7 @@ import {
   DialogLabelProperties,
   type LABEL_DIALOG_VALUES,
 } from './dialogs/dialog_label_properties.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
 import {
   DIALOG_TEXT_PROPERTIES,
   DialogTextProperties,
@@ -215,11 +215,11 @@ import {
   projectFpLibTablePath,
   serializeFpLibTable,
   type FpLibRow,
-} from '@ziroeda/common/fp_lib_table.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import { kicadSchematicWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/fp_lib_table.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import { kicadSchematicWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
 import { RIGHT_TOOLBAR_COMMANDS, SCH_DEFAULT_TOOLBARS } from './toolbars_sch_editor.js';
-import { MenuBar, ContextMenu, type Menu } from '@ziroeda/wx/menu_ui.js';
+import { MenuBar, ContextMenu, type Menu } from '@vyzorix/wx/menu_ui.js';
 import { buildMenus } from './menubar.js';
 import {
   CONFIRMATION_CAPTION,
@@ -231,22 +231,22 @@ import {
   MessageDialogOk,
   MessageDialogYesNo,
   MessageDialogYesNoCancel,
-} from '@ziroeda/common/dialogs/dialog_message.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/dialogs/dialog_message.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { jsonFileWildcard, reportFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { jsonFileWildcard, reportFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { fetchHostedSymbolFile } from './libraries/symbol_library_adapter.js';
 import { type SchErcLine, schErcLines } from './sch_script_api.js';
-import { INFO_CAPTION } from '@ziroeda/common/confirm_types.js';
-import { dispatchMenuHotkey, frameKeyBlocked } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import { wasBrowserSuppressed, type FocusLike } from '@ziroeda/common/browser_hotkeys.js';
-import { DialogAssignNetclass } from '@ziroeda/common/dialogs/dialog_assign_netclass.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
+import { INFO_CAPTION } from '@vyzorix/common/confirm_types.js';
+import { dispatchMenuHotkey, frameKeyBlocked } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import { wasBrowserSuppressed, type FocusLike } from '@vyzorix/common/browser_hotkeys.js';
+import { DialogAssignNetclass } from '@vyzorix/common/dialogs/dialog_assign_netclass.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
 import {
   DIALOG_TABLECELL_PROPERTIES,
   DialogTableCellProperties,
@@ -271,7 +271,7 @@ import {
   DIALOG_EDIT_SYMBOLS_LIBID,
   DialogEditSymbolsLibId,
 } from './dialogs/dialog_edit_symbols_libid.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
 import { DialogAnnotate, type AnnotateRun } from './dialogs/dialog_annotate.js';
 import type { SCH_LINE } from './sch_line.js';
 import {
@@ -290,15 +290,15 @@ import {
 import {
   DialogPasteSpecial,
   type PasteSpecialMode,
-} from '@ziroeda/common/dialogs/dialog_paste_special.js';
+} from '@vyzorix/common/dialogs/dialog_paste_special.js';
 import {
   DIALOG_SHEET_PROPERTIES,
   DialogSheetProperties,
   type SHEET_DIALOG_VALUES,
 } from './dialogs/dialog_sheet_properties.js';
-import { useKiDialog } from '@ziroeda/common/kidialog.js';
-import type { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
+import { useKiDialog } from '@vyzorix/common/kidialog.js';
+import type { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
 import { BUS_ALIAS } from './bus_alias.js';
 import {
   DIALOG_SHAPE_PROPERTIES,
@@ -335,7 +335,7 @@ import {
   writeSchematicSetupText,
 } from './project_settings.js';
 import { resolveEffectiveNetClass } from './schematic_settings.js';
-import { netClassHumanReadableName } from '@ziroeda/common/project/net_settings.js';
+import { netClassHumanReadableName } from '@vyzorix/common/project/net_settings.js';
 import type { PdfNetInfo } from './sch_plotter.js';
 import type { Netlist } from './connectivity/nets.js';
 import { DEFAULT_WIRE_WIDTH } from './sch_painter.js';
@@ -348,7 +348,7 @@ import {
   type IntersheetSheet,
 } from './index.js';
 import { schematicTextVarResolver } from './schematic.js';
-import { ResolveShownText, type TextVarResolverFn } from '@ziroeda/common/common.js';
+import { ResolveShownText, type TextVarResolverFn } from '@vyzorix/common/common.js';
 import { DialogExportNetlist } from './dialogs/dialog_export_netlist.js';
 import {
   DIALOG_SYMBOL_FIELDS_TABLE,
@@ -357,7 +357,7 @@ import {
 } from './dialogs/dialog_symbol_fields_table.js';
 import { DialogPrint } from './printing/dialog_print.js';
 import { SCH_PRINTOUT } from './printing/sch_printout.js';
-import { wxPrinter } from '@ziroeda/wx/printer.js';
+import { wxPrinter } from '@vyzorix/wx/printer.js';
 import { DialogPlot, type PlotRequest } from './dialogs/dialog_plot_schematic.js';
 import {
   downloadBlob,
@@ -373,21 +373,21 @@ import {
   type PlotSink,
 } from './sch_plotter.js';
 import { BUILTIN_THEMES } from './sch_render_settings.js';
-import { ProgressDialog, nextPaint } from '@ziroeda/common/widgets/wx_progress_reporters.js';
-import type { ProgressSnapshot } from '@ziroeda/common/widgets/progress_reporter_snapshot.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import { ProgressDialog, nextPaint } from '@vyzorix/common/widgets/wx_progress_reporters.js';
+import type { ProgressSnapshot } from '@vyzorix/common/widgets/progress_reporter_snapshot.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 import type { EESCHEMA_APP } from './browser/eeschema_app.js';
 import {
   fastGridActionForKey,
   fastGridIndex,
   gridFeedback,
   type FastGridAction,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { useHotkeyCyclePopup } from '@ziroeda/common/dialogs/hotkey_cycle_popup_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { useHotkeyCyclePopup } from '@vyzorix/common/dialogs/hotkey_cycle_popup_ui.js';
 import type { RenderOpts } from './sch_render_settings.js';
-import type { InputPrefs } from '@ziroeda/common/view/wx_view_controls.js';
+import type { InputPrefs } from '@vyzorix/common/view/wx_view_controls.js';
 import { LiveSchPropertiesPanel } from './widgets/sch_properties_panel_ui.js';
 import { SchSearchPane } from './widgets/sch_search_pane.js';
 import { NetNavigatorPanel } from './widgets/net_navigator_panel.js';
@@ -402,17 +402,17 @@ import {
 } from './dialogs/dialog_table_properties.js';
 import { DialogImportGfx, type IMPORT_GFX_RESULT } from './import_gfx/dialog_import_gfx_sch.js';
 import { GRAPHICS_IMPORTER_SCH } from './import_gfx/graphics_importer_sch.js';
-import { KISTATUSBAR_FIELDS, KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
+import { KISTATUSBAR_FIELDS, KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
 import {
   gridMsg,
   messageTextFromValue,
   type StatusUnits,
   unitsMsg,
-} from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { formatTitle, useDocumentTitle } from '@ziroeda/common/use_document_title.js';
-import { useLiveState } from '@ziroeda/common/use_live_state.js';
-import { withSaveEnablement } from '@ziroeda/common/save_enablement.js';
+} from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { formatTitle, useDocumentTitle } from '@vyzorix/common/use_document_title.js';
+import { useLiveState } from '@vyzorix/common/use_live_state.js';
+import { withSaveEnablement } from '@vyzorix/common/save_enablement.js';
 import {
   fileBaseName,
   pathHumanReadable,
@@ -429,10 +429,10 @@ import {
   type SchDockPos,
   type SchLeftPane,
 } from './sch_edit_frame.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { loadOutlineFontsFor } from '@ziroeda/common/font/outline_fonts.js';
-import { useUnsavedGuard } from '@ziroeda/common/use_unsaved_guard.js';
-import '@ziroeda/common/widgets/shell.css';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { loadOutlineFontsFor } from '@vyzorix/common/font/outline_fonts.js';
+import { useUnsavedGuard } from '@vyzorix/common/use_unsaved_guard.js';
+import '@vyzorix/common/widgets/shell.css';
 import { busJunctionIds as busJunctionIdsOf } from './connectivity/bus.js';
 import {
   LIVE_SCHEMATIC_MIRROR,
@@ -442,18 +442,18 @@ import {
 } from './sch_record_bridge.js';
 import { createSchDrawPanel } from './browser/sch_canvas.js';
 import type { SCH_DRAW_PANEL } from './sch_draw_panel.js';
-import { loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
+import { loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
 import { type SCH_SCREEN, SCH_SCREENS } from './sch_screen.js';
-import type { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { actionMenuItems } from '@ziroeda/common/tool/action_menu_popup.js';
-import { wxMenuEvent, wxMenuEventType } from '@ziroeda/wx/menu.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import type { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { actionMenuItems } from '@vyzorix/common/tool/action_menu_popup.js';
+import { wxMenuEvent, wxMenuEventType } from '@vyzorix/wx/menu.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { mayApplyRemoteSheet, mayPublishSheet } from './browser/project_sync_guard.js';
 import { schToolbarAction } from './toolbars_sch_editor.js';
 import { symbolLibraryUri } from './cross-probing.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // What KiCad writes for File > New Schematic: an empty sheet on A4 paper.
 // Launching the editor without a project starts here (no bundled demo).
@@ -493,7 +493,7 @@ function chooserToPicked(aResult: SymbolChooserResult): PICKED_SYMBOL {
 }
 
 const EMPTY_SCH =
-  '(kicad_sch (version 20231120) (generator "ziroeda") (paper "A4")\n  (lib_symbols)\n)\n';
+  '(kicad_sch (version 20231120) (generator "vyzorix") (paper "A4")\n  (lib_symbols)\n)\n';
 
 /** The Attributes submenu's rows: SCH_EDIT_TOOL::SetAttribute's five actions. */
 const ATTRIBUTE_IDS: Record<string, TOOL_ACTION> = {
@@ -3011,7 +3011,7 @@ export function SchematicEditor({
 
   /**
    * The project's `<project>-cache.lib`, read — `PROJECT_SCH::LegacySchLibs`
-   * (`@ziroeda/eeschema/project_sch.ts`'s `legacySchLibs`).
+   * (`@vyzorix/eeschema/project_sch.ts`'s `legacySchLibs`).
    *
    * `LoadAllLibraries` adds it whatever the schematic's format
    * (`legacy_symbol_library.cpp:589-600`, "add the special cache library"), and
@@ -5035,7 +5035,7 @@ export function SchematicEditor({
       else if (id === 'close') onExitToHome();
       // ACTIONS::help — "Open product documentation in a web browser".
       else if (id === 'help')
-        window.open('https://docs.ziroeda.com', '_blank', 'noopener,noreferrer');
+        window.open('https://docs.vyzorix.com', '_blank', 'noopener,noreferrer');
       // Tools > Project Manager. One page here, so it lands where Close does.
       else if (id === 'showProjectManager') onExitToHome();
       else if (id === 'find') runLiveAction(ACTIONS.find);

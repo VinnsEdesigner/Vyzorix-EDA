@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Stop the browser acting on a key this app has already bound.
@@ -49,7 +49,7 @@
  * *declaration* site asking `browserSafeKey` what key to carry must not have to
  * pull the dispatcher in behind it. See that file's note.
  */
-import { markBrowserSuppressed, wasBrowserSuppressed } from '@ziroeda/wx/dom_events.js';
+import { markBrowserSuppressed, wasBrowserSuppressed } from '@vyzorix/wx/dom_events.js';
 import { comboFromEvent, type KeyLike } from './hotkeys_basic_keys.js';
 import { isBrowserReserved } from './browser_reserved.js';
 

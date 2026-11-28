@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/pcbnew/pcb_io/altium/test_altium_rule_transformer.cpp`, the
@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ALTIUM_RULE_TOKEN_KIND as K,
   ALTIUM_RULE_TOKENIZER,
-} from '@ziroeda/pcbnew/pcb_io/altium/altium_rule_transformer.js';
+} from '@vyzorix/pcbnew/pcb_io/altium/altium_rule_transformer.js';
 
 type EXPECTED = [K, number, (number | string)?];
 

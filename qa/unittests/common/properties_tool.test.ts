@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PROPERTIES_TOOL (`common/tool/properties_tool.cpp`) and
  * `EDA_DRAW_FRAME::UpdateProperties` (eda_draw_frame.cpp:1336-1342): the six
  * events that refresh the Properties panel, and when the frame refuses to.
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_DRAW_FRAME, type PROPERTIES_PANEL } from '@ziroeda/common/eda_draw_frame.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PROPERTIES_TOOL } from '@ziroeda/common/tool/properties_tool.js';
+import { EDA_DRAW_FRAME, type PROPERTIES_PANEL } from '@vyzorix/common/eda_draw_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PROPERTIES_TOOL } from '@vyzorix/common/tool/properties_tool.js';
 import {
   AS_GLOBAL,
   EVENTS,
@@ -17,12 +17,12 @@ import {
   TA_UNDO_REDO_PRE,
   TC_MESSAGE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 class TEST_FRAME extends (EDA_DRAW_FRAME as unknown as new (
   t: FRAME_T,

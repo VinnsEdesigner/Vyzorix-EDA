@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `board_stackup_manager/stackup_predefined_prms.cpp` and
@@ -8,12 +8,12 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BOARD_STACKUP_ITEM_TYPE } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
+import { BOARD_STACKUP_ITEM_TYPE } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
 import {
   DIELECTRIC_SUBSTRATE,
   DIELECTRIC_SUBSTRATE_LIST,
   DL_MATERIAL_LIST_TYPE,
-} from '@ziroeda/pcbnew/board_stackup_manager/dielectric_material.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/dielectric_material.js';
 import {
   FAB_LAYER_COLOR,
   GetColorUserDefinedListIdx,
@@ -21,7 +21,7 @@ import {
   GetStandardCopperFinishes,
   IsColorNameNormalized,
   IsCustomColorIdx,
-} from '@ziroeda/pcbnew/board_stackup_manager/stackup_predefined_prms.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/stackup_predefined_prms.js';
 
 const REF = '/home/akshay/kicad-reference/pcbnew/board_stackup_manager/';
 /**

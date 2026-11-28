@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/collectors.h` + `.cpp`: the COLLECTOR implementations used to
@@ -9,13 +9,13 @@
  * `GENERAL_COLLECTOR` with its `COLLECTORS_GUIDE` — the selection tool's
  * hit-tester, which decides what a click lands on.
  */
-import { COLLECTOR } from '@ziroeda/common/collector.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
-import { IsBackLayer, IsFrontLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LSET } from '@ziroeda/common/lset.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { COLLECTOR } from '@vyzorix/common/collector.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
+import { IsBackLayer, IsFrontLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LSET } from '@vyzorix/common/lset.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { FOOTPRINT } from './footprint.js';
 import { UNCONNECTED_NET } from './netinfo.js';
 import { PAD_ATTRIB } from './padstack.js';
@@ -29,7 +29,7 @@ import type { PCB_TEXT } from './pcb_text.js';
 import type { PCB_TRACK, PCB_VIA } from './pcb_track.js';
 import { VIATYPE } from './pcb_track_types.js';
 import type { ZONE } from './zone.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from './board_item.js';
 
 /**

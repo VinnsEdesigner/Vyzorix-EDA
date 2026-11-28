@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every canvas gets its wheel and its Zoom to Fit from the one shared module.
@@ -48,7 +48,7 @@ const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
 describe('shared view controls', () => {
   it.each(CANVASES)('%s handles the wheel through the shared module', (rel) => {
     const src = read(rel);
-    expect(src).toMatch(/from '(?:[./]+view\/|@ziroeda\/common\/view\/)wx_view_controls\.js'/);
+    expect(src).toMatch(/from '(?:[./]+view\/|@vyzorix\/common\/view\/)wx_view_controls\.js'/);
     expect(src).toContain('wheelAction(');
   });
 

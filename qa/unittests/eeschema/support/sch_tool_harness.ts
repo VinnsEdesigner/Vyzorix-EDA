@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A real SCH_EDIT_FRAME with its tools (SCH_EDIT_FRAME::setupTools) on a stand-in canvas: a real
@@ -8,11 +8,11 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import type { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import type { TOOL_MANAGER_VIEW_CONTROLS } from '@ziroeda/common/tool/tool_manager.js';
-import { VC_SETTINGS } from '@ziroeda/common/view/view_controls.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import type { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import type { TOOL_MANAGER_VIEW_CONTROLS } from '@vyzorix/common/tool/tool_manager.js';
+import { VC_SETTINGS } from '@vyzorix/common/view/view_controls.js';
 import {
   AS_GLOBAL,
   BUT_LEFT,
@@ -24,13 +24,13 @@ import {
   TC_MESSAGE,
   TC_MOUSE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_VIEW } from '@ziroeda/eeschema/sch_view.js';
-import { SCH_PAINTER } from '@ziroeda/eeschema/sch_painter.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_VIEW } from '@vyzorix/eeschema/sch_view.js';
+import { SCH_PAINTER } from '@vyzorix/eeschema/sch_painter.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class STUB_GAL extends GAL {
   override ResizeScreen(aWidth: number, aHeight: number): void {

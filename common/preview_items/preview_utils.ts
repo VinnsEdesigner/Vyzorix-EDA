@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/preview_items/preview_utils.cpp` — the text every drawing assistant
@@ -30,7 +30,7 @@ import {
 } from '../gal/graphics_abstraction_layer.js';
 import { GAL_LAYER_ID } from '../layer_id.js';
 import type { VIEW } from '../view/view.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** The units a preview label can be written in, as `EDA_UNITS` distinguishes them. */
 export type PreviewUnits = 'mm' | 'in' | 'mils';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every movable item kind moves, on every move path.
@@ -16,12 +16,12 @@
  * move on any path. They now share `moveRigidItems`.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { planMove } from '@ziroeda/eeschema/tools/connect.js';
-import { moveWithConnections, moveItems } from '@ziroeda/eeschema/tools/move.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { planMove } from '@vyzorix/eeschema/tools/connect.js';
+import { moveWithConnections, moveItems } from '@vyzorix/eeschema/tools/move.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const DOC = `(kicad_sch (version 20250114) (generator "x") (lib_symbols)
   (sheet (at 50 50) (size 30 20) (uuid "sh1")

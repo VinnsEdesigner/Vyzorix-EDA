@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbexpr_functions.cpp`: the functions a rule condition can call on
@@ -15,24 +15,24 @@ import {
   HOLE_PROXY,
   MALFORMED_COURTYARDS,
   ROUTER_TRANSIENT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { kiidSniffTest } from '@ziroeda/common/kiid.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { kiidSniffTest } from '@vyzorix/common/kiid.js';
 import {
   IsBackLayer,
   IsFrontLayer,
   type PCB_LAYER_ID,
   PCB_LAYER_ID as LAYER,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import type { CONTEXT, VAR_REF, VALUE } from '@ziroeda/common/libeval_compiler/libeval_compiler.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import { wxSplit } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/common/layer_id.js';
+import type { CONTEXT, VAR_REF, VALUE } from '@vyzorix/common/libeval_compiler/libeval_compiler.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import { wxSplit } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { BOARD } from './board.js';
 import type { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
 import type { BOARD_ITEM } from './board_item.js';
@@ -49,8 +49,8 @@ import {
 } from './pcbexpr_evaluator.js';
 import type { PCB_VIA } from './pcb_track.js';
 import type { ZONE } from './zone.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `PTR_PTR_CACHE_KEY` lookup in a nested Map. */
 function cacheGet2<A extends object, B extends object, V>(

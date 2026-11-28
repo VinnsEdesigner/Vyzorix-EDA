@@ -1,6 +1,6 @@
-# Working on ZiroEDA
+# Working on Vyzorix EDA
 
-ZiroEDA is a port of KiCad 10.0.6 to the browser. The reference source is
+Vyzorix EDA is a port of KiCad 10.0.6 to the browser. The reference source is
 pinned at `/home/akshay/kicad-reference` (checked out at tag `10.0.6`) — read
 that, never KiCad master, because the parity target is the installed build.
 When Ubuntu updates the `kicad` package, move the reference tag with it:

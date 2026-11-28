@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GRAPHICS_CLEANER (pcbnew/graphics_cleaner.cpp) on a live BOARD, driven the
@@ -9,13 +9,13 @@
  * expectation cites its line.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { CLEANUP_RC_CODE } from '@ziroeda/pcbnew/cleanup_item.js';
-import type { DIALOG_CLEANUP_GRAPHICS } from '@ziroeda/pcbnew/dialogs/dialog_cleanup_graphics.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { CLEANUP_RC_CODE } from '@vyzorix/pcbnew/cleanup_item.js';
+import type { DIALOG_CLEANUP_GRAPHICS } from '@vyzorix/pcbnew/dialogs/dialog_cleanup_graphics.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { byUuid, type TOOL_HARNESS, toolHarness, U } from './support/pcb_tool_harness.js';
 import { GLOBAL_EDIT_TEST_FRAME } from './support/global_edit_test_frame.js';
 

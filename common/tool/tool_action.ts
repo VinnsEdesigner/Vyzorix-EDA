@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_ACTION` (include/tool/tool_action.h, common/tool/tool_action.cpp):
@@ -9,9 +9,9 @@
  */
 import { ACTION_MANAGER } from './action_manager.js';
 import { TOOL_EVENT, TOOL_ACTIONS, TOOL_ACTION_SCOPE, TOOL_EVENT_CATEGORY } from './tool_event.js';
-import type { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import type { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import { AddHotkeyName, IS_HOTKEY, KeyNameFromKeyCode } from '../hotkeys_basic.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /**
  * Scope of tool actions

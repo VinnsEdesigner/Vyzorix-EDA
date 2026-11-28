@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The wire format between the chat pane and the AI agent server (a separate program the pane
  * talks to over HTTP). The server keeps its own copy of these types; change both together.

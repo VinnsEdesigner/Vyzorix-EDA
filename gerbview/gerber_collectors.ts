@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBER_COLLECTOR` (gerbview/gerber_collectors.h, gerber_collectors.cpp):
  * the items under a point, by each item's own `HitTest`.
  */
-import { COLLECTOR } from '@ziroeda/common/collector.js';
-import { type EDA_ITEM, INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { COLLECTOR } from '@vyzorix/common/collector.js';
+import { type EDA_ITEM, INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class GERBER_COLLECTOR extends COLLECTOR {
   constructor() {

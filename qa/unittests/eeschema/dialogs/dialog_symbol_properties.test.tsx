@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SYMBOL_PROPERTIES over its _base: the General / Pin Functions notebook (rendering it at
  * all pins the old onUpdate={redraw} loop, which never let a render settle), the window's values
@@ -8,15 +8,15 @@
  * Unit greyed, and the library link.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_SYMBOL_PROPERTIES,
   DialogSymbolProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_symbol_properties.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SYMBOL_PROPS_RETVALUE } from '@ziroeda/eeschema/tools/sch_edit_tool.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/dialogs/dialog_symbol_properties.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SYMBOL_PROPS_RETVALUE } from '@vyzorix/eeschema/tools/sch_edit_tool.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from '../support/sch_tool_harness.js';

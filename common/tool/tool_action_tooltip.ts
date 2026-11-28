@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two strings `TOOL_ACTION` builds for a tooltip, split out of
@@ -9,7 +9,7 @@
  * out of `toolbarIcons.ts`. `Tooltip.tsx` re-exports both, so every existing
  * importer is unaffected.
  */
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `TOOL_ACTION::GetTooltip()` (common/tool/tool_action.cpp:183-191): the

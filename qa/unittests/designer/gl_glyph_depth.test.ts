@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Bitmap text is drawn against the depth buffer, and only bitmap text is.
@@ -19,12 +19,12 @@
  * cannot block the one drawn over it.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGlDevice } from '@ziroeda/designer/src/render/gl/device.js';
+import { createGlDevice } from '@vyzorix/designer/src/render/gl/device.js';
 import {
   loadFontAtlas,
   resetFontAtlasForTest,
-} from '@ziroeda/designer/src/render/gl/font_atlas.js';
-import { Scene } from '@ziroeda/designer/src/render/gl/scene.js';
+} from '@vyzorix/designer/src/render/gl/font_atlas.js';
+import { Scene } from '@vyzorix/designer/src/render/gl/scene.js';
 
 const RED = { r: 1, g: 0, b: 0, a: 1 };
 

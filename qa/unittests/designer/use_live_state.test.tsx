@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * An undo folded in a state updater is popped exactly once, however many
@@ -17,7 +17,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { StrictMode, useState } from 'react';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { useLiveState } from '@ziroeda/common/use_live_state.js';
+import { useLiveState } from '@vyzorix/common/use_live_state.js';
 
 afterEach(cleanup);
 

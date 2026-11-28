@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A stroked circle is drawn as a circle, not as its facets.
@@ -21,10 +21,10 @@
  * ring, which is why ours read as a red blob beside KiCad's at the same zoom.
  */
 import { describe, expect, it } from 'vitest';
-import { GlPath, setPathOwner } from '@ziroeda/designer/src/render/gl/gl_path.js';
-import { Scene, RING_STRIDE } from '@ziroeda/designer/src/render/gl/scene.js';
-import { GlRecorder } from '@ziroeda/designer/src/render/gl/recorder.js';
-import { facetsForRadius } from '@ziroeda/designer/src/render/gl/tessellate.js';
+import { GlPath, setPathOwner } from '@vyzorix/designer/src/render/gl/gl_path.js';
+import { Scene, RING_STRIDE } from '@vyzorix/designer/src/render/gl/scene.js';
+import { GlRecorder } from '@vyzorix/designer/src/render/gl/recorder.js';
+import { facetsForRadius } from '@vyzorix/designer/src/render/gl/tessellate.js';
 
 const MM = 1e6;
 

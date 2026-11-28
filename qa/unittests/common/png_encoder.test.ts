@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PNG writer, checked against the format rather than against a screenshot.
@@ -20,7 +20,7 @@ import {
   pngPremultiplyRgba8,
   pngUnpremultiplyArgb32,
   zlibStored,
-} from '@ziroeda/wx/imagpng.js';
+} from '@vyzorix/wx/imagpng.js';
 
 const ascii = (s: string): Uint8Array => Uint8Array.from(s, (c) => c.charCodeAt(0));
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `system.units`, and the assumption that hid its absence for four editors.
@@ -37,20 +37,20 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 import {
   isImperialUnits,
   switchUnits,
   toggleUnitsId,
   unitsToggleId,
   type UnitsSlice,
-} from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/settings/app_settings_units.js';
 import {
   persistSymbolToggle,
   symbolTogglesFromSettings,
-} from '@ziroeda/eeschema/symbol_editor/toggles.js';
+} from '@vyzorix/eeschema/symbol_editor/toggles.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -199,7 +199,7 @@ describe('one copy of the unit actions', () => {
       const src = read(rel);
       expect(src, `${rel} declares its own isImperial`).not.toMatch(/function isImperial\b/);
       expect(src, `${rel} does not use the shared module`).toContain(
-        "from '@ziroeda/common/settings/app_settings_units.js'",
+        "from '@vyzorix/common/settings/app_settings_units.js'",
       );
     }
   });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_ABOUT` (`common/dialog_about/dialog_about.cpp`, `.h`) with
@@ -23,17 +23,17 @@
  *   - `OnNotebookPageChanged` is a wxMac repaint workaround and has nothing to
  *     do here.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useEffect, useRef, useState } from 'react';
-import { svgUrl } from '@ziroeda/bitmaps_png';
+import { svgUrl } from '@vyzorix/bitmaps_png';
 import { GetVersionInfoData } from '../build_version.js';
 import { PRODUCT, aboutWindowTitle } from '../eda_base_frame_about_titles.js';
 import { MessageDialogOk } from '../dialogs/dialog_message.js';
 import { DialogShim } from '../dialog_shim.js';
 import { HtmlWindow } from '../widgets/html_window.js';
 import type { ABOUT_APP_INFO, CONTRIBUTORS } from './aboutinfo.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `enum class IMAGES`, in the order the constructor fills the image list. */
 export const IMAGES = {

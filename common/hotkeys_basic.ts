@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `hotkeys_basic` (include/hotkeys_basic.h, common/hotkeys_basic.cpp): the
@@ -9,7 +9,7 @@
  *
  * This is the GTK build: `MODIFIER_CTRL` is "Ctrl+" (on macOS it is "Cmd+").
  */
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
 // The named constants, not a destructure of TOOL_MODIFIERS at load: this module
 // sits on the tool_event -> tool_action -> action_manager -> here cycle, so it
 // can load before tool_event has finished, and only a live binding read at call
@@ -24,7 +24,7 @@ import {
   MD_SUPER,
 } from './tool/tool_event.js';
 import type { TOOL_ACTION } from './tool/tool_action.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export const DEFAULT_HOTKEY_FILENAME_EXT = 'hotkeys';
 

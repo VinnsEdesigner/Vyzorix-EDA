@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Page Settings (DIALOG_PAGES_SETTINGS): setPageSettingsCommand writes the
@@ -7,10 +7,10 @@
  * and the source S-expression, round-trips through the writer, and is undoable.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { setPageSettingsCommand, getPageSettings } from '@ziroeda/eeschema/tools/page_settings.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { setPageSettingsCommand, getPageSettings } from '@vyzorix/eeschema/tools/page_settings.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
 
 const SCH = `(kicad_sch (version 20231120) (generator "test") (paper "A4")
   (lib_symbols)
@@ -33,7 +33,7 @@ describe('page settings', () => {
       title: 'My Board',
       date: '2026-07-16',
       rev: 'B',
-      company: 'ZiroEDA',
+      company: 'Vyzorix EDA',
       comments: ['first', '', '', '', '', '', '', '', 'ninth'],
     }).apply(doc);
 
@@ -46,7 +46,7 @@ describe('page settings', () => {
     expect(text).toContain('(title "My Board")');
     expect(text).toContain('(date "2026-07-16")');
     expect(text).toContain('(rev "B")');
-    expect(text).toContain('(company "ZiroEDA")');
+    expect(text).toContain('(company "Vyzorix EDA")');
     expect(text).toContain('(comment 1 "first")');
     expect(text).toContain('(comment 9 "ninth")');
 

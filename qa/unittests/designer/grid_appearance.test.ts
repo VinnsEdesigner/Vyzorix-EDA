@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Grid Display group — `GAL_DISPLAY_OPTIONS::m_gridStyle`,
@@ -39,10 +39,10 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import { DEFAULT_GRID_APPEARANCE } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
+import { GERBVIEW_DEFAULTS, PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import { DEFAULT_GRID_APPEARANCE } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');

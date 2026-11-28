@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_shape_line_chain.cpp` (TestShapeLineChain),
@@ -8,16 +8,16 @@
  * NOTE: Collision of SHAPE_LINE_CHAIN with arcs is tested in shape_arc.test.ts
  */
 import { describe, expect, it } from 'vitest';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ANGLE_180 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ANGLE_180 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import {
   CLIPPER_Z_VALUE,
   type Point64Z,
   SHAPE_LINE_CHAIN,
-} from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { IsOutlineValid } from './geom_test_utils.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });

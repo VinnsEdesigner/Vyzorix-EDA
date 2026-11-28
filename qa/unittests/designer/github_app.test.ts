@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
- * ZiroEDA as a GitHub App (designer/src/github): connecting through its install page, the
+ * Vyzorix EDA as a GitHub App (designer/src/github): connecting through its install page, the
  * repositories it may use (its installations', not every repository the person can reach), which
  * of them hold a KiCad project, pushing into an existing empty repository, GitHub refusing to
  * create one, and Disconnect GitHub. Against the in-memory GitHub of fake_github.ts.
@@ -13,7 +13,7 @@ import {
   type GithubRepo,
   connectionInfo,
   listAppRepos,
-} from '@ziroeda/designer/src/github/github_api.js';
+} from '@vyzorix/designer/src/github/github_api.js';
 import {
   GITHUB_MESSAGE_TYPE,
   accessSettingsUrl,
@@ -28,7 +28,7 @@ import {
   revokeToken,
   saveTokens,
   tokenKey,
-} from '@ziroeda/designer/src/github/github_auth.js';
+} from '@vyzorix/designer/src/github/github_auth.js';
 import {
   GitSyncError,
   GithubAccessError,
@@ -40,8 +40,8 @@ import {
   projectsInTree,
   pushNewRepository,
   pushToExistingRepository,
-} from '@ziroeda/designer/src/github/github_project.js';
-import { githubLinkView, githubSpecFromUrl } from '@ziroeda/designer/src/home/github_id.js';
+} from '@vyzorix/designer/src/github/github_project.js';
+import { githubLinkView, githubSpecFromUrl } from '@vyzorix/designer/src/home/github_id.js';
 import { FakeGithub } from './fake_github.js';
 
 const enc = new TextEncoder();
@@ -55,13 +55,13 @@ describe('the App, not the OAuth app', () => {
     expect(u.searchParams.get('client_id')).toBe('Iv23liWBsV0BNxfsmQQ8');
     expect(u.searchParams.has('scope')).toBe(false);
     expect(u.searchParams.get('redirect_uri')).toBe(
-      'https://designer.ziroeda.com/api/github/callback',
+      'https://designer.vyzorix.com/api/github/callback',
     );
   });
 
-  it('installs through github.com/apps/ziroeda, carrying the state', () => {
+  it('installs through github.com/apps/vyzorix, carrying the state', () => {
     const u = new URL(installUrl('abc_DEF-123'));
-    expect(u.origin + u.pathname).toBe('https://github.com/apps/ziroeda/installations/new');
+    expect(u.origin + u.pathname).toBe('https://github.com/apps/vyzorix/installations/new');
     expect(u.searchParams.get('state')).toBe('abc_DEF-123');
   });
 });
@@ -71,7 +71,7 @@ function fakeWindow() {
   const listeners: ((e: MessageEvent) => void)[] = [];
   let opened = '';
   const win = {
-    location: { origin: 'https://designer.ziroeda.com' },
+    location: { origin: 'https://designer.vyzorix.com' },
     open: (url: string) => {
       opened = url;
       return {};
@@ -92,10 +92,10 @@ describe('connecting through the install page', () => {
     const w = fakeWindow();
     const connect = beginGithubConnect(w.win, 'install');
     const url = new URL(w.opened());
-    expect(url.pathname).toBe('/apps/ziroeda/installations/new');
+    expect(url.pathname).toBe('/apps/vyzorix/installations/new');
     const state = url.searchParams.get('state')!;
     // What api/github/callback.js posts after an install with sign-in (setup_action=install).
-    w.post('https://designer.ziroeda.com', {
+    w.post('https://designer.vyzorix.com', {
       type: GITHUB_MESSAGE_TYPE,
       state,
       setup_action: 'install',
@@ -113,7 +113,7 @@ describe('connecting through the install page', () => {
     void beginGithubConnect(w.win, 'install').then(() => {
       settled = true;
     });
-    w.post('https://designer.ziroeda.com', {
+    w.post('https://designer.vyzorix.com', {
       type: GITHUB_MESSAGE_TYPE,
       event: 'access-updated',
       installation_id: 42,
@@ -154,10 +154,10 @@ describe('an access change reported by the callback page', () => {
     const notice = { type: GITHUB_MESSAGE_TYPE, event: 'access-updated' };
     w.post('https://evil.example', notice);
     expect(heard).toBe(0);
-    w.post('https://designer.ziroeda.com', notice);
+    w.post('https://designer.vyzorix.com', notice);
     expect(heard).toBe(1);
     off();
-    w.post('https://designer.ziroeda.com', notice);
+    w.post('https://designer.vyzorix.com', notice);
     expect(heard).toBe(1);
   });
 });
@@ -428,7 +428,7 @@ describe('Push to GitHub... > Use an existing repository', () => {
       gh.commitFiles(x, 'main', { 'theirs.txt': 'mine first' });
     };
     await expect(pushToExistingRepository(gh.fetch, repo, PROJECT)).rejects.toThrow(
-      'Someone else pushed to octo/raced while ZiroEDA was filling it',
+      'Someone else pushed to octo/raced while Vyzorix EDA was filling it',
     );
     expect(gh.filesAt(r, 'main')).toEqual({ 'theirs.txt': 'mine first' });
   });
@@ -442,7 +442,7 @@ describe('Push to GitHub... > Create a new repository, when GitHub will not', ()
     expect(e).toBeInstanceOf(GithubAccessError);
     expect(e).toBeInstanceOf(GitSyncError);
     const words = (e as Error).message;
-    expect(words).toContain('GitHub did not let ZiroEDA create a repository.');
+    expect(words).toContain('GitHub did not let Vyzorix EDA create a repository.');
     expect(words).toContain('Use an existing repository');
     expect(words).not.toContain('Resource not accessible');
     expect(words).not.toContain('integration');

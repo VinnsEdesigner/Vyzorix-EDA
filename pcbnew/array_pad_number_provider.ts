@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/array_pad_number_provider.h` + `.cpp` (`ARRAY_PAD_NUMBER_PROVIDER`).
@@ -15,7 +15,7 @@
  * user asked for that. Only when the start is left open does the provider step
  * over what is already there.
  */
-import type { ARRAY_OPTIONS } from '@ziroeda/common/array_options.js';
+import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
 
 /**
  * Sequentially provides numbers from an array options object, making sure that

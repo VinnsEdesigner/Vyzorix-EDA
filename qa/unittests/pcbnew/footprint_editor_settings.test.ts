@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FOOTPRINT_EDITOR_SETTINGS' four `pcb_display.*` PARAMs (footprint_editor_settings.cpp:96-106):
@@ -13,7 +13,7 @@ import {
   FOOTPRINT_EDITOR_SETTINGS,
   loadFpEditViewersDisplay,
   storeFpEditViewersDisplay,
-} from '@ziroeda/pcbnew/footprint_editor_settings.js';
+} from '@vyzorix/pcbnew/footprint_editor_settings.js';
 
 const json = (aFill: boolean) => ({
   pcb_display: {

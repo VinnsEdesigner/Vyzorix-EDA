@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_UPDATE_SYMBOL_FIELDS (dialog_update_symbol_fields.cpp) on a derived symbol in the live
  * symbol editor: the parent's name, the mandatory rows then the parent's and the symbol's user
@@ -8,12 +8,12 @@
  * parent through SyncFieldsFromParent as one undoable commit.
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import {
   DIALOG_UPDATE_SYMBOL_FIELDS,
   DialogUpdateSymbolFields,
-} from '@ziroeda/eeschema/dialogs/dialog_update_symbol_fields.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/dialogs/dialog_update_symbol_fields.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';
 

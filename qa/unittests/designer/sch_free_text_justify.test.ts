@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A `(text …)` with no `(justify …)` is CENTRED, both ways.
@@ -24,12 +24,12 @@
  * default was never pinned. This pins it.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import type { Schematic } from '@ziroeda/eeschema';
-import { renderSchematic, setVectorText } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import type { Schematic } from '@vyzorix/eeschema';
+import { renderSchematic, setVectorText } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 /** The anchor, in the millimetres the file format writes. */
 const AT_MM = 50;

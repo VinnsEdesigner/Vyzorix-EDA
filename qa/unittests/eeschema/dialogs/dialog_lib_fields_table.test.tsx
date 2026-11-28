@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_LIB_FIELDS_TABLE (dialog_lib_fields_table.cpp) on a live symbol editor library: the
  * scope's symbols and the field list, the view controls driving the grid, adding / renaming /
  * removing fields, the grid's popup actions, OK writing back through the library manager, and
  * Cancel's unsaved-changes question.
  */
-import { SetErrorPresenter, SetQuestionPresenter } from '@ziroeda/common/confirm.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { SetErrorPresenter, SetQuestionPresenter } from '@vyzorix/common/confirm.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   DIALOG_LIB_FIELDS_TABLE,
   type DIALOG_LIB_FIELDS_TABLE_WINDOW,
@@ -18,27 +18,27 @@ import {
   MYID_REVERT_ROW,
   MYID_SELECT_FOOTPRINT,
   SCOPE,
-} from '@ziroeda/eeschema/dialogs/dialog_lib_fields_table.js';
+} from '@vyzorix/eeschema/dialogs/dialog_lib_fields_table.js';
 import {
   DISPLAY_NAME_COLUMN,
   GROUP_BY_COLUMN,
   SHOW_FIELD_COLUMN,
-} from '@ziroeda/eeschema/fields_data_model.js';
-import { LIB_FIELDS_EDITOR_GRID_DATA_MODEL } from '@ziroeda/eeschema/lib_fields_data_model.js';
-import { currentSymbolEditorSettings } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { GRIDTRICKS_FIRST_SHOWHIDE } from '@ziroeda/common/grid_tricks.js';
-import { GRID_CELL_CHECKBOX_RENDERER } from '@ziroeda/common/widgets/grid_checkbox.js';
+} from '@vyzorix/eeschema/fields_data_model.js';
+import { LIB_FIELDS_EDITOR_GRID_DATA_MODEL } from '@vyzorix/eeschema/lib_fields_data_model.js';
+import { currentSymbolEditorSettings } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { GRIDTRICKS_FIRST_SHOWHIDE } from '@vyzorix/common/grid_tricks.js';
+import { GRID_CELL_CHECKBOX_RENDERER } from '@vyzorix/common/widgets/grid_checkbox.js';
 import {
   GRID_CELL_FPID_EDITOR,
   GRID_CELL_URL_EDITOR,
-} from '@ziroeda/common/widgets/grid_text_button_helpers.js';
+} from '@vyzorix/common/widgets/grid_text_button_helpers.js';
 import {
   type wxGrid,
   wxGridEvent,
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_CELL_LEFT_CLICK,
-} from '@ziroeda/wx/grid.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';

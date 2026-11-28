@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic Setup > Formatting. Counterpart:
@@ -27,8 +27,8 @@ import {
   schIUScale,
   stringFromValue,
   unityScale,
-} from '@ziroeda/common/eda_units.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/eda_units.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import { PANEL_SETUP_FORMATTING_BASE } from './panel_setup_formatting_base.js';
 import {
   MIN_CONNECTION_GRID_MILS,
@@ -38,7 +38,7 @@ import {
   OPO_I_RANGES,
   type FormattingSettings,
 } from '../schematic_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // The data model lives in schematic_settings.ts (KiCad's data/UI split);
 // re-exported here so the panel stays the import site for its slice.

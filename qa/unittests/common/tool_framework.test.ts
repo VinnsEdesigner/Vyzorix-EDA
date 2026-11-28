@@ -5,31 +5,31 @@
 // the events its transitions name, which action a hotkey runs, and what a
 // commit stages for an add, a remove and a modify.
 import { describe, expect, it } from 'vitest';
-import { CHANGE_TYPE, COMMIT } from '@ziroeda/common/commit.js';
-import { EDA_ITEM, type INSPECTOR, INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { ACTION_MANAGER } from '@ziroeda/common/tool/action_manager.js';
+import { CHANGE_TYPE, COMMIT } from '@vyzorix/common/commit.js';
+import { EDA_ITEM, type INSPECTOR, INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { ACTION_MANAGER } from '@vyzorix/common/tool/action_manager.js';
 import {
   TOOL_ACTION,
   TOOL_ACTION_ARGS,
   TOOL_ACTION_FLAGS,
   TOOL_ACTION_SCOPE,
-} from '@ziroeda/common/tool/tool_action.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+} from '@vyzorix/common/tool/tool_action.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   MD_CTRL,
   TOOL_ACTIONS,
   TOOL_EVENT,
   TOOL_EVENT_CATEGORY,
   TOOL_MOUSE_BUTTONS,
-} from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { TOOLS_HOLDER } from '@ziroeda/common/tool/tools_holder.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import type { KICAD_T as KT } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { TOOLS_HOLDER } from '@vyzorix/common/tool/tools_holder.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import type { KICAD_T as KT } from '@vyzorix/core/typeinfo.js';
 
 /** A bare EDA_ITEM for the commit: `KI_TEST`'s items are board items; this needs only Clone. */
 class DUMMY_ITEM extends EDA_ITEM {

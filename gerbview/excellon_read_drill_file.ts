@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/excellon_read_drill_file.cpp` + `excellon_image.h`:
@@ -28,10 +28,10 @@ import {
   ANGLE_180,
   ANGLE_360,
   EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import { APERTURE_T, D_CODE, FIRST_DCODE, LAST_DCODE } from './dcode.js';
 import {
   EXCELLON_DEFAULTS,
@@ -43,7 +43,7 @@ import {
 import { GERBER_DRAW_ITEM } from './gerber_draw_item.js';
 import { GERBER_FILE_IMAGE, LAST_EXTRA_ARC_DATA_TYPE } from './gerber_file_image.js';
 import { Gerb_Interpolation } from './gerbview.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   CHAR_PTR,
   FILE,
@@ -59,8 +59,8 @@ import { ReadDouble, ReadInt } from './rs274_read_XY_and_IJ_coordinates.js';
 import { X2_ATTRIBUTE, X2_ATTRIBUTE_FILEFUNCTION } from './X2_gerber_attributes.js';
 import { ReadFileText } from './libc.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `drill_M_code_t`. */
 export enum drill_M_code_t {

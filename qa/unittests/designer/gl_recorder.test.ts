@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The WebGL backend's geometry recorder (#449).
@@ -13,14 +13,14 @@
  * with the logic in it; the device is a few dozen lines of buffer plumbing.
  */
 import { describe, it, expect } from 'vitest';
-import { GlRecorder } from '@ziroeda/designer/src/render/gl/recorder.js';
-import { Scene, SEGMENT_STRIDE, parseColor } from '@ziroeda/designer/src/render/gl/scene.js';
+import { GlRecorder } from '@vyzorix/designer/src/render/gl/recorder.js';
+import { Scene, SEGMENT_STRIDE, parseColor } from '@vyzorix/designer/src/render/gl/scene.js';
 import {
   arcToPolyline,
   dashPolyline,
   facetsForRadius,
   triangulatePolygon,
-} from '@ziroeda/designer/src/render/gl/tessellate.js';
+} from '@vyzorix/designer/src/render/gl/tessellate.js';
 
 /** The instances of a recorded scene, as readable objects. */
 const segments = (

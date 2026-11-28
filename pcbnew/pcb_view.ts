@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_view.h` + `.cpp`: `KIGFX::PCB_VIEW`, the VIEW that knows a
  * footprint's children ride along with it.
  */
 
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { INT_MAX, INT_MIN } from '@ziroeda/kimath/src/math/util.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { type VIEW_ITEM, VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KICAD_T as T } from '@ziroeda/core/typeinfo.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { INT_MAX, INT_MIN } from '@vyzorix/kimath/src/math/util.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { type VIEW_ITEM, VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KICAD_T as T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { PCB_DISPLAY_OPTIONS, PCB_PAINTER } from './pcb_painter.js';

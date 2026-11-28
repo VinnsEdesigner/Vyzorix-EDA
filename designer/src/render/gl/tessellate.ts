@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Turning Canvas2D path constructs into the three GPU primitives.
@@ -17,8 +17,8 @@
  *  - **Polygons** are triangulated by ear clipping.
  */
 
-import { PCB_IU_PER_MM, SCH_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
+import { PCB_IU_PER_MM, SCH_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
 
 export interface Pt {
   x: number;

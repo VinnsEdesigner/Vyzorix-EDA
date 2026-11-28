@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_PAINTER's pins (sch_painter.cpp:909, S4-4a) and the render-text half of
  * PIN_LAYOUT_CACHE (pin_layout_cache.cpp) on a recording GAL. A library pin: a pin of a
  * placed symbol is drawn by its symbol, never on its own.
  */
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_PAINTER } from '@ziroeda/eeschema/sch_painter.js';
-import { FormatStackedPinForDisplay, SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_PAINTER } from '@vyzorix/eeschema/sch_painter.js';
+import { FormatStackedPinForDisplay, SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { RECORDING_GAL } from './support/recording_gal.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The constants the five plot backends used to each declare for themselves.
  * They have one declaration now, so they need one test: a wrong value here
@@ -10,19 +10,19 @@
 
 import { describe, it, expect } from 'vitest';
 
-import { DO_NOT_SET_LINE_WIDTH, USE_DEFAULT_LINE_WIDTH } from '@ziroeda/common/plotters/plotter.js';
+import { DO_NOT_SET_LINE_WIDTH, USE_DEFAULT_LINE_WIDTH } from '@vyzorix/common/plotters/plotter.js';
 import {
   DEFAULT_DASH_LENGTH_RATIO,
   DEFAULT_GAP_LENGTH_RATIO,
   plotterRenderSettings,
-} from '@ziroeda/common/render_settings.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
+} from '@vyzorix/common/render_settings.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
 
-import { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
-import { PS_PLOTTER } from '@ziroeda/common/plotters/PS_plotter.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
-import { PDF_PLOTTER } from '@ziroeda/common/plotters/PDF_plotter.js';
-import { DXF_PLOTTER } from '@ziroeda/common/plotters/DXF_plotter.js';
+import { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
+import { PS_PLOTTER } from '@vyzorix/common/plotters/PS_plotter.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
+import { PDF_PLOTTER } from '@vyzorix/common/plotters/PDF_plotter.js';
+import { DXF_PLOTTER } from '@vyzorix/common/plotters/DXF_plotter.js';
 
 describe('PLOTTER line-width sentinels', () => {
   it('are the values plotter.h:139-140 declares', () => {

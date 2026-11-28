@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::POLYGON_ITEM` — the in-progress outline every polygon,
@@ -49,9 +49,9 @@ import { type Color4d, COLOR4D_UNSPECIFIED, color4dEquals } from '../gal/color4d
 import { GAL_LAYER_ID } from '../layer_id.js';
 import type { VIEW } from '../view/view.js';
 import { SIMPLE_OVERLAY_ITEM } from './simple_overlay_item.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** A world-space point, matching the canvases' own `Vec2`. */
 export interface PolygonItemPoint {

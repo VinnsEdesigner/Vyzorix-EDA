@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_TABLE_NOTEBOOK_PANEL` (common/lib_table_notebook_panel.cpp,
@@ -31,14 +31,14 @@ import {
 } from './libraries/lib_table_grid_data_model.js';
 import { GRID_BITMAP_BUTTON_RENDERER } from './widgets/grid_button.js';
 import { WX_GRID } from './widgets/wx_grid.js';
-import type { wxAuiNotebook } from '@ziroeda/wx/aui_notebook.js';
-import { AuiNotebookView } from '@ziroeda/wx/aui_notebook_ui.js';
-import { wxICON_ERROR, wxOK } from '@ziroeda/wx/defs.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { wxEVT_GRID_CELL_CHANGING, type wxGridEvent } from '@ziroeda/wx/grid.js';
-import { type GRID_COLUMN_VIEW, WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import type { wxAuiNotebook } from '@vyzorix/wx/aui_notebook.js';
+import { AuiNotebookView } from '@vyzorix/wx/aui_notebook_ui.js';
+import { wxICON_ERROR, wxOK } from '@vyzorix/wx/defs.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { wxEVT_GRID_CELL_CHANGING, type wxGridEvent } from '@vyzorix/wx/grid.js';
+import { type GRID_COLUMN_VIEW, WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type LIB_TABLE_NOTEBOOK = wxAuiNotebook<LIB_TABLE_NOTEBOOK_PANEL>;
 

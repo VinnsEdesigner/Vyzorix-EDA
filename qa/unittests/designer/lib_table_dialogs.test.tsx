@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Manage Symbol / Footprint Libraries (designer/src/widgets/dialog_*_lib_table.tsx)
@@ -10,7 +10,7 @@
  * file, OK writes only a changed table, and a double-click in Options opens
  * DIALOG_PLUGIN_OPTIONS (LIB_TABLE_GRID_TRICKS::handleDoubleClick).
  */
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -20,36 +20,36 @@ const pickedFolder = vi.hoisted(() => ({
 }));
 // "KiCad from Computer...": the files the test hands the browser's picker.
 const pickedFiles = vi.hoisted(() => ({ value: [] as File[] }));
-vi.mock('@ziroeda/designer/src/fs/open_file_dialog.js', async (importOriginal) => ({
+vi.mock('@vyzorix/designer/src/fs/open_file_dialog.js', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   openFileDialog: async () => pickedFiles.value,
 }));
-vi.mock('@ziroeda/wx/dirdlg.js', async (importOriginal) => ({
+vi.mock('@vyzorix/wx/dirdlg.js', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   ChooseLocalFolder: async () => pickedFolder.value,
 }));
-import { DialogFpLibTable } from '@ziroeda/pcbnew/dialogs/panel_fp_lib_table.js';
-import { DialogSymLibTable } from '@ziroeda/designer/src/widgets/dialog_sym_lib_table.js';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
+import { DialogFpLibTable } from '@vyzorix/pcbnew/dialogs/panel_fp_lib_table.js';
+import { DialogSymLibTable } from '@vyzorix/designer/src/widgets/dialog_sym_lib_table.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PATHS } from '@ziroeda/common/paths.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PATHS } from '@vyzorix/common/paths.js';
 import {
   SetErrorPresenter,
   SetMessageDialogPresenter,
   SetQuestionPresenter,
-} from '@ziroeda/common/confirm.js';
-import { KICAD_SETTINGS } from '@ziroeda/common/settings/kicad_settings.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LoadGlobalSymbolTables } from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { LoadGlobalFootprintTables } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { LoadGlobalDesignBlockTables } from '@ziroeda/common/design_block_library_adapter.js';
-import { DialogDesignBlockLibTable } from '@ziroeda/common/dialogs/panel_design_block_lib_table.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/confirm.js';
+import { KICAD_SETTINGS } from '@vyzorix/common/settings/kicad_settings.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LoadGlobalSymbolTables } from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { LoadGlobalFootprintTables } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { LoadGlobalDesignBlockTables } from '@vyzorix/common/design_block_library_adapter.js';
+import { DialogDesignBlockLibTable } from '@vyzorix/common/dialogs/panel_design_block_lib_table.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@vyzorix/wx/filefn.js';
 
 afterEach(cleanup);
 

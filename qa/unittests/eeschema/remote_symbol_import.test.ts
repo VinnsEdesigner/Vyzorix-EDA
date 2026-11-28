@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * KiCad 10's remote symbol download, after its own qa tests:
  * `qa/tests/eeschema/test_remote_symbol_download_security.cpp`,
@@ -13,35 +13,35 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { REMOTE_PROVIDER_METADATA } from '@ziroeda/common/remote_provider_metadata.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { REMOTE_PROVIDER_METADATA } from '@vyzorix/common/remote_provider_metadata.js';
 import {
   REMOTE_PROVIDER_PART_ASSET,
   REMOTE_PROVIDER_PART_MANIFEST,
-} from '@ziroeda/common/remote_provider_models.js';
-import { REMOTE_PROVIDER_SETTINGS } from '@ziroeda/common/remote_provider_settings.js';
+} from '@vyzorix/common/remote_provider_models.js';
+import { REMOTE_PROVIDER_SETTINGS } from '@vyzorix/common/remote_provider_settings.js';
 import {
   NormalizedUrlOrigin,
   UrlEncode,
   ValidateRemoteUrlSecurity,
-} from '@ziroeda/common/remote_provider_utils.js';
-import { wxFileExists, wxGetTempDir, wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/remote_provider_utils.js';
+import { wxFileExists, wxGetTempDir, wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
 import {
   REMOTE_SYMBOL_DOWNLOAD_MANAGER,
   REMOTE_SYMBOL_FETCHED_ASSET,
   type FETCH_HANDLER,
-} from '@ziroeda/eeschema/remote_symbol_download_manager.js';
-import { REMOTE_SYMBOL_IMPORT_JOB } from '@ziroeda/eeschema/remote_symbol_import_job.js';
+} from '@vyzorix/eeschema/remote_symbol_download_manager.js';
+import { REMOTE_SYMBOL_IMPORT_JOB } from '@vyzorix/eeschema/remote_symbol_import_job.js';
 import {
   BuildRemoteLibId,
   LoadRemoteSymbolFromPayload,
   RemoteLibraryPrefix,
   SanitizeRemoteFileComponent,
-} from '@ziroeda/eeschema/remote_symbol_import_utils.js';
+} from '@vyzorix/eeschema/remote_symbol_import_utils.js';
 
 const enc = (s: string): Uint8Array => new TextEncoder().encode(s);
 /** An independent SHA-256 (node's), so picosha2 is checked rather than assumed. */

@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /** PANEL_EMBEDDED_FILES on a read-only, striped WX_GRID with EMBEDDED_FILES_GRID_TRICKS. */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { GetClipboardText, SaveClipboard } from '@ziroeda/common/clipboard.js';
+import { GetClipboardText, SaveClipboard } from '@vyzorix/common/clipboard.js';
 import {
   type EmbeddedFilesData,
   PanelEmbeddedFiles,
-} from '@ziroeda/common/dialogs/panel_embedded_files.js';
+} from '@vyzorix/common/dialogs/panel_embedded_files.js';
 
 afterEach(cleanup);
 

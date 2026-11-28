@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/grid_tricks.h` + `common/grid_tricks.cpp`: `GRID_TRICKS`, what
@@ -28,8 +28,8 @@ import {
   wxGridCellTextEditor,
   wxGridEvent,
   wxGridSelectionModes,
-} from '@ziroeda/wx/grid.js';
-import { wxMenu, wxMenuEvent, wxMenuEventType } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import { wxMenu, wxMenuEvent, wxMenuEventType } from '@vyzorix/wx/menu.js';
 import {
   WXK,
   wxEVT_CHAR_HOOK,
@@ -39,8 +39,8 @@ import {
   wxMOD_CONTROL,
   wxMOD_NONE,
   type wxUpdateUIEvent,
-} from '@ziroeda/wx/wx_event.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/wx_event.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export const GRIDTRICKS_MAX_COL = 50;
 

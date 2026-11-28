@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FIELD_PROPERTIES` (eeschema/dialogs/dialog_field_properties.cpp) over
@@ -24,27 +24,27 @@
  * `KIUI::SelectReferenceNumber` on first focus.
  */
 import { type JSX, useState } from 'react';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { ensureFileExtension } from '@ziroeda/common/common.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import {
   ConvertPathToFileUri,
   ESCAPE_CONTEXT,
   EscapeString,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { GetFieldValidationErrorMessage } from '@ziroeda/common/validators.js';
-import { KiCadSchematicFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { GetFieldValidationErrorMessage } from '@vyzorix/common/validators.js';
+import { KiCadSchematicFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import { DIALOG_FIELD_PROPERTIES_BASE } from './dialog_field_properties_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import { CollectOtherUnits } from '../sch_collectors.js';
@@ -55,8 +55,8 @@ import { AUTOPLACE_ALGO, type SCH_ITEM } from '../sch_item.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export interface FIELD_DIALOG_VALUES {
   /** m_TextCtrl / m_StyledTextCtrl, escaped for one line. */

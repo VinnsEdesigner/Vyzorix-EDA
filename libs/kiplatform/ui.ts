@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `libs/kiplatform/include/kiplatform/ui.h`, the browser port: what the
@@ -8,7 +8,7 @@
  * caller already handles that answer.
  */
 
-import { wxGetMousePosition } from '@ziroeda/wx/utils.js';
+import { wxGetMousePosition } from '@vyzorix/wx/utils.js';
 
 /** `wxWindow` as the platform layer reaches it: the element, its client size and focus. */
 export interface KIPLATFORM_WINDOW {

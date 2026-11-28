@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/tools/sch_tool_base.h`: SCH_TOOL_BASE<T>, the foundation of every schematic and
@@ -7,21 +7,21 @@
  * Increment and InteractiveDelete, and the undo helpers. The C++ template parameter is the frame
  * type, a generic here.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SELECTED_BY_DRAG } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { STRING_INCREMENTER } from '@ziroeda/common/increment.js';
-import { ACTIONS, type INCREMENT } from '@ziroeda/common/tool/actions.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SELECTED_BY_DRAG } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { STRING_INCREMENTER } from '@vyzorix/common/increment.js';
+import { ACTIONS, type INCREMENT } from '@vyzorix/common/tool/actions.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { SCH_COLLECTOR } from '../sch_collectors.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
@@ -33,7 +33,7 @@ import type { SCH_VIEW } from '../sch_view.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import type { SCH_SELECTION_TOOL } from './sch_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export abstract class SCH_TOOL_BASE<T extends SCH_BASE_FRAME> extends TOOL_INTERACTIVE {
   protected m_frame: T | null = null;

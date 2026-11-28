@@ -1,33 +1,33 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_EDIT_FRAME::KiwayMailIn` → `ExecuteRemoteCommand` for the net probes
  * (`pcbnew/cross-probing.cpp:83-240`), reached through KIWAY as the schematic
  * sends them, and `SendCrossProbeNetName` going the other way.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import { SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 
 class STUB_GAL extends GAL {
   override ResizeScreen(aWidth: number, aHeight: number): void {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Bus label parsing and member expansion. Counterparts:
@@ -21,7 +21,7 @@
  * re-encoding is not applied, our net names stay raw.)
  */
 
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
 import type { Schematic, Vec2 } from '../types.js';
 import { SegmentIndex } from './segment_index.js';
 import { refId } from '../tools/hittest.js';

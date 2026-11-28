@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The SPECCTRA DSN export against KiCad 10.0.6's own: `pcbnew.ExportSpecctraDSN`
@@ -13,14 +13,14 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ExportBoardToSpecctraFile } from '@ziroeda/pcbnew/specctra_import_export/specctra_export.js';
-import { SPECCTRA_DB } from '@ziroeda/pcbnew/specctra_import_export/specctra.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { PCB_ARC, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { ImportSpecctraSession } from '@ziroeda/pcbnew/specctra_import_export/specctra_import.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ExportBoardToSpecctraFile } from '@vyzorix/pcbnew/specctra_import_export/specctra_export.js';
+import { SPECCTRA_DB } from '@vyzorix/pcbnew/specctra_import_export/specctra.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { PCB_ARC, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { ImportSpecctraSession } from '@vyzorix/pcbnew/specctra_import_export/specctra_import.js';
 
 const DIR = new URL('../../data/pcbnew/specctra_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../data/pcbnew/resave/', import.meta.url).pathname;

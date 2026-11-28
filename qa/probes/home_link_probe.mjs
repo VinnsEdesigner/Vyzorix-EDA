@@ -1,4 +1,4 @@
-// The ZiroEDA logo in an editor on a demo: does it reach the manager and stay there?
+// The Vyzorix EDA logo in an editor on a demo: does it reach the manager and stay there?
 //
 //   PROF=$(mktemp -d) SWIFTSHADER=1 node --experimental-websocket qa/probes/home_link_probe.mjs http://localhost:5181/demo/ecc83
 //

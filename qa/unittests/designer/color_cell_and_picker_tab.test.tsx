@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Two things about the colour cell in the Properties panel and the picker it
@@ -29,15 +29,15 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { PropertiesPanel } from '@ziroeda/common/widgets/properties_panel_ui.js';
-import type { PropertyGridRow } from '@ziroeda/common/widgets/properties_panel_ui.js';
-import { DialogColorPicker } from '@ziroeda/common/dialogs/dialog_color_picker.js';
+import { PropertiesPanel } from '@vyzorix/common/widgets/properties_panel_ui.js';
+import type { PropertyGridRow } from '@vyzorix/common/widgets/properties_panel_ui.js';
+import { DialogColorPicker } from '@vyzorix/common/dialogs/dialog_color_picker.js';
 import {
   COLOR_PICKER_TABS,
   loadColorPickerTab,
   saveColorPickerTab,
-} from '@ziroeda/common/dialogs/dialog_color_picker_tab.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/common/dialogs/dialog_color_picker_tab.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
 
 afterEach(cleanup);
 

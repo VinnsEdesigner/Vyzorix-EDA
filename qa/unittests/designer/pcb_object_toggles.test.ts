@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Objects tab's Footprint Text meta-control
  * (APPEARANCE_CONTROLS::onObjectVisibilityChanged).
  */
 import { describe, expect, it } from 'vitest';
-import { toggleObject, type ObjectState } from '@ziroeda/pcbnew/widgets/appearance_controls.js';
+import { toggleObject, type ObjectState } from '@vyzorix/pcbnew/widgets/appearance_controls.js';
 
 const base = { fpText: true, fpValues: true, fpReferences: true, tracks: true } as ObjectState;
 const pick = (s: ObjectState): [boolean, boolean, boolean] => [

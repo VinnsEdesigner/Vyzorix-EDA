@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Edit Teardrops (DIALOG_GLOBAL_EDIT_TEARDROPS) over the live BOARD: the scope
@@ -7,26 +7,26 @@
  * that carry them (dialog_global_edit_teardrops.cpp TransferDataFromWindow).
  */
 import { describe, it, expect } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { BOARD_ITEM_CONTAINER } from '@ziroeda/pcbnew/board_item_container.js';
-import { PCB_BASE_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
+import { PCB_BASE_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_GLOBAL_EDIT_TEARDROPS,
   TEARDROP_ACTION,
-} from '@ziroeda/pcbnew/dialogs/dialog_global_edit_teardrops.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PCB_IO_KICAD_SEXPR_PARSER } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { TARGET_TD } from '@ziroeda/pcbnew/teardrop/teardrop_parameters.js';
-import { TEARDROP_TYPE } from '@ziroeda/pcbnew/teardrop/teardrop_parameters.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_global_edit_teardrops.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { TARGET_TD } from '@vyzorix/pcbnew/teardrop/teardrop_parameters.js';
+import { TEARDROP_TYPE } from '@vyzorix/pcbnew/teardrop/teardrop_parameters.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 

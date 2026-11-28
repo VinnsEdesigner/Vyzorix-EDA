@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/properties/pg_properties.cpp` with `include/properties/pg_properties.h`:
@@ -24,7 +24,7 @@
  * have yet; `PGPROPERTY_NET`, a wxEnumProperty with a net selector editor.
  */
 
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { EdaIuScale } from '../eda_units.js';
 import { type Color4d, toCssString } from '../gal/color4d.js';
 import { COORD_TYPES_T, ORIGIN_TRANSFORMS } from '../origin_transforms.js';

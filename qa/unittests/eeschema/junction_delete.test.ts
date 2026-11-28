@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Deleting a junction dot has to make the connection go away, not just the dot.
@@ -22,13 +22,13 @@
  *     if( junction->HasFlag( STRUCT_DELETED ) || !screen->IsExplicitJunction( point ) )
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, refId } from '@ziroeda/eeschema';
-import { deleteByIds } from '@ziroeda/eeschema/tools/mutate.js';
-import { deleteItems, withCleanup } from '@ziroeda/eeschema/tools/cleanup.js';
-import { computeNetlist } from '@ziroeda/eeschema/connectivity/nets.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, refId } from '@vyzorix/eeschema';
+import { deleteByIds } from '@vyzorix/eeschema/tools/mutate.js';
+import { deleteItems, withCleanup } from '@vyzorix/eeschema/tools/cleanup.js';
+import { computeNetlist } from '@vyzorix/eeschema/connectivity/nets.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 /** A tee: two colinear wires meeting a third, with a dot on the meeting point. */
 const tee = (): Schematic =>

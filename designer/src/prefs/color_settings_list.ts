@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SETTINGS_MANAGER::GetColorSettingsList()`, minus the two built-ins and the
@@ -36,7 +36,7 @@
  * one more row in `FILES`.
  */
 
-import { type ColorThemeContents, colorThemeFromFile } from '@ziroeda/common';
+import { type ColorThemeContents, colorThemeFromFile } from '@vyzorix/common';
 import { pcm } from '../pcm/pcmStore.js';
 
 import blackWhite from '../assets/color_schemes/black-white.json?raw';

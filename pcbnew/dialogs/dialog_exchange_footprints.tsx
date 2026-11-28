@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_EXCHANGE_FOOTPRINTS` (pcbnew/dialogs/dialog_exchange_footprints.cpp):
@@ -14,24 +14,24 @@
  * returns a Promise; KiCad's runs to completion under a busy cursor.
  */
 import { type JSX, useReducer, useState } from 'react';
-import type { ReportLine } from '@ziroeda/common/reporter.js';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import type { ReportLine } from '@vyzorix/common/reporter.js';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import { DIALOG_EXCHANGE_FOOTPRINTS_BASE } from './dialog_exchange_footprints_base.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   Reporter,
-} from '@ziroeda/common/reporter.js';
-import { wildCompareString } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/reporter.js';
+import { wildCompareString } from '@vyzorix/common/string_utils.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { FOOTPRINT } from '../footprint.js';
 import { FootprintNeedsUpdate } from '../drc/drc_test_provider_library_parity.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import type { PCB_SELECTION_TOOL } from '../tools/pcb_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export const ID_MATCH_FP_ALL = 4200;
 export const ID_MATCH_FP_SELECTED = 4201;

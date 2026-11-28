@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SYMBOL_EDIT_FRAME::LoadSymbolFromSchematic` (symbol_edit_frame.cpp:1990-2090): a placement's
  * own library symbol opened for editing - flattened, its fields brought back from the placement's
  * rotation and mirroring into library space, the unit and body style the placement's, and the
  * library tree hidden for the edit with its restore remembered.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
-import { SYMBOL_ORIENTATION_T } from '@ziroeda/eeschema/symbol.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
+import { SYMBOL_ORIENTATION_T } from '@vyzorix/eeschema/symbol.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { G, type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

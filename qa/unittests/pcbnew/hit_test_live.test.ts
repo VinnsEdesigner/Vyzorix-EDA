@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Point hit-tests of the board items: PCB_TRACK / PCB_VIA / PCB_ARC::HitTest
@@ -7,11 +7,11 @@
  * distance worked out from the C++ cited beside it.
  */
 import { describe, expect, it } from 'vitest';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_ARC, PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_ARC, PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 
 const P = (x: number, y: number): { x: number; y: number } => ({ x, y });
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Plugin and Content Manager store: the web port of KiCad's
@@ -9,7 +9,7 @@
  * changes as a batch), update detection, pinning, and payload hashing.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { DEFAULT_REPOSITORY } from '@ziroeda/designer/src/pcm/defaultRepo.js';
+import { DEFAULT_REPOSITORY } from '@vyzorix/designer/src/pcm/defaultRepo.js';
 import {
   APP_KICAD_VERSION,
   isRuntimeKind,
@@ -18,8 +18,8 @@ import {
   pcm,
   preparePackage,
   sha256Hex,
-} from '@ziroeda/designer/src/pcm/pcmStore.js';
-import type { PackageVersion, RepoPackage } from '@ziroeda/designer/src/pcm/types.js';
+} from '@vyzorix/designer/src/pcm/pcmStore.js';
+import type { PackageVersion, RepoPackage } from '@vyzorix/designer/src/pcm/types.js';
 
 function pkg(id: string, versions: PackageVersion[], over: Partial<RepoPackage> = {}): RepoPackage {
   return preparePackage({

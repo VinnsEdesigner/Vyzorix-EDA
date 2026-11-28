@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_sheet_pin.h` / `sch_sheet_pin.cpp`: `SCH_SHEET_PIN`, the hierarchical
@@ -8,30 +8,30 @@
  * Pending: GetMenuImage, Show (debug), the property registration.
  */
 
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { TYPE_CAST } from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KIUI_EllipsizeMenuText } from '@ziroeda/common/widgets/ui_common.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_270, ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { TYPE_CAST } from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KIUI_EllipsizeMenuText } from '@vyzorix/common/widgets/ui_common.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_270, ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { DEFAULT_LINE_WIDTH_MILS } from './default_values.js';
 import { DANGLING_END_ITEM, DANGLING_END_T, type SCH_ITEM } from './sch_item.js';
 import { LABEL_FLAG_SHAPE, SCH_HIERLABEL, SCH_LABEL_BASE, SPIN_STYLE } from './sch_label.js';
 import { SCH_TEXT } from './sch_text.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
 import type { SCH_SHEET } from './sch_sheet.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * Define the edge of the sheet that the sheet pin is positioned.

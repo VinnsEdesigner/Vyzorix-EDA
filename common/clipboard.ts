@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/clipboard.h` + `common/clipboard.cpp`: saving to and reading from
@@ -20,8 +20,8 @@
  * upstream's comment says GTK gives a custom MIME type.
  */
 import { AutoDecodeCSV, CSV_WRITER } from './io/csv.js';
-import { wxMemoryBuffer } from '@ziroeda/wx/buffer.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { wxMemoryBuffer } from '@vyzorix/wx/buffer.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 
 /** `wxDF_BITMAP` on GTK: a PNG. */
 const wxDF_BITMAP = 'image/png';

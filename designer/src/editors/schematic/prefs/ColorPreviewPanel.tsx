@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The right-hand half of Preferences > Colors — `m_preview`, a
@@ -18,12 +18,12 @@
  * editors do rather than a wheel rule invented here.
  */
 import { useEffect, useRef, type JSX } from 'react';
-import { renderSchematic, paperSizeIU } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import type { RenderOpts, Viewport } from '@ziroeda/eeschema/sch_render_settings.js';
-import { commonInputPrefs, wheelAction } from '@ziroeda/common/view/wx_view_controls.js';
+import { renderSchematic, paperSizeIU } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import type { RenderOpts, Viewport } from '@vyzorix/eeschema/sch_render_settings.js';
+import { commonInputPrefs, wheelAction } from '@vyzorix/common/view/wx_view_controls.js';
 import { COLOR_PREVIEW_SCHEMATIC, COLOR_PREVIEW_SELECTION } from './color_preview_schematic.js';
-import type { Theme } from '@ziroeda/eeschema/sch_render_settings.js';
+import type { Theme } from '@vyzorix/eeschema/sch_render_settings.js';
 
 /**
  * `zoomFitPreview` (`panel_eeschema_color_settings.cpp:507-526`):

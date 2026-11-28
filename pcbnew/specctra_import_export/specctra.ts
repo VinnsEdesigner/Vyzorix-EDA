@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 // biome-ignore-all lint/suspicious/noAssignInExpressions: every `while( ( tok = NextTok() ) != T_RIGHT )` is the C++ loop shape
 /**
@@ -25,12 +25,12 @@
  * already carries; `%d` of an `int` is the number itself.
  */
 
-import { formatG } from '@ziroeda/common/plotters/fmt.js';
-import { FormatDouble2Str } from '@ziroeda/common/string_utils.js';
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { DSNLEXER, T, type Tok } from '@ziroeda/common/dsnlexer.js';
-import { OUTPUTFORMATTER, STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { formatG } from '@vyzorix/common/plotters/fmt.js';
+import { FormatDouble2Str } from '@vyzorix/common/string_utils.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { DSNLEXER, T, type Tok } from '@vyzorix/common/dsnlexer.js';
+import { OUTPUTFORMATTER, STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `DSN_T`: a keyword's text ('' is `T_NONE`). */
 export type DSN_T = string;

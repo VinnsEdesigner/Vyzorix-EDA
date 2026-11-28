@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Group tool. Counterpart: `eeschema/tools/sch_group_tool.cpp` (SCH_GROUP_TOOL)
@@ -19,18 +19,18 @@
  * members and selection ids share one namespace.
  */
 
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { STATUS_TEXT_POPUP, StatusPopupPanel } from '@ziroeda/common/status_popup.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { GROUP_TOOL } from '@ziroeda/common/tool/group_tool.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { STATUS_TEXT_POPUP, StatusPopupPanel } from '@vyzorix/common/status_popup.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { GROUP_TOOL } from '@vyzorix/common/tool/group_tool.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import { SCH_GROUP } from '../sch_group.js';
@@ -39,7 +39,7 @@ import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { SCH_SELECTION } from './sch_selection.js';
 import { SCH_SELECTION_TOOL } from './sch_selection_tool.js';
 import type { Schematic } from '../types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Every item uuid a group member can reference (groups included, for nesting). */
 /**

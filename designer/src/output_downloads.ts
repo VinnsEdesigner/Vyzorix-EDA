@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Generated output (plots, drill files, reports, netlists, exports) goes to the user's computer as
  * a download - KiCad writes it to a folder on disk, and the browser's downloads folder is that

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/exporters/export_hyperlynx.cpp`: HYPERLYNX_EXPORTER, File > Export > Hyperlynx...
@@ -7,13 +7,13 @@
  * The .hyp is written line for line as upstream prints it: `%.9f` / `%.10f` through fmt's exact
  * `fixed()`, `%g` through `formatG()`, and `%.Ns` as the first N bytes of the UTF-8 string.
  */
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { fixed, formatG } from '@ziroeda/common/plotters/fmt.js';
-import { RPT_SEVERITY_INFO, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { fixed, formatG } from '@vyzorix/common/plotters/fmt.js';
+import { RPT_SEVERITY_INFO, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -23,7 +23,7 @@ import { PAD_ATTRIB, PAD_SHAPE, PADSTACK } from '../padstack.js';
 import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '../pcb_track.js';
 import type { ZONE } from '../zone.js';
 import { BOARD_EXPORTER_BASE } from './board_exporter_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 function iu2hyp(iu: number): number {
   return iu / 1e9 / 0.0254;

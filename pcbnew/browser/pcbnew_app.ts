@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the program gives `pcb_edit_frame_ui.tsx`'s window — `Pgm()` (the
@@ -18,15 +18,15 @@ import type { PCBNEW_JSON_SETTINGS_LIKE } from '../pcb_edit_frame.js';
 import type {
   COMMON_SETTINGS_DO_NOT_SHOW_AGAIN,
   COMMON_SETTINGS_LIKE,
-} from '@ziroeda/common/pgm_base.js';
-import type { WINDOW_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import type { ToolbarDefaults, ToolbarLoc } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/pgm_base.js';
+import type { WINDOW_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import type { ToolbarDefaults, ToolbarLoc } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import type { FootprintIndexLibrary } from '../footprint_info_impl.js';
 import type { FOOTPRINT, FP_3DMODEL } from '../footprint.js';
 import type { BOARD } from '../board.js';
-import type { NetClassAssignmentLike } from '@ziroeda/common/netclass_resolve.js';
+import type { NetClassAssignmentLike } from '@vyzorix/common/netclass_resolve.js';
 
 /** `SaveAsDialog`'s props, the slice `PcbEditor` actually passes. */
 export interface PcbnewSaveAsDialogProps {

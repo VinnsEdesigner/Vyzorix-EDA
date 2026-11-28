@@ -1,4 +1,4 @@
--- Ziro Designer, content-addressed project manifests and version history.
+-- Vyzorix Designer, content-addressed project manifests and version history.
 -- Run once in the Supabase SQL editor, after projects.sql and storage.sql.
 --
 -- Two things the client cannot be trusted to do for itself:

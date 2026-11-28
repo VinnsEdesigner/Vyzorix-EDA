@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::TOPOLOGY` past the trivial-path walk.
@@ -22,24 +22,24 @@
  *   even though the walk found the pad and stopped on it.
  */
 import { describe, expect, it } from 'vitest';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsTopology } from '@ziroeda/pcbnew/router/pns_topology.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsTopology } from '@vyzorix/pcbnew/router/pns_topology.js';
 import type {
   PnsBoardPadHandle,
   PnsBoardViaHandle,
   PnsTuningHost,
-} from '@ziroeda/pcbnew/router/pns_topology.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import { PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsJoint } from '@ziroeda/pcbnew/router/pns_joint.js';
-import type { PnsRuleResolver } from '@ziroeda/pcbnew/router/pns_node.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_topology.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsJoint } from '@vyzorix/pcbnew/router/pns_joint.js';
+import type { PnsRuleResolver } from '@vyzorix/pcbnew/router/pns_node.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

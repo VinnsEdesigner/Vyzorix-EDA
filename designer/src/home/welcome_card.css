@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
-   Copyright (C) 2026 ZiroEDA and contributors.
+   Copyright (C) 2026 Vyzorix EDA and contributors.
 
-   The project manager's welcome card (WelcomeCard.tsx). ZiroEDA only, with no KiCad
+   The project manager's welcome card (WelcomeCard.tsx). Vyzorix EDA only, with no KiCad
    counterpart: the colours and fonts are the shell's tokens (common/widgets/shell.css),
    so the card follows the theme like everything around it. There is no upstream sizer to
    measure, so the spacing is multiples of --wx-border (KiCad's one spacing unit, `wxALL, 5`)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::LINE_PLACER`. Counterpart: `pcbnew/router/pns_line_placer.cpp`.
@@ -37,28 +37,28 @@ import {
   type PnsPlacerIface,
   type PnsRouterLike,
   type PnsShoveLike,
-} from '@ziroeda/pcbnew/router/pns_line_placer.js';
+} from '@vyzorix/pcbnew/router/pns_line_placer.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   PnsMode,
   PnsOptimizationEffort,
   type RoutingSettings,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { PnsSizesSettings } from '@ziroeda/pcbnew/router/pns_sizes_settings.js';
-import type { PnsShove } from '@ziroeda/pcbnew/router/pns_shove.js';
-import { PnsMouseTrailTracer } from '@ziroeda/pcbnew/router/pns_mouse_trail_tracer.js';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
-import { itemHull } from '@ziroeda/pcbnew/router/pns_utils.js';
-import { CornerMode, Direction45, Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
-import type { PnsRuleResolver } from '@ziroeda/pcbnew/router/pns_node.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { PnsSizesSettings } from '@vyzorix/pcbnew/router/pns_sizes_settings.js';
+import type { PnsShove } from '@vyzorix/pcbnew/router/pns_shove.js';
+import { PnsMouseTrailTracer } from '@vyzorix/pcbnew/router/pns_mouse_trail_tracer.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
+import { itemHull } from '@vyzorix/pcbnew/router/pns_utils.js';
+import { CornerMode, Direction45, Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
+import type { PnsRuleResolver } from '@vyzorix/pcbnew/router/pns_node.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

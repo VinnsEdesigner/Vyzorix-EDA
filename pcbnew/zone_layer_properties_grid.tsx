@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LAYER_PROPERTIES_GRID_TABLE` (`pcbnew/zone_layer_properties_grid.h`, with
@@ -30,22 +30,22 @@
  */
 
 import { type JSX, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxGridCellAttr,
   type wxGridEvent,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import type { ZoneLayerPropertiesMap } from './dialogs/panel_setup_zone_hatch_offsets.js';
 import { PCB_BACKGROUND } from './pcbTheme.js';
-import { LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
+import { LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
 import { layerChoice } from './pcb_layer_presentation.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `GetColLabelValue()` (`zone_layer_properties_grid.h:48-57`). The base's

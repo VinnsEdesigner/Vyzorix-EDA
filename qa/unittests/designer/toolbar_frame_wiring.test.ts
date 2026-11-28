@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every editor with a Toolbars page builds every one of its bars through
@@ -26,7 +26,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import type { ToolbarApp } from '@ziroeda/designer/src/prefs/settings.js';
+import type { ToolbarApp } from '@vyzorix/designer/src/prefs/settings.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 /**

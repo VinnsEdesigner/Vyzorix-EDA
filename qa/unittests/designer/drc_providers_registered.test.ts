@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `DRC_TEST_PROVIDER_REGISTRY` is filled by file-scope
  * `DRC_REGISTER_TEST_PROVIDER<...>` objects - in C++ by linking pcbnew, here by
@@ -14,8 +14,8 @@
  * is the bug it is here to catch.
  */
 import { describe, expect, it } from 'vitest';
-import { DRC_TEST_PROVIDER_REGISTRY } from '@ziroeda/pcbnew/drc/drc_test_provider.js';
-import '@ziroeda/pcbnew/pcb_edit_frame.js';
+import { DRC_TEST_PROVIDER_REGISTRY } from '@vyzorix/pcbnew/drc/drc_test_provider.js';
+import '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 /**
  * The order the installed build's static initialisers run in, which is

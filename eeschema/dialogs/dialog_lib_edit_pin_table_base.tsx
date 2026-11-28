@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIB_EDIT_PIN_TABLE_BASE` (eeschema/dialogs/dialog_lib_edit_pin_table_base.cpp): the sizer
@@ -8,8 +8,8 @@
  * standard pair below. The behaviour is DIALOG_LIB_EDIT_PIN_TABLE's (dialog_lib_edit_pin_table.tsx).
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
 import {
   Button,
   type CHECK,
@@ -18,7 +18,7 @@ import {
   Choice,
   RadioButton,
   StaticText,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -29,7 +29,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   GridBagSizer,
@@ -38,8 +38,8 @@ import {
   StaticBoxSizer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * [data] `summaryW = GetCharWidth() * 30`, the min and max width the derived constructor gives the

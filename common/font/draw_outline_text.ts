@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FONT::Draw` for an `OUTLINE_FONT`, on any 2D context — the schematic
@@ -26,7 +26,7 @@
  * for every font, at the pen `FONT::Draw` set (`aGal->SetLineWidth(
  * aAttrs.m_StrokeWidth )`), which is why the pen still reaches here.
  */
-import type { Vec2 } from '@ziroeda/kimath';
+import type { Vec2 } from '@vyzorix/kimath';
 import { metricsInterline } from './font_metrics.js';
 import type { OutlineFont } from './outline_font.js';
 import { layoutOutlineText, type OutlineTextLayout } from './outline_layout.js';

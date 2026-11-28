@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The working panel of the Choose Symbol dialog: library tree on the left of
@@ -29,16 +29,16 @@ import {
 } from 'react';
 import type { ReactNode } from 'react';
 import type { LibSymbol } from '../types.js';
-import { symbolLibraryDescription } from '@ziroeda/common/lib_table_descriptions.js';
-import { atom, list, str } from '@ziroeda/sexpr/types.js';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import type { SortMode } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { FootprintSelectWidget } from '@ziroeda/common/widgets/footprint_select_widget.js';
+import { symbolLibraryDescription } from '@vyzorix/common/lib_table_descriptions.js';
+import { atom, list, str } from '@vyzorix/sexpr/types.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import type { SortMode } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { FootprintSelectWidget } from '@vyzorix/common/widgets/footprint_select_widget.js';
 import { generateAliasInfo } from '../generate_alias_info.js';
 import type { LibIndexEntry } from '../libraries/symbol_library_adapter.js';
 import type { LibTreeItem } from '../lib_tree_item.js';
-import { Sash } from '@ziroeda/common/widgets/wx_splitter_window.js';
+import { Sash } from '@vyzorix/common/widgets/wx_splitter_window.js';
 import type { PickedSymbol } from '../picksymbol.js';
 import type { EESCHEMA_SETTINGS_STORE } from '../browser/eeschema_app.js';
 import {
@@ -46,7 +46,7 @@ import {
   populateFromSymbol,
   populateItemNode,
 } from '../symbol_tree_model_adapter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * What `PANEL_SYMBOL_CHOOSER` reaches in the app: the settings store, the

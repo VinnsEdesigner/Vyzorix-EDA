@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_SETUP_ZONES (pcbnew/dialogs/panel_setup_zones.cpp): the shared PANEL_ZONE_PROPERTIES
@@ -8,10 +8,10 @@
  */
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { PANEL_SETUP_ZONES, PanelPcbZones } from '@ziroeda/pcbnew/dialogs/panel_setup_zones.js';
-import { ORPHANED_NET } from '@ziroeda/pcbnew/netinfo.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { PANEL_SETUP_ZONES, PanelPcbZones } from '@vyzorix/pcbnew/dialogs/panel_setup_zones.js';
+import { ORPHANED_NET } from '@vyzorix/pcbnew/netinfo.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 afterEach(cleanup);
 
@@ -59,7 +59,7 @@ describe('PANEL_SETUP_ZONES', () => {
 
 describe('Board Setup OK', () => {
   it('stays open on a zone default AcceptOptions refuses, and says why', async () => {
-    const { DialogBoardSetup } = await import('@ziroeda/pcbnew/dialogs/dialog_board_setup.js');
+    const { DialogBoardSetup } = await import('@vyzorix/pcbnew/dialogs/dialog_board_setup.js');
     const { freshBoardSetup } = await import('../../designer/board_setup_test_utils.js');
     const v = freshBoardSetup();
     let ok = false;

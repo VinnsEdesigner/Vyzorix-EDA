@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Export Netlist dialog. Counterpart: `eeschema/dialogs/dialog_export_netlist.cpp`
@@ -17,8 +17,8 @@
 
 import { useState, type JSX } from 'react';
 import { strToU8, zipSync } from 'fflate';
-import { RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR, type ReportLine } from '@ziroeda/common';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
+import { RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR, type ReportLine } from '@vyzorix/common';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
 import {
   generateSpiceNetlist,
   serializeSchematic,
@@ -26,14 +26,14 @@ import {
   type Schematic,
   type LibSymbol,
 } from '../index.js';
-import type { RawFile } from '@ziroeda/common/drawing_sheet/project_sheet.js';
+import type { RawFile } from '@vyzorix/common/drawing_sheet/project_sheet.js';
 import { loadProjectSchematic, symbolLibraryUri } from '../cross-probing.js';
 import { WriteNetListText } from '../netlist_exporters/netlist_generator.js';
 import { generateSpiceModelNetlist } from '../netlist_exporters/netlist_exporter_spice_model.js';
 import type { SCHEMATIC } from '../schematic.js';
 import { DIALOG_EXPORT_NETLIST_BASE } from './dialog_export_netlist_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 interface Props {
   doc: Schematic;

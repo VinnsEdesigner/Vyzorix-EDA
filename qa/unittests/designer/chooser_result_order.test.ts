@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The ORDER the Choose Symbol tree puts search results in.
@@ -16,10 +16,10 @@
  * whatever library version the machine happens to have installed.
  */
 import { describe, it, expect } from 'vitest';
-import type { LibSymbol } from '@ziroeda/eeschema';
-import { symbolChooserFields, symbolSearchTerms } from '@ziroeda/eeschema/lib_symbol.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
+import type { LibSymbol } from '@vyzorix/eeschema';
+import { symbolChooserFields, symbolSearchTerms } from '@vyzorix/eeschema/lib_symbol.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
 
 interface Fixture {
   name: string;

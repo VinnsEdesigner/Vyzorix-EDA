@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RENDER_3D_RAYTRACE_BASE::IntersectBoardItem` (render_3d_raytrace_base.cpp
@@ -20,22 +20,22 @@
  * (`default: break`). A footprint's field (its reference text) counts as
  * the footprint for the click but says nothing on hover — left out.
  */
-import { ARC_HIGH_DEF } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { escapeIpc, unescapeString } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { chainPointInside } from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_CONNECTED_ITEM } from '@ziroeda/pcbnew/board_connected_item.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
+import { ARC_HIGH_DEF } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { escapeIpc, unescapeString } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { chainPointInside } from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_CONNECTED_ITEM } from '@vyzorix/pcbnew/board_connected_item.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
 import type { Vec3 } from './camera3d.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type PickedItem =
   /** By index into `Footprints()`, which is how the model meshes are keyed. */

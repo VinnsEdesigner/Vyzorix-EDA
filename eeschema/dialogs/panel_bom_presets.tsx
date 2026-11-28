@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BOM Presets panel. Counterpart: `eeschema/dialogs/panel_bom_presets.cpp`
@@ -13,11 +13,11 @@
  */
 import { type JSX, useLayoutEffect, useState } from 'react';
 import { PANEL_BOM_PRESETS_BASE } from './panel_bom_presets_base.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import type { BomPresets } from '../schematic_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // The data model lives in schematic_settings.ts (KiCad's data/UI split);
 // re-exported here so the panel stays the import site for its slice.

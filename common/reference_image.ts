@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/reference_image.h` / `common/reference_image.cpp`: `REFERENCE_IMAGE`,
@@ -16,14 +16,14 @@
 
 import { BITMAP_BASE } from './bitmap_base.js';
 import type { EdaIuScale } from './eda_units.js';
-import type { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { type FLIP_DIRECTION, MIRROR } from '@ziroeda/core/mirror.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { IsVec2SafeXY } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { BOX2D, BOX2I, IsBOX2Safe } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { type VECTOR2I, equal } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import type { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { type FLIP_DIRECTION, MIRROR } from '@vyzorix/core/mirror.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { IsVec2SafeXY } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { BOX2D, BOX2I, IsBOX2Safe } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { type VECTOR2I, equal } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 
 function compareImages(aLeft: BITMAP_BASE, aRight: BITMAP_BASE): boolean {
   const leftImage = aLeft.GetImageData();

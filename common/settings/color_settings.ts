@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `settings/color_settings.h` + `common/settings/color_settings.cpp`:
@@ -35,7 +35,7 @@ import {
   SCHEMATIC_COLOR_KEYS,
   type ThemeLayerId,
 } from './color_theme_file.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The layer id a `builtin_color_themes.h` key names: the enum's own name, or

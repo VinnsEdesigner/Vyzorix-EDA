@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `WX_TEXT_ENTRY_DIALOG` (common/dialogs/dialog_text_entry.cpp) with its
@@ -20,8 +20,8 @@
  */
 import { useRef, useState, type JSX } from 'react';
 import { createRoot } from 'react-dom/client';
-import { StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
+import { StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
 import {
   wxALL,
   wxEXPAND,
@@ -30,7 +30,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import { DialogShim, StdDialogButtons } from '../dialog_shim.js';
 import type { wxTextValidator } from '../validators.js';
 

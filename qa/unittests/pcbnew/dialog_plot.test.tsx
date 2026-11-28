@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_PLOT (dialog_plot.cpp) on DIALOG_PLOT_BASE: SetPlotFormat's option groups and enables,
@@ -11,9 +11,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DialogPcbPlot } from '@ziroeda/pcbnew/dialogs/dialog_plot.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DialogPcbPlot } from '@vyzorix/pcbnew/dialogs/dialog_plot.js';
 
 afterEach(cleanup);
 

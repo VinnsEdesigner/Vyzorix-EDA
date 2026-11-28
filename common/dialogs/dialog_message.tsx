@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KICAD_MESSAGE_DIALOG`, drawn — the three shapes `pcb_calculator`, the drawing
@@ -47,7 +47,7 @@ import {
   yesNoCancelButtons,
 } from '../confirm_types.js';
 import { useModalEscape } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The `wxICON_*` glyphs — the icon theme's, verbatim.

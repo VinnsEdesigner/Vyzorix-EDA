@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > PCB Editor > Origins & Axes — `PANEL_PCBNEW_DISPLAY_ORIGIN`
@@ -15,7 +15,7 @@
  * READOUT, which is why `useStatusReadout` is where all three land.
  */
 import type { JSX } from 'react';
-import { PanelDisplayOrigin } from '@ziroeda/pcbnew/dialogs/panel_pcbnew_display_origin.js';
+import { PanelDisplayOrigin } from '@vyzorix/pcbnew/dialogs/panel_pcbnew_display_origin.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
 
 export function PanelPcbOriginsAxes({ ctx }: { ctx: PrefsContext }): JSX.Element {

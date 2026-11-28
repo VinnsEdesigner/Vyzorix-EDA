@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Dogbone corners.
@@ -23,7 +23,7 @@ import {
   computeDogbone,
   threePointCentre,
   type Seg,
-} from '@ziroeda/kimath/src/geometry/corner_operations.js';
+} from '@vyzorix/kimath/src/geometry/corner_operations.js';
 
 const MM = (n: number): number => Math.round(n * 1e6);
 const seg = (ax: number, ay: number, bx: number, by: number): Seg => ({

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Chooser's power filter, #102's one real claim.
@@ -15,9 +15,9 @@ import {
   isPowerSymbol,
   powerSymbolTest,
   type LibIndexEntry,
-} from '@ziroeda/designer/src/editors/schematic/symbols/index.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
+} from '@vyzorix/designer/src/editors/schematic/symbols/index.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 
 const entry = (over: Partial<LibIndexEntry> = {}): LibIndexEntry => ({
   name: 'Device',

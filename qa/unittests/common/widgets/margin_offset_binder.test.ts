@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MARGIN_OFFSET_BINDER` (common/widgets/margin_offset_binder.cpp): one field
  * for "offset + ratio", as KiCad 10 enters a solder paste clearance.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   MARGIN_OFFSET_BINDER,
   formatMarginOffset,
   parseMarginOffset,
-} from '@ziroeda/common/widgets/margin_offset_binder.js';
+} from '@vyzorix/common/widgets/margin_offset_binder.js';
 
 const parse = (s: string) => parseMarginOffset(s, pcbIUScale, 'mm');
 const format = (offset: number | undefined, ratio: number | undefined) =>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/properties/`: the cell types, editors and renderer the Properties
  * panel shares. Expectations are read off pg_properties.cpp / pg_editors.cpp /
@@ -7,19 +7,19 @@
  * is `pg_distance_units.test.ts`.
  */
 
-import { schIUScale } from '@ziroeda/common';
-import { PG_CELL_RENDERER } from '@ziroeda/common/properties/pg_cell_renderer.js';
+import { schIUScale } from '@vyzorix/common';
+import { PG_CELL_RENDERER } from '@vyzorix/common/properties/pg_cell_renderer.js';
 import {
   PG_CHECKBOX_EDITOR,
   PG_COLOR_EDITOR,
   PG_UNIT_EDITOR,
-} from '@ziroeda/common/properties/pg_editors.js';
+} from '@vyzorix/common/properties/pg_editors.js';
 import {
   PGPROPERTY_ANGLE,
   PGPROPERTY_DISTANCE,
   PGPROPERTY_RATIO,
   PGPROPERTY_STRING,
-} from '@ziroeda/common/properties/pg_properties.js';
+} from '@vyzorix/common/properties/pg_properties.js';
 import { describe, expect, it } from 'vitest';
 
 const frame = { units: 'mils' as const, iuScale: schIUScale };

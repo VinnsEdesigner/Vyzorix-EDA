@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `NUMBER_BADGE::UpdateNumber` (common/widgets/number_badge.cpp:43-92) and the
@@ -12,8 +12,8 @@ import {
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { NUMBER_BADGE_DEFAULT_MAX, numberBadge } from '@ziroeda/common/widgets/number_badge.js';
+} from '@vyzorix/common/reporter.js';
+import { NUMBER_BADGE_DEFAULT_MAX, numberBadge } from '@vyzorix/common/widgets/number_badge.js';
 
 describe('NUMBER_BADGE::UpdateNumber', () => {
   it('hides a negative number whatever the severity', () => {

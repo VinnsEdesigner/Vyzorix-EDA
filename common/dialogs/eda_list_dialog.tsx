@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_LIST_DIALOG` (common/dialogs/eda_list_dialog.{h,cpp}) over EDA_LIST_DIALOG_BASE: KiCad's
@@ -12,13 +12,13 @@
  * SCH_BASE_FRAME::SelectLibrary (a "New Library..." button prepended to the buttons).
  */
 import { strNumCmp } from '../string_utils.js';
-import { CheckBox, ListCtrl } from '@ziroeda/wx/controls.js';
-import { wxBOTTOM, wxTOP } from '@ziroeda/wx/defs.js';
-import { SizerItem } from '@ziroeda/wx/sizer.js';
-import { wxMatches } from '@ziroeda/wx/utils.js';
+import { CheckBox, ListCtrl } from '@vyzorix/wx/controls.js';
+import { wxBOTTOM, wxTOP } from '@vyzorix/wx/defs.js';
+import { SizerItem } from '@vyzorix/wx/sizer.js';
+import { wxMatches } from '@vyzorix/wx/utils.js';
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { EDA_LIST_DIALOG_BASE } from './eda_list_dialog_base.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** `DEFAULT_SINGLE_COL_WIDTH` / `DEFAULT_COL_WIDTHS` (eda_list_dialog.cpp:37-38). [data] */
 const DEFAULT_SINGLE_COL_WIDTH = 260;

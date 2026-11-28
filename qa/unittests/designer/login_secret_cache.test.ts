@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The login secret, primed while the form is filled in (#639: a faster
  * sign-in). Node has no `Worker`, so this runs the main-thread fallback; the
@@ -7,12 +7,12 @@
  * after priming 0 ms against ~800 ms).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { loginSecret } from '@ziroeda/designer/src/cloud/crypto.js';
+import { loginSecret } from '@vyzorix/designer/src/cloud/crypto.js';
 import {
   forgetPrimedLoginSecret,
   loginSecretFor,
   primeLoginSecret,
-} from '@ziroeda/designer/src/auth/login_secret_cache.js';
+} from '@vyzorix/designer/src/auth/login_secret_cache.js';
 
 describe('login_secret_cache.ts', () => {
   beforeEach(() => forgetPrimedLoginSecret());

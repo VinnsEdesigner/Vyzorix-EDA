@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_TOOLBAR_CUSTOMIZATION` — the Toolbars page, written **once**.
@@ -36,7 +36,7 @@
  */
 import { useMemo, useState, type JSX } from 'react';
 import { Check } from './pref_controls.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { SplitButton } from '../widgets/split_button.js';
 import { StdBitmapButton } from '../widgets/std_bitmap_button.js';
 import { bitmapUrl, toolbarIconUrl } from '../bitmap_store.js';
@@ -60,8 +60,8 @@ import {
   type ToolbarLoc,
   type ToolbarSettings,
 } from '../tool/ui/toolbar_configuration.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A selected tree node: a top-level index, and a child index inside a group. */
 interface TreeSel {

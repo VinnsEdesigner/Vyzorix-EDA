@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_LIST_DIALOG` with `SAVE_AS_DIALOG`'s additions
@@ -14,7 +14,7 @@ import {
   EDA_LIST_DIALOG,
   type EdaListExtras,
   EdaListDialog,
-} from '@ziroeda/common/dialogs/eda_list_dialog.js';
+} from '@vyzorix/common/dialogs/eda_list_dialog.js';
 
 afterEach(cleanup);
 

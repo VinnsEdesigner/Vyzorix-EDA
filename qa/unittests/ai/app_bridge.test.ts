@@ -1,6 +1,6 @@
-import { type AiBridge, aiBridge, registerAiBridge } from '@ziroeda/ai/ai_bridge.js';
-import { appBridge, designDocName, projectBridge, type Workspace } from '@ziroeda/ai/app_bridge.js';
-import { shownDoc } from '@ziroeda/ai/doc_viewer.js';
+import { type AiBridge, aiBridge, registerAiBridge } from '@vyzorix/ai/ai_bridge.js';
+import { appBridge, designDocName, projectBridge, type Workspace } from '@vyzorix/ai/app_bridge.js';
+import { shownDoc } from '@vyzorix/ai/doc_viewer.js';
 import { describe, expect, it } from 'vitest';
 
 const stub = (kind: AiBridge['kind']): AiBridge => ({ kind, read: () => '', run: () => null });

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `COLOR_SWATCH::RenderToDC` builds its checkerboard from a colour the CALLER
@@ -22,8 +22,8 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
 
 afterEach(cleanup);
 

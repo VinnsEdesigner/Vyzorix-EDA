@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * File > Export > Symbol as SVG: `SYMBOL_EDITOR_CONTROL::ExportSymbolAsSVG`
@@ -9,11 +9,11 @@
  * pinned against kicad-cli in plot_symbol_svg.test.ts; this is the frame's half. The file is
  * handed to the window to download, named as the selector would have offered it.
  */
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 import {
   LIB_TEXT,
   type SYMBOL_EDIT_HARNESS,

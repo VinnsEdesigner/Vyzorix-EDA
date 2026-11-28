@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 ZiroEDA and contributors.
+# Copyright (C) 2026 Vyzorix EDA and contributors.
 """Build the GtkMessageDialog that wxMessageDialog builds on GTK, and ask it.
 
 `KICAD_MESSAGE_DIALOG` (include/confirm.h:50) is wxMessageDialog, and

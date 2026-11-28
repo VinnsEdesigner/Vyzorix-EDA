@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FP_TREE_SYNCHRONIZING_ADAPTER` (`pcbnew/fp_tree_synchronizing_adapter.cpp`),
@@ -46,13 +46,13 @@
  *     a library node's `m_LibId` has no item name.
  */
 
-import type { LibTreeNode } from '@ziroeda/common/lib_tree_model.js';
-import { LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
+import type { LibTreeNode } from '@vyzorix/common/lib_tree_model.js';
+import { LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 import {
   LIB_TREE_BASE_COLUMNS,
   LibTreeModelAdapter,
   type LibTreeNodeAttr,
-} from '@ziroeda/common/lib_tree_model_adapter.js';
+} from '@vyzorix/common/lib_tree_model_adapter.js';
 
 /**
  * The `FOOTPRINT_EDIT_FRAME` questions this adapter asks. An interface rather

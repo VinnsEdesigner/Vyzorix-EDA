@@ -1,28 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_SETTINGS (`eeschema/symbol_editor/symbol_editor_settings.{h,cpp}`):
  * the shape of `symbol_editor.json` and its defaults. Moved out of
  * `designer/src/prefs/settings.ts`, which still owns the store.
  */
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
 import {
   APP_SETTINGS_BASE,
   loadAppSettingsBase,
   loadGridOverrides,
   storeAppSettingsBase,
   storeGridOverrides,
-} from '@ziroeda/common/settings/app_settings.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { defaultUnits } from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/settings/app_settings.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { defaultUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   DEFAULT_GRID_INDEX,
   GRID_SIZE_LIST,
   type GridEntry,
   type GridOverride,
   gridEntryOf,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
 
 /**
  * `SYMBOL_EDITOR_SETTINGS` — `eeschema/symbol_editor/symbol_editor_settings.{h,cpp}`,

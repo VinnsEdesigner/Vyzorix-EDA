@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS_PCBNEW_RULE_RESOLVER` over the live DRC_ENGINE.
@@ -18,25 +18,25 @@
  * board's own implicit rules (the Default netclass clearance) apply too.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   defaultShapeCollider,
   getShapeCollider,
-} from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import type { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import type { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   PNS_KICAD_IFACE,
   PNS_PCBNEW_RULE_RESOLVER,
-} from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
-import { PnsHole } from '@ziroeda/pcbnew/router/pns_hole.js';
-import type { PnsBoardItem, PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsConstraintType } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
+} from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
+import { PnsHole } from '@vyzorix/pcbnew/router/pns_hole.js';
+import type { PnsBoardItem, PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsConstraintType } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 const V = (x: number, y: number): Vec2 => ({ x: MM(x), y: MM(y) });

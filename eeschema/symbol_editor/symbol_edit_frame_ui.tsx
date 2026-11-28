@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor's window: the chrome SYMBOL_EDIT_FRAME's constructor builds
@@ -21,8 +21,8 @@
  *
  * What it reaches into `designer/` for arrives as {@link SYMBOL_EDIT_FRAME_APP}.
  */
-import { ShowTextEntryModal } from '@ziroeda/common/dialogs/dialog_text_entry.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+import { ShowTextEntryModal } from '@vyzorix/common/dialogs/dialog_text_entry.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   type JSX,
   type ReactNode,
@@ -33,59 +33,59 @@ import {
   useRef,
   useState,
 } from 'react';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
 import {
   DisplayErrorMessage,
   type KICAD_MESSAGE_DIALOG_ARG,
   ShowKicadMessageDialog,
   type UnsavedChangesResult,
-} from '@ziroeda/common/confirm.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { UnsavedChangesDialog } from '@ziroeda/common/dialogs/dialog_unsaved_changes.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { GetAssociatedDocument } from '@ziroeda/common/eda_doc.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { useKiDialog } from '@ziroeda/common/kidialog.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+} from '@vyzorix/common/confirm.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { UnsavedChangesDialog } from '@vyzorix/common/dialogs/dialog_unsaved_changes.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { GetAssociatedDocument } from '@vyzorix/common/eda_doc.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { useKiDialog } from '@vyzorix/common/kidialog.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { type LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { dispatchMenuHotkey, frameKeyBlocked } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { formatTitle, useDocumentTitle } from '@ziroeda/common/use_document_title.js';
-import { useUnsavedGuard } from '@ziroeda/common/use_unsaved_guard.js';
-import { type FocusLike, wasBrowserSuppressed } from '@ziroeda/common/browser_hotkeys.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { ProgressDialog } from '@ziroeda/common/widgets/wx_progress_reporters.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { wxFD_FILE_MUST_EXIST, wxFD_OPEN, wxFD_SAVE } from '@ziroeda/wx/defs.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { type LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { dispatchMenuHotkey, frameKeyBlocked } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { formatTitle, useDocumentTitle } from '@vyzorix/common/use_document_title.js';
+import { useUnsavedGuard } from '@vyzorix/common/use_unsaved_guard.js';
+import { type FocusLike, wasBrowserSuppressed } from '@vyzorix/common/browser_hotkeys.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { ProgressDialog } from '@vyzorix/common/widgets/wx_progress_reporters.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { wxFD_FILE_MUST_EXIST, wxFD_OPEN, wxFD_SAVE } from '@vyzorix/wx/defs.js';
 import {
   ChooseLocalFile,
   type ChooserFilter,
   WxFileDialog,
   wxFileDialogGetPath,
   WxSaveFileDialog,
-} from '@ziroeda/wx/filedlg.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
+} from '@vyzorix/wx/filedlg.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
 import {
   type FILEDLG_HOOK_NEW_LIBRARY,
   FileDlgHookNewLibraryControls,
   type wxFileDialogCustomizeHook,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
 import {
   SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK,
   SymbolLibrarySaveAsControls,
@@ -95,17 +95,17 @@ import {
   wxFileExists,
   wxMountFileSystem,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { type Menu, MenuBar } from '@ziroeda/wx/menu_ui.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/filefn.js';
+import { type Menu, MenuBar } from '@vyzorix/wx/menu_ui.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { createSchDrawPanel } from '../browser/sch_canvas.js';
 import {
   DIALOG_FIELD_PROPERTIES,
   DialogFieldProperties,
 } from '../dialogs/dialog_field_properties.js';
 import { DialogImportSymbolSelect } from '../dialogs/dialog_import_symbol_select.js';
-import type { MessageDialogIcon } from '@ziroeda/common/confirm_types.js';
-import type { WX_INFOBAR_HYPERLINK } from '@ziroeda/common/eda_base_frame.js';
+import type { MessageDialogIcon } from '@vyzorix/common/confirm_types.js';
+import type { WX_INFOBAR_HYPERLINK } from '@vyzorix/common/eda_base_frame.js';
 import { SchFindDialogHost } from '../dialogs/dialog_sch_find.js';
 import type { DIALOG_IMPORT_SYMBOL_SELECT_ARG } from './symbol_editor_import_export.js';
 import {
@@ -184,9 +184,9 @@ import {
   symbolEditorIdChecked,
   symbolEditorIdEnabled,
 } from './toolbars_symbol_editor.js';
-import '@ziroeda/common/widgets/shell.css';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import '@vyzorix/common/widgets/shell.css';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface SymbolEditorFile {
   name: string;

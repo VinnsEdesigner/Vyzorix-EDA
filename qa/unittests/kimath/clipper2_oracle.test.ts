@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The Clipper2 port against KiCad's own Clipper2.
  *
@@ -18,8 +18,8 @@ import {
   booleanOp,
   inflate,
   type Polygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import { getArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import { getArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 
 interface Case {
   a: number[][][][];

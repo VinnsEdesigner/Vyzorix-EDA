@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GENCAD_EXPORTER` (pcbnew/exporters/export_gencad_writer.cpp/.h): board to
@@ -26,22 +26,22 @@
  *   `1.8897637795275591e-06`, not JavaScript's `0.0000018897637795275591`.
  */
 
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { ANGLE_0, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GENERATOR_APPLICATION, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import { PCB_LAYER_ID, IsCopperLayer } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { ANGLE_0, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GENERATOR_APPLICATION, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import { PCB_LAYER_ID, IsCopperLayer } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
 import { HASH_FLAGS, hash_fp_item } from '../hash_eda.js';
-import { shortest } from '@ziroeda/common/plotters/fmt.js';
+import { shortest } from '@vyzorix/common/plotters/fmt.js';
 import type { BOARD } from '../board.js';
 import type { FOOTPRINT } from '../footprint.js';
 import { PAD } from '../pad.js';

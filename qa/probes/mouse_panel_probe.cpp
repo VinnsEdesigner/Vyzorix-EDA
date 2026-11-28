@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // Preferences > Mouse and Touchpad, built with wxWidgets here so the sizes the
 // theme gives its controls can be read rather than guessed: the two wxSliders

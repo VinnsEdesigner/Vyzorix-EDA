@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { loadChats, type SavedChat, storeChats } from '@ziroeda/ai/chat_pane.js';
+import { loadChats, type SavedChat, storeChats } from '@vyzorix/ai/chat_pane.js';
 import { describe, expect, it } from 'vitest';
 
 const chat = (id: string, title: string): SavedChat => ({

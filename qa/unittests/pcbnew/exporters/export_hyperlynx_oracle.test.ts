@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * HYPERLYNX_EXPORTER against real pcbnew 10.0.6's File > Export > Hyperlynx... on the boards in
  * qa/data/pcbnew/hyperlynx_oracle (qa/probes/pcb_export_oracle/hyp_oracle.sh drives the GUI over
@@ -8,8 +8,8 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { HYPERLYNX_EXPORTER } from '@ziroeda/pcbnew/exporters/export_hyperlynx.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { HYPERLYNX_EXPORTER } from '@vyzorix/pcbnew/exporters/export_hyperlynx.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = new URL('../../../data/pcbnew/hyperlynx_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../../data/pcbnew/resave/', import.meta.url).pathname;

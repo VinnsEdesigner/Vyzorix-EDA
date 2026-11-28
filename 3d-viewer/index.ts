@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * @ziroeda/3d-viewer, KiCad's `3d-viewer/`: the three.js scene builder
+ * @vyzorix/3d-viewer, KiCad's `3d-viewer/`: the three.js scene builder
  * (`3d_rendering`'s counterpart), the OpenCascade STEP/IGES loader
  * (`3d_cache`'s counterpart, minus the on-disk `.3dc` cache — that stays with
  * the app, see `pcb3d.ts`'s header), and `EDA_3D_VIEWER_FRAME` itself

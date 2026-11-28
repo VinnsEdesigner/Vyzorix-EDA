@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_REFERENCE / SCH_REFERENCE_LIST on the live model (sch_reference_list.cpp) and
  * REFDES_TRACKER::GetNextRefDesForUnits (refdes_tracker.cpp:90). Every expectation is read
  * off the C++.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { REFDES_TRACKER } from '@ziroeda/eeschema/refdes_tracker.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { REFDES_TRACKER } from '@vyzorix/eeschema/refdes_tracker.js';
 import {
   ANNOTATE_ALGO_T,
   ANNOTATE_ORDER_T,
   SCH_REFERENCE,
   SCH_REFERENCE_LIST,
-} from '@ziroeda/eeschema/sch_reference_list.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/eeschema/sch_reference_list.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { describe, expect, it } from 'vitest';
 
 function setup() {

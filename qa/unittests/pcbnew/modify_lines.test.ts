@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Fillet / chamfer / dogbone / extend applied to a selection, on a live board.
@@ -12,18 +12,18 @@
  * than left as zero-length items, and what the status line says.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
 import { harnessCanvas } from './support/pcb_tool_harness.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 
 const MM = (n: number): number => mmToIU(n);
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;

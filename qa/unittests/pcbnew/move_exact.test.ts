@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_MOVE_EXACT (pcbnew/dialogs/dialog_move_exact.cpp): GetTranslationInIU's polar reading,
@@ -12,15 +12,15 @@
  * so the move goes UP the screen (-y). The limit is INT_MAX * sqrt(1/2).
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import {
   DIALOG_MOVE_EXACT,
   type MOVE_EXACT_VALUES,
   ROTATION_ANCHOR,
-} from '@ziroeda/pcbnew/dialogs/dialog_move_exact.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_move_exact.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 
 const MM = (n: number): number => mmToIU(n);

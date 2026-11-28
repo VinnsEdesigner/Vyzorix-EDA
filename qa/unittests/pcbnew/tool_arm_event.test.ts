@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A tool armed by its hotkey is armed at the cursor; from a menu row or the toolbar, nowhere.
  *
@@ -10,8 +10,8 @@
  * the menu's way, with no position, so X only armed the router (blinky555, I-12).
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { toolArmEvent } from '@ziroeda/pcbnew/pcb_edit_frame_ui.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { toolArmEvent } from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
 
 const mgr = { GetCursorPosition: () => ({ x: 1_500_000, y: -250_000 }) };
 

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { useEffect, useState, type JSX, type ReactNode } from 'react';
 import { useDesktopGate } from './useDesktopGate.js';
 import './desktopGate.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { NoteUsage } from '@ziroeda/common/usage_hooks.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { NoteUsage } from '@vyzorix/common/usage_hooks.js';
 
 /** Copy to clipboard, falling back to a hidden textarea on non-secure origins. */
 async function copyText(text: string): Promise<boolean> {
@@ -38,7 +38,7 @@ function GateCard(): JSX.Element {
   useEffect(() => NoteUsage('phone_gate', { action: 'shown' }), []);
   const url = window.location.href;
   const mailto =
-    `mailto:?subject=${encodeURIComponent('ZiroEDA')}` +
+    `mailto:?subject=${encodeURIComponent('Vyzorix EDA')}` +
     `&body=${encodeURIComponent(`Open this on your computer:\n\n${url}\n`)}`;
 
   return (
@@ -49,11 +49,11 @@ function GateCard(): JSX.Element {
           <path d="M17 33h14M24 31v2" />
         </svg>
 
-        <h1 className="ze-gate-title">{_('ZiroEDA needs a bigger screen')}</h1>
+        <h1 className="ze-gate-title">{_('Vyzorix EDA needs a bigger screen')}</h1>
 
         <p className="ze-gate-body">
           {_(
-            "ZiroEDA is a full EDA suite, schematic capture, PCB layout and 3D preview. It's built for a mouse, a keyboard and room to work, so there's no phone version yet.",
+            "Vyzorix EDA is a full EDA suite, schematic capture, PCB layout and 3D preview. It's built for a mouse, a keyboard and room to work, so there's no phone version yet.",
           )}
         </p>
         <p className="ze-gate-body">{_('Open this link on a laptop or desktop to get started.')}</p>

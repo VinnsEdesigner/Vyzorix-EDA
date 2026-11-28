@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/env_paths.cpp`: a path written relative to the environment variable or project that
@@ -10,7 +10,7 @@
 import type { PROJECT } from './project.js';
 import { PROJECT_VAR_NAME } from './project.js';
 import type { ENV_VAR_MAP } from './settings/environment.js';
-import { wxDirExists, wxFileExists } from '@ziroeda/wx/filefn.js';
+import { wxDirExists, wxFileExists } from '@vyzorix/wx/filefn.js';
 
 /** `wxFileName::GetDirs()` of a directory path. */
 const dirsOf = (aPath: string): string[] => aPath.split('/').filter((d) => d !== '');

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The last place to look before calling a project lost.
@@ -20,11 +20,11 @@ import {
   deleteProject,
   listProjects,
   loadProject,
-} from '@ziroeda/designer/src/home/projectStore.js';
-import { setCloudBackend, restoreFromHistory } from '@ziroeda/designer/src/cloud/cloudStore.js';
-import { syncAllProjects } from '@ziroeda/designer/src/cloud/sync.js';
-import { blobPath, sha256Hex } from '@ziroeda/designer/src/cloud/blobStore.js';
-import type { CloudBackend, ProjectRow, RowFile } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
+import { setCloudBackend, restoreFromHistory } from '@vyzorix/designer/src/cloud/cloudStore.js';
+import { syncAllProjects } from '@vyzorix/designer/src/cloud/sync.js';
+import { blobPath, sha256Hex } from '@vyzorix/designer/src/cloud/blobStore.js';
+import type { CloudBackend, ProjectRow, RowFile } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 const ID = 'p-damaged';

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_OFFSET_ITEM_BASE` (pcbnew/dialogs/dialog_offset_item_base.cpp): the sizer tree, Add()
  * for Add(). The members are props; the behaviour is DIALOG_OFFSET_ITEM's (dialog_offset_item.tsx).
  */
 import type { JSX, Ref } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Button, type CHECK, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Button, type CHECK, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_LEFT,
@@ -19,15 +19,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER: its label (SetLabel'd for polar), entry, units, and wxEVT_KILL_FOCUS. */
 export interface UNIT {

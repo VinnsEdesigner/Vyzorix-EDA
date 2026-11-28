@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The three kinds R, X and Y did nothing whatever to — audit finding 7.
@@ -18,14 +18,14 @@
  * half of what is being checked.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { serializeSchematic } from '@ziroeda/eeschema';
-import { transformItems, type TransformOp } from '@ziroeda/eeschema/tools/transform.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { tableCellId } from '@ziroeda/eeschema/tools/table_cells.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { serializeSchematic } from '@vyzorix/eeschema';
+import { transformItems, type TransformOp } from '@vyzorix/eeschema/tools/transform.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { tableCellId } from '@vyzorix/eeschema/tools/table_cells.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const mm = mmToIU;
 const doc = (body: string): Schematic =>

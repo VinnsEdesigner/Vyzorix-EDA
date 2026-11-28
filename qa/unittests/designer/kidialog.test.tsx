@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIDIALOG` drawn — and, more to the point, drawn as the RIGHT dialog.
@@ -22,11 +22,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { JSX } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { KiDialog, DO_NOT_SHOW_AGAIN_LABEL, useKiDialog } from '@ziroeda/common/kidialog.js';
+import { KiDialog, DO_NOT_SHOW_AGAIN_LABEL, useKiDialog } from '@vyzorix/common/kidialog.js';
 import {
   clearDoNotShowAgainDialogs,
   rememberDoNotShowAgain,
-} from '@ziroeda/common/kidialog_do_not_show.js';
+} from '@vyzorix/common/kidialog_do_not_show.js';
 
 afterEach(cleanup);
 

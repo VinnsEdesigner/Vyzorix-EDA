@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/tools/gerbview_inspection_tool.cpp` + `.h`:
@@ -7,27 +7,27 @@
  * measure tool (a RULER_ITEM over a TWO_POINT_GEOMETRY_MANAGER).
  */
 
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { RULER_ITEM } from '@ziroeda/common/preview_items/ruler_item.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { RULER_ITEM } from '@vyzorix/common/preview_items/ruler_item.js';
 import {
   LeaderMode as LEADER_MODE,
   TWO_POINT_GEOMETRY_MANAGER,
-} from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { wxFileExists } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { wxFileExists } from '@vyzorix/wx/filefn.js';
 import { D_CODE } from '../dcode.js';
 import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import { GERBVIEW_ACTIONS } from './gerbview_actions.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** C's `%2.2d`. */
 const d2 = (n: number): string => String(n).padStart(2, '0');

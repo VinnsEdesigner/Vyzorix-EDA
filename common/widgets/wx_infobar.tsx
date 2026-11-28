@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { type JSX, useState } from 'react';
 // The desktop theme's own files, vendored — see the note below on why these
 // are not KiCad bitmaps.
-import informationIcon from '@ziroeda/bitmaps_png/sources/theme/dialog-information.png';
-import warningIcon from '@ziroeda/bitmaps_png/sources/theme/dialog-warning.png';
-import closeIcon from '@ziroeda/bitmaps_png/sources/theme/window-close.png';
-import { _ } from '@ziroeda/wx/translation.js';
+import informationIcon from '@vyzorix/bitmaps_png/sources/theme/dialog-information.png';
+import warningIcon from '@vyzorix/bitmaps_png/sources/theme/dialog-warning.png';
+import closeIcon from '@vyzorix/bitmaps_png/sources/theme/window-close.png';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `WX_INFOBAR` (common/widgets/wx_infobar.cpp), the strip above the canvas.

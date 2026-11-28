@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHEET_PIN_PROPERTIES` (eeschema/dialogs/dialog_sheet_pin_properties.cpp) over
@@ -9,14 +9,14 @@
  * name takes its shape (`onComboBox`); Syntax help is SCH_TEXT::ShowSyntaxHelp's window.
  */
 import { type JSX, useState } from 'react';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_HIERLABEL } from '../sch_label.js';
@@ -25,8 +25,8 @@ import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PIN } from '../sch_sheet_pin.js';
 import { SCH_NETNAME_VALIDATOR } from '../sch_validators.js';
 import { DIALOG_SHEET_PIN_PROPERTIES_BASE } from './dialog_sheet_pin_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The Shape radio buttons, in the base dialog's order. */
 const SHAPES: { shape: LABEL_FLAG_SHAPE; label: string }[] = [

@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * JSON_SETTINGS + PROJECT_LOCAL_SETTINGS: the `.kicad_prl` in and out.
  */
 import { describe, expect, it } from 'vitest';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { PROJECT_LOCAL_SETTINGS } from '@ziroeda/common/project/project_local_settings.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { PROJECT_LOCAL_SETTINGS } from '@vyzorix/common/project/project_local_settings.js';
 import {
   JSON_SETTINGS,
   PARAM,
   PARAM_SCALED,
   ref,
   SETTINGS_LOC,
-} from '@ziroeda/common/settings/json_settings.js';
+} from '@vyzorix/common/settings/json_settings.js';
 
 describe('JSON_SETTINGS', () => {
   class T extends JSON_SETTINGS {

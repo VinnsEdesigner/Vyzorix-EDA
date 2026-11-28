@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_DIELECTRIC_MATERIAL`. Counterparts:
@@ -38,12 +38,12 @@
  * one place that knows what "apply" means for a given row, so it stays the
  * one place that decides; this component only ever closes.
  */
-import { ShowKicadMessageDialog } from '@ziroeda/common/confirm.js';
-import { wxCENTER, wxOK } from '@ziroeda/wx/defs.js';
+import { ShowKicadMessageDialog } from '@vyzorix/common/confirm.js';
+import { wxCENTER, wxOK } from '@vyzorix/wx/defs.js';
 import { type JSX, useState } from 'react';
 import { DIALOG_DIELECTRIC_MATERIAL_BASE } from './dialog_dielectric_list_manager_base.js';
 import type { DIELECTRIC_SUBSTRATE_LIST } from './dielectric_material.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** One row of the material list, as the `wxListCtrl` shows it, and the draft fields. */
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which of a violation's two items DRC names first. DRC_TEST_PROVIDER_COPPER_CLEARANCE tests each
@@ -11,14 +11,14 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { ptrLess } from '@ziroeda/core/kicad_algo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { type DRC_ITEM, PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import '@ziroeda/pcbnew/browser/drc_test_providers.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { ptrLess } from '@vyzorix/core/kicad_algo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { type DRC_ITEM, PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import '@vyzorix/pcbnew/browser/drc_test_providers.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const BOARD_PATH = new URL('../../../data/pcbnew/drc/pad_pair_order.kicad_pcb', import.meta.url)
   .pathname;

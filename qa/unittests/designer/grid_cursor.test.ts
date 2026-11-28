@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pure half of `GAL::DrawGrid` / `GAL::blitCursor`.
@@ -29,7 +29,7 @@ import {
   visibleGridStep,
   worldToDeviceX,
   worldToDeviceY,
-} from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
+} from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
 
 /** eeschema IU: 100 nm, so a 50 mil grid is 12700 IU. */
 const MIL = 254;

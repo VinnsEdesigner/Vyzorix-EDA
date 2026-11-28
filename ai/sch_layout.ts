@@ -24,7 +24,7 @@ import {
   schSymbolLibraryName,
   symbolBodyBBox,
   symbolFieldBoxes,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 type Pt = { x: number; y: number };
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The colour picker's Defined Colors page, and the vertical wxSlider beside it.
@@ -22,11 +22,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { LEGACY_COLOR_NAMES, colorRefs } from '@ziroeda/common/gal/color4d.js';
+import { LEGACY_COLOR_NAMES, colorRefs } from '@vyzorix/common/gal/color4d.js';
 import {
   DEFINED_COLORS_ROWS,
   definedColorGrid,
-} from '@ziroeda/common/dialogs/dialog_color_picker_colors.js';
+} from '@vyzorix/common/dialogs/dialog_color_picker_colors.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');

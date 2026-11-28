@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MARGIN_OFFSET_BINDER` (`include/widgets/margin_offset_binder.h`,
@@ -16,7 +16,7 @@
  * KiCad's `NUMERIC_EVALUATOR_COMPAT` stands in, as in `TEXT_CTRL_EVAL`.
  */
 
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   DoubleValueFromStringIn,
   type EdaIuScale,

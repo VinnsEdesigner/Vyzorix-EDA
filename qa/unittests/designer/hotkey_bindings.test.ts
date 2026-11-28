@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * User hotkey bindings — rebinding an action and clearing one.
@@ -19,14 +19,14 @@ import {
   eventFromCombo,
   remapEvent,
   type KeyLike,
-} from '@ziroeda/designer/src/editors/schematic/hotkey_bindings.js';
+} from '@vyzorix/designer/src/editors/schematic/hotkey_bindings.js';
 import {
   applyHotkeyOverrides,
   buildHotkeyList,
   hotkeyConflicts,
-} from '@ziroeda/designer/src/editors/schematic/hotkey_list.js';
-import { HOTKEYS, actionName } from '@ziroeda/designer/src/editors/schematic/hotkeys.js';
-import type { Menu } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/designer/src/editors/schematic/hotkey_list.js';
+import { HOTKEYS, actionName } from '@vyzorix/designer/src/editors/schematic/hotkeys.js';
+import type { Menu } from '@vyzorix/wx/menu.js';
 
 const ev = (key: string, mods: Partial<KeyLike> = {}): KeyLike => ({
   key,

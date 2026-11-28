@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The walk that carries on past the end of a single assembled line.
@@ -19,17 +19,17 @@
  * - **The left branch is prepended item by item**, so it lands reversed.
  */
 import { describe, expect, it } from 'vitest';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsTopology } from '@ziroeda/pcbnew/router/pns_topology.js';
-import type { PnsTerminalJoints } from '@ziroeda/pcbnew/router/pns_topology.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import { PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsLine } from '@ziroeda/pcbnew/router/pns_line.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsTopology } from '@vyzorix/pcbnew/router/pns_topology.js';
+import type { PnsTerminalJoints } from '@vyzorix/pcbnew/router/pns_topology.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsLine } from '@vyzorix/pcbnew/router/pns_line.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

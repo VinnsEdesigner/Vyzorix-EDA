@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Choose Symbol dialog wrapper: title with the lazy-load item count, the
@@ -8,17 +8,17 @@
  * Mirrors kicad/eeschema/dialogs/dialog_symbol_chooser.cpp
  * (DIALOG_SYMBOL_CHOOSER).
  */
-import { Button, CheckBox } from '@ziroeda/wx/controls.js';
+import { Button, CheckBox } from '@vyzorix/wx/controls.js';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   PanelSymbolChooser,
   type PanelSymbolChooserHandle,
-} from '@ziroeda/eeschema/widgets/panel_symbol_chooser.js';
+} from '@vyzorix/eeschema/widgets/panel_symbol_chooser.js';
 import { SYMBOL_CHOOSER_APP } from '../symbol_chooser_app.js';
-import type { DialogSymbolChooserProps } from '@ziroeda/eeschema/picksymbol.js';
+import type { DialogSymbolChooserProps } from '@vyzorix/eeschema/picksymbol.js';
 import { useDialogControl } from '../../../ui/useDialogControl.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function DialogSymbolChooser({
   powerFilter = false,

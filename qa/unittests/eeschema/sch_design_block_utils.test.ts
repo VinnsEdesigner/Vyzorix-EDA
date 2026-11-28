@@ -1,36 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `eeschema/sch_design_block_utils.cpp` on the live model: the four design
  * block commands of `SCH_EDIT_FRAME`, over a real design block library on the
  * page's temp mount, with the pane's modals answered by the test.
  */
 import { schToolHarness } from './support/sch_tool_harness.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import '@ziroeda/common/design_block_library_adapter.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import '@vyzorix/common/design_block_library_adapter.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { DESIGN_BLOCK_PANE_DIALOGS } from '@ziroeda/common/widgets/design_block_pane.js';
-import { wxGetTempDir, wxMkdir, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { SCH_DESIGN_BLOCK_PANE } from '@ziroeda/eeschema/widgets/sch_design_block_pane.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { DESIGN_BLOCK_PANE_DIALOGS } from '@vyzorix/common/widgets/design_block_pane.js';
+import { wxGetTempDir, wxMkdir, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { SCH_DESIGN_BLOCK_PANE } from '@vyzorix/eeschema/widgets/sch_design_block_pane.js';
 
 let n = 0;
 let lib = '';
@@ -269,9 +269,9 @@ describe('UpdateDesignBlockFrom*', () => {
 
 describe('SCH_DESIGN_BLOCK_CONTROL context menu', async () => {
   const { SchDesignBlockContextMenu } = await import(
-    '@ziroeda/eeschema/tools/sch_design_block_control.js'
+    '@vyzorix/eeschema/tools/sch_design_block_control.js'
   );
-  const { LibTreeNode, LibTreeNodeType } = await import('@ziroeda/common/lib_tree_model.js');
+  const { LibTreeNode, LibTreeNodeType } = await import('@vyzorix/common/lib_tree_model.js');
   const labels = (items: { label?: string }[]): string[] =>
     items.filter((i) => i.label).map((i) => i.label!);
 
@@ -302,7 +302,7 @@ describe('SCH_DESIGN_BLOCK_CONTROL context menu', async () => {
 
 describe('SCH_DESIGN_BLOCK_PREVIEW_WIDGET', async () => {
   const { loadDesignBlockSchematic } = await import(
-    '@ziroeda/eeschema/widgets/sch_design_block_preview_widget.js'
+    '@vyzorix/eeschema/widgets/sch_design_block_preview_widget.js'
   );
 
   it('previews the saved schematic; nothing for no block or a block without one', async () => {

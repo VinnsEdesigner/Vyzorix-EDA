@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `qa/tests/pcbnew/drc/test_drc_regressions.cpp`: KiCad's own DRC regression
  * boards, with KiCad's own expected counts, run through the ported engine and
  * providers.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
+} from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
 import { HAVE_TEST_DATA, LoadBoard } from './drc_test_utils.js';
 
 const suite = HAVE_TEST_DATA ? describe : describe.skip;

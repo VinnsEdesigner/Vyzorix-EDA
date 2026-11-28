@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_CADSTAR_ARCHIVE` against KiCad 10.0.6's own reading of the same
  * files.
@@ -11,7 +11,7 @@
  * beside it is an older format). Outline-font render caches are stripped:
  * the CADSTAR font resolves to a different face here.
  *
- * `synthetic_ziro_features.cpa` is ours (`synthetic_ziro_features.make.py`
+ * `synthetic_vyzorix_features.cpa` is ours (`synthetic_vyzorix_features.make.py`
  * builds it from revision7): every pad shape, slots, pad exceptions, mirrored
  * and rotated components, groups, templates with poured and loose coppers,
  * hatching, areas, the four dimension kinds, vias, junctions and route
@@ -25,17 +25,17 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PCB_IO_CADSTAR_ARCHIVE } from '@ziroeda/pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PCB_IO_CADSTAR_ARCHIVE } from '@vyzorix/pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   footprintSaveClone,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { installNodeOutlineFaces } from '../../../../perf/node_outline_faces.mjs';
 import {
   firstDifference,
@@ -52,7 +52,7 @@ const DATA = fileURLToPath(
 const BOARDS = [
   'minimal_route_offset_curved_track.cpa',
   'revision7_format_no_routewidth.cpa',
-  'synthetic_ziro_features.cpa',
+  'synthetic_vyzorix_features.cpa',
 ];
 
 function io(aName: string): PCB_IO_CADSTAR_ARCHIVE {
@@ -204,7 +204,7 @@ describe('PCB_IO_CADSTAR_ARCHIVE footprint library against kicad-cli 10.0.6', ()
 
 describe('PCB_IO_MGR finds the CADSTAR plugin', () => {
   it('a .cpa board is CADSTAR PCB Archive', async () => {
-    const { PCB_IO_MGR, PCB_FILE_T } = await import('@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js');
+    const { PCB_IO_MGR, PCB_FILE_T } = await import('@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js');
     const name = BOARDS[0]!;
     const read = (p: string) => (p === name ? readOracleFile(`${DATA}${name}.gz`) : null);
 

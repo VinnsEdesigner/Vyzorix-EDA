@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Compile KiCad's `.po` catalogs into `translation/<lang>.json`.
  *
@@ -20,15 +20,15 @@ import { fileURLToPath } from 'node:url';
 import { compilePo, serializeCatalog } from './po_compile.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-// `--ziroeda`: the `ziroeda` domain - ZiroEDA's own messages, whose .po files live in this
-// repository (translation/ziroeda/pofiles, kept up to date by extract_ziroeda.mjs) - compiled
-// to translation/ziroeda/<lang>.json the same way.
-const ziroeda = process.argv[2] === '--ziroeda';
-const source = ziroeda ? repo : resolve(process.argv[2] ?? '/home/akshay/kicad-reference');
-const poDir = ziroeda
-  ? join(repo, 'translation/ziroeda/pofiles')
+// `--vyzorix`: the `vyzorix` domain - Vyzorix EDA's own messages, whose .po files live in this
+// repository (translation/vyzorix/pofiles, kept up to date by extract_vyzorix.mjs) - compiled
+// to translation/vyzorix/<lang>.json the same way.
+const vyzorix = process.argv[2] === '--vyzorix';
+const source = vyzorix ? repo : resolve(process.argv[2] ?? '/home/akshay/kicad-reference');
+const poDir = vyzorix
+  ? join(repo, 'translation/vyzorix/pofiles')
   : join(source, 'translation/pofiles');
-const outDir = ziroeda ? join(repo, 'translation/ziroeda') : join(repo, 'translation');
+const outDir = vyzorix ? join(repo, 'translation/vyzorix') : join(repo, 'translation');
 
 const linguas = readFileSync(join(poDir, 'LINGUAS'), 'utf8')
   .split('\n')

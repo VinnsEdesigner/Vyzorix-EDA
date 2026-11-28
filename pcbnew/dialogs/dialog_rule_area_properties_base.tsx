@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_RULE_AREA_PROPERTIES_BASE` (pcbnew/dialogs/dialog_rule_area_properties_base.cpp): the
@@ -9,7 +9,7 @@
  * wxStaticLine at the top.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import {
   type CHECK,
   type CHOICE,
@@ -18,8 +18,8 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
-import { type DATAVIEW_TOGGLE_ROW, DataViewListCtrl } from '@ziroeda/wx/dataview_ui.js';
+} from '@vyzorix/wx/controls.js';
+import { type DATAVIEW_TOGGLE_ROW, DataViewListCtrl } from '@vyzorix/wx/dataview_ui.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -30,16 +30,16 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook, type NotebookPage } from '@ziroeda/wx/notebook_ui.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook, type NotebookPage } from '@vyzorix/wx/notebook_ui.js';
 import {
   BoxSizer,
   GridBagSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_RULE_AREA_PROPERTIES_BASE_PROPS {
   title: string;

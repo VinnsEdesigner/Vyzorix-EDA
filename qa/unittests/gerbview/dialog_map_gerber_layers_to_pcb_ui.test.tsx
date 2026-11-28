@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The two GerbView layer dialogs drawn: DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE
  * (`dialog_map_gerber_layers_to_pcb_base.cpp`) and SELECT_LAYER_DIALOG
@@ -12,13 +12,13 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MessageDialogOkCancel } from '@ziroeda/common/dialogs/dialog_message.js';
-import { DIALOG_MAP_GERBER_LAYERS_TO_PCB } from '@ziroeda/gerbview/dialogs/dialog_map_gerber_layers_to_pcb.js';
-import { DialogMapGerberLayersToPcb } from '@ziroeda/gerbview/dialogs/dialog_map_gerber_layers_to_pcb_ui.js';
-import { SELECT_LAYER_DIALOG } from '@ziroeda/gerbview/dialogs/dialog_select_one_pcb_layer.js';
-import { DialogSelectOnePcbLayer } from '@ziroeda/gerbview/dialogs/dialog_select_one_pcb_layer_ui.js';
-import type { GERBVIEW_FRAME } from '@ziroeda/gerbview/gerbview_frame.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
+import { MessageDialogOkCancel } from '@vyzorix/common/dialogs/dialog_message.js';
+import { DIALOG_MAP_GERBER_LAYERS_TO_PCB } from '@vyzorix/gerbview/dialogs/dialog_map_gerber_layers_to_pcb.js';
+import { DialogMapGerberLayersToPcb } from '@vyzorix/gerbview/dialogs/dialog_map_gerber_layers_to_pcb_ui.js';
+import { SELECT_LAYER_DIALOG } from '@vyzorix/gerbview/dialogs/dialog_select_one_pcb_layer.js';
+import { DialogSelectOnePcbLayer } from '@vyzorix/gerbview/dialogs/dialog_select_one_pcb_layer_ui.js';
+import type { GERBVIEW_FRAME } from '@vyzorix/gerbview/gerbview_frame.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
 
 afterEach(cleanup);
 

@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_TABLE::Normalize` and the cell point editor's resize rule.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   cellRowCol,
   normalizeTable,
   resizeCellEdge,
   tableOrigin,
-} from '@ziroeda/eeschema/tools/table_layout.js';
-import { dragHandle, editHandles, pointEditTarget } from '@ziroeda/eeschema/tools/point_editor.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { SchTable } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/table_layout.js';
+import { dragHandle, editHandles, pointEditTarget } from '@vyzorix/eeschema/tools/point_editor.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { SchTable } from '@vyzorix/eeschema/types.js';
 
 const mm = (n: number): number => n * 10000;
 

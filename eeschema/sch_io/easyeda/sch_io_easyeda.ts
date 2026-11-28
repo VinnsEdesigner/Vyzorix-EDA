@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/easyeda/sch_io_easyeda.cpp` / `.h`: `SCH_IO_EASYEDA`, the
@@ -9,8 +9,8 @@
  *
  * Files are read through `IO_BASE::m_readFile` (`SetFileReader`).
  */
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   DOC_TYPE,
   type DOCUMENT,
@@ -19,12 +19,12 @@ import {
   DOCUMENT_from_json,
   type JSON_VALUE,
   parseJsonDiscarding,
-} from '@ziroeda/common/io/easyeda/easyeda_parser_structs.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ESCAPE_CONTEXT, EscapeString, wxSplit } from '@ziroeda/common/string_utils.js';
-import { KiCadSchematicFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxZipInputStream } from '@ziroeda/wx/zipstrm.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
+} from '@vyzorix/common/io/easyeda/easyeda_parser_structs.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ESCAPE_CONTEXT, EscapeString, wxSplit } from '@vyzorix/common/string_utils.js';
+import { KiCadSchematicFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxZipInputStream } from '@vyzorix/wx/zipstrm.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
 import type { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_SCREEN } from '../../sch_screen.js';
 import { SCH_SHEET } from '../../sch_sheet.js';
@@ -33,9 +33,9 @@ import type { SCHEMATIC } from '../../schematic.js';
 import { PosixPath } from '../kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_IO, type SCH_IO_PROPERTIES } from '../sch_io.js';
 import { SCH_EASYEDA_PARSER } from './sch_easyeda_parser.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface FOUND {
   js: JSON_VALUE;

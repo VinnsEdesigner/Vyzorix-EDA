@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MIGRATE_3D_MODELS` (pcbnew/dialogs/dialog_migrate_3d_models.cpp): replacing the
@@ -13,7 +13,7 @@
  * folders on one machine).
  */
 import { type JSX, type ReactNode, useMemo, useReducer, useState } from 'react';
-import { WithoutUsage } from '@ziroeda/common/usage_hooks.js';
+import { WithoutUsage } from '@vyzorix/common/usage_hooks.js';
 import {
   ParentDirName,
   FullName,
@@ -21,22 +21,22 @@ import {
   IsWrlExtension,
   NormalizeStem,
   STEP_CATALOG,
-} from '@ziroeda/3d-viewer/3d_cache/model_substitution_helpers.js';
+} from '@vyzorix/3d-viewer/3d_cache/model_substitution_helpers.js';
 import {
   LoadHosted3DCatalog,
   mountHostedLibrary,
   PROJECT_FILES_MOUNT,
-} from '@ziroeda/3d-viewer/3d_cache/3d_cache.js';
-import { CollectFilesLoopSafe } from '@ziroeda/common/gestfich.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import { wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/3d-viewer/3d_cache/3d_cache.js';
+import { CollectFilesLoopSafe } from '@vyzorix/common/gestfich.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import { wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { type FOOTPRINT, FP_3DMODEL } from '../footprint.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import { PROJECT_PCB } from '../project_pcb.js';
 import { DIALOG_MIGRATE_3D_MODELS_BASE } from './dialog_migrate_3d_models_base.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** Where the app serves the hosted library's catalogue. */
 export const HOSTED_3D_CATALOG_URL = '/models3d_catalog.json';
@@ -239,7 +239,7 @@ export class DIALOG_MIGRATE_3D_MODELS {
       }
     }
 
-    // ZiroEDA only: this runs by itself when the board opens, so the anonymous usage counts
+    // Vyzorix EDA only: this runs by itself when the board opens, so the anonymous usage counts
     // must not take it for the person's first edit (common/usage_hooks.ts). KiCad's commit,
     // undo entry included, is unchanged.
     if (rewritten > 0)

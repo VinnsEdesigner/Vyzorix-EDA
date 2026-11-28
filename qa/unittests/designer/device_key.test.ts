@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The master key, remembered on this device (#639): a returning user is let
  * straight in, with no unlock step. `auth/device_key.ts` is exercised for real
@@ -12,7 +12,7 @@ import {
   forgetOnDevice,
   recallFromDevice,
   rememberOnDevice,
-} from '@ziroeda/designer/src/auth/device_key.js';
+} from '@vyzorix/designer/src/auth/device_key.js';
 
 const KEY = Uint8Array.from({ length: 32 }, (_, i) => (i * 11 + 5) & 0xff);
 const OTHER = Uint8Array.from({ length: 32 }, (_, i) => (i * 3 + 1) & 0xff);
@@ -50,7 +50,7 @@ describe('device_key.ts', () => {
   it('keeps no key bytes in the store: what is there is sealed, under a key nothing can export', async () => {
     await rememberOnDevice('user-1', KEY);
     const record = await new Promise<Record<string, unknown>>((resolve, reject) => {
-      const req = indexedDB.open('ziro-device-key');
+      const req = indexedDB.open('vyzorix-device-key');
       req.onsuccess = () => {
         const get = req.result.transaction('key').objectStore('key').get('account');
         get.onsuccess = () => {

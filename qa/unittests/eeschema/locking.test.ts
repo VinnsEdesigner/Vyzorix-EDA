@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Item locking (SCH_EDIT_TOOL Lock / Unlock / Toggle + SCH_ITEM::IsLocked):
@@ -7,10 +7,10 @@
  * sets/clears/toggles it undoably.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { setSymbolsLockedCommand } from '@ziroeda/eeschema/tools/mutate.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { setSymbolsLockedCommand } from '@vyzorix/eeschema/tools/mutate.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
 
 const sym = (ref: string, uuid: string, locked = false): string =>
   `(symbol (lib_id "Device:R") (at 10 10 0) (unit 1)${locked ? ' (locked yes)' : ''}

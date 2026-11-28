@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS_KICAD_IFACE_BASE` / `PNS_KICAD_IFACE` over the live BOARD —
@@ -11,25 +11,25 @@
  */
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { NETINFO_LIST } from '@ziroeda/pcbnew/netinfo.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { NETINFO_LIST } from '@vyzorix/pcbnew/netinfo.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PCB_ARC, PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 import {
   PNS_KICAD_IFACE,
   boardLayerFromPnsLayer,
   pnsLayerFromBoardLayer,
-} from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
-import { type PnsBoardItem, PnsKind, setRouterIface } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import type { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import type { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
+} from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
+import { type PnsBoardItem, PnsKind, setRouterIface } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import type { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import type { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 
 const ECC83 = new URL('../../../designer/public/demos/ecc83/ecc83-pp.kicad_pcb', import.meta.url);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The reference model and numbering core — `eeschema/sch_reference_list.cpp`
@@ -31,20 +31,20 @@
 
 import type { SchField, SchSymbol, Schematic, LibSymbol } from './types.js';
 import type { REFDES_TRACKER } from './refdes_tracker.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
 import { ERCE_T } from './erc/erc_settings.js';
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import { SCH_SHEET_PATH, SCH_SYMBOL_INSTANCE, type SCH_SHEET_LIST } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import { refId } from './tools/hittest.js';
-import { str } from '@ziroeda/sexpr';
-import type { SList } from '@ziroeda/sexpr';
-import { Reporter, RPT_SEVERITY_ERROR, type ReportLine } from '@ziroeda/common/reporter.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { str } from '@vyzorix/sexpr';
+import type { SList } from '@vyzorix/sexpr';
+import { Reporter, RPT_SEVERITY_ERROR, type ReportLine } from '@vyzorix/common/reporter.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** ANNOTATE_ORDER_T. */
 export type AnnotateOrder = 'x' | 'y' | 'unsorted';

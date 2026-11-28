@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_TUNING_PROFILE_INFO_BASE` (pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp):
@@ -7,7 +7,7 @@
  * splitter (sash at 200) between the track propagation grid and the via propagation half.
  */
 import { type JSX, type ReactNode, useState } from 'react';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
 import {
   type CHECK,
   type CHOICE,
@@ -16,7 +16,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -27,10 +27,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, GridBagSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { SplitterWindow } from '@ziroeda/wx/splitter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, GridBagSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { SplitterWindow } from '@vyzorix/wx/splitter.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type ENTRY = { value: string; onChange: (aText: string) => void; onBlur?: () => void };
 

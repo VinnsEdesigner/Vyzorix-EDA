@@ -1,5 +1,5 @@
-import { runningLabel, stepsSummary } from '@ziroeda/ai/chat_pane.js';
-import { Markdown } from '@ziroeda/ai/markdown.js';
+import { runningLabel, stepsSummary } from '@vyzorix/ai/chat_pane.js';
+import { Markdown } from '@vyzorix/ai/markdown.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 

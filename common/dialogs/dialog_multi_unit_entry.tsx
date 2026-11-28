@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `WX_MULTI_ENTRY_DIALOG` (common/dialogs/dialog_multi_unit_entry.cpp): a
@@ -13,7 +13,7 @@
  * wxTOP|wxBOTTOM|wxLEFT 5, entry wxALL|wxEXPAND 5, unit wxTOP|wxBOTTOM|wxRIGHT
  * 5; a checkbox spans the three at wxALL 5; the std buttons wxALL|wxEXPAND 5.
  */
-import { CheckBox } from '@ziroeda/wx/controls.js';
+import { CheckBox } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
 import { DialogShim, StdDialogButtons } from '../dialog_shim.js';
 import type { EdaIuScale } from '../eda_units.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PAD_PROPERTIES` (pcbnew/dialogs/dialog_pad_properties.cpp), method for method.
@@ -16,18 +16,18 @@
  * fp->GetPosition(); RotatePoint( pos, -fp->GetOrientation() )`), as upstream.
  */
 import { type JSX, useEffect, useReducer, useRef, useState } from 'react';
-import { KiBitmapBundle } from '@ziroeda/common/bitmap.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
+import { KiBitmapBundle } from '@vyzorix/common/bitmap.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
 import {
   MessageDialogError,
   MessageDialogOkCancel,
-} from '@ziroeda/common/dialogs/dialog_message.js';
-import { pcbIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import { BRIGHTENED, SELECTED } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { DRAW_PANEL_GAL_PARENT } from '@ziroeda/common/draw_panel_gal.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { drawPanelWindow, loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
+} from '@vyzorix/common/dialogs/dialog_message.js';
+import { pcbIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import { BRIGHTENED, SELECTED } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { DRAW_PANEL_GAL_PARENT } from '@vyzorix/common/draw_panel_gal.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { drawPanelWindow, loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
 import {
   LAYER_GRID,
   LAYER_LOCKED_ITEM_SHADOW,
@@ -36,28 +36,28 @@ import {
   LAYER_PAD_NETNAMES,
   LAYER_PAD_PLATEDHOLES,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { IsCopperLayer, IsInnerCopperLayer } from '@ziroeda/common/layer_ids.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ORIGIN_VIEWITEM } from '@ziroeda/common/origin_viewitem.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { MARGIN_OFFSET_BINDER } from '@ziroeda/common/widgets/margin_offset_binder.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
+} from '@vyzorix/common/layer_id.js';
+import { IsCopperLayer, IsInnerCopperLayer } from '@vyzorix/common/layer_ids.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ORIGIN_VIEWITEM } from '@vyzorix/common/origin_viewitem.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { MARGIN_OFFSET_BINDER } from '@vyzorix/common/widgets/margin_offset_binder.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
 import {
   RECT_CHAMFER_BOTTOM_LEFT,
   RECT_CHAMFER_BOTTOM_RIGHT,
   RECT_CHAMFER_TOP_LEFT,
   RECT_CHAMFER_TOP_RIGHT,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_45, ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
-import type { CHECK, CHOICE } from '@ziroeda/wx/controls.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_45, ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
+import type { CHECK, CHOICE } from '@vyzorix/wx/controls.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { DEFAULT_PAD_DRILL_DIAMETER_MM } from '../board_design_settings_defaults.js';
@@ -84,9 +84,9 @@ import type { PCB_RENDER_SETTINGS } from '../pcb_painter.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import { ZONE_CONNECTION } from '../zones.js';
 import { DIALOG_PAD_PROPERTIES_BASE, type UNIT } from './dialog_pad_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** ZONE_CONNECTION, spelled as the Properties panel and the footprint dialog spell it. */
 export type ZoneConnection = 'inherited' | 'none' | 'thermal' | 'full' | 'tht_thermal';

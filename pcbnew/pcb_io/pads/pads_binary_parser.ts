@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pads/pads_binary_parser.cpp` / `.h`: `PADS_IO::BINARY_PARSER`,
@@ -9,8 +9,8 @@
  * the board outline (0x2026) and unnetted route segments and vias.
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { ParseDouble } from '@ziroeda/common/io/pads/pads_common.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { ParseDouble } from '@vyzorix/common/io/pads/pads_common.js';
 import {
   arcPoint,
   type LAYER_INFO,

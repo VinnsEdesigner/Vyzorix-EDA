@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_physical_clearance.cpp`.
@@ -10,26 +10,26 @@
  * - DRCE_PHYSICAL_CLEARANCE
  * - DRCE_PHYSICAL_HOLE_CLEARANCE
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GetArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GetArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
 import {
   add,
   divideI,
   EuclideanNormI,
   sub,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PAD } from '../pad.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
@@ -38,7 +38,7 @@ import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { ATOMIC_TABLES, DRC_RTREE } from './drc_rtree.js';
 import { DRC_CONSTRAINT, DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER, ptrPairKey } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `UNIMPLEMENTED_FOR( x )`: `wxFAIL_MSG`, a debug assertion; nothing in a release build. */
 function UNIMPLEMENTED_FOR(_aName: string): void {}

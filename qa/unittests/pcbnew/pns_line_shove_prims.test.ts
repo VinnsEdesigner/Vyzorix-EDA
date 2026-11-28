@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The `LINE` and `SHAPE_LINE_CHAIN` primitives `PNS::SHOVE` is built out of.
@@ -21,15 +21,15 @@
  * - `CompareGeometry` runs `Simplify` first, so re-vertexing is not a change.
  */
 import { describe, expect, it } from 'vitest';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { LineMarker } from '@ziroeda/pcbnew/router/pns_item.js';
-import { constructArcFromStartEndAngle } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { LineMarker } from '@vyzorix/pcbnew/router/pns_item.js';
+import { constructArcFromStartEndAngle } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const NET: NetHandle = { id: 1 } as unknown as NetHandle;
 

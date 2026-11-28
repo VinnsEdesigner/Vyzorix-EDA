@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PRINTOUT_SETTINGS (`common/printout.cpp`) and BOARD_PRINTOUT_SETTINGS
@@ -7,9 +7,9 @@
  * round trip.
  */
 import { describe, expect, it } from 'vitest';
-import { BOARD_PRINTOUT_SETTINGS } from '@ziroeda/common/board_printout.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
+import { BOARD_PRINTOUT_SETTINGS } from '@vyzorix/common/board_printout.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
 
 const page = (): PAGE_INFO => new PAGE_INFO(PAGE_SIZE_TYPE.A4);
 

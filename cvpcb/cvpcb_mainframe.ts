@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `cvpcb/cvpcb_mainframe.cpp` (`CVPCB_MAINFRAME`), its engine half: the
@@ -110,25 +110,25 @@ import {
   type LibSymbol,
   type Schematic,
   type SchSymbol,
-} from '@ziroeda/eeschema';
-import { schSymbolLibraryName } from '@ziroeda/eeschema';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { COMPONENT, NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { handleUnsavedChanges, type UnsavedChangesResult } from '@ziroeda/common/confirm.js';
-import { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { expandStackedPinNotation, strNumCmp } from '@ziroeda/common/string_utils.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema';
+import { schSymbolLibraryName } from '@vyzorix/eeschema';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { COMPONENT, NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { handleUnsavedChanges, type UnsavedChangesResult } from '@vyzorix/common/confirm.js';
+import { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { expandStackedPinNotation, strNumCmp } from '@vyzorix/common/string_utils.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import {
   saveFootprintAssociation,
   type CvpcbSaveCommand,
   type CvpcbSaveEffect,
 } from './readwrite_dlgs.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** One row of the "Symbol : Footprint Assignments" pane. */
 export interface CvpcbComponent {

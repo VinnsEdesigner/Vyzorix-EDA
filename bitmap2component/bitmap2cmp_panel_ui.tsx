@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BITMAP2CMP_PANEL`'s window: `bitmap2cmp_panel_base.cpp` (wxFormBuilder)
@@ -10,10 +10,10 @@
  * Its stylesheet is `bitmap2cmp_panel.css`, which the window that hosts it
  * imports (the package does not compile CSS).
  */
-import { CheckBox, RadioButton, TextCtrl } from '@ziroeda/wx/controls.js';
+import { CheckBox, RadioButton, TextCtrl } from '@vyzorix/wx/controls.js';
 import { Fragment, type JSX, useEffect, useRef } from 'react';
-import { Slider } from '@ziroeda/common/widgets/slider.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Slider } from '@vyzorix/common/widgets/slider.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import {
   LAYER_CHOICES,
   NOTEBOOK_PAGES,
@@ -29,9 +29,9 @@ import {
   SYMBOL_FMT,
   type OUTPUT_FMT_ID,
 } from './bitmap2component.js';
-import type { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The Output Format radios, in `fgSizer2` order, with the Layer row after Footprint. [data] */
 const FORMATS: { id: OUTPUT_FMT_ID; label: string }[] = [

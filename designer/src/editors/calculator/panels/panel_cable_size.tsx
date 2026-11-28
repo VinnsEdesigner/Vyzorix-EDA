@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Cable Size" panel, KiCad's fully-linked wire model: every field (diameter,
@@ -10,7 +10,7 @@
  * Counterpart: KiCad `calculator_panels/panel_cable_size.cpp`.
  */
 
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import { useState, type JSX, type CSSProperties } from 'react';
 import {
   AWG_NAMES,
@@ -30,9 +30,9 @@ import {
   cableRadiusFromResistanceDc,
   cableRadiusFromVDrop,
   cableUpdateAll,
-} from '@ziroeda/pcb_calculator';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
+} from '@vyzorix/pcb_calculator';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
 import {
   CABLE_LEN_UNITS,
   FREQ_UNITS,
@@ -45,7 +45,7 @@ import {
 } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { settings } from '../../../prefs/settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // The six UNIT_SELECTORs this page carries all come from `fields.tsx` now.
 // They used to be six local copies, and one of them had drifted: `DIA_UNITS`

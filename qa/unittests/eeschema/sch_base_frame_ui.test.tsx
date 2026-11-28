@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The windows of SCH_BASE_FRAME::SelectLibrary's EDA_LIST_DIALOG (sch_base_frame.cpp:715) and of
@@ -8,17 +8,17 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { wxID_CANCEL, wxID_HIGHEST, wxID_OK } from '@ziroeda/wx/menu.js';
-import type { EDA_LIST_DIALOG_ARG } from '@ziroeda/eeschema/sch_base_frame.js';
-import { LibraryRowValue, SelectLibraryDialog } from '@ziroeda/eeschema/sch_base_frame_ui.js';
+import { wxID_CANCEL, wxID_HIGHEST, wxID_OK } from '@vyzorix/wx/menu.js';
+import type { EDA_LIST_DIALOG_ARG } from '@vyzorix/eeschema/sch_base_frame.js';
+import { LibraryRowValue, SelectLibraryDialog } from '@vyzorix/eeschema/sch_base_frame_ui.js';
 import {
   CONFLICT_STRATEGY,
   SAVE_AS_IDS,
   SAVE_SYMBOL_AS_DIALOG,
   type SAVE_SYMBOL_AS_PARAMS,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor.js';
-import type { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
-import { SaveSymbolAsDialog } from '@ziroeda/eeschema/symbol_editor/symbol_editor_ui.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor.js';
+import type { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
+import { SaveSymbolAsDialog } from '@vyzorix/eeschema/symbol_editor/symbol_editor_ui.js';
 
 afterEach(cleanup);
 

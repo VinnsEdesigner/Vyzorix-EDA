@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Without an account, this device's IndexedDB is the only copy of a project, and best-effort storage
  * is what a browser evicts under disk pressure: the first project saved asks for it to be kept
@@ -8,11 +8,11 @@
  */
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { saveProject } from '@ziroeda/designer/src/home/projectStore.js';
+import { saveProject } from '@vyzorix/designer/src/home/projectStore.js';
 import {
   requestPersistentStorage,
   resetPersistentStorageRequestForTests,
-} from '@ziroeda/designer/src/home/storageHealth.js';
+} from '@vyzorix/designer/src/home/storageHealth.js';
 
 let persist: ReturnType<typeof vi.fn>;
 let persisted: boolean;

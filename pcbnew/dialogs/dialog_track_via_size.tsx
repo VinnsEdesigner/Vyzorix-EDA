@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TRACK_VIA_SIZE` (pcbnew/dialogs/dialog_track_via_size.cpp): what the router's "Use
@@ -15,16 +15,16 @@
  * `DialogTrackViaSize` below is the window, DIALOG_TRACK_VIA_SIZE_BASE over the class.
  */
 import { type JSX, useReducer, useRef, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
 import {
   UNIT_BINDER,
   type UNIT_BINDER_UNITS_PROVIDER,
-} from '@ziroeda/common/widgets/unit_binder.js';
+} from '@vyzorix/common/widgets/unit_binder.js';
 import type { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
 import { PCB_VIA, VIA_PARAMETER_ERROR_FIELD } from '../pcb_track.js';
 import { DIALOG_TRACK_VIA_SIZE_BASE, type UNIT } from './dialog_track_via_size_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DIALOG_TRACK_VIA_SIZE {
   readonly m_trackWidth: UNIT_BINDER;

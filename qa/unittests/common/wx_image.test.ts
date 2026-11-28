@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * WX_IMAGE's PNG reader (inflate + every colour type / bit depth / Adam7),
@@ -15,7 +15,7 @@ import {
   wxIMAGE_OPTION_RESOLUTIONUNIT,
   wxIMAGE_OPTION_RESOLUTIONX,
   wxImageResolution,
-} from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/wx/wx_image.js';
 
 const dir = new URL('../../fixtures/png/', import.meta.url);
 const expected = JSON.parse(

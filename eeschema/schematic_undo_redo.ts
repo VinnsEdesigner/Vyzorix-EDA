@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/schematic_undo_redo.cpp`: `SCH_EDIT_FRAME`'s undo/redo half, on the live
@@ -53,13 +53,13 @@
  * view yet.
  */
 
-import { DS_PROXY_UNDO_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_undo_item.js';
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { UR_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { DS_PROXY_UNDO_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_undo_item.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { UR_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_COMMIT } from './sch_commit.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import type { SCH_FIELD } from './sch_field.js';

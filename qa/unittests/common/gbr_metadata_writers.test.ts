@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The writing half of `common/gbr_metadata.ts` against KiCad's own
  * `common/gbr_metadata.cpp`: `qa/probes/gbr_metadata_probe.cpp` links that
@@ -20,13 +20,13 @@ import {
   GBR_NC_STRING_FORMAT,
   GbrMakeCreationDateAttributeString,
   GbrMakeProjectGUIDfromString,
-} from '@ziroeda/common/gbr_metadata.js';
+} from '@vyzorix/common/gbr_metadata.js';
 import {
   GBR_CMP_PNP_METADATA,
   GBR_DATA_FIELD,
   GBR_NETLIST_METADATA,
   MOUNT_TYPE,
-} from '@ziroeda/common/gbr_netlist_metadata.js';
+} from '@vyzorix/common/gbr_netlist_metadata.js';
 
 const ORACLE = readFileSync(
   fileURLToPath(new URL('./gbr_metadata_oracle.txt', import.meta.url)),

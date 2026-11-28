@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The legacy `.lib` reader, against KiCad itself.
@@ -44,13 +44,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSymbolLib } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSymbolLib } from '@vyzorix/eeschema';
 import {
   legacyCacheFileNames,
   readLegacySymbolLibrary,
-} from '@ziroeda/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
-import type { LibSymbol } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.js';
+import type { LibSymbol } from '@vyzorix/eeschema/types.js';
 
 const data = (name: string): string =>
   readFileSync(

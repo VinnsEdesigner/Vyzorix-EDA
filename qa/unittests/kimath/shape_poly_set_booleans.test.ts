@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_POLY_SET`'s boolean ops and the offset, over Clipper.
@@ -20,8 +20,8 @@ import {
   CornerStrategy,
   inflate,
   type Polygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** A one-polygon set, which is what every entry point here takes. */
 const rect = (x0: number, y0: number, x1: number, y1: number): Polygon[] => [

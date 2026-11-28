@@ -1,29 +1,29 @@
-# ZiroEDA
+# Vyzorix EDA
 
 **KiCad-compatible electronics design in a browser tab. Nothing to install.**
 
-**[Open the editor →](https://designer.ziroeda.com)** ·
-**[Try a demo project, no sign-up →](https://designer.ziroeda.com/demo/ecc83)** ·
+**[Open the editor →](https://designer.vyzorix.com)** ·
+**[Try a demo project, no sign-up →](https://designer.vyzorix.com/demo/ecc83)** ·
 **[What's new (changelog) →](./CHANGELOG.md)** ·
-**[Join the Discord →](https://www.ziroeda.com/discord)**
+**[Join the Discord →](https://www.vyzorix.com/discord)**
 
-<a href="https://www.ziroeda.com/designer#video"><img src="docs/public/screenshots/intro-video.jpg" alt="Watch the one-minute introduction to ZiroEDA Designer" width="100%"></a>
+<a href="https://www.vyzorix.com/designer#video"><img src="docs/public/screenshots/intro-video.jpg" alt="Watch the one-minute introduction to Vyzorix EDA Designer" width="100%"></a>
 
-ZiroEDA is an open-source, browser-native port of KiCad 10: the schematic
+Vyzorix EDA is an open-source, browser-native port of KiCad 10: the schematic
 editor, the PCB editor, and the tools around them, running in any modern
 browser. It reads and writes KiCad's native files directly, so a `.kicad_pro`
 made on the desktop opens here with no import step, and a project saved here
 opens back in KiCad unchanged.
 
-ZiroEDA **extends the KiCad ecosystem; it does not replace KiCad.** For very
-large, heavy designs, desktop KiCad is the right tool. ZiroEDA is for
+Vyzorix EDA **extends the KiCad ecosystem; it does not replace KiCad.** For very
+large, heavy designs, desktop KiCad is the right tool. Vyzorix EDA is for
 everything around it: small and medium projects, working from any machine,
 reviewing a board without installing anything, and sharing a project by link.
 Your projects live in the cloud **end-to-end encrypted**, so not even we can
 read them, and they stay ordinary KiCad files you can take back to the desktop
 at any time.
 
-> ZiroEDA is an independent project. It is **not** affiliated with or endorsed
+> Vyzorix EDA is an independent project. It is **not** affiliated with or endorsed
 > by the KiCad project; "KiCad" is a trademark of its respective owners. See
 > [PHILOSOPHY.md](./PHILOSOPHY.md) for how we relate to it.
 
@@ -48,18 +48,18 @@ at any time.
 | **Other KiCad tools** | Gerber viewer, PCB calculator, image converter, drawing sheet editor |
 | **Libraries** | KiCad's official symbol, footprint and 3D model libraries, served from the cloud |
 | **Cloud projects** | End-to-end encrypted; open them from any device; share with collaborators by invite or link; export as ordinary KiCad files at any time |
-| **Open from GitHub** | Any public repository's KiCad project opens read-only at `designer.ziroeda.com/gh/<owner>/<repo>`, with "Save a copy" to make it yours |
+| **Open from GitHub** | Any public repository's KiCad project opens read-only at `designer.vyzorix.com/gh/<owner>/<repo>`, with "Save a copy" to make it yours |
 
 The port is ongoing and some dialogs and rarely used tools are not there yet.
-If something you rely on is missing, [open an issue](https://github.com/ZiroEDA/ziro-designer/issues).
+If something you rely on is missing, [open an issue](https://github.com/Vyzorix EDA/vyzorix-designer/issues).
 
-### Add an "Open in ZiroEDA" badge to your KiCad repository
+### Add an "Open in Vyzorix EDA" badge to your KiCad repository
 
 Let visitors open your public KiCad project in their browser with one click.
 Paste this into your README, with your own owner and repository name:
 
 ```markdown
-[![Open in ZiroEDA](https://img.shields.io/badge/Open%20in-ZiroEDA-2f6feb)](https://designer.ziroeda.com/gh/OWNER/REPO)
+[![Open in Vyzorix EDA](https://img.shields.io/badge/Open%20in-Vyzorix EDA-2f6feb)](https://designer.vyzorix.com/gh/OWNER/REPO)
 ```
 
 ## Screenshots
@@ -67,9 +67,9 @@ Paste this into your README, with your own owner and repository name:
 | | |
 |---|---|
 | ![The PCB editor with a four-layer ESP32 board](docs/public/screenshots/pcb.jpg) | ![The schematic editor with the CM5 Minima carrier board](docs/public/screenshots/schematic.jpg) |
-| The PCB editor ([open this board](https://designer.ziroeda.com/demo/openair-max)) | The schematic editor ([open it](https://designer.ziroeda.com/demo/cm5_minima)) |
+| The PCB editor ([open this board](https://designer.vyzorix.com/demo/openair-max)) | The schematic editor ([open it](https://designer.vyzorix.com/demo/cm5_minima)) |
 | ![The 3D viewer](docs/public/screenshots/3d.jpg) | ![A GitHub project opened from its address](docs/public/screenshots/github.jpg) |
-| The 3D viewer | [Cynthion](https://designer.ziroeda.com/gh/greatscottgadgets/cynthion-hardware), opened from its GitHub address |
+| The 3D viewer | [Cynthion](https://designer.vyzorix.com/gh/greatscottgadgets/cynthion-hardware), opened from its GitHub address |
 
 ## Your designs stay yours: end-to-end encryption
 
@@ -97,7 +97,7 @@ reasoning: [docs/encryption-design.md](./docs/encryption-design.md).
 
 ## How it is built
 
-ZiroEDA is a **TypeScript port of KiCad's C++ source**, mirrored file for file
+Vyzorix EDA is a **TypeScript port of KiCad's C++ source**, mirrored file for file
 (`eeschema/`, `pcbnew/`, `common/`, `libs/` …) against the KiCad 10.0.6 tag, so
 behaviour can be checked against the original line by line. KiCad's own
 `kicad-cli` is used as a test oracle: our file writers, zone fills and plots are
@@ -126,7 +126,7 @@ The full reasoning, with numbers, is in **[WHY-TYPESCRIPT.md](./WHY-TYPESCRIPT.m
 | Tests | Vitest (1,500+ test files), mutation-tested |
 
 ```
-ziro-designer/
+vyzorix-designer/
   designer/          # the app: launcher, editor frames, cloud sync, encryption
   eeschema/          # schematic engine (port of KiCad's eeschema/)
   pcbnew/            # board engine (port of KiCad's pcbnew/)
@@ -196,5 +196,5 @@ KiCad library exception. Full attribution: [NOTICE.md](./NOTICE.md).
 
 ## Contact
 
-Questions, bugs or collaboration: [open an issue](https://github.com/ZiroEDA/ziro-designer/issues),
-chat with us on [Discord](https://www.ziroeda.com/discord), or write to **admin@ziroeda.com**.
+Questions, bugs or collaboration: [open an issue](https://github.com/Vyzorix EDA/vyzorix-designer/issues),
+chat with us on [Discord](https://www.vyzorix.com/discord), or write to **admin@vyzorix.com**.

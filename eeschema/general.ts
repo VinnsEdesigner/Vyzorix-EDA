@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/general.h`: the legacy schematic header's version and string, and the
@@ -11,7 +11,7 @@
  * `transform.ts`; this header only declares it for eeschema, which the re-export mirrors.
  */
 
-export { DefaultTransform } from '@ziroeda/kimath/src/transform.js';
+export { DefaultTransform } from '@vyzorix/kimath/src/transform.js';
 
 /** `EESCHEMA_VERSION`: the legacy schematic format version written. [data] */
 export const EESCHEMA_VERSION = 5;

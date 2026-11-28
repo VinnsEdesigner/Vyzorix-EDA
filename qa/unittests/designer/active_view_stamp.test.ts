@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `stampActiveView`: the visible frame, on the body, for the frames' key handlers - and nothing,
  * rather than a throw, when the page has no `<body>` at that moment (Sentry 1Z).
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { stampActiveView } from '@ziroeda/designer/src/nav/active_view.js';
+import { stampActiveView } from '@vyzorix/designer/src/nav/active_view.js';
 
 let removed: HTMLElement | null = null;
 afterEach(() => {

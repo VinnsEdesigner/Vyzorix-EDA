@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PLOTTER` — the base every plot backend derives from: KiCad's
@@ -48,13 +48,13 @@ import { TEXT_ATTRIBUTES } from '../font/text_attributes.js';
 import { GetPenSizeForBold, GRTextWidth } from '../gr_text.js';
 import type { PlotterRenderSettings } from '../render_settings.js';
 import { LINE_STYLE } from '../stroke_params.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { ANGLE_0, ANGLE_90, ANGLE_180, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcCenter, RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { ANGLE_0, ANGLE_90, ANGLE_180, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcCenter, RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 
 // plotter.h includes eda_shape.h and stroke_params.h, so every backend sees
 // FILL_T and LINE_STYLE through it; re-exported for the same reason.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOLBAR_SETTINGS`: the stored form of a toolbar, and the two conversions
@@ -31,24 +31,24 @@ import {
   TOOLBAR_LOC_NAMES,
   type ToolbarDefaults,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   DS_DEFAULT_TOOLBARS,
   DS_LEFT_TOOLBAR,
   DS_RIGHT_TOOLBAR,
   DS_TOP_TOOLBAR,
-} from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { SCH_DEFAULT_TOOLBARS } from '@ziroeda/eeschema/toolbars_sch_editor.js';
-import { PCB_DEFAULT_TOOLBARS } from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { SCH_DEFAULT_TOOLBARS } from '@vyzorix/eeschema/toolbars_sch_editor.js';
+import { PCB_DEFAULT_TOOLBARS } from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   PCBNEW_DEFAULTS,
   PL_EDITOR_DEFAULTS,
   TOOLBAR_APPS,
   toolbarSlice,
-} from '@ziroeda/designer/src/prefs/settings.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 // ----------------------------------------------------------- where it is stored
 

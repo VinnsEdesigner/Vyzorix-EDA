@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Board Stackup > Board Editor Layers — `PANEL_SETUP_LAYERS`
@@ -23,9 +23,9 @@ import {
   testLayerNames,
   layerNameInputId,
   type LayersSetup,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_layers.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_layers.js';
 import { readSetup, writeSetup } from './board_setup_test_utils.js';
-import { EMPTY_PCB } from '@ziroeda/designer/src/home/new_project.js';
+import { EMPTY_PCB } from '@vyzorix/designer/src/home/new_project.js';
 import { freshBoardSetup } from './board_setup_test_utils.js';
 
 /** A two-layer board whose `(layers …)` has no User.N and no Margin. */

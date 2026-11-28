@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The three things `SCH_PAINTER::draw( SCH_SYMBOL )` does to a symbol that
@@ -16,8 +16,8 @@
  * either could be the cause, which is exactly why this is asserted separately.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   DNP_MARKER_STROKE_WIDTH,
   SIM_EXCLUSION_STROKE_WIDTH,
@@ -26,14 +26,14 @@ import {
   renderSchematic,
   setVectorText,
   simExclusionMarker,
-} from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { toCssColor } from '@ziroeda/common';
-import { symbolBodyBBox, type BBox } from '@ziroeda/eeschema/tools/bbox.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
-import type { RenderOpts } from '@ziroeda/eeschema/sch_render_settings.js';
+} from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { toCssColor } from '@vyzorix/common';
+import { symbolBodyBBox, type BBox } from '@vyzorix/eeschema/tools/bbox.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
+import type { RenderOpts } from '@vyzorix/eeschema/sch_render_settings.js';
 
 /* ------------------------------------------------------------------ geometry */
 

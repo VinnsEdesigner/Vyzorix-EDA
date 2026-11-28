@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_EDIT_SYMBOLS_LIBID_BASE` (eeschema/dialogs/dialog_edit_symbols_libid_base.cpp): the
@@ -8,8 +8,8 @@
  * DIALOG_EDIT_SYMBOLS_LIBID's.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Button, type CHECK, CheckBox } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Button, type CHECK, CheckBox } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -19,9 +19,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, StdDialogButtonSizer, StretchSpacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, StdDialogButtonSizer, StretchSpacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_EDIT_SYMBOLS_LIBID_BASE_PROPS {
   /** m_grid, with the derived dialog's SetMinSize( wxSize( -1, 300 ) ). */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Footprint Library Browser's window — `FOOTPRINT_VIEWER_FRAME`'s
@@ -42,34 +42,34 @@ import {
   type JSX,
   type ReactNode,
 } from 'react';
-import { PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import { FOOTPRINT_INFO_IMPL, type FootprintIndexLibrary } from './footprint_info_impl.js';
-import type { FOOTPRINT_INFO } from '@ziroeda/common/footprint_info.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import { MenuBar } from '@ziroeda/wx/menu_ui.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { wasBrowserSuppressed } from '@ziroeda/common/browser_hotkeys.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { KISTATUSBAR_FIELDS, KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
+import type { FOOTPRINT_INFO } from '@vyzorix/common/footprint_info.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import { MenuBar } from '@vyzorix/wx/menu_ui.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { wasBrowserSuppressed } from '@vyzorix/common/browser_hotkeys.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { KISTATUSBAR_FIELDS, KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
 import {
   WxListBox,
   listBoxGetBaseString,
   wxNOT_FOUND,
-} from '@ziroeda/common/widgets/wx_listbox.js';
-import { WxSearchCtrl } from '@ziroeda/wx/wx_search_ctrl.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { useDocumentTitle } from '@ziroeda/common/use_document_title.js';
-import type { GridStyle } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import { GRID_STYLE } from '@ziroeda/common/gal/gal_display_options.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/widgets/wx_listbox.js';
+import { WxSearchCtrl } from '@vyzorix/wx/wx_search_ctrl.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { useDocumentTitle } from '@vyzorix/common/use_document_title.js';
+import type { GridStyle } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import { GRID_STYLE } from '@vyzorix/common/gal/gal_display_options.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 import {
   EDIT_GRIDS_LABEL,
   GRID_LIST_SEPARATOR,
@@ -77,9 +77,9 @@ import {
   DEFAULT_GRID_INDEX,
   gridChoiceLabel,
   gridSizesIU,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { ZOOM_LIST, zoomChoices } from '@ziroeda/common/settings/zoom_settings.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { ZOOM_LIST, zoomChoices } from '@vyzorix/common/settings/zoom_settings.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import type { BOARD } from './board.js';
 import {
   FOOTPRINT_LIBRARY_STORE,
@@ -111,9 +111,9 @@ import {
   FPVIEWER_TOP_TOOLBAR,
   footprintViewerMenus,
 } from './toolbars_footprint_viewer.js';
-import '@ziroeda/common/widgets/shell.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import '@vyzorix/common/widgets/shell.css';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * What the browser asks of the program: the footprint libraries and their

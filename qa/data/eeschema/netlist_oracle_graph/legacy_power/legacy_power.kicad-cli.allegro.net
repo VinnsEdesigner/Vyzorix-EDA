@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/legacy_power/legacy_power.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/legacy_power/legacy_power.kicad_sch)
 (Date: 2026-09-29T06:58:02)
 $PACKAGES
 ! '74ahc1g00' ! '74AHC1G00' ; U1001

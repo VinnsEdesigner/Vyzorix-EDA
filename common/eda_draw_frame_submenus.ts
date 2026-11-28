@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_DRAW_FRAME::AddStandardSubMenus` (`common/eda_draw_frame.cpp:709-726`),
@@ -25,7 +25,7 @@
  * Both are `ShowAlways`, so they are the one part of the menu that is there
  * whatever is selected — and order 1000 is what keeps them last.
  */
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import { type ConditionalEntry, menuEntry, menuSeparator } from './tool/conditional_menu.js';
 import {
   isZoomPresetChecked,
@@ -35,7 +35,7 @@ import {
 } from './settings/zoom_settings.js';
 import { gridChoiceLabel, type GridEntry } from './settings/grid_settings_ui.js';
 import type { StatusUnits } from './widgets/kistatusbar_format.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The order `AddStandardSubMenus` gives all three of its entries. */
 export const STANDARD_SUBMENU_ORDER = 1000;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_PLOTTER` — `pcbnew/pcb_plotter.cpp` / `.h`: plot a list of board
@@ -15,23 +15,23 @@
  * - `Plot` also returns the layer / file name pairs it fed `AddGbrFile`.
  */
 
-import { ExpandTextVars } from '@ziroeda/common/common.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LSEQ } from '@ziroeda/common/lseq.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { GetDefaultPlotExtension } from '@ziroeda/common/plotters/common_plot_functions.js';
-import type { PdfDeflate, PDF_PLOTTER } from '@ziroeda/common/plotters/PDF_plotter.js';
-import { PLOT_FORMAT, type PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LSEQ } from '@vyzorix/common/lseq.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { GetDefaultPlotExtension } from '@vyzorix/common/plotters/common_plot_functions.js';
+import type { PdfDeflate, PDF_PLOTTER } from '@vyzorix/common/plotters/PDF_plotter.js';
+import { PLOT_FORMAT, type PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import {
   type Reporter,
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
-} from '@ziroeda/common/reporter.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/common/reporter.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { BOARD } from './board.js';
 import { GERBER_JOBFILE_WRITER } from './exporters/gerber_jobfile_writer.js';
 import type { PCB_PLOT_PARAMS } from './pcb_plot_params.js';
@@ -42,8 +42,8 @@ import {
   StartPlotBoard,
   setupPlotterNewPDFPage,
 } from './plot_board_layers.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A plotted file: the layer and the file's full name (`jobfile_writer->AddGbrFile`). */
 export interface PCB_PLOTTED_FILE {

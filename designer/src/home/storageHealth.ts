@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Storage health, does persistence actually work, and has it started failing?
@@ -39,7 +39,7 @@ export interface StorageStatus {
 }
 
 /** Reserved project id used by the boot probe; never a real project. */
-export const PROBE_ID = '__ziro_storage_probe__';
+export const PROBE_ID = '__vyzorix_storage_probe__';
 
 /**
  * Classify a thrown IndexedDB error. Quota shows up under several names across

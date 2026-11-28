@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A drilled hole, as a router item in its own right.
@@ -19,11 +19,11 @@
  * A hole borrows its parent's net rather than carrying one, so a hole and its
  * own annular ring are same-net and skip clearance for the ordinary reason.
  */
-import { moveShape, type Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { moveShape, type Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { PnsKind, PnsItem, type PnsBoardItem } from './pns_item.js';
 import type { PnsLayerRange } from './pns_layerset.js';
 import type { NetHandle } from './pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `HOLE`. */
 export class PnsHole extends PnsItem {

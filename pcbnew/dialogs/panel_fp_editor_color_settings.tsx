@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FP_EDITOR_COLOR_SETTINGS` (`pcbnew/dialogs/panel_fp_editor_color_settings.cpp`),
@@ -12,18 +12,18 @@
  * names nothing of the designer.
  */
 import { useMemo, type ComponentProps, type Dispatch, type JSX, type SetStateAction } from 'react';
-import { parseColor4d, toCssColor, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
+import { parseColor4d, toCssColor, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
 import {
   BOARD_COLOR_KEYS,
   type UserColorTheme,
-} from '@ziroeda/common/settings/color_theme_file.js';
+} from '@vyzorix/common/settings/color_theme_file.js';
 import {
   PanelColorSettings,
   type ColorSwatchRow,
   type ColorThemeIo,
-} from '@ziroeda/common/dialogs/panel_color_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/dialogs/panel_color_settings.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** What the program hands a colour-settings page (see the file header). */
 export interface PANEL_COLOR_SETTINGS_HOST {

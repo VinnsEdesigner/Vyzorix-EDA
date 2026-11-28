@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_BARCODE's assembled geometry (pcbnew/pcb_barcode.cpp): the symbol scaled
@@ -7,14 +7,14 @@
  * back-side mirror and the hull a click is tested against.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { encodeBarcode } from '@ziroeda/zint';
-import type { PCB_BARCODE } from '@ziroeda/pcbnew/pcb_barcode.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { encodeBarcode } from '@vyzorix/zint';
+import type { PCB_BARCODE } from '@vyzorix/pcbnew/pcb_barcode.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 // Every read assembles the symbol, and a knockout QR takes a while.
 vi.setConfig({ testTimeout: 30_000 });
@@ -32,14 +32,14 @@ interface Opts {
   margins?: string;
 }
 
-/** An 8 mm QR "ZIRO" at (10, 20) on Dwgs.User, its text hidden, as a file carries it. */
+/** An 8 mm QR "VYZORIX" at (10, 20) on Dwgs.User, its text hidden, as a file carries it. */
 const barcode = (o: Opts = {}): PCB_BARCODE => {
   const board = ParseBoard(`(kicad_pcb (version 20241229) (generator "test")
   (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (17 "Dwgs.User" user)
           (5 "F.SilkS" user "F.Silkscreen") (7 "B.SilkS" user "B.Silkscreen"))
   (net 0 "")
   (barcode (at ${o.at ?? '10 20 0'}) (layer "${o.layer ?? 'Dwgs.User'}") (size ${o.size ?? '8 8'})
-    (text "${o.text ?? 'ZIRO'}") (text_height 1.27) (type ${o.kind ?? 'qr'}) (ecc_level L)
+    (text "${o.text ?? 'VYZORIX'}") (text_height 1.27) (type ${o.kind ?? 'qr'}) (ecc_level L)
     (hide ${o.hide ?? 'yes'}) (knockout ${o.knockout ?? 'no'}) ${o.margins ? `(margins ${o.margins})` : ''}
     (uuid "aaaaaaaa-0000-4000-8000-000000000001"))
 )`);
@@ -69,7 +69,7 @@ describe('the encoder’s units never reach the board', () => {
 
   it('draws one rectangle per horizontal run, not one per module', () => {
     // Zint's vector stage merges adjacent set modules (`vector.c:622-624`).
-    const { symbol } = encodeBarcode('code39', 'L', 'ZIRO');
+    const { symbol } = encodeBarcode('code39', 'L', 'VYZORIX');
     let darkModules = 0;
     for (let i = 0; i < symbol!.width; i++) if (symbol!.encoded[0]?.[i]) darkModules++;
     const rects = barcode({ kind: 'code39' }).GetSymbolPoly().OutlineCount();

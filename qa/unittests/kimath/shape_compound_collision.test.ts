@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_shape_compound_collision.cpp`
  * (SCompoundCollision), transcribed against `SHAPE_COMPOUND`.
  */
 import { describe, expect, it } from 'vitest';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });
 

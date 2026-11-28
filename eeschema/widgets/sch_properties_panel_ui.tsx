@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_PROPERTIES_PANEL — eeschema's docked Properties pane.
@@ -26,11 +26,11 @@
 import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
 import { SCH_PROPERTIES_PANEL } from './sch_properties_panel.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
-import { schIUScale } from '@ziroeda/common';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { PropertiesPanel } from '@ziroeda/common/widgets/properties_panel_ui.js';
-import { PGPROPERTY_DISTANCE, type PG_FRAME } from '@ziroeda/common/properties/pg_properties.js';
-import { PG_UNIT_EDITOR } from '@ziroeda/common/properties/pg_editors.js';
+import { schIUScale } from '@vyzorix/common';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { PropertiesPanel } from '@vyzorix/common/widgets/properties_panel_ui.js';
+import { PGPROPERTY_DISTANCE, type PG_FRAME } from '@vyzorix/common/properties/pg_properties.js';
+import { PG_UNIT_EDITOR } from '@vyzorix/common/properties/pg_editors.js';
 
 /**
  * The live panel: SCH_PROPERTIES_PANEL over the frame's

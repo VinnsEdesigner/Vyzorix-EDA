@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_IO_MGR` (eeschema/sch_io/sch_io_mgr.cpp): the schematic and symbol-library plugins by type,
@@ -13,11 +13,11 @@ import {
   KICTL_CREATE,
   KICTL_KICAD_ONLY,
   KICTL_NONKICAD_ONLY,
-} from '@ziroeda/common/kiway_player.js';
-import { LIBRARY_TABLE_ROW } from '@ziroeda/common/libraries/library_table.js';
-import { LIBRARY_TABLE_PARSER } from '@ziroeda/common/libraries/library_table_parser.js';
-import { KiCadSymbolLibFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/kiway_player.js';
+import { LIBRARY_TABLE_ROW } from '@vyzorix/common/libraries/library_table.js';
+import { LIBRARY_TABLE_PARSER } from '@vyzorix/common/libraries/library_table_parser.js';
+import { KiCadSymbolLibFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import { SCH_IO_KICAD_SEXPR } from './kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_IO_EASYEDA } from './easyeda/sch_io_easyeda.js';
 import { SCH_IO_EASYEDAPRO } from './easyedapro/sch_io_easyedapro.js';
@@ -28,8 +28,8 @@ import { SCH_IO_GEDA } from './geda/sch_io_geda.js';
 import { SCH_IO_LTSPICE } from './ltspice/sch_io_ltspice.js';
 import { SCH_IO_EAGLE } from './eagle/sch_io_eagle.js';
 import type { SCH_IO as SCH_IO_BASE } from './sch_io.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `SCH_IO*`: a plugin. The s-expression plugin predates the `SCH_IO` base (sch_io/sch_io.ts)

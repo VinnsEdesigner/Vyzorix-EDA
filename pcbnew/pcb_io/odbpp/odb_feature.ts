@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/odbpp/odb_feature.{h,cpp}`: a layer's `features` file - FEATURES_MANAGER turns
@@ -9,17 +9,17 @@
  * `ODB_SURFACE`'s constructor does `delete this` on a polygon with fewer than three points, which
  * leaves a dangling feature upstream (undefined behaviour); here such a polygon adds no feature.
  */
-import { CALLBACK_GAL } from '@ziroeda/common/callback_gal.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import type { FONT } from '@ziroeda/common/font/font.js';
-import type { TEXT_ATTRIBUTES } from '@ziroeda/common/font/text_attributes.js';
-import { GetPenSizeForBold } from '@ziroeda/common/gr_text.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { wxStringSplit } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { CALLBACK_GAL } from '@vyzorix/common/callback_gal.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import type { FONT } from '@vyzorix/common/font/font.js';
+import type { TEXT_ATTRIBUTES } from '@vyzorix/common/font/text_attributes.js';
+import { GetPenSizeForBold } from '@vyzorix/common/gr_text.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { wxStringSplit } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ERROR_LOC,
   RECT_CHAMFER_ALL,
@@ -27,19 +27,19 @@ import {
   RECT_CHAMFER_BOTTOM_RIGHT,
   RECT_CHAMFER_TOP_LEFT,
   RECT_CHAMFER_TOP_RIGHT,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_360, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, ANGLE_360, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   type POLYGON,
   SHAPE_POLY_SET,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../../board.js';
 import type { BOARD_ITEM } from '../../board_item.js';
 import { PAD } from '../../pad.js';

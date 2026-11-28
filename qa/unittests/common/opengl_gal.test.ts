@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::OPENGL_GAL`'s vertex pipeline, driven against a recording stand-in
@@ -12,21 +12,21 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
 import {
   GAL_DRAWING_CONTEXT,
   GAL_UPDATE_CONTEXT,
-} from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { OPENGL_GAL, type OPENGL_GAL_CANVAS } from '@ziroeda/common/gal/opengl/opengl_gal.js';
-import { GL_FIXED_FUNCTION, GL_MATRIX_MODE } from '@ziroeda/common/gal/opengl/gl_fixed_function.js';
+} from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { OPENGL_GAL, type OPENGL_GAL_CANVAS } from '@vyzorix/common/gal/opengl/opengl_gal.js';
+import { GL_FIXED_FUNCTION, GL_MATRIX_MODE } from '@vyzorix/common/gal/opengl/gl_fixed_function.js';
 import {
   COLOR_OFFSET,
   SHADER_MODE,
   SHADER_OFFSET,
   VERTEX_SIZE,
-} from '@ziroeda/common/gal/opengl/vertex_common.js';
-import { MATRIX3x3D } from '@ziroeda/kimath/src/math/matrix3x3.js';
+} from '@vyzorix/common/gal/opengl/vertex_common.js';
+import { MATRIX3x3D } from '@vyzorix/kimath/src/math/matrix3x3.js';
 
 /** The WebGL2 constants the GAL reaches for. */
 const GL = {
@@ -515,7 +515,7 @@ describe('GL_BITMAP_CACHE', () => {
   it('uploads a masked image as RGBA, the mask colour transparent and the rest opaque', async () => {
     // GL_BITMAP_CACHE::cacheBitmap's HasMask() branch: wxALPHA_TRANSPARENT where the pixel is
     // the mask colour. A transparent GIF loads as bright pink plus a mask of it.
-    const { BITMAP_BASE } = await import('@ziroeda/common/bitmap_base.js');
+    const { BITMAP_BASE } = await import('@vyzorix/common/bitmap_base.js');
     const bytes = new Uint8Array(
       readFileSync(resolve(__dirname, '../../data/wx/image/g_transparent.gif')),
     );

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_PCBNEW_DISPLAY_ORIGIN_BASE` (pcbnew/dialogs/panel_pcbnew_display_origin_base.cpp): the
@@ -8,7 +8,7 @@
  * (panel_pcbnew_display_origin.tsx).
  */
 import type { JSX } from 'react';
-import { RadioButton, StaticLine, StaticText } from '@ziroeda/wx/controls.js';
+import { RadioButton, StaticLine, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALL,
   wxBOTTOM,
@@ -18,9 +18,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type RADIO = { checked: boolean; onSelect: () => void };
 

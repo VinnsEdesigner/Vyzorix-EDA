@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSL-1.0
 // Clipper2 1.3.0, Angus Johnson 2010-2023 (http://www.angusj.com), ported to
-// TypeScript for ZiroEDA. Boost Software License 1.0.
+// TypeScript for Vyzorix EDA. Boost Software License 1.0.
 /**
  * `clipper.offset.cpp`: path inflation/shrinking, as KiCad 10.0.5 ships it.
  * Names follow upstream so the two read side by side; USINGZ only copies a
@@ -38,7 +38,7 @@ import {
   stripDuplicates,
 } from './clipper.core.js';
 import { type PolyTree64, Clipper64 } from './clipper.engine.js';
-import { acos, atan2, cos, hypot, log10, sin } from '@ziroeda/libc/libm.js';
+import { acos, atan2, cos, hypot, log10, sin } from '@vyzorix/libc/libm.js';
 
 const default_arc_tolerance = 0.25;
 const floating_point_tolerance = 1e-12;

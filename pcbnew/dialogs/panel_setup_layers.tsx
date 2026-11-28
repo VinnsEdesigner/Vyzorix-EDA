@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Board Stackup > Board Editor Layers. Counterpart:
@@ -36,26 +36,26 @@
  *   Putting it on all twenty is what parked a stray tooltip over the list.
  */
 
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
 import { Fragment, type JSX, useState } from 'react';
-import { CheckBox, Choice, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { CheckBox, Choice, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
   wxEXPAND,
   wxLEFT,
   wxRIGHT,
-} from '@ziroeda/wx/defs.js';
-import { SizerItem } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/defs.js';
+import { SizerItem } from '@vyzorix/wx/sizer.js';
 import { PANEL_SETUP_LAYERS_BASE } from './panel_setup_layers_base.js';
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { BOARD } from '../board.js';
 import { LAYER_T } from '../board_types.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type CopperLayerType = 'signal' | 'power' | 'mixed' | 'jumper';
 

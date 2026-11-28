@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_draw_panel_gal.h` + `.cpp`: `PCB_DRAW_PANEL_GAL`, the board
@@ -7,19 +7,19 @@
  * display, the high-contrast and top-layer smarts, and the ratsnest.
  */
 
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import {
   type DRAW_PANEL_GAL_PARENT,
   type DRAW_PANEL_GAL_WINDOW,
   EDA_DRAW_PANEL_GAL,
   GAL_TYPE,
-} from '@ziroeda/common/draw_panel_gal.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import type { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
+} from '@vyzorix/common/draw_panel_gal.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import type { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
 import {
   B_Adhes,
   B_CrtYd,
@@ -169,13 +169,13 @@ import {
   User_9,
   VIA_COPPER_LAYER_FOR,
   ZONE_LAYER_FOR,
-} from '@ziroeda/common/layer_id.js';
-import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { WX_VIEW_CONTROLS } from '@ziroeda/common/view/wx_view_controls.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { ZOOM_MAX_LIMIT_PCBNEW, ZOOM_MIN_LIMIT_PCBNEW } from '@ziroeda/common/zoom_defines.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/layer_id.js';
+import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { WX_VIEW_CONTROLS } from '@vyzorix/common/view/wx_view_controls.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { ZOOM_MAX_LIMIT_PCBNEW, ZOOM_MIN_LIMIT_PCBNEW } from '@vyzorix/common/zoom_defines.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD } from './board.js';
 import type { PROGRESS_REPORTER_LIKE } from './connectivity/connectivity_algo.js';
 import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
@@ -183,7 +183,7 @@ import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from './pcb_painter.js';
 import { PCB_VIEW } from './pcb_view.js';
 import type { PCBNEW_SETTINGS } from './pcbnew_settings.js';
 import { RATSNEST_VIEW_ITEM } from './ratsnest/ratsnest_view_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const { LAYER_UI_START, LAYER_UI_END, LAYER_BITMAP_START, LAYER_BITMAP_END } = GAL_LAYER_ID;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/pl_editor_settings.h` + `.cpp`: `PL_EDITOR_SETTINGS`,
@@ -13,16 +13,16 @@
  * `MigrateFromLegacy` reads a KiCad 5 wxConfig, which a browser has never had:
  * n/a.
  */
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { defaultUnits } from '@ziroeda/common/settings/app_settings_units.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { defaultUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   DEFAULT_GRID_INDEX,
   GRID_SIZE_LIST,
   type GridEntry,
   type GridOverride,
   gridEntryOf,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
 
 /** "Update the schema version whenever a migration is required" [data] */
 export const plEditorSchemaVersion = 0;

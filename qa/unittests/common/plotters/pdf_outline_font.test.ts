@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PDF_PLOTTER::Text with an outline font: the CIDFontType2 / Type0 pair
@@ -13,14 +13,14 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { parseOutlineFace } from '@ziroeda/common/font/outline_face.js';
-import { OUTLINE_FONT } from '@ziroeda/common/font/outline_font.js';
-import { COLOR4D_BLACK } from '@ziroeda/common/gal/color4d.js';
-import { PDF_PLOTTER, pdfRenderSettings } from '@ziroeda/common/plotters/PDF_plotter.js';
-import { plotterFont, plotterPageInfo } from '@ziroeda/common/plotters/plotter.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { parseOutlineFace } from '@vyzorix/common/font/outline_face.js';
+import { OUTLINE_FONT } from '@vyzorix/common/font/outline_font.js';
+import { COLOR4D_BLACK } from '@vyzorix/common/gal/color4d.js';
+import { PDF_PLOTTER, pdfRenderSettings } from '@vyzorix/common/plotters/PDF_plotter.js';
+import { plotterFont, plotterPageInfo } from '@vyzorix/common/plotters/plotter.js';
 
 const FILE = fileURLToPath(
   new URL('../../../../designer/public/fonts/DejaVuSansMono.ttf', import.meta.url),

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/undo_redo.cpp`: `PCB_BASE_EDIT_FRAME`'s undo/redo half — the undo
@@ -31,21 +31,21 @@
  * DRILLORIGIN/GRIDORIGIN/PAGESETTINGS commands need BOARD_EDITOR_CONTROL,
  * PCB_CONTROL and DS_PROXY_UNDO_ITEM (stage 3/6) and are pending.
  */
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { UR_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { UR_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   EVENTS,
   TOOL_ACTIONS,
   TOOL_EVENT,
   TOOL_EVENT_CATEGORY,
-} from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_ACTION_SCOPE } from '@ziroeda/common/tool/tool_action.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_ACTION_SCOPE } from '@vyzorix/common/tool/tool_action.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { BOARD_COMMIT } from './board_commit.js';
 import type { BOARD_ITEM } from './board_item.js';
 import { ADD_MODE, type BOARD_ITEM_CONTAINER, REMOVE_MODE } from './board_item_container.js';
@@ -56,7 +56,7 @@ import type { PCB_TRACK } from './pcb_track.js';
 import { SHOW_WITH_VIA_ALWAYS } from './pcbnew_settings.js';
 import { PCB_ACTIONS } from './tools/pcb_actions.js';
 import { DoSetDrillOrigin, DoSetGridOrigin } from './tools/pcb_origins.js';
-import { DS_PROXY_UNDO_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_undo_item.js';
+import { DS_PROXY_UNDO_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_undo_item.js';
 import type { ZONE } from './zone.js';
 
 /**

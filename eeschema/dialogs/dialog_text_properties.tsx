@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TEXT_PROPERTIES` (eeschema/dialogs/dialog_text_properties.cpp) over
@@ -12,27 +12,27 @@
  * The font choice offers upstream's two built-in entries plus whatever FONT_CHOICE lists here.
  */
 import { type JSX, useEffect, useRef, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
 import {
   LINE_STYLE,
   LINE_STYLE_NAMES,
   lineStyleComboValue,
   lineTypeNames,
-} from '@ziroeda/common/stroke_params.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_COMBOBOX_SEPARATOR } from '@ziroeda/wx/combobox.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/stroke_params.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_COMBOBOX_SEPARATOR } from '@vyzorix/wx/combobox.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import { SCH_COMMIT } from '../sch_commit.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
@@ -40,9 +40,9 @@ import type { SCH_TEXT } from '../sch_text.js';
 import type { SCH_TEXTBOX } from '../sch_textbox.js';
 import { DIALOG_TEXT_PROPERTIES_BASE, type ICON_BUTTON } from './dialog_text_properties_base.js';
 import { lineStyleOfToken, lineStyleToken } from './dialog_wire_bus_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type HAlign = 'left' | 'center' | 'right';
 export type VAlign = 'top' | 'center' | 'bottom';

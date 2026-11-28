@@ -64,7 +64,7 @@ It is pinned **bit for bit** against KiCad's own C, compiled unmodified
 
 ## Deliberate divergences
 
-- **Generator.** `(generator "ziroeda") (generator_version "1.0")` where KiCad
+- **Generator.** `(generator "vyzorix") (generator_version "1.0")` where KiCad
   writes `"bitmap2component"` / `"10.0"`: we must not wear KiCad's program
   names (`common/generator.ts`). Every other byte is KiCad's, including the
   frozen `(version 20221018)` / `20220914` / `20220228` dialect, which our own

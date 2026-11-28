@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What an editor does with the path its Save As dialog handed back.
@@ -23,7 +23,7 @@
  * deleted the directory from it passed.
  */
 
-import { ensureFileExtension } from '@ziroeda/common/common.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
 
 /** `wxFileName::GetFullName()` — the name with its extension, no directory. */
 export const leafOf = (path: string): string => path.split('/').filter(Boolean).pop() ?? '';

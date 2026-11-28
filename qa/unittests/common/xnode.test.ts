@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `XNODE` / `XATTR` (common/xnode.cpp). Expectations are read off the C++:
@@ -7,8 +7,8 @@
  * and a number bare; an element's first NON-text child is preceded by a
  * newline; Format closes with `)\n` when a sibling follows and `)` when not.
  */
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { XATTR, XNODE, wxXmlNodeType } from '@ziroeda/common/xnode.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { XATTR, XNODE, wxXmlNodeType } from '@vyzorix/common/xnode.js';
 import { describe, expect, it } from 'vitest';
 
 const E = wxXmlNodeType.wxXML_ELEMENT_NODE;

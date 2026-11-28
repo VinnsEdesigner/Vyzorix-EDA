@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The "why is this the answer" report behind Clearance Resolution and
@@ -14,14 +14,14 @@
  * sent somewhere worse than nowhere.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { parseDrcRules } from '@ziroeda/pcbnew/drc/drc_rule_view.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { parseDrcRules } from '@vyzorix/pcbnew/drc/drc_rule_view.js';
 import {
   boardSetupRules,
   buildDrcRuleEngine,
   type DrcEvalItem,
   reportDrcConstraint,
-} from '@ziroeda/pcbnew/drc/drc_rules_engine.js';
+} from '@vyzorix/pcbnew/drc/drc_rules_engine.js';
 
 const MM = (n: number): number => mmToIU(n);
 

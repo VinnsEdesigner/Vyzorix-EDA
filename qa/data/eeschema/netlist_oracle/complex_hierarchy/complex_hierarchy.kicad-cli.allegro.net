@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle/complex_hierarchy/complex_hierarchy.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle/complex_hierarchy/complex_hierarchy.kicad_sch)
 (Date: 2026-09-29T06:55:50)
 $PACKAGES
 ! '10uf_capacitor_tht_cp_axial_l10_0mm_d4_5mm_p15_00mm_horizontal' ! '10uF' ; C10,

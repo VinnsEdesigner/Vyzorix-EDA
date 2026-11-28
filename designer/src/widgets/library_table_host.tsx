@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The program's answer to `KIFACE::CreateKiWindow( DIALOG_SCH_LIBRARY_TABLE )` and
@@ -10,14 +10,14 @@
  * "Add Existing" brought in off the computer - into the project.
  */
 import { type JSX, useEffect, useState } from 'react';
-import type { HOSTED_LIBRARY } from '@ziroeda/common/libraries/library_manager.js';
-import { projectFpLibTablePath, serializeFpLibTable } from '@ziroeda/common/fp_lib_table.js';
+import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
+import { projectFpLibTablePath, serializeFpLibTable } from '@vyzorix/common/fp_lib_table.js';
 import {
   projectSymLibTablePath,
   serializeSymLibTable,
-} from '@ziroeda/eeschema/project_sym_lib_table.js';
-import { DialogDesignBlockLibTable } from '@ziroeda/common/dialogs/panel_design_block_lib_table.js';
-import { DialogFpLibTable } from '@ziroeda/pcbnew/dialogs/panel_fp_lib_table.js';
+} from '@vyzorix/eeschema/project_sym_lib_table.js';
+import { DialogDesignBlockLibTable } from '@vyzorix/common/dialogs/panel_design_block_lib_table.js';
+import { DialogFpLibTable } from '@vyzorix/pcbnew/dialogs/panel_fp_lib_table.js';
 import { loadIndex } from '../editors/schematic/symbols/index.js';
 import { fetchLibraryIndex, libraryBase } from '../libraryHosts.js';
 import { DialogSymLibTable } from './dialog_sym_lib_table.js';

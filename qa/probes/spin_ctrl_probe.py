@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 ZiroEDA and contributors.
+# Copyright (C) 2026 Vyzorix EDA and contributors.
 #
 # What GTK gives a wxSpinCtrl, asked of GTK itself rather than read off a
 # screenshot: a wxSpinCtrl IS a GtkSpinButton, so its natural size and the width

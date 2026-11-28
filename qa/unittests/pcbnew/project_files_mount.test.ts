@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PROJECT_FILES_MOUNT: the open project's files on the mounted file system,
  * brought up to date after every autosave by writing only what changed.
@@ -10,12 +10,12 @@ import {
   wxFileModificationTime,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import {
   IsDesignBlockTableInput,
   type PROJECT_FILE_TEXT,
   PROJECT_FILES_MOUNT,
-} from '@ziroeda/pcbnew/browser/project_files_mount.js';
+} from '@vyzorix/pcbnew/browser/project_files_mount.js';
 
 const text = (aPath: string): string | null => {
   const data = wxReadFileSync(aPath);

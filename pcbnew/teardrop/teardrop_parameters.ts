@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/teardrop/teardrop_parameters.h` / `.cpp`: the parameters needed to
@@ -7,7 +7,7 @@
  * track ends).
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 
 // IDs for targets when creating teardrops
 export enum TARGET_TD {

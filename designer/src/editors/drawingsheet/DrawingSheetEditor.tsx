@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Drawing Sheet Editor's page: what the program gives the window in
@@ -10,15 +10,15 @@
  * the way home.
  */
 import { type JSX, useCallback, useMemo, useState } from 'react';
-import { parseColor4d } from '@ziroeda/common/gal/color4d.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import { COLOR_SETTINGS, layerIdFromThemeKey } from '@ziroeda/common/settings/color_settings.js';
-import { drawingSheetWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
+import { parseColor4d } from '@vyzorix/common/gal/color4d.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import { COLOR_SETTINGS, layerIdFromThemeKey } from '@vyzorix/common/settings/color_settings.js';
+import { drawingSheetWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
 import {
   type PL_EDITOR_APP,
   PlEditorFrameWindow,
-} from '@ziroeda/pagelayout_editor/pl_editor_frame_ui.js';
-import { DS_DEFAULT_TOOLBARS } from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_frame_ui.js';
+import { DS_DEFAULT_TOOLBARS } from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { pageFor } from '../../dialogs/prefs/registry.js';
 import { OpenFileDialog } from '../../fs/OpenFileDialog.js';
@@ -32,7 +32,7 @@ import {
   usePlEditorSettings,
   useUserColors,
 } from '../../prefs/useSettings.js';
-import { drawPanelWindow, loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
+import { drawPanelWindow, loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { useToolbarEntries } from '../../ui/useToolbarEntries.js';
 import { themeByLayer } from '../schematic/prefs/schColorLayers.js';

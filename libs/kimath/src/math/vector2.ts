@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * VECTOR2I, the integer 2D vector KiCad uses for board coordinates
@@ -9,7 +9,7 @@
  * see units.ts for our IU).
  */
 
-import { hypot } from '@ziroeda/libc/libm.js';
+import { hypot } from '@vyzorix/libc/libm.js';
 import { INT_MAX, INT_MIN, KiROUND, rescale64, toInt } from './util.js';
 
 /** 2D point/vector in integer internal units (100 nm). Immutable variant. */

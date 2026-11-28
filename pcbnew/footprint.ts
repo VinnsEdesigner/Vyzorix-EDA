@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/footprint.h` / `footprint.cpp`: `FOOTPRINT`, over
@@ -19,29 +19,29 @@
  * `OUTLINE_FONT::GetEmbeddingPermission`.
  */
 
-import { ptrLess } from '@ziroeda/core/kicad_algo.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
+import { ptrLess } from '@vyzorix/core/kicad_algo.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
 import {
   FOOTPRINT_CHOOSER_FRAME_NAME,
   FOOTPRINT_EDIT_FRAME_NAME,
   FOOTPRINT_VIEWER_FRAME_NAME,
-} from '@ziroeda/common/eda_draw_frame.js';
-import type { EDA_DRAW_FRAME_LIKE, INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { EDA_ITEM, INSPECT_RESULT, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+} from '@vyzorix/common/eda_draw_frame.js';
+import type { EDA_DRAW_FRAME_LIKE, INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { EDA_ITEM, INSPECT_RESULT, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   COURTYARD_CONFLICT,
   MALFORMED_B_COURTYARD,
   MALFORMED_COURTYARDS,
   MALFORMED_F_COURTYARD,
   STRUCT_DELETED,
-} from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { type KIID, newKiid, niluuid } from '@ziroeda/common/kiid.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { type KIID, newKiid, niluuid } from '@vyzorix/common/kiid.js';
 import {
   FLASHING,
   FlipLayer,
@@ -50,9 +50,9 @@ import {
   IsCopperLayer,
   IsValidLayer,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -67,38 +67,38 @@ import {
   TYPE_OPT_DOUBLE,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { type SearchTerm, searchTerm } from '@ziroeda/common/eda_pattern_match.js';
-import { GetRefDesPrefix } from '@ziroeda/common/refdes_utils.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { type SearchTerm, searchTerm } from '@vyzorix/common/eda_pattern_match.js';
+import { GetRefDesPrefix } from '@vyzorix/common/refdes_utils.js';
 import {
   GetDefaultVariantName,
   formatG,
   getTrailingInt,
   strNumCmp,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { FLIP_DIRECTION, MIRRORVAL } from '@ziroeda/core/mirror.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { buildConvexHullOfPolySet } from '@ziroeda/kimath/src/geometry/convex_hull.js';
-import { ANGLE_0, ANGLE_180, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_BoxHitTestChain } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { FLIP_DIRECTION, MIRRORVAL } from '@vyzorix/core/mirror.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { buildConvexHullOfPolySet } from '@vyzorix/kimath/src/geometry/convex_hull.js';
+import { ANGLE_0, ANGLE_180, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_BoxHitTestChain } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   type HASH_128,
   SHAPE_POLY_SET,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { type VECTOR2I, add, equal, sub } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { type VECTOR2I, add, equal, sub } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from './board.js';
 import type { COMPONENT_CLASS } from './component_classes/component_class.js';
 import { COMPONENT_CLASS_CACHE_PROXY } from './component_classes/component_class_cache_proxy.js';
@@ -124,11 +124,11 @@ import { PCB_TEXTBOX } from './pcb_textbox.js';
 import type { PCB_TRACK } from './pcb_track.js';
 import { ZONE } from './zone.js';
 import { ZONE_CONNECTION } from './zones.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // `class FOOTPRINT : public BOARD_ITEM_CONTAINER, public EMBEDDED_FILES`
 // biome-ignore lint/suspicious/noUnsafeDeclarationMerging: TS multiple inheritance (EMBEDDED_FILES mixin)

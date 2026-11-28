@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Inactive Layer View Mode" dims by MIXING toward the background, not by alpha.
@@ -30,8 +30,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parseColor4d, toCss, mix } from '@ziroeda/common/gal/color4d.js';
-import { HI_CONTRAST_FACTOR, hiContrastColor } from '@ziroeda/common/render_settings.js';
+import { parseColor4d, toCss, mix } from '@vyzorix/common/gal/color4d.js';
+import { HI_CONTRAST_FACTOR, hiContrastColor } from '@vyzorix/common/render_settings.js';
 
 const src = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../../designer/src/${rel}`, import.meta.url)), 'utf8');

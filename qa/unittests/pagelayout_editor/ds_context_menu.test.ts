@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DSP-14 — the Drawing Sheet Editor's canvas context menu, which did not exist:
@@ -18,20 +18,20 @@ import { describe, expect, it, vi } from 'vitest';
 // `EDA_DRAW_FRAME::AddStandardSubMenus`, so they live in one shared module and
 // the test reads them from there — the same rows the PCB editor's menu ends
 // with.
-import { gridSubMenu, zoomSubMenu } from '@ziroeda/common/eda_draw_frame_submenus.js';
+import { gridSubMenu, zoomSubMenu } from '@vyzorix/common/eda_draw_frame_submenus.js';
 // Both of these used to be a second copy inside ds_context_menu.ts. They are
 // `common/` helpers upstream, so there is one copy now and the test reads it
 // from where it lives.
-import { gridChoiceLabel, secondaryUnits } from '@ziroeda/common/settings/grid_settings_ui.js';
-import { PCB_IU_PER_MM, PL_IU_PER_MM } from '@ziroeda/common';
+import { gridChoiceLabel, secondaryUnits } from '@vyzorix/common/settings/grid_settings_ui.js';
+import { PCB_IU_PER_MM, PL_IU_PER_MM } from '@vyzorix/common';
 import {
   ZOOM_LIST,
   nextZoomPreset,
   zoomPresetLabel,
   isZoomPresetChecked,
-} from '@ziroeda/common/settings/zoom_settings.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/common/settings/zoom_settings.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 
 const noop = (): void => {};
 

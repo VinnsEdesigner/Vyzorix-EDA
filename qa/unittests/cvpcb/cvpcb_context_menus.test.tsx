@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two right-click menus of Assign Footprints, and the one action on both of
@@ -16,14 +16,14 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { DialogAssignFootprints, type CVPCB_APP } from '@ziroeda/cvpcb/cvpcb_mainframe_ui.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { DialogAssignFootprints, type CVPCB_APP } from '@vyzorix/cvpcb/cvpcb_mainframe_ui.js';
 import {
   cvpcbFootprintsContextMenu,
   cvpcbSymbolsContextMenu,
   type CvpcbContextMenuActions,
-} from '@ziroeda/cvpcb/cvpcb_mainframe.js';
+} from '@vyzorix/cvpcb/cvpcb_mainframe.js';
 
 /** Mirrors `CvpcbWidened` (`cvpcb_mainframe_ui.tsx`), which is not exported:
  *  the stub below has to widen its `useState` the same way the real

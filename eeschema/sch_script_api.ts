@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import type { SCH_SCREEN } from './sch_screen.js';
 import { ERC_TESTER } from './erc/erc.js';
 import { SHEETLIST_ERC_ITEMS_PROVIDER } from './erc/erc_settings.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCHEMATIC } from './schematic.js';
 import { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_PIN } from './sch_pin.js';

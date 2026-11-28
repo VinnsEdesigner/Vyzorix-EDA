@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Shared input/output widgets and number formatting for the calculator
@@ -9,11 +9,11 @@
  */
 
 import { useEffect, useRef, useState, type CSSProperties, type JSX, type ReactNode } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { printfG } from '@ziroeda/pcb_calculator';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { printfG } from '@vyzorix/pcb_calculator';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
 import { type UnitOpt, unitIndex } from './unit_selector.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Parse a user-typed number; returns NaN for empty/invalid text. */
 export const parseNum = (s: string): number => {

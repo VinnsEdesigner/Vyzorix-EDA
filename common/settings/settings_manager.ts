@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/settings/settings_manager.cpp` + `include/settings/settings_manager.h`:
@@ -18,8 +18,8 @@ import { PgmOrNull } from '../pgm_base.js';
 import { PROJECT, PROJECT_VAR_NAME } from '../project.js';
 import { PROJECT_FILE, PROJECT_FILE_EXTENSION } from '../project/project_file.js';
 import { PROJECT_LOCAL_SETTINGS } from '../project/project_local_settings.js';
-import { wxSetWorkingDirectory } from '@ziroeda/wx/filefn.js';
-import { wxSetEnv } from '@ziroeda/wx/utils.js';
+import { wxSetWorkingDirectory } from '@vyzorix/wx/filefn.js';
+import { wxSetEnv } from '@vyzorix/wx/utils.js';
 import { COLOR_SETTINGS } from './color_settings.js';
 import { JSON_SETTINGS } from './json_settings.js';
 import type { JsonObject, JsonValue } from './json_settings_internals.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GRID_HELPER` - `include/tool/grid_helper.h` + `common/tool/grid_helper.cpp`:
@@ -42,14 +42,14 @@
  * no behaviour.
  */
 
-import { PT_NONE, type TYPED_POINT2I } from '@ziroeda/kimath/src/geometry/point_types.js';
-import { KiROUND, INT_MIN } from '@ziroeda/kimath/src/math/util.js';
+import { PT_NONE, type TYPED_POINT2I } from '@vyzorix/kimath/src/geometry/point_types.js';
+import { KiROUND, INT_MIN } from '@vyzorix/kimath/src/math/util.js';
 import {
   type VECTOR2I,
   type Vec2,
   equal as vecEqual,
   toVECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import type { EDA_ITEM } from '../eda_item.js';
 import { CONSTRUCTION_GEOM } from '../preview_items/construction_geom.js';
 import { SNAP_MANAGER } from './construction_manager.js';

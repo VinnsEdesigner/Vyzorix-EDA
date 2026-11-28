@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/tool/zoom_menu.cpp` + `include/tool/zoom_menu.h`: `ZOOM_MENU`, the
@@ -7,15 +7,15 @@
  * zoom preset, the one within 10 % of the current zoom checked.
  */
 
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import { main_id } from '../id.js';
 import type { APP_SETTINGS_BASE } from '../settings/app_settings.js';
-import { wxItemKind, type wxMenuEvent } from '@ziroeda/wx/menu.js';
+import { wxItemKind, type wxMenuEvent } from '@vyzorix/wx/menu.js';
 import { ACTION_MENU } from './action_menu.js';
 import { ACTIONS } from './actions.js';
 import type { TOOL_EVENT } from './tool_event.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What ZOOM_MENU asks of `EDA_DRAW_FRAME`. */
 export interface ZOOM_MENU_PARENT {

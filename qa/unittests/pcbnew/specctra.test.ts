@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `specctra.cpp` / `specctra.h` and the DSN lexer's Specctra mode. Expected
@@ -8,8 +8,8 @@
  * `specctra_oracle.test.ts`.
  */
 import { describe, expect, it } from 'vitest';
-import { DSNLEXER, T } from '@ziroeda/common/dsnlexer.js';
-import { OUTPUTFORMATTER, STRING_FORMATTER } from '@ziroeda/common/richio.js';
+import { DSNLEXER, T } from '@vyzorix/common/dsnlexer.js';
+import { OUTPUTFORMATTER, STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import {
   PATH,
   POINT,
@@ -18,7 +18,7 @@ import {
   SPECCTRA_KEYWORDS,
   UNIT_RES,
   VIA,
-} from '@ziroeda/pcbnew/specctra_import_export/specctra.js';
+} from '@vyzorix/pcbnew/specctra_import_export/specctra.js';
 
 const fmt = (f: (o: STRING_FORMATTER) => void): string => {
   const o = new STRING_FORMATTER('"');

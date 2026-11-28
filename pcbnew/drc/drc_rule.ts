@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_rule.h` + `drc_rule.cpp`: DRC_RULE, DRC_CONSTRAINT and the
@@ -9,15 +9,15 @@
  * The plain-object rule set the older, view-based engine reads is
  * `drc_rule_view.ts`; it goes with that engine (#636 stage 4).
  */
-import { type KIID, niluuid } from '@ziroeda/common/kiid.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_UNDEFINED, type Severity } from '@ziroeda/common/reporter.js';
-import { MINOPTMAX } from '@ziroeda/core/minoptmax.js';
+import { type KIID, niluuid } from '@vyzorix/common/kiid.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_UNDEFINED, type Severity } from '@vyzorix/common/reporter.js';
+import { MINOPTMAX } from '@vyzorix/core/minoptmax.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { ZONE_CONNECTION } from '../zones.js';
 import type { DRC_RULE_CONDITION } from './drc_rule_condition.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export enum DRC_CONSTRAINT_T {
   NULL_CONSTRAINT = 0,

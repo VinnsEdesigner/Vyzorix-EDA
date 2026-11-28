@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets 3.2.4 src/common/gifdecod.cpp, copyright Guillermo Rodriguez
 // Garcia and Vaclav Slavik (wxWindows Library Licence).
 /**

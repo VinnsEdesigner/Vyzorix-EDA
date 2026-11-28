@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/gal/gal_print.h`: `KIGFX::PRINT_CONTEXT` and `KIGFX::GAL_PRINT`,
@@ -12,8 +12,8 @@
  * the drawn canvases into printed pages is the printout's business.
  */
 
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { CAIRO_SURFACE_BACKING } from '@ziroeda/cairo/cairo.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { CAIRO_SURFACE_BACKING } from '@vyzorix/cairo/cairo.js';
 import { CAIRO_PRINT_CTX, CAIRO_PRINT_GAL } from './cairo/cairo_print.js';
 import type { GAL_DISPLAY_OPTIONS } from './gal_display_options.js';
 import type { GAL } from './graphics_abstraction_layer.js';

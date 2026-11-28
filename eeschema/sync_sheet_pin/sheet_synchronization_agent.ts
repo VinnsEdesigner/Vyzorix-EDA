@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sync_sheet_pin/sheet_synchronization_agent.h` / `.cpp`: what the Synchronize Sheet
@@ -7,12 +7,12 @@
  * SCH_DRAWING_TOOLS::doSyncSheetsPins hands it. A sheet pin lives on the parent sheet, so its
  * path loses the last sheet before the callback sees it.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import {
   type SHEET_SYNCHRONIZATION_ITEM,
   SHEET_SYNCHRONIZATION_ITEM_KIND,

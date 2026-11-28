@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_DEFAULTS_BASE` (pcbnew/dialogs/panel_setup_defaults_base.cpp): a scrolled window
  * whose m_scrollSizer is empty in the base. PANEL_SETUP_DEFAULTS adds the three panels to it.
  */
 import type { JSX, ReactNode } from 'react';
-import { wxALL, wxEXPAND, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { ScrolledWindow } from '@ziroeda/wx/scrolwin.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
+import { wxALL, wxEXPAND, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { ScrolledWindow } from '@vyzorix/wx/scrolwin.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
 
 export interface PANEL_SETUP_DEFAULTS_BASE_PROPS {
   /** What the class Add()s to m_scrollSizer. */

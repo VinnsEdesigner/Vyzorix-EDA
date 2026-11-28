@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `cvpcb/cvpcb.cpp`: the cvpcb KIFACE - here only `IfaceOrAddress`, and the one address it
@@ -11,11 +11,11 @@
  * have theirs handed in. `CreateKiWindow` / `OnKifaceStart` stay with the program, which mounts
  * the frames itself.
  */
-import type { KIFACE } from '@ziroeda/common/kiway.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import { KIFACE_ADDR_ID } from '@ziroeda/include/kiface_ids.js';
-import type { FOOTPRINT_LIBRARY_ADAPTER } from '@ziroeda/pcbnew/footprint_library_adapter.js';
+import type { KIFACE } from '@vyzorix/common/kiway.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import { KIFACE_ADDR_ID } from '@vyzorix/include/kiface_ids.js';
+import type { FOOTPRINT_LIBRARY_ADAPTER } from '@vyzorix/pcbnew/footprint_library_adapter.js';
 
 /** `testFootprintLink( aFootprint, aProject )` (cvpcb.cpp:40), against the project's adapter. */
 export function testFootprintLink(aFootprint: string, aAdapter: FOOTPRINT_LIBRARY_ADAPTER): number {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SEG` answers from doubles whenever it can prove the double is the exact
  * integer, and from BigInt otherwise. The two paths must not disagree by one
@@ -16,8 +16,8 @@
  * segment a metre long puts every product past 2^53 and must fall back.
  */
 import { describe, expect, it } from 'vitest';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /**
  * `KiROUND` (`math/util.h`): `v < 0 ? ceil( v - 0.5 ) : floor( v + 0.5 )`,

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Esc and the search box. LIB_TREE itself has no Escape (lib_tree.cpp's onQueryCharHook handles
@@ -15,9 +15,9 @@
  */
 import { afterEach, expect, it } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { makeItemNode } from '@ziroeda/common/lib_tree_model.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
+import { makeItemNode } from '@vyzorix/common/lib_tree_model.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
 
 afterEach(cleanup);
 

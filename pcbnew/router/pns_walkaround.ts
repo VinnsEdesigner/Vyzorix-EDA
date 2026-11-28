@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Routing a line around an obstacle.
@@ -68,9 +68,9 @@ import {
   pointOnEdge,
   splitAt,
   type Chain,
-} from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import { hullIntersection } from './pns_utils.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** How a point stands relative to the hull. */
 enum VertexType {

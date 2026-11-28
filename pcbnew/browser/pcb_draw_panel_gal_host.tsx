@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The canvas a PCB_BASE_FRAME draws on: what each frame's constructor does
@@ -15,7 +15,7 @@
  */
 
 import { type RefObject, useEffect, useState } from 'react';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { createPcbDrawPanel, loadBitmapFontImage } from './pcb_canvas.js';
 import type { PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic Setup > Violation Severity.
@@ -19,11 +19,11 @@
 
 import { useMemo, type JSX } from 'react';
 import { ERC_ITEMS, type ErcSettings, type ErcSeverityLevel } from '../index.js';
-import { PanelSetupSeverities as SharedPanelSetupSeverities } from '@ziroeda/common/dialogs/panel_setup_severities.js';
+import { PanelSetupSeverities as SharedPanelSetupSeverities } from '@vyzorix/common/dialogs/panel_setup_severities.js';
 import {
   groupSeverityItems,
   type SeverityGroup,
-} from '@ziroeda/common/dialogs/panel_setup_severities.js';
+} from '@vyzorix/common/dialogs/panel_setup_severities.js';
 
 interface Props {
   settings: ErcSettings;

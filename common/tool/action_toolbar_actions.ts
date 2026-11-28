@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The three strings a toolbar button's tooltip is built from, per toolbar id.
@@ -32,8 +32,8 @@
  */
 
 import { buttonTooltipFor, translateTooltip } from './tool_action_tooltip.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** One TOOL_ACTION's tooltip parts. */
 export interface ToolbarAction {

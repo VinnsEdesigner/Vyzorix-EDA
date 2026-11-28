@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SYMBOL_TREE_MODEL_ADAPTER` (eeschema/symbol_tree_model_adapter.cpp):
  * the constructor's columns, `AddLibraries`' LOADED-only rule and its one
  * second retry timer, and the item nodes it builds.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import type { LibIndexEntry } from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import type { LibTreeItem } from '@ziroeda/eeschema/lib_tree_item.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import type { LibIndexEntry } from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import type { LibTreeItem } from '@vyzorix/eeschema/lib_tree_item.js';
 import {
   PENDING_LIBRARY_POLL_MS,
   SYMBOL_TREE_MODEL_ADAPTER,
   type SYMBOL_TREE_LIBRARY_SOURCE,
   addUnitRows,
   populateItemNode,
-} from '@ziroeda/eeschema/symbol_tree_model_adapter.js';
+} from '@vyzorix/eeschema/symbol_tree_model_adapter.js';
 
 const item = (name: string, over: Partial<LibTreeItem> = {}): LibTreeItem => ({
   name,

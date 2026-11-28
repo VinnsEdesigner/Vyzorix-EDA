@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_EESCHEMA_ANNOTATION_OPTIONS_BASE`
@@ -8,7 +8,7 @@
  * page: Schematic Setup's paged dialog owns the frame and the buttons, so there is no DialogShim.
  */
 import type { JSX } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
 import {
   type CHECK,
   CheckBox,
@@ -19,7 +19,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -30,9 +30,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, GridBagSizer, SizerItem, Spacer, StretchSpacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, GridBagSizer, SizerItem, Spacer, StretchSpacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** m_choiceSeparatorRefIdChoices. */
 const UNIT_NOTATIONS = ['A', '.A', '-A', '_A', '.1', '-1', '_1'];

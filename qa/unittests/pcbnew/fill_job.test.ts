@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A fill run as a job (pcbnew/browser/fill_job.ts) and installed with applyFillJobResult leaves
  * the board exactly as ZONE_FILLER::Fill run in place does: every zone's fill state - the
@@ -9,26 +9,26 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ZONE_LAYER_OVERRIDE } from '@ziroeda/pcbnew/board_item.js';
-import { loadBoardForDrc } from '@ziroeda/pcbnew/browser/drc_job.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ZONE_LAYER_OVERRIDE } from '@vyzorix/pcbnew/board_item.js';
+import { loadBoardForDrc } from '@vyzorix/pcbnew/browser/drc_job.js';
 import {
   type FILL_JOB_REQUEST,
   applyFillJobResult,
   runFillJob,
-} from '@ziroeda/pcbnew/browser/fill_job.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ISLAND_REMOVAL_MODE } from '@ziroeda/pcbnew/zone_settings.js';
+} from '@vyzorix/pcbnew/browser/fill_job.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ISLAND_REMOVAL_MODE } from '@vyzorix/pcbnew/zone_settings.js';
 import {
   CTL_ENUMERATE_LAYERS,
   CTL_FOR_BOARD,
   FormatBoard,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ZONE_FILLER } from '@ziroeda/pcbnew/zone_filler.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ZONE_FILLER } from '@vyzorix/pcbnew/zone_filler.js';
 import { describe, expect, it } from 'vitest';
 
 const DATA = resolve(import.meta.dirname, '../../data/zone_fill');

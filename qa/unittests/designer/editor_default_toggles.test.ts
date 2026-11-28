@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What each drawing frame's left toolbar looks like the moment it opens.
@@ -29,20 +29,20 @@ import {
   DEFAULT_TOGGLES as PCB_TOGGLES,
   isStoredPcbToggle,
   RADIO_GROUPS as PCB_GROUPS,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
 import {
   applyToggle as fpApplyToggle,
   DEFAULT_TOGGLES as FP_TOGGLES,
   fpTogglesFromSettings,
   RADIO_GROUPS as FP_GROUPS,
-} from '@ziroeda/pcbnew/footprint_edit_frame.js';
+} from '@vyzorix/pcbnew/footprint_edit_frame.js';
 import {
   persistSymbolToggle,
   symbolTogglesFromSettings,
-} from '@ziroeda/eeschema/symbol_editor/toggles.js';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { PCB_LEFT_TOOLBAR } from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
-import { LEFT_TOOLBAR as SCH_LEFT_TOOLBAR_ENTRIES } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/toggles.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { PCB_LEFT_TOOLBAR } from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
+import { LEFT_TOOLBAR as SCH_LEFT_TOOLBAR_ENTRIES } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 
 const sorted = (s: Iterable<string>): string[] => [...s].sort();
 

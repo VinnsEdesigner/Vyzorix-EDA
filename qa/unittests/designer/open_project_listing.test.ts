@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Open Existing Project lists projects, and nothing that only looks like one.
@@ -19,9 +19,9 @@ import {
   USER_DIRS,
   isReservedRootName,
   projectsOnlyFileSystem,
-} from '@ziroeda/designer/src/fs/chooser_places.js';
-import { newProjectFolderName } from '@ziroeda/designer/src/home/new_project.js';
-import type { Entry, FileSystem } from '@ziroeda/designer/src/fs/filesystem.js';
+} from '@vyzorix/designer/src/fs/chooser_places.js';
+import { newProjectFolderName } from '@vyzorix/designer/src/home/new_project.js';
+import type { Entry, FileSystem } from '@vyzorix/designer/src/fs/filesystem.js';
 
 const folder = (name: string, path = `/${name}`): Entry => ({
   name,

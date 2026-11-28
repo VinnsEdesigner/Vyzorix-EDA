@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The kimath primitives the teardrop generator is built on: the convex hull,
@@ -7,16 +7,16 @@
  * flattener.
  */
 import { describe, it, expect } from 'vitest';
-import { buildConvexHull } from '@ziroeda/kimath/src/geometry/convex_hull.js';
-import { chainArea, chainIntersect, segIntersect } from '@ziroeda/kimath/src/geometry/seg.js';
+import { buildConvexHull } from '@vyzorix/kimath/src/geometry/convex_hull.js';
+import { chainArea, chainIntersect, segIntersect } from '@vyzorix/kimath/src/geometry/seg.js';
 import {
   circleToEndSegmentDeltaRadius,
   ErrorLoc,
   getArcToSegmentCount,
   transformCircleToPolygon,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 
 describe('KiROUND', () => {
   it('rounds halves away from zero, unlike Math.round', () => {

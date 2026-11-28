@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_UPDATE_PCB's window (dialog_update_pcb.cpp) on its base: a dry run on open, every option
@@ -9,11 +9,11 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { RPT_SEVERITY_ACTION } from '@ziroeda/common/reporter.js';
+import { RPT_SEVERITY_ACTION } from '@vyzorix/common/reporter.js';
 import {
   DialogUpdatePcb,
   type UpdatePcbOptions,
-} from '@ziroeda/pcbnew/dialogs/dialog_update_pcb.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_update_pcb.js';
 
 afterEach(cleanup);
 

@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_pad.cpp` / `.h`: a `pad` and its `padStyleDef`.
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { ANGLE_0, EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { ANGLE_0, EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import { FOOTPRINT } from '../../footprint.js';

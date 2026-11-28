@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * WHERE the preload is fired from.
@@ -20,8 +20,8 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { backgroundJobsMonitor } from '@ziroeda/common/background_jobs_monitor.js';
-import { PRELOAD_JOB_NAME } from '@ziroeda/designer/src/libraryPreload.js';
+import { backgroundJobsMonitor } from '@vyzorix/common/background_jobs_monitor.js';
+import { PRELOAD_JOB_NAME } from '@vyzorix/designer/src/libraryPreload.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../../designer/src/${rel}`, import.meta.url)), 'utf8');
@@ -107,7 +107,7 @@ describe('firing it puts a job on the monitor and takes it off again', () => {
     });
 
     const { preloadSchematicLibraries } = await import(
-      '@ziroeda/designer/src/editors/schematic/preload.js'
+      '@vyzorix/designer/src/editors/schematic/preload.js'
     );
     preloadSchematicLibraries([
       { symbols: [{ libId: 'Device:R', fields: [{ key: 'Footprint', value: '' }] }] } as never,

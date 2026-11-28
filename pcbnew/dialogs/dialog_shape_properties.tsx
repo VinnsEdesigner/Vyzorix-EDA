@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHAPE_PROPERTIES` (pcbnew/dialogs/dialog_shape_properties.cpp): the GEOM_SYNCERs that
@@ -7,30 +7,30 @@
  * PCB_SHAPE, and its window on DIALOG_SHAPE_PROPERTIES_BASE.
  */
 import { type JSX, useState } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { IN_EDIT } from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T, UI_FILL_MODE } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale, stringFromValue } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { IsCopperLayer, IsExternalCopperLayer } from '@ziroeda/common/layer_id.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { LINE_STYLE, LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
-import { EVENTS } from '@ziroeda/common/tool/tool_event.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcCenterFromAngle, GetRotated } from '@ziroeda/kimath/src/trigo.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T, UI_FILL_MODE } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale, stringFromValue } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { IsCopperLayer, IsExternalCopperLayer } from '@vyzorix/common/layer_id.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
+import { EVENTS } from '@vyzorix/common/tool/tool_event.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcCenterFromAngle, GetRotated } from '@vyzorix/kimath/src/trigo.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import { pcbUnitText, pcbUnitValue } from '../pcb_unit_binder.js';
 import { DIALOG_SHAPE_PROPERTIES_BASE } from './dialog_shape_properties_base.js';
 import type { TransferResult } from './dialog_text_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A UNIT_BINDER over one generated wxTextCtrl: its label and the text it holds. */
 export interface BOUND_CONTROL {

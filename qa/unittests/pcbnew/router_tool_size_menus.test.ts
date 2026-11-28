@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ROUTER_TOOL`'s `TRACK_WIDTH_MENU` and `DIFF_PAIR_MENU`
@@ -14,18 +14,18 @@
  * is worth a test.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   BOARD_DESIGN_SETTINGS,
   DIFF_PAIR_DIMENSION,
   VIA_DIMENSION,
-} from '@ziroeda/pcbnew/board_design_settings.js';
+} from '@vyzorix/pcbnew/board_design_settings.js';
 import {
   NextDiffPairIndex,
   NextTrackWidthIndex,
   UseNetclassTrackAndVia,
-} from '@ziroeda/pcbnew/tools/board_editor_control.js';
-import { diffPairMenuItems, trackWidthMenuItems } from '@ziroeda/pcbnew/router/router_tool.js';
+} from '@vyzorix/pcbnew/tools/board_editor_control.js';
+import { diffPairMenuItems, trackWidthMenuItems } from '@vyzorix/pcbnew/router/router_tool.js';
 
 const MM = (n: number): number => mmToIU(n);
 

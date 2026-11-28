@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_DRAWING_TOOLS members that build a hierarchy (sch_drawing_tools.cpp): DrawSheet
@@ -7,15 +7,15 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { LABEL_FLAG_SHAPE } from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SHEET_SIDE } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import { drawSheet, newHierLabel } from '@ziroeda/ai/sch_hierarchy.js';
-import { SCH_DRAWING_TOOLS } from '@ziroeda/eeschema/tools/sch_drawing_tools.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { LABEL_FLAG_SHAPE } from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SHEET_SIDE } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import { drawSheet, newHierLabel } from '@vyzorix/ai/sch_hierarchy.js';
+import { SCH_DRAWING_TOOLS } from '@vyzorix/eeschema/tools/sch_drawing_tools.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const ORACLE = resolve(__dirname, '../../data/eeschema/netlist_oracle/complex_hierarchy');

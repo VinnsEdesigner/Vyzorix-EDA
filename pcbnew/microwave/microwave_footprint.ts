@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/microwave/microwave_footprint.cpp`: `MICROWAVE_TOOL::createFootprint`
@@ -7,18 +7,18 @@
  * of MICROWAVE_TOOL split across four .cpp files; here each is a function over
  * the tool's {@link MICROWAVE_HOST}, which `MICROWAVE_TOOL` calls.
  */
-import { EDA_ANGLE, ANGLE_0, ANGLE_180 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { EDA_ANGLE, ANGLE_0, ANGLE_180 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import { FP_EXCLUDE_FROM_BOM, FP_EXCLUDE_FROM_POS_FILES, type FOOTPRINT } from '../footprint.js';
 import { PAD } from '../pad.js';
 import { PAD_ATTRIB, PAD_SHAPE, PADSTACK } from '../padstack.js';
 import { ADD_MODE } from '../board_item_container.js';
 import { MICROWAVE_FOOTPRINT_SHAPE } from '../tools/pcb_actions.js';
 import type { MICROWAVE_HOST } from './microwave_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `MICROWAVE_TOOL::createFootprint`. Null when the user cancels or aborts. */
 export async function createFootprint(

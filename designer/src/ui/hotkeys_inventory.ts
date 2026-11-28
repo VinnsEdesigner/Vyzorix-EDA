@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every command the app has, collected the way DIALOG_LIST_HOTKEYS collects
@@ -30,14 +30,14 @@
  * transcription cannot be kept honest, and this one had drifted from the menus
  * it claimed to describe within a day of being written.
  */
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import { TOOLBAR_ACTIONS } from '@ziroeda/common/tool/action_toolbar_actions.js';
-import { DEFAULT_LANGUAGE } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { browserSafeKey } from '@ziroeda/common/browser_reserved.js';
-import { hotkeyListName } from '@ziroeda/common/tool/action_menu_key_names.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import { TOOLBAR_ACTIONS } from '@vyzorix/common/tool/action_toolbar_actions.js';
+import { DEFAULT_LANGUAGE } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { browserSafeKey } from '@vyzorix/common/browser_reserved.js';
+import { hotkeyListName } from '@vyzorix/common/tool/action_menu_key_names.js';
 import { buildManagerMenus } from '../home/menubar.js';
-import { TOOL_HOTKEYS, buildMenus as buildSchMenus } from '@ziroeda/eeschema/menubar.js';
+import { TOOL_HOTKEYS, buildMenus as buildSchMenus } from '@vyzorix/eeschema/menubar.js';
 import {
   APP_ORDER,
   APP_REGISTRIES,
@@ -46,14 +46,14 @@ import {
   type AppKey,
   type RegistryAction,
 } from './hotkey_apps.js';
-import { TOP_TOOLBAR, LEFT_TOOLBAR, RIGHT_TOOLBAR } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+import { TOP_TOOLBAR, LEFT_TOOLBAR, RIGHT_TOOLBAR } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 import {
   PCB_TOP_TOOLBAR,
   PCB_LEFT_TOOLBAR,
   PCB_RIGHT_TOOLBAR,
-} from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
-import { VIEWER3D_TOP_TOOLBAR } from '@ziroeda/3d-viewer/toolbars_3d.js';
-import { buildViewer3DMenus } from '@ziroeda/3d-viewer/3d_menubar.js';
+} from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
+import { VIEWER3D_TOP_TOOLBAR } from '@vyzorix/3d-viewer/toolbars_3d.js';
+import { buildViewer3DMenus } from '@vyzorix/3d-viewer/3d_menubar.js';
 // HOTKEY_STORE's model (common/hotkey_store.cpp) lives in common/; this module
 // is the app's actions list that fills it.
 export {
@@ -62,30 +62,30 @@ export {
   type HotkeyEntry,
   type HotkeyOverrides,
   type HotkeySection,
-} from '@ziroeda/common/hotkey_store.js';
-import type { HotkeyEntry, HotkeyOverrides, HotkeySection } from '@ziroeda/common/hotkey_store.js';
+} from '@vyzorix/common/hotkey_store.js';
+import type { HotkeyEntry, HotkeyOverrides, HotkeySection } from '@vyzorix/common/hotkey_store.js';
 import {
   SYM_TOP_TOOLBAR,
   SYM_LEFT_TOOLBAR,
   SYM_RIGHT_TOOLBAR,
-} from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
 import {
   FP_TOP_TOOLBAR,
   FP_LEFT_TOOLBAR,
   FP_RIGHT_TOOLBAR,
-} from '@ziroeda/pcbnew/toolbars_footprint_editor.js';
+} from '@vyzorix/pcbnew/toolbars_footprint_editor.js';
 import {
   GBR_TOP_TOOLBAR,
   GBR_TOP_AUX_TOOLBAR,
   GBR_LEFT_TOOLBAR,
-} from '@ziroeda/gerbview/toolbars_gerber.js';
+} from '@vyzorix/gerbview/toolbars_gerber.js';
 import {
   DS_TOP_TOOLBAR,
   DS_LEFT_TOOLBAR,
   DS_RIGHT_TOOLBAR,
-} from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * A row while it is still being collected, carrying where its name came from.

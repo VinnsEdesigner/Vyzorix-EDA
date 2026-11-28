@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol Properties editing: the editSymbolProperties command (ported from
@@ -7,10 +7,10 @@
  * writer, and the SCH_FIELD bounding-box/justification geometry.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { restoreSymbols } from '@ziroeda/eeschema/tools/properties.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { restoreSymbols } from '@vyzorix/eeschema/tools/properties.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
 import {
   fieldTextBox,
   fieldBoundingBox,
@@ -19,8 +19,8 @@ import {
   fieldShownText,
   effectiveHorizJustify,
   isHorizJustifyFlipped,
-} from '@ziroeda/eeschema/fieldbox.js';
-import type { SchField, SchSymbol } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/fieldbox.js';
+import type { SchField, SchSymbol } from '@vyzorix/eeschema/types.js';
 
 // A simple advance model for tests: each character is 0.8 em wide.
 const measure = (text: string, size: number): number => Math.round(text.length * 0.8 * size);

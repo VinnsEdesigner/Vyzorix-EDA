@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PAD_TOOL` (pcbnew/tools/pad_tool.h, pad_tool.cpp): the pad tools - copy,
@@ -15,37 +15,37 @@
  * answer re-runs the action with the parameters in hand, where the C++ just reads
  * them off the returned dialog).
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ENTERED } from '@ziroeda/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ENTERED } from '@vyzorix/common/eda_item_flags.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
   MD_CTRL,
   MD_SHIFT,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { niluuid, type KIID } from '@ziroeda/common/kiid.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { type RESET_REASON, RESET_REASON as RESET } from '@ziroeda/common/tool/tool_base.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { KeyNameFromKeyCode } from '@ziroeda/common/hotkeys_basic.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type Vec2 as VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { EuclideanNormI } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { niluuid, type KIID } from '@vyzorix/common/kiid.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { type RESET_REASON, RESET_REASON as RESET } from '@vyzorix/common/tool/tool_base.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { KeyNameFromKeyCode } from '@vyzorix/common/hotkeys_basic.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type Vec2 as VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { EuclideanNormI } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD } from '../board.js';
 import { DELETED_BOARD_ITEM, type BOARD_ITEM } from '../board_item.js';
@@ -75,8 +75,8 @@ import {
   INTERACTIVE_PLACER_BASE,
   PCB_TOOL_BASE,
 } from './pcb_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The window half of the tool: the modal dialogs `PAD_TOOL` shows and the infobar,

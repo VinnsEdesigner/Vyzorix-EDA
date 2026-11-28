@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/pl_editor.cpp`: the `pl_editor` KIFACE. Beyond the DSO
@@ -13,18 +13,18 @@
  *  - `SaveFileAs`: where a project's Save As puts one of its `.kicad_wks`.
  */
 import { createElement, type JSX } from 'react';
-import { PanelGridSettings } from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import { PanelToolbarCustomization } from '@ziroeda/common/dialogs/panel_toolbar_customization.js';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { toStatusUnits } from '@ziroeda/common/settings/app_settings_units.js';
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
-import type { CatalogueAction } from '@ziroeda/common/tool/action_toolbar_types.js';
+import { PanelGridSettings } from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import { PanelToolbarCustomization } from '@vyzorix/common/dialogs/panel_toolbar_customization.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { toStatusUnits } from '@vyzorix/common/settings/app_settings_units.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
+import type { CatalogueAction } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   resetToolbarsPanel,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import { resetPlEditorColorSettings } from './dialogs/panel_pl_editor_color_settings.js';
 import { PanelPlEditorColorSettings } from './dialogs/panel_pl_editor_color_settings_ui.js';
 import { resetPlEditorDisplayOptions } from './dialogs/panel_pl_editor_display_options.js';

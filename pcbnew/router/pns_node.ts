@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The router's model of the board: every item, filed spatially, plus the joint
@@ -74,7 +74,7 @@
  * `doAddVia`, `doAddArc`, `doAddHole`, and the private kind dispatcher `add` is
  * `addItem`. Everything else keeps upstream's name.
  */
-import { getShapeCollider } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { getShapeCollider } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { MinOptMax } from '../drc/drc_rule_view.js';
 import { hullIntersection } from './pns_utils.js';
 import { itemHull } from './pns_utils.js';
@@ -96,8 +96,8 @@ import { PnsVVia } from './pns_via.js';
 import type { PnsLinkedItem } from './pns_item.js';
 import type { PnsSolid } from './pns_solid.js';
 import type { PnsVia, ViaHandle } from './pns_via.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ----- design rules ------------------------------------------------------------
 

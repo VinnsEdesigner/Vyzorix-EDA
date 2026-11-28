@@ -3,12 +3,12 @@
  * its cursor and wrap, the status line, and the selection each hit makes.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DEFAULT_FIND_OPTIONS, DIALOG_FIND } from '@ziroeda/pcbnew/dialogs/dialog_find.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DEFAULT_FIND_OPTIONS, DIALOG_FIND } from '@vyzorix/pcbnew/dialogs/dialog_find.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 const fp = (aRef: string, aX: number, aN: number) => `
   (footprint "R" (layer "F.Cu") (at ${aX} 10) (uuid "00000000-0000-4000-8000-00000000000${aN}")

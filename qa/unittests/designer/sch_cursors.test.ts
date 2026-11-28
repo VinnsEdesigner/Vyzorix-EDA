@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which `KICURSOR` each schematic tool runs with.
@@ -19,7 +19,7 @@
  * the part that is really eeschema's.
  */
 import { describe, it, expect } from 'vitest';
-import { toolCursorName, toolCursor } from '@ziroeda/designer/src/editors/schematic/cursors.js';
+import { toolCursorName, toolCursor } from '@vyzorix/designer/src/editors/schematic/cursors.js';
 
 describe('toolCursorName', () => {
   it('gives the single-click placement tools KICURSOR::PLACE', () => {
@@ -108,7 +108,7 @@ describe('the interactive delete tool', () => {
  */
 describe('the schematic draws from CURSOR_STORE, not from a table of its own', () => {
   it('resolves a tool to exactly what the shared store returns', async () => {
-    const { kiCursor } = await import('@ziroeda/common/gal/kicursors.js');
+    const { kiCursor } = await import('@vyzorix/common/gal/kicursors.js');
     for (const tool of ['drawWire', 'placeSymbol', 'delete', 'placeText', 'select']) {
       expect(toolCursor(tool), tool).toBe(kiCursor(toolCursorName(tool)));
     }

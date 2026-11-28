@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Board Stackup > Board Finish. Counterpart:
@@ -22,8 +22,8 @@ import { PANEL_SETUP_BOARD_FINISH_BASE } from './panel_board_finish_base.js';
 import { GetStandardCopperFinishes } from './stackup_predefined_prms.js';
 import type { BOARD } from '../board.js';
 import type { BS_EDGE_CONNECTOR_CONSTRAINTS } from './board_stackup.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export interface BoardFinish {
   platedBoardEdge: boolean;

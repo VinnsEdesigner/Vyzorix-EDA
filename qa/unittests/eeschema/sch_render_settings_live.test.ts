@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_RENDER_SETTINGS (sch_render_settings.cpp/.h): the constructor's pens, LoadColors, and
  * the colour queries. Every number below is read off the C++ and default_values.h.
  */
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import {
   setEeschemaSettingsProvider,
   EESCHEMA_DEFAULTS,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { SCH_RENDER_SETTINGS, asSchRenderSettings } from '@ziroeda/eeschema/sch_render_settings.js';
-import { TRANSFORM } from '@ziroeda/kimath/src/transform.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { SCH_RENDER_SETTINGS, asSchRenderSettings } from '@vyzorix/eeschema/sch_render_settings.js';
+import { TRANSFORM } from '@vyzorix/kimath/src/transform.js';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const [DEFAULT_THEME, CLASSIC_THEME] = COLOR_SETTINGS.CreateBuiltinColorSettings();

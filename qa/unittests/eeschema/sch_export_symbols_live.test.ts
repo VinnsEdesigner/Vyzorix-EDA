@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_BASE_FRAME::SelectLibrary (sch_base_frame.cpp:715) and SCH_EDITOR_CONTROL::
@@ -11,26 +11,26 @@ import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { RSTRING_T } from '@ziroeda/common/project.js';
-import type { FILEDLG_HOOK_NEW_LIBRARY } from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { RSTRING_T } from '@vyzorix/common/project.js';
+import type { FILEDLG_HOOK_NEW_LIBRARY } from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
 import {
   MEMORY_FILESYSTEM,
   wxFileExists,
   wxMountFileSystem,
   wxReadFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { wxID_CANCEL, wxID_HIGHEST, wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { EDA_LIST_DIALOG_ARG } from '@ziroeda/eeschema/sch_base_frame.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
+} from '@vyzorix/wx/filefn.js';
+import { wxID_CANCEL, wxID_HIGHEST, wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { EDA_LIST_DIALOG_ARG } from '@vyzorix/eeschema/sch_base_frame.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 
 const ORACLE = resolve(__dirname, '../../data/eeschema/netlist_oracle/complex_hierarchy');

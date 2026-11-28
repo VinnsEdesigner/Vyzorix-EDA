@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "E-Series" memo panel, the IEC 60063 preferred values.
@@ -24,10 +24,10 @@
  * added proportion 1 wxEXPAND with a 100 px minimum (base:66-70).
  */
 
-import { changeLightness, rgb8ToCss, rgbFromBgrHex } from '@ziroeda/common';
-import { E12_VALUES, E24_VALUES, E96_VALUES, ESERIES_DISPLAY_SCALE } from '@ziroeda/pcb_calculator';
+import { changeLightness, rgb8ToCss, rgbFromBgrHex } from '@vyzorix/common';
+import { E12_VALUES, E24_VALUES, E96_VALUES, ESERIES_DISPLAY_SCALE } from '@vyzorix/pcb_calculator';
 import type { JSX } from 'react';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * [data] the seven column colours, `wxColour( 0xBBGGRR )` literals from

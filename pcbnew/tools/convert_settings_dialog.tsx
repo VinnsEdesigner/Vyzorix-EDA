@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CONVERT_SETTINGS_DIALOG` (`pcbnew/tools/convert_tool.cpp:65-262`), the
@@ -10,9 +10,9 @@
  * `convert_settings_dialog_ui.tsx`.
  */
 import { type JSX, useState } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { CheckBox, RadioButton, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { CheckBox, RadioButton, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -21,7 +21,7 @@ import {
   wxLEFT,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   SizerItem,
@@ -29,10 +29,10 @@ import {
   StaticBoxSizer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/sizer.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import { type CONVERT_SETTINGS, CONVERT_STRATEGY } from '../pcbnew_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The dialog's controls. */
 export interface ConvertSettingsValues {

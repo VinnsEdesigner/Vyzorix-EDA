@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window's half of the render worker (not KiCad's), for the board editor (`?rw=0` turns it off).
@@ -13,9 +13,9 @@
  * the window's settings and view, and from then on RENDER_VIEW_MIRROR's batches and the view
  * whenever it moves.
  */
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
 import type { BOARD } from '../board.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import type { PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';

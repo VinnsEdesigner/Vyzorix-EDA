@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/erc/erc.{h,cpp}`: ERC_TESTER, the electrical rules check on the live SCHEMATIC.
@@ -8,22 +8,22 @@
  * CONNECTION_GRAPH::RunERC.
  */
 
-import { wxFormat, wxMatches } from '@ziroeda/wx/wxstring.js';
+import { wxFormat, wxMatches } from '@vyzorix/wx/wxstring.js';
 import {
   ExpandEnvVarSubstitutions,
   ResolveShownText,
   type TextVarResolverFn,
   FOR_ERC_DRC,
-} from '@ziroeda/common/common.js';
+} from '@vyzorix/common/common.js';
 import { electricalPinTypeGetText } from '../pin_type.js';
 import {
   escapeNetName,
   expandStackedPinNotation,
   strNumCmp,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/string_utils.js';
 
-// Re-export the ERC settings surface so `@ziroeda/eeschema` consumers keep
+// Re-export the ERC settings surface so `@vyzorix/eeschema` consumers keep
 // importing these names from the ERC module (the Schematic Setup panels do).
 export {
   PIN_TYPES,
@@ -46,48 +46,48 @@ import { multiUnitEntries, type SCH_MULTI_UNIT_REFERENCE_MAP } from '../sch_refe
 import { SCH_SCREENS } from '../sch_screen.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_PIN } from '../sch_pin.js';
-import { LIB_ID as LIB_ID_LIVE } from '@ziroeda/common/lib_id.js';
-import { wxCmp } from '@ziroeda/wx/wxstring.js';
+import { LIB_ID as LIB_ID_LIVE } from '@vyzorix/common/lib_id.js';
+import { wxCmp } from '@vyzorix/wx/wxstring.js';
 import type { SCH_LABEL_BASE } from '../sch_label.js';
 import type { SCH_FIELD } from '../sch_field.js';
 import { SCH_SHEET_PATH as SCH_SHEET_PATH_LIVE } from '../sch_sheet_path.js';
 import type { SCH_TEXT } from '../sch_text.js';
 import type { SCH_TEXTBOX } from '../sch_textbox.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import { type SCH_ITEM as SCH_ITEM_LIVE, SCH_ITEM as SCH_ITEM_LIVE_CLASS } from '../sch_item.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import {
   DS_DRAW_ITEM_LIST,
   DS_DRAW_ITEM_TEXT,
-} from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import type { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
+} from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import type { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import { CheckDuplicatePins } from '../symbol_checker.js';
 import { SIM_LIB_MGR } from '../sim/sim_lib_mgr.js';
-import { WX_STRING_REPORTER } from '@ziroeda/common/reporter.js';
-import type { KIFACE } from '@ziroeda/common/kiway.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import { KIFACE_ADDR_ID } from '@ziroeda/include/kiface_ids.js';
+import { WX_STRING_REPORTER } from '@vyzorix/common/reporter.js';
+import type { KIFACE } from '@vyzorix/common/kiway.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import { KIFACE_ADDR_ID } from '@vyzorix/include/kiface_ids.js';
 
 /** `typedef int (*TESTER_FN_PTR)( const wxString&, PROJECT* )` (erc.cpp, TestFootprintLinkIssues). */
 type TESTER_FN_PTR = (aFootprint: string, aProject: PROJECT | null) => number;
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_SCREEN } from '../sch_screen.js';
 import { ElectricalPinTypeGetText } from '../pin_type.js';
-import { strNumCmp as strNumCmpLive } from '@ziroeda/common/string_utils.js';
-import { Distance } from '@ziroeda/kimath/src/math/vector2.js';
+import { strNumCmp as strNumCmpLive } from '@vyzorix/common/string_utils.js';
+import { Distance } from '@vyzorix/kimath/src/math/vector2.js';
 import { ERC_SCH_PIN_CONTEXT } from './erc_sch_pin_context.js';
 import type { SCH_LINE } from '../sch_line.js';
 import type { SCH_BUS_WIRE_ENTRY } from '../sch_bus_entry.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
 import { SYMBOL_FILTER, type SCH_SHEET_LIST } from '../sch_sheet_path.js';
 import { SCH_CLEANUP_FLAGS, type SCHEMATIC } from '../schematic.js';
-import { KICAD_T as KICAD_T_LIVE } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T as KICAD_T_LIVE } from '@vyzorix/core/typeinfo.js';
 import { ERC_ITEM } from './erc_item.js';
 import {
   ERC_PIN_SORTING_METRIC,
@@ -95,7 +95,7 @@ import {
   PIN_ERROR,
   type ERC_SETTINGS,
 } from './erc_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // List of pin types that are considered drivers for usual input pins
 // i.e. pin type = ELECTRICAL_PINTYPE::PT_INPUT, but not PT_POWER_IN

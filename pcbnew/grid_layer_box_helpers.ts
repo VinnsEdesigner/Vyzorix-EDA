@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/grid_layer_box_helpers.h` + `.cpp`: the grid cell renderer and
@@ -15,7 +15,7 @@ import {
   type wxGridCellDrawn,
   wxGridCellEditor,
   wxGridCellStringRenderer,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 import {
   AllCuMask,
   AllTechMask,
@@ -23,7 +23,7 @@ import {
   LayerSelectorUIOrder,
   MAX_CU_LAYERS,
   Margin,
-} from '@ziroeda/common/layer_ids.js';
+} from '@vyzorix/common/layer_ids.js';
 import { layerChoice, type LayerChoice } from './pcb_layer_presentation.js';
 import { PCB_BACKGROUND } from './pcbTheme.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CURSOR_STORE` — KiCad's mouse cursors, and the only place this app has any.
@@ -27,7 +27,7 @@
  * hotspot is always the 32x32 one, whichever file the browser picks. [data]
  */
 
-import { bitmapUrl as kicadBitmapUrl } from '@ziroeda/bitmaps_png';
+import { bitmapUrl as kicadBitmapUrl } from '@vyzorix/bitmaps_png';
 
 /**
  * `wxCURSOR_ARROW` in CSS — the platform's plain arrow.

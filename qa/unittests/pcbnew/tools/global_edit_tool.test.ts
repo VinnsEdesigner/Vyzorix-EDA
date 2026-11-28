@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GLOBAL_EDIT_TOOL (pcbnew/tools/global_edit_tool.cpp) and DIALOG_SWAP_LAYERS
  * (pcbnew/dialogs/dialog_swap_layers.cpp) on a live BOARD, driven through the
  * tool manager. KiCad has no qa for either; each expectation cites its line.
  */
-import { DIALOG_GLOBAL_EDIT_TEARDROPS } from '@ziroeda/pcbnew/dialogs/dialog_global_edit_teardrops.js';
+import { DIALOG_GLOBAL_EDIT_TEARDROPS } from '@vyzorix/pcbnew/dialogs/dialog_global_edit_teardrops.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { DIALOG_SWAP_LAYERS } from '@ziroeda/pcbnew/dialogs/dialog_swap_layers.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { DIALOG_SWAP_LAYERS } from '@vyzorix/pcbnew/dialogs/dialog_swap_layers.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { byUuid, type TOOL_HARNESS, toolHarness, U } from '../support/pcb_tool_harness.js';
 import { GLOBAL_EDIT_TEST_FRAME } from '../support/global_edit_test_frame.js';
 

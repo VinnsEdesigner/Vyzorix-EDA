@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_GERBVIEW_EXCELLON_SETTINGS`' data: its two radio groups, the four
@@ -14,10 +14,10 @@
  * number is `excellon_defaults.h`'s.
  */
 
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
 import type { GBR_PREFS_CONTEXT } from '../gerbview.js';
 import { GERBVIEW_DEFAULTS } from '../gerbview_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `File units:` — `m_rbInches` then `m_rbMM` (`:37-44`), in that order, with

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BOARD_INSPECTION_TOOL (pcbnew/tools/board_inspection_tool.cpp), the
@@ -8,22 +8,22 @@
  * the tool; each expectation is read off the C++ line it cites.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { DIALOG_BOOK_REPORTER } from '@ziroeda/common/dialogs/dialog_book_reporter.js';
-import { DRC_ITEM, PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { BUT_LEFT, TA_MOUSE_CLICK, TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { FormatProbeItem } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import type { PCB_RENDER_SETTINGS } from '@ziroeda/pcbnew/pcb_painter.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { DIALOG_BOOK_REPORTER } from '@vyzorix/common/dialogs/dialog_book_reporter.js';
+import { DRC_ITEM, PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { BUT_LEFT, TA_MOUSE_CLICK, TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { FormatProbeItem } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import type { PCB_RENDER_SETTINGS } from '@vyzorix/pcbnew/pcb_painter.js';
 import {
   BOARD_INSPECTION_TOOL,
   type BOARD_INSPECTION_TOOL_FRAME,
-} from '@ziroeda/pcbnew/tools/board_inspection_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_PICKER_TOOL } from '@ziroeda/pcbnew/tools/pcb_picker_tool.js';
+} from '@vyzorix/pcbnew/tools/board_inspection_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_PICKER_TOOL } from '@vyzorix/pcbnew/tools/pcb_picker_tool.js';
 import {
   byUuid,
   mm,

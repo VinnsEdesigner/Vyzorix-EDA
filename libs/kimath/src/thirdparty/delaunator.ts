@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `thirdparty/delaunator/delaunator.hpp` + `.cpp`: the Delaunay triangulator
@@ -8,7 +8,7 @@
  * `Point::equal` span test and its introsort of the ids are what decide the
  * triangle order, and the ratsnest edges come out in that order.
  */
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 
 export const INVALID_INDEX = Number.MAX_SAFE_INTEGER;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `wxGetSingleChoice( message, caption, choices )` — the stock "pick one from a
@@ -20,12 +20,12 @@
  * two-column grid instead, so every name starts at the same x. This is the one
  * place in the launcher where we knowingly look better than the binary.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { OK_LABEL } from '../confirm_types.js';
 import { DialogShim } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface SingleChoiceRow {
   /** What the caller receives — KiCad's `BeforeFirst(' ')`. */

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_TEXT_PROPERTIES in the symbol editor (dialog_text_properties.cpp's m_isSymbolEditor
  * branches): Private and common to all units / body styles shown and written, the schematic-only
  * controls (exclude from simulation, syntax help, hyperlinks) hidden with no sheet pages listed.
  */
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { DIALOG_TEXT_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_text_properties.js';
-import type { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { DIALOG_TEXT_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_text_properties.js';
+import type { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';
 

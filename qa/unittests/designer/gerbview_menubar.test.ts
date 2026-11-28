@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GerbView's menu bar and its three toolbars.
@@ -15,19 +15,19 @@
  * language list, no Preferences entry, and its display toggles filed under a
  * "Preferences" menu that upstream does not have.
  */
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import { describe, expect, it } from 'vitest';
-import { GBR_TOP_TOOLBAR, GBR_LEFT_TOOLBAR } from '@ziroeda/gerbview/toolbars_gerber.js';
-import * as gerberToolbars from '@ziroeda/gerbview/toolbars_gerber.js';
-import { gerbviewMenus, type GerbviewMenuHandlers } from '@ziroeda/gerbview/menubar.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+import { GBR_TOP_TOOLBAR, GBR_LEFT_TOOLBAR } from '@vyzorix/gerbview/toolbars_gerber.js';
+import * as gerberToolbars from '@vyzorix/gerbview/toolbars_gerber.js';
+import { gerbviewMenus, type GerbviewMenuHandlers } from '@vyzorix/gerbview/menubar.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 import type {
   ToolButton,
   ToolEntry,
   ToolGroup,
-} from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/tool/action_toolbar_types.js';
 
 const noop = (): void => {};
 

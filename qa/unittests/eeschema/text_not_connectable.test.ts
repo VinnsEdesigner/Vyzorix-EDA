@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Free text is not a connectable item.
@@ -12,15 +12,15 @@
  * label sitting at the same spot must still do all three.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { planMove } from '@ziroeda/eeschema/tools/connect.js';
-import { moveWithConnections } from '@ziroeda/eeschema/tools/move.js';
-import { RECORD_EE_GRID_HELPER } from '@ziroeda/eeschema/tools/ee_grid_helper.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { planMove } from '@vyzorix/eeschema/tools/connect.js';
+import { moveWithConnections } from '@vyzorix/eeschema/tools/move.js';
+import { RECORD_EE_GRID_HELPER } from '@vyzorix/eeschema/tools/ee_grid_helper.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const NO_LIB = new Map<string, LibSymbol>();
 

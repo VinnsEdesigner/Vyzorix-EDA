@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::TOOL_BASE` — `pcbnew/router/pns_tool_base.{h,cpp}`, the router-state
@@ -27,19 +27,19 @@
  * `updateStartItem` / `updateEndItem` / `highlightNets` are the event half the
  * three functions above serve.
  *
- * See `/var/tmp/ziro-router-specs/pns_router_impl.md` §20.
+ * See `/var/tmp/vyzorix-router-specs/pns_router_impl.md` §20.
  */
 
 import { PnsKind } from './pns_item.js';
 import { PnsLinkedItem } from './pns_item.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { MD_CTRL, MD_SHIFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { GetClampedCoords } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { EDA_GROUP } from '@ziroeda/common/eda_group.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { MD_CTRL, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { GetClampedCoords } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { EDA_GROUP } from '@vyzorix/common/eda_group.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import type { BOARD } from '../board.js';
 import { PCB_GRID_HELPER } from '../tools/pcb_grid_helper.js';
@@ -58,7 +58,7 @@ import { PnsMultiDragger } from './pns_multi_dragger.js';
 import { makePnsRouterHost, type PnsRouterHost } from './pns_drag_algo.js';
 import { PnsMode } from './pns_routing_settings.js';
 import { PnsRouterState } from './pns_router.js';
-import { shapeBBox, shapeDist } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { shapeBBox, shapeDist } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsItem } from './pns_item.js';
 import type { PnsRouterIface } from './pns_router.js';
@@ -66,9 +66,9 @@ import type { PnsSegment } from './pns_segment.js';
 import type { PnsSolid } from './pns_solid.js';
 import type { PnsVia } from './pns_via.js';
 import type { Seg } from './pns_line.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import { toVECTOR2I, type Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import { toVECTOR2I, type Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
 import { MAGNETIC_OPTIONS } from '../pcbnew_settings.js';
 
 /**

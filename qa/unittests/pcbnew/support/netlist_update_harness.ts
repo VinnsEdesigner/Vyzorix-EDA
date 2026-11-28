@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BOARD_NETLIST_UPDATER on the live BOARD, for the netlist tests: a frame that
  * answers what the updater asks, the dialog's setters, and the counts the
  * dialog reports. The board is updated in place and handed back.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/settings/settings_manager.js';
-import type { NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/settings/settings_manager.js';
+import type { NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
 import {
   BOARD_NETLIST_UPDATER,
   type NETLIST_FOOTPRINT_LOADER,
-} from '@ziroeda/pcbnew/netlist_reader/board_netlist_updater.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/netlist_reader/board_netlist_updater.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from './test_pcb_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A printf format as a whole-line pattern: each `%s` is any run of characters. */
 const formatPattern = (aFormat: string): RegExp =>

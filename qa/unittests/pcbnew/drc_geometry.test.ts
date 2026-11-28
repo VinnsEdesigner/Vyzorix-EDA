@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_geometry.ts` — the geometry our DRC clearance path runs
@@ -26,7 +26,7 @@ import {
   segSeg,
   shapeDist,
   type Shape,
-} from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+} from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 
 const circle = (x: number, y: number, r: number): Shape => ({ kind: 'circle', c: { x, y }, r });
 
@@ -105,7 +105,7 @@ describe('shapeDist is SHAPE::Collide-s aActual', () => {
   });
 
   it('subtracts after the truncation, not before', () => {
-    // Only observable when what comes off is fractional, and a Ziro shape makes
+    // Only observable when what comes off is fractional, and a Vyzorix shape makes
     // it so: `r` is `width / 2` untruncated, so an odd-diameter via has a
     // half-integral radius.
     //

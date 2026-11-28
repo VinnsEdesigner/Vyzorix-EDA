@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DRAWING_TOOLS::ImportSheet (sch_drawing_tools.cpp:729) on the live model: another
@@ -8,17 +8,17 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import type { FILEDLG_IMPORT_SHEET_CONTENTS } from '@ziroeda/eeschema/widgets/sch_design_block_pane.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import type { FILEDLG_IMPORT_SHEET_CONTENTS } from '@vyzorix/eeschema/widgets/sch_design_block_pane.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

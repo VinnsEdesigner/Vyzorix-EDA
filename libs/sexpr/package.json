@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/sexpr",
+  "name": "@vyzorix/sexpr",
   "version": "0.0.0",
   "description": "Lossless S-expression tokenizer/parser/serializer for KiCad-format files (KiCad: libs/sexpr).",
   "license": "GPL-3.0-or-later",

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDIT_FRAME's Save Symbol As / Save Copy As (eeschema/symbol_editor/symbol_editor.cpp):
@@ -7,22 +7,22 @@
  * inheritance, an overwrite of the symbol or of its parents), SYMBOL_SAVE_AS_HANDLER copying the
  * parent chain or flattening it, renaming on conflict - and UpdateAfterSymbolProperties' rename.
  */
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import {
   CheckForParentalChainConflicts,
   CheckSavingIntoOwnInheritance,
   SAVE_AS_IDS,
   SAVE_SYMBOL_AS_DIALOG,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 
 const prop = (aName: string, aValue: string) =>

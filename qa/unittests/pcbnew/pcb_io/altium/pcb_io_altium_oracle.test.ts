@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_ALTIUM_DESIGNER` against KiCad 10.0.6's own import of the same
  * boards. The `.PcbDoc`s are KiCad's qa samples
@@ -17,9 +17,9 @@
 
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_IO_ALTIUM_DESIGNER } from '@ziroeda/pcbnew/pcb_io/altium/pcb_io_altium_designer.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_IO_ALTIUM_DESIGNER } from '@vyzorix/pcbnew/pcb_io/altium/pcb_io_altium_designer.js';
 import { installNodeOutlineFaces } from '../../../../perf/node_outline_faces.mjs';
 import {
   type NORMALIZE_OPTIONS,

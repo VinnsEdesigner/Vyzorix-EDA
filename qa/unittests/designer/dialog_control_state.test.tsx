@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Per-dialog control-state persistence — `DIALOG_SHIM::SaveControlState` /
@@ -33,8 +33,8 @@ import {
   dialogKeyFromTitle,
   loadDialogControl,
   restoredValue,
-} from '@ziroeda/designer/src/ui/dialog_control_state.js';
-import { useDialogControl } from '@ziroeda/designer/src/ui/useDialogControl.js';
+} from '@vyzorix/designer/src/ui/dialog_control_state.js';
+import { useDialogControl } from '@vyzorix/designer/src/ui/useDialogControl.js';
 import {
   COMMON_DEFAULTS,
   mergeCommon,
@@ -42,7 +42,7 @@ import {
   settings,
   SettingsManager,
   sliceStorageKey,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 
 /** The chooser's real title while its tree is still loading. */
 const CHOOSE_SYMBOL = 'Choose Symbol (1234 items loaded)';

@@ -696,7 +696,7 @@ export interface SavedChat {
 
 /** [ours] how many chats a project keeps. */
 const MAX_CHATS = 30;
-const chatsKey = (project: string | null) => `ziroeda.ai.chats.${project ?? '(no project)'}`;
+const chatsKey = (project: string | null) => `vyzorix.ai.chats.${project ?? '(no project)'}`;
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 /** The open project, as the app bridge reports it. */

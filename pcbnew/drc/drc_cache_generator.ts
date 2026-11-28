@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_cache_generator.h` + `.cpp`: the pseudo-provider that
@@ -7,16 +7,16 @@
  * copper zone R-trees, the courtyard and net-tie caches, the isolated
  * islands map, the connectivity. Its thread pool is a plain loop here.
  */
-import { IsCopperLayer, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { IsCopperLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PAD } from '../pad.js';
 import { ISOLATED_ISLANDS, type ZONE } from '../zone.js';
 import { DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_RTREE } from './drc_rtree.js';
 import { DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `INT_MAX / 3` */
 const INT_MAX_THIRD = Math.trunc(2147483647 / 3);

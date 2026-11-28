@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reading and writing a dimension's properties.
@@ -18,14 +18,14 @@
  *   was saved.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { PCB_DIMENSION_BASE } from '@ziroeda/pcbnew/pcb_dimension.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { PCB_DIMENSION_BASE } from '@vyzorix/pcbnew/pcb_dimension.js';
 import {
   DIALOG_DIMENSION_PROPERTIES,
   type DimensionValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_dimension_properties.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_dimension_properties.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

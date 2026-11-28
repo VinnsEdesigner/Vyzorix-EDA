@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Cadence Allegro / Telesis netlist, counterpart
@@ -8,7 +8,7 @@
  * depends on.
  */
 import { describe, it, expect } from 'vitest';
-import { loadProjectSchematic } from '@ziroeda/eeschema/cross-probing.js';
+import { loadProjectSchematic } from '@vyzorix/eeschema/cross-probing.js';
 import {
   CompareSymbolRef,
   extractTailNumber,
@@ -16,12 +16,12 @@ import {
   formatPin,
   formatText,
   removeTailDigits,
-} from '@ziroeda/eeschema/netlist_exporters/netlist_exporter_allegro.js';
+} from '@vyzorix/eeschema/netlist_exporters/netlist_exporter_allegro.js';
 import {
   WriteNetListText,
   type NetlistFormat,
-} from '@ziroeda/eeschema/netlist_exporters/netlist_generator.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
+} from '@vyzorix/eeschema/netlist_exporters/netlist_generator.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
 
 /** Two resistors on one net plus a capacitor, so grouping has something to do. */
 const SCH = `(kicad_sch (version 20250114) (generator "test") (paper "A4")

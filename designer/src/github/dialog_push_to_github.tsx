@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Version Control > Push to GitHub...: where a project with no repository goes - a new
- * repository (its name, Private / Public), or an existing EMPTY one among those the ZiroEDA
+ * repository (its name, Private / Public), or an existing EMPTY one among those the Vyzorix EDA
  * GitHub App may use.
  *
  * Ours. Upstream's nearest is "Add Project to Version Control..." followed by "Configure Default
@@ -18,8 +18,8 @@ import {
   RadioButton,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -29,10 +29,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { DialogShim, StdDialogButtons } from '@ziroeda/common/dialog_shim.js';
+} from '@vyzorix/wx/defs.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { DialogShim, StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
 import type { GithubRepo } from './github_api.js';
 import { isValidRepoName } from './github_project.js';
 
@@ -180,7 +180,7 @@ export function DialogPushToGithub({
                   ) : (
                     <StaticText
                       wrap={NOTE_WRAP}
-                      label={_('ZiroEDA cannot use any of your repositories yet.')}
+                      label={_('Vyzorix EDA cannot use any of your repositories yet.')}
                     />
                   )}
                 </SizerItem>

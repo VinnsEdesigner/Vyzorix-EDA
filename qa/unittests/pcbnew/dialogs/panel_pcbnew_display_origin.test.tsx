@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_PCBNEW_DISPLAY_ORIGIN (pcbnew/dialogs/panel_pcbnew_display_origin.cpp) on its base: which
@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   type DisplayOriginValue,
   PanelDisplayOrigin,
-} from '@ziroeda/pcbnew/dialogs/panel_pcbnew_display_origin.js';
+} from '@vyzorix/pcbnew/dialogs/panel_pcbnew_display_origin.js';
 
 afterEach(cleanup);
 

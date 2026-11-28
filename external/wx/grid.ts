@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets 3.2.4 (wxWindows Library Licence).
 /**
  * `<wx/grid.h>`: `wxGrid` without its window - the table, the attributes,

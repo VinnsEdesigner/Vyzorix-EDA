@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Inter-sheet references for global labels. Counterparts:
@@ -14,7 +14,7 @@
  * form and the prefix/suffix.
  */
 
-import { childNamed, childrenNamed } from '@ziroeda/sexpr/query.js';
+import { childNamed, childrenNamed } from '@vyzorix/sexpr/query.js';
 import type { Schematic, SchField, SchLabel } from '../types.js';
 import { readField } from '../sch_io/sexpr/read-schematic.js';
 

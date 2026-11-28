@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * MULTICHANNEL_TOOL against KiCad's own regression boards and checks
@@ -8,26 +8,26 @@
  * areas hold (issue 22983); and the generated placement rule areas of vme-wren.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_SHAPE, PADSTACK } from '@ziroeda/pcbnew/padstack.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_SHAPE, PADSTACK } from '@vyzorix/pcbnew/padstack.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
 import {
   DefaultRepeatLayoutOptions,
   FormatComponentList,
   getParentSheetPaths,
   MULTICHANNEL_TOOL,
   RULE_AREA,
-} from '@ziroeda/pcbnew/tools/multichannel_tool.js';
+} from '@vyzorix/pcbnew/tools/multichannel_tool.js';
 import { HAVE_TEST_DATA, LoadBoard } from './drc/drc_test_utils.js';
 
 beforeAll(() => {

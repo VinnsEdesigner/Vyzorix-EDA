@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where a new sheet's Sheetname and Sheetfile text sits.
@@ -24,11 +24,11 @@
  * there — the text ran out to the left of the box.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { makeSheet } from '@ziroeda/eeschema/tools/build-graphics.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { makeSheet } from '@vyzorix/eeschema/tools/build-graphics.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const AT = { x: mmToIU(100), y: mmToIU(50) };
 const SIZE = { w: mmToIU(40), h: mmToIU(30) };

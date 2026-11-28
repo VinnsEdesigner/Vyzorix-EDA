@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which cursor the board editor's canvas shows, as a function rather than a
@@ -8,8 +8,8 @@
  * only be checked by rendering it, so in practice it was not checked at all.
  * The board editor lost the delete tool's eraser that way.
  */
-import { kiCursor } from '@ziroeda/common/gal/kicursors.js';
-import { toolCursorCss } from '@ziroeda/common/tool/tool_cursors.js';
+import { kiCursor } from '@vyzorix/common/gal/kicursors.js';
+import { toolCursorCss } from '@vyzorix/common/tool/tool_cursors.js';
 
 /**
  * `ui/tool_cursors.ts` answers for every action another editor also has; what

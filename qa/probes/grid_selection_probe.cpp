@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // What wxGrid's selection API answers after each kind of select, in each
 // selection mode - the calls GRID_TRICKS makes (getSelectedArea, the space

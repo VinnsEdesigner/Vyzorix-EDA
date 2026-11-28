@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBVIEW_ACTIONS`, `GERBER_COLLECTOR` and `GERBVIEW_SELECTION`
@@ -8,12 +8,12 @@
  * C++.
  */
 import { describe, expect, it } from 'vitest';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { TOOLBAR_STATE } from '@ziroeda/common/tool/tool_action.js';
-import { GERBER_COLLECTOR } from '@ziroeda/gerbview/gerber_collectors.js';
-import { GERBVIEW_ACTIONS } from '@ziroeda/gerbview/tools/gerbview_actions.js';
-import { GERBVIEW_SELECTION } from '@ziroeda/gerbview/tools/gerbview_selection.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { TOOLBAR_STATE } from '@vyzorix/common/tool/tool_action.js';
+import { GERBER_COLLECTOR } from '@vyzorix/gerbview/gerber_collectors.js';
+import { GERBVIEW_ACTIONS } from '@vyzorix/gerbview/tools/gerbview_actions.js';
+import { GERBVIEW_SELECTION } from '@vyzorix/gerbview/tools/gerbview_selection.js';
 import { parseGerber } from './load_image.js';
 
 describe('GERBVIEW_ACTIONS', () => {

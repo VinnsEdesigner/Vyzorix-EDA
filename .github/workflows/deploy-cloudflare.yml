@@ -1,6 +1,6 @@
 name: Deploy (Cloudflare Pages)
 
-# Every push to main publishes the designer (designer.ziroeda.com) and the docs (docs.ziroeda.com)
+# Every push to main publishes the designer (designer.vyzorix.com) and the docs (docs.vyzorix.com)
 # to Cloudflare Pages, the way Vercel did. The build is the same one vercel.json describes.
 #
 # Needs, in the repository's Settings > Secrets and variables > Actions:
@@ -80,16 +80,16 @@ jobs:
       - name: Publish the designer
         if: steps.gate.outputs.ready == 'true'
         # From the repository root, so wrangler bundles functions/ (the GitHub sign-in routes).
-        run: npx -y wrangler@4 pages deploy designer/dist --project-name ziroeda-designer --branch main --commit-hash "$GITHUB_SHA"
+        run: npx -y wrangler@4 pages deploy designer/dist --project-name vyzorix-designer --branch main --commit-hash "$GITHUB_SHA"
 
       - name: Build and publish the docs
         if: steps.gate.outputs.ready == 'true'
         env:
-          # The docs pages load www.ziroeda.com/stats.js with this key; unset, they count nothing.
+          # The docs pages load www.vyzorix.com/stats.js with this key; unset, they count nothing.
           VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }}
         run: |
           pnpm -C docs build
           # Outside the repository: wrangler would otherwise bundle the designer's functions/
           # and read its wrangler.toml.
           mkdir -p "$RUNNER_TEMP/docs-deploy" && cd "$RUNNER_TEMP/docs-deploy"
-          npx -y wrangler@4 pages deploy "$GITHUB_WORKSPACE/docs/.vitepress/dist" --project-name ziroeda-docs --branch main --commit-hash "$GITHUB_SHA"
+          npx -y wrangler@4 pages deploy "$GITHUB_WORKSPACE/docs/.vitepress/dist" --project-name vyzorix-docs --branch main --commit-hash "$GITHUB_SHA"

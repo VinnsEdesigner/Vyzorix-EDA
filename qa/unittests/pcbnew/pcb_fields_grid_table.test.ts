@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_FIELDS_GRID_TABLE` (`pcbnew/pcb_fields_grid_table.cpp`). Cases derived
@@ -9,18 +9,18 @@
  * column (bool/long/string) only answers `CanGetValueAs` for its own type.
  */
 import { describe, expect, it } from 'vitest';
-import { wxGridCellBoolEditor, wxGridCellBoolRenderer } from '@ziroeda/wx/grid.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PCB_FIELD } from '@ziroeda/pcbnew/pcb_field.js';
+import { wxGridCellBoolEditor, wxGridCellBoolRenderer } from '@vyzorix/wx/grid.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PCB_FIELD } from '@vyzorix/pcbnew/pcb_field.js';
 import {
   PCB_FIELDS_COL_ORDER,
   PCB_FIELDS_GRID_TABLE,
-} from '@ziroeda/pcbnew/pcb_fields_grid_table.js';
+} from '@vyzorix/pcbnew/pcb_fields_grid_table.js';
 
 const MM = (mm: number) => pcbIUScale.mmToIU(mm);
 const units = new UNITS_PROVIDER(pcbIUScale, 'mm');

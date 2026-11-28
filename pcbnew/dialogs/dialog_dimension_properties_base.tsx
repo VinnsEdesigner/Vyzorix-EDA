@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_DIMENSION_PROPERTIES_BASE` (pcbnew/dialogs/dialog_dimension_properties_base.cpp): the
@@ -7,10 +7,10 @@
  * DIALOG_DIMENSION_PROPERTIES's (dialog_dimension_properties.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { BitmapButton, BitmapButtonSeparator } from '@ziroeda/common/widgets/bitmap_button.js';
-import { FontChoice } from '@ziroeda/common/widgets/font_choice.js';
-import { Combo, type ComboOption, TextCombo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { BitmapButton, BitmapButtonSeparator } from '@vyzorix/common/widgets/bitmap_button.js';
+import { FontChoice } from '@vyzorix/common/widgets/font_choice.js';
+import { Combo, type ComboOption, TextCombo } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -18,7 +18,7 @@ import {
   Choice,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_LEFT,
@@ -30,7 +30,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   GridBagSizer,
@@ -38,9 +38,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/sizer.js';
 import type { FIELD, HALIGN, TOGGLE } from './dialog_text_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type LAYER_BOX = {
   rows: readonly ComboOption[];

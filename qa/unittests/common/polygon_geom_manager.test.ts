@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `POLYGON_GEOM_MANAGER` (`common/preview_items/polygon_geom_manager.cpp`), the
@@ -16,7 +16,7 @@ import {
   LeaderMode,
   POLYGON_GEOM_MANAGER,
   type POLYGON_GEOM_MANAGER_CLIENT,
-} from '@ziroeda/common/preview_items/polygon_geom_manager.js';
+} from '@vyzorix/common/preview_items/polygon_geom_manager.js';
 
 interface Log {
   firstPoint: number;

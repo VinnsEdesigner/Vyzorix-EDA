@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLE_PROPERTIES` (eeschema/dialogs/dialog_table_properties.cpp) on a live SCH_TABLE,
@@ -21,19 +21,19 @@
  * (theme-dependent, e.g. "rgb(135, 135, 135)") in the saved file. Here it is written as ''.
  */
 import { type JSX, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { LINE_STYLE, LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { type WX_GRID, useStringGrid } from '@ziroeda/common/widgets/wx_grid.js';
-import { GRID_CELL_COLOR_RENDERER } from '@ziroeda/common/widgets/grid_color_swatch_helpers.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { type WX_GRID, useStringGrid } from '@vyzorix/common/widgets/wx_grid.js';
+import { GRID_CELL_COLOR_RENDERER } from '@vyzorix/common/widgets/grid_color_swatch_helpers.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_TABLE } from '../sch_table.js';
 import { DIALOG_TABLE_PROPERTIES_BASE } from './dialog_table_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface SCH_TABLE_DIALOG_VALUES {
   /** One string per cell, row-major; a covered cell is ''. */

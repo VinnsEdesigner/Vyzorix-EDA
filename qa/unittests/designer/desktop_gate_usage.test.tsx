@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The small-screen card (designer/src/mobile/DesktopGate.tsx) tells the anonymous usage
  * counts that it was shown, and which way out its visitor took: copy the link, or email
@@ -8,8 +8,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { DesktopGate } from '@ziroeda/designer/src/mobile/DesktopGate.js';
-import { SetUsageListener, type UsageProps } from '@ziroeda/common/usage_hooks.js';
+import { DesktopGate } from '@vyzorix/designer/src/mobile/DesktopGate.js';
+import { SetUsageListener, type UsageProps } from '@vyzorix/common/usage_hooks.js';
 
 let got: [string, UsageProps][] = [];
 let phone = true;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Pin Conflicts Map panel. Counterpart: `eeschema/dialogs/panel_setup_pinmap.cpp`
@@ -14,11 +14,11 @@
  */
 
 import type { JSX } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
 import { PANEL_SETUP_PINMAP_BASE } from './panel_setup_pinmap_base.js';
 import { PIN_TYPES, type ErcSettings, type PinError } from '../index.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 interface Props {
   settings: ErcSettings;

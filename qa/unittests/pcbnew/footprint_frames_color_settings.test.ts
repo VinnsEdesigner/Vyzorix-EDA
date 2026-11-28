@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint frames' `GetColorSettings`: each answers the Footprint Editor's theme,
@@ -13,15 +13,15 @@
  * (Sentry 156088134). The editor inherited PCB_BASE_EDIT_FRAME's, the board editor's theme.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
 import {
   FOOTPRINT_EDITOR_SETTINGS,
   loadFpEditSettings,
-} from '@ziroeda/pcbnew/footprint_editor_settings.js';
-import { FOOTPRINT_VIEWER_FRAME } from '@ziroeda/pcbnew/footprint_viewer_frame.js';
+} from '@vyzorix/pcbnew/footprint_editor_settings.js';
+import { FOOTPRINT_VIEWER_FRAME } from '@vyzorix/pcbnew/footprint_viewer_frame.js';
 
 /** Two themes that differ only by name, so the one answered can only be the one asked for. */
 const FP_THEME = 'footprint-theme-under-test';

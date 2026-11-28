@@ -8,13 +8,13 @@
  * measures that).
  */
 import { readFileSync } from 'node:fs';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib, type LibSymbol } from '@ziroeda/eeschema';
-import { searchTerm } from '@ziroeda/common';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib, type LibSymbol } from '@vyzorix/eeschema';
+import { searchTerm } from '@vyzorix/common';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 
-const DIR = '/home/akshay/ziro-perf-fixtures/symbols';
+const DIR = '/home/akshay/vyzorix-perf-fixtures/symbols';
 interface Entry {
   name: string;
   symbols: string[];
@@ -154,7 +154,7 @@ console.log(`  query "1"              ${rowsFor('1', false)}`);
 
 // ---- C2: where the keystroke goes.
 {
-  const { EdaCombinedMatcher } = await import('@ziroeda/common');
+  const { EdaCombinedMatcher } = await import('@vyzorix/common');
   const q = 'res';
   const mk = () => [new EdaCombinedMatcher(q)];
   const time = (f: () => void, n = 5): number => {

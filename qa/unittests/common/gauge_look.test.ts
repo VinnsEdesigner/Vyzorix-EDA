@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * wxGauge is a GtkProgressBar, and its look is what GTK draws, measured by
  * qa/probes/progress_bar_probe.py rather than read from Yaru's stylesheet - which

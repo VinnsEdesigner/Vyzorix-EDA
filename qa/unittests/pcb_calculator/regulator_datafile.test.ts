@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The `.pcbcalc` regulator data file, against the grammar
@@ -11,7 +11,7 @@ import {
   parseRegulatorDataFile,
   REGULATOR_DATA_FILE_EXT,
   RegulatorType,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 
 // Exactly what PANEL_REGULATOR::WriteDataFile emits for one 3-terminal part:
 // the header, then the regulators list, with Iadj in MICROAMPS.

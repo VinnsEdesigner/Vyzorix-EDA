@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * One keystroke, two names, and the fact that they must stay two.
@@ -28,18 +28,18 @@ import {
   acceleratorName,
   hotkeyListKey,
   hotkeyListName,
-} from '@ziroeda/common/tool/action_menu_key_names.js';
-import { buildHotkeySections, menuHotkeyName } from '@ziroeda/designer/src/ui/hotkeys_inventory.js';
-import { HOTKEYS } from '@ziroeda/designer/src/editors/schematic/hotkeys.js';
-import { APP_ORDER, APP_REGISTRIES } from '@ziroeda/designer/src/ui/hotkey_apps.js';
+} from '@vyzorix/common/tool/action_menu_key_names.js';
+import { buildHotkeySections, menuHotkeyName } from '@vyzorix/designer/src/ui/hotkeys_inventory.js';
+import { HOTKEYS } from '@vyzorix/designer/src/editors/schematic/hotkeys.js';
+import { APP_ORDER, APP_REGISTRIES } from '@vyzorix/designer/src/ui/hotkey_apps.js';
 import {
   dispatchMenuHotkey,
   parseAccelerator,
   matchesAccelerator,
   type HotkeyEvent,
-} from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import { applyHotkeyOverrides } from '@ziroeda/designer/src/editors/schematic/hotkey_list.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import { applyHotkeyOverrides } from '@vyzorix/designer/src/editors/schematic/hotkey_list.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 /**
  * The whole divergent set, transcribed here a second time on purpose.

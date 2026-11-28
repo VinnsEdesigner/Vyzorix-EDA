@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Custom design rules: the `.kicad_dru` parser (DRC_RULES_PARSER) and the
  * condition language (LIBEVAL::COMPILER over PCBEXPR).
  */
 import { describe, it, expect } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { parseDrcRules, parseRuleValue } from '@ziroeda/pcbnew/drc/drc_rule_view.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { parseDrcRules, parseRuleValue } from '@vyzorix/pcbnew/drc/drc_rule_view.js';
 import {
   DrcExprError,
   evalDrcExpr,
   parseDrcExpr,
   testDrcCondition,
   type DrcExprContext,
-} from '@ziroeda/pcbnew/pcbexpr_evaluator.js';
+} from '@vyzorix/pcbnew/pcbexpr_evaluator.js';
 
 const MM = (n: number): number => mmToIU(n);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBVIEW_DRAW_PANEL_GAL`'s view set-up, run on a real VIEW. The panel's
@@ -18,20 +18,20 @@
  *                                display-only.
  */
 import { describe, expect, it } from 'vitest';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import {
   GAL_LAYER_ID,
   GERBER_DCODE_LAYER,
   GERBER_DRAW_LAYER,
   GERBER_DRAWLAYERS_COUNT,
   GERBVIEW_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { GERBVIEW_DRAW_PANEL_GAL } from '@ziroeda/gerbview/gerbview_draw_panel_gal.js';
+} from '@vyzorix/common/layer_id.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { GERBVIEW_DRAW_PANEL_GAL } from '@vyzorix/gerbview/gerbview_draw_panel_gal.js';
 
 class STUB_GAL extends GAL {}
 

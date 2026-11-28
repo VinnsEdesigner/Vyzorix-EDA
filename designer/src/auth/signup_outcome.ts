@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * What a `supabase.auth.signUp` answer means, when it is not an error.
  *
@@ -53,7 +53,7 @@ export const INCORRECT_PASSWORD_MESSAGE = 'Incorrect password or email not regis
  * Safari "Load failed" - and every one of them read as the app being broken.
  */
 export const NETWORK_ERROR_MESSAGE =
-  "Couldn't reach ZiroEDA's server. Check your internet connection and try again.";
+  "Couldn't reach Vyzorix EDA's server. Check your internet connection and try again.";
 
 /** What an auth call's error says to the person who made it. */
 export function describeAuthError(aMessage: string): string {

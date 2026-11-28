@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `units_provider.h`: the frame's (or dialog's) view of the user's units,
@@ -9,9 +9,9 @@
  * `EDA_UNIT_UTILS::UI` port that the dialogs need.
  */
 
-import type { MINOPTMAX } from '@ziroeda/core/minoptmax.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { MINOPTMAX } from '@vyzorix/core/minoptmax.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   DoubleValueFromStringIn,
   type EdaDataType,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the preload actually fetches.
@@ -71,17 +71,17 @@ afterEach(() => {
 });
 
 async function freshSymbols(): Promise<
-  typeof import('@ziroeda/designer/src/editors/schematic/symbols/index.js')
+  typeof import('@vyzorix/designer/src/editors/schematic/symbols/index.js')
 > {
   vi.resetModules();
-  return import('@ziroeda/designer/src/editors/schematic/symbols/index.js');
+  return import('@vyzorix/designer/src/editors/schematic/symbols/index.js');
 }
 
 async function freshFootprints(): Promise<
-  typeof import('@ziroeda/designer/src/widgets/footprint_list.js')
+  typeof import('@vyzorix/designer/src/widgets/footprint_list.js')
 > {
   vi.resetModules();
-  return import('@ziroeda/designer/src/widgets/footprint_list.js');
+  return import('@vyzorix/designer/src/widgets/footprint_list.js');
 }
 
 const runAll = async (work: readonly (() => Promise<unknown>)[]): Promise<void> => {
@@ -172,7 +172,7 @@ describe('footprintPreloadWork', { timeout: 30_000 }, () => {
 describe('the design is walked for exactly the ids the preload wants', () => {
   it('placedSymbolIds takes every symbol in every sheet', async () => {
     const { placedSymbolIds, assignedFootprintIds } = await import(
-      '@ziroeda/designer/src/editors/schematic/preload.js'
+      '@vyzorix/designer/src/editors/schematic/preload.js'
     );
     const sheet = (libId: string, fp: string) =>
       ({
@@ -192,7 +192,7 @@ describe('the design is walked for exactly the ids the preload wants', () => {
 
   it('an unassigned Footprint field is not a fetch', async () => {
     const { assignedFootprintIds } = await import(
-      '@ziroeda/designer/src/editors/schematic/preload.js'
+      '@vyzorix/designer/src/editors/schematic/preload.js'
     );
     const sheet = {
       symbols: [
@@ -204,8 +204,8 @@ describe('the design is walked for exactly the ids the preload wants', () => {
   });
 
   it('placedFootprintIds takes every footprint on the board', async () => {
-    const { placedFootprintIds } = await import('@ziroeda/designer/src/editors/pcb/preload.js');
-    const { ParseBoard } = await import('@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js');
+    const { placedFootprintIds } = await import('@vyzorix/designer/src/editors/pcb/preload.js');
+    const { ParseBoard } = await import('@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js');
     const fp = (aId: string, n: number): string =>
       `(footprint "${aId}" (layer "F.Cu") (at ${n} 0) (uuid "00000000-0000-4000-8000-00000000000${n}"))`;
     const board = ParseBoard(`(kicad_pcb (version 20241229) (generator "pcbnew")

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DialogShim, the window every dialog renders through (common/dialog_shim.cpp's DIALOG_SHIM):
@@ -10,16 +10,16 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DialogShim, getDialogKeyFromTitle, resetModalStack } from '@ziroeda/common/dialog_shim.js';
+import { DialogShim, getDialogKeyFromTitle, resetModalStack } from '@vyzorix/common/dialog_shim.js';
 import {
   type COMMON_SETTINGS_INTERNALS,
   type COMMON_SETTINGS_LIKE,
   PGM_BASE,
   SETTINGS_MANAGER,
   SetPgm,
-} from '@ziroeda/common/pgm_base.js';
-import type { DialogControlValue } from '@ziroeda/common/settings/common_settings.js';
-import { Button, CheckBox } from '@ziroeda/wx/controls.js';
+} from '@vyzorix/common/pgm_base.js';
+import type { DialogControlValue } from '@vyzorix/common/settings/common_settings.js';
+import { Button, CheckBox } from '@vyzorix/wx/controls.js';
 
 /** m_dialogControlValues, in memory. */
 let store: Record<string, Record<string, DialogControlValue>>;

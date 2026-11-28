@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_VIEW (sch_view.cpp): what DisplaySheet and DisplaySymbol put in the view, the drawing
@@ -7,25 +7,25 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_LAYER_ORDER, SCH_VIEW, type SCH_VIEW_FRAME } from '@ziroeda/eeschema/sch_view.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_LAYER_ORDER, SCH_VIEW, type SCH_VIEW_FRAME } from '@vyzorix/eeschema/sch_view.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const ORACLE = resolve(__dirname, '../../data/eeschema/netlist_oracle/complex_hierarchy');

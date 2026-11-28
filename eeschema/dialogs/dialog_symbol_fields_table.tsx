@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SYMBOL_FIELDS_TABLE` (eeschema/dialogs/dialog_symbol_fields_table.cpp): the Symbol
@@ -12,36 +12,36 @@
  * syncVariantSelection), which stays greyed; the dialog follows the schematic's current variant.
  */
 import { useEffect, useState, type JSX } from 'react';
-import { horizPixelsFromDU, vertPixelsFromDU } from '@ziroeda/common/dialog_shim.js';
+import { horizPixelsFromDU, vertPixelsFromDU } from '@vyzorix/common/dialog_shim.js';
 import {
   ExpandEnvVarSubstitutions,
   ExpandTextVars,
   GetGeneratedFieldDisplayName,
   IsGeneratedField,
-} from '@ziroeda/common/common.js';
+} from '@vyzorix/common/common.js';
 import {
   DisplayErrorMessage,
   DisplayInfoMessage,
   IsOK,
   OKOrCancelDialog,
-} from '@ziroeda/common/confirm.js';
+} from '@vyzorix/common/confirm.js';
 import {
   GRIDTRICKS_FIRST_CLIENT_ID,
   GRIDTRICKS_FIRST_SHOWHIDE,
   GRID_TRICKS,
-} from '@ziroeda/common/grid_tricks.js';
-import { BOM_FMT_PRESET, BOM_PRESET } from '@ziroeda/common/settings/bom_settings.js';
+} from '@vyzorix/common/grid_tricks.js';
+import { BOM_FMT_PRESET, BOM_PRESET } from '@vyzorix/common/settings/bom_settings.js';
 import {
   FIELD_T,
   FieldNamesAreDuplicates,
   GetCanonicalFieldName,
   GetDefaultFieldName,
   MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { GetAssociatedDocument } from '@ziroeda/common/eda_doc.js';
-import { GRID_CELL_TEXT_RENDERER } from '@ziroeda/common/widgets/grid_text_helpers.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { GetAssociatedDocument } from '@vyzorix/common/eda_doc.js';
+import { GRID_CELL_TEXT_RENDERER } from '@vyzorix/common/widgets/grid_text_helpers.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_CELL_LEFT_CLICK,
@@ -53,11 +53,11 @@ import {
   type wxGridRangeSelectEvent,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { GetTextExtent } from '@ziroeda/wx/controls.js';
-import { type wxMenu, type wxMenuEvent, wxID_CANCEL } from '@ziroeda/wx/menu.js';
-import { ContextMenu, type MenuItem } from '@ziroeda/wx/menu_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { GetTextExtent } from '@vyzorix/wx/controls.js';
+import { type wxMenu, type wxMenuEvent, wxID_CANCEL } from '@vyzorix/wx/menu.js';
+import { ContextMenu, type MenuItem } from '@vyzorix/wx/menu_ui.js';
 import {
   DISPLAY_NAME_COLUMN,
   FIELDS_EDITOR_GRID_DATA_MODEL,
@@ -85,8 +85,8 @@ import {
   DIALOG_SYMBOL_FIELDS_TABLE_BASE,
   type PRESET_CHOICE,
 } from './dialog_symbol_fields_table_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `COLUMN_MARGIN` (dialog_symbol_fields_table.cpp): the slack a column gets past its text. */
 const COLUMN_MARGIN = 15; // [data]

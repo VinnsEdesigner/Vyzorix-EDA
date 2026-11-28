@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/template_fieldnames.h` / `common/template_fieldnames.cpp`:
@@ -223,7 +223,7 @@ export function transferTemplateFieldnames<T extends TemplateFieldname>(
 
 /**
  * `MANDATORY_FIELDS` through `GetCanonicalFieldName` — the five names a symbol
- * always has. Stated here rather than imported from `@ziroeda/eeschema` so this
+ * always has. Stated here rather than imported from `@vyzorix/eeschema` so this
  * module stays a leaf: it is the same list `tools/properties.ts` exports, and
  * `template_fieldnames_resolve.test.ts` holds the two side by side.
  */

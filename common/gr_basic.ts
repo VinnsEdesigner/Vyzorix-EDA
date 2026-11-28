@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/gr_basic.h` + `common/gr_basic.cpp`: the primitives KiCad's wxDC
@@ -11,11 +11,11 @@
  * the brush cache that skips a `SetBrush` the DC already has.
  */
 
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { type Color4d, COLOR4D_BLACK, COLOR4D_UNSPECIFIED } from './gal/color4d.js';
-import { wxBrush, wxBrushStyle, type wxDC, wxPen, wxPenStyle } from '@ziroeda/wx/dc.js';
+import { wxBrush, wxBrushStyle, type wxDC, wxPen, wxPenStyle } from '@vyzorix/wx/dc.js';
 
 export const FILLED = true;
 export const NOT_FILLED = false;

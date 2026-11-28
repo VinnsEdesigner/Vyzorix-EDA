@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The sign-up form sends once, and "Resend code" says it sent.
  *
@@ -27,17 +27,17 @@ const auth = {
   completeRecovery: vi.fn(),
 };
 
-vi.mock('@ziroeda/designer/src/auth/AuthProvider.js', () => ({ useAuth: () => auth }));
-vi.mock('@ziroeda/designer/src/auth/login_secret_cache.js', () => ({
+vi.mock('@vyzorix/designer/src/auth/AuthProvider.js', () => ({ useAuth: () => auth }));
+vi.mock('@vyzorix/designer/src/auth/login_secret_cache.js', () => ({
   primeLoginSecret: () => {},
 }));
 
-const { SignInDialog } = await import('@ziroeda/designer/src/auth/SignIn.js');
+const { SignInDialog } = await import('@vyzorix/designer/src/auth/SignIn.js');
 
 beforeEach(() => {
   for (const f of Object.values(auth))
     if (typeof f === 'function') (f as ReturnType<typeof vi.fn>).mockReset();
-  sessionStorage.setItem('ziro.pendingSignupEmail', 'a@b.c');
+  sessionStorage.setItem('vyzorix.pendingSignupEmail', 'a@b.c');
 });
 afterEach(cleanup);
 

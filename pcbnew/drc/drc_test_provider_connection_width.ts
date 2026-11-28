@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_connection_width.cpp`.
@@ -9,25 +9,25 @@
  * Errors generated:
  * - DRCE_CONNECTION_WIDTH
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { type Vertex, VertexSet } from '@ziroeda/kimath/src/geometry/vertex_set.js';
-import { add, divideI, EuclideanNormI, sub } from '@ziroeda/kimath/src/math/vector2.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { type Vertex, VertexSet } from '@vyzorix/kimath/src/geometry/vertex_set.js';
+import { add, divideI, EuclideanNormI, sub } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PCB_VIA } from '../pcb_track.js';
 import type { ZONE } from '../zone.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `NETCODE_LAYER_CACHE_KEY`, as the string the `unordered_map` is keyed by here. */
 const netcodeLayerKey = (aNetcode: number, aLayer: PCB_LAYER_ID): string => `${aNetcode}:${aLayer}`;

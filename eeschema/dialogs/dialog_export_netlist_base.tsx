@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_EXPORT_NETLIST_BASE` (eeschema/dialogs/dialog_export_netlist_base.cpp): the sizer tree,
@@ -11,10 +11,10 @@
  * command", which start a program on the desktop and have no browser counterpart.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { ReportLine, Severity } from '@ziroeda/common/reporter.js';
-import { HtmlReportPanel } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import { CheckBox, type CHECK, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { ReportLine, Severity } from '@vyzorix/common/reporter.js';
+import { HtmlReportPanel } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import { CheckBox, type CHECK, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -25,10 +25,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
-import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
+import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A checkbox an EXPORT_NETLIST_PAGE adds to its m_LeftBoxSizer. */
 export interface PAGE_CHECK extends CHECK {

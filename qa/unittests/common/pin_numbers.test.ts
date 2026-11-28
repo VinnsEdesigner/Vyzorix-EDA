@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PIN_NUMBERS::Compare` (common/pin_numbers.cpp:135-211).
@@ -10,7 +10,7 @@
  * correct sort and a broken summary. Both are pinned here.
  */
 import { describe, expect, it } from 'vitest';
-import { PIN_NUMBERS, pinNumbersCompare } from '@ziroeda/common/pin_numbers.js';
+import { PIN_NUMBERS, pinNumbersCompare } from '@vyzorix/common/pin_numbers.js';
 
 describe('PIN_NUMBERS::Compare', () => {
   it('is a natural compare, so 10 comes after 9 and not after 1', () => {

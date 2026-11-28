@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BITMAP2CMP_SETTINGS` — the Image Converter's `bitmap2component.json`.
@@ -27,10 +27,10 @@ import {
   SettingsManager,
   sliceStorageKey,
   type Bitmap2CmpSettings,
-} from '@ziroeda/designer/src/prefs/settings.js';
-import { syncSettings } from '@ziroeda/designer/src/cloud/settingsSync.js';
-import { setCloudBackend } from '@ziroeda/designer/src/cloud/cloudStore.js';
-import type { CloudBackend, SettingsRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
+import { syncSettings } from '@vyzorix/designer/src/cloud/settingsSync.js';
+import { setCloudBackend } from '@vyzorix/designer/src/cloud/cloudStore.js';
+import type { CloudBackend, SettingsRow } from '@vyzorix/designer/src/cloud/backend.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -199,7 +199,7 @@ describe('it follows the account', () => {
     // Named, not `SETTINGS_SLICES.includes(SETTINGS_SLICES[n])`. The string is
     // KiCad's settings-file basename, which is why it is not `bitmap2cmp`.
     expect([...SETTINGS_SLICES]).toContain('bitmap2component');
-    expect(KEY).toBe('ziroeda.bitmap2component');
+    expect(KEY).toBe('vyzorix.bitmap2component');
   });
 
   it.each(CHANGED)('carries %s to another device', async (field, value) => {
@@ -256,14 +256,14 @@ describe('the recent-images history stays on this device', () => {
     // additionally holds image bytes, so a synced one would be up to ~13 MB of
     // base64 in a jsonb column on a 1.2 s debounce.
     for (const slice of SETTINGS_SLICES) {
-      expect(sliceStorageKey(slice)).not.toBe('ziroeda.bitmap2cmp.recent');
+      expect(sliceStorageKey(slice)).not.toBe('vyzorix.bitmap2cmp.recent');
     }
   });
 
   it('a push does not carry it, and a pull does not clear it', async () => {
     const be = fakeBackend();
     setCloudBackend(be);
-    localStorage.setItem('ziroeda.bitmap2cmp.recent', '[{"name":"a.png","data":"data:,x"}]');
+    localStorage.setItem('vyzorix.bitmap2cmp.recent', '[{"name":"a.png","data":"data:,x"}]');
 
     const a = new SettingsManager();
     a.updateBitmap2Cmp((s) => {
@@ -272,7 +272,7 @@ describe('the recent-images history stays on this device', () => {
     await syncSettings(USER, { manager: a });
 
     for (const row of be.rows.values()) expect(JSON.stringify(row.value)).not.toContain('a.png');
-    expect(localStorage.getItem('ziroeda.bitmap2cmp.recent')).toContain('a.png');
+    expect(localStorage.getItem('vyzorix.bitmap2cmp.recent')).toContain('a.png');
   });
 });
 
@@ -358,7 +358,7 @@ describe('the editor’s own LoadSettings / SaveSettings', () => {
   // per-field bug behind a whole-object seam — exactly the shape this file is
   // written to catch.
   it.each(CHANGED)('save then load returns %s', async (field, value) => {
-    const mod = await import('@ziroeda/designer/src/editors/image/bitmap2cmpSettings.js');
+    const mod = await import('@vyzorix/designer/src/editors/image/bitmap2cmpSettings.js');
     const saved: Bitmap2CmpSettings = { ...BITMAP2CMP_DEFAULTS };
     (saved as unknown as Record<string, unknown>)[field] = value;
     mod.saveBitmap2CmpSettings(saved);
@@ -375,8 +375,8 @@ describe('the editor’s own LoadSettings / SaveSettings', () => {
     // the next conflict against the device where somebody actually changed
     // something. A settings system that pushes on open is worse than one that
     // does not sync at all.
-    const mod = await import('@ziroeda/designer/src/editors/image/bitmap2cmpSettings.js');
-    const mgr = (await import('@ziroeda/designer/src/prefs/settings.js')).settings;
+    const mod = await import('@vyzorix/designer/src/editors/image/bitmap2cmpSettings.js');
+    const mgr = (await import('@vyzorix/designer/src/prefs/settings.js')).settings;
 
     // Put the slice in a known state and mark it agreed with the account — what
     // a device that has just pulled looks like.
@@ -398,8 +398,8 @@ describe('the editor’s own LoadSettings / SaveSettings', () => {
   it('but a real change still claims one', async () => {
     // The other half. A guard that returned unconditionally would pass the test
     // above and silently stop the settings syncing at all.
-    const mod = await import('@ziroeda/designer/src/editors/image/bitmap2cmpSettings.js');
-    const mgr = (await import('@ziroeda/designer/src/prefs/settings.js')).settings;
+    const mod = await import('@vyzorix/designer/src/editors/image/bitmap2cmpSettings.js');
+    const mgr = (await import('@vyzorix/designer/src/prefs/settings.js')).settings;
     mod.saveBitmap2CmpSettings({ ...BITMAP2CMP_DEFAULTS, threshold: 73 });
     const at = mgr.stamps.bitmap2component!.updatedAt;
     mgr.markSliceSynced('bitmap2component', at, 1_000);
@@ -411,7 +411,7 @@ describe('the editor’s own LoadSettings / SaveSettings', () => {
   });
 
   it('saves through the shared manager, so the change reaches the slice', async () => {
-    const mod = await import('@ziroeda/designer/src/editors/image/bitmap2cmpSettings.js');
+    const mod = await import('@vyzorix/designer/src/editors/image/bitmap2cmpSettings.js');
     mod.saveBitmap2CmpSettings({ ...BITMAP2CMP_DEFAULTS, threshold: 73 });
     // A private localStorage key here would pass the line above and still never
     // follow the account. The slice's key is what has to have moved.
@@ -433,7 +433,7 @@ describe('the editor reads and writes the slice, not a private key', () => {
     // travelling. The history's key is the one localStorage string that may
     // remain.
     // The history's key is the frame's own now, in bitmap2component.
-    const keys = [...SRC.matchAll(/'(ziroeda\.[a-z0-9_.]+)'/g)].map((m) => m[1]);
+    const keys = [...SRC.matchAll(/'(vyzorix\.[a-z0-9_.]+)'/g)].map((m) => m[1]);
     expect(keys).toEqual([]);
   });
 
@@ -444,8 +444,8 @@ describe('the editor reads and writes the slice, not a private key', () => {
       fileURLToPath(new URL('../../../bitmap2component/bitmap2cmp_frame_ui.tsx', import.meta.url)),
       'utf8',
     );
-    const keys = [...FRAME.matchAll(/'(ziroeda\.[a-z0-9_.]+)'/g)].map((m) => m[1]);
-    expect(keys).toEqual(['ziroeda.bitmap2cmp.recent']);
+    const keys = [...FRAME.matchAll(/'(vyzorix\.[a-z0-9_.]+)'/g)].map((m) => m[1]);
+    expect(keys).toEqual(['vyzorix.bitmap2cmp.recent']);
   });
 
   it('goes through the manager in both directions', () => {

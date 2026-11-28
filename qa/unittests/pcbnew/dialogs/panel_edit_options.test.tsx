@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_EDIT_OPTIONS (panel_edit_options.cpp): what its controls write into
@@ -15,8 +15,8 @@ import {
   PanelPcbEditingOptions,
   type PANEL_EDIT_OPTIONS_FP_SLICE,
   type PANEL_EDIT_OPTIONS_PCB_SLICE,
-} from '@ziroeda/pcbnew/dialogs/panel_edit_options.js';
-import { LeaderMode } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+} from '@vyzorix/pcbnew/dialogs/panel_edit_options.js';
+import { LeaderMode } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 
 afterEach(cleanup);
 

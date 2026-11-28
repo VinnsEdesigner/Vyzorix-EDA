@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcb_calculator.json` — the Calculator Tools frame's own settings file.
@@ -40,13 +40,13 @@ import {
   SettingsManager,
   sliceStorageKey,
   type PcbCalculatorSettings,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 import {
   CALC_PAGE_INDEX,
   calcPageFromIndex,
   flushCalcSettings,
   registerCalcSaver,
-} from '@ziroeda/designer/src/editors/calculator/calc_settings.js';
+} from '@vyzorix/designer/src/editors/calculator/calc_settings.js';
 
 /** An in-memory Storage, so no test touches a real localStorage. */
 function fakeStorage(): Storage {
@@ -409,16 +409,16 @@ describe('the regulator library a user already had', () => {
   it('reaches a device already stamped at v3', () => {
     // The migration that shipped alongside this one -- the Image Converter's
     // key rename -- is v3, so anyone who ran a build carrying that but not
-    // this one already has `3` in ziroeda.settings_version. A `from < 3` gate
+    // this one already has `3` in vyzorix.settings_version. A `from < 3` gate
     // would never fire for them and their regulators would be stranded, which
     // is the one thing this migration exists to prevent.
-    localStorage.setItem('ziroeda.settings_version', '3');
+    localStorage.setItem('vyzorix.settings_version', '3');
     localStorage.setItem(
       LEGACY_REGULATOR_KEY,
       JSON.stringify({ regulators: [REG], selected: 'LT3080' }),
     );
     vi.resetModules();
-    return import('@ziroeda/designer/src/prefs/settings.js').then((mod) => {
+    return import('@vyzorix/designer/src/prefs/settings.js').then((mod) => {
       expect(mod.SETTINGS_VERSION).toBeGreaterThan(3);
       const m = new mod.SettingsManager();
       expect(m.pcbCalculator.regulators.library).toStrictEqual([REG]);
@@ -433,7 +433,7 @@ describe('the regulator library a user already had', () => {
       JSON.stringify({ regulators: [REG], selected: 'LT3080' }),
     );
     vi.resetModules();
-    return import('@ziroeda/designer/src/prefs/settings.js').then((mod) => {
+    return import('@vyzorix/designer/src/prefs/settings.js').then((mod) => {
       const m = new mod.SettingsManager();
       expect(m.pcbCalculator.regulators.library).toStrictEqual([REG]);
       expect(m.pcbCalculator.regulators.selected_regulator).toBe('LT3080');
@@ -537,7 +537,7 @@ describe('the slice goes through the settings machinery, not beside it', () => {
   });
 
   it('is stored under the shared prefix', () => {
-    expect(sliceStorageKey('pcb_calculator')).toBe('ziroeda.pcb_calculator');
+    expect(sliceStorageKey('pcb_calculator')).toBe('vyzorix.pcb_calculator');
   });
 
   it('is stamped as locally edited, so the sync will push it', () => {

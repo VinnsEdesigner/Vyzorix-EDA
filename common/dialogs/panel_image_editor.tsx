@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_IMAGE_EDITOR` (common/dialogs/panel_image_editor.cpp) with its
@@ -17,9 +17,9 @@
  * is upstream's validation, which the host runs on OK
  * (`TransferDataFromWindow`).
  */
-import { Button, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { Button, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import type { JSX } from 'react';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** MIN_SIZE / MAX_SIZE (panel_image_editor.cpp:71-72), in pixels after scaling. */
 export const MIN_SIZE = 15; // Min size in pixels after scaling (50 mils)

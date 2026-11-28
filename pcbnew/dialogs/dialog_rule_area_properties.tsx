@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Rule Area Properties, headless.
@@ -30,18 +30,18 @@
  */
 
 import { type JSX, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import { ConversionSettingsBox } from '../tools/convert_settings_dialog.js';
 import { DIALOG_RULE_AREA_PROPERTIES_BASE } from './dialog_rule_area_properties_base.js';
 import { PANEL_RULE_AREA_PROPERTIES_KEEPOUT_BASE } from './panel_rule_area_properties_keepout_base.js';
 import { PANEL_RULE_AREA_PROPERTIES_PLACEMENT_BASE } from './panel_rule_area_properties_placement_base.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
 // ZONE_SETTINGS' defaults for a fresh rule area, which is also what a copper
 // zone being *converted* into one starts from.
-import { LSET_Name } from '@ziroeda/common/layer_ids.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { LSET_Name } from '@vyzorix/common/layer_ids.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { layerSetOfTokens, layerTokens } from './layer_tokens.js';
 import type { ZONE } from '../zone.js';
@@ -55,8 +55,8 @@ import type { BOARD } from '../board.js';
 import type { CONVERT_SETTINGS } from '../pcbnew_settings.js';
 import { CONVERSION_BOX, type ConversionBoxValues } from '../tools/convert_settings_dialog.js';
 import { editZoneParamsCommit } from './panel_zone_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `(keepout (tracks …) (vias …) (pads …) (copperpour …) (footprints …))`. */
 export interface RuleAreaKeepout {

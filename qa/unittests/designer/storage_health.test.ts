@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Storage durability, transaction commit semantics, failure classification and
@@ -20,7 +20,7 @@ import {
   setStorageRecheck,
   storageStatus,
   subscribeStorageHealth,
-} from '@ziroeda/designer/src/home/storageHealth.js';
+} from '@vyzorix/designer/src/home/storageHealth.js';
 
 /** Let queued microtasks and the health layer's async estimate settle. */
 const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 0));

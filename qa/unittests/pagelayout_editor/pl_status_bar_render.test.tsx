@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pl_editor width table actually reaches the rendered bar.
@@ -20,8 +20,8 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { PL_EDITOR_STATUS_TEMPLATES } from '@ziroeda/pagelayout_editor/pl_editor_frame.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { PL_EDITOR_STATUS_TEMPLATES } from '@vyzorix/pagelayout_editor/pl_editor_frame.js';
 
 afterEach(cleanup);
 

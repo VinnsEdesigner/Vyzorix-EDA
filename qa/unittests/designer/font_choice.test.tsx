@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FONT_CHOICE` (common/widgets/font_choice.cpp): the face a file names but
@@ -8,10 +8,10 @@
  */
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
-import { FontChoice } from '@ziroeda/common/widgets/font_choice.js';
-import { BUNDLED_FAMILIES, installOutlineFontFaces } from '@ziroeda/common/font/outline_fonts.js';
-import { BUNDLED_FONTS } from '@ziroeda/common/font/fontconfig.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
+import { FontChoice } from '@vyzorix/common/widgets/font_choice.js';
+import { BUNDLED_FAMILIES, installOutlineFontFaces } from '@vyzorix/common/font/outline_fonts.js';
+import { BUNDLED_FONTS } from '@vyzorix/common/font/fontconfig.js';
 
 afterEach(cleanup);
 

@@ -1,17 +1,17 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_ONE_LAYER_SELECTOR` (`pcbnew/sel_layer.cpp`): `buildList()`'s split,
  * the hotkey column, and the click-to-select/Escape-to-cancel UI.
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PCB_THEMES } from '@ziroeda/pcbnew/pcbTheme.js';
-import { buildOneLayerSelectorLists, PcbOneLayerSelector } from '@ziroeda/pcbnew/sel_layer.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PCB_THEMES } from '@vyzorix/pcbnew/pcbTheme.js';
+import { buildOneLayerSelectorLists, PcbOneLayerSelector } from '@vyzorix/pcbnew/sel_layer.js';
 
 const theme = PCB_THEMES[0]!;
 

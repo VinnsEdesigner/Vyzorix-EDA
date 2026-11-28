@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/project_pcb.cpp` / `include/project_pcb.h`: `PROJECT_PCB`, the four
@@ -33,9 +33,9 @@
  * KiCad-named home before this file existed.
  */
 
-import { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { wxGetTempDir } from '@ziroeda/wx/filefn.js';
+import { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { wxGetTempDir } from '@vyzorix/wx/filefn.js';
 
 export class PROJECT_PCB {
   private constructor() {}

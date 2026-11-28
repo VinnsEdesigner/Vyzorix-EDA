@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/layer_utils.h` / `.cpp`: `LAYER_UTILS`, board-aware layer helpers
@@ -11,10 +11,10 @@
  * cites this file as its source); that copy is now gone in favour of this
  * one, per the central-value rule.
  */
-import { LSET } from '@ziroeda/common/lset.js';
-import { LayerName, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { LSEQ } from '@ziroeda/common/lseq.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LayerName, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { LSEQ } from '@vyzorix/common/lseq.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM } from './board_item.js';
 import type { FOOTPRINT } from './footprint.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PUSH_PAD_PROPERTIES` (`pcbnew/dialogs/dialog_push_pad_properties.cpp`
@@ -11,11 +11,11 @@
  * window, DIALOG_PUSH_PAD_PROPERTIES_BASE over the class.
  */
 import { type JSX, useState } from 'react';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { DIALOG_PUSH_PAD_PROPERTIES_BASE } from './dialog_push_pad_properties_base.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `wxID_CANCEL`, which `ShowModal()` answers when the dialog is dismissed. */
 export const wxID_CANCEL = 5101;

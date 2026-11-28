@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_stackup_manager/board_stackup.h` / `.cpp` and the keywords
@@ -10,8 +10,8 @@
  * `Serialize` / `Deserialize` (the protobuf API) are not ported.
  */
 
-import { FormatInternalUnits, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FormatBool } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
+import { FormatInternalUnits, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FormatBool } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
 import {
   B_Cu,
   B_Mask,
@@ -24,14 +24,14 @@ import {
   IsCopperLayer,
   type PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { OUTPUTFORMATTER } from '@ziroeda/common/richio.js';
-import { FormatDouble2Str, UIDouble2Str } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { OUTPUTFORMATTER } from '@vyzorix/common/richio.js';
+import { FormatDouble2Str, UIDouble2Str } from '@vyzorix/common/string_utils.js';
 import type { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // ---------------------------------------------------------------------------
 // stackup_predefined_prms.h

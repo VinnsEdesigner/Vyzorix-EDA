@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Colors — `PANEL_GERBVIEW_COLOR_SETTINGS`
@@ -32,9 +32,9 @@ import { useMemo, type JSX } from 'react';
 import {
   PanelColorSettings,
   type ColorSwatchRow,
-} from '@ziroeda/common/dialogs/panel_color_settings.js';
+} from '@vyzorix/common/dialogs/panel_color_settings.js';
 import type { GBR_PREFS_CONTEXT } from '../gerbview.js';
-import { COLOR4D_UNSPECIFIED, parseColor4d, toCssColor } from '@ziroeda/common/gal/color4d.js';
+import { COLOR4D_UNSPECIFIED, parseColor4d, toCssColor } from '@vyzorix/common/gal/color4d.js';
 import {
   GERBER_DRAWLAYERS_COUNT,
   GERBVIEW_FIXED_LAYERS,

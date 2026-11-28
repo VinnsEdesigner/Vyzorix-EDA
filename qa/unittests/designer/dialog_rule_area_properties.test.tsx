@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Rule Area Properties — `DIALOG_RULE_AREA_PROPERTIES` over its two notebook
@@ -14,11 +14,11 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { DialogRuleAreaProperties } from '@ziroeda/pcbnew/dialogs/dialog_rule_area_properties.js';
+import { DialogRuleAreaProperties } from '@vyzorix/pcbnew/dialogs/dialog_rule_area_properties.js';
 import type {
   PlacementSources,
   RuleAreaValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_rule_area_properties.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_rule_area_properties.js';
 
 afterEach(cleanup);
 

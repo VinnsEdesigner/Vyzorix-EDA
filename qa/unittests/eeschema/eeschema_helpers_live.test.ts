@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EESCHEMA_HELPERS::LoadSchematic (eeschema_helpers.cpp), the load kicad-cli runs: the steps
@@ -8,13 +8,13 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
 import { describe, expect, it } from 'vitest';
 
 const DIR = resolve(__dirname, '../../data/eeschema/netlist_oracle_graph/issue23719');

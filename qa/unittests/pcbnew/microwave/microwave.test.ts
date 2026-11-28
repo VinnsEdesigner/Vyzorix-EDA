@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pcbnew/microwave/*: the shape generators against the C++.
@@ -13,24 +13,24 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PADSTACK } from '@ziroeda/pcbnew/padstack.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PADSTACK } from '@vyzorix/pcbnew/padstack.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 import {
   MICROWAVE_TOOL,
   MICROWAVE_FOOTPRINT_SHAPE,
   type MICROWAVE_HOST,
-} from '@ziroeda/pcbnew/microwave/microwave_tool.js';
+} from '@vyzorix/pcbnew/microwave/microwave_tool.js';
 import {
   BuildCornersList_S_Shape,
   INDUCTOR_S_SHAPE_RESULT,
-} from '@ziroeda/pcbnew/microwave/microwave_inductor.js';
+} from '@vyzorix/pcbnew/microwave/microwave_inductor.js';
 import {
   g_MwaveShape,
   g_PolyEdges,
   MWAVE_POLY_SHAPE_TYPE,
   ReadDataShapeDescr,
-} from '@ziroeda/pcbnew/microwave/microwave_polygon.js';
+} from '@vyzorix/pcbnew/microwave/microwave_polygon.js';
 
 const TRACK = 250000;
 

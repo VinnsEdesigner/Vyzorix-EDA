@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_BARCODE`'s message panel and Properties rows on the live item. Its
@@ -7,11 +7,11 @@
  * against Zint itself in zint_encode.test.ts.
  */
 import { describe, expect, it } from 'vitest';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { FOOTPRINT_EDIT_FRAME_NAME, PCB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { FOOTPRINT_EDIT_FRAME_NAME, PCB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 import { livePanel } from './support/live_panel.js';
 
@@ -19,7 +19,7 @@ const BOARD = `(kicad_pcb (version 20241229) (generator "test")
   (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Dwgs.User" user)
           (37 "F.SilkS" user "F.Silkscreen") (38 "B.SilkS" user "B.Silkscreen"))
   (net 0 "")
-  (barcode (at 10 20 0) (layer "Dwgs.User") (size 8 8) (text "ZIRO")
+  (barcode (at 10 20 0) (layer "Dwgs.User") (size 8 8) (text "VYZORIX")
     (text_height 1.27) (type qr) (ecc_level L) (hide yes) (knockout no)
     (uuid "aaaaaaaa-0000-0000-0000-000000000001"))
 )`;
@@ -49,7 +49,7 @@ describe('the message panel', () => {
     const r = rows();
     expect(r.map((x) => x.upper)).toEqual(['Barcode', 'Text', 'Layer', 'Angle', 'Text Height']);
     expect(r[0]!.lower).toBe('QR_CODE');
-    expect(r[1]!.lower).toBe('ZIRO');
+    expect(r[1]!.lower).toBe('VYZORIX');
     expect(r[3]!.lower).toBe('0');
   });
 
@@ -57,7 +57,7 @@ describe('the message panel', () => {
     // "Don't use GetShownText() here; we want to show the user the variable
     // references" (`:548`) — the opposite of what most items do, and the
     // reason is that a barcode's content is often generated.
-    const src = BOARD.replace('(text "ZIRO")', '(text "${REFERENCE}")');
+    const src = BOARD.replace('(text "VYZORIX")', '(text "${REFERENCE}")');
     expect(rows(src)[1]!.lower).toBe('${REFERENCE}');
   });
 

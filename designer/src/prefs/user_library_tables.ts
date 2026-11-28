@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The user's global library tables where KiCad keeps them: files in `PATHS::GetUserSettingsPath()`,
@@ -9,10 +9,10 @@
  *
  * The symbol, footprint and design block tables.
  */
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 
 /** What the mount asks of the settings: each table's text, and a change to it. */
 export interface USER_LIBRARY_TABLE_SETTINGS {

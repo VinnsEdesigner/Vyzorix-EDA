@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FONT_CHOICE` (`include/widgets/font_choice.h`, `common/widgets/font_choice.cpp`):
@@ -10,9 +10,9 @@
 import type { JSX } from 'react';
 import { INDETERMINATE_ACTION } from './ui_common.js';
 import { BUNDLED_FONTS } from '../font/fontconfig.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The families the catalogue holds, in the order `FONT_LIST_MANAGER` would

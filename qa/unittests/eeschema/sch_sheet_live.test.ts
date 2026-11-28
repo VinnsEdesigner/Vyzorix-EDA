@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_SHEET, SCH_SHEET_PIN, SCH_SHEET_PATH, SCH_SYMBOL, SCH_SCREEN and SCHEMATIC
@@ -7,22 +7,22 @@
  * test_sch_sheet.cpp, test_sch_sheet_path.cpp); the rest are derived from the C++.
  */
 import { describe, expect, it } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { TRANSFORM } from '@ziroeda/kimath/src/transform.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { DANGLING_END_T } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SCREEN, SCH_SCREENS } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SHEET_PIN } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { SYMBOL_ORIENTATION_T as O } from '@ziroeda/eeschema/symbol.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { TRANSFORM } from '@vyzorix/kimath/src/transform.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { DANGLING_END_T } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SCREEN, SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SHEET_PIN } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { SYMBOL_ORIENTATION_T as O } from '@vyzorix/eeschema/symbol.js';
 
 describe('SCH_SHEET (qa: test_sch_sheet.cpp)', () => {
   it('Default', () => {
@@ -95,7 +95,7 @@ describe('SCH_SHEET (qa: test_sch_sheet.cpp)', () => {
 
     for (const d of defs) sheet.AddPin(new SCH_SHEET_PIN(sheet, d.pos, d.name));
 
-    const dangling: import('@ziroeda/eeschema/sch_item.js').DANGLING_END_ITEM[] = [];
+    const dangling: import('@vyzorix/eeschema/sch_item.js').DANGLING_END_ITEM[] = [];
     sheet.GetEndPoints(dangling);
 
     expect(dangling.map((d) => [d.GetType(), d.GetItem(), d.GetPosition()])).toEqual(

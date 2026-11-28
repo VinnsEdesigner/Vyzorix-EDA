@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BITMAP_TOGGLE` (`include/widgets/bitmap_toggle.h`,
@@ -15,7 +15,7 @@
 
 import { type JSX, useRef } from 'react';
 import { KiBitmapBundle } from '../bitmap.js';
-import type { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import type { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 
 /** [data] `if( now - m_debounce < 200 )` (bitmap_toggle.cpp:57). */
 export const BITMAP_TOGGLE_DEBOUNCE_MS = 200;

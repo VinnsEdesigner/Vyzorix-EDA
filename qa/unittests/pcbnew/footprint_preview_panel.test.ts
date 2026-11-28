@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_PREVIEW_PANEL` (pcbnew/footprint_preview_panel.cpp) on a GAL
@@ -7,17 +7,17 @@
  * puts in the view, and `fitToCurrentFootprint`'s viewport.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT_PREVIEW_PANEL } from '@ziroeda/pcbnew/footprint_preview_panel.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT_PREVIEW_PANEL } from '@vyzorix/pcbnew/footprint_preview_panel.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 
 class STUB_GAL extends GAL {
   override ResizeScreen(aWidth: number, aHeight: number): void {

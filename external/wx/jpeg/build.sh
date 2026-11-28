@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 ZiroEDA and contributors.
+# Copyright (C) 2026 Vyzorix EDA and contributors.
 #
 # Builds imagjpeg_wasm.js: wxJPEGHandler's libjpeg calls (imagjpeg_wasm.c) linked against the
 # libjpeg-turbo that KiCad links, compiled to WebAssembly. The output is checked in; run this only

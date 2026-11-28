@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A table is dragged out, not asked for.
@@ -24,8 +24,8 @@
  * table at the cursor — a different gesture, with no preview of the result.
  */
 import { describe, it, expect } from 'vitest';
-import { makeTableFromDrag, tableGridFor } from '@ziroeda/eeschema/tools/build-graphics.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { makeTableFromDrag, tableGridFor } from '@vyzorix/eeschema/tools/build-graphics.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 /** KiCad's defaults: 50 mil text, 50 mil grid. */
 const FONT = mmToIU(1.27);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * wxImage::LoadFile( stream, wxBITMAP_TYPE_ANY ) through WX_IMAGE, against what the wxGTK 3.2 KiCad
@@ -24,8 +24,8 @@ import {
   wxIMAGE_OPTION_RESOLUTIONUNIT,
   wxIMAGE_OPTION_RESOLUTIONX,
   wxIMAGE_OPTION_RESOLUTIONY,
-} from '@ziroeda/wx/wx_image.js';
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
+} from '@vyzorix/wx/wx_image.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
 import { describe, expect, it } from 'vitest';
 
 const DATA = resolve(__dirname, '../../data/wx/image');

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/tools/pl_editor_control.h` + `pl_editor_control.cpp`:
@@ -8,19 +8,19 @@
  * display mode, and keeping the message panel and the properties panel in
  * step with the selection.
  */
-import type { DS_DRAW_ITEM_BASE } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { EVENTS, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { GetMsgPanelDisplayUuid, MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
+import type { DS_DRAW_ITEM_BASE } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { EVENTS, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { GetMsgPanelDisplayUuid, MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_ACTIONS } from './pl_actions.js';
 import { PL_SELECTION_TOOL } from './pl_selection_tool.js';
 import { PlDataModel } from '../pl_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Handle actions specific to the drawing sheet editor.

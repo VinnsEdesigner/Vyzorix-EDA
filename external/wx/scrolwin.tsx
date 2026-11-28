@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxScrolledWindow` (wx/scrolwin.h): a panel whose sizer may be larger than the window, scrolled
  * along the axes its style names. The scroll rate is a wheel/arrow step the browser decides; the

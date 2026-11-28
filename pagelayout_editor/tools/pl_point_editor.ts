@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/tools/pl_point_editor.h` + `pl_point_editor.cpp`:
@@ -11,25 +11,25 @@
  * nothing in pl_editor sets either (only the board and schematic point
  * editors do), so here, as upstream, it draws nothing.
  */
-import { ANGLE_ITEM } from '@ziroeda/common/preview_items/angle_item.js';
-import type { DS_DATA_ITEM } from '@ziroeda/common/drawing_sheet/ds_data_item.js';
+import { ANGLE_ITEM } from '@vyzorix/common/preview_items/angle_item.js';
+import type { DS_DATA_ITEM } from '@vyzorix/common/drawing_sheet/ds_data_item.js';
 import type {
   DS_DRAW_ITEM_BASE,
   DS_DRAW_ITEM_LINE,
   DS_DRAW_ITEM_RECT,
-} from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { type EDIT_POINT, EDIT_POINTS } from '@ziroeda/common/tool/edit_points.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { BUT_LEFT, EVENTS, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { type EDIT_POINT, EDIT_POINTS } from '@vyzorix/common/tool/edit_points.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { BUT_LEFT, EVENTS, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_SELECTION_TOOL } from './pl_selection_tool.js';
 

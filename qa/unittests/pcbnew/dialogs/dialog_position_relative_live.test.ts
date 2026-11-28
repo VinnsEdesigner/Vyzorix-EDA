@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_POSITION_RELATIVE (pcbnew/dialogs/dialog_position_relative.cpp) as a
@@ -9,20 +9,20 @@
  * read off the C++ line it cites.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { TOOL_INTERACTIVE, SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { TOOL_INTERACTIVE, SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   ANCHOR_TYPE,
   DIALOG_POSITION_RELATIVE,
-} from '@ziroeda/pcbnew/dialogs/dialog_position_relative.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { PCB_ACTIONS, type INTERACTIVE_PARAMS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_position_relative.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { PCB_ACTIONS, type INTERACTIVE_PARAMS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

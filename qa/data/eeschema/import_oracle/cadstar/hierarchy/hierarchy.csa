@@ -1,7 +1,7 @@
 (CADSTARSCM
  (HEADER
   (FORMAT SCHEMATIC 1 8)
-  (JOBFILE "C:\\ziro\\hierarchy.scm")
+  (JOBFILE "C:\\vyzorix\\hierarchy.scm")
   (JOBTITLE "Hierarchy test")
   (GENERATOR "CADSTAR Schematic Editor 2018.0")
   (RESOLUTION
@@ -126,7 +126,7 @@
    (FIGURE FIG1 LC1 NO_SHEET
     (OPENSHAPE (PT 0 1000000) (PT 8000000 1000000))
    )
-   (TEXT TXT0 "Ziro test board" TC2 NO_SHEET
+   (TEXT TXT0 "Vyzorix test board" TC2 NO_SHEET
     (PT 200000 1200000)
    )
    (TEXT TXT1 "Rev A" TC1 NO_SHEET
@@ -162,7 +162,7 @@
      (PINTYPE OUTPUT_NOT_OR)
     )
     (ATTR AT0 "1k")
-    (ATTR AT2 "Ziro Parts")
+    (ATTR AT2 "Vyzorix Parts")
    )
    (PARTPIN 1)
    (PARTPIN 2)

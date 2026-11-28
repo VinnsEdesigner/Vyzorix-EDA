@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_creepage_utils.h` / `.cpp`: the creepage graph - the
@@ -15,28 +15,28 @@
  * VECTOR2I. `VECTOR2I::Resize( double )` truncates its length to int first;
  * `resizeI` here does the same.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { type PCB_LAYER_ID, PCB_LAYER_ID as LAYER } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { type PCB_LAYER_ID, PCB_LAYER_ID as LAYER } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_0,
   ANGLE_360,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { INTERSECTION_VISITOR } from '@ziroeda/kimath/src/geometry/intersection.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { type SHAPE, SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import type { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import type { SHAPE_COMPOUND } from '@ziroeda/kimath/src/geometry/shape_compound.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import type { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { INTERSECTION_VISITOR } from '@vyzorix/kimath/src/geometry/intersection.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { type SHAPE, SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import type { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import type { SHAPE_COMPOUND } from '@vyzorix/kimath/src/geometry/shape_compound.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import type { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import {
   add,
   divideI,
@@ -49,9 +49,9 @@ import {
   sub,
   type Vec2,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { RTree } from '@ziroeda/kimath/src/thirdparty/rtree.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { RTree } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';

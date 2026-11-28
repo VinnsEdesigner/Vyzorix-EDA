@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `IFACE::PreloadLibraries` (eeschema/eeschema.cpp:487-607,
@@ -20,11 +20,11 @@ import {
   PRELOAD_JOB_NAME,
   PRELOAD_TIME_LIMIT_MS,
   type PreloadAdapter,
-} from '@ziroeda/designer/src/libraryPreload.js';
+} from '@vyzorix/designer/src/libraryPreload.js';
 import {
   BackgroundJobsMonitor,
   backgroundJobsMonitor,
-} from '@ziroeda/common/background_jobs_monitor.js';
+} from '@vyzorix/common/background_jobs_monitor.js';
 
 /** A settled promise chain plus one macrotask, so a `setTimeout(0)` lands. */
 const tick = (ms = 0): Promise<void> => new Promise((r) => setTimeout(r, ms));

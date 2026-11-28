@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_DISPATCHER` against `common/tool/tool_dispatcher.cpp`, driven with
@@ -22,8 +22,8 @@
  *                                 once the key is up.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
 import {
   BUT_LEFT,
   MD_CTRL,
@@ -40,8 +40,8 @@ import {
   TC_KEYBOARD,
   TC_MOUSE,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import {
   wxEVT_CHAR_HOOK,
   wxEVT_LEFT_DOWN,
@@ -52,7 +52,7 @@ import {
   wxMouseEvent,
   wxSetKeyState,
   wxSetMouseButtons,
-} from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/wx/wx_event.js';
 
 /** A manager that records events; world = screen * 10 so the two can be told apart. */
 function harness(): {

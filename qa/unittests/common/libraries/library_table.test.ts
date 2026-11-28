@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * LIBRARY_TABLE (common/libraries/library_table.cpp): parse, copy, compare and
@@ -13,7 +13,7 @@ import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 
 const TABLE = `(fp_lib_table
   (version 7)

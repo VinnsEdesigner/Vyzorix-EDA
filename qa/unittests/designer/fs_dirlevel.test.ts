@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Re-deriving a directory level from a project's flat file list.
@@ -9,7 +9,7 @@
  * one level at a time, which is what this does.
  */
 import { describe, expect, it } from 'vitest';
-import { type FlatFile, dirLevel } from '@ziroeda/designer/src/fs/filesystem.js';
+import { type FlatFile, dirLevel } from '@vyzorix/designer/src/fs/filesystem.js';
 
 const f = (name: string, size = 10, modified = 1000): FlatFile => ({ name, size, modified });
 

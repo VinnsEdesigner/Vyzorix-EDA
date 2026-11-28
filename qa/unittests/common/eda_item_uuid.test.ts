@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_ITEM::m_Uuid`, drawn the first time it is read. Our copies are default-constructed and
@@ -8,9 +8,9 @@
  * whole library symbol on every draw: 4.3 s of a 26 s drag profile was crypto.randomUUID.
  */
 import { describe, expect, it } from 'vitest';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 
 const drawn = (aItem: object): unknown => (aItem as { m_uuidValue?: string }).m_uuidValue;
 

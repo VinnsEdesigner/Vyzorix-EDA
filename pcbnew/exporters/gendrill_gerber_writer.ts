@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GERBER_WRITER (`pcbnew/exporters/gendrill_gerber_writer.cpp`): drill files
@@ -8,20 +8,20 @@
  * writer's do.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GBR_APERTURE_ATTRIB, GBR_METADATA } from '@ziroeda/common/gbr_metadata.js';
-import { GBR_NETINFO_TYPE } from '@ziroeda/common/gbr_netlist_metadata.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GBR_APERTURE_ATTRIB, GBR_METADATA } from '@vyzorix/common/gbr_metadata.js';
+import { GBR_NETINFO_TYPE } from '@vyzorix/common/gbr_netlist_metadata.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
 import {
   type Reporter,
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
-} from '@ziroeda/common/reporter.js';
-import { ANGLE_90, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/reporter.js';
+import { ANGLE_90, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../board.js';
 import { PAD, PAD_PROP } from '../pad.js';
 import { AddGerberX2Header } from '../pcbplot.js';
@@ -36,8 +36,8 @@ import {
   TYPE_FILE,
   ZEROS_FMT,
 } from './gendrill_writer_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // set to 1 to use flashed oblong holes, 0 to draw them by a line (route holes).
 // WARNING: currently ( gerber-layer-format-specification-revision-2023-08 ),

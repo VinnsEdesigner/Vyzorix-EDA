@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A pad, or anything else fixed that copper has to get around.
@@ -18,11 +18,11 @@
  * cannot be connected to. `NODE::addSolid` and `NODE::removeSolidIndex` both
  * check the flag, which is why the two stay in step.
  */
-import { moveShape, type Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { moveShape, type Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { PnsKind, PnsItem } from './pns_item.js';
 import type { PnsHole } from './pns_hole.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `SOLID`. */
 export class PnsSolid extends PnsItem {

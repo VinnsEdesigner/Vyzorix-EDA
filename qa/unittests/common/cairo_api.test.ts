@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `external/cairo/cairo.ts` (<cairo.h>), Cairo's semantics on a Canvas 2D context.
  *
@@ -44,7 +44,7 @@ import {
   cairo_stroke,
   cairo_translate,
   cairoChannelByte,
-} from '@ziroeda/cairo/cairo.js';
+} from '@vyzorix/cairo/cairo.js';
 import { fakeCanvas, paints, r9 } from './cairo_test_canvas.js';
 
 const PI = Math.PI;

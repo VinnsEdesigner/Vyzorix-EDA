@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Internal-unit scales (base_units.h). Each application counts in its own
@@ -16,7 +16,7 @@ import {
   pcbIuToMM,
   pcbMmToIU,
   schIUScale,
-} from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/eda_units.js';
 
 describe('EDA_IU_SCALE', () => {
   it("carries KiCad's per-application scales", () => {

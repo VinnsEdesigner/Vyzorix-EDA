@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `APPEARANCE_CONTROLS` — `pcbnew/widgets/appearance_controls.cpp` and its
@@ -41,25 +41,25 @@
  * frames also construct. It is ported alongside, in
  * `widgets/panel_selection_filter.tsx`.
  */
-import { RadioButton } from '@ziroeda/wx/controls.js';
+import { RadioButton } from '@vyzorix/wx/controls.js';
 import { useMemo, type JSX } from 'react';
-import { COLOR4D_UNSPECIFIED, parseColor4d } from '@ziroeda/common/gal/color4d.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { Slider } from '@ziroeda/common/widgets/slider.js';
+import { COLOR4D_UNSPECIFIED, parseColor4d } from '@vyzorix/common/gal/color4d.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { Slider } from '@vyzorix/common/widgets/slider.js';
 // KiCad's own bitmaps, vendored under `assets/toolbar/`. Nothing in this panel
 // reaches for `ui/icons.tsx` any more: that module's own header calls its
 // glyphs "recognisable stand-ins, not KiCad's exact bitmaps", and every icon
 // this panel needs exists upstream.
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { BitmapToggle } from '@ziroeda/common/widgets/bitmap_toggle.js';
-import { IndicatorIcon, ROW_ICON_STATE } from '@ziroeda/common/widgets/indicator_icon.js';
-import { WxCollapsiblePane } from '@ziroeda/common/widgets/wx_collapsible_pane.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { BitmapToggle } from '@vyzorix/common/widgets/bitmap_toggle.js';
+import { IndicatorIcon, ROW_ICON_STATE } from '@vyzorix/common/widgets/indicator_icon.js';
+import { WxCollapsiblePane } from '@vyzorix/common/widgets/wx_collapsible_pane.js';
 import { APPEARANCE_CONTROLS_BASE } from './appearance_controls_base.js';
 import './appearance_controls.css';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The notebook's pages, in the order `APPEARANCE_CONTROLS_BASE` adds them
@@ -558,7 +558,7 @@ const NET_ROW_CAP = 400;
 // ============================================================================
 
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The order the Appearance panel's Layers tab lists layers in, and the tooltip
@@ -668,7 +668,7 @@ export function appearanceLayerRows(
 // ============================================================================
 
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which nets APPEARANCE_CONTROLS' Nets tab lists, and in what order.
@@ -721,7 +721,7 @@ export function appearanceNetRows(
 // ============================================================================
 
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Appearance panel's Objects tab: what each row means, which rows each
@@ -1017,7 +1017,7 @@ export const DEFAULT_OPACITY: ObjectOpacity = {
 // ============================================================================
 
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Appearance panel's layer presets: the eight built-ins, the order the

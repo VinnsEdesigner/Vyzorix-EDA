@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_EDIT_TOOL's stacked pins and Update Symbol Fields
@@ -7,13 +7,13 @@
  * notation is worked by hand from upstream's collapseRanges: numeric pins sorted first, a range for
  * three or more consecutive, the prefix groups in key order, non-numeric numbers last.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

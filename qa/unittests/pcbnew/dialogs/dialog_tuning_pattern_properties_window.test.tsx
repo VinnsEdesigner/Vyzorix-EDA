@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TUNING_PATTERN_PROPERTIES's window (dialog_tuning_pattern_properties.cpp) on its base: the
@@ -9,16 +9,16 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
 import {
   DialogTuningPatternProperties,
   type TuningPatternMode,
-} from '@ziroeda/pcbnew/dialogs/dialog_tuning_pattern_properties.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_tuning_pattern_properties.js';
 import {
   type MeanderSettings,
   defaultMeanderSettings,
-} from '@ziroeda/pcbnew/router/pns_meander.js';
-import { PnsRouterMode } from '@ziroeda/pcbnew/router/pns_router.js';
+} from '@vyzorix/pcbnew/router/pns_meander.js';
+import { PnsRouterMode } from '@vyzorix/pcbnew/router/pns_router.js';
 
 afterEach(cleanup);
 

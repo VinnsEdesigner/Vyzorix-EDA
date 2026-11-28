@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The browser tab's title. Counterpart: each frame's `UpdateTitle()` (e.g.
@@ -18,14 +18,14 @@
 
 import { useEffect } from 'react';
 import { PRODUCT } from './eda_base_frame_about_titles.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The app name every title ends with, matching index.html's default. */
 export const APP_NAME = PRODUCT;
 
 /**
- * `*doc, Editor · ZiroEDA`, or `Editor · ZiroEDA` with no doc - and a frame's bracketed
+ * `*doc, Editor · Vyzorix EDA`, or `Editor · Vyzorix EDA` with no doc - and a frame's bracketed
  * placeholder for none ("[no footprint loaded]") is no doc.
  */
 export function formatTitle(editor: string, doc?: string | null, modified = false): string {

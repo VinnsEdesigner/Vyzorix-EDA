@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two decisions in the user-template sync: which side of the index wins,
@@ -11,14 +11,14 @@
  * is indistinguishable from one that simply had not arrived yet.
  */
 import { describe, expect, it } from 'vitest';
-import type { CloudBackend } from '@ziroeda/designer/src/cloud/backend.js';
+import type { CloudBackend } from '@vyzorix/designer/src/cloud/backend.js';
 import {
   mergeIndexes,
   readIndex,
   templateIndexPath,
   type TemplateIndexEntry,
-} from '@ziroeda/designer/src/cloud/templateSync.js';
-import { renameRel } from '@ziroeda/designer/src/home/templates.js';
+} from '@vyzorix/designer/src/cloud/templateSync.js';
+import { renameRel } from '@vyzorix/designer/src/home/templates.js';
 
 const entry = (id: string, updatedAt: number, deletedAt?: number): TemplateIndexEntry => ({
   id,

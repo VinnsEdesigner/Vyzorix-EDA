@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Interactive differential-pair routing: the thing that turns a cursor position
@@ -66,10 +66,10 @@
  *  - `TOPOLOGY::LeadingRatLine` needs board connectivity and is not ported;
  *    `updateLeadingRatLine` keeps its shape and calls an optional host hook.
  */
-import { AngleType, CornerMode, Direction45 } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { EuclideanNormI } from '@ziroeda/kimath/src/math/vector2.js';
-import { segNearestPoint } from '@ziroeda/kimath/src/geometry/seg.js';
-import { collideShapes } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { AngleType, CornerMode, Direction45 } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { EuclideanNormI } from '@vyzorix/kimath/src/math/vector2.js';
+import { segNearestPoint } from '@vyzorix/kimath/src/geometry/seg.js';
+import { collideShapes } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { DiffPair, DpGateways, DpPrimitivePair } from './pns_diff_pair.js';
 import { ObstacleSet } from './pns_node.js';
 import { PnsItemSet } from './pns_itemset.js';
@@ -85,7 +85,7 @@ import { cpoint, csegment, segmentCount, type Chain } from './pns_line.js';
 import { itemHull } from './pns_utils.js';
 import { optimizeDiffPair } from './pns_optimizer.js';
 import { routeShortest } from './pns_walkaround.js';
-import { segLineProject } from '@ziroeda/kimath/src/geometry/seg.js';
+import { segLineProject } from '@vyzorix/kimath/src/geometry/seg.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsArc } from './pns_arc.js';
 import type { PnsItem } from './pns_item.js';
@@ -94,10 +94,10 @@ import type { PnsShoveSettings } from './pns_shove.js';
 import type { PnsViaType } from './pns_via.js';
 import { VIATYPE } from '../pcb_track_types.js';
 import type { RoutingSettings } from './pns_routing_settings.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // ---------------------------------------------------------------------------
 // SIZES_SETTINGS, reduced to the members this placer reads.

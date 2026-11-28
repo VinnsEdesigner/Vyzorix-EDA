@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PROJECT_FILE: the `.kicad_pro` in and out, its nested settings, and the
  * three custom params of board_project_settings_params.
  */
 import { readFileSync } from 'node:fs';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { describe, expect, it } from 'vitest';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LAYER_PRESET } from '@ziroeda/common/project/board_project_settings.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LAYER_PRESET } from '@vyzorix/common/project/board_project_settings.js';
 import {
   CONDITION_TYPE,
   CONDITIONS_OPERATOR,
-} from '@ziroeda/common/project/component_class_settings.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import type { JsonObject } from '@ziroeda/common/settings/json_settings.js';
+} from '@vyzorix/common/project/component_class_settings.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import type { JsonObject } from '@vyzorix/common/settings/json_settings.js';
 
 const DEMO = new URL('../../../designer/public/demos/ecc83/', import.meta.url);
 

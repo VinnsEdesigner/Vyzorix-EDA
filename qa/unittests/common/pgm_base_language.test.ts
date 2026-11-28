@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The language half of `PGM_BASE` (common/pgm_base.cpp:95-148, :578-675):
@@ -16,8 +16,8 @@ import {
   languageForLocales,
   LanguagesList,
   SetLanguage,
-} from '@ziroeda/common/pgm_base.js';
-import { _, type wxMsgCatalogData, wxTranslations } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/pgm_base.js';
+import { _, type wxMsgCatalogData, wxTranslations } from '@vyzorix/wx/translation.js';
 
 const TRANSLATION = join(fileURLToPath(new URL('../../..', import.meta.url)), 'translation');
 const PGM_BASE_CPP = '/home/akshay/kicad-reference/common/pgm_base.cpp';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::VC_SETTINGS` and `KIGFX::VIEW_CONTROLS` (include/view/view_controls.h,
@@ -7,8 +7,8 @@
  * a view (cursor, panning, zooming), which a tool's state saves and restores
  * through the TOOL_MANAGER. The canvas-bound `WX_VIEW_CONTROLS` sits on it.
  */
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { MOUSE_DRAG_ACTION } from '../mouse_drag_action.js';
 import type { VIEW } from './view.js';
 

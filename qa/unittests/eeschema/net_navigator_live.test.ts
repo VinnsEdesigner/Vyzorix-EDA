@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * eeschema/net_navigator.cpp on the live frame: RefreshNetNavigator / MakeNetNavigatorNode build
@@ -11,33 +11,33 @@
  * item under the cursor selected.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   GetNetNavigatorItemText,
   ID_NET_NAVIGATOR,
   NET_NAVIGATOR_ITEM_DATA,
-} from '@ziroeda/eeschema/net_navigator.js';
+} from '@vyzorix/eeschema/net_navigator.js';
 import {
   currentEeschemaSettings,
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import type { wxMenu } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import type { wxMenu } from '@vyzorix/wx/menu.js';
 import {
   type wxGenericTreeCtrl,
   wxTreeItemId,
   type wxTreeItemIdValue,
-} from '@ziroeda/wx/treectrl.js';
+} from '@vyzorix/wx/treectrl.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

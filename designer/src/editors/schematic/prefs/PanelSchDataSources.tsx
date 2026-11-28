@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Data Sources — `PANEL_SCH_DATA_SOURCES`
@@ -25,11 +25,11 @@
  * is what `initialTab` on `PluginManagerDialog` is for, and this is its first
  * caller.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
 import { pcm, usePcmVersion } from '../../../pcm/pcmStore.js';
 import { PluginManagerDialog } from '../../../pcm/PluginManagerDialog.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PanelSchDataSources(): JSX.Element {
   usePcmVersion();

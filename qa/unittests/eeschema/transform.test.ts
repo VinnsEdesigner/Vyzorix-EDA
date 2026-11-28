@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, it, expect } from 'vitest';
 import {
@@ -7,8 +7,8 @@ import {
   symbolTransform,
   applyTransform,
   localToWorld,
-} from '@ziroeda/kimath/src/transform.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/kimath/src/transform.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 describe('rotationTransform', () => {
   it('matches KiCad rotation matrices', () => {

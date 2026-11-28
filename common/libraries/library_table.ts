@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIBRARY_TABLE` and `LIBRARY_TABLE_ROW` (common/libraries/library_table.cpp,
@@ -23,15 +23,15 @@
  */
 import { FORMAT_MODE } from '../io/kicad/kicad_io_utils.js';
 import { type OUTPUTFORMATTER, PRETTIFIED_STRING_FORMATTER } from '../richio.js';
-import { wxFileExists, wxIsFileWritable, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+import { wxFileExists, wxIsFileWritable, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import { XNODE, wxXmlNodeType } from '../xnode.js';
 import {
   LIBRARY_TABLE_PARSER,
   type LIBRARY_TABLE_IR,
   type LIBRARY_TABLE_ROW_IR,
 } from './library_table_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `LIBRARY_TABLE_TYPE`. */
 export enum LIBRARY_TABLE_TYPE {

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_LIST` / `FOOTPRINT_INFO` (common/footprint_info.cpp) and
  * `FOOTPRINT_FILTER` (common/footprint_filter.cpp), over pcbnew's
  * FOOTPRINT_LIST_IMPL. Orders and rules are read off the C++.
  */
-import { FOOTPRINT_FILTER } from '@ziroeda/common/footprint_filter.js';
-import { FOOTPRINT_LIST_IMPL } from '@ziroeda/pcbnew/footprint_info_impl.js';
+import { FOOTPRINT_FILTER } from '@vyzorix/common/footprint_filter.js';
+import { FOOTPRINT_LIST_IMPL } from '@vyzorix/pcbnew/footprint_info_impl.js';
 import { describe, expect, it } from 'vitest';
 
 const list = (): FOOTPRINT_LIST_IMPL => {

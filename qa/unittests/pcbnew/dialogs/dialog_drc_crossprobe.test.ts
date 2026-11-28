@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DRC cross-probing, both ways, as pcbnew does it:
@@ -13,19 +13,19 @@
  *   (qa/probes/dataview_select_event_probe.cpp), so OnDRCItemSelected does not run for it.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { DIALOG_DRC, type DIALOG_DRC_WINDOW } from '@ziroeda/pcbnew/dialogs/dialog_drc.js';
-import { DRC_ITEM, PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { DIALOG_DRC, type DIALOG_DRC_WINDOW } from '@vyzorix/pcbnew/dialogs/dialog_drc.js';
+import { DRC_ITEM, PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { harnessCanvas, mm } from '../support/pcb_tool_harness.js';
 
 /** The frame of the running test: FocusOnItems' last-brightened list is static, as upstream's is. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Galvanic Corrosion" memo panel, anodic-index difference matrix.
@@ -13,18 +13,18 @@
  * symbols and full names; the threshold field is in mV and defaults to 0.
  */
 
-import { RadioButton, TextCtrl } from '@ziroeda/wx/controls.js';
+import { RadioButton, TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useState } from 'react';
 import {
   CORROSION_METALS,
   corrosionCellColour,
   corrosionInk,
   corrosionSignedDeltaV,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { settings } from '../../../prefs/settings.js';
 import { parseNum } from '../fields.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The fills and the ink both live in the engine now, beside the potential

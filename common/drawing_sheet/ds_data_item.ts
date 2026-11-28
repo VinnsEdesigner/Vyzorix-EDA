@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/drawing_sheet/ds_data_item.h` + `common/drawing_sheet/ds_data_item.cpp`:
@@ -9,14 +9,14 @@
  * per repeat, by `SyncDrawItems`.
  */
 
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   toVECTOR2I,
   type Vec2 as VECTOR2D,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint, RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint, RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import type { BITMAP_BASE } from '../bitmap_base.js';
 import type { Color4d } from '../gal/color4d.js';
 import { EdaIuScale, unityScale } from '../eda_units.js';
@@ -35,7 +35,7 @@ import {
   DS_DRAW_ITEM_TEXT,
 } from './ds_draw_item.js';
 import { DS_DATA_MODEL } from './ds_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `#define TB_DEFAULT_TEXTSIZE 1.5`: default drawing sheet text size in mm. [data] */
 export const TB_DEFAULT_TEXTSIZE = 1.5;

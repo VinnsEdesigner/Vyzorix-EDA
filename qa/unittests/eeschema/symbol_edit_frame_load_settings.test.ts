@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME::LoadSettings` (symbol_edit_frame.cpp:327-338): after the canvas settings,
@@ -11,10 +11,10 @@ import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
   setSymbolEditorSettingsProvider,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { GRID_SNAPPING, GRID_STYLE } from '@ziroeda/common/gal/gal_display_options.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { GRID_SNAPPING, GRID_STYLE } from '@vyzorix/common/gal/gal_display_options.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

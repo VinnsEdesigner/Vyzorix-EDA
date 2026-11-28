@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Footprint position files against the ones `kicad-cli pcb export pos`
@@ -13,8 +13,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PLACE_FILE_EXPORTER } from '@ziroeda/pcbnew/exporters/place_file_exporter.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PLACE_FILE_EXPORTER } from '@vyzorix/pcbnew/exporters/place_file_exporter.js';
 
 /** The kicad-cli job's defaults: inches, both sides, no filters, page origin. */
 const exporter = (aBoard: ReturnType<typeof ParseBoard>, aCSV: boolean): PLACE_FILE_EXPORTER =>

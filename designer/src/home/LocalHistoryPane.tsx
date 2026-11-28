@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LOCAL_HISTORY_PANE` (kicad/local_history_pane.cpp), the pane behind
@@ -35,9 +35,9 @@
  * snapshot from this morning happened moments ago.
  */
 import { useEffect, useState, type JSX } from 'react';
-import { relativeTime, snapshotTooltip, type Snapshot } from '@ziroeda/common/local_history.js';
+import { relativeTime, snapshotTooltip, type Snapshot } from '@vyzorix/common/local_history.js';
 import { listSnapshots, onHistoryChanged } from './local_history_store.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface Props {
   /** The project whose history this is; `null` closes the pane's contents. */

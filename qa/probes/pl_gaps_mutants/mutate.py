@@ -18,7 +18,7 @@ import sys
 # Absolute, and NOT derived from __file__: `restore` runs `git checkout --`,
 # so a relative root computed from a file this script can itself revert is a
 # foot-gun.  This harness is worktree-local anyway.
-ROOT = '/home/akshay/ziro-wt-plgap'
+ROOT = '/home/akshay/vyzorix-wt-plgap'
 
 # name -> (path relative to repo root, old text, new text, expected occurrences)
 MUTANTS = {

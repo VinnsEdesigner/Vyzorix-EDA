@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Tools > Migrate 3D Models... and its load-time half: DIALOG_MIGRATE_3D_MODELS and
@@ -12,23 +12,23 @@ import {
   IsWrlExtension,
   NormalizeStem,
   ParentDirName,
-} from '@ziroeda/3d-viewer/3d_cache/model_substitution_helpers.js';
-import { mountHostedLibrary, SetHosted3DCatalog } from '@ziroeda/3d-viewer/component3d.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { PICKED_ITEMS_LIST } from '@ziroeda/common/undo_redo_container.js';
-import { SetUsageListener } from '@ziroeda/common/usage_hooks.js';
-import { wxFileExists } from '@ziroeda/wx/filefn.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+} from '@vyzorix/3d-viewer/3d_cache/model_substitution_helpers.js';
+import { mountHostedLibrary, SetHosted3DCatalog } from '@vyzorix/3d-viewer/component3d.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { PICKED_ITEMS_LIST } from '@vyzorix/common/undo_redo_container.js';
+import { SetUsageListener } from '@vyzorix/common/usage_hooks.js';
+import { wxFileExists } from '@vyzorix/wx/filefn.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_MIGRATE_3D_MODELS,
   DialogMigrate3DModels,
   MigrateWrlModelsOnLoad,
-} from '@ziroeda/pcbnew/dialogs/dialog_migrate_3d_models.js';
-import { FOOTPRINT, FP_3DMODEL } from '@ziroeda/pcbnew/footprint.js';
-import { buildPcbMenus } from '@ziroeda/pcbnew/menubar_pcb_editor.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_migrate_3d_models.js';
+import { FOOTPRINT, FP_3DMODEL } from '@vyzorix/pcbnew/footprint.js';
+import { buildPcbMenus } from '@vyzorix/pcbnew/menubar_pcb_editor.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 beforeAll(() => {
   installPgm();

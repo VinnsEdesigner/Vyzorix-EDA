@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The default `draw()` path issues exactly the GL calls it always did.
@@ -20,8 +20,8 @@
  * numeric argument and their order.
  */
 import { describe, expect, it } from 'vitest';
-import { createGlDevice } from '@ziroeda/designer/src/render/gl/device.js';
-import { Scene } from '@ziroeda/designer/src/render/gl/scene.js';
+import { createGlDevice } from '@vyzorix/designer/src/render/gl/device.js';
+import { Scene } from '@vyzorix/designer/src/render/gl/scene.js';
 
 /** Calls whose arguments are all opaque handles; only the name/order matters. */
 const NAME_ONLY = new Set([

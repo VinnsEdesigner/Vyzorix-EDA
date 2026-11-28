@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SYMBOL_EDIT_FRAME::KiwayMailIn`'s MAIL_LIB_EDIT and `FOOTPRINT_EDIT_FRAME::
  * KiwayMailIn`'s MAIL_FP_EDIT: the project manager's double-click on a library
@@ -7,17 +7,17 @@
  * or still mounting.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { wxSetWorkingDirectory } from '@ziroeda/wx/filefn.js';
-import { wxSetEnv, wxUnsetEnv } from '@ziroeda/wx/utils.js';
-import { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { wxSetWorkingDirectory } from '@vyzorix/wx/filefn.js';
+import { wxSetEnv, wxUnsetEnv } from '@vyzorix/wx/utils.js';
+import { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
 import {
   type SYMBOL_EDIT_HARNESS,
   symbolEditHarness,

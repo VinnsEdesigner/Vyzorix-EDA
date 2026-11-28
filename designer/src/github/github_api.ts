@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The few GitHub REST endpoints the project's Git loop needs.
  *
@@ -123,7 +123,7 @@ export const createUserRepo = (
 /** At most this many pages of 100: a chooser of more than a thousand rows is not one. */
 const MAX_PAGES = 10;
 
-/** One installation of the ZiroEDA App, as `GET /user/installations` lists it. */
+/** One installation of the Vyzorix EDA App, as `GET /user/installations` lists it. */
 export interface GithubInstallation {
   id: number;
   account: { login: string; type?: string } | null;

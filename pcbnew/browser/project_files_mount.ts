@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Not KiCad's: the open project's files on the mounted file system at its
  * directory, where KiCad finds them on disk. `LIBRARY_MANAGER::LoadProjectTables`
@@ -12,7 +12,7 @@
  * 600 ms stall on CM5. This keeps one mount per project directory, writes only
  * the files whose text changed, and says when a file the tables read did.
  */
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 
 /** A project file as the page holds it. */
 export interface PROJECT_FILE_TEXT {

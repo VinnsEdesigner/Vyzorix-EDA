@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { cloudBackend } from '../cloud/cloudStore.js';
 import { projectKeyFor, sessionUnlocked } from '../cloud/session_keys.js';
@@ -9,7 +9,7 @@ import type {
   PresenceInfo,
   ProjectSyncPayload,
   ProjectSyncTransport,
-} from '@ziroeda/eeschema/browser/project_sync_transport.js';
+} from '@vyzorix/eeschema/browser/project_sync_transport.js';
 import {
   openPayload,
   openPresence,

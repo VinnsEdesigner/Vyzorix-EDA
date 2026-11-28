@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DESIGN_BLOCK_IO_MGR` and `DESIGN_BLOCK_IO` (common/design_block_io.{h,cpp}):
@@ -35,10 +35,10 @@ import {
   wxReadFileSync,
   wxRemoveDirTree,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `KICTL_NONKICAD_ONLY` (io_mgr.h): only guess non-KiCad library types. */
 export const KICTL_NONKICAD_ONLY = 1 << 0;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `OPENGL_COMPOSITOR` under WebGL's feedback-loop rule.
@@ -20,9 +20,9 @@
  * and refuses the draw the way Chrome does.
  */
 import { describe, expect, it } from 'vitest';
-import { GAL_ANTIALIASING_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { GL_FIXED_FUNCTION } from '@ziroeda/common/gal/opengl/gl_fixed_function.js';
-import { OPENGL_COMPOSITOR } from '@ziroeda/common/gal/opengl/opengl_compositor.js';
+import { GAL_ANTIALIASING_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { GL_FIXED_FUNCTION } from '@vyzorix/common/gal/opengl/gl_fixed_function.js';
+import { OPENGL_COMPOSITOR } from '@vyzorix/common/gal/opengl/opengl_compositor.js';
 
 const GL = {
   NO_ERROR: 0,

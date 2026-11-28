@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Local History's model - what a snapshot is and how the pane reads one.
@@ -21,7 +21,7 @@ import {
   storedBytes,
   type Snapshot,
   type SnapshotFile,
-} from '@ziroeda/common/local_history.js';
+} from '@vyzorix/common/local_history.js';
 
 const f = (name: string, hash: string, size = 100): SnapshotFile => ({ name, hash, size });
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `bitmap2component/bitmap2cmp_panel.cpp` + `.h`: `IMAGE_SIZE`,
@@ -17,12 +17,12 @@
  * `IMAGE_SIZE`'s members are defined in `bitmap2cmp_frame.cpp`; the class is
  * declared in this unit's header, so it lives here.
  */
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import type { MessageDialogIcon, YesNoResult } from '@ziroeda/common/confirm_types.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { BM_PUT, bm_new } from '@ziroeda/potrace';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import type { MessageDialogIcon, YesNoResult } from '@vyzorix/common/confirm_types.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { BM_PUT, bm_new } from '@vyzorix/potrace';
 import type { BITMAP2CMP_FRAME } from './bitmap2cmp_frame.js';
 import type { BITMAP2CMP_SETTINGS } from './bitmap2cmp_settings.js';
 import {
@@ -43,10 +43,10 @@ import {
   wxIMAGE_OPTION_RESOLUTIONX,
   wxIMAGE_OPTION_RESOLUTIONY,
   wxImageResolution,
-} from '@ziroeda/wx/wx_image.js';
-import { wxStringToDouble } from '@ziroeda/wx/wxstring.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/wx_image.js';
+import { wxStringToDouble } from '@vyzorix/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** the image DPI used in formats that do not define a DPI [data] */
 export const DEFAULT_DPI = 300;

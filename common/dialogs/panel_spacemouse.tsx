@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SPACEMOUSE` (common/dialogs/panel_spacemouse_base.cpp) — the
@@ -61,7 +61,7 @@ import type { JSX } from 'react';
 import { Check, Group } from './pref_controls.js';
 import { Slider } from '../widgets/slider.js';
 import type { COMMON_SETTINGS_DRAFT } from '../settings/common_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PanelSpacemouse({ ctx }: { ctx: COMMON_SETTINGS_DRAFT }): JSX.Element {
   const { common, upC } = ctx;

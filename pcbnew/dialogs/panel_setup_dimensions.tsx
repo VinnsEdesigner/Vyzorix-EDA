@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_DIMENSIONS` — "Default Properties for New Dimension Objects",
@@ -46,8 +46,8 @@
  * as a component one.
  */
 import { type JSX, useState } from 'react';
-import { EdaIuScale } from '@ziroeda/common/eda_units.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+import { EdaIuScale } from '@vyzorix/common/eda_units.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 import type { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
 import type {
   DIM_PRECISION,
@@ -56,9 +56,9 @@ import type {
   DIM_UNITS_MODE,
 } from '../pcb_dimension.js';
 import { PANEL_SETUP_DIMENSIONS_BASE } from './panel_setup_dimensions_base.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The eight `BOARD_DESIGN_SETTINGS` fields this panel edits, as the settings

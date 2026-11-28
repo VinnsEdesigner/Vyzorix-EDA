@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB Editor: the pcbnew frame replicated, menu bar (menubar_pcb_editor.cpp),
@@ -10,58 +10,58 @@
  * viewer pipeline, layer/object controls and presets are fully functional.
  */
 
-import { _, wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { _, wxGetTranslation } from '@vyzorix/wx/translation.js';
 import { ParseFootprintFile } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import type { PcbScriptApi } from './browser/pcb_script_api.js';
 import { routeHeadless } from './router/route_headless.js';
 import { PnsDesignSettingsFromBds } from './router/pns_kicad_iface.js';
 import { DEFAULT_UPDATE_PCB_OPTIONS } from './dialogs/dialog_update_pcb.js';
-import { type ARC_EDIT_MODE, FRAME_T } from '@ziroeda/common/frame_type.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import { type ARC_EDIT_MODE, FRAME_T } from '@vyzorix/common/frame_type.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import type { PCBNEW_APP } from './browser/pcbnew_app.js';
-import { jsonFileWildcard, reportFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { type ChooserFilter, WxFileDialog } from '@ziroeda/wx/filedlg.js';
-import { KICTL_NONKICAD_ONLY } from '@ziroeda/common/kiway_player.js';
-import { DialogAssignNetclass } from '@ziroeda/common/dialogs/dialog_assign_netclass.js';
-import { EDA_VIEW_SWITCHER } from '@ziroeda/common/dialogs/eda_view_switcher.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
-import { PATHS } from '@ziroeda/common/paths.js';
+import { jsonFileWildcard, reportFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { type ChooserFilter, WxFileDialog } from '@vyzorix/wx/filedlg.js';
+import { KICTL_NONKICAD_ONLY } from '@vyzorix/common/kiway_player.js';
+import { DialogAssignNetclass } from '@vyzorix/common/dialogs/dialog_assign_netclass.js';
+import { EDA_VIEW_SWITCHER } from '@vyzorix/common/dialogs/eda_view_switcher.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
+import { PATHS } from '@vyzorix/common/paths.js';
 import {
   type FILEDLG_HOOK_NEW_LIBRARY,
   FileDlgHookNewLibraryControls,
   MakeFileDlgHookNewLibrary,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { KiCadDesignBlockLibPathExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { KiCadDesignBlockLibPathExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
 import { PCB_DESIGN_BLOCK_CONTROL } from './tools/pcb_design_block_control.js';
-import { WX_TEXT_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_text_entry.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
+import { WX_TEXT_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_text_entry.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import type { PCBNEW_SETTINGS } from './pcbnew_settings.js';
-import { PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
 import {
   drawSelectionArea,
   isBackgroundDark,
   selectionAreaColors,
-} from '@ziroeda/common/preview_items/selection_area.js';
+} from '@vyzorix/common/preview_items/selection_area.js';
 import { DialogRuleAreaProperties } from './dialogs/dialog_rule_area_properties.js';
 import type { PROGRESS_REPORTER_LIKE } from './connectivity/connectivity_algo.js';
-import { PROF_TIMER, traceAllegroPerf, wxLogTrace } from '@ziroeda/common/trace_helpers.js';
+import { PROF_TIMER, traceAllegroPerf, wxLogTrace } from '@vyzorix/common/trace_helpers.js';
 import {
   collectPlacementSources,
   DIALOG_RULE_AREA_PROPERTIES,
   type RuleAreaValues,
 } from './dialogs/dialog_rule_area_properties.js';
-import { zoomFitScale } from '@ziroeda/common/view/wx_view_controls.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { onOutlineFontsChanged } from '@ziroeda/common/font/outline_fonts.js';
+import { zoomFitScale } from '@vyzorix/common/view/wx_view_controls.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { onOutlineFontsChanged } from '@vyzorix/common/font/outline_fonts.js';
 import {
   applyCanvasSize,
   canvasBackingSize,
   isMeasured,
-} from '@ziroeda/common/widgets/canvas_size.js';
+} from '@vyzorix/common/widgets/canvas_size.js';
 import { appearanceNetRows } from './widgets/appearance_controls.js';
-import { useStatusReadout } from '@ziroeda/common/use_status_readout.js';
+import { useStatusReadout } from '@vyzorix/common/use_status_readout.js';
 
 /**
  * `BASE_SCREEN::m_LocalOrigin`, the point pane 3's dx/dy/dist measures from.
@@ -76,10 +76,10 @@ import {
   ZOOM_LIST,
   isZoomSelectPreset,
   zoomSelectLabel,
-} from '@ziroeda/common/settings/zoom_settings.js';
+} from '@vyzorix/common/settings/zoom_settings.js';
 
-import type { FitType } from '@ziroeda/common/view/wx_view_controls.js';
-import { pcbIUScale, pcbIuToMM as iuToMM } from '@ziroeda/common';
+import type { FitType } from '@vyzorix/common/view/wx_view_controls.js';
+import { pcbIUScale, pcbIuToMM as iuToMM } from '@vyzorix/common';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import {
   FormatBoard,
@@ -90,11 +90,11 @@ import type { SelectionFilter } from './dialogs/dialog_filter_selection.js';
 import { BOARD_NETLIST_UPDATER } from './netlist_reader/board_netlist_updater.js';
 import type { NETLIST } from './netlist_reader/pcb_netlist.js';
 import { DialogImportGraphics } from './import_gfx/dialog_import_graphics.js';
-import { IsCopperLayer } from '@ziroeda/common/layer_ids.js';
+import { IsCopperLayer } from '@vyzorix/common/layer_ids.js';
 import type { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { useHotkeyCyclePopup } from '@ziroeda/common/dialogs/hotkey_cycle_popup_ui.js';
-import type { WX_INFOBAR, WX_INFOBAR_HYPERLINK } from '@ziroeda/common/eda_base_frame.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { useHotkeyCyclePopup } from '@vyzorix/common/dialogs/hotkey_cycle_popup_ui.js';
+import type { WX_INFOBAR, WX_INFOBAR_HYPERLINK } from '@vyzorix/common/eda_base_frame.js';
 import { buildPcbMenus } from './menubar_pcb_editor.js';
 import { enabledLayerNames, netNamesByCode, usePcbItemDialogs } from './pcb_base_edit_frame_ui.js';
 import { itemHasEditableCorners } from './tools/edit_tool.js';
@@ -167,26 +167,26 @@ export function makePcbSearchWiring(
   };
 }
 
-import { Reporter, type ReportLine } from '@ziroeda/common';
-import { MenuBar, ContextMenu, type Menu } from '@ziroeda/wx/menu_ui.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Reporter, type ReportLine } from '@vyzorix/common';
+import { MenuBar, ContextMenu, type Menu } from '@vyzorix/wx/menu_ui.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { layerBoxLabel, layerBoxName } from './pcb_layer_box_selector.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import { formatTitle, useDocumentTitle } from '@ziroeda/common/use_document_title.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import { formatTitle, useDocumentTitle } from '@vyzorix/common/use_document_title.js';
 import {
   FetchNetlistFromSchematic,
   PCB_FRAME_NAME,
   pcbFrameTitle,
   type PCB_EDIT_FRAME_HOOKS,
 } from './pcb_edit_frame.js';
-import { withSaveEnablement } from '@ziroeda/common/save_enablement.js';
+import { withSaveEnablement } from '@vyzorix/common/save_enablement.js';
 import {
   DialogPasteSpecial,
   type PasteSpecialMode,
-} from '@ziroeda/common/dialogs/dialog_paste_special.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
+} from '@vyzorix/common/dialogs/dialog_paste_special.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
 import {
   gridMsg,
   messageTextFromValue,
@@ -196,16 +196,16 @@ import {
   unitText,
   zoomFactorForScale,
   zoomMsg,
-} from '@ziroeda/common/widgets/kistatusbar_format.js';
+} from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { DialogPcbFind } from './dialogs/dialog_find.js';
 import type { DIALOG_FIND } from './dialogs/dialog_find.js';
-import { DialogPageSettings } from '@ziroeda/common/dialogs/dialog_page_settings.js';
-import { pageSettingsValue, toPaperToken } from '@ziroeda/common/dialogs/dialog_page_settings.js';
+import { DialogPageSettings } from '@vyzorix/common/dialogs/dialog_page_settings.js';
+import { pageSettingsValue, toPaperToken } from '@vyzorix/common/dialogs/dialog_page_settings.js';
 import { type ExtentsBox, pcbZoomFitBox } from './pcb_base_frame.js';
 import { DialogPcbPrint } from './dialogs/dialog_print_pcbnew.js';
 import type { DIALOG_PRINT_PCBNEW } from './dialogs/dialog_print_pcbnew.js';
-import { wxPrinter } from '@ziroeda/wx/printer.js';
-import { MessageDialogError, MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
+import { wxPrinter } from '@vyzorix/wx/printer.js';
+import { MessageDialogError, MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
 import { DialogPcbPlot } from './dialogs/dialog_plot.js';
 import { DialogGenFootprintPosition } from './dialogs/dialog_gen_footprint_position.js';
 import { DialogExport2581 } from './dialogs/dialog_export_2581.js';
@@ -214,7 +214,7 @@ import { DialogExportVrml, type VRML_DIALOG_RESULT } from './dialogs/dialog_expo
 import { DialogGendrill } from './dialogs/dialog_gendrill.js';
 import { DialogGencadExportOptions } from './dialogs/dialog_gencad_export_options.js';
 import type { DIALOG_GENCAD_EXPORT_OPTIONS } from './dialogs/dialog_gencad_export_options.js';
-import { gencadFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
+import { gencadFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
 import {
   BoardSetupFromWindow,
   BoardSetupToWindow,
@@ -228,7 +228,7 @@ import {
   findProjectPro,
   type PCBNEW_JSON_SETTINGS_LIKE,
 } from './pcb_edit_frame.js';
-import { DumpJson } from '@ziroeda/common/settings/json_dump.js';
+import { DumpJson } from '@vyzorix/common/settings/json_dump.js';
 import type { BOARD } from './board.js';
 import { DialogDrc } from './dialogs/dialog_drc.js';
 import { DialogUpdatePcb, type UpdatePcbOptions } from './dialogs/dialog_update_pcb.js';
@@ -241,32 +241,32 @@ import {
   DialogFilterSelection,
 } from './dialogs/dialog_filter_selection.js';
 import type { DOGBONE_PARAMETERS } from './tools/item_modification_routine.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
 import { PCB_PLOT_PARAMS } from './pcb_plot_params.js';
-import type { BOX2I as KBOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import type { BOX2I as KBOX2I } from '@vyzorix/kimath/src/math/box2.js';
 
 import type { GATED_DISPATCHER, WINDOW_ACTION_HANDLER } from './tools/window_action_bridge.js';
-import type { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { actionMenuItems } from '@ziroeda/common/tool/action_menu_popup.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { wxMenuEvent, wxMenuEventType } from '@ziroeda/wx/menu.js';
-import { clientPosition, wxKeyEventFromDom } from '@ziroeda/wx/dom_events.js';
+import type { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { actionMenuItems } from '@vyzorix/common/tool/action_menu_popup.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { wxMenuEvent, wxMenuEventType } from '@vyzorix/wx/menu.js';
+import { clientPosition, wxKeyEventFromDom } from '@vyzorix/wx/dom_events.js';
 import {
   type wxEvent,
   wxEVT_CHAR,
   wxEVT_CHAR_HOOK,
   wxKeyEvent,
   wxMouseEvent,
-} from '@ziroeda/wx/wx_event.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
+} from '@vyzorix/wx/wx_event.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
 import { type DIALOG_MOVE_EXACT, DialogMoveExact } from './dialogs/dialog_move_exact.js';
-import { WX_UNIT_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_unit_entry.js';
-import { WX_MULTI_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_multi_unit_entry.js';
+import { WX_UNIT_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_unit_entry.js';
+import { WX_MULTI_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_multi_unit_entry.js';
 import { DIALOG_CREATE_ARRAY, DialogCreateArray } from './dialogs/dialog_create_array.js';
-import type { ARRAY_OPTIONS } from '@ziroeda/common/array_options.js';
+import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
 import { type DIALOG_OUTSET_ITEMS, DialogOutsetItems } from './dialogs/dialog_outset_items.js';
 import {
   type DIALOG_GET_FOOTPRINT_BY_NAME,
@@ -312,8 +312,8 @@ import {
   DialogTargetProperties,
 } from './dialogs/dialog_target_properties.js';
 import type { DIALOG_OFFSET_ITEM } from './dialogs/dialog_offset_item.js';
-import { DialogBookReporterModeless } from '@ziroeda/common/dialogs/dialog_book_reporter_ui.js';
-import type { DIALOG_BOOK_REPORTER } from '@ziroeda/common/dialogs/dialog_book_reporter.js';
+import { DialogBookReporterModeless } from '@vyzorix/common/dialogs/dialog_book_reporter_ui.js';
+import type { DIALOG_BOOK_REPORTER } from '@vyzorix/common/dialogs/dialog_book_reporter.js';
 // APPEARANCE_CONTROLS is ONE widget that PCB_EDIT_FRAME and
 // FOOTPRINT_EDIT_FRAME both construct, so the panel, its Objects table and its
 // presets live in `widgets/` and this frame supplies only its own data.
@@ -340,9 +340,9 @@ import {
   type SelectionFilterItem,
 } from './widgets/panel_selection_filter.js';
 import { PCB_GRID_HELPER, type PcbGridState } from './tools/pcb_grid_helper.js';
-import { drawConstructionGeom } from '@ziroeda/common/preview_items/construction_geom.js';
-import { drawSnapIndicator } from '@ziroeda/common/preview_items/snap_indicator.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { drawConstructionGeom } from '@vyzorix/common/preview_items/construction_geom.js';
+import { drawSnapIndicator } from '@vyzorix/common/preview_items/snap_indicator.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { DialogTrackViaProperties } from './dialogs/dialog_track_via_properties.js';
 import { DialogCopperZones } from './dialogs/dialog_copper_zones.js';
 import { PcbOneLayerSelector, SelectCopperLayerPairDialog } from './sel_layer.js';
@@ -356,11 +356,11 @@ import type {
   SELECTED_3D_MODEL,
 } from './dialogs/panel_fp_properties_3d_model.js';
 import { PROJECT_PCB } from './project_pcb.js';
-import type { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
+import type { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
 import { DialogImportNetlist, type ImportNetlistOptions } from './dialogs/dialog_import_netlist.js';
 import { loadNetlist as readNetlistText } from './netlist_reader/netlist_reader.js';
 import type { INPUT_LAYER_DESC } from './pcb_io/common/plugin_common_layer_mapping.js';
-import type { PCB_LAYER_ID as MapLayersLayerId } from '@ziroeda/common/layer_id.js';
+import type { PCB_LAYER_ID as MapLayersLayerId } from '@vyzorix/common/layer_id.js';
 import {
   type DIALOG_FOOTPRINT_PROPERTIES,
   DialogFootprintProperties,
@@ -371,26 +371,26 @@ import {
   DIALOG_TRACK_VIA_PROPERTIES,
   type TrackViaValues,
 } from './dialogs/dialog_track_via_properties.js';
-import { useKiDialog } from '@ziroeda/common/kidialog.js';
+import { useKiDialog } from '@vyzorix/common/kidialog.js';
 import type { DIALOG_GLOBAL_EDIT_TEARDROPS } from './dialogs/dialog_global_edit_teardrops.js';
 import {
   DisplayErrorMessage,
   IsOK,
   OKOrCancelDialog,
   ShowKicadMessageDialog,
-} from '@ziroeda/common/confirm.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/confirm.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
 import { PROJECT_FILES_MOUNT } from './browser/project_files_mount.js';
-import { DialogDesignBlockProperties } from '@ziroeda/common/dialogs/dialog_design_block_properties_ui.js';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { NormalizePath } from '@ziroeda/common/env_paths.js';
-import type { LIB_ID as DB_LIB_ID } from '@ziroeda/common/lib_id.js';
-import { wxCANCEL as DB_wxCANCEL, wxICON_WARNING, wxOK as DB_wxOK } from '@ziroeda/wx/defs.js';
-import { wxID_OK as DB_wxID_OK } from '@ziroeda/wx/menu.js';
+import { DialogDesignBlockProperties } from '@vyzorix/common/dialogs/dialog_design_block_properties_ui.js';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { NormalizePath } from '@vyzorix/common/env_paths.js';
+import type { LIB_ID as DB_LIB_ID } from '@vyzorix/common/lib_id.js';
+import { wxCANCEL as DB_wxCANCEL, wxICON_WARNING, wxOK as DB_wxOK } from '@vyzorix/wx/defs.js';
+import { wxID_OK as DB_wxID_OK } from '@vyzorix/wx/menu.js';
 import { PCB_DESIGN_BLOCK_PANE, PcbDesignBlockPane } from './widgets/pcb_design_block_pane.js';
 import { PcbDesignBlockPreviewWidget } from './widgets/pcb_design_block_preview_widget.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { PCB_SELECTION } from './tools/pcb_selection.js';
 import { PCB_ACTIONS } from './tools/pcb_actions.js';
 import { MwavePolygonalShapeDlg } from './microwave/microwave_polygon.js';
@@ -403,18 +403,18 @@ import { DialogMigrate3DModels } from './dialogs/dialog_migrate_3d_models.js';
 import { DialogMultichannelGenerateRuleAreas } from './dialogs/dialog_multichannel_generate_rule_areas.js';
 import { DialogMultichannelRepeatLayout } from './dialogs/dialog_multichannel_repeat_layout.js';
 import type { MULTICHANNEL_TOOL } from './tools/multichannel_tool.js';
-import { drawPanelWindow } from '@ziroeda/common/gal/gal_window.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import { wxEVT_SIZE } from '@ziroeda/wx/wx_event.js';
-import { pageInfoOfPaper, paperOfPageInfo } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+import { drawPanelWindow } from '@vyzorix/common/gal/gal_window.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import { wxEVT_SIZE } from '@vyzorix/wx/wx_event.js';
+import { pageInfoOfPaper, paperOfPageInfo } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 import type { ZONE } from './zone.js';
-import type { wxTextValidator } from '@ziroeda/common/validators.js';
+import type { wxTextValidator } from '@vyzorix/common/validators.js';
 import type { DRC_TOOL } from './tools/drc_tool.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 as KVec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 as KVec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { DIALOG_DRC, type DIALOG_DRC_WINDOW } from './dialogs/dialog_drc.js';
-import { MessageDialogYesNoCancel } from '@ziroeda/common/dialogs/dialog_message.js';
+import { MessageDialogYesNoCancel } from '@vyzorix/common/dialogs/dialog_message.js';
 import {
   loadPcbnewSettings,
   PCB_EDIT_FRAME,
@@ -422,7 +422,7 @@ import {
   storePcbnewSettings,
   PCBNEW_SETTINGS_DRY_RUN,
 } from './pcb_edit_frame.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import type { BOARD_EDITOR_CONTROL } from './tools/board_editor_control.js';
 import type { FOOTPRINT } from './footprint.js';
 import {
@@ -444,16 +444,16 @@ import {
   NET_COLOR_MODE,
   RATSNEST_MODE,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
 import {
   GAL_LAYER_ID,
   LayerName,
   PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
 import { PAD } from './pad.js';
 import { PCB_TRACK, PCB_VIA } from './pcb_track.js';
 import { TRACK_CLEARANCE_MODE } from './pcbnew_settings.js';
@@ -469,8 +469,8 @@ import {
   pcbDisabledSet,
   pcbTogglesFromSettings,
 } from './pcb_edit_frame.js';
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { toStatusUnits } from '@ziroeda/common/settings/app_settings_units.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { toStatusUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   layerColor,
   pcbThemeWithOverrides,
@@ -481,8 +481,8 @@ import {
 import { PcbPropertiesPanel } from './widgets/pcb_properties_panel_ui.js';
 import { PcbNetInspectorPane } from './widgets/pcb_net_inspector_panel_ui.js';
 import { PcbSearchPane } from './widgets/pcb_search_pane.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_COMMIT } from './board_commit.js';
 import type {
   IMPORT_GRAPHICS_RESULT,
@@ -493,42 +493,42 @@ import {
   GetClipboardText,
   SetClipboardFromPaste,
   SetClipboardFromText,
-} from '@ziroeda/common/clipboard.js';
+} from '@vyzorix/common/clipboard.js';
 import type { BOARD_ITEM_CONTAINER } from './board_item_container.js';
 import type { VertexEditorFrame } from './widgets/vertex_editor_pane.js';
 import type { PcbSearchWiring } from './widgets/search_handlers.js';
 import { PCB_VERTEX_EDITOR_PANE } from './widgets/vertex_editor_pane.js';
 import { VertexEditorWindow } from './pcb_base_edit_frame_ui.js';
-import { drawCrosshair, gridSnappingEnabled } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
+import { drawCrosshair, gridSnappingEnabled } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
 import {
   DEFAULT_GRID_INDEX,
   gridSizeToIU,
   gridSizesIU,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
 import { PCB_CONTROL, PCB_DEFAULT_TOOLBARS } from './toolbars_pcb_editor.js';
-import '@ziroeda/common/widgets/shell.css';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
+import '@vyzorix/common/widgets/shell.css';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
 import {
   ProgressDialog,
   WX_PROGRESS_REPORTER,
   nextPaint,
-} from '@ziroeda/common/widgets/wx_progress_reporters.js';
-import { yieldToEventLoop } from '@ziroeda/common/yield_to_event_loop.js';
-import type { ProgressSnapshot } from '@ziroeda/common/widgets/progress_reporter_snapshot.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { dispatchMenuHotkey, frameKeyBlocked } from '@ziroeda/common/tool/action_menu_hotkeys.js';
+} from '@vyzorix/common/widgets/wx_progress_reporters.js';
+import { yieldToEventLoop } from '@vyzorix/common/yield_to_event_loop.js';
+import type { ProgressSnapshot } from '@vyzorix/common/widgets/progress_reporter_snapshot.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { dispatchMenuHotkey, frameKeyBlocked } from '@vyzorix/common/tool/action_menu_hotkeys.js';
 import {
   isTypingTarget,
   wasBrowserSuppressed,
   type FocusLike,
-} from '@ziroeda/common/browser_hotkeys.js';
-import { parseColor4d, toCssColor, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/browser_hotkeys.js';
+import { parseColor4d, toCssColor, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const MM = PCB_IU_PER_MM; // pcbnew IU is 1 nm (base_units.h)
 
@@ -803,7 +803,7 @@ const isClickTool = (t: string): boolean => t === 'routeSingleTrack';
 // The user-facing name of a layer is BOARD::GetLayerName's, which every
 // upstream caller goes through: the board's own name for it when the file
 // carries one, and LayerName()'s standard English name otherwise. Both halves
-// live in @ziroeda/pcbnew/layer_ids.ts — the table used to be restated
+// live in @vyzorix/pcbnew/layer_ids.ts — the table used to be restated
 // here, and this copy had no way to reach the board's names at all.
 
 /**

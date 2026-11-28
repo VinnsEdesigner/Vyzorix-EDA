@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_DESIGN_SETTINGS`'s size selection
@@ -20,17 +20,17 @@
  *     `GetCurrentDiffPairGap()`, so a selected row's gap can supply it.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   BOARD_DESIGN_SETTINGS,
   DIFF_PAIR_DIMENSION,
   VIA_DIMENSION,
-} from '@ziroeda/pcbnew/board_design_settings.js';
+} from '@vyzorix/pcbnew/board_design_settings.js';
 import {
   NextDiffPairIndex,
   NextTrackWidthIndex,
   UseNetclassTrackAndVia,
-} from '@ziroeda/pcbnew/tools/board_editor_control.js';
+} from '@vyzorix/pcbnew/tools/board_editor_control.js';
 
 const MM = (n: number): number => mmToIU(n);
 

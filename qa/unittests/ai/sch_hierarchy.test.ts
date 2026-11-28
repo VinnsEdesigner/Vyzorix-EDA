@@ -5,17 +5,17 @@
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { applyZschBatch, schBridge } from '@ziroeda/ai/sch_bridge.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
+import { applyZschBatch, schBridge } from '@vyzorix/ai/sch_bridge.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
 import {
   LIVE_SCHEMATIC_MIRROR,
   liveScreensToRecords,
-} from '@ziroeda/eeschema/sch_record_bridge.js';
-import type { SchScriptApi } from '@ziroeda/eeschema/sch_script_api.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
-import { parse } from '@ziroeda/sexpr/index.js';
+} from '@vyzorix/eeschema/sch_record_bridge.js';
+import type { SchScriptApi } from '@vyzorix/eeschema/sch_script_api.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const lib = (file: string, qualified: string): LibSymbol => {
@@ -90,7 +90,7 @@ function fakeWindow() {
         throw e;
       }
       const screens = out.result as Iterable<
-        import('@ziroeda/eeschema/sch_screen.js').SCH_SCREEN
+        import('@vyzorix/eeschema/sch_screen.js').SCH_SCREEN
       > | null;
       if (!screens) return out.messages;
       const written = liveScreensToRecords(frame, screens, '/proj');

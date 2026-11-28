@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::MULTI_DRAGGER`. Counterpart: `pcbnew/router/pns_multi_dragger.{h,cpp}`.
@@ -33,24 +33,24 @@ import {
   segLineProject,
   chainPointAlong,
   segIntersectLines,
-} from '@ziroeda/pcbnew/router/pns_multi_dragger.js';
-import { PnsDragMode, makePnsRouterHost } from '@ziroeda/pcbnew/router/pns_drag_algo.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsItemSet } from '@ziroeda/pcbnew/router/pns_itemset.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { itemHull } from '@ziroeda/pcbnew/router/pns_utils.js';
+} from '@vyzorix/pcbnew/router/pns_multi_dragger.js';
+import { PnsDragMode, makePnsRouterHost } from '@vyzorix/pcbnew/router/pns_drag_algo.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsItemSet } from '@vyzorix/pcbnew/router/pns_itemset.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { itemHull } from '@vyzorix/pcbnew/router/pns_utils.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   PnsMode,
   type RoutingSettings,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { Direction45, Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsRuleResolver } from '@ziroeda/pcbnew/router/pns_node.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { Direction45, Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsRuleResolver } from '@vyzorix/pcbnew/router/pns_node.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

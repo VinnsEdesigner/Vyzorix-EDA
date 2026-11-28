@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A sheet's `lib_symbols` cache is keyed by the placement's `lib_id`.
@@ -19,14 +19,14 @@
  * the entry, never on the units inside it.
  */
 import { describe, it, expect } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr';
+import { parse, serialize } from '@vyzorix/sexpr';
 import {
   placeSymbol,
   readSchematic,
   readSymbolLib,
   schSymbolLibraryName,
   writeSchematic,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 const EMPTY = `(kicad_sch (version 20250114) (generator "eeschema")
   (uuid "0f1e2d3c-0000-0000-0000-000000000000") (lib_symbols)

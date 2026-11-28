@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCHEMATIC::CleanUp on the live model (schematic.cpp:1525), run the way the editor
  * runs it: from RecalculateConnections with a cleanup flag, the frame as holder.
  */
-import { STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_NO_CONNECT } from '@ziroeda/eeschema/sch_no_connect.js';
-import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_NO_CONNECT } from '@vyzorix/eeschema/sch_no_connect.js';
+import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // SCH_EDIT_FRAME asks Prj() in its constructor, as KiCad's does: KiCad always has a PGM_BASE.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcb_io_mgr.cpp` / `.h`: `PCB_IO_MGR`, the registry of board
@@ -16,11 +16,11 @@
  * type, so a `KICTL_NONKICAD_ONLY` lookup passes it by, as upstream's does.
  */
 
-import { KICTL_KICAD_ONLY, KICTL_NONKICAD_ONLY } from '@ziroeda/common/kiway_player.js';
-import type { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { KICTL_KICAD_ONLY, KICTL_NONKICAD_ONLY } from '@vyzorix/common/kiway_player.js';
+import type { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import type { PCB_IO } from './pcb_io.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export enum PCB_FILE_T {
   PCB_FILE_UNKNOWN = 0, ///< 0 is not a legal menu id on Mac

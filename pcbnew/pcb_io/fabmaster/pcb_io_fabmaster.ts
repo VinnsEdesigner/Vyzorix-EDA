@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/fabmaster/pcb_io_fabmaster.cpp` / `.h`: the Fabmaster
  * (Cadence Allegro extracta, `.txt` / `.fab`) board importer.
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import { BOARD } from '../../board.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { FABMASTER } from './import_fabmaster.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class PCB_IO_FABMASTER extends PCB_IO {
   private readonly m_fabmaster = new FABMASTER();

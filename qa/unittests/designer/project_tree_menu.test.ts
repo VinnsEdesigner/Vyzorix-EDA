@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The project tree's right-click menu, against `PROJECT_TREE_PANE::onRight`
@@ -19,8 +19,8 @@ import {
   type TreeMenuSelectionItem,
   type VcsMenuState,
   projectTreeMenu,
-} from '@ziroeda/designer/src/home/project_tree_menu.js';
-import type { TreeFileType } from '@ziroeda/designer/src/home/file_activation.js';
+} from '@vyzorix/designer/src/home/project_tree_menu.js';
+import type { TreeFileType } from '@vyzorix/designer/src/home/file_activation.js';
 
 const sel = (type: TreeFileType, isTreeRoot = false): TreeMenuSelectionItem => ({
   type,

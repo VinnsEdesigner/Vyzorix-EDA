@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * RENDER_WORKER_HOST.Destroy runs once. A lost WebGL context destroys the host ahead of its panel,
  * and the window's cleanup asks again after the panel's view is gone: the second call must not
  * reach for that view (Sentry JAVASCRIPT-REACT-S, "reading 'SetRemoteView'").
  */
-import { RENDER_WORKER_HOST } from '@ziroeda/pcbnew/browser/render_worker_host.js';
-import type { PCB_BASE_FRAME } from '@ziroeda/pcbnew/pcb_base_frame.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
+import { RENDER_WORKER_HOST } from '@vyzorix/pcbnew/browser/render_worker_host.js';
+import type { PCB_BASE_FRAME } from '@vyzorix/pcbnew/pcb_base_frame.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
 import { describe, expect, it } from 'vitest';
 
 describe('RENDER_WORKER_HOST.Destroy', () => {

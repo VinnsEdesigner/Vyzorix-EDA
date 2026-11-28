@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The SCH_ITEM `Plot` family - LIB_SYMBOL::Plot / PlotFields, SCH_SHAPE, SCH_PIN (PlotPinType,
@@ -17,15 +17,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { DEFAULT_LINE_WIDTH_MILS } from '@ziroeda/eeschema/default_values.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_IO_KICAD_SEXPR_PARSER } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.js';
-import { SCH_PLOT_OPTS } from '@ziroeda/eeschema/sch_plotter.js';
-import { SCH_RENDER_SETTINGS } from '@ziroeda/eeschema/sch_render_settings.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { DEFAULT_LINE_WIDTH_MILS } from '@vyzorix/eeschema/default_values.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_IO_KICAD_SEXPR_PARSER } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.js';
+import { SCH_PLOT_OPTS } from '@vyzorix/eeschema/sch_plotter.js';
+import { SCH_RENDER_SETTINGS } from '@vyzorix/eeschema/sch_render_settings.js';
 
 const DIR = fileURLToPath(new URL('../../data/eeschema/plot_symbol_svg/', import.meta.url));
 

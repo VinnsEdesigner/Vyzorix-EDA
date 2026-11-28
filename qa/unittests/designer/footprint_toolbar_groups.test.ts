@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint editor's toolbars have groups.
@@ -17,12 +17,12 @@
  * a per-launcher defect hides.
  */
 import { describe, expect, it } from 'vitest';
-import { FP_LEFT_TOOLBAR, FP_RIGHT_TOOLBAR } from '@ziroeda/pcbnew/toolbars_footprint_editor.js';
+import { FP_LEFT_TOOLBAR, FP_RIGHT_TOOLBAR } from '@vyzorix/pcbnew/toolbars_footprint_editor.js';
 import {
   groupIsCheckItem,
   type ToolEntry,
   type ToolGroup,
-} from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/tool/action_toolbar_types.js';
 
 const groups = (entries: readonly ToolEntry[]): ToolGroup[] =>
   entries.filter((e): e is ToolGroup => typeof e === 'object' && 'group' in e);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Factories for newly-created items.
@@ -10,9 +10,9 @@
  * are written in millimetres, matching the file format.
  */
 
-import { head, isList, list, atom, str, type SList } from '@ziroeda/sexpr/types.js';
-import { iuToMM } from '@ziroeda/common/eda_units.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
+import { head, isList, list, atom, str, type SList } from '@vyzorix/sexpr/types.js';
+import { iuToMM } from '@vyzorix/common/eda_units.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
 import type {
   SchLine,
   SchJunction,
@@ -28,7 +28,7 @@ import type {
   TextEffects,
   Vec2,
 } from '../types.js';
-import type { Orientation } from '@ziroeda/kimath/src/transform.js';
+import type { Orientation } from '@vyzorix/kimath/src/transform.js';
 import { buildPropertyNode as writeFieldNode } from '../sch_io/sexpr/write-schematic.js';
 import { flattenLibSymbol } from '../lib_symbol.js';
 import { MANDATORY_FIELDS, isMandatoryField } from './properties.js';

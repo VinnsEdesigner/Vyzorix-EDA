@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Excellon Options —
@@ -16,7 +16,7 @@
  * identically.
  */
 import { describe, it, expect } from 'vitest';
-import { GERBVIEW_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+import { GERBVIEW_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   EXCELLON_DIGIT_CHOICES,
   EXCELLON_DIGIT_RANGE,
@@ -27,8 +27,8 @@ import {
   unitOf,
   zeroFormatOf,
   zeroIsLeading,
-} from '@ziroeda/gerbview/dialogs/panel_gerbview_excellon_settings.js';
-import { EXCELLON_DEFAULTS } from '@ziroeda/gerbview';
+} from '@vyzorix/gerbview/dialogs/panel_gerbview_excellon_settings.js';
+import { EXCELLON_DEFAULTS } from '@vyzorix/gerbview';
 import { parseExcellon } from '../gerbview/load_image.js';
 
 /** `EXCELLON_DEFAULTS` with some members changed. */

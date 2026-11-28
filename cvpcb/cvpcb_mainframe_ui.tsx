@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Assign Footprints. Counterpart: `cvpcb/cvpcb_mainframe.cpp`
@@ -100,8 +100,8 @@
  * measurement it came from.
  */
 
-import type { HOSTED_LIBRARY } from '@ziroeda/common/libraries/library_manager.js';
-import { Button } from '@ziroeda/wx/controls.js';
+import type { HOSTED_LIBRARY } from '@vyzorix/common/libraries/library_manager.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import {
   useEffect,
   useLayoutEffect,
@@ -113,30 +113,30 @@ import {
   type ReactNode,
   type SetStateAction,
 } from 'react';
-import type { Schematic } from '@ziroeda/eeschema';
-import { ContextMenu, MenuBar, type Menu, type MenuItem } from '@ziroeda/wx/menu_ui.js';
-import { Toolbar, type ToolEntry } from '@ziroeda/common/tool/action_toolbar.js';
+import type { Schematic } from '@vyzorix/eeschema';
+import { ContextMenu, MenuBar, type Menu, type MenuItem } from '@vyzorix/wx/menu_ui.js';
+import { Toolbar, type ToolEntry } from '@vyzorix/common/tool/action_toolbar.js';
 import {
   DisplayFootprintsFrame,
   type CvpcbDisplayFootprintsApp,
 } from './display_footprints_frame_ui.js';
-import { DO_NOT_INCLUDE_NPTH } from '@ziroeda/pcbnew/footprint.js';
+import { DO_NOT_INCLUDE_NPTH } from '@vyzorix/pcbnew/footprint.js';
 import {
   FOOTPRINT_LIBRARY_STORE,
   type FOOTPRINT_LIBRARY_STORE_IO,
-} from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { FOOTPRINT_FILTER } from '@ziroeda/common/footprint_filter.js';
+} from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { FOOTPRINT_FILTER } from '@vyzorix/common/footprint_filter.js';
 import {
   FOOTPRINT_LIST_IMPL,
   type FootprintIndexLibrary,
-} from '@ziroeda/pcbnew/footprint_info_impl.js';
-import type { ProjectFile } from '@ziroeda/common/project_paths.js';
+} from '@vyzorix/pcbnew/footprint_info_impl.js';
+import type { ProjectFile } from '@vyzorix/common/project_paths.js';
 import {
   projectFpLibTable,
   projectLibraryNickname,
   type FpLibRow,
-} from '@ziroeda/common/fp_lib_table.js';
+} from '@vyzorix/common/fp_lib_table.js';
 import {
   collectCvpcbComponents,
   firstUnassignedComponent,
@@ -176,8 +176,8 @@ import {
 } from './tools/cvpcb_association_tool.js';
 import { changeFocus, gotoNA as gotoNACommand } from './tools/cvpcb_control.js';
 import { SCHEMATIC_SAVED_STATUS, type CvpcbSaveCommand } from './readwrite_dlgs.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import {
   automaticFootprintMatching,
   buildEquivalenceList,
@@ -185,25 +185,25 @@ import {
   CVPCB_WARNING_TITLE,
   EQU_LOAD_ERROR_TITLE,
 } from './auto_associate.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
-import { dispatchMenuHotkey } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import type { FocusLike } from '@ziroeda/common/browser_hotkeys.js';
-import { addClose } from '@ziroeda/common/tool/action_menu.js';
-import { UnsavedChangesDialog } from '@ziroeda/common/dialogs/dialog_unsaved_changes.js';
-import type { UnsavedChangesResult } from '@ziroeda/common/confirm.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
+import { dispatchMenuHotkey } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import type { FocusLike } from '@vyzorix/common/browser_hotkeys.js';
+import { addClose } from '@vyzorix/common/tool/action_menu.js';
+import { UnsavedChangesDialog } from '@vyzorix/common/dialogs/dialog_unsaved_changes.js';
+import type { UnsavedChangesResult } from '@vyzorix/common/confirm.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
 import { readEquFile } from './cvpcb_equ_files.js';
 import { DialogConfigEquFiles, type CvpcbEquFilesApp } from './dialogs/dialog_config_equfiles.js';
 import './cvpcb_mainframe_ui.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `false` back to `boolean`, `'x'` back to `string` — see `useDialogControl`'s
  *  own `Widened` (`ui/useDialogControl.ts`), which this mirrors. */

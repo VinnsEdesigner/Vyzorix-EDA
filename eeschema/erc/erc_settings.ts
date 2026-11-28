@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ERC settings. Counterpart: `eeschema/erc/erc_settings.cpp` (ERC_SETTINGS),
@@ -9,15 +9,15 @@
  * defaults, so overriding a severity or a matrix cell changes the check.
  */
 
-import { ELECTRICAL_PINTYPE, ELECTRICAL_PINTYPES_TOTAL } from '@ziroeda/common/pin_type.js';
-import { NESTED_SETTINGS } from '@ziroeda/common/settings/nested_settings.js';
-import type { JSON_SETTINGS } from '@ziroeda/common/settings/json_settings.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
-import { PARAM_LAMBDA } from '@ziroeda/common/settings/parameters.js';
+import { ELECTRICAL_PINTYPE, ELECTRICAL_PINTYPES_TOTAL } from '@vyzorix/common/pin_type.js';
+import { NESTED_SETTINGS } from '@vyzorix/common/settings/nested_settings.js';
+import type { JSON_SETTINGS } from '@vyzorix/common/settings/json_settings.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
+import { PARAM_LAMBDA } from '@vyzorix/common/settings/parameters.js';
 import { ERC_ITEM } from './erc_item.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
-import { RC_ITEMS_PROVIDER, type RC_ITEM } from '@ziroeda/common/rc_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
+import { RC_ITEMS_PROVIDER, type RC_ITEM } from '@vyzorix/common/rc_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SCH_MARKER } from '../sch_marker.js';
 import { SCH_SCREENS } from '../sch_screen.js';
 import type { SCHEMATIC } from '../schematic.js';
@@ -30,8 +30,8 @@ import {
   RPT_SEVERITY_UNDEFINED,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/reporter.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** ELECTRICAL_PINTYPE order, the ERC matrix rows/columns and the pin-map grid. */
 export const PIN_TYPES = [

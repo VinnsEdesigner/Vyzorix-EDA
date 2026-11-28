@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_INCREMENT_ANNOTATIONS_BASE` (eeschema/dialogs/dialog_increment_annotations_base.cpp),
@@ -11,8 +11,8 @@
  * here and the tool's `IsSplitNeeded()` test makes it a silent no-op, as upstream.
  */
 import { type JSX, useRef, useState } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { RadioButton, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { RadioButton, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -22,17 +22,17 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
+} from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
 import type { INCREMENT_ANNOTATIONS_VALUES } from '../tools/sch_editor_control.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface Props {
   /** The tool's values, written on OK. */

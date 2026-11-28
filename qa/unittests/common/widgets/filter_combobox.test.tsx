@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FILTER_COMBOBOX` (common/widgets/filter_combobox.cpp) and its two
@@ -12,16 +12,16 @@ import {
   FilterComboBox,
   filterListContent,
   sortStringList,
-} from '@ziroeda/common/widgets/filter_combobox.js';
+} from '@vyzorix/common/widgets/filter_combobox.js';
 import {
   CREATE_NET,
   NO_NET,
   NetSelector,
   netSelectorListContent,
   netSelectorValue,
-} from '@ziroeda/common/widgets/net_selector.js';
-import { netclassSelectorListContent } from '@ziroeda/common/widgets/netclass_selector.js';
-import { resetModalStack } from '@ziroeda/common/dialog_shim.js';
+} from '@vyzorix/common/widgets/net_selector.js';
+import { netclassSelectorListContent } from '@vyzorix/common/widgets/netclass_selector.js';
+import { resetModalStack } from '@vyzorix/common/dialog_shim.js';
 
 afterEach(() => {
   cleanup();

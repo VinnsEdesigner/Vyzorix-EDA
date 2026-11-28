@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * TRANSITIONAL (#636 stage 3) - not KiCad code, and deleted piece by piece.
  *
@@ -12,11 +12,11 @@
  * Every action listed here is removed in the commit that ports its tool; when
  * the list is empty, this file is deleted.
  */
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
 import {
   type wxEvent,
   wxEVT_AUX1_UP,
@@ -24,7 +24,7 @@ import {
   wxEVT_LEFT_UP,
   wxEVT_MIDDLE_UP,
   wxEVT_RIGHT_UP,
-} from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/wx/wx_event.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 
 /** The window's implementation of an action whose tool is not ported. */

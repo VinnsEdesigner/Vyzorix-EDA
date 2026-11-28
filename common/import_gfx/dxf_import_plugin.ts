@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DXF_IMPORT_PLUGIN`: DXF entities in, `GRAPHICS_IMPORTER` calls out.
@@ -56,7 +56,7 @@ import {
   type MATRIX3x3D,
   matrixGetScale,
 } from './graphics_importer.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import {
   DL_CREATION_ADAPTER,
   DL_ENTITY_LWPOLYLINE,
@@ -91,12 +91,12 @@ import {
   ANGLE_360,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
-import { ELLIPSE } from '@ziroeda/kimath/src/geometry/ellipse.js';
-import { TransformEllipseToBeziers } from '@ziroeda/kimath/src/bezier_curves.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
+import { ELLIPSE } from '@vyzorix/kimath/src/geometry/ellipse.js';
+import { TransformEllipseToBeziers } from '@vyzorix/kimath/src/bezier_curves.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Minimum bulge before a polyline segment is drawn as a line instead of an arc.

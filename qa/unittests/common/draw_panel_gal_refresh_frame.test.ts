@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_DRAW_PANEL_GAL::Refresh` coalesced to one paint per animation frame.
@@ -14,7 +14,7 @@
  * prototype holding the members they read.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EDA_DRAW_PANEL_GAL } from '@ziroeda/common/draw_panel_gal.js';
+import { EDA_DRAW_PANEL_GAL } from '@vyzorix/common/draw_panel_gal.js';
 
 let frames: (() => void)[] = [];
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Selection text helpers, ported from KiCad's `eeschema/tools/sch_tool_utils.cpp`:
@@ -10,11 +10,11 @@
  * GetSameSymbolMultiUnitSelection on the live model is at the end.
  */
 
-import { KIID_PATH } from '@ziroeda/common/kiid.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KIID_PATH } from '@vyzorix/common/kiid.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { type SCH_REFERENCE, SCH_REFERENCE_LIST } from '../sch_reference_list.js';
 import { SYMBOL_FILTER } from '../sch_sheet_path.js';
 import type { SCHEMATIC } from '../schematic.js';

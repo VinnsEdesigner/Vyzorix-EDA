@@ -1,7 +1,7 @@
 # Why TypeScript, and not KiCad compiled to WebAssembly
 
 This question comes up a lot, and it is a fair one. The short answer: both
-approaches work. ZiroEDA translates KiCad's own code to TypeScript and compiles
+approaches work. Vyzorix EDA translates KiCad's own code to TypeScript and compiles
 the outside libraries KiCad links to.
 
 ## Compiling the real code is possible
@@ -23,7 +23,7 @@ project to look at. What it takes, from their repository and site as of
 
 None of that is a criticism. It is the price of that route, and they paid it.
 
-## What ZiroEDA does
+## What Vyzorix EDA does
 
 KiCad's own code is TypeScript, all of it. The heavy outside libraries KiCad
 links to are compiled, the same as on the desktop.
@@ -61,7 +61,7 @@ A few dialogs and rarely used tools are still on the way; the
 | What | Compiled library | Why |
 | --- | --- | --- |
 | STEP and IGES models in the 3D viewer | OpenCASCADE (`occt-import-js`) | A geometry kernel nobody should rewrite |
-| Embedded files inside KiCad documents | zstd | KiCad links libzstd; so does ZiroEDA |
+| Embedded files inside KiCad documents | zstd | KiCad links libzstd; so does Vyzorix EDA |
 | Deriving your encryption key | Argon2id (`hash-wasm`) | Slow by design, so it must be fast code |
 
 These are libraries that take bytes in and give bytes out, so nothing is gained

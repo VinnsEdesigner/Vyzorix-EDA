@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/connectivity/topo_match.h` / `.cpp`: TMATCH, topology matching of two
@@ -14,11 +14,11 @@
  * matter); `std::atomic` cancel/progress slots are `{ value }` objects; `_()`
  * strings are the English source; wxLogTrace is not ported.
  */
-import { type KIID, niluuid } from '@ziroeda/common/kiid.js';
-import { GetRefDesPrefix } from '@ziroeda/common/refdes_utils.js';
+import { type KIID, niluuid } from '@vyzorix/common/kiid.js';
+import { GetRefDesPrefix } from '@vyzorix/common/refdes_utils.js';
 import type { FOOTPRINT } from '../footprint.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface ISOMORPHISM_PARAMS {
   m_cancelled?: { value: boolean } | null;

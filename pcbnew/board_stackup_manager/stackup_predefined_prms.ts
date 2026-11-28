@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_stackup_manager/stackup_predefined_prms.h` + `.cpp`: the
  * copper finishes and the mask/silk/dielectric colour lists a stackup can
  * name. The names are `.gbrjob` keywords, so they are data, not chrome.
  */
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import {
   BOARD_STACKUP_ITEM_TYPE,
   DEFAULT_SOLDERMASK_OPACITY,
   NotSpecifiedPrm,
 } from './board_stackup.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const { BS_ITEM_TYPE_DIELECTRIC, BS_ITEM_TYPE_SILKSCREEN, BS_ITEM_TYPE_SOLDERMASK } =
   BOARD_STACKUP_ITEM_TYPE;

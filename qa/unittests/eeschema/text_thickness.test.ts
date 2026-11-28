@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `(font … (thickness …))` on schematic text — an explicit glyph pen.
@@ -14,11 +14,11 @@
  * while KiCad drew it thicker, and nothing could set one either.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { makeLabel } from '@ziroeda/eeschema/tools/build.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { makeLabel } from '@vyzorix/eeschema/tools/build.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const SRC = `(kicad_sch (version 20250114) (paper "A4") (lib_symbols)
   (text "thick" (at 10 10 0)

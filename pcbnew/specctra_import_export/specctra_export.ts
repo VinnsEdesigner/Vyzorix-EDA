@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/specctra_import_export/specctra_export.cpp`: the export of a BOARD to
@@ -16,34 +16,34 @@
  * different order; the content is the same.
  */
 
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { buildConvexHullOfPolySet } from '@ziroeda/kimath/src/geometry/convex_hull.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { buildConvexHullOfPolySet } from '@vyzorix/kimath/src/geometry/convex_hull.js';
 import {
   ANGLE_0,
   ANGLE_180,
   ANGLE_360,
   EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   SHAPE_POLY_SET,
   TransformRoundChamferedRectToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   ConvertArcToPolylineAboutCentre,
   ERROR_LOC,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import type { BOARD } from '../board.js';
 import { LAYER_T } from '../board_types.js';
 import type { FOOTPRINT } from '../footprint.js';
@@ -77,7 +77,7 @@ import {
   WIRE_VIA,
   g6,
 } from './specctra.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // comment the line `EXPORT_CUSTOM_PADS_CONVEX_HULL` to export CUSTOM pads exact shapes.
 // Shapes can be non convex polygons with holes (linked to outline) that can create issues.

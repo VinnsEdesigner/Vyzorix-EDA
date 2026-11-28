@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/odbpp/odb_entity.{h,cpp}`: the ODB++ entities - the matrix (every layer, its
@@ -11,12 +11,12 @@
  * bucket order; its keys never change, so that order is the fixed list STEPHDR_ORDER, measured
  * from kicad-cli's output.
  */
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IsCopperLayer, IsValidLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_360 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IsCopperLayer, IsValidLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_360 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { BOARD } from '../../board.js';
 import type { BOARD_ITEM } from '../../board_item.js';
 import {

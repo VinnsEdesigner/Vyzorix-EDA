@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/odbpp/odb_component.{h,cpp}`: a component layer's `components` file - one CMP
@@ -8,8 +8,8 @@
  * Upstream also logs a warning when a designator had to be renamed; there is no wx log here, and
  * the file is unchanged by it.
  */
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ANGLE_0, ANGLE_360 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ANGLE_0, ANGLE_360 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { FOOTPRINT_ATTR_T, type FOOTPRINT } from '../../footprint.js';
 import { ATTR_MANAGER, ATTR_RECORD_WRITER, COMP_MOUNT_TYPE, ODB_ATTR } from './odb_attribute.js';
 import type { PACKAGE, PIN } from './odb_eda_data.js';

@@ -149,10 +149,10 @@ case is what exposed `GetAngle`).
 |---|---|---|
 | `pcbnew/src` modules importing `Board` from `types.ts` | 58 | `import … Board … from './types.js'` (the issue's "32" was a smaller grep) |
 | `pcbnew/src` modules importing any `Pcb*` item type from `types.ts` | 90 | |
-| `designer/src` importing `Board` from `@ziroeda/pcbnew` | 13 | `Appearance3DPanel`, `board_3d_layers`, `boardOutline`, `component3d`, `dialog_print_pcb`, `pcb3d`, `PcbPropertiesPanel`, `pick3d`, `PcbColorPreview`, `preload`, `Viewer3DFrame`, `footprint_preview_3d`, `back_annotate_source` |
+| `designer/src` importing `Board` from `@vyzorix/pcbnew` | 13 | `Appearance3DPanel`, `board_3d_layers`, `boardOutline`, `component3d`, `dialog_print_pcb`, `pcb3d`, `PcbPropertiesPanel`, `pick3d`, `PcbColorPreview`, `preload`, `Viewer3DFrame`, `footprint_preview_3d`, `back_annotate_source` |
 | `designer/src` importing any `Pcb*` item type | 23 | |
-| `designer/src` importing anything from `@ziroeda/pcbnew` | 67 | |
-| `qa` files importing `Board` from `@ziroeda/pcbnew` | 125 | fixtures and tests |
+| `designer/src` importing anything from `@vyzorix/pcbnew` | 67 | |
+| `qa` files importing `Board` from `@vyzorix/pcbnew` | 125 | fixtures and tests |
 | `qa` files naming `Board` or a `Pcb*` type | 239 | |
 | importers of `board_view.ts` | 6 | `read-board`, `write-board`, `write-footprint`, `pcb_clipboard`, `board_exchange_footprint`, `kicad_footprint_ops` |
 

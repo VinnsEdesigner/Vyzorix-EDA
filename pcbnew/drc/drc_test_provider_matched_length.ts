@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_matched_length.cpp`.
@@ -11,11 +11,11 @@
  * - DRCE_TOO_MANY_VIAS
  * Todo: arc support
  */
-import type { EdaDataType } from '@ziroeda/common/eda_units.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { EdaDataType } from '@vyzorix/common/eda_units.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import {
@@ -31,8 +31,8 @@ import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_LENGTH_REPORT, DRC_LENGTH_REPORT_ENTRY } from './drc_length_report.js';
 import { DRC_CONSTRAINT, DRC_CONSTRAINT_T, type DRC_RULE } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER, ptrOrdinal } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 type CONNECTION = DRC_LENGTH_REPORT_ENTRY;
 

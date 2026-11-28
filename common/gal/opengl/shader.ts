@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gal/opengl/shader.h` + `.cpp`: `KIGFX::SHADER`, a program built from
  * source strings, with its uniforms registered as numbered parameters.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { wxASSERT } from '@ziroeda/wx/wx_assert.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { wxASSERT } from '@vyzorix/wx/wx_assert.js';
 
 /// Type definition for the shader
 export enum SHADER_TYPE {

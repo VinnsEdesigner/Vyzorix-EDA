@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Gerber Viewer's page: what the program gives the window in
@@ -7,15 +7,15 @@
  * language), the KIWAY, the file dialog over the account's storage, the
  * Preferences dialog, the user's toolbar layout, and the way home.
  */
-import { Button } from '@ziroeda/wx/controls.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import { Button } from '@vyzorix/wx/controls.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import {
   type GERBVIEW_APP,
   type GERBVIEW_PICKED_FILE,
   GerbviewFrameWindow,
-} from '@ziroeda/gerbview/gerbview_frame_ui.js';
-import { GBR_DEFAULT_TOOLBARS } from '@ziroeda/gerbview/toolbars_gerber.js';
+} from '@vyzorix/gerbview/gerbview_frame_ui.js';
+import { GBR_DEFAULT_TOOLBARS } from '@vyzorix/gerbview/toolbars_gerber.js';
 import { type JSX, useCallback, useMemo, useRef, useState } from 'react';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { pageFor } from '../../dialogs/prefs/registry.js';
@@ -24,10 +24,10 @@ import { acceptAttribute, openFileDialog } from '../../fs/open_file_dialog.js';
 import { InitPgm } from '../../pgm_app.js';
 import { settings } from '../../prefs/settings.js';
 import { useCommonSettings, useGerbviewSettings, useUserColors } from '../../prefs/useSettings.js';
-import { drawPanelWindow, loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
+import { drawPanelWindow, loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { useToolbarEntries } from '../../ui/useToolbarEntries.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface FileDialogRequest {
   title: string;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::VIEW_GROUP` (include/view/view_group.h, common/view/view_group.cpp):
@@ -7,7 +7,7 @@
  * preview. `ViewDraw` is the painter's walk over the group and lands with
  * `KIGFX::VIEW` (issue 636, stage 5).
  */
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { GAL_SCOPED_ATTRS, GAL_SCOPED_ATTRS_FLAGS } from '../gal/graphics_abstraction_layer.js';
 import {
   IsClearanceLayer,

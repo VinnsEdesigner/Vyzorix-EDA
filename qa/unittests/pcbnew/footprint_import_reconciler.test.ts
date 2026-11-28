@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_IMPORT_RECONCILER` (`pcbnew/footprint_import_reconciler.cpp`, new
@@ -14,39 +14,39 @@
  * same mount.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { IMPORT_PROJ_PROPS } from '@ziroeda/common/import_proj_properties.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { IMPORT_PROJ_PROPS } from '@vyzorix/common/import_proj_properties.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING, Reporter } from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING, Reporter } from '@vyzorix/common/reporter.js';
 import {
   MEMORY_FILESYSTEM,
   wxDirExists,
   wxFileExists,
   wxMountFileSystem,
   wxReadFileSync,
-} from '@ziroeda/wx/filefn.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
+} from '@vyzorix/wx/filefn.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
 import {
   FOOTPRINT_IMPORT_RECONCILER,
   type FOOTPRINT_LIBRARY_IO,
   KICAD_SEXPR_FOOTPRINT_LIBRARY_IO,
-} from '@ziroeda/pcbnew/footprint_import_reconciler.js';
+} from '@vyzorix/pcbnew/footprint_import_reconciler.js';
 import type {
   FOOTPRINT_LIBRARY_ADAPTER,
   LIBRARY_TABLE_ROW,
-} from '@ziroeda/pcbnew/footprint_library_adapter.js';
+} from '@vyzorix/pcbnew/footprint_library_adapter.js';
 import {
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = '/fpreconcile-qa';
 const TABLE_PATH = `${DIR}/fp-lib-table`;

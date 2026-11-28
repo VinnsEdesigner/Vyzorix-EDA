@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxZipInputStream` over bytes in memory: the entries of a `.zip` in the
  * order their local headers sit in the file, each one's name and inflated

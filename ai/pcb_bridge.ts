@@ -4,35 +4,35 @@
  * actions: the outline, where each footprint goes, pours, and checking the
  * result. Every edit is one BOARD_COMMIT on the live BOARD, so one Ctrl+Z.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { toCss } from '@ziroeda/common/gal/color4d.js';
-import { LAYER_PCB_BACKGROUND, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { DEFAULT_THEME, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import type { DRC_JOB_VIOLATION } from '@ziroeda/pcbnew/browser/drc_job.js';
-import { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { toCss } from '@vyzorix/common/gal/color4d.js';
+import { LAYER_PCB_BACKGROUND, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { DEFAULT_THEME, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import type { DRC_JOB_VIOLATION } from '@vyzorix/pcbnew/browser/drc_job.js';
+import { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
 import {
   CTL_ENUMERATE_LAYERS,
   CTL_FOR_BOARD,
   FormatBoardAsync,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PcbScriptApi } from '@ziroeda/pcbnew/browser/pcb_script_api.js';
-import { PCB_PLOTTER } from '@ziroeda/pcbnew/pcb_plotter.js';
-import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@ziroeda/pcbnew/pcb_plot_params.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PADSTACK } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { VIATYPE } from '@ziroeda/pcbnew/pcb_track_types.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PcbScriptApi } from '@vyzorix/pcbnew/browser/pcb_script_api.js';
+import { PCB_PLOTTER } from '@vyzorix/pcbnew/pcb_plotter.js';
+import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@vyzorix/pcbnew/pcb_plot_params.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PADSTACK } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { VIATYPE } from '@vyzorix/pcbnew/pcb_track_types.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
 import type { AiBridge, ToolOutput } from './ai_bridge.js';
 
 /** Board units: 1 nm. */

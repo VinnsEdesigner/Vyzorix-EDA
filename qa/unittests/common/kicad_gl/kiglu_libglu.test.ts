@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * common/kicad_gl/kiglu.ts against the installed libGLU 9.0.2 (Mesa's SGI libtess, what KiCad's
  * VRML_LAYER calls): qa/probes/glu_tess_probe ran qa/data/common/glu_tess/cases.txt through
@@ -9,7 +9,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { formatG } from '@ziroeda/common/plotters/fmt.js';
+import { formatG } from '@vyzorix/common/plotters/fmt.js';
 import {
   GLU_TESS_BEGIN_DATA,
   GLU_TESS_BOUNDARY_ONLY,
@@ -23,7 +23,7 @@ import {
   GLU_TESS_WINDING_POSITIVE,
   GLU_TESS_WINDING_RULE,
   gluNewTess,
-} from '@ziroeda/common/kicad_gl/kiglu.js';
+} from '@vyzorix/common/kicad_gl/kiglu.js';
 
 const DIR = new URL('../../../data/common/glu_tess/', import.meta.url).pathname;
 

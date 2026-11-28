@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZONE_SETTINGS_BAG` (`pcbnew/zone_settings_bag.cpp`). Cases derived from
@@ -10,12 +10,12 @@
  * only when at least one clone's priority actually moved.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ZONE_SETTINGS } from '@ziroeda/pcbnew/zone_settings.js';
-import { ZONE_SETTINGS_BAG } from '@ziroeda/pcbnew/zone_settings_bag.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ZONE_SETTINGS } from '@vyzorix/pcbnew/zone_settings.js';
+import { ZONE_SETTINGS_BAG } from '@vyzorix/pcbnew/zone_settings_bag.js';
 
 const MM = 1_000_000;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The frame title, against every `SetTitle` in KiCad 10.0.5 that builds one.
@@ -19,9 +19,9 @@ import {
   frameTitleName,
   READ_ONLY_SUFFIX,
   UNSAVED_SUFFIX,
-} from '@ziroeda/common/use_document_title.js';
-import { schFrameTitle } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/use_document_title.js';
+import { schFrameTitle } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 
 describe('the separator', () => {
   /** `wxT( " — " )`, U+2014 with one ASCII space either side. */

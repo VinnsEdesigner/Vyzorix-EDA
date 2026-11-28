@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::SELECTION_AREA` — the rubber band every canvas drags, and
@@ -33,9 +33,9 @@ import { GAL_LAYER_ID } from '../layer_id.js';
 import { SELECTION_MODE } from '../tool/selection_tool.js';
 import type { VIEW } from '../view/view.js';
 import { SIMPLE_OVERLAY_ITEM } from './simple_overlay_item.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { type VECTOR2I, toVECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { type VECTOR2I, toVECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `struct SELECTION_COLORS` (`selection_area.cpp:34-42`). */
 export interface SelectionColors {

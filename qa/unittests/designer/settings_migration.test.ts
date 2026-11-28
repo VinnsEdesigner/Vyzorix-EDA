@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Corrections applied once to already-stored settings.
@@ -13,9 +13,9 @@
  * to see it, let alone change it.
  */
 import { describe, it, expect } from 'vitest';
-import { SETTINGS_VERSION, migrateEeschemaSettings } from '@ziroeda/designer/src/prefs/settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
+import { SETTINGS_VERSION, migrateEeschemaSettings } from '@vyzorix/designer/src/prefs/settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
 
 /** A stored settings object with the cursor block the given version shipped. */
 const stored = (crosshair: 'small' | 'full' | '45', always: boolean): EeschemaSettings =>

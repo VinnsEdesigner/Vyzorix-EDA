@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic editor's, the symbol editor's and the symbol browser's canvas construction, as
@@ -8,8 +8,8 @@
  * `SCH_EDIT_FRAME::DisplayCurrentSheet`'s hand-over of the current screen to the view. The
  * window supplies the element; this is the frame's side, as pcb_canvas.ts is for pcbnew.
  */
-import { drawPanelWindow } from '@ziroeda/common/gal/gal_window.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
+import { drawPanelWindow } from '@vyzorix/common/gal/gal_window.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
 import { SCH_DRAW_PANEL } from '../sch_draw_panel.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';

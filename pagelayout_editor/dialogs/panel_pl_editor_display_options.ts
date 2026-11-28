@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/dialogs/panel_pl_editor_display_options.cpp`:
  * `PANEL_PL_EDITOR_DISPLAY_OPTIONS`' engine half - its `ResetPanel`. The
  * panel is `panel_pl_editor_display_options_ui.tsx`.
  */
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
 import type { PL_PREFS_CONTEXT } from '../pl_editor.js';
 import { PL_EDITOR_DEFAULTS } from '../pl_editor_settings.js';
 

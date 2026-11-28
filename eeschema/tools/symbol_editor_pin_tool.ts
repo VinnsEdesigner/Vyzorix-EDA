@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDITOR_PIN_TOOL` (eeschema/tools/symbol_editor_pin_tool.{h,cpp}): creating, placing,
@@ -9,21 +9,21 @@
  * The two dialogs are the window's: DIALOG_PIN_PROPERTIES through the frame's ShowModalDialog
  * and the pin-clash KIDIALOG through its ShowKiDialog; with no window both are cancelled.
  */
-import { IS_LINKED, IS_NEW, IS_PASTED } from '@ziroeda/common/eda_item_flags.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { IncrementString } from '@ziroeda/common/increment.js';
-import { DO_NOT_SHOW_KEYS } from '@ziroeda/common/kidialog_do_not_show.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER, type TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { wxID_CANCEL } from '@ziroeda/wx/menu.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IS_LINKED, IS_NEW, IS_PASTED } from '@vyzorix/common/eda_item_flags.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { IncrementString } from '@vyzorix/common/increment.js';
+import { DO_NOT_SHOW_KEYS } from '@vyzorix/common/kidialog_do_not_show.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER, type TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { wxID_CANCEL } from '@vyzorix/wx/menu.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import { SCH_PIN } from '../sch_pin.js';
@@ -32,8 +32,8 @@ import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_CONDITIONS } from './sch_selection_tool.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 let g_LastPinType = ELECTRICAL_PINTYPE.PT_INPUT;
 let g_LastPinOrient = PIN_ORIENTATION.PIN_RIGHT;

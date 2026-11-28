@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every toolbar button wears KiCad's own icon.
@@ -23,36 +23,36 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync } from 'node:fs';
-import { BITMAP } from '@ziroeda/common/bitmap_store_actions.js';
-import { TOP_TOOLBAR, LEFT_TOOLBAR, RIGHT_TOOLBAR } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+import { BITMAP } from '@vyzorix/common/bitmap_store_actions.js';
+import { TOP_TOOLBAR, LEFT_TOOLBAR, RIGHT_TOOLBAR } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 import {
   SYM_TOP_TOOLBAR,
   SYM_LEFT_TOOLBAR,
   SYM_RIGHT_TOOLBAR,
-} from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
 import {
   PCB_TOP_TOOLBAR,
   PCB_AUX_TOOLBAR,
   PCB_LEFT_TOOLBAR,
   PCB_RIGHT_TOOLBAR,
-} from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
+} from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
 import {
   FP_TOP_TOOLBAR,
   FP_LEFT_TOOLBAR,
   FP_RIGHT_TOOLBAR,
-} from '@ziroeda/pcbnew/toolbars_footprint_editor.js';
+} from '@vyzorix/pcbnew/toolbars_footprint_editor.js';
 import {
   GBR_TOP_TOOLBAR,
   GBR_TOP_AUX_TOOLBAR,
   GBR_LEFT_TOOLBAR,
-} from '@ziroeda/gerbview/toolbars_gerber.js';
+} from '@vyzorix/gerbview/toolbars_gerber.js';
 import {
   DS_TOP_TOOLBAR,
   DS_LEFT_TOOLBAR,
   DS_RIGHT_TOOLBAR,
-} from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { VIEWER3D_TOP_TOOLBAR } from '@ziroeda/3d-viewer/toolbars_3d.js';
-import type { ToolButton, ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { VIEWER3D_TOP_TOOLBAR } from '@vyzorix/3d-viewer/toolbars_3d.js';
+import type { ToolButton, ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 
 const buttons = (entries: readonly ToolEntry[]): ToolButton[] =>
   entries.flatMap((e) =>

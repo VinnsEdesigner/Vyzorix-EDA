@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Zoom to Fit in pcbnew has something to measure even on an empty board.
@@ -22,7 +22,7 @@ import {
   pcbPageSizeIU,
   pcbZoomFitBox,
   type ExtentsBox,
-} from '@ziroeda/pcbnew/pcb_base_frame.js';
+} from '@vyzorix/pcbnew/pcb_base_frame.js';
 
 /** A4 landscape, as `PAGE_INFO` stores it: mils, then x 25400 nm per mil. */
 const A4_W = 11693 * 25400;

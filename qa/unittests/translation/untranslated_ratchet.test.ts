@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The translation ratchet: how many KiCad messages a frame's source still
  * states as bare English, never passing through `_()` or `_HKI()`.
@@ -14,7 +14,7 @@
  * down is whatever the failure prints, once it has been driven as low as it
  * will go and what is left is listed in ALLOWED with the reason.
  *
- * What this does not see: text that is not a KiCad message (ZiroEDA's own
+ * What this does not see: text that is not a KiCad message (Vyzorix EDA's own
  * cloud and account strings have no translation to be missing), and a KiCad
  * message assembled at run time from pieces.
  */

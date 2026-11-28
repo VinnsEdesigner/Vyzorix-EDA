@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `(font (face "…"))` on board text, and the one function that writes `(font …)`.
@@ -19,9 +19,9 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { flatText, writtenNodes } from './support/written_node.js';
 
 const BOARD = `(kicad_pcb (version 20241229) (generator "pcbnew")

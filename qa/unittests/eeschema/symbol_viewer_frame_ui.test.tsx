@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Library Browser's window (`symbol_viewer_frame_ui.tsx`) driven as a user would, and
@@ -12,34 +12,34 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
 import {
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import type { LibTreeItem } from '@ziroeda/eeschema/lib_tree_item.js';
-import { SYMBOL_TYPE } from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SYMBOL_VIEWER_FRAME } from '@ziroeda/eeschema/symbol_viewer_frame.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import type { LibTreeItem } from '@vyzorix/eeschema/lib_tree_item.js';
+import { SYMBOL_TYPE } from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SYMBOL_VIEWER_FRAME } from '@vyzorix/eeschema/symbol_viewer_frame.js';
 import { symbolViewerLibraries } from './support/symbol_viewer_harness.js';
 
-vi.mock('@ziroeda/common/gal/gal_window.js', async (aOriginal) => ({
-  ...(await aOriginal<typeof import('@ziroeda/common/gal/gal_window.js')>()),
+vi.mock('@vyzorix/common/gal/gal_window.js', async (aOriginal) => ({
+  ...(await aOriginal<typeof import('@vyzorix/common/gal/gal_window.js')>()),
   loadBitmapFontImage: () => Promise.resolve({} as ImageBitmap),
 }));
 
-vi.mock('@ziroeda/eeschema/browser/sch_canvas.js', async () => {
+vi.mock('@vyzorix/eeschema/browser/sch_canvas.js', async () => {
   const { schToolHarness } = await import('./support/sch_tool_harness.js');
   return {
     createSchDrawPanel: (aFrame: SYMBOL_VIEWER_FRAME) => {
@@ -52,7 +52,7 @@ vi.mock('@ziroeda/eeschema/browser/sch_canvas.js', async () => {
 });
 
 const { SymbolViewerFrame, hostedSymbolHooks } = await import(
-  '@ziroeda/eeschema/symbol_viewer_frame_ui.js'
+  '@vyzorix/eeschema/symbol_viewer_frame_ui.js'
 );
 
 let dispose: () => void = () => {};

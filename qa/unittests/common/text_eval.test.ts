@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/text_eval/`: the `@{...}` evaluator. Every expectation is KiCad's
  * own, from `qa/tests/common/text_eval/` in the 10.0.5 tree (the file is named
@@ -7,12 +7,12 @@
  * and say how.
  */
 
-import { ResolveTextVars } from '@ziroeda/common/common.js';
+import { ResolveTextVars } from '@vyzorix/common/common.js';
 import {
   EXPRESSION_EVALUATOR,
   NUMERIC_EVALUATOR_COMPAT,
-} from '@ziroeda/common/text_eval/text_eval_wrapper.js';
-import { MakeError, MakeValue, type Value } from '@ziroeda/common/text_eval/text_eval_types.js';
+} from '@vyzorix/common/text_eval/text_eval_wrapper.js';
+import { MakeError, MakeValue, type Value } from '@vyzorix/common/text_eval/text_eval_types.js';
 import { describe, expect, it } from 'vitest';
 
 function evaluate(

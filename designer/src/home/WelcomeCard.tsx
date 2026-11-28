@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
- * The welcome card in the project manager while no project is open. ZiroEDA only: KiCad's
+ * The welcome card in the project manager while no project is open. Vyzorix EDA only: KiCad's
  * manager opens on the launcher tiles alone, which suits someone with KiCad projects on disk
  * and is a dead end for someone arriving from a link with nothing (the usage counts: 72% of
  * visitors left without one active minute). The card offers the three ways in - a demo
@@ -10,9 +10,9 @@
  * soon as a project is open.
  */
 import { useEffect, type JSX, type MouseEvent } from 'react';
-import { _ } from '@ziroeda/wx/translation.js';
-import { Button } from '@ziroeda/wx/controls.js';
-import { NoteUsage } from '@ziroeda/common/usage_hooks.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { Button } from '@vyzorix/wx/controls.js';
+import { NoteUsage } from '@vyzorix/common/usage_hooks.js';
 import './welcome_card.css';
 
 export interface WelcomeDemo {
@@ -73,7 +73,7 @@ export function WelcomeCard(p: WelcomeCardProps): JSX.Element {
   return (
     <section className="ze-welcome" aria-labelledby="ze-welcome-title">
       <h2 id="ze-welcome-title" className="ze-welcome-title">
-        {_('Welcome to ZiroEDA')}
+        {_('Welcome to Vyzorix EDA')}
       </h2>
       <p className="ze-welcome-lead">
         {_('KiCad 10 in your browser: schematics, PCB layout and 3D, with nothing to install.')}

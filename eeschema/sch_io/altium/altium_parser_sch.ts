@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/altium/altium_parser_sch.cpp` / `.h`: the Altium schematic records - one
@@ -9,12 +9,12 @@
  * A unit is stored as two integers, mils and a 1/10000-mil fraction (`LOCATION.X`,
  * `LOCATION.X_FRAC`); `Altium2KiCadUnit` combines them and rounds to whole 10 IU, as KiCad does.
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { ALTIUM_BINARY_PARSER } from '@ziroeda/common/io/altium/altium_binary_parser.js';
-import { ALTIUM_PROPS_UTILS } from '@ziroeda/common/io/altium/altium_props_utils.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { ALTIUM_BINARY_PARSER } from '@vyzorix/common/io/altium/altium_binary_parser.js';
+import { ALTIUM_PROPS_UTILS } from '@vyzorix/common/io/altium/altium_props_utils.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `std::map<wxString, wxString>`: one record's properties. */
 export type ALTIUM_PROPS = ReadonlyMap<string, string>;

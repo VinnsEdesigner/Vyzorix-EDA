@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/project/board_project_settings_params.h`, bodies in
  * `common/project/board_project_settings.cpp`: the four `PARAM_LAMBDA<json>`
  * subclasses `PROJECT_FILE` uses for its per-board lists.
  */
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import { BoardLayerFromLegacyId, GAL_LAYER_ID, PCB_LAYER_ID } from '../layer_id.js';
 import { type JsonObject, type JsonValue, PARAM_LAMBDA } from '../settings/json_settings.js';
 import {

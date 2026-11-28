@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A unitized WX_GRID cell — `WX_GRID::SetUnitValue` and `WX_GRID::GetUnitValue`
@@ -44,7 +44,7 @@ import {
   wxGridSelectionModes,
   wxGridStringTable,
   wxGridTableBase,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 import { GRID_TRICKS } from '../grid_tricks.js';
 import { type EdaIuScale, pcbIUScale } from '../index.js';
 import { isNullableEditor } from './grid_text_helpers.js';

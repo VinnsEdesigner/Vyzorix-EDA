@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Grids, and the reader that makes it mean
@@ -28,13 +28,13 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { gridSizeToIU } from '@ziroeda/eeschema/eeschema_settings.js';
+import { gridSizeToIU } from '@vyzorix/eeschema/eeschema_settings.js';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { DEFAULT_GRID_INDEX, GRID_SIZE_LIST } from '@ziroeda/common/settings/grid_settings_ui.js';
-import { OVERRIDE_ROWS } from '@ziroeda/common/dialogs/panel_grid_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { DEFAULT_GRID_INDEX, GRID_SIZE_LIST } from '@vyzorix/common/settings/grid_settings_ui.js';
+import { OVERRIDE_ROWS } from '@vyzorix/common/dialogs/panel_grid_settings.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -111,7 +111,7 @@ describe('the page is the shared panel, constructed for this frame', () => {
     // `PANEL_GRID_SETTINGS` once in `common/` and every KIFACE constructs the
     // same type. A second copy here is the defect, not a style choice.
     const src = read(PAGE);
-    expect(src).toContain("from '@ziroeda/common/dialogs/panel_grid_settings.js'");
+    expect(src).toContain("from '@vyzorix/common/dialogs/panel_grid_settings.js'");
     expect(src).toContain('frameType="FRAME_SCH_SYMBOL_EDITOR"');
     // It must not restate the panel: no listbox, no override rows of its own.
     expect(src).not.toContain('ze-gridlist');

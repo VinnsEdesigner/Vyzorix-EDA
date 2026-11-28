@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/dialogs/design_inspector.cpp`: `DIALOG_INSPECTOR`, the
@@ -17,14 +17,14 @@ import {
   type DS_DATA_ITEM,
   type DS_DATA_ITEM_TEXT,
   DS_ITEM_TYPE,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_SELECTION_TOOL } from '../tools/pl_selection_tool.js';
 import { PlDataModel } from '../pl_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The five `SetColLabelValue` strings, in `COL_INDEX` order. */
 export const DS_INSPECTOR_COLUMNS: readonly string[] = [

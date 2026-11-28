@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A distance cell of the properties grid carries its unit.
@@ -24,11 +24,11 @@
  * the implementation.
  */
 import { describe, it, expect } from 'vitest';
-import { pcbIUScale, schIUScale } from '@ziroeda/common';
-import type { EdaIuScale } from '@ziroeda/common';
-import { PG_UNIT_EDITOR } from '@ziroeda/common/properties/pg_editors.js';
-import { PGPROPERTY_DISTANCE } from '@ziroeda/common/properties/pg_properties.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { pcbIUScale, schIUScale } from '@vyzorix/common';
+import type { EdaIuScale } from '@vyzorix/common';
+import { PG_UNIT_EDITOR } from '@vyzorix/common/properties/pg_editors.js';
+import { PGPROPERTY_DISTANCE } from '@vyzorix/common/properties/pg_properties.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 
 /** A distance cell of a frame at these units and scale, formatted. */
 const distanceToString = (iu: number, units: StatusUnits, iuScale: EdaIuScale) =>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol graphics preview with a status-text overlay ("No symbol selected",
@@ -9,14 +9,14 @@
  * whenever the pane resizes or another symbol is displayed.
  */
 import { useCallback, useEffect, useRef } from 'react';
-import type { LibSymbol } from '@ziroeda/eeschema';
-import { renderSymbolPreview } from '@ziroeda/eeschema/sch_painter.js';
+import type { LibSymbol } from '@vyzorix/eeschema';
+import { renderSymbolPreview } from '@vyzorix/eeschema/sch_painter.js';
 import { useSchematicTheme } from '../../../prefs/useSettings.js';
 import {
   usePreviewViewControls,
   type PreviewView,
-} from '@ziroeda/common/widgets/preview_view_controls.js';
-import type { InputPrefs } from '@ziroeda/common/view/wx_view_controls.js';
+} from '@vyzorix/common/widgets/preview_view_controls.js';
+import type { InputPrefs } from '@vyzorix/common/view/wx_view_controls.js';
 
 export interface SymbolPreviewWidgetProps {
   /** Symbol to display, or null to show the status text instead. */

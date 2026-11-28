@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_VIEWER_TOOLS::MeasureTool (pcb_viewer_tools.cpp:258-457) on the
  * TOOL_MANAGER: a RULER_ITEM on the VIEW over a TWO_POINT_GEOMETRY_MANAGER.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { GetClipboardUTF8 } from '@ziroeda/common/clipboard.js';
-import { RULER_ITEM } from '@ziroeda/common/preview_items/ruler_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { GetClipboardUTF8 } from '@vyzorix/common/clipboard.js';
+import { RULER_ITEM } from '@vyzorix/common/preview_items/ruler_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import {
   AS_GLOBAL,
   BUT_LEFT,
@@ -20,9 +20,9 @@ import {
   TA_MOUSE_MOTION,
   TC_MOUSE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_VIEWER_TOOLS } from '@ziroeda/pcbnew/tools/pcb_viewer_tools.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_VIEWER_TOOLS } from '@vyzorix/pcbnew/tools/pcb_viewer_tools.js';
 import { mm, mouse, type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

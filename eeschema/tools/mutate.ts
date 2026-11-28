@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Add / delete commands, and junction auto-creation.
@@ -28,14 +28,14 @@ import type {
   LibSymbol,
   Vec2,
 } from '../types.js';
-import type { Orientation } from '@ziroeda/kimath/src/transform.js';
+import type { Orientation } from '@vyzorix/kimath/src/transform.js';
 import { refId, sheetPinId } from './hittest.js';
 import { hasCellSelection, tableCellId } from './table_cells.js';
 import { makeSymbol } from './build.js';
 import { flattenLibSymbol } from '../lib_symbol.js';
 import type { EditCommand } from './command.js';
 import { isExplicitJunctionNeeded } from '../junction_helpers.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** A batch of items to add or restore, grouped by kind. */
 export interface ItemsBatch {

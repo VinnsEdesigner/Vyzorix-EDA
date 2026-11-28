@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DRAWING_TOOLS::PlaceSymbol and PlaceNextSymbolUnit (tools/sch_drawing_tools.cpp) on the
@@ -7,23 +7,23 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
-import type { PICKED_SYMBOL } from '@ziroeda/eeschema/sch_screen.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
+import type { PICKED_SYMBOL } from '@vyzorix/eeschema/sch_screen.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

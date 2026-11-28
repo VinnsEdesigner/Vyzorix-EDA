@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_PROPERTIES_PANEL` (`pcbnew/widgets/pcb_properties_panel.{h,cpp}`) over
@@ -19,10 +19,10 @@
  *  - `PG_NET_SELECTOR_EDITOR` / `PG_FPID_EDITOR` / `PG_URL_EDITOR` are the
  *    grid's editors, not the model's; the model names the property only.
  */
-import { RECURSE_MODE, type EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { type PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { RECURSE_MODE, type EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { type PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   PG_CHOICES,
   PROPERTY_BASE,
@@ -31,35 +31,35 @@ import {
   type CLASS_TYPE_ID,
   type INSPECTABLE_ITEM,
   type TYPE_ID,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { EVENTS } from '@ziroeda/common/tool/tool_event.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { EVENTS } from '@vyzorix/common/tool/tool_event.js';
 import {
   type PG_CELL,
   type PG_GRID_ROW,
   PROPERTIES_PANEL,
   type PROPERTY_VETO,
-} from '@ziroeda/common/widgets/properties_panel.js';
+} from '@vyzorix/common/widgets/properties_panel.js';
 
 /** The grid row pcbnew's tests and UI name; the common PG_GRID_ROW. */
 export type PCB_GRID_ROW = PG_GRID_ROW;
 export type { PROPERTY_VETO };
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   COLOR4D_UNSPECIFIED,
   type Color4d,
   setFromHexString,
   toHexString,
-} from '@ziroeda/common/gal/color4d.js';
+} from '@vyzorix/common/gal/color4d.js';
 import {
   PGPROPERTY_ANGLE,
   PGPROPERTY_RATIO,
   PGPROPERTY_STRING,
   type PG_FRAME,
-} from '@ziroeda/common/properties/pg_properties.js';
+} from '@vyzorix/common/properties/pg_properties.js';
 import {
   PROPERTY_DISPLAY,
   TYPE_BOOL,
@@ -70,9 +70,9 @@ import {
   TYPE_OPT_DOUBLE,
   TYPE_OPT_INT,
   TYPE_UNSIGNED,
-} from '@ziroeda/common/properties/property.js';
-import { formatG } from '@ziroeda/common/plotters/fmt.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/common/properties/property.js';
+import { formatG } from '@vyzorix/common/plotters/fmt.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
@@ -84,8 +84,8 @@ import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { PCB_FIELD } from '../pcb_field.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
 import { PCB_VIA } from '../pcb_track.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const MISSING_FIELD_SENTINEL = '';
 

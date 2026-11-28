@@ -8,10 +8,10 @@
  * A page has no idle event; the frame runs it after each canvas event, as
  * PCB_BASE_EDIT_FRAME's does.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { wxEVT_MOTION, wxMouseEvent } from '@ziroeda/wx/wx_event.js';
-import type { TOOL_DISPATCHER } from '@ziroeda/common/draw_panel_gal.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { wxEVT_MOTION, wxMouseEvent } from '@vyzorix/wx/wx_event.js';
+import type { TOOL_DISPATCHER } from '@vyzorix/common/draw_panel_gal.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schToolHarness } from './support/sch_tool_harness.js';
 

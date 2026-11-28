@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `APPEARANCE_CONTROLS_BASE` (pcbnew/widgets/appearance_controls_base.cpp): the notebook of
@@ -8,12 +8,12 @@
  * display-option panes are what APPEARANCE_CONTROLS builds into it (appearance_controls.tsx).
  */
 import { type JSX, type ReactNode, useRef, useState } from 'react';
-import { KiBitmapBundle } from '@ziroeda/common/bitmap.js';
-import { Sash } from '@ziroeda/common/widgets/wx_splitter_window.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { KiBitmapBundle } from '@vyzorix/common/bitmap.js';
+import { Sash } from '@vyzorix/common/widgets/wx_splitter_window.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A wxChoice whose rows may be disabled (Delete preset... with nothing to delete). */
 export interface APPEARANCE_CHOICE {

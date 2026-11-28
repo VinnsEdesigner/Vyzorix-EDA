@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "The store says absent" is not the same as "the store cannot see anything",
@@ -20,8 +20,8 @@ import {
   assertStoreAnswers,
   cloudDelete,
   setCloudBackend,
-} from '@ziroeda/designer/src/cloud/cloudStore.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/cloudStore.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 

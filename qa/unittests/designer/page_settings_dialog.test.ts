@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PAGES_SETTINGS` — one dialog, three callers.
@@ -17,8 +17,8 @@
  * text is all there is; the rest calls the functions.
  */
 import { describe, expect, it } from 'vitest';
-import { DS_BG_COLOR, DS_BG_COLOR_DARK, DS_BG_COLOR_LIGHT, DS_ITEM_COLOR } from '@ziroeda/common';
-import { PCB_BACKGROUND, PCB_DRAWINGSHEET } from '@ziroeda/pcbnew/pcbTheme.js';
+import { DS_BG_COLOR, DS_BG_COLOR_DARK, DS_BG_COLOR_LIGHT, DS_ITEM_COLOR } from '@vyzorix/common';
+import { PCB_BACKGROUND, PCB_DRAWINGSHEET } from '@vyzorix/pcbnew/pcbTheme.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
@@ -45,13 +45,13 @@ import {
   toPaperToken,
   wksPickerEnabled,
   type PageSettingsFrame,
-} from '@ziroeda/common/dialogs/dialog_page_settings.js';
+} from '@vyzorix/common/dialogs/dialog_page_settings.js';
 import {
   pageExportsFromSettings,
   pageExportsToSettings,
-} from '@ziroeda/eeschema/dialogs/dialog_eeschema_page_settings.js';
-import { validateUnitValue } from '@ziroeda/common/widgets/unit_binder.js';
-import { PAPER_MM } from '@ziroeda/common';
+} from '@vyzorix/eeschema/dialogs/dialog_eeschema_page_settings.js';
+import { validateUnitValue } from '@vyzorix/common/widgets/unit_binder.js';
+import { PAPER_MM } from '@vyzorix/common';
 
 const FRAMES: readonly PageSettingsFrame[] = ['eeschema', 'pcbnew', 'pl_editor'];
 

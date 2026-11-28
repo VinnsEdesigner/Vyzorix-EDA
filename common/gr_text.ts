@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gr_text.h` / `common/gr_text.cpp`: the pen-size rules every text item
@@ -7,8 +7,8 @@
  * the wxDC print path (`wx/dc.ts`), each stroke a `GRLine`.
  */
 
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import { CALLBACK_GAL } from './callback_gal.js';
 import type { Color4d } from './gal/color4d.js';
 import { FONT } from './font/font.js';
@@ -20,9 +20,9 @@ import {
 } from './font/text_attributes.js';
 import { GRClosedPoly, GRCSegm, GRLine } from './gr_basic.js';
 import { EXPRESSION_EVALUATOR } from './text_eval/text_eval_wrapper.js';
-import type { wxDC } from '@ziroeda/wx/dc.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { wxDC } from '@vyzorix/wx/dc.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /**
  * Pen width for bold text: `aTextSize / 5`. The `wxSize` form takes the

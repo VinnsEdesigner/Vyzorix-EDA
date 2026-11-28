@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RULER_ITEM::ViewDraw`, once, for all three canvases that put the tool up.
@@ -17,8 +17,8 @@
  * too, which is what makes "three canvases, one ruler" checkable.
  */
 import { readFileSync } from 'node:fs';
-import { toolCursorCss } from '@ziroeda/common/tool/tool_cursors.js';
-import { boardToolCursor } from '@ziroeda/pcbnew/browser/cursors.js';
+import { toolCursorCss } from '@vyzorix/common/tool/tool_cursors.js';
+import { boardToolCursor } from '@vyzorix/pcbnew/browser/cursors.js';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
@@ -26,7 +26,7 @@ import {
   rulerDimensionStrings,
   rulerLineWidthPx,
   type RulerDrawOptions,
-} from '@ziroeda/common/preview_items/ruler_item.js';
+} from '@vyzorix/common/preview_items/ruler_item.js';
 
 interface Call {
   op: string;

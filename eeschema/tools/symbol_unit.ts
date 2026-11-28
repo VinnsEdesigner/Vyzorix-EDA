@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Unit menu and Place Next Symbol Unit. Counterparts:
@@ -28,11 +28,11 @@
 import type { LibSymbol, Schematic, SchSymbol } from '../types.js';
 import type { EditCommand } from './command.js';
 import { symbolNodeWithFreshUuids } from './build.js';
-import { childNamed } from '@ziroeda/sexpr/query.js';
-import { isList, type SList } from '@ziroeda/sexpr';
+import { childNamed } from '@vyzorix/sexpr/query.js';
+import { isList, type SList } from '@vyzorix/sexpr';
 import { schSymbolLibraryName } from '../lib_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** How many distinct units the library part has (SCH_SYMBOL::GetUnitCount). */
 export function symbolUnitCount(lib: LibSymbol | undefined): number {

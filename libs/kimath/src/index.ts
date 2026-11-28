@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-/** @ziroeda/kimath, math foundations ported from KiCad's libs/kimath. */
+/** @vyzorix/kimath, math foundations ported from KiCad's libs/kimath. */
 export * from './math/vector2.js';
 export * from './math/util.js';
 export * from './math/box2.js';

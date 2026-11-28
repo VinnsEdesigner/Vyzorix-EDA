@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright Quilter and The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/allegro/convert/allegro_stream.h`: the little-endian reader
@@ -12,7 +12,7 @@
  * here, with that rule, while every length and offset is still counted in
  * bytes as the C++ counts them.
  */
-import { THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
+import { THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
 
 const UTF8 = new TextDecoder('utf-8', { fatal: true });
 

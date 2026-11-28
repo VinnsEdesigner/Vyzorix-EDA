@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The local store at rest: docs/encryption-plan.md P2.
  *
@@ -19,14 +19,14 @@ import {
   sealRecord,
   setLocalVaultFromMasterKey,
   setLocalVaultKey,
-} from '@ziroeda/designer/src/home/local_vault.js';
+} from '@vyzorix/designer/src/home/local_vault.js';
 import {
   listProjects,
   loadProject,
   saveProject,
   sealLocalStore,
   setProjectOwner,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 
 const KEY = new Uint8Array(32).fill(0x11);
 const OTHER = new Uint8Array(32).fill(0x22);
@@ -132,7 +132,7 @@ describe('the project store, at rest', () => {
   /** What IndexedDB holds for a record, raw. */
   const raw = async (id: string): Promise<Record<string, unknown> | undefined> =>
     new Promise((resolve, reject) => {
-      const open = indexedDB.open('ziroeda');
+      const open = indexedDB.open('vyzorix');
       open.onerror = () => reject(open.error);
       open.onsuccess = () => {
         const db = open.result;

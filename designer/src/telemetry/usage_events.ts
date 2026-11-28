@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The anonymous usage counts beyond page views. usage.ts says what is sent and when
  * nothing is (no key, privacy.usage_stats off, Global Privacy Control); these are the

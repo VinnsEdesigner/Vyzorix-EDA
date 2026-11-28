@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MAP_LAYERS` (`pcbnew/dialogs/dialog_map_layers.cpp` over
@@ -34,14 +34,14 @@
  * mappable plugin, as `OpenProjectFiles` does (`files.cpp:642-649`).
  */
 import { type JSX, useState } from 'react';
-import { GetTextExtent } from '@ziroeda/wx/controls.js';
+import { GetTextExtent } from '@vyzorix/wx/controls.js';
 import { DIALOG_IMPORTED_LAYERS_BASE } from './dialog_imported_layers_base.js';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
-import { LayerName, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
+import { LayerName, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { INPUT_LAYER_DESC } from '../pcb_io/common/plugin_common_layer_mapping.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export class DIALOG_MAP_LAYERS {
   m_input_layers: INPUT_LAYER_DESC[] = [];

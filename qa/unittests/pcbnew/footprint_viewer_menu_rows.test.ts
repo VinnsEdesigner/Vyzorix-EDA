@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where KiCad opens the Footprint Library Browser: `ACTIONS::showFootprintBrowser`
@@ -14,12 +14,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildPcbMenus, type PcbMenuState } from '@ziroeda/pcbnew/menubar_pcb_editor.js';
+import { buildPcbMenus, type PcbMenuState } from '@vyzorix/pcbnew/menubar_pcb_editor.js';
 import {
   footprintEditorMenus,
   type FootprintMenuConditions,
-} from '@ziroeda/pcbnew/menubar_footprint_editor.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/pcbnew/menubar_footprint_editor.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 const find = (menus: Menu[], menu: string, label: string): MenuItem | undefined =>
   menus.find((m) => m.label === menu)?.items.find((i) => i.label === label);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PAGE_INFO's unit is MILS, and the metric sizes are rounded into it.
@@ -22,7 +22,7 @@ import {
   PAPER_MM,
   pageSizeDisplayMM,
   pageSizeIU,
-} from '@ziroeda/common/page_info.js';
+} from '@vyzorix/common/page_info.js';
 
 describe('the table is the C++ table, in mils', () => {
   // KiROUND( mm * 1000 / 25.4 ) for each metric size; the imperial ones are

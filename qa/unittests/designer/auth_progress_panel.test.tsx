@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The sign-in progress panel takes no room in the form (auth_progress.tsx): nothing in it while no
  * stage runs, and the stage, when one does, hung below the form by CSS rather than in its flow. It
@@ -9,7 +9,7 @@
  */
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { AUTH_STAGE, AuthProgressPanel } from '@ziroeda/designer/src/auth/auth_progress.js';
+import { AUTH_STAGE, AuthProgressPanel } from '@vyzorix/designer/src/auth/auth_progress.js';
 
 afterEach(cleanup);
 

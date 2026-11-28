@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `IntersectBoardItem` for the rasteriser, and the HOVERED_ITEM / `$SELECT`
  * text `EDA_3D_CANVAS` makes of a hit (eda_3d_canvas.cpp:985-1078, 1129-1163).
  */
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   boardItemAt,
   clickSelectionParts,
   hoveredItemMessage,
   type PickedItem,
   pickBoardItem,
-} from '@ziroeda/3d-viewer/pick3d.js';
-import type { PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+} from '@vyzorix/3d-viewer/pick3d.js';
+import type { PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 
 const MM = 1e6;
 const board = ParseBoard(`(kicad_pcb (version 20241229) (generator "test")

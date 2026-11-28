@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDIT_FRAME::setupTools (sch_edit_frame.cpp:679), GetDocumentExtents (:2130),
@@ -7,11 +7,11 @@
  * SCH_VIEW (the panel itself needs WebGL2).
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
 import { openProject, schToolHarness } from './support/sch_tool_harness.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

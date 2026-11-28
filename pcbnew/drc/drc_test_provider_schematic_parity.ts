@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_schematic_parity.cpp`.
@@ -17,16 +17,16 @@
  * - cross-check PCB netlist against SCH netlist
  * - cross-check PCB fields against SCH fields
  */
-import { UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
+import { UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
 import { FOOTPRINT_ATTR_T, type FOOTPRINT } from '../footprint.js';
 import type { NETLIST } from '../netlist_reader/pcb_netlist.js';
 import { wxMatches } from '../pcbexpr_evaluator.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `LIB_ID::GetUniStringLibId()` of a netlist component's "Library:Footprint" string. */
 const uniStringLibId = (aFpid: string): string => {

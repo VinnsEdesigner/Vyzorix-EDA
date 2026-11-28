@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `(lib_name …)` on a placement: the key its definition is filed under.
@@ -15,8 +15,8 @@
  * state one symbol of KiCad's own multichannel mixer demo was in.
  */
 import { describe, it, expect } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr';
-import { readSchematic, schSymbolLibraryName, writeSchematic } from '@ziroeda/eeschema';
+import { parse, serialize } from '@vyzorix/sexpr';
+import { readSchematic, schSymbolLibraryName, writeSchematic } from '@vyzorix/eeschema';
 
 const sheet = (extra: string): string => `(kicad_sch
   (version 20250114)

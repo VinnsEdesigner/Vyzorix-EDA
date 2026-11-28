@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLECELL_PROPERTIES_BASE` (pcbnew/dialogs/dialog_tablecell_properties_base.cpp): the
@@ -8,10 +8,10 @@
  * and pcbnew's class never shows it.
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { BitmapButton, BitmapButtonSeparator } from '@ziroeda/common/widgets/bitmap_button.js';
-import { FontChoice } from '@ziroeda/common/widgets/font_choice.js';
-import { Button, HyperlinkCtrl, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { BitmapButton, BitmapButtonSeparator } from '@vyzorix/common/widgets/bitmap_button.js';
+import { FontChoice } from '@vyzorix/common/widgets/font_choice.js';
+import { Button, HyperlinkCtrl, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -22,7 +22,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -30,10 +30,10 @@ import {
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { STC_BEST_SIZE, StyledTextCtrl } from '@ziroeda/wx/stc.js';
+} from '@vyzorix/wx/sizer.js';
+import { STC_BEST_SIZE, StyledTextCtrl } from '@vyzorix/wx/stc.js';
 import type { FIELD, HALIGN, TOGGLE, VALIGN } from './dialog_text_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_TABLECELL_PROPERTIES_BASE_PROPS {
   m_cellTextCtrl: { value: string; onChange: (aText: string) => void };

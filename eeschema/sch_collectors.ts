@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Ambiguous-click collection. Counterpart: `eeschema/sch_collectors.cpp`
@@ -18,12 +18,12 @@
  * go with the records (S7).
  */
 
-import { COLLECTOR } from '@ziroeda/common/collector.js';
-import { type EDA_ITEM, INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
-import { SHOW_ELEC_TYPE } from '@ziroeda/common/eda_item_flags.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { COLLECTOR } from '@vyzorix/common/collector.js';
+import { type EDA_ITEM, INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
+import { SHOW_ELEC_TYPE } from '@vyzorix/common/eda_item_flags.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { LIB_ITEMS_CONTAINER } from './lib_symbol.js';
 import { SCH_BUS_ENTRY_BASE } from './sch_bus_entry.js';
 import { SCH_ITEM } from './sch_item.js';

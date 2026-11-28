@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Drawing Sheet Editor's Preferences pages, **rendered**.
@@ -20,17 +20,17 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { PreferencesDialog } from '@ziroeda/designer/src/dialogs/PreferencesDialog.js';
-import { resetPrefsPanelCache } from '@ziroeda/designer/src/dialogs/prefs/lazy_pages.js';
+import { PreferencesDialog } from '@vyzorix/designer/src/dialogs/PreferencesDialog.js';
+import { resetPrefsPanelCache } from '@vyzorix/designer/src/dialogs/prefs/lazy_pages.js';
 import {
   GAL_GROUP_TITLES,
   GRID_DISPLAY_LABELS,
   GRID_SNAP_CHOICES,
   GRID_STYLE_CHOICES,
   GRID_THICKNESS_CHOICES,
-} from '@ziroeda/common/dialogs/panel_gal_options.js';
-import { OVERRIDE_ROWS } from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/common/dialogs/panel_gal_options.js';
+import { OVERRIDE_ROWS } from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 
 afterEach(() => {
   cleanup();

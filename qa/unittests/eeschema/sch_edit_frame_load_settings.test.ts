@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_EDIT_FRAME::LoadSettings` (eeschema_config.cpp:263) and the `EDA_DRAW_FRAME::LoadSettings`
@@ -10,10 +10,10 @@
  * a pin. And the antialiasing mode is COMMON_SETTINGS' `graphics.antialiasing_mode`, default 2,
  * read into the frame's GAL options - without it the schematic drew with antialiasing off.
  */
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { GAL_ANTIALIASING_MODE } from '@ziroeda/common/gal/gal_display_options.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { GAL_ANTIALIASING_MODE } from '@vyzorix/common/gal/gal_display_options.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

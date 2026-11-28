@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_cutout.cpp` / `.h`: a `polyCutOut`, which becomes
  * a rule area forbidding zone fills.
  */
 
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { toInt } from '@ziroeda/kimath/src/math/util.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { toInt } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from '../../board.js';
 import type { PCAD_CALLBACKS } from './pcad_callbacks.js';
 import { PCAD_POLYGON } from './pcad_polygon.js';

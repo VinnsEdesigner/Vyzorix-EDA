@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EESCHEMA_HELPERS::LoadSchematic`'s two pure pieces (eeschema_helpers.cpp):
@@ -10,8 +10,8 @@ import {
   chooseSchFileFormat,
   resolveRootSheetName,
   SCH_FILE_T,
-} from '@ziroeda/eeschema/eeschema_helpers.js';
-import { TOP_LEVEL_SHEET_INFO } from '@ziroeda/common/project/project_file.js';
+} from '@vyzorix/eeschema/eeschema_helpers.js';
+import { TOP_LEVEL_SHEET_INFO } from '@vyzorix/common/project/project_file.js';
 import { describe, expect, it } from 'vitest';
 
 describe('chooseSchFileFormat', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FP_PROPERTIES_3D_MODEL` (`pcbnew/dialogs/panel_fp_properties_3d_model.cpp`),
@@ -17,9 +17,9 @@
  * does not have (the same decision `common/STRUCTURE.md` records for the dialog).
  */
 import { useCallback, useLayoutEffect, useRef, useState, type JSX, type ReactNode } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxALIGN_CENTER,
   wxEVT_GRID_CELL_CHANGED,
@@ -30,16 +30,16 @@ import {
   type wxGridEvent,
   wxGridSelectionModes,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 
-import { GridCellStatusIcon } from '@ziroeda/common/widgets/grid_icon_text_helpers.js';
+import { GridCellStatusIcon } from '@vyzorix/common/widgets/grid_icon_text_helpers.js';
 import { PANEL_FP_PROPERTIES_3D_MODEL_BASE } from './panel_fp_properties_3d_model_base.js';
-import type { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { wxFileExists } from '@ziroeda/wx/filefn.js';
+import type { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { wxFileExists } from '@vyzorix/wx/filefn.js';
 import { FP_3DMODEL, type FOOTPRINT } from '../footprint.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `enum class MODEL_VALIDATE_ERRORS` (panel_fp_properties_3d_model.h). */
 export enum MODEL_VALIDATE_ERRORS {

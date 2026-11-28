@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_DESIGN_BLOCK_PANE` (eeschema/widgets/sch_design_block_pane.{h,cpp}),
@@ -12,9 +12,9 @@ import {
   DESIGN_BLOCK_PANE,
   type DESIGN_BLOCK_PANE_DIALOGS,
   type DESIGN_BLOCK_PANE_FRAME,
-} from '@ziroeda/common/widgets/design_block_pane.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/common/widgets/design_block_pane.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // Do not make these static; they need to respond to language changes
 export const REPEATED_PLACEMENT = 'Place repeated copies';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GERBVIEW_RENDER_SETTINGS::GetColor` (`gerbview/gerbview_painter.cpp:103-189`)
@@ -11,16 +11,16 @@
  * the layer colours this file sets, not a call into the code under test.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import {
   GAL_LAYER_ID,
   GERBER_DCODE_LAYER,
   GERBER_DRAW_LAYER,
   GERBVIEW_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { GERBER_DRAW_ITEM } from '@ziroeda/gerbview';
-import { GERBVIEW_RENDER_SETTINGS, gvconfig } from '@ziroeda/gerbview/gerbview_painter.js';
+} from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { GERBER_DRAW_ITEM } from '@vyzorix/gerbview';
+import { GERBVIEW_RENDER_SETTINGS, gvconfig } from '@vyzorix/gerbview/gerbview_painter.js';
 import { parseGerber } from './load_image.js';
 
 const rgb = (r: number, g: number, b: number): Color4d => ({

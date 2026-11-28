@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PIN_PROPERTIES` (eeschema/dialogs/dialog_pin_properties.{h,cpp}) over
@@ -12,23 +12,23 @@
  * The controls' state lives in PIN_DIALOG_STATE, which the handlers change as the C++ handlers
  * change the controls; TransferDataFromWindow reads it as upstream reads the controls.
  */
-import { DisplayErrorMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import type { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE } from '@ziroeda/common/pin_type.js';
+import { DisplayErrorMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import type { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE } from '@vyzorix/common/pin_type.js';
 import {
   GRID_CELL_ICON_TEXT_POPUP,
   GRID_CELL_ICON_TEXT_RENDERER,
-} from '@ziroeda/common/widgets/grid_icon_text_helpers.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridCellAttr, wxGridSelectionModes, wxGridTableRequest } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/widgets/grid_icon_text_helpers.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridCellAttr, wxGridSelectionModes, wxGridTableRequest } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import {
@@ -45,8 +45,8 @@ import { SCH_PIN, type SCH_PIN_ALT, alternatesInMapOrder } from '../sch_pin.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { SYMBOL_PREVIEW_WIDGET, SymbolPreviewWidget } from '../widgets/symbol_preview_widget.js';
 import { DIALOG_PIN_PROPERTIES_BASE, type PIN_DIALOG_CHECK } from './dialog_pin_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The alternates grid's columns. */
 export enum ALT_COL {

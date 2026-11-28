@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What each entry of the TOP_AUX layer selector says, and which key switches to
@@ -34,13 +34,13 @@
  * Hotkey List spelling ("PgUp"), not the menu-accelerator one ("Page Up"), and
  * that distinction already has exactly one home.
  */
-import { hotkeyListKey } from '@ziroeda/common/tool/action_menu_key_names.js';
-import { NAMED_KEYS } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { type PCB_LAYER_ID, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import { LayerName, LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LAYER_BOX_SELECTOR } from '@ziroeda/common/widgets/layer_box_selector.js';
+import { hotkeyListKey } from '@vyzorix/common/tool/action_menu_key_names.js';
+import { NAMED_KEYS } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { type PCB_LAYER_ID, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import { LayerName, LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LAYER_BOX_SELECTOR } from '@vyzorix/common/widgets/layer_box_selector.js';
 import type { BOARD } from './board.js';
 import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
 import { PCB_LAYER_PRESENTATION } from './pcb_layer_presentation.js';

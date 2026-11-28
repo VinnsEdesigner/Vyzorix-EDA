@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DSP-22 — the two numeric formats `PL_EDITOR_FRAME` writes into its status bar
@@ -13,7 +13,7 @@
  * a cold-open pl_editor where ours prints plain integers.
  */
 import { describe, expect, it } from 'vitest';
-import { formatG, gridMsg } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { formatG, gridMsg } from '@vyzorix/common/widgets/kistatusbar_format.js';
 
 describe('formatG — C’s %g', () => {
   it('switches to exponent form once the exponent reaches the precision', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The view of PANEL_SYNC_SHEET_PINS (panel_sync_sheet_pins_base.cpp): the sheet pins under the
@@ -8,19 +8,19 @@
  * wxDataViewCtrl over its SHEET_SYNCHRONIZATION_MODEL (wxDV_MULTIPLE, Name and Shape columns).
  */
 import { type JSX, type MouseEvent, useEffect, useReducer } from 'react';
-import { Icon } from '@ziroeda/common/widgets/icons.js';
-import type { wxButton } from '@ziroeda/wx/button.js';
+import { Icon } from '@vyzorix/common/widgets/icons.js';
+import type { wxButton } from '@vyzorix/wx/button.js';
 import {
   type wxDataViewCtrl,
   type wxDataViewItem,
   wxDataViewItemAttr,
-} from '@ziroeda/wx/dataview.js';
+} from '@vyzorix/wx/dataview.js';
 import type { PANEL_SYNC_SHEET_PINS } from './panel_sync_sheet_pins.js';
 import {
   type SHEET_SYNCHRONIZATION_ICON_TEXT,
   SHEET_SYNCHRONIZATION_MODEL,
 } from './sheet_synchronization_model.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** Redraw whenever any of the page's models resets or changes a row. */
 function useModelTicks(aPanel: PANEL_SYNC_SHEET_PINS): void {

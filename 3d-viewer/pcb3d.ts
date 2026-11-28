@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RENDER_3D_OPENGL` + `EDA_3D_CANVAS` on a WebGL context: the board the
@@ -26,30 +26,30 @@
  * the port, `ShaderMaterial`s carrying the GL 1.x equation, `renderOrder`
  * for the pass order. Nothing in it decides a colour or a light.
  */
-import { ARC_HIGH_DEF, PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { transformCircleToPolygonSet } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { getArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { ErrorLoc } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { LEGACY_COLORS } from '@ziroeda/common/gal/color4d.js';
-import type { Polygon } from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PAD_DRILL_POST_MACHINING_MODE } from '@ziroeda/pcbnew/padstack.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { FP_SMD, FP_THROUGH_HOLE } from '@ziroeda/pcbnew/footprint.js';
+import { ARC_HIGH_DEF, PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { transformCircleToPolygonSet } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { getArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { ErrorLoc } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { LEGACY_COLORS } from '@vyzorix/common/gal/color4d.js';
+import type { Polygon } from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PAD_DRILL_POST_MACHINING_MODE } from '@vyzorix/pcbnew/padstack.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { FP_SMD, FP_THROUGH_HOLE } from '@vyzorix/pcbnew/footprint.js';
 import {
   CAPPING_MODE,
   COVERING_MODE,
   FILLING_MODE,
   PLUGGING_MODE,
-} from '@ziroeda/pcbnew/pcb_track_types.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { B_Cu, B_Mask, F_Cu, F_Mask } from '@ziroeda/common/layer_ids.js';
-import { BOARD_STACKUP_ITEM_TYPE } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
+} from '@vyzorix/pcbnew/pcb_track_types.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { B_Cu, B_Mask, F_Cu, F_Mask } from '@vyzorix/common/layer_ids.js';
+import { BOARD_STACKUP_ITEM_TYPE } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
 import {
   clickSelectionParts,
   hoveredItemMessage,
@@ -58,8 +58,8 @@ import {
 } from './pick3d.js';
 import earcut from 'earcut';
 import * as THREE from 'three';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { COLOR4D_UNSPECIFIED, parseColor4d } from '@ziroeda/common/gal/color4d.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { COLOR4D_UNSPECIFIED, parseColor4d } from '@vyzorix/common/gal/color4d.js';
 import type { StackupColors } from './board_adapter_colors.js';
 import {
   type Board3dLayers,
@@ -112,8 +112,8 @@ import type {
   Viewer3dCameraOptions,
   Viewer3dRenderOptions,
 } from './viewer3d_types.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const MM = PCB_IU_PER_MM; // pcbnew IU is 1 nm (base_units.h)
 

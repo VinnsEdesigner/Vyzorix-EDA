@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What a rule area is *for*: applying a netclass to every net inside it, so a
@@ -22,8 +22,8 @@
  *         addDirective( label );
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, refId } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, refId } from '@vyzorix/eeschema';
 import {
   insidePolygon,
   onPolygonEdge,
@@ -31,10 +31,10 @@ import {
   ruleAreaNetclassAssignments,
   ruleAreaNetclasses,
   ruleAreas,
-} from '@ziroeda/eeschema/tools/rule_area.js';
-import { computeNetlist } from '@ziroeda/eeschema/connectivity/nets.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/rule_area.js';
+import { computeNetlist } from '@vyzorix/eeschema/connectivity/nets.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const LIB = new Map<string, LibSymbol>();
 

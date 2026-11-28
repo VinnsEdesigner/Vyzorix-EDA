@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::WX_VIEW_CONTROLS::onWheel` and `COMMON_TOOLS::doZoomFit`.
@@ -37,7 +37,7 @@ import {
   type InputPrefs,
   type WheelAction,
   type WheelInput,
-} from '@ziroeda/common/view/wx_view_controls.js';
+} from '@vyzorix/common/view/wx_view_controls.js';
 
 /** A 1000x800 device-pixel canvas, big enough that the <768 margin rule is off. */
 const VIEWPORT = { width: 1000, height: 800 };

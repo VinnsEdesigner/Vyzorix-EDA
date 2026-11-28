@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Via Size" panel, electrical, thermal and parasitic characteristics of a
@@ -12,8 +12,8 @@ import {
   STANDARD_EPSILON_R_LIST,
   STANDARD_RESISTIVITY_LIST,
   viaSize,
-} from '@ziroeda/pcb_calculator';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
+} from '@vyzorix/pcb_calculator';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
 import {
   Field,
   Group,
@@ -27,9 +27,9 @@ import {
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { CALC_ART_SIZE } from '../art_sizes.js';
 import { settings, type PcbCalculatorViaSize } from '../../../prefs/settings.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** Every result on this page is `wxString::Format( "%g", … )`. */
 const g = (v: number | undefined | false | null): string =>

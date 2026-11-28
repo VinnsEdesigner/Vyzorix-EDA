@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic groups (SCH_GROUP + SCH_GROUP_TOOL): the `(group …)` grammar
@@ -9,10 +9,10 @@
  * member prunes it from its group.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic, withCleanup, deleteByIds } from '@ziroeda/eeschema';
-import { pruneGroupMembers } from '@ziroeda/eeschema/tools/sch_group_tool.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic, withCleanup, deleteByIds } from '@vyzorix/eeschema';
+import { pruneGroupMembers } from '@vyzorix/eeschema/tools/sch_group_tool.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
 
 const sym = (ref: string, uuid: string): string =>
   `(symbol (lib_id "Device:R") (at 10 10 0) (unit 1) (uuid "${uuid}")

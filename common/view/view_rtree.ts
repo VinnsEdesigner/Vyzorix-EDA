@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `view/view_rtree.h`: `KIGFX::VIEW_RTREE`, the per-layer spatial index of a
  * VIEW, on KiCad's R-tree (`RTree<VIEW_ITEM*, int, 2, double>`).
  */
 
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { INT_MAX, INT_MIN } from '@ziroeda/kimath/src/math/util.js';
-import { RTree } from '@ziroeda/kimath/src/thirdparty/rtree.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { INT_MAX, INT_MIN } from '@vyzorix/kimath/src/math/util.js';
+import { RTree } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 import type { VIEW_ITEM } from './view_item.js';
 
 /**

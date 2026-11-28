@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * @deprecated The plain-object (`PcbDimension`) form, kept for the properties
@@ -32,16 +32,16 @@
  * saved.
  */
 import { type JSX, useMemo, useState } from 'react';
-import { GetPenSizeForBold, GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { GetPenSizeForBold, GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import { DIALOG_DIMENSION_PROPERTIES_BASE } from './dialog_dimension_properties_base.js';
 import type { FIELD } from './dialog_text_properties_base.js';
-import { IN_EDIT } from '@ziroeda/common/eda_item_flags.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { type PCB_DIMENSION_BASE, PCB_DIM_ALIGNED, PCB_DIM_LEADER } from '../pcb_dimension.js';
@@ -54,8 +54,8 @@ import {
   type DIM_UNITS_MODE,
 } from '../pcb_dimension.js';
 import type { TransferResult } from './dialog_text_properties.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `DIM_PRECISION`: 0-5 fixed digits, 6-9 the scaled `V_*` variants. */
 export type DimPrecision = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;

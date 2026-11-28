@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/printing/sch_printout.h` / `.cpp`: SCH_PRINTOUT, the wxPrintout that prints the
@@ -10,22 +10,22 @@
  * page's DC in with `SetDC` and opens the browser's print window on the pages, as
  * `common/board_printout.ts` does for pcbnew.
  */
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { COLOR4D_BLACK, COLOR4D_WHITE, withAlpha } from '@ziroeda/common/gal/color4d.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { COLOR4D_BLACK, COLOR4D_WHITE, withAlpha } from '@vyzorix/common/gal/color4d.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
 import {
   GAL_ANTIALIASING_MODE,
   GAL_DISPLAY_OPTIONS,
-} from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL_PRINT } from '@ziroeda/common/gal/gal_print.js';
-import { GAL_DRAWING_CONTEXT } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_LAYER_ID, LAYER_ID_COUNT, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { DEFAULT_THEME, GetColorSettings } from '@ziroeda/common/pgm_base.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { wxPrintout } from '@ziroeda/wx/prntbase.js';
-import { ZOOM_MAX_LIMIT_EESCHEMA, ZOOM_MIN_LIMIT_EESCHEMA } from '@ziroeda/common/zoom_defines.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL_PRINT } from '@vyzorix/common/gal/gal_print.js';
+import { GAL_DRAWING_CONTEXT } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_LAYER_ID, LAYER_ID_COUNT, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { DEFAULT_THEME, GetColorSettings } from '@vyzorix/common/pgm_base.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { wxPrintout } from '@vyzorix/wx/prntbase.js';
+import { ZOOM_MAX_LIMIT_EESCHEMA, ZOOM_MIN_LIMIT_EESCHEMA } from '@vyzorix/common/zoom_defines.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { SCH_ITEM } from '../sch_item.js';
 import { SCH_PAINTER } from '../sch_painter.js';
@@ -34,8 +34,8 @@ import type { SCH_SCREEN } from '../sch_screen.js';
 import type { SCH_VIEW } from '../sch_view.js';
 import { SCH_WORLD_UNIT } from '../sch_view.js';
 import { SCH_SELECTION_TOOL } from '../tools/sch_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * Custom print out for printing schematics.

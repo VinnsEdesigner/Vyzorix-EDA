@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_library_parity.cpp`, whole: the provider and,
@@ -11,20 +11,20 @@
  * - DRCE_LIB_FOOTPRINT_ISSUES
  * - DRCE_LIB_FOOTPRINT_MISMATCH
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { LayerName, PCB_LAYER_ID, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EuclideanNorm, equal, sub, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { LayerName, PCB_LAYER_ID, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EuclideanNorm, equal, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import { BOARD_ITEM } from '../board_item.js';
 import { FOOTPRINT, FOOTPRINT_ATTR_T, FOOTPRINT_STACKUP } from '../footprint.js';
@@ -35,8 +35,8 @@ import type { PCB_BARCODE } from '../pcb_barcode.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import type { ZONE } from '../zone.js';
 import { ZONE_CONNECTION } from '../zones.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // ---------------------------------------------------------------------------
 // FOOTPRINT::FootprintNeedsUpdate and its helpers, which the C++ defines in this

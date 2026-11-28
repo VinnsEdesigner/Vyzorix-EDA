@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_DRAW_FRAME::AddStandardSubMenus` (`common/eda_draw_frame.cpp:709-726`)
@@ -18,15 +18,15 @@ import {
   gridSubMenu,
   standardSubMenuEntries,
   zoomSubMenu,
-} from '@ziroeda/common/eda_draw_frame_submenus.js';
-import { evaluateConditionalMenu, menuEntry } from '@ziroeda/common/tool/conditional_menu.js';
+} from '@vyzorix/common/eda_draw_frame_submenus.js';
+import { evaluateConditionalMenu, menuEntry } from '@vyzorix/common/tool/conditional_menu.js';
 import {
   GRID_SIZE_LIST,
   gridEntryOf,
   type GridEntry,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { ZOOM_LIST, zoomPresetLabel } from '@ziroeda/common/settings/zoom_settings.js';
-import { PCB_IU_PER_MM, PL_IU_PER_MM } from '@ziroeda/common';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { ZOOM_LIST, zoomPresetLabel } from '@vyzorix/common/settings/zoom_settings.js';
+import { PCB_IU_PER_MM, PL_IU_PER_MM } from '@vyzorix/common';
 
 const noop = (): void => {};
 const PCB_GRIDS: GridEntry[] = GRID_SIZE_LIST.pcbnew.map(gridEntryOf);

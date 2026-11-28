@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Delete account - the reference's `DeleteAccount.tsx` (ente), step for step.
  *
@@ -26,16 +26,16 @@
  * sizer's over the widest control, which is the reason list. The one colour
  * is `--critical`, which is ente's.
  */
-import { Button, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@ziroeda/wx/defs.js';
+import { Button, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@vyzorix/wx/defs.js';
 import { useCallback, useEffect, useState, type FormEvent, type JSX } from 'react';
 import { cloudBackend } from '../cloud/cloudStore.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { StdDialogButtons } from '@ziroeda/common/dialog_shim.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import { DELETE_REASONS, validateDeleteAccountForm } from './delete_account_form.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type Step = 'reason' | 'confirmation' | 'password';
 type Summary = { projects: number; people: number };
@@ -126,14 +126,14 @@ export function DeleteAccountDialog({
     step === 'reason'
       ? 'Why are you leaving?'
       : step === 'confirmation'
-        ? 'Permanently delete your ZiroEDA account?'
+        ? 'Permanently delete your Vyzorix EDA account?'
         : _('Password');
   // ente: "This helps us improve Ente." / "One account across Photos, Auth,
   // and Locker." - the second is about their three apps; ours says what the
   // one account holds. The password step has no subtitle there either.
   const subtitle =
     step === 'reason'
-      ? 'This helps us improve ZiroEDA.'
+      ? 'This helps us improve Vyzorix EDA.'
       : step === 'confirmation'
         ? 'Your projects, and the access you have given others, go with it.'
         : null;
@@ -142,7 +142,7 @@ export function DeleteAccountDialog({
     step === 'reason'
       ? 'Continue'
       : step === 'confirmation'
-        ? 'Delete ZiroEDA account'
+        ? 'Delete Vyzorix EDA account'
         : 'Authenticate';
   const okDisabled =
     busy || (step === 'confirmation' && !canConfirm) || (step === 'password' && !password);

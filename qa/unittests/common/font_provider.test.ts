@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The single text-measurement entry point (#154).
@@ -14,8 +14,8 @@ import {
   setFontProvider,
   textWidth,
   type FontProvider,
-} from '@ziroeda/common/font/font_provider.js';
-import { measureText } from '@ziroeda/common/font/stroke_font.js';
+} from '@vyzorix/common/font/font_provider.js';
+import { measureText } from '@vyzorix/common/font/stroke_font.js';
 
 const SIZE = 10000;
 const install = (measure: FontProvider['measure']): void => setFontProvider({ measure });

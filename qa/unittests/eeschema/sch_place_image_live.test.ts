@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DRAWING_TOOLS::PlaceImage (sch_drawing_tools.cpp:1110) on the live model: an image file
  * chosen, following the cursor, placed by a click; or a given (pasted) bitmap placed once.
  */
 import { resolve } from 'node:path';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_BITMAP } from '@ziroeda/eeschema/sch_bitmap.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_BITMAP } from '@vyzorix/eeschema/sch_bitmap.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

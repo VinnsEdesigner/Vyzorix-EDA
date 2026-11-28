@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The usage label is the only thing an analytics event says about where the
  * user is, and projects are end-to-end encrypted: a label must never carry a
  * project's uid, a file inside it, or the GitHub repository a project came from.
  */
 import { describe, expect, it } from 'vitest';
-import { parseRoute } from '@ziroeda/designer/src/nav/route.js';
+import { parseRoute } from '@vyzorix/designer/src/nav/route.js';
 import {
   campaignOf,
   referrerHost,
   screenOf,
-} from '@ziroeda/designer/src/telemetry/usage_screen.js';
+} from '@vyzorix/designer/src/telemetry/usage_screen.js';
 
-const at = (path: string): string => screenOf(parseRoute(`https://designer.ziroeda.com${path}`));
+const at = (path: string): string => screenOf(parseRoute(`https://designer.vyzorix.com${path}`));
 
 describe('screenOf', () => {
   it('keeps the kind of screen and drops the project', () => {
@@ -51,14 +51,14 @@ describe('referrerHost', () => {
     expect(
       referrerHost(
         'https://www.reddit.com/r/KiCad/comments/abc/secret_title/',
-        'designer.ziroeda.com',
+        'designer.vyzorix.com',
       ),
     ).toBe('www.reddit.com');
   });
   it('is empty for none, garbage, or ourselves', () => {
-    expect(referrerHost('', 'designer.ziroeda.com')).toBe('');
-    expect(referrerHost('not a url', 'designer.ziroeda.com')).toBe('');
-    expect(referrerHost('https://designer.ziroeda.com/p/x/pcb', 'designer.ziroeda.com')).toBe('');
+    expect(referrerHost('', 'designer.vyzorix.com')).toBe('');
+    expect(referrerHost('not a url', 'designer.vyzorix.com')).toBe('');
+    expect(referrerHost('https://designer.vyzorix.com/p/x/pcb', 'designer.vyzorix.com')).toBe('');
   });
 });
 
@@ -66,7 +66,7 @@ describe('campaignOf', () => {
   it('keeps utm tags and nothing else from the query', () => {
     expect(
       campaignOf(
-        'https://designer.ziroeda.com/demo/ecc83?utm_source=reddit&f=secret.kicad_pcb&utm_campaign=launch',
+        'https://designer.vyzorix.com/demo/ecc83?utm_source=reddit&f=secret.kicad_pcb&utm_campaign=launch',
       ),
     ).toEqual({
       utm_source: 'reddit',

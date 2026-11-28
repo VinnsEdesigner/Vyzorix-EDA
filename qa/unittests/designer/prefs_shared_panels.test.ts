@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two Preferences panels KiCad keeps in `common/`, and the rule that we
@@ -38,14 +38,14 @@ import {
   GRID_STYLE_CHOICES,
   GRID_THICKNESS_CHOICES,
   GRID_THICKNESS_RANGE,
-} from '@ziroeda/common/dialogs/panel_gal_options.js';
+} from '@vyzorix/common/dialogs/panel_gal_options.js';
 import {
   GRID_GROUP_TITLES,
   OVERRIDE_ROWS,
   type GridFrameType,
-} from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -286,7 +286,7 @@ describe('there is one implementation of each, and both consumers use it', () =>
   it('every Grids page renders the shared panel and declares no controls of its own', () => {
     for (const rel of GRID_PAGES) {
       const src = read(rel);
-      expect(src, rel).toContain("from '@ziroeda/common/dialogs/panel_grid_settings.js'");
+      expect(src, rel).toContain("from '@vyzorix/common/dialogs/panel_grid_settings.js'");
       expect(src, rel).toContain('<PanelGridSettings');
       // The tell that a copy has grown back: a page that renders the shared
       // panel has no group of its own to title.
@@ -323,7 +323,7 @@ describe('there is one implementation of each, and both consumers use it', () =>
   it('both PANEL_COLOR_SETTINGS subclasses render the shared panel', () => {
     for (const rel of COLOR_SUBCLASSES) {
       const src = read(rel);
-      expect(src, rel).toContain("from '@ziroeda/common/dialogs/panel_color_settings.js'");
+      expect(src, rel).toContain("from '@vyzorix/common/dialogs/panel_color_settings.js'");
       expect(src, rel).toContain('<PanelColorSettings');
       // The tell that a copy has grown back: the swatch grid's own markup,
       // which belongs to the shared panel and to nothing else.
@@ -347,7 +347,7 @@ describe('there is one implementation of each, and both consumers use it', () =>
   it('every Display Options page embeds the shared GAL panel', () => {
     for (const rel of DISPLAY_PAGES) {
       const src = read(rel);
-      expect(src, rel).toContain("from '@ziroeda/common/dialogs/panel_gal_options.js'");
+      expect(src, rel).toContain("from '@vyzorix/common/dialogs/panel_gal_options.js'");
       expect(src, rel).toContain('<PanelGalOptions');
       for (const title of GAL_GROUP_TITLES)
         expect(src, `${rel} declares its own "${title}" group`).not.toContain(`title="${title}"`);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Dimensions in the board model, and their file format.
@@ -23,10 +23,10 @@
  * `arrow_direction` and `orientation` all at once, which is the proof.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   PCB_DIM_ALIGNED,
   PCB_DIM_CENTER,
@@ -34,7 +34,7 @@ import {
   PCB_DIM_ORTHOGONAL,
   PCB_DIM_RADIAL,
   PCB_DIMENSION_BASE,
-} from '@ziroeda/pcbnew/pcb_dimension.js';
+} from '@vyzorix/pcbnew/pcb_dimension.js';
 import {
   DIM_ARROW_DIRECTION,
   DIM_PRECISION,
@@ -42,8 +42,8 @@ import {
   DIM_TEXT_POSITION,
   DIM_UNITS_FORMAT,
   DIM_UNITS_MODE,
-} from '@ziroeda/pcbnew/pcb_dimension.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_dimension.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { flatText, writtenNode } from './support/written_node.js';
 
 const mmToIU = (n: number): number => pcbIUScale.mmToIU(n);

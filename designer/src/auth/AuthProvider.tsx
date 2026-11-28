@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import {
   createContext,
@@ -475,7 +475,7 @@ export function AuthProvider({ children }: { children: ReactNode }): JSX.Element
           const made = createAccount(password).catch((err: unknown) => {
             throw new Error(
               /cannot derive/.test(String(err))
-                ? "Your browser was unable to generate a strong key that meets ZiroEDA's encryption standards, please try another browser"
+                ? "Your browser was unable to generate a strong key that meets Vyzorix EDA's encryption standards, please try another browser"
                 : String(err),
             );
           });

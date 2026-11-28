@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The half of dialog_lib_edit_pin_table.cpp above the dialog: the column labels,
  * PIN_INFO_FORMATTER, PIN_TABLE_DATA_MODEL (rows, groups, filters, renumbering, sorting) and the
  * CSV export / import, on a live symbol editor symbol.
  */
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { CANDIDATE } from '@ziroeda/common/eda_item_flags.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { WX_STRING_REPORTER } from '@ziroeda/common/reporter.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { CANDIDATE } from '@vyzorix/common/eda_item_flags.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { WX_STRING_REPORTER } from '@vyzorix/common/reporter.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   BOOL_FORMAT,
   COL_ORDER,
@@ -22,11 +22,11 @@ import {
   PIN_TABLE_EXPORT,
   PIN_TABLE_IMPORT,
   type PIN_TABLE_OWNER,
-} from '@ziroeda/eeschema/dialogs/dialog_lib_edit_pin_table.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { wxReadFileSync, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { wxGridSelectionModes } from '@ziroeda/wx/grid.js';
+} from '@vyzorix/eeschema/dialogs/dialog_lib_edit_pin_table.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { wxReadFileSync, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { wxGridSelectionModes } from '@vyzorix/wx/grid.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';
 

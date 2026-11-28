@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Test helpers: a Gerber or an Excellon file read into its image, the way
  * `Read_GERBER_File` / `Read_EXCELLON_File` read one (graphic layer 0).
  */
-import { EXCELLON_DEFAULTS, EXCELLON_IMAGE, GERBER_FILE_IMAGE } from '@ziroeda/gerbview';
+import { EXCELLON_DEFAULTS, EXCELLON_IMAGE, GERBER_FILE_IMAGE } from '@vyzorix/gerbview';
 
 export function parseGerber(text: string, name: string, layer = 0): GERBER_FILE_IMAGE {
   const img = new GERBER_FILE_IMAGE(layer);

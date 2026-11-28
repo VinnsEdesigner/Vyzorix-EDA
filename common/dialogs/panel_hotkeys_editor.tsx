@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_HOTKEYS_EDITOR` (common/dialogs/panel_hotkeys_editor.cpp). The
@@ -41,7 +41,7 @@ import type { HotkeyOverrides, HotkeySection } from '../hotkey_store.js';
 import { importOntoNames, parseHotkeyFile } from '../hotkeys_basic_file.js';
 import { WidgetHotkeyList } from '../widgets/widget_hotkey_list.js';
 import { ButtonRowPanel } from '../widgets/button_row_panel.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface Props {
   /**

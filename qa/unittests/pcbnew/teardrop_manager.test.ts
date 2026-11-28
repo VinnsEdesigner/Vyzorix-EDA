@@ -9,20 +9,20 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT, SKIP_SET_DIRTY, SKIP_UNDO } from '@ziroeda/pcbnew/board_commit.js';
-import { PCB_IO_KICAD_SEXPR_PARSER } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
-import { TEARDROP_MANAGER } from '@ziroeda/pcbnew/teardrop/teardrop.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { TEARDROP_TYPE } from '@ziroeda/pcbnew/teardrop/teardrop_parameters.js';
-import { ZONE_BORDER_DISPLAY_STYLE } from '@ziroeda/pcbnew/zone_settings.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT, SKIP_SET_DIRTY, SKIP_UNDO } from '@vyzorix/pcbnew/board_commit.js';
+import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
+import { TEARDROP_MANAGER } from '@vyzorix/pcbnew/teardrop/teardrop.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { TEARDROP_TYPE } from '@vyzorix/pcbnew/teardrop/teardrop_parameters.js';
+import { ZONE_BORDER_DISPLAY_STYLE } from '@vyzorix/pcbnew/zone_settings.js';
 
 const DATA = fileURLToPath(new URL('../../data/pcbnew/', import.meta.url));
 

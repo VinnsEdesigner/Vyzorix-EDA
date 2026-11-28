@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp`: a `.kicad_sym` library
@@ -10,17 +10,17 @@
  * (common/wx/filefn.ts).
  */
 
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { IS_CHANGED } from '@ziroeda/common/eda_item_flags.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { FormatBool } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { OUTPUTFORMATTER } from '@ziroeda/common/richio.js';
-import { ESCAPE_CONTEXT, EscapeString, formatG } from '@ziroeda/common/string_utils.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { GENERATOR as GENERATOR_DEFAULT } from '@ziroeda/common/generator.js';
-import { PRETTIFIED_STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { KiCadSymbolLibFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { IS_CHANGED } from '@vyzorix/common/eda_item_flags.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { FormatBool } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { OUTPUTFORMATTER } from '@vyzorix/common/richio.js';
+import { ESCAPE_CONTEXT, EscapeString, formatG } from '@vyzorix/common/string_utils.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { GENERATOR as GENERATOR_DEFAULT } from '@vyzorix/common/generator.js';
+import { PRETTIFIED_STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { KiCadSymbolLibFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
 import {
   wxDirEnumerate,
   wxDirExists,
@@ -29,13 +29,13 @@ import {
   wxReadFileSync,
   wxRemoveFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { SCH_IO_LIB_CACHE } from '../sch_io_lib_cache.js';
-import { FormatAngle, FormatInternalUnits } from '@ziroeda/common/eda_units.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GetMajorMinorVersion } from '@ziroeda/common/build_version.js';
+import { FormatAngle, FormatInternalUnits } from '@vyzorix/common/eda_units.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GetMajorMinorVersion } from '@vyzorix/common/build_version.js';
 import { DEFAULT_PIN_NAME_OFFSET } from '../../default_values.js';
 import type { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_FIELD } from '../../sch_field.js';
@@ -57,8 +57,8 @@ import {
   getPinShapeToken,
 } from './sch_io_kicad_sexpr_common.js';
 import { SCH_IO_KICAD_SEXPR_PARSER } from './sch_io_kicad_sexpr_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const IU = (aValue: number): string => FormatInternalUnits(schIUScale, aValue);
 

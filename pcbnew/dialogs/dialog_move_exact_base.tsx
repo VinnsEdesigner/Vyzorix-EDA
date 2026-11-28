@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MOVE_EXACT_BASE` (pcbnew/dialogs/dialog_move_exact_base.cpp): the sizer tree, Add() for
  * Add(). The members are props; the behaviour is DIALOG_MOVE_EXACT's (dialog_move_exact.tsx).
  */
 import type { JSX, Ref } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { wxRED } from '@ziroeda/wx/colour.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { wxRED } from '@vyzorix/wx/colour.js';
 import {
   Button,
   type CHECK,
@@ -16,7 +16,7 @@ import {
   type CHOICE,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -27,15 +27,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER: its label (SetLabel'd for polar), entry, units and the entry's events. */
 export interface UNIT {

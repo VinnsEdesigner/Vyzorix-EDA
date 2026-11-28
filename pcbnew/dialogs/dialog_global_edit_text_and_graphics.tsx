@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS` (pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp),
@@ -14,27 +14,27 @@
  * scope boxes and the two parent filters and relabels the footprint boxes.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import { wxGrid, wxGridCellAttr, wxGridCellBoolRenderer } from '@ziroeda/wx/grid.js';
-import type { CHECK3 } from '@ziroeda/wx/wx_checkbox.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import { wxGrid, wxGridCellAttr, wxGridCellBoolRenderer } from '@vyzorix/wx/grid.js';
+import type { CHECK3 } from '@vyzorix/wx/wx_checkbox.js';
 import {
   DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS_BASE,
   type UNIT_FIELD,
 } from './dialog_global_edit_text_and_graphics_base.js';
-import { GetPenSizeForBold, GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@ziroeda/common/eda_text.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FONT, KICAD_FONT_NAME } from '@ziroeda/common/font/font.js';
-import { PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { wildCompareString } from '@ziroeda/common/string_utils.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { GetPenSizeForBold, GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@vyzorix/common/eda_text.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FONT, KICAD_FONT_NAME } from '@vyzorix/common/font/font.js';
+import { PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { wildCompareString } from '@vyzorix/common/string_utils.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { LAYER_CLASS } from '../board_design_settings.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -44,9 +44,9 @@ import type { PCB_DIMENSION_BASE } from '../pcb_dimension.js';
 import type { PCB_FIELD } from '../pcb_field.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
 import type { PCB_SELECTION_TOOL } from '../tools/pcb_selection_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `g_referenceFilter` / `g_footprintFilter`: kept for the next open. */
 let g_referenceFilter = '';

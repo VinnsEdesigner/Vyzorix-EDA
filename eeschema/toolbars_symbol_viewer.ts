@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/toolbars_symbol_viewer.cpp`: `SYMBOL_VIEWER_TOOLBAR_SETTINGS::DefaultToolbarConfig`
  * (`TOOLBAR_LOC::TOP_MAIN`) and `SYMBOL_VIEWER_FRAME::doReCreateMenuBar`. Upstream keeps both in
  * the same file, so this does too, beside `symbol_viewer_frame_ui.tsx` (the window).
  */
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { addClose } from '@ziroeda/common/tool/action_menu.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { addClose } from '@vyzorix/common/tool/action_menu.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** SYMBOL_VIEWER_TOOLBAR_SETTINGS::DefaultToolbarConfig( TOOLBAR_LOC::TOP_MAIN ). */
 export const TOP_TOOLBAR: ToolEntry[] = [

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/zone_settings.h` / `zone_settings.cpp`: `ZONE_SETTINGS`, used to
@@ -9,11 +9,11 @@
  * `LAYER_PROPERTIES_GRID_TABLE` (a wxGrid table); both are dialog chrome.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ANGLE_0, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { type VECTOR2I, equal } from '@ziroeda/kimath/src/math/vector2.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ANGLE_0, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { type VECTOR2I, equal } from '@vyzorix/kimath/src/math/vector2.js';
 import { TEARDROP_TYPE } from './teardrop/teardrop_parameters.js';
 import type { ZONE } from './zone.js';
 import {

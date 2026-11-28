@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pixel size of an embedded image, read straight out of its header.
@@ -17,8 +17,8 @@
  * be handed.
  */
 
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { pixelSizeIu } from '@ziroeda/common/reference_image.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { pixelSizeIu } from '@vyzorix/common/reference_image.js';
 import type { SchImage } from '../types.js';
 
 /** `BITMAP_BASE`'s default resolution when the file states none. */

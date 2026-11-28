@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_BASE_FRAME` (eeschema/sch_base_frame.{h,cpp}): the base of the
@@ -24,12 +24,12 @@
  *   the window's.
  */
 import type { DIALOG_SCH_FIND } from './dialogs/dialog_sch_find.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { LIB_ID } from '@vyzorix/common/lib_id.js';
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import { fetchHostedSymbolFile } from './libraries/symbol_library_adapter.js';
 import { SCH_FILE_T, SCH_IO_MGR } from './sch_io/sch_io_mgr.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
 import {
   currentEeschemaSettings,
   EESCHEMA_SETTINGS,
@@ -37,55 +37,55 @@ import {
   eeschemaKifaceSettings,
 } from './eeschema_settings.js';
 import type { SCH_RENDER_SETTINGS } from './sch_render_settings.js';
-import type { SCH_SELECTION_FILTER_OPTIONS } from '@ziroeda/common/project/project_local_settings.js';
+import type { SCH_SELECTION_FILTER_OPTIONS } from '@vyzorix/common/project/project_local_settings.js';
 import type { SCH_DRAW_PANEL } from './sch_draw_panel.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { EDA_DRAW_FRAME, SCH_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import { schIUScale, type EdaIuScale, type EdaUnits } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import type { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { PgmOrNull, GetColorSettings as PgmGetColorSettings } from '@ziroeda/common/pgm_base.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { LIBRARY_TABLE_SCOPE } from '@ziroeda/common/libraries/library_table.js';
-import { RSTRING_T } from '@ziroeda/common/project.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { EDA_DRAW_FRAME, SCH_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import { schIUScale, type EdaIuScale, type EdaUnits } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import type { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { PgmOrNull, GetColorSettings as PgmGetColorSettings } from '@vyzorix/common/pgm_base.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { LIBRARY_TABLE_SCOPE } from '@vyzorix/common/libraries/library_table.js';
+import { RSTRING_T } from '@vyzorix/common/project.js';
 import {
   type FILEDLG_HOOK_NEW_LIBRARY,
   GetUseGlobalTable,
   MakeFileDlgHookNewLibrary,
   type wxFileDialogCustomizeHook,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import { wxFileExists, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import { wxFileExists, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import {
   KiCadSymbolLibFileExtension,
   kicadSymbolLibWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxID_CANCEL, wxID_HIGHEST, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxID_CANCEL, wxID_HIGHEST, wxID_OK } from '@vyzorix/wx/menu.js';
 import { SymbolLibAdapter } from './project_sch.js';
 import { SYMBOL_LIBRARY_MANAGER } from './symbol_library_manager.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { strNumCmp, unescapeString } from '@ziroeda/common/string_utils.js';
-import { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { SCH_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { strNumCmp, unescapeString } from '@vyzorix/common/string_utils.js';
+import { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { SCH_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import type { SCH_FIELD } from './sch_field.js';
 import type { SCH_LABEL_BASE } from './sch_label.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCH_TEXT } from './sch_text.js';
-import type { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import type { TOOLS_HOLDER_INPUT_SETTINGS } from '@ziroeda/common/tool/tools_holder.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import type { TOOLS_HOLDER_INPUT_SETTINGS } from '@vyzorix/common/tool/tools_holder.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_GROUP } from './sch_group.js';
 import type { SCH_ITEM } from './sch_item.js';
 import type { SCH_SCREEN } from './sch_screen.js';
@@ -93,11 +93,11 @@ import {
   currentSymbolEditorSettings,
   type SymbolEditorSettings,
 } from './symbol_editor/symbol_editor_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `LIB_TREE_MODEL_ADAPTER::GetPinningSymbol()`, the one common/ holds. */
-export { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
+export { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
 
 /**
  * The symbol library layer `SchGetLibSymbol` asks (`SYMBOL_LIBRARY_ADAPTER::

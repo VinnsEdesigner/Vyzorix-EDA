@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/item_modification_routine.h` / `item_modification_routine.cpp`:
@@ -11,34 +11,34 @@ import {
   chamferLinePair,
   computeDogbone,
   type Seg,
-} from '@ziroeda/kimath/src/geometry/corner_operations.js';
+} from '@vyzorix/kimath/src/geometry/corner_operations.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
 import type { PAD } from '../pad.js';
 import { PAD_SHAPE, PADSTACK } from '../padstack.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ROUNDRECT } from '@ziroeda/kimath/src/geometry/roundrect.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { KIGEOM_ConvertToChain } from '@ziroeda/kimath/src/geometry/oval.js';
-import { KIGEOM_RoundNW, KIGEOM_RoundSE } from '@ziroeda/kimath/src/geometry/vector_utils.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { GetRotated } from '@ziroeda/kimath/src/trigo.js';
-import { ANGLE_90, ANGLE_180 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ROUNDRECT } from '@vyzorix/kimath/src/geometry/roundrect.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { KIGEOM_ConvertToChain } from '@vyzorix/kimath/src/geometry/oval.js';
+import { KIGEOM_RoundNW, KIGEOM_RoundSE } from '@vyzorix/kimath/src/geometry/vector_utils.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { GetRotated } from '@vyzorix/kimath/src/trigo.js';
+import { ANGLE_90, ANGLE_180 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { GetBoardItemWidth } from './pcb_tool_utils.js';
-import { ResizeI } from '@ziroeda/kimath/src/math/vector2.js';
-import { SHAPE_T, FILL_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { FULL_CIRCLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GetClampedCoords } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { ResizeI } from '@vyzorix/kimath/src/math/vector2.js';
+import { SHAPE_T, FILL_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { FULL_CIRCLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GetClampedCoords } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // ---------------------------------------------------------------------------
 // ITEM_MODIFICATION_ROUTINE and the routines EDIT_TOOL drives, on the live

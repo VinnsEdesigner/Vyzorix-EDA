@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::RULER_ITEM` — the measurement the Measure Tool drags out.
@@ -60,11 +60,11 @@ import {
 } from '../gal/graphics_abstraction_layer.js';
 import { GAL_LAYER_ID } from '../layer_id.js';
 import type { VIEW } from '../view/view.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_90, ANGLE_180, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { ResizeD, type Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_90, ANGLE_180, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { ResizeD, type Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 
 // `preview_utils.cpp`'s own functions now live in `preview_utils.ts`, where
 // `TWO_POINT_ASSISTANT` and `ARC_ASSISTANT` can reach them; they are

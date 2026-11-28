@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/increment.cpp`. The STRING_INCREMENTER and alphabet tables are
@@ -11,9 +11,9 @@ import {
   IncrementString,
   IndexFromAlphabetic,
   STRING_INCREMENTER,
-} from '@ziroeda/common/increment.js';
-import { incrementLabel, layoutDrawingSheet } from '@ziroeda/common/drawing_sheet/index.js';
-import type { DsTextItem, WksSheet } from '@ziroeda/common/drawing_sheet/index.js';
+} from '@vyzorix/common/increment.js';
+import { incrementLabel, layoutDrawingSheet } from '@vyzorix/common/drawing_sheet/index.js';
+import type { DsTextItem, WksSheet } from '@vyzorix/common/drawing_sheet/index.js';
 import { describe, expect, it } from 'vitest';
 
 describe('STRING_INCREMENTER (test_increment.cpp BasicCase)', () => {

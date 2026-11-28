@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The page's `wxWindow::PopupMenu` for an ACTION_MENU: the frame's context
@@ -12,11 +12,11 @@
 
 import { type JSX, useEffect, useState } from 'react';
 import type { EDA_BASE_FRAME } from '../eda_base_frame.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import { wxMenuEvent, wxMenuEventType, wxMenuItem } from '@ziroeda/wx/menu.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import { wxMenuEvent, wxMenuEventType, wxMenuItem } from '@vyzorix/wx/menu.js';
 import type { ACTION_MENU } from './action_menu.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 /** The first `&x` of a wx label: the mnemonic GTK underlines. */
 function mnemonicOf(aLabel: string): string | undefined {

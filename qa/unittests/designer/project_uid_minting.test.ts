@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A project names itself, and names itself well.
@@ -23,7 +23,7 @@ import {
   exportManifest,
   listProjects,
   saveProject,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 
 /** A v4 uuid: version nibble 4, variant bits 10xx (8, 9, a or b). */
 const V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

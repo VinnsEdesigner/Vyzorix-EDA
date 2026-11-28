@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_disallow.cpp`.
@@ -9,15 +9,15 @@
  * - DRCE_ALLOWED_ITEMS
  * - DRCE_TEXT_ON_EDGECUTS
  */
-import { HOLE_PROXY } from '@ziroeda/common/eda_item_flags.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import type { OutInt } from '@ziroeda/kimath/src/geometry/shape.js';
-import { CornerStrategy } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { HOLE_PROXY } from '@vyzorix/common/eda_item_flags.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import type { OutInt } from '@vyzorix/kimath/src/geometry/shape.js';
+import { CornerStrategy } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_TRACK } from '../pcb_track.js';
 import type { ZONE } from '../zone.js';
@@ -25,7 +25,7 @@ import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_CONSTRAINT_T, type DRC_CONSTRAINT } from './drc_rule.js';
 import { DRC_RTREE } from './drc_rtree.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_DISALLOW extends DRC_TEST_PROVIDER {
   override GetName(): string {

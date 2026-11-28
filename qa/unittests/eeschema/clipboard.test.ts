@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Box selection (SCH_SELECTION_TOOL::SelectMultiple) and copy/paste
@@ -8,16 +8,16 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse, serialize } from '@ziroeda/sexpr/index.js';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse, serialize } from '@vyzorix/sexpr/index.js';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   copySelectionText,
   parsePastedText,
   translatePayload,
   pasteItems,
-} from '@ziroeda/eeschema/tools/clipboard.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
+} from '@vyzorix/eeschema/tools/clipboard.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
 
 const fixture = readFileSync(
   fileURLToPath(new URL('../../data/nfc-antenna.kicad_sch', import.meta.url)),
@@ -133,7 +133,7 @@ describe('copy/paste (doCopy / Paste port)', () => {
 
 describe('getSelectedItemsAsText (CopyAsText port)', () => {
   it('joins the shown text of selected labels/text', async () => {
-    const { getSelectedItemsAsText } = await import('@ziroeda/eeschema/tools/sch_tool_utils.js');
+    const { getSelectedItemsAsText } = await import('@vyzorix/eeschema/tools/sch_tool_utils.js');
     const src = `(kicad_sch (version 20230121) (generator eeschema) (lib_symbols)
       (label "NET_A" (at 10 10 0) (uuid "l-1"))
       (label "NET_B" (at 20 20 0) (uuid "l-2"))

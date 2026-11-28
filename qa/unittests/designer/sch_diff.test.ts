@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The schematic's compact patch (designer/src/sync/sch_diff.ts).
  *
@@ -12,14 +12,14 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import type { Schematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import type { Schematic } from '@vyzorix/eeschema';
 import {
   applySchematicPatch,
   diffSchematic,
   schematicPatchIsEmpty,
-} from '@ziroeda/eeschema/browser/sch_diff.js';
+} from '@vyzorix/eeschema/browser/sch_diff.js';
 
 const FIXTURE = join(__dirname, '../../data/complex_hierarchy.kicad_sch');
 

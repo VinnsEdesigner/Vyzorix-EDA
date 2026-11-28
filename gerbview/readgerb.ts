@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/readgerb.cpp`: reading a Gerber file (RS274D, RS274X, RS274X2) —
@@ -13,14 +13,14 @@
  * The GERBER_FILE_IMAGE methods here take the image as their first argument;
  * see gerber_file_image.ts.
  */
-import { EscapeHTML } from '@ziroeda/common/string_utils.js';
+import { EscapeHTML } from '@vyzorix/common/string_utils.js';
 import { GERBER_BUFZ, GERBER_FILE_IMAGE } from './gerber_file_image.js';
 import { Gerb_Analyse_Cmd } from './gerbview.js';
 import { CHAR_PTR, FILE, LINE_BUFFER, NUL, StrPurge, isdigit } from './libc.js';
 import { ReadFileText } from './libc.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `GERBER_FILE_IMAGE::TestFileIsRS274`: "Original function derived from

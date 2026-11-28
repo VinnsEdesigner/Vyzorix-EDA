@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/settings/parameters.cpp` + `include/settings/parameters.h`: the
@@ -10,7 +10,7 @@
  * setter, which is the same binding without the address.
  */
 
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { JSON_SETTINGS } from './json_settings.js';
 import { type JsonObject, type JsonValue, jsonEquals } from './json_settings_internals.js';
 

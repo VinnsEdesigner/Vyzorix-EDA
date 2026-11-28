@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live `PIN_LAYOUT_CACHE::GetPinBoundingBox` (on `SCH_PIN`) against the record model's
@@ -9,14 +9,14 @@
  * symbol's pin is its library pin's box through the symbol transform.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { libPinBoundingBox } from '@ziroeda/eeschema/pin_layout_cache.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { libPinBoundingBox } from '@vyzorix/eeschema/pin_layout_cache.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 const PINS = `
   (pin input line (at 0 0 0) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))

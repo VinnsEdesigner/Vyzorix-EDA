@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > … > Grids — `PANEL_GRID_SETTINGS`
@@ -30,12 +30,12 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { useState } from 'react';
-import { schIUScale } from '@ziroeda/common';
+import { schIUScale } from '@vyzorix/common';
 import {
   PanelGridSettings,
   type GridSettingsSlice,
-} from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import type { GridEntry } from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import type { GridEntry } from '@vyzorix/common/settings/grid_settings_ui.js';
 
 afterEach(cleanup);
 

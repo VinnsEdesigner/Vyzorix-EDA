@@ -5,7 +5,7 @@
  * while the frame's title bar still spans the window. Its toggle sits at the
  * right end of that title bar, opening and closing it; Ctrl+Shift+A too.
  */
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AiChatPane } from './chat_pane.js';
@@ -14,7 +14,7 @@ import { DocViewer } from './doc_viewer.js';
 /** [ours] KiCad has no such pane; a width that fits a chat and a tool line. */
 const DEFAULT_WIDTH = 380;
 const MIN_WIDTH = 280;
-const WIDTH_KEY = 'ziroeda.ai.paneWidth';
+const WIDTH_KEY = 'vyzorix.ai.paneWidth';
 
 function storedWidth(): number {
   try {

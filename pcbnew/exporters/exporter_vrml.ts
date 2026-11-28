@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/exporters/exporter_vrml.{h,cpp}` + `export_vrml.h`: EXPORTER_PCB_VRML, the board as a
@@ -10,37 +10,37 @@
  * here) every model is skipped, which is what pcbnew does for a model it cannot resolve. The
  * --models-dir (inline) form is not ported yet: it needs VRML_LAYER's Write* text writers.
  */
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { type Color4d, brightened, mix, setFromHexString } from '@ziroeda/common/gal/color4d.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { IFSG_APPEARANCE } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_appearance.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { type Color4d, brightened, mix, setFromHexString } from '@vyzorix/common/gal/color4d.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { IFSG_APPEARANCE } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_appearance.js';
 import {
   CalcTriNorm,
   GetSGNodeParent,
   WriteVRML,
-} from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_api.js';
-import { IFSG_COORDINDEX } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_coordindex.js';
-import { IFSG_COORDS } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_coords.js';
-import { IFSG_FACESET } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_faceset.js';
-import { IFSG_NORMALS } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_normals.js';
-import { IFSG_SHAPE } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_shape.js';
-import { IFSG_TRANSFORM } from '@ziroeda/3d-viewer/3d_cache/sg/ifsg_transform.js';
-import { SGPOINT, SGVECTOR } from '@ziroeda/3d-viewer/3d_cache/sg/sg_base.js';
-import type { SGNODE } from '@ziroeda/3d-viewer/3d_cache/sg/sg_node.js';
-import { VRML_LAYER } from '@ziroeda/idftools/vrml_layer.js';
-import { FULL_CIRCLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GetArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_api.js';
+import { IFSG_COORDINDEX } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_coordindex.js';
+import { IFSG_COORDS } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_coords.js';
+import { IFSG_FACESET } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_faceset.js';
+import { IFSG_NORMALS } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_normals.js';
+import { IFSG_SHAPE } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_shape.js';
+import { IFSG_TRANSFORM } from '@vyzorix/3d-viewer/3d_cache/sg/ifsg_transform.js';
+import { SGPOINT, SGVECTOR } from '@vyzorix/3d-viewer/3d_cache/sg/sg_base.js';
+import type { SGNODE } from '@vyzorix/3d-viewer/3d_cache/sg/sg_node.js';
+import { VRML_LAYER } from '@vyzorix/idftools/vrml_layer.js';
+import { FULL_CIRCLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GetArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from '../board.js';
 import { BOARD_STACKUP_ITEM_TYPE } from '../board_stackup_manager/board_stackup.js';
 import { FP_SMD, FP_THROUGH_HOLE, type FOOTPRINT } from '../footprint.js';
 import type { PAD } from '../pad.js';
 import { PAD_ATTRIB, PAD_DRILL_SHAPE } from '../padstack.js';
 import type { PCB_VIA } from '../pcb_track.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const { F_Cu, B_Cu, F_SilkS, B_SilkS, F_Mask, B_Mask, F_Paste, B_Paste, F_Adhes, B_Adhes } =
   PCB_LAYER_ID;

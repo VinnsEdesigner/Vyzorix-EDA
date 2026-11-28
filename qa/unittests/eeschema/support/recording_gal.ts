@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A GAL that draws nothing and records every primitive with the pen state it was drawn
  * with, for the SCH_PAINTER tests: each expectation is read off sch_painter.cpp.
  */
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import type { GLYPH_LIKE } from '@ziroeda/common/font/glyph.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import type { GLYPH_LIKE } from '@vyzorix/common/font/glyph.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 
 export interface PEN {
   fill: boolean;

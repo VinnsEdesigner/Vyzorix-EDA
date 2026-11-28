@@ -1,27 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_PAINTER's shapes, sheets, tables and groups (sch_painter.cpp, S4-5) on a
  * recording GAL; plus SCH_TABLE::DrawBorders and PrintableCharCount.
  */
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SCH_RENDER_SETTINGS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { PrintableCharCount } from '@ziroeda/common/string_utils.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SCH_RENDER_SETTINGS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { PrintableCharCount } from '@vyzorix/common/string_utils.js';
 import {
   EESCHEMA_DEFAULTS,
   setEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import { SCH_PAINTER } from '@ziroeda/eeschema/sch_painter.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import { SCH_PAINTER } from '@vyzorix/eeschema/sch_painter.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { RECORDING_GAL } from './support/recording_gal.js';
 

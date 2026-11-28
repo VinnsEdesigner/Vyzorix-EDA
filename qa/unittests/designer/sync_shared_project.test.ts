@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A project that belongs to somebody else.
@@ -38,14 +38,14 @@ import {
   saveProject,
   setProjectOwner,
   updateProjectFiles,
-} from '@ziroeda/designer/src/home/projectStore.js';
-import { setCloudBackend } from '@ziroeda/designer/src/cloud/cloudStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
+import { setCloudBackend } from '@vyzorix/designer/src/cloud/cloudStore.js';
 import {
   deleteCloudProject,
   pushProject,
   syncAllProjects,
-} from '@ziroeda/designer/src/cloud/sync.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/sync.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const ME = 'user-me';
 const OWNER = 'user-owner';
@@ -191,7 +191,7 @@ const b64 = (t: string): string => Buffer.from(text(t)).toString('base64');
 
 /** The sha-256 the store would key these bytes under. */
 async function hashOf(body: string): Promise<string> {
-  const { sha256Hex } = await import('@ziroeda/designer/src/cloud/blobStore.js');
+  const { sha256Hex } = await import('@vyzorix/designer/src/cloud/blobStore.js');
   return sha256Hex(text(body));
 }
 

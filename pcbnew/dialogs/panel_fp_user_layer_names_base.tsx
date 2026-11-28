@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FP_USER_LAYER_NAMES_BASE` (pcbnew/dialogs/panel_fp_user_layer_names_base.cpp): the
@@ -7,8 +7,8 @@
  * buttons. The behaviour is PANEL_FP_USER_LAYER_NAMES's (panel_fp_user_layer_names.tsx).
  */
 import type { JSX, ReactNode } from 'react';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { type CHOICE, Choice, StaticText } from '@ziroeda/wx/controls.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { type CHOICE, Choice, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxBOTTOM,
@@ -18,9 +18,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_FP_USER_LAYER_NAMES_BASE_PROPS {
   m_choiceUserLayers: CHOICE;

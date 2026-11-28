@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Net Classes panel. Counterpart:
@@ -18,7 +18,7 @@
  * matching-nets pane and the per-column tooltips.
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useEffect, useLayoutEffect } from 'react';
 import { DisplayErrorMessage } from '../confirm.js';
 import { StdBitmapButton } from '../widgets/std_bitmap_button.js';
@@ -30,8 +30,8 @@ import {
   wxGridCellChoiceEditor,
   type wxGridEvent,
   wxGridSelectionModes,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import { useStringGrid } from '../widgets/wx_grid.js';
 import {
   LINE_STYLES,
@@ -56,8 +56,8 @@ import { pcbIUScale, schIUScale } from '../eda_units.js';
 import { COLOR4D_UNSPECIFIED, type Color4d } from '../gal/color4d.js';
 import { NETCLASS } from '../netclass.js';
 import type { NET_SETTINGS } from '../project/net_settings.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The CSS colour the grid edits; `COLOR4D::UNSPECIFIED` is the blank. */
 function colorToCss(c: Color4d): string {

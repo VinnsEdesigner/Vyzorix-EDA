@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/dialogs/properties_frame.h` + `properties_frame.cpp`:
@@ -25,7 +25,7 @@
  *   - Count         `msg.Printf( wxT( "%d" ), aItem->m_RepeatCount );` (:384)
  */
 
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
 import {
   CORNER_ANCHOR,
   type DS_DATA_ITEM,
@@ -35,25 +35,25 @@ import {
   DS_ITEM_TYPE,
   PAGE_OPTION,
   TB_DEFAULT_TEXTSIZE,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { DS_DRAW_ITEM_BASE } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { DS_DRAW_ITEM_BASE } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
 import {
   DoubleValueFromStringIn,
   drawSheetIUScale,
   FromUserUnit,
   toUserUnit,
-} from '@ziroeda/common/eda_units.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { DEFAULT_FONT_NAME, KICAD_FONT_NAME } from '@ziroeda/common/font/stroke_font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/common/eda_units.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { DEFAULT_FONT_NAME, KICAD_FONT_NAME } from '@vyzorix/common/font/stroke_font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_SELECTION_TOOL } from '../tools/pl_selection_tool.js';
 import { PlDataModel } from '../pl_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `"%.3f"` — always three decimal places, so a rotation of zero reads `0.000`

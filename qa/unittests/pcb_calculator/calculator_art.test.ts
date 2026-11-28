@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Calculator Tools artwork, and the size it is drawn at.
@@ -28,7 +28,7 @@ import {
   artPixels,
   CALC_ART_DPI,
   CALC_ART_SIZE,
-} from '@ziroeda/designer/src/editors/calculator/art_sizes.js';
+} from '@vyzorix/designer/src/editors/calculator/art_sizes.js';
 
 const ASSETS = fileURLToPath(new URL('../../../bitmaps_png/sources/calculator/', import.meta.url));
 

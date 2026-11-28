@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EDA_BASE_FRAME::AddMenuLanguageList (common/eda_base_frame.cpp:2062-2087)
@@ -12,10 +12,10 @@ import {
   DEFAULT_LANGUAGE,
   LANGUAGES_LIST,
   setLanguageMenuItem,
-} from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { buildManagerMenus } from '@ziroeda/designer/src/home/menubar.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import type { ProjectMeta } from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { buildManagerMenus } from '@vyzorix/designer/src/home/menubar.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import type { ProjectMeta } from '@vyzorix/designer/src/home/projectStore.js';
 
 const menu = (over: Partial<Parameters<typeof setLanguageMenuItem>[0]> = {}): MenuItem =>
   setLanguageMenuItem({ current: DEFAULT_LANGUAGE, onSelect: () => {}, ...over });

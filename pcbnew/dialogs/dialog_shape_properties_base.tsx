@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHAPE_PROPERTIES_BASE` (pcbnew/dialogs/dialog_shape_properties_base.cpp): the sizer
@@ -8,10 +8,10 @@
  * (dialog_shape_properties.cpp:768-844); those two are drawn here from the page descriptions.
  */
 import { Fragment, type JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { NetInfoList } from '@ziroeda/common/widgets/net_selector.js';
-import { NetSelector } from '@ziroeda/common/widgets/net_selector.js';
-import { Combo, type ComboOption } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { NetInfoList } from '@vyzorix/common/widgets/net_selector.js';
+import { NetSelector } from '@vyzorix/common/widgets/net_selector.js';
+import { Combo, type ComboOption } from '@vyzorix/wx/combobox.js';
 import {
   type CHECK,
   type CHOICE,
@@ -20,7 +20,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -33,8 +33,8 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -42,10 +42,10 @@ import {
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/sizer.js';
 import type { FIELD } from './dialog_text_properties_base.js';
 import type { BOUND_CONTROL, GEOM_PAGE } from './dialog_shape_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const CV = wxALIGN_CENTER_VERTICAL;
 

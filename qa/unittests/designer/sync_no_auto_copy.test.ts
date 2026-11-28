@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The sync never copies a project on its own.
@@ -29,14 +29,14 @@ import {
   saveProject,
   setProjectOwner,
   updateProjectFiles,
-} from '@ziroeda/designer/src/home/projectStore.js';
-import { cloudUpsert, setCloudBackend } from '@ziroeda/designer/src/cloud/cloudStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
+import { cloudUpsert, setCloudBackend } from '@vyzorix/designer/src/cloud/cloudStore.js';
 import {
   resolveKeepBoth,
   resolveKeepMine,
   syncAllProjects,
-} from '@ziroeda/designer/src/cloud/sync.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/sync.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 const text = (s: string): Uint8Array => new TextEncoder().encode(s);
@@ -150,7 +150,7 @@ describe('a project that changed on both sides', () => {
     // Not overwritten either. The whole point of stopping is that neither copy
     // is touched until somebody says which one wins.
     expect(files).toHaveLength(1);
-    const local = await import('@ziroeda/designer/src/home/projectStore.js');
+    const local = await import('@vyzorix/designer/src/home/projectStore.js');
     const loaded = await local.loadProject(id);
     expect(new TextDecoder().decode(loaded!.files[0]!.bytes)).toBe('MY UNSAVED EDIT');
   });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_DESIGN_BLOCK_PREVIEW_WIDGET` (eeschema/widgets/sch_design_block_preview_widget.cpp):
@@ -13,9 +13,9 @@
  * shows no preview (upstream's `m_previewItem` stays null).
  */
 import { useCallback, useEffect, useMemo, useRef, type JSX } from 'react';
-import { parse } from '@ziroeda/sexpr';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
+import { parse } from '@vyzorix/sexpr';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import { readSchematic } from '../sch_io/sexpr/read-schematic.js';
 import { fitToContent, renderSchematic } from '../sch_painter.js';
 import { DEFAULT_RENDER_OPTS, type Theme } from '../sch_render_settings.js';

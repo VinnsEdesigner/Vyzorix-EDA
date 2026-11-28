@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Design Inspector's type icons are KiCad's own six XPMs, not an icon set
@@ -35,7 +35,7 @@ import {
   DS_INSPECTOR_ICON_OFFSET,
   xpmRuns,
   type XpmIcon,
-} from '@ziroeda/pagelayout_editor/dialogs/design_inspector.js';
+} from '@vyzorix/pagelayout_editor/dialogs/design_inspector.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');

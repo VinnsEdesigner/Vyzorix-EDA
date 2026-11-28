@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The three GLSL ES 3.00 programs the schematic is drawn with.
@@ -304,7 +304,7 @@ void main() {
   // SMAA leaves a vertical or horizontal edge alone — there is no staircase to
   // find — and blends an off-axis one across two or three pixels. So the
   // KiCad-shaped rule is not "hairlines are solid", it is "axis-aligned
-  // hairlines are solid". Measured on a pl_editor and a ZiroEDA screenshot of
+  // hairlines are solid". Measured on a pl_editor and a Vyzorix EDA screenshot of
   // the same selected diagonal: KiCad puts rgb(193,127,127) in one pixel with
   // partial neighbours either side and varies per row, ours put exactly
   // rgb(194,128,128) — DS_SELECTED_COLOR at full alpha — in one pixel per row

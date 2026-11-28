@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A track: the point chain it is drawn on, and the LINE item that owns one.
@@ -85,32 +85,32 @@
  * `Slice`/`Append`, exactly as upstream. `CIRCLE::ConstructFromTanTanPt`, the
  * piece it was waiting on, now lives in `libs/kimath/src/geometry/circle.ts`.
  */
-import { Direction45, AngleType } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { type Vec2, EuclideanNormI } from '@ziroeda/kimath/src/math/vector2.js';
+import { Direction45, AngleType } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { type Vec2, EuclideanNormI } from '@vyzorix/kimath/src/math/vector2.js';
 import { LineMarker, PnsKind, PnsLinkHolder, type PnsItem } from './pns_item.js';
 import {
   segContains,
   segReflectPoint,
   segSquaredDistanceToPoint as segSquaredDistanceToPointExact,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 import {
   segDistanceToPoint,
   segIntersectLines,
   segLineProject,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 import { arcLength, convertArcToPolyline, reversedArc, type ShapeArc } from './pns_arc.js';
-import { arcShape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { arcShape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import {
   arcIsClockwise,
   constructArcFromStartEndCenter,
   shapeArcCenter,
-} from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { ARC_HIGH_DEF } from '@ziroeda/common/eda_units.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+} from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { ARC_HIGH_DEF } from '@vyzorix/common/eda_units.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { PnsVia } from './pns_via.js';
-import { circleNearestPoint, constructFromTanTanPt } from '@ziroeda/kimath/src/geometry/circle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { CalcArcMid } from '@ziroeda/kimath/src/trigo.js';
+import { circleNearestPoint, constructFromTanTanPt } from '@vyzorix/kimath/src/geometry/circle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { CalcArcMid } from '@vyzorix/kimath/src/trigo.js';
 import {
   PNS_IU_PER_MM,
   PNS_MAX_TANGENT_ANGLE_DEVIATION_DEG,

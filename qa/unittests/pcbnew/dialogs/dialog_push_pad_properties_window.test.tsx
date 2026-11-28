@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The windows of DIALOG_PUSH_PAD_PROPERTIES, DIALOG_ENUM_PADS and
@@ -9,22 +9,22 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { DIALOG_ENUM_PADS } from '@ziroeda/pcbnew/dialogs/dialog_enum_pads.js';
-import { DialogEnumPads } from '@ziroeda/pcbnew/dialogs/dialog_enum_pads.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { DIALOG_ENUM_PADS } from '@vyzorix/pcbnew/dialogs/dialog_enum_pads.js';
+import { DialogEnumPads } from '@vyzorix/pcbnew/dialogs/dialog_enum_pads.js';
 import {
   COL_NUMBER,
   DIALOG_FP_EDIT_PAD_TABLE,
-} from '@ziroeda/pcbnew/dialogs/dialog_fp_edit_pad_table.js';
-import { DialogFpEditPadTable } from '@ziroeda/pcbnew/dialogs/dialog_fp_edit_pad_table.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_fp_edit_pad_table.js';
+import { DialogFpEditPadTable } from '@vyzorix/pcbnew/dialogs/dialog_fp_edit_pad_table.js';
 import {
   DIALOG_PUSH_PAD_PROPERTIES,
   wxID_CANCEL,
-} from '@ziroeda/pcbnew/dialogs/dialog_push_pad_properties.js';
-import { DialogPushPadProperties } from '@ziroeda/pcbnew/dialogs/dialog_push_pad_properties.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_push_pad_properties.js';
+import { DialogPushPadProperties } from '@vyzorix/pcbnew/dialogs/dialog_push_pad_properties.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 afterEach(cleanup);

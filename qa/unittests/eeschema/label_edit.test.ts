@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Editing a label's text and shape (Properties): the replaceLabel command and
  * the lossless writer patch for `(shape …)` on global/hierarchical labels.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { replaceLabel } from '@ziroeda/eeschema/tools/mutate.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
-import { makeLabel } from '@ziroeda/eeschema/tools/build.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { replaceLabel } from '@vyzorix/eeschema/tools/mutate.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
+import { makeLabel } from '@vyzorix/eeschema/tools/build.js';
 import {
   globalLabelShape,
   labelBox,
   labelTextBox,
   textPenWidth,
-} from '@ziroeda/eeschema/tools/bbox.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/eeschema/tools/bbox.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const SCH = `(kicad_sch (version 20231120) (generator "test") (paper "A4")
   (label "NET1" (at 50 50 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "loc-1"))

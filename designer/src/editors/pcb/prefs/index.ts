@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PCB Editor's Preferences pages, handed to the dialog by id.
@@ -14,8 +14,8 @@
  * which have no browser form.
  */
 import { PanelPcbColorSettings } from './PanelPcbColorSettings.js';
-import { PanelPcbDisplayOptions } from '@ziroeda/pcbnew/dialogs/panel_display_options.js';
-import { PanelPcbEditingOptions } from '@ziroeda/pcbnew/dialogs/panel_edit_options.js';
+import { PanelPcbDisplayOptions } from '@vyzorix/pcbnew/dialogs/panel_display_options.js';
+import { PanelPcbEditingOptions } from '@vyzorix/pcbnew/dialogs/panel_edit_options.js';
 import { PanelPcbGrids } from './PanelPcbGrids.js';
 import { PanelPcbOriginsAxes } from './PanelPcbOriginsAxes.js';
 import {
@@ -34,7 +34,7 @@ import { PanelViewer3dGeneral } from './PanelViewer3dGeneral.js';
 import { PanelViewer3dOpengl } from './PanelViewer3dOpengl.js';
 import { PanelViewer3dToolbars } from './PanelViewer3dToolbars.js';
 import type { PrefsPanelFactory, PrefsPanelModule } from '../../../dialogs/prefs/types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 
 export const createPrefsPanel: PrefsPanelFactory = (id: PrefsPageId): PrefsPanelModule | null => {
   switch (id) {

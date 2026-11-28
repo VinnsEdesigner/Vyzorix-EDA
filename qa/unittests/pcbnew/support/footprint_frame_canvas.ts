@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The harness's stub canvas on a FOOTPRINT_EDIT_FRAME, which KiCad's frame
@@ -7,8 +7,8 @@
  * `DisplayBoard` puts a new board's items in that view, as
  * PCB_DRAW_PANEL_GAL's does.
  */
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
 import { type HARNESS_MOUSE, harnessCanvas } from './pcb_tool_harness.js';
 
 export function attachFootprintFrameCanvas(aFrame: FOOTPRINT_EDIT_FRAME): void {

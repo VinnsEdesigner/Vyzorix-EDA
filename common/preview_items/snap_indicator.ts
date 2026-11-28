@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::SNAP_INDICATOR` - `include/preview_items/snap_indicator.h`
@@ -32,8 +32,8 @@ import {
   PT_MID,
   PT_ON_ELEMENT,
   PT_QUADRANT,
-} from '@ziroeda/kimath/src/geometry/point_types.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/point_types.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { galSnapPx } from '../gal_pixel_grid.js';
 import { drawOriginViewItem, type OriginViewItemOptions } from '../origin_viewitem.js';
 

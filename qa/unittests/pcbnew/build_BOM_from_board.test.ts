@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board-side BOM (`pcbnew/build_BOM_from_board.cpp`).
@@ -8,14 +8,14 @@
  * exclusion — the CSV punctuation is only interesting where it is odd.
  */
 import { describe, expect, it } from 'vitest';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
 import {
   BuildBomEntriesFromBoard,
   BuildBomTextFromBoard,
-} from '@ziroeda/pcbnew/build_BOM_from_board.js';
-import { FOOTPRINT, FP_EXCLUDE_FROM_BOM } from '@ziroeda/pcbnew/footprint.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+} from '@vyzorix/pcbnew/build_BOM_from_board.js';
+import { FOOTPRINT, FP_EXCLUDE_FROM_BOM } from '@vyzorix/pcbnew/footprint.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 
 const add = (b: BOARD, ref: string, value: string, fpName: string, attrs = 0): FOOTPRINT => {
   const fp = new FOOTPRINT(b);

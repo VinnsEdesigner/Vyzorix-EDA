@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_SHAPE::UpdateHatching` and the `SHAPE_POLY_SET::GenerateHatchLines`
@@ -11,12 +11,12 @@
  * from the algorithm rather than read back off it.
  */
 import { describe, expect, it } from 'vitest';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 
 /** One closed outline through those points. */
 const poly = (pts: [number, number][]): SHAPE_POLY_SET => {

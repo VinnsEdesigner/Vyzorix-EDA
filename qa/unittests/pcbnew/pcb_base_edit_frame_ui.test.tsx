@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `usePcbItemDialogs` (`pcbnew/pcb_base_edit_frame_ui.tsx`): the window
@@ -12,12 +12,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { JSX } from 'react';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { DIALOG_PAD_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_pad_properties.js';
-import { DIALOG_TEXT_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_text_properties.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { usePcbItemDialogs } from '@ziroeda/pcbnew/pcb_base_edit_frame_ui.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { DIALOG_PAD_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_pad_properties.js';
+import { DIALOG_TEXT_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_text_properties.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { usePcbItemDialogs } from '@vyzorix/pcbnew/pcb_base_edit_frame_ui.js';
 import { attachFootprintFrameCanvas } from './support/footprint_frame_canvas.js';
 
 afterEach(cleanup);

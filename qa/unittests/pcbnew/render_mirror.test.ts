@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * RENDER_VIEW_MIRROR (pcbnew/browser/render_mirror.ts): what the window's VIEW does reaches the
  * render worker's VIEW - commits, a selection's repaint, a hidden item, layer visibility, the
@@ -8,30 +8,30 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { IS_MOVING } from '@ziroeda/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { IS_MOVING } from '@vyzorix/common/eda_item_flags.js';
 import {
   LAYER_GP_OVERLAY,
   LAYER_RATSNEST,
   LAYER_SELECT_OVERLAY,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { VIEW_GROUP } from '@ziroeda/common/view/view_group.js';
-import { VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
+} from '@vyzorix/common/layer_id.js';
+import { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { VIEW_GROUP } from '@vyzorix/common/view/view_group.js';
+import { VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
 import {
   ApplyRenderViewBatch,
   RENDER_VIEW_MIRROR,
@@ -39,14 +39,14 @@ import {
   type RENDER_VIEW_OP,
   RenderGroupsOf,
   RenderReplaysOf,
-} from '@ziroeda/pcbnew/browser/render_mirror.js';
-import { FormatRenderSyncItems } from '@ziroeda/pcbnew/browser/render_sync.js';
-import { ApplyProjectToBoard } from '@ziroeda/pcbnew/browser/drc_job.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ZONE_DISPLAY_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import { PCB_SELECTION } from '@ziroeda/pcbnew/tools/pcb_selection.js';
+} from '@vyzorix/pcbnew/browser/render_mirror.js';
+import { FormatRenderSyncItems } from '@vyzorix/pcbnew/browser/render_sync.js';
+import { ApplyProjectToBoard } from '@vyzorix/pcbnew/browser/drc_job.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ZONE_DISPLAY_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import { PCB_SELECTION } from '@vyzorix/pcbnew/tools/pcb_selection.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 import { type TOOL_HARNESS, toolHarness } from './support/pcb_tool_harness.js';

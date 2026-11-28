@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::BEZIER_ASSISTANT` (common/preview_items/bezier_assistant.cpp):
@@ -15,10 +15,10 @@ import type { VIEW } from '../view/view.js';
 import { type BEZIER_GEOM_MANAGER, BEZIER_STEPS } from './bezier_geom_manager.js';
 import { DRAW_CONTEXT } from './draw_context.js';
 import { DrawTextNextToCursor } from './preview_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { sub } from '@ziroeda/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { sub } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class BEZIER_ASSISTANT extends EDA_ITEM {
   private m_units: EdaUnits;

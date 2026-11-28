@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SEARCH_PANE_TAB` + `SEARCH_PANE_LISTVIEW` (`include/widgets/
@@ -21,7 +21,7 @@
  */
 import { useEffect, useReducer, useRef, useState, type JSX } from 'react';
 import type { SearchColumnAlign, SearchHandler } from './search_pane_types.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 const ALIGN: Record<SearchColumnAlign, 'left' | 'center' | 'right'> = {
   left: 'left',

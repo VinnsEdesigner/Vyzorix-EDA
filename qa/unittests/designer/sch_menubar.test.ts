@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic menubar's inventory. Counterpart: `SCH_EDIT_FRAME::doReCreateMenuBar`
@@ -17,8 +17,8 @@
  * hand-maintained.
  */
 import { describe, it, expect } from 'vitest';
-import { buildMenus, TOOL_HOTKEYS } from '@ziroeda/eeschema/menubar.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+import { buildMenus, TOOL_HOTKEYS } from '@vyzorix/eeschema/menubar.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 /** Every handler is a no-op; we are inspecting structure, not behaviour. */
 const handlers = new Proxy({}, { get: () => () => {} }) as Parameters<typeof buildMenus>[0];
@@ -190,7 +190,7 @@ describe('no entry is silently inert', () => {
       // No "Configure Paths..." — it is not greyed, it is GONE. There is no
       // disk here, so there are no path environment substitutions to edit.
       'Manage Design Block Libraries...',
-      // "About ZiroEDA" used to be greyed out here. The Help menu is now the
+      // "About Vyzorix EDA" used to be greyed out here. The Help menu is now the
       // shared AddStandardHelpMenu port, where About is a live action - as it
       // is in every KiCad frame.
     ]);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_engine.h` + `drc_engine.cpp`: the rule engine on the live
@@ -13,24 +13,24 @@
  * `InitializeClearanceCache` collapse to plain Maps and a loop: one thread.
  * The view-based engine the dialog still runs is `drc_engine_view.ts`.
  */
-import type { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { DescribeRef } from '@ziroeda/common/common.js';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { type EdaUnits, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { HOLE_PROXY } from '@ziroeda/common/eda_item_flags.js';
-import { ExpandTextVars } from '@ziroeda/common/common.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { IsPcbLayer, type PCB_LAYER_ID, PCB_LAYER_ID as LAYER } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import { RPT_SEVERITY_ERROR, Reporter } from '@ziroeda/common/reporter.js';
-import { EscapeHTML } from '@ziroeda/common/string_utils.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { DescribeRef } from '@vyzorix/common/common.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { type EdaUnits, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { HOLE_PROXY } from '@vyzorix/common/eda_item_flags.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { IsPcbLayer, type PCB_LAYER_ID, PCB_LAYER_ID as LAYER } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import { RPT_SEVERITY_ERROR, Reporter } from '@vyzorix/common/reporter.js';
+import { EscapeHTML } from '@vyzorix/common/string_utils.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { NETLIST } from '../netlist_reader/pcb_netlist.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
@@ -63,8 +63,8 @@ import {
   DRC_TEST_PROVIDER,
   DRC_TEST_PROVIDER_REGISTRY,
 } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // wxListBox's performance degrades horrifically with very large datasets.  It's not clear
 // they're useful to the user anyway.

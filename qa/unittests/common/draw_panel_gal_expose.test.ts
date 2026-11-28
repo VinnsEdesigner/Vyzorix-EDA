@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_DRAW_PANEL_GAL::onSize` and the expose that follows it.
@@ -15,10 +15,10 @@
  * from its prototype holding the members they read.
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_DRAW_PANEL_GAL } from '@ziroeda/common/draw_panel_gal.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { wxEVT_CHAR, wxEVT_PAINT, type wxEvent, wxSizeEvent } from '@ziroeda/wx/wx_event.js';
+import { EDA_DRAW_PANEL_GAL } from '@vyzorix/common/draw_panel_gal.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { wxEVT_CHAR, wxEVT_PAINT, type wxEvent, wxSizeEvent } from '@vyzorix/wx/wx_event.js';
 
 /** A GAL whose ResizeScreen records the size, as OPENGL_GAL's does. */
 class SIZED_GAL extends GAL {

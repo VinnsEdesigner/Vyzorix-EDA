@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The three length tuners, driven end to end over a real `PNS::NODE`.
@@ -32,33 +32,33 @@
  * in the item set — so the numbers below are real geometry, not fixtures.
  */
 import { describe, expect, it } from 'vitest';
-import { DiffPair } from '@ziroeda/pcbnew/router/pns_diff_pair.js';
+import { DiffPair } from '@vyzorix/pcbnew/router/pns_diff_pair.js';
 import {
   MeanderType,
   defaultMeanderSettings,
   setTargetLength,
   setTargetSkew,
-} from '@ziroeda/pcbnew/router/pns_meander.js';
-import type { MeanderShape, MeanderSettings } from '@ziroeda/pcbnew/router/pns_meander.js';
-import { PnsDpMeanderPlacer } from '@ziroeda/pcbnew/router/pns_dp_meander_placer.js';
-import { PnsItemSet } from '@ziroeda/pcbnew/router/pns_itemset.js';
-import { PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsMeanderPlacer } from '@ziroeda/pcbnew/router/pns_meander_placer.js';
-import { PnsMeanderSkewPlacer } from '@ziroeda/pcbnew/router/pns_meander_skew_placer.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsTuningStatus } from '@ziroeda/pcbnew/router/pns_meander_placer_base.js';
+} from '@vyzorix/pcbnew/router/pns_meander.js';
+import type { MeanderShape, MeanderSettings } from '@vyzorix/pcbnew/router/pns_meander.js';
+import { PnsDpMeanderPlacer } from '@vyzorix/pcbnew/router/pns_dp_meander_placer.js';
+import { PnsItemSet } from '@vyzorix/pcbnew/router/pns_itemset.js';
+import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsMeanderPlacer } from '@vyzorix/pcbnew/router/pns_meander_placer.js';
+import { PnsMeanderSkewPlacer } from '@vyzorix/pcbnew/router/pns_meander_skew_placer.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsTuningStatus } from '@vyzorix/pcbnew/router/pns_meander_placer_base.js';
 import type {
   MeanderPlacerHost,
   MeanderRouterIface,
-} from '@ziroeda/pcbnew/router/pns_meander_placer_base.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsItem, PnsLinkedItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import type { PnsNode as PnsNodeT } from '@ziroeda/pcbnew/router/pns_node.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_meander_placer_base.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsItem, PnsLinkedItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import type { PnsNode as PnsNodeT } from '@vyzorix/pcbnew/router/pns_node.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

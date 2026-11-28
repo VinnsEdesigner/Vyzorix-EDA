@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SYMBOL_FIELDS_TABLE_BASE` (eeschema/dialogs/dialog_symbol_fields_table_base.cpp): the
@@ -9,9 +9,9 @@
  * DIALOG_SYMBOL_FIELDS_TABLE's.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   type CHECK,
@@ -21,7 +21,7 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_BOTTOM,
   wxALIGN_CENTER_VERTICAL,
@@ -33,8 +33,8 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
 import {
   BoxSizer,
   GridBagSizer,
@@ -42,9 +42,9 @@ import {
   Spacer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { SplitterWindow } from '@ziroeda/wx/splitter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { SplitterWindow } from '@vyzorix/wx/splitter.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A wxTextCtrl's text and its handler. */
 export interface ENTRY {

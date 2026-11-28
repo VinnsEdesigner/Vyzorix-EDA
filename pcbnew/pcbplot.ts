@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbplot.cpp` (declarations in `pcbplot.h`): the Gerber file
@@ -14,16 +14,16 @@
  * `TF.GenerationSoftware` names us, not KiCad (`common/generator.ts`).
  */
 
-import { ExpandTextVars } from '@ziroeda/common/common.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
 import {
   GBR_NC_STRING_FORMAT,
   GbrMakeCreationDateAttributeString,
   GbrMakeProjectGUIDfromString,
-} from '@ziroeda/common/gbr_metadata.js';
-import { GENERATOR_APPLICATION, GENERATOR_VENDOR } from '@ziroeda/common/generator.js';
-import { GetBuildVersion } from '@ziroeda/common/build_version.js';
-import { CopperLayerToOrdinal, IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+} from '@vyzorix/common/gbr_metadata.js';
+import { GENERATOR_APPLICATION, GENERATOR_VENDOR } from '@vyzorix/common/generator.js';
+import { GetBuildVersion } from '@vyzorix/common/build_version.js';
+import { CopperLayerToOrdinal, IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import type { BOARD } from './board.js';
 
 /** `GetGerberProtelExtension( int aLayer )`. */

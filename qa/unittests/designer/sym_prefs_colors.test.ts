@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Symbol Editor > Colors — `PANEL_SYM_COLOR_SETTINGS`
@@ -26,9 +26,9 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { SYMBOL_EDITOR_DEFAULTS } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { colorThemeOptions } from '@ziroeda/common/dialogs/panel_color_settings.js';
-import { UPSTREAM_BOOK, shippedUnder } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
+import { SYMBOL_EDITOR_DEFAULTS } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { colorThemeOptions } from '@vyzorix/common/dialogs/panel_color_settings.js';
+import { UPSTREAM_BOOK, shippedUnder } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');
@@ -128,7 +128,7 @@ describe('the page', () => {
   it('is a native <select> nowhere', () => {
     // A wxChoice is a button with a popup. `Combo` is the shared widget.
     const src = read(PAGE);
-    expect(src).toContain("from '@ziroeda/wx/combobox.js'");
+    expect(src).toContain("from '@vyzorix/wx/combobox.js'");
     expect(src).not.toContain('<select');
   });
 

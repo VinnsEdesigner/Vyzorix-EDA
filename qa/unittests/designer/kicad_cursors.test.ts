@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The canvas cursors are KiCad's art, at KiCad's hotspots.
@@ -16,12 +16,12 @@
  * the pencil tip is, and no screenshot comparison would show it.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { kiCursor, type KiCursor } from '@ziroeda/common/gal/kicursors.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { cursorName } from '@ziroeda/common/gal/gal_window.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
-import { boardToolCursor } from '@ziroeda/pcbnew/browser/cursors.js';
-import { toolCursor as schToolCursor } from '@ziroeda/designer/src/editors/schematic/cursors.js';
+import { kiCursor, type KiCursor } from '@vyzorix/common/gal/kicursors.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { cursorName } from '@vyzorix/common/gal/gal_window.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
+import { boardToolCursor } from '@vyzorix/pcbnew/browser/cursors.js';
+import { toolCursor as schToolCursor } from '@vyzorix/designer/src/editors/schematic/cursors.js';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -239,7 +239,7 @@ describe('one CURSOR_STORE, like KiCad', () => {
         if (rel === 'common/gal/kicursors.ts') continue;
         // A relative import from beside the store, or the cross-package spec
         // every other package reaches it by.
-        if (!/from '([./]+(gal\/)?kicursors\.js|@ziroeda\/common\/gal\/kicursors\.js)'/.test(src))
+        if (!/from '([./]+(gal\/)?kicursors\.js|@vyzorix\/common\/gal\/kicursors\.js)'/.test(src))
           offenders.push(rel);
       }
     }

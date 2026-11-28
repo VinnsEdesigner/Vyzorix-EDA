@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `wxListBox` with wxLB_MULTIPLE, `LISTBOX_TRICKS` (common/widgets/listbox_tricks.cpp) over it,
@@ -9,14 +9,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { wxListBox, wxNOT_FOUND } from '@ziroeda/wx/listbox.js';
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
+import { wxListBox, wxNOT_FOUND } from '@vyzorix/wx/listbox.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
 import {
   LISTBOX_TRICKS,
   LISTBOX_TRICKS_ID,
   LISTBOX_TRICKS_MENU,
-} from '@ziroeda/common/widgets/listbox_tricks.js';
-import { WxListBox } from '@ziroeda/common/widgets/wx_listbox.js';
+} from '@vyzorix/common/widgets/listbox_tricks.js';
+import { WxListBox } from '@vyzorix/common/widgets/wx_listbox.js';
 
 afterEach(cleanup);
 

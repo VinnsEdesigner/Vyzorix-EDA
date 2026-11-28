@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The `COLOR4D` operations the painters derive colours with, and the two
@@ -23,8 +23,8 @@ import {
   isTransparent,
   parseColor4d,
   toCss,
-} from '@ziroeda/common';
-import { KICAD_CLASSIC, KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+} from '@vyzorix/common';
+import { KICAD_CLASSIC, KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 describe('parsing the forms the themes are written in', () => {
   it('reads rgb() and rgba()', () => {

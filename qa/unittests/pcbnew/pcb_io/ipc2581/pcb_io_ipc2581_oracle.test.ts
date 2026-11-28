@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PCB_IO_IPC2581 against `kicad-cli pcb export ipc2581` (KiCad 10.0.6) on eight boards
  * (qa/data/pcbnew/ipc2581_oracle/regen.sh): revision C in millimetres, and one revision B board in
@@ -17,9 +17,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { wxXmlDocumentLoad, type wxXmlNode } from '@ziroeda/wx/xml.js';
-import { PCB_IO_IPC2581 } from '@ziroeda/pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { wxXmlDocumentLoad, type wxXmlNode } from '@vyzorix/wx/xml.js';
+import { PCB_IO_IPC2581 } from '@vyzorix/pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = new URL('../../../../data/pcbnew/ipc2581_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../../../data/pcbnew/resave/', import.meta.url).pathname;

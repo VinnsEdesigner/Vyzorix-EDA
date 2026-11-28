@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CLEANUP_RC_CODE`, `CLEANUP_ITEM` and `VECTOR_CLEANUP_ITEMS_PROVIDER`
@@ -10,9 +10,9 @@
  * not the items: a dry run's rows stay valid while the board is unchanged, and
  * the dialog resolves them against the live BOARD to select what a row names.
  */
-import { RC_ITEM, RC_ITEMS_PROVIDER } from '@ziroeda/common/rc_item.js';
+import { RC_ITEM, RC_ITEMS_PROVIDER } from '@vyzorix/common/rc_item.js';
 import { PCB_DRC_CODE } from './drc/drc_item.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `CLEANUP_FIRST = DRCE_LAST + 1` (cleanup_item.h:29): where the cleanup codes

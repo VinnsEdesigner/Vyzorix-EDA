@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { MAINTENANCE_OPS } from '../prefs/maintenance.js';
 import { useEffect, useMemo, useState, type JSX } from 'react';
 import {
@@ -17,12 +17,12 @@ import {
   type UserColorTheme,
   type Viewer3dSettings,
 } from '../prefs/settings.js';
-import { type SymbolEditorSettings } from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { type EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
+import { type SymbolEditorSettings } from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { type EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
 import type { PrefsTransferPrompt } from './prefs/types.js';
-import type { ToolbarSettings } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import { MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
-import { PagedDialogTree } from '@ziroeda/common/widgets/wx_treebook.js';
+import type { ToolbarSettings } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import { MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
+import { PagedDialogTree } from '@vyzorix/common/widgets/wx_treebook.js';
 import { FIRST_PAGE, PAGES, labelOf, ownerOf } from './prefs/registry.js';
 import { loadPrefsPanel, peekPrefsPanel } from './prefs/lazy_pages.js';
 import {
@@ -31,13 +31,13 @@ import {
   type PrefsPageOwner,
   type PrefsPanelModule,
 } from './prefs/types.js';
-import { type PrefsPageId } from '@ziroeda/common/frame_type.js';
+import { type PrefsPageId } from '@vyzorix/common/frame_type.js';
 import type { HotkeyOverrides } from '../editors/schematic/hotkey_bindings.js';
-import { SENTRY } from '@ziroeda/common/app_monitor.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { SENTRY } from '@vyzorix/common/app_monitor.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The Preferences dialog shell, the web mirror of KiCad's PAGED_DIALOG

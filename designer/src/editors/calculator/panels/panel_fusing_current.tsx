@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Fusing Current" panel, copper track fuse designer. Pick the unknown
@@ -7,12 +7,12 @@
  * and Calculate. Counterpart: KiCad `calculator_panels/panel_fusing_current.cpp`.
  */
 
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
-import { type FusingSolveFor, fusingCurrent, printfF } from '@ziroeda/pcb_calculator';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { type FusingSolveFor, fusingCurrent, printfF } from '@vyzorix/pcb_calculator';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { Field, LEN_UNITS, THICK_UNITS, type UnitOpt, parseNum } from '../fields.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Radio + numeric input + length-unit dropdown (value held in metres). */
 function LenRow({

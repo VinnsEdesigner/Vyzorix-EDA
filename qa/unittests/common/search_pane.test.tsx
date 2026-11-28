@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SEARCH_PANE` / `SEARCH_PANE_TAB` (`common/widgets/search_pane.cpp`,
  * `search_pane_tab.cpp`), against a fake `SEARCH_HANDLER`. Every case below
@@ -13,7 +13,7 @@ import {
   type SearchColumn,
   type SearchHandler,
   type SearchPaneMenuState,
-} from '@ziroeda/common/widgets/search_pane.js';
+} from '@vyzorix/common/widgets/search_pane.js';
 
 afterEach(cleanup);
 

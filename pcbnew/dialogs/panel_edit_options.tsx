@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_EDIT_OPTIONS` (`pcbnew/dialogs/panel_edit_options.cpp` and its
@@ -15,7 +15,7 @@
  */
 import { type JSX, useState, useSyncExternalStore } from 'react';
 import { PANEL_EDIT_OPTIONS_BASE } from './panel_edit_options_base.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
 
 // ---------------------------------------------------------------------------
 // FOOTPRINT_EDITOR_SETTINGS::m_ArcEditMode, session only

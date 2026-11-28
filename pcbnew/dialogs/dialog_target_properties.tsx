@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TARGET_PROPERTIES` (`pcbnew/dialogs/dialog_target_properties.cpp`) on a live
@@ -9,16 +9,16 @@
  * `DialogTargetProperties` below is the window, DIALOG_TARGET_PROPERTIES_BASE over the class.
  */
 import { type JSX, useEffect, useReducer, useRef, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { IN_EDIT } from '@ziroeda/common/eda_item_flags.js';
-import { pcbIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
+import { pcbIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import type { PCB_TARGET } from '../pcb_target.js';
 import { DIALOG_TARGET_PROPERTIES_BASE, type UNIT } from './dialog_target_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `INT_MAX`, `m_Size.Validate`'s upper bound. */
 const INT_MAX = 2147483647;

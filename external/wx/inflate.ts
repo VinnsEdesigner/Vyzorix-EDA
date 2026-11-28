@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DEFLATE (RFC 1951) decompression and the zlib (RFC 1950) wrapper, the
  * decoding half of what libpng takes from zlib. The PNG reader in

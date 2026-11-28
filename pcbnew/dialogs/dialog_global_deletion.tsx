@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_GLOBAL_DELETION` (pcbnew/dialogs/dialog_global_deletion.cpp), and
@@ -15,18 +15,18 @@
  * PCB_SHAPE is never removed by "Graphics".
  */
 import { type JSX, useState } from 'react';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PCB_TUNING_PATTERN } from '../generators/pcb_tuning_pattern.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { DIALOG_GLOBAL_DELETION_BASE } from './dialog_global_deletion_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `m_rbLayersOptionChoices[]`; row 1 is formatted with the current layer's name. */
 const LAYER_OPTION_TEMPLATES = [_HKI('All layers'), _HKI('Current layer (%s) only')] as const;

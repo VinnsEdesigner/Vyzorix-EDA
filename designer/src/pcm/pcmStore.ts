@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Plugin and Content Manager store.
@@ -17,7 +17,7 @@
  */
 
 import { useSyncExternalStore } from 'react';
-import type { ColorThemeContents } from '@ziroeda/common';
+import type { ColorThemeContents } from '@vyzorix/common';
 import { DEFAULT_REPOSITORY } from './defaultRepo.js';
 import {
   compareParsed,
@@ -38,8 +38,8 @@ import type {
   RepoPackage,
 } from './types.js';
 
-const INSTALLED_KEY = 'ziroeda.pcm.installed';
-const REPOS_KEY = 'ziroeda.pcm.repos';
+const INSTALLED_KEY = 'vyzorix.pcm.installed';
+const REPOS_KEY = 'vyzorix.pcm.repos';
 
 function loadJson<T>(key: string, fallback: T): T {
   try {

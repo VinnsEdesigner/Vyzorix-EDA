@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A direct oracle for the stripline engine.
@@ -36,7 +36,7 @@ import {
   striplineSynthesize,
   type TcElectrical,
   unitPropagationDelay,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 
 /**
  * One row of `stripline_oracle`'s output.

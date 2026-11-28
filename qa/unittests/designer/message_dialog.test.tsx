@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KICAD_MESSAGE_DIALOG` drawn as what it is on GTK: a GtkMessageDialog.
@@ -28,10 +28,10 @@ import {
   MessageDialogError,
   MessageDialogOk,
   MessageDialogYesNo,
-} from '@ziroeda/common/dialogs/dialog_message.js';
-import { UnsavedChangesDialog } from '@ziroeda/common/dialogs/dialog_unsaved_changes.js';
-import { LOAD_REPAIRED_MESSAGE } from '@ziroeda/eeschema/files-io.js';
-import { INFO_CAPTION } from '@ziroeda/common/confirm_types.js';
+} from '@vyzorix/common/dialogs/dialog_message.js';
+import { UnsavedChangesDialog } from '@vyzorix/common/dialogs/dialog_unsaved_changes.js';
+import { LOAD_REPAIRED_MESSAGE } from '@vyzorix/eeschema/files-io.js';
+import { INFO_CAPTION } from '@vyzorix/common/confirm_types.js';
 
 afterEach(cleanup);
 

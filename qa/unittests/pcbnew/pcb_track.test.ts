@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_TRACK / PCB_ARC / PCB_VIA over BOARD_CONNECTED_ITEM and PADSTACK
@@ -8,22 +8,22 @@
  * BOARD as parent), not derived from our port.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   PCB_ARC,
   PCB_TRACK,
   PCB_VIA,
   VIA_PARAMETER_ERROR_FIELD,
   VIATYPE,
-} from '@ziroeda/pcbnew/pcb_track.js';
-import { ENDPOINT, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
+} from '@vyzorix/pcbnew/pcb_track.js';
+import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
 
 const bbox = (item: PCB_TRACK): [number, number, number, number] => {
   const r = item.GetBoundingBox();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Project Rescue Helper — `eeschema/project_rescue.cpp`.
@@ -60,25 +60,25 @@ import {
   libNickname,
   libItemNameIllegalCharOffset,
 } from './tools/edit_symbol_libid.js';
-import { escapeLibId, unescapeString } from '@ziroeda/common';
-import type { InputPrefs } from '@ziroeda/common/view/wx_view_controls.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { escapeLibId, unescapeString } from '@vyzorix/common';
+import type { InputPrefs } from '@vyzorix/common/view/wx_view_controls.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import { ESCAPE_CONTEXT, EscapeString } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import { ESCAPE_CONTEXT, EscapeString } from '@vyzorix/common/string_utils.js';
 import {
   KiCadSymbolLibFileExtension,
   LegacySymbolLibFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { wxOK } from '@ziroeda/wx/defs.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { wxOK } from '@vyzorix/wx/defs.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import { SymbolLibAdapter } from './project_sch.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
@@ -88,8 +88,8 @@ import { SCH_SCREENS } from './sch_screen.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCHEMATIC } from './schematic.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * One row of the rescue dialog — `RESCUE_SYMBOL_LIB_TABLE_CANDIDATE`.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A new sub-sheet's file joins the open project when the schematic editor autosaves it.
  *
@@ -15,7 +15,7 @@ import {
   isNewSheetFile,
   placeEditorFiles,
   projectFolderOf,
-} from '@ziroeda/designer/src/home/editor_files.js';
+} from '@vyzorix/designer/src/home/editor_files.js';
 
 const PROJECT = [
   { name: 'uartbridge/uartbridge.kicad_pro' },

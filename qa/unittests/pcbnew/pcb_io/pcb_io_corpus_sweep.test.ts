@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Every board in KiCad's own importer corpus (`qa/data/pcbnew/plugins` at the
  * pinned tag), imported by us and by `kicad-cli pcb import`, compared with the
@@ -16,9 +16,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PCB_FILE_T, PCB_IO_MGR } from '@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PCB_FILE_T, PCB_IO_MGR } from '@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { firstDifference, normalizeBoard, stripRenderCache } from './pcb_io_oracle_support.js';
 
 const CORPUS = join(homedir(), 'kicad-reference/qa/data/pcbnew/plugins');

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_marker.h` / `pcb_marker.cpp`: `PCB_MARKER`, a DRC/ERC/parity
@@ -8,21 +8,21 @@
  * Not here: `PCB_MARKER_DESC`, the `PROPERTY_MANAGER` registration.
  */
 
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import type { EDA_DRAW_FRAME_LIKE, EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { EDA_SEARCH_DATA } from '@ziroeda/common/eda_search_data.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { type KIID, kiidFromString } from '@ziroeda/common/kiid.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import type { EDA_DRAW_FRAME_LIKE, EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { EDA_SEARCH_DATA } from '@vyzorix/common/eda_search_data.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { type KIID, kiidFromString } from '@vyzorix/common/kiid.js';
 import {
   FLASHING,
   GAL_LAYER_ID,
   LayerName,
   PCB_LAYER_ID,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { MARKER_BASE, MARKER_T } from '@ziroeda/common/marker_base.js';
-import type { RC_ITEM } from '@ziroeda/common/rc_item.js';
+} from '@vyzorix/common/layer_id.js';
+import { MARKER_BASE, MARKER_T } from '@vyzorix/common/marker_base.js';
+import type { RC_ITEM } from '@vyzorix/common/rc_item.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
@@ -30,22 +30,22 @@ import {
   RPT_SEVERITY_UNDEFINED,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { BUILTIN_DEFAULT_THEME } from '@ziroeda/common/settings/builtin_color_themes.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import type { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_NULL } from '@ziroeda/kimath/src/geometry/shape_null.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/reporter.js';
+import { BUILTIN_DEFAULT_THEME } from '@vyzorix/common/settings/builtin_color_themes.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import type { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_NULL } from '@vyzorix/kimath/src/geometry/shape_null.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   Perpendicular,
   ResizeI,
@@ -53,7 +53,7 @@ import {
   add,
   equal,
   sub,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_ITEM } from './board_item.js';
 import {
   ENUM_MAP,
@@ -70,14 +70,14 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 
 import { DRC_ITEM, PCB_DRC_CODE } from './drc/drc_item.js';
 import { PCB_SHAPE } from './pcb_shape.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /// Factor to convert the maker unit shape to internal units:
 const SCALING_FACTOR = pcbIUScale.mmToIU(0.1625);

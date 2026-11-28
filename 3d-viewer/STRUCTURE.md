@@ -73,4 +73,4 @@ several dozen call sites, and reads `useViewer3dSettings()` /
 the rest — is a real design task on a 945-line file, not a file move, and is
 left for its own pass. Everything the frame imports that could move without
 that redesign already has (this whole package); the frame keeps importing all
-of it from `@ziroeda/3d-viewer` rather than `./`.
+of it from `@vyzorix/3d-viewer` rather than `./`.

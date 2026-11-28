@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Create Array on the board.
@@ -11,9 +11,9 @@
  * and moves when position 0's transform is not the identity.
  */
 import { describe, expect, it } from 'vitest';
-import { ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@ziroeda/common/array_options.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@vyzorix/common/array_options.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** The dialog's fields onto ARRAY_GRID_OPTIONS, as TransferDataFromWindow sets them. */
 const gridOpts = (o: {

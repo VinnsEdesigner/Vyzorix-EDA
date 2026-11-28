@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // Preferences > SpaceMouse — `m_gbSizer` from panel_spacemouse_base.cpp:30-67,
 // built with wxWidgets here so the row positions can be read rather than

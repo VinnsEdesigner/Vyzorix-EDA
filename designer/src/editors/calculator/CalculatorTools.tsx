@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Calculator Tools frame: menu bar, collapsible navigation tree (General
@@ -9,7 +9,7 @@
  */
 
 import { useEffect, useState, type JSX } from 'react';
-import { MenuBar, type Menu } from '@ziroeda/wx/menu_ui.js';
+import { MenuBar, type Menu } from '@vyzorix/wx/menu_ui.js';
 import { PanelRegulator } from './panels/panel_regulator.js';
 import { PanelRCalculator } from './panels/panel_r_calculator.js';
 import { PanelElectricalSpacing } from './panels/panel_electrical_spacing.js';
@@ -25,14 +25,14 @@ import { PanelColorCode } from './panels/panel_color_code.js';
 import { PanelBoardClass } from './panels/panel_board_class.js';
 import { PanelGalvanicCorrosion } from './panels/panel_galvanic_corrosion.js';
 import './calculator.css';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
-import { addClose, addQuit } from '@ziroeda/common/tool/action_menu.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
+import { addClose, addQuit } from '@vyzorix/common/tool/action_menu.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
 import { settings } from '../../prefs/settings.js';
 import { useCommonSettings } from '../../prefs/useSettings.js';
 import {
@@ -42,8 +42,8 @@ import {
   useCalcSaveSettings,
 } from './calc_settings.js';
 import { HomeLink } from '../../ui/HomeLink.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 interface TreeItem {
   id: string;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/clipboard.ts`, `common/io/csv.ts` and `common/wx/buffer.ts`. The CSV
  * rows are `rapidcsv::Document::ParseCsv` walked by hand with the parameters
@@ -18,10 +18,10 @@ import {
   SetClipboardData,
   SetClipboardFromPaste,
   wxDataObjectComposite,
-} from '@ziroeda/common/clipboard.js';
-import { AutoDecodeCSV, CSV_WRITER } from '@ziroeda/common/io/csv.js';
-import { wxMemoryBuffer } from '@ziroeda/wx/buffer.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/common/clipboard.js';
+import { AutoDecodeCSV, CSV_WRITER } from '@vyzorix/common/io/csv.js';
+import { wxMemoryBuffer } from '@vyzorix/wx/buffer.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 
 const decode = (aInput: string): { ok: boolean; rows: string[][] } => {
   const rows: string[][] = [['stale']];

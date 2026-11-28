@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Text properties for a board graphic text, headless.
@@ -12,28 +12,28 @@
  */
 
 import { type JSX, useState } from 'react';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { GetPenSizeForBold, GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { GetPenSizeForBold, GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { PCB_TEXT_SYNTAX_HELP } from '../pcb_text_help_md.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import { DIALOG_TEXT_PROPERTIES_BASE, type FIELD } from './dialog_text_properties_base.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { IN_EDIT } from '@ziroeda/common/eda_item_flags.js';
-import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@ziroeda/common/eda_text.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { ClampTextPenSize } from '@ziroeda/common/gr_text.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
+import { TEXT_MAX_SIZE_MM, TEXT_MIN_SIZE_MM } from '@vyzorix/common/eda_text.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { ClampTextPenSize } from '@vyzorix/common/gr_text.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { PCB_FIELD } from '../pcb_field.js';
 import type { PCB_TEXT } from '../pcb_text.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Every field DIALOG_TEXT_PROPERTIES edits, for a board text item. */
 export interface TextValues {

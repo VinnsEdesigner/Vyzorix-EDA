@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KICAD_MESSAGE_DIALOG` — what the flags mean, without a DOM.
@@ -52,8 +52,8 @@ export type YesNoResult = 'yes' | 'no';
  * (external/wx/stockitem.ts). `SetYesNoLabels` is the `labels` argument to
  * {@link yesNoButtons}: it renames the two buttons WITHOUT changing which is affirmative.
  */
-import { CANCEL_LABEL, NO_LABEL, OK_LABEL, YES_LABEL } from '@ziroeda/wx/stockitem.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { CANCEL_LABEL, NO_LABEL, OK_LABEL, YES_LABEL } from '@vyzorix/wx/stockitem.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 export { CANCEL_LABEL, NO_LABEL, OK_LABEL, YES_LABEL };
 
 /**

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB editor toolbar layouts, transcribed from KiCad pcbnew's
@@ -9,14 +9,14 @@
  * groups: one button showing the selected action, long-press for the rest).
  */
 
-import { browserSafeKey } from '@ziroeda/common/browser_reserved.js';
-import type { ToolbarDefaults } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import { type EdaUnits, pcbIUScale, toUserUnit, unitLabelText } from '@ziroeda/common/eda_units.js';
+import { browserSafeKey } from '@vyzorix/common/browser_reserved.js';
+import type { ToolbarDefaults } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import { type EdaUnits, pcbIUScale, toUserUnit, unitLabelText } from '@vyzorix/common/eda_units.js';
 import type { BOARD_DESIGN_SETTINGS } from './board_design_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const sep: ToolEntry = 'sep';
 

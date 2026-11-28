@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_LIST_HOTKEYS (common/dialogs/dialog_hotkey_list.cpp), the window
@@ -29,13 +29,13 @@
  * schematic's action registry.
  */
 import { useEffect, useState, type JSX } from 'react';
-import { HotkeyListDialog } from '@ziroeda/common/dialogs/dialog_hotkey_list.js';
+import { HotkeyListDialog } from '@vyzorix/common/dialogs/dialog_hotkey_list.js';
 import { buildHotkeySections } from './hotkeys_inventory.js';
 import {
   claimBrowserHotkeys,
   lockReservedKeysWhileFullscreen,
-} from '@ziroeda/common/browser_hotkeys.js';
-import { onShowHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
+} from '@vyzorix/common/browser_hotkeys.js';
+import { onShowHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
 import { settings } from '../prefs/settings.js';
 
 /**

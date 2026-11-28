@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The marks eeschema puts on a sheet while a drag is running, and the sheet
@@ -17,19 +17,19 @@
  *    fill colour was mistaken for an explicitly transparent one.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, refId } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, refId } from '@vyzorix/eeschema';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { fieldId } from '@ziroeda/eeschema/tools/hittest.js';
-import { placeSymbol } from '@ziroeda/eeschema/tools/index.js';
-import { renderSchematic, setVectorText } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
-import type { Theme } from '@ziroeda/eeschema/sch_render_settings.js';
+import { readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { fieldId } from '@vyzorix/eeschema/tools/hittest.js';
+import { placeSymbol } from '@vyzorix/eeschema/tools/index.js';
+import { renderSchematic, setVectorText } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
+import type { Theme } from '@vyzorix/eeschema/sch_render_settings.js';
 
 interface Seg {
   a: { x: number; y: number };

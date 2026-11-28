@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BuildStackupReport` (`board_stackup_manager/board_stackup_reporter.cpp`):
  * the Physical Stackup page's "Export to Clipboard" text.
  */
 import { describe, expect, it } from 'vitest';
-import { IsValidLayer } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BS_EDGE_CONNECTOR_BEVELLED } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
-import { BuildStackupReport } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup_reporter.js';
+import { IsValidLayer } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BS_EDGE_CONNECTOR_BEVELLED } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
+import { BuildStackupReport } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup_reporter.js';
 
 function fourLayer(): BOARD {
   const b = new BOARD();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A differential pair, routed end to end through the session.
@@ -16,14 +16,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import { describePreview, fakeView, previewItems } from './pns_preview_view.js';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PnsSession } from '@ziroeda/pcbnew/router/router_tool.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PnsSession } from '@vyzorix/pcbnew/router/router_tool.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
-import { DEFAULT_ROUTER_SIZES, PnsRouterMode } from '@ziroeda/pcbnew/router/pns_router.js';
+import { DEFAULT_ROUTER_SIZES, PnsRouterMode } from '@vyzorix/pcbnew/router/pns_router.js';
 
 const MM = 1_000_000;
 

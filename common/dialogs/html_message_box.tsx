@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `HTML_MESSAGE_BOX` (`common/dialogs/html_message_box.cpp`) — the box KiCad
@@ -40,8 +40,8 @@
 
 import { useEffect, useRef, type JSX } from 'react';
 import { DialogShim } from '../dialog_shim.js';
-import { Button } from '@ziroeda/wx/controls.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { Button } from '@vyzorix/wx/controls.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * One message's markup, as `<li>` content.

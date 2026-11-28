@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Widget displaying a tree of library items: filter box with its recent-search
@@ -8,7 +8,7 @@
  * info generator. Mirrors kicad/common/widgets/lib_tree.cpp (LIB_TREE); the
  * wxDataViewCtrl becomes a scrollable flex list here.
  */
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   useCallback,
   useEffect,
@@ -31,10 +31,10 @@ import {
 import { EDA_REORDERABLE_LIST_DIALOG } from '../dialogs/eda_reorderable_list_dialog.js';
 import { useModalEscape } from '../dialog_shim.js';
 import { KiBitmapBundle } from '../bitmap.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import { GetNextItem, GetPrevItem, type WX_DATAVIEW_MODEL } from './wx_dataviewctrl.js';
-import { EditClearSymbolic, EditFindSymbolic } from '@ziroeda/wx/wx_search_ctrl.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { EditClearSymbolic, EditFindSymbolic } from '@vyzorix/wx/wx_search_ctrl.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `wxDataViewItemAttr` as CSS. `SetColour( wxSYS_COLOUR_GRAYTEXT )` becomes

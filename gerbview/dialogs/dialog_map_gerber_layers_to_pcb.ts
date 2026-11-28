@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/dialogs/dialog_map_gerber_layers_to_pcb.cpp` + `.h`:
@@ -25,8 +25,8 @@ import {
   IsValidLayer,
   type PCB_LAYER_ID,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import { EXCELLON_IMAGE } from '../excellon_read_drill_file.js';
 import type { GERBER_FILE_IMAGE } from '../gerber_file_image.js';
 import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
@@ -57,10 +57,10 @@ import {
   Margin,
   UNDEFINED_LAYER,
   UNSELECTED_LAYER,
-} from '@ziroeda/common/layer_ids.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/layer_ids.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `findNumX2GerbersLoaded`'s `kicadLayers` map

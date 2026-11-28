@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_CREATE_ARRAY's window on its base: OnSelectCenterButton disabling the dialog while the
@@ -9,13 +9,13 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   DIALOG_CREATE_ARRAY,
   DialogCreateArray,
   ResetCreateArrayOptions,
-} from '@ziroeda/pcbnew/dialogs/dialog_create_array.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_create_array.js';
 
 afterEach(cleanup);
 beforeEach(() => ResetCreateArrayOptions());

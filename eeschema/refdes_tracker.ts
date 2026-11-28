@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reference-designator tracker. Counterpart: `eeschema/refdes_tracker.cpp`
@@ -14,7 +14,7 @@
  * role here), not semantics.
  */
 
-import { STD_UNORDERED_MAP } from '@ziroeda/libc/unordered_map.js';
+import { STD_UNORDERED_MAP } from '@vyzorix/libc/unordered_map.js';
 import type { SCH_REFERENCE } from './sch_reference_list.js';
 
 interface PrefixData {

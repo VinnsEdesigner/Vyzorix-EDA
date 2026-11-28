@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Move command: translate a set of selected items by a delta (internal units).
@@ -32,7 +32,7 @@ import { hasCellSelection, promoteCellSelection } from './table_cells.js';
 import { makeWireWithUuid, makeJunctionWithUuid } from './build.js';
 import type { MoveSpec, StubWire } from './connect.js';
 import type { EditCommand } from './command.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const add = (p: Vec2, d: Vec2): Vec2 => ({ x: p.x + d.x, y: p.y + d.y });
 

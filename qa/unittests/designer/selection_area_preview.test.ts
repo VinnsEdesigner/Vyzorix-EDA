@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::SELECTION_AREA` — one preview item, one colour table, and
@@ -39,7 +39,7 @@ import {
   lassoIsInside,
   roundOddPen,
   selectionAreaColors,
-} from '@ziroeda/common';
+} from '@vyzorix/common';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 const read = (rel: string): string => readFileSync(join(SRC, rel), 'utf8');

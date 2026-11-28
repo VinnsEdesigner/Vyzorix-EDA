@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `WX_UNIT_ENTRY_DIALOG` and `WX_PT_ENTRY_DIALOG`
@@ -15,7 +15,7 @@
  * wxLEFT 5, the entry proportion 1 wxALL 5, the unit wxTOP|wxBOTTOM|wxRIGHT 5
  * - then a 100 px stretch spacer and the std buttons at wxALL 5.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
 import { StdDialogButtons } from '../dialog_shim.js';
 import type { EdaIuScale } from '../eda_units.js';
@@ -26,7 +26,7 @@ import {
   type EdaUnits,
 } from '../widgets/unit_binder.js';
 import { DialogShim } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER's text for a value in IU. */
 export function unitEntryText(aValueIU: number, aUnits: EdaUnits, aIuScale: EdaIuScale): string {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from SGI's GLU libtess (Mesa glu 9.0.2, src/libtess/tess.c and render.c),
 // SGI Free Software License B 2.0.
 /**
@@ -13,7 +13,7 @@
  * the same orientation. libtess.js would sweep it instead and start the loop elsewhere. This class
  * is that front end, in front of libtess.js for everything else.
  */
-import libtess from '@ziroeda/kimath/src/thirdparty/vendor/libtess.js';
+import libtess from '@vyzorix/kimath/src/thirdparty/vendor/libtess.js';
 
 /** tess.h: `#define TESS_MAX_CACHE 100`. */
 const TESS_MAX_CACHE = 100;

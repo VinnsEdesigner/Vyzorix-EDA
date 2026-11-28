@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/altium/altium_pcb_compound_file.cpp`: the compound file with
@@ -10,15 +10,15 @@
 import {
   ALTIUM_BINARY_PARSER,
   ALTIUM_COMPOUND_FILE,
-} from '@ziroeda/common/io/altium/altium_binary_parser.js';
-import { ALTIUM_PROPS_UTILS } from '@ziroeda/common/io/altium/altium_props_utils.js';
+} from '@vyzorix/common/io/altium/altium_binary_parser.js';
+import { ALTIUM_PROPS_UTILS } from '@vyzorix/common/io/altium/altium_props_utils.js';
 import {
   type COMPOUND_FILE_ENTRY,
   UTF16ToUTF8,
   UTF16ToWstring,
-} from '@ziroeda/common/io/altium/compoundfilereader.js';
-import { ToLong } from '@ziroeda/libc/stdlib.js';
-import { wxCmpNoCase } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/io/altium/compoundfilereader.js';
+import { ToLong } from '@vyzorix/libc/stdlib.js';
+import { wxCmpNoCase } from '@vyzorix/wx/wxstring.js';
 import { AMODEL } from './altium_parser_pcb.js';
 
 /**

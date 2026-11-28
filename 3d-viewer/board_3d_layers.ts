@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_ADAPTER::createLayers` (3d-viewer/3d_canvas/create_layer_items.cpp)
@@ -20,7 +20,7 @@
  * Coordinates stay in KiCad's frame (IU, y down). `pcb3d.ts` scales into
  * 3D units and flips y, as `BiuTo3dUnits()` / `-pos.y` do upstream.
  */
-import { ARC_HIGH_DEF } from '@ziroeda/common/eda_units.js';
+import { ARC_HIGH_DEF } from '@vyzorix/common/eda_units.js';
 import earcut from 'earcut';
 import {
   type Polygon,
@@ -28,9 +28,9 @@ import {
   booleanSubtract,
   booleanIntersection,
   simplify,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 
 /** A SHAPE_POLY_SET as outline-plus-holes polygons, in the same IU. */
 function polySetToPolygons(set: SHAPE_POLY_SET): Polygon[] {
@@ -57,22 +57,22 @@ import {
   TransformCircleToPolygon,
   TransformOvalToPolygon,
   TransformRingToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { IsSolderMaskLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { LAYER_CLASS } from '@ziroeda/pcbnew/board_design_settings.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB, PAD_SHAPE } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import type { PCB_TABLE } from '@ziroeda/pcbnew/pcb_table.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import type { PCB_TEXTBOX } from '@ziroeda/pcbnew/pcb_textbox.js';
-import { type PCB_VIA, VIATYPE } from '@ziroeda/pcbnew/pcb_track.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { IsSolderMaskLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { LAYER_CLASS } from '@vyzorix/pcbnew/board_design_settings.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB, PAD_SHAPE } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import type { PCB_TABLE } from '@vyzorix/pcbnew/pcb_table.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import type { PCB_TEXTBOX } from '@vyzorix/pcbnew/pcb_textbox.js';
+import { type PCB_VIA, VIATYPE } from '@vyzorix/pcbnew/pcb_track.js';
 import {
   B_Adhes,
   B_Cu,
@@ -99,8 +99,8 @@ import {
   PCB_LAYER_ID_COUNT,
   Rescue,
   User_1,
-} from '@ziroeda/common/layer_ids.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/layer_ids.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** An axis-aligned box in board IU. */
 interface Box {

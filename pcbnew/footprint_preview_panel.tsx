@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_PREVIEW_PANEL` (`pcbnew/footprint_preview_panel.cpp`): the
@@ -16,21 +16,21 @@
  * what it was handed ({@link FOOTPRINT_PREVIEW_PANEL.ShowFootprint}).
  */
 import { type JSX, useEffect, useRef, useState } from 'react';
-import { pcbIUScale, type EdaUnits, DoubleValueFromStringIn } from '@ziroeda/common/eda_units.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
-import { GAL_DISPLAY_OPTIONS_IMPL } from '@ziroeda/common/gal_display_options_common.js';
-import { drawPanelWindow, loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
+import { pcbIUScale, type EdaUnits, DoubleValueFromStringIn } from '@vyzorix/common/eda_units.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
+import { GAL_DISPLAY_OPTIONS_IMPL } from '@vyzorix/common/gal_display_options_common.js';
+import { drawPanelWindow, loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import {
   HIGH_CONTRAST_MODE,
   NET_COLOR_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { FOOTPRINT_PREVIEW_PANEL_BASE } from '@ziroeda/common/widgets/footprint_preview_widget.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { FOOTPRINT_PREVIEW_PANEL_BASE } from '@vyzorix/common/widgets/footprint_preview_widget.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import { BOARD, BOARD_USE } from './board.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { PCB_DIMENSION_BASE } from './pcb_dimension.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxString::Format` is glibc's printf on Linux (`vswprintf`). Every expected
  * string below is what glibc 2.39's `snprintf` printed for the same format and
@@ -10,7 +10,7 @@
  * messages do.
  */
 import { describe, expect, it } from 'vitest';
-import { type wxFormatArg, wxFormat } from '@ziroeda/wx/wxstring.js';
+import { type wxFormatArg, wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** [format, arguments, glibc's output] */
 const GLIBC: readonly (readonly [string, readonly wxFormatArg[], string])[] = [

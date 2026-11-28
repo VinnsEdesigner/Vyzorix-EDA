@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LOAD_STATUS::LOADED`, and the two things that hang off it.
@@ -45,10 +45,10 @@ afterEach(() => {
 });
 
 async function fresh(): Promise<
-  typeof import('@ziroeda/designer/src/editors/schematic/symbols/index.js')
+  typeof import('@vyzorix/designer/src/editors/schematic/symbols/index.js')
 > {
   vi.resetModules();
-  return import('@ziroeda/designer/src/editors/schematic/symbols/index.js');
+  return import('@vyzorix/designer/src/editors/schematic/symbols/index.js');
 }
 
 describe('libraryLoaded', { timeout: 30_000 }, () => {

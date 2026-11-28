@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_IO (`eeschema/sch_io/sch_io.cpp`): what a plugin inherits when it implements only part of
  * the interface - the extension check, the "does not implement" error naming the plugin and the
  * function, and the default-fields fallback.
  */
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { SCH_IO } from '@ziroeda/eeschema/sch_io/sch_io.js';
-import type { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { SCH_IO } from '@vyzorix/eeschema/sch_io/sch_io.js';
+import type { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { describe, expect, it } from 'vitest';
 
 class PARTIAL_IO extends SCH_IO {

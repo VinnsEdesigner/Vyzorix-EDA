@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** DIALOG_ITEMS_LIST (dialog_items_list.cpp). */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { DialogItemsList } from '@ziroeda/pcbnew/dialogs/dialog_items_list.js';
+import { DialogItemsList } from '@vyzorix/pcbnew/dialogs/dialog_items_list.js';
 
 afterEach(cleanup);
 

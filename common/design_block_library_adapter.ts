@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DESIGN_BLOCK_LIBRARY_ADAPTER` (common/design_block_library_adapter.{h,cpp}):
@@ -38,9 +38,9 @@ import {
 } from './libraries/library_table.js';
 import { Pgm } from './pgm_base.js';
 import { PROJECT } from './project.js';
-import { wxFileExists } from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxFileExists } from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export enum SAVE_T {
   SAVE_OK,

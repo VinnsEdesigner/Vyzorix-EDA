@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_PROPERTIES_PANEL on a board read from text, for a test that asks what
  * the Properties pane shows for one item and what an edit does to it.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   PCB_PROPERTIES_PANEL,
   type PCB_GRID_ROW,
-} from '@ziroeda/pcbnew/widgets/pcb_properties_panel.js';
+} from '@vyzorix/pcbnew/widgets/pcb_properties_panel.js';
 import { TEST_PCB_FRAME } from './test_pcb_frame.js';
 
 export interface LIVE_PANEL {

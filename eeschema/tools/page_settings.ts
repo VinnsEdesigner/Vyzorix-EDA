@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Page settings. Counterpart: `common/dialogs/dialog_page_settings.cpp`
@@ -14,8 +14,8 @@
 
 import type { Schematic, TitleBlock } from '../types.js';
 import type { EditCommand } from './command.js';
-import { list, atom, str, head, isList, type SList, type SNode } from '@ziroeda/sexpr/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { list, atom, str, head, isList, type SList, type SNode } from '@vyzorix/sexpr/types.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The editable page-settings fields (DIALOG_PAGES_SETTINGS controls). */
 export interface PageSettings {

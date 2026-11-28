@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Non-Copper Zone Properties, headless.
@@ -29,26 +29,26 @@ import {
   type ConversionBoxValues,
   ConversionSettingsBox,
 } from '../tools/convert_settings_dialog.js';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import {
   DIALOG_NONCOPPER_ZONES_PROPERTIES_BASE,
   type UNIT_FIELD,
 } from './dialog_non_copper_zones_properties_base.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
 import type { ZoneBorderStyle, ZoneValueError } from './dialog_rule_area_properties.js';
-import { LSET_Name } from '@ziroeda/common/layer_ids.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { LSET_Name } from '@vyzorix/common/layer_ids.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { layerSetOfTokens, layerTokens } from './layer_tokens.js';
 import type { ZONE } from '../zone.js';
 import { ZONE_BORDER_DISPLAY_STYLE, ZONE_FILL_MODE, ZONE_SETTINGS } from '../zone_settings.js';
 import type { TransferResult } from './dialog_text_properties.js';
 import { editZoneParamsCommit } from './panel_zone_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** ZONE_BORDER_HATCH_{DIST,MINDIST,MAXDIST}_MM (pcbnew/zones.h:34-36). */
 const BORDER_HATCH_MIN = mmToIU(0.1);

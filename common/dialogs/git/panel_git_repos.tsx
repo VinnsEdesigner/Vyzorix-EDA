@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_GIT_REPOS` (common/dialogs/git/panel_git_repos_base.cpp), the
@@ -29,11 +29,11 @@
  * reads "Reset Version Control to Defaults" and has to have something to reset.
  */
 import type { JSX } from 'react';
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import { Check, Group } from '../pref_controls.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
 import type { COMMON_SETTINGS_DRAFT } from '../../settings/common_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PanelGitRepos({ ctx }: { ctx: COMMON_SETTINGS_DRAFT }): JSX.Element {
   const { common, upC } = ctx;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Image Converter's page: what the program gives the window in
@@ -8,11 +8,11 @@
  * dialog, the KIWAY, and the way home.
  */
 import { type JSX, useMemo } from 'react';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import {
   Bitmap2cmpFrameWindow,
   type BITMAP2CMP_APP,
-} from '@ziroeda/bitmap2component/bitmap2cmp_frame_ui.js';
+} from '@vyzorix/bitmap2component/bitmap2cmp_frame_ui.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { acceptAttribute, openFileDialog } from '../../fs/open_file_dialog.js';
 import { settings } from '../../prefs/settings.js';

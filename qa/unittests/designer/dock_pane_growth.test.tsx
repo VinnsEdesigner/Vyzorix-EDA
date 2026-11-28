@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A docked pane fills its dock unless the frame says it must not.
  *
@@ -45,9 +45,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render } from '@testing-library/react';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ProjectTreePane } from '@ziroeda/designer/src/home/project_tree_pane.js';
-import { SelectionFilterPanel } from '@ziroeda/eeschema/widgets/panel_sch_selection_filter_ui.js';
-import { defaultSelectionFilter } from '@ziroeda/eeschema/tools/sch_selection_filter.js';
+import { ProjectTreePane } from '@vyzorix/designer/src/home/project_tree_pane.js';
+import { SelectionFilterPanel } from '@vyzorix/eeschema/widgets/panel_sch_selection_filter_ui.js';
+import { defaultSelectionFilter } from '@vyzorix/eeschema/tools/sch_selection_filter.js';
 
 // `import.meta.url` is not a file: URL under happy-dom, so paths go through
 // the repo root instead — the same workaround chooser_shell_metrics.test.tsx uses.

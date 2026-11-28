@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/plot_board_layers.cpp`: plot one board layer (or a sequence of
@@ -19,36 +19,36 @@ import {
   type Color4d,
   LEGACY_COLORS,
   legacyMix,
-} from '@ziroeda/common/gal/color4d.js';
+} from '@vyzorix/common/gal/color4d.js';
 
 const colorEq = (a: Color4d, b: Color4d): boolean =>
   a.r === b.r && a.g === b.g && a.b === b.b && a.a === b.a;
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { LSEQ } from '@ziroeda/common/lseq.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
-import { DXF_PLOTTER } from '@ziroeda/common/plotters/DXF_plotter.js';
-import { type PdfDeflate, PDF_PLOTTER } from '@ziroeda/common/plotters/PDF_plotter.js';
-import { PS_PLOTTER } from '@ziroeda/common/plotters/PS_plotter.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
-import type { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import { ResolveUriByEnvVars } from '@ziroeda/common/eda_doc.js';
-import { PlotDrawingSheet } from '@ziroeda/common/plotters/common_plot_functions.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FILL_T, PLOT_FORMAT, PLOTTER } from '@ziroeda/common/plotters/plotter.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { DISABLE_ARC_RADIUS_CORRECTION } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { GBR_APERTURE_ATTRIB, GBR_METADATA } from '@ziroeda/common/gbr_metadata.js';
-import { GBR_NETINFO_TYPE } from '@ziroeda/common/gbr_netlist_metadata.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { LSEQ } from '@vyzorix/common/lseq.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
+import { DXF_PLOTTER } from '@vyzorix/common/plotters/DXF_plotter.js';
+import { type PdfDeflate, PDF_PLOTTER } from '@vyzorix/common/plotters/PDF_plotter.js';
+import { PS_PLOTTER } from '@vyzorix/common/plotters/PS_plotter.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
+import type { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import { ResolveUriByEnvVars } from '@vyzorix/common/eda_doc.js';
+import { PlotDrawingSheet } from '@vyzorix/common/plotters/common_plot_functions.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FILL_T, PLOT_FORMAT, PLOTTER } from '@vyzorix/common/plotters/plotter.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { DISABLE_ARC_RADIUS_CORRECTION } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { GBR_APERTURE_ATTRIB, GBR_METADATA } from '@vyzorix/common/gbr_metadata.js';
+import { GBR_NETINFO_TYPE } from '@vyzorix/common/gbr_netlist_metadata.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import type { BOARD } from './board.js';
 import { NETINFO_ITEM } from './netinfo.js';
 import { PAD } from './pad.js';
@@ -62,7 +62,7 @@ import { LAYER_CLASS_FAB } from './board_design_settings.js';
 import { AddGerberX2Attribute } from './pcbplot.js';
 import { BRDITEMS_PLOTTER } from './plot_brditems_plotter.js';
 import { ZONE } from './zone.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `PlotLayer`: outlines for a DXF in polygon mode, the standard plot otherwise. */
 export function PlotLayer(

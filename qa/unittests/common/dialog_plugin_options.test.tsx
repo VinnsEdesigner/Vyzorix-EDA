@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /** DIALOG_PLUGIN_OPTIONS (common/dialogs/dialog_plugin_options.cpp). */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,7 +11,7 @@ import {
   INITIAL_HELP,
   pluginOptionsResult,
   pluginOptionsRows,
-} from '@ziroeda/common/dialogs/dialog_plugin_options.js';
+} from '@vyzorix/common/dialogs/dialog_plugin_options.js';
 
 afterEach(cleanup);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/class_draw_panel_gal.h` + `common/draw_panel_gal.cpp`:
@@ -20,11 +20,11 @@ import { KICURSOR } from './gal/cursors.js';
 import { RENDER_TARGET } from './gal/definitions.js';
 import type { GAL_DISPLAY_OPTIONS } from './gal/gal_display_options.js';
 import { GAL, GAL_CONTEXT_LOCKER, GAL_DRAWING_CONTEXT } from './gal/graphics_abstraction_layer.js';
-import type { CANVAS_2D } from '@ziroeda/cairo/cairo.js';
+import type { CANVAS_2D } from '@vyzorix/cairo/cairo.js';
 import { CAIRO_GAL, type CAIRO_GAL_WINDOW } from './gal/cairo/cairo_gal.js';
 import { OPENGL_GAL, type OPENGL_GAL_CANVAS } from './gal/opengl/opengl_gal.js';
 import type { PAINTER } from './gal/painter.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
 import { Pgm } from './pgm_base.js';
 import { KI_TRACE, traceDrawPanel, traceGalProfile, wxLogTrace } from './trace_helpers.js';
 import type { VIEW } from './view/view.js';
@@ -38,7 +38,7 @@ import {
   wxKeyEventFromDom,
   wxMouseEventFromDom,
   wxWheelEventFromDom,
-} from '@ziroeda/wx/dom_events.js';
+} from '@vyzorix/wx/dom_events.js';
 import {
   wxEvent,
   wxEVT_AUX1_DCLICK,
@@ -77,11 +77,11 @@ import {
   wxEvtHandler,
   wxTimer,
   type wxTimerEvent,
-} from '@ziroeda/wx/wx_event.js';
-import { PROF_TIMER } from '@ziroeda/core/profile.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 as VECTOR2D, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/wx/wx_event.js';
+import { PROF_TIMER } from '@vyzorix/core/profile.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 as VECTOR2D, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 
 /**
  * `TOOL_DISPATCHER` as the panel drives it (`common/tool/tool_dispatcher.h`):

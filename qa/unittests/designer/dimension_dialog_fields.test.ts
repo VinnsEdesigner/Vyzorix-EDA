@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Which controls the dimension properties dialog shows, by kind.
@@ -15,8 +15,8 @@
  * The last describe below ties each flag to the engine to keep the two honest.
  */
 import { describe, expect, it } from 'vitest';
-import { dimensionDialogFields as fieldsFor } from '@ziroeda/pcbnew/dialogs/dialog_dimension_properties.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { dimensionDialogFields as fieldsFor } from '@vyzorix/pcbnew/dialogs/dialog_dimension_properties.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 
 /** The dimension kinds as the KICAD_T each one is (pcb_dimension.h). */
 /** The five `(dimension (type …))` kinds, as the file spells them. */

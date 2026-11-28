@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
- * Connecting a GitHub account through the ZiroEDA GitHub App: the sign-in
+ * Connecting a GitHub account through the Vyzorix EDA GitHub App: the sign-in
  * window, the installation that decides which repositories the app may use,
  * the tokens, and a `fetch` that carries them.
  *
@@ -50,17 +50,17 @@ import { isSealed, openRecord, sealRecord } from '../home/local_vault.js';
 import type { GithubInstallation } from './github_api.js';
 
 /**
- * The ZiroEDA GitHub App's client id (App ID 5822864). Public by design - it is in every
+ * The Vyzorix EDA GitHub App's client id (App ID 5822864). Public by design - it is in every
  * authorize URL - so it is written here rather than configured; the secret that goes with it
  * lives only in the server's environment.
  */
 export const GITHUB_CLIENT_ID = 'Iv23liWBsV0BNxfsmQQ8';
 
-/** The App's slug: github.com/apps/ziroeda. */
-export const GITHUB_APP_SLUG = 'ziroeda';
+/** The App's slug: github.com/apps/vyzorix. */
+export const GITHUB_APP_SLUG = 'vyzorix';
 
 /** The callback URL registered with the App; GitHub redirects nowhere else. */
-export const GITHUB_CALLBACK_URL = 'https://designer.ziroeda.com/api/github/callback';
+export const GITHUB_CALLBACK_URL = 'https://designer.vyzorix.com/api/github/callback';
 
 /**
  * Where a person installs the App, uninstalls it, or changes its repositories when they have
@@ -69,7 +69,7 @@ export const GITHUB_CALLBACK_URL = 'https://designer.ziroeda.com/api/github/call
 export const GITHUB_INSTALLATIONS_SETTINGS = 'https://github.com/settings/installations';
 
 /** The `type` of the callback page's message, and the name of its channel. */
-export const GITHUB_MESSAGE_TYPE = 'ziroeda-github';
+export const GITHUB_MESSAGE_TYPE = 'vyzorix-github';
 
 export const GITHUB_REFRESH_ENDPOINT = '/api/github/refresh';
 
@@ -227,7 +227,7 @@ export interface KeyValueStore {
 }
 
 /** One key per account on this device; `guest` when nobody is signed in. */
-export const tokenKey = (userKey: string): string => `ziroeda.github.v1.${userKey}`;
+export const tokenKey = (userKey: string): string => `vyzorix.github.v1.${userKey}`;
 
 const defaultStore = (): KeyValueStore | null => {
   try {
@@ -499,7 +499,7 @@ export function beginGithubConnect(
   pendingConnect?.();
   const state = newState();
   const url = how === 'install' ? installUrl(state) : authorizeUrl(state);
-  const popup = win.open(url, 'ziroeda-github', 'popup,width=1020,height=800');
+  const popup = win.open(url, 'vyzorix-github', 'popup,width=1020,height=800');
   if (!popup)
     return Promise.reject(
       new GithubAuthError(

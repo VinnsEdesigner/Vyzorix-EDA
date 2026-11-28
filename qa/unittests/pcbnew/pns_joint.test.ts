@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The connection point that makes the router's world a graph.
@@ -27,14 +27,14 @@
  *   around the locked segment.
  */
 import { describe, expect, it } from 'vitest';
-import { LineMarker } from '@ziroeda/pcbnew/router/pns_item.js';
-import { jointTagsEqual, PnsJoint } from '@ziroeda/pcbnew/router/pns_joint.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsArc } from '@ziroeda/pcbnew/router/pns_arc.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsVia, PnsVVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import type { NetHandle } from '@ziroeda/pcbnew/router/pns_item.js';
+import { LineMarker } from '@vyzorix/pcbnew/router/pns_item.js';
+import { jointTagsEqual, PnsJoint } from '@vyzorix/pcbnew/router/pns_joint.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsArc } from '@vyzorix/pcbnew/router/pns_arc.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsVia, PnsVVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import type { NetHandle } from '@vyzorix/pcbnew/router/pns_item.js';
 
 const L0 = (): PnsLayerRange => new PnsLayerRange(0);
 

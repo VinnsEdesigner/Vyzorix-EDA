@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EE_GRID_HELPER` - `eeschema/tools/ee_grid_helper.{h,cpp}`. The live model's class is at the
@@ -39,17 +39,17 @@ import {
   ANCHOR_FLAGS,
   GRID_HELPER,
   GRID_HELPER_GRIDS,
-} from '@ziroeda/common/tool/grid_helper.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { LAYER_ITEM_PAIR } from '@ziroeda/common/view/view.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/grid_helper.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { LAYER_ITEM_PAIR } from '@vyzorix/common/view/view.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { SNAP_RANGE } from '../default_values.js';
 import type { SCH_GROUP } from '../sch_group.js';
 import { SCH_ITEM } from '../sch_item.js';
@@ -58,10 +58,10 @@ import type { SCH_PIN } from '../sch_pin.js';
 import type { SCH_SHAPE } from '../sch_shape.js';
 import type { SCH_TABLE } from '../sch_table.js';
 import { SCH_SELECTION } from './sch_selection.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { PT_NONE, TYPED_POINT2I } from '@ziroeda/kimath/src/geometry/point_types.js';
-import { TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
-import { localToWorld, symbolTransform } from '@ziroeda/kimath/src/transform.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { PT_NONE, TYPED_POINT2I } from '@vyzorix/kimath/src/geometry/point_types.js';
+import { TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
+import { localToWorld, symbolTransform } from '@vyzorix/kimath/src/transform.js';
 import type { LibSymbol, SchSymbol, Schematic, Vec2 } from '../types.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
 import { refId, type ItemRef } from './hittest.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/job_file_reader.cpp`: `GERBER_JOBFILE_READER`, which reads a
@@ -22,11 +22,11 @@ import {
   type Reporter as REPORTER,
   RPT_SEVERITY_WARNING,
   WX_STRING_REPORTER,
-} from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/reporter.js';
 import { FILE, LINE_BUFFER, ReadFileText } from './libc.js';
-import { GERBVIEW_JOB_FILTERS } from '@ziroeda/common/wildcards_and_files_ext.js';
+import { GERBVIEW_JOB_FILTERS } from '@vyzorix/common/wildcards_and_files_ext.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class GERBER_JOBFILE_READER {
   private m_reporter: REPORTER | null;

@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_JUNCTION_PROPS_BASE` (eeschema/dialogs/dialog_junction_props_base.cpp): the sizer tree,
  * Add() for Add(). The behaviour is DIALOG_JUNCTION_PROPS's (dialog_junction_props.tsx).
  */
 import type { JSX, RefObject } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { Panel, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { Panel, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -20,15 +20,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_JUNCTION_PROPS_BASE_PROPS {
   m_textCtrlDiameter: string;

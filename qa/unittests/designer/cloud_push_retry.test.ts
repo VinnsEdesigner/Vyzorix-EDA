@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A failed cloud push is tried again by itself (uartbridge, U-12): it used to wait for the next
  * edit, so a blip with no edit after it left the work on this device alone under the red banner.
@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cloudRetryDelay } from '@ziroeda/designer/src/cloud/push_retry.js';
+import { cloudRetryDelay } from '@vyzorix/designer/src/cloud/push_retry.js';
 
 describe('cloudRetryDelay', () => {
   it('waits 15 s, then doubles, and never more than five minutes', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * designer/src/sw_update.ts: a new version that has downloaded is noticed, offered, and taken
  * over on request, and the page reloads onto it. The service worker container here is a stand-in
@@ -23,7 +23,7 @@ import {
   watchForInteraction,
   watchForStaleBuild,
   watchForUpdate,
-} from '@ziroeda/designer/src/sw_update.js';
+} from '@vyzorix/designer/src/sw_update.js';
 
 afterEach(resetUpdateWatchForTests);
 
@@ -232,7 +232,7 @@ describe('watchForStaleBuild', () => {
   });
 
   it('a chunk that failed while the server still has this build is no new version (11-17)', async () => {
-    // A disk too full for the browser's cache failed every lazy chunk: "A new version of ZiroEDA
+    // A disk too full for the browser's cache failed every lazy chunk: "A new version of Vyzorix EDA
     // is available" came back after every reload, though nothing had been deployed.
     const w = makeWindow();
     const c = makeContainer({ controlled: true });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/symb_transforms_utils.cpp`. `GetPinSpinStyle` is ported twice: on the record
@@ -16,7 +16,7 @@ import type { LIB_SYMBOL } from './lib_symbol.js';
 import type { SCH_PIN } from './sch_pin.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import { SPIN_STYLE } from './sch_label.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
 import { SYMBOL_ORIENTATION_T } from './symbol.js';
 import type { LabelSpin } from './tools/label_properties.js';
 

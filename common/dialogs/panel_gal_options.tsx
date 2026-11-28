@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_GAL_OPTIONS` — the Grid Display and Cursor groups, written **once**.
@@ -30,8 +30,8 @@ import {
   type CrosshairMode,
 } from '../draw_panel_gal_grid_cursor.js';
 import type { GridSnapping } from '../draw_panel_gal_grid_cursor.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // ---------------------------------------------------------------------------
 // Folded in from gal_options.ts (09-26): upstream this is the same

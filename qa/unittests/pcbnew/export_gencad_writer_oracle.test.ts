@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The GenCAD 1.4 export against what `kicad-cli pcb export gencad` (10.0.6)
@@ -14,8 +14,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { writeGenCad } from '@ziroeda/pcbnew/exporters/export_gencad_writer.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { writeGenCad } from '@vyzorix/pcbnew/exporters/export_gencad_writer.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = new URL('../../data/pcbnew/exporters_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../data/pcbnew/resave/', import.meta.url).pathname;

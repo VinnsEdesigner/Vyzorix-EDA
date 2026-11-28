@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `col->SetMinWidth( headerMinWidth.x )` — the floor a LIB_TREE column may be
@@ -31,9 +31,9 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { makeItemNode } from '@ziroeda/common/lib_tree_model.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { makeItemNode } from '@vyzorix/common/lib_tree_model.js';
 
 afterEach(cleanup);
 

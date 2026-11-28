@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Pouring copper zones. Counterpart: `pcbnew/zone_filler.cpp` (ZONE_FILLER),
@@ -23,13 +23,13 @@
  * which is #636 stage 4; the class at the top is that port, method by method.
  */
 
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { type Vertex, VertexSet } from '@ziroeda/kimath/src/geometry/vertex_set.js';
-import { EuclideanNormI, Perpendicular, ResizeI } from '@ziroeda/kimath/src/math/vector2.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { type Vertex, VertexSet } from '@vyzorix/kimath/src/geometry/vertex_set.js';
+import { EuclideanNormI, Perpendicular, ResizeI } from '@vyzorix/kimath/src/math/vector2.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM } from './board_item.js';
@@ -37,36 +37,36 @@ import { DRC_ENGINE } from './drc/drc_engine.js';
 import { DRC_CONSTRAINT_T } from './drc/drc_rule.js';
 import { ZONE_CONNECTION } from './zones.js';
 import type { ZONE } from './zone.js';
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { HASH_128 } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { HASH_128 } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
 import type { PCB_VIA } from './pcb_track.js';
 import { ZONE_LAYER_OVERRIDE } from './board_item.js';
 import { UNCONNECTED_LAYER_MODE } from './padstack.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { FLASHING, IsInnerCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { VECTOR2I, add, sub } from '@ziroeda/kimath/src/math/vector2.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { FLASHING, IsInnerCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { VECTOR2I, add, sub } from '@vyzorix/kimath/src/math/vector2.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import {
   CornerStrategy as CORNER_STRATEGY,
   SHAPE_POLY_SET,
   TransformCircleToPolygon,
   TransformRingToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import {
   type INTERSECTIONS,
   SHAPE_LINE_CHAIN,
-} from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { ANGLE_0, ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { buildConvexHullOfPolySet } from '@ziroeda/kimath/src/geometry/convex_hull.js';
-import { POLY_CONTAINMENT_INDEX } from '@ziroeda/kimath/src/geometry/poly_containment_index.js';
+} from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { ANGLE_0, ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { buildConvexHullOfPolySet } from '@vyzorix/kimath/src/geometry/convex_hull.js';
+import { POLY_CONTAINMENT_INDEX } from '@vyzorix/kimath/src/geometry/poly_containment_index.js';
 import {
   CUSTOM_SHAPE_ZONE_MODE,
   PAD_ATTRIB,
@@ -83,8 +83,8 @@ import type { PCB_DIMENSION_BASE } from './pcb_dimension.js';
 import type { PCB_SHAPE } from './pcb_shape.js';
 import { PCB_TEXT } from './pcb_text.js';
 import type { PCB_TRACK } from './pcb_track.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // ---------------------------------------------------------------------------
 // zone_filler.cpp's file-level helpers (cpp:69-380).

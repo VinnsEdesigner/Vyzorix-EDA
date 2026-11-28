@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_cases/multi/multi.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_cases/multi/multi.kicad_sch)
 (Date: 2026-09-29T07:21:26)
 $PACKAGES
 ! 'dual_f' ! 'DUAL' ; U1

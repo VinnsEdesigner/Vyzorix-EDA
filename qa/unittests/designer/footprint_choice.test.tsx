@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_CHOICE` — the symbol chooser's footprint drop-down.
@@ -27,13 +27,13 @@ import {
   FootprintChoice,
   drawFootprintItem,
   greyRange,
-} from '@ziroeda/common/widgets/footprint_choice.js';
+} from '@vyzorix/common/widgets/footprint_choice.js';
 import {
   FootprintSelectWidget,
   footprintChoiceItems,
-} from '@ziroeda/common/widgets/footprint_select_widget.js';
-import { POPUP_MAX_H, placeComboPopup } from '@ziroeda/wx/odcombo_popup.js';
-import { resetModalStack } from '@ziroeda/common/dialog_shim.js';
+} from '@vyzorix/common/widgets/footprint_select_widget.js';
+import { POPUP_MAX_H, placeComboPopup } from '@vyzorix/wx/odcombo_popup.js';
+import { resetModalStack } from '@vyzorix/common/dialog_shim.js';
 
 afterEach(() => {
   cleanup();

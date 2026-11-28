@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A track's points are VECTOR2I upstream (pcb_track.h): SetStart, SetEnd, SetMid and
@@ -12,10 +12,10 @@
  * BigInt (Sentry JAVASCRIPT-REACT-1D, 11-11, current build, a user clicking about a board).
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_ARC, PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_ARC, PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 
 const BOARD = `(kicad_pcb (version 20241229) (generator "test")
   (layers (0 "F.Cu" signal) (2 "B.Cu" signal))

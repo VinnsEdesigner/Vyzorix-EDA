@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FP_EDIT_PAD_TABLE_BASE` (pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp): the sizer tree,
@@ -7,10 +7,10 @@
  * (dialog_fp_edit_pad_table.tsx).
  */
 import type { JSX, Ref } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import type { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { StaticText } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import type { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALIGN_RIGHT,
@@ -22,10 +22,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { BoxSizer, SizerItem, Spacer, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { BoxSizer, SizerItem, Spacer, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_FP_EDIT_PAD_TABLE_BASE_PROPS {
   title: string;

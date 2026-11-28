@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ConnectBoardShapes` (`pcbnew/fix_board_shape.cpp`). Every case below is a
@@ -8,9 +8,9 @@
  * chaining constant, same expected endpoints.
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ConnectBoardShapes } from '@ziroeda/pcbnew/fix_board_shape.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ConnectBoardShapes } from '@vyzorix/pcbnew/fix_board_shape.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 
 // Coordinates are in nanometres. The weld cap is 0.01 mm (10000 nm).
 // The chaining value is large so the ends always get paired and only the gap size decides.

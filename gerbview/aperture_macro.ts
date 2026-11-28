@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/aperture_macro.h` + `.cpp`: `APERTURE_MACRO`, the RS-274X `%AM`
@@ -12,8 +12,8 @@
  * (`FindApertureMacro`). Re-defining a name keeps the FIRST definition, as
  * `std::set::insert` does.
  */
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { AM_PARAM, type AM_PARAMS } from './am_param.js';
 import { type AM_PRIMITIVE, AM_PRIMITIVE_ID } from './am_primitive.js';
 import type { D_CODE } from './dcode.js';

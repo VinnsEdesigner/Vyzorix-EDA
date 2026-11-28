@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Override individual item colors" — `m_optOverrideColors`
@@ -26,15 +26,15 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { renderSchematic, setVectorText } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { PanelEeschemaColorSettings } from '@ziroeda/designer/src/editors/schematic/prefs/PanelEeschemaColorSettings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { PrefsContext } from '@ziroeda/designer/src/dialogs/prefs/types.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { parse } from '@ziroeda/sexpr';
+import { renderSchematic, setVectorText } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { PanelEeschemaColorSettings } from '@vyzorix/designer/src/editors/schematic/prefs/PanelEeschemaColorSettings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { PrefsContext } from '@vyzorix/designer/src/dialogs/prefs/types.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { parse } from '@vyzorix/sexpr';
 
 afterEach(cleanup);
 

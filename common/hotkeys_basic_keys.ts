@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The key-name half of `common/hotkeys_basic.cpp` — `KeyNameFromKeyCode` /
@@ -8,7 +8,7 @@
  * keeps for itself. The per-frame registries stay with the frames.
  */
 import { NAMED_KEYS } from './tool/action_menu_hotkeys.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The parts of a KeyboardEvent the editor's handler reads. */
 export interface KeyLike {

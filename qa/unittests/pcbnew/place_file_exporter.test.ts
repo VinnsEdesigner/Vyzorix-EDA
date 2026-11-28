@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Footprint position files.
@@ -20,10 +20,10 @@ import {
   formatFixed,
   PLACE_FILE_EXPORTER,
   placeFileName,
-} from '@ziroeda/pcbnew/exporters/place_file_exporter.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/exporters/place_file_exporter.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const P = (x: number, y: number) => ({ x, y });
 
@@ -316,7 +316,7 @@ describe('the ASCII table', () => {
     const out = genPositionData(board([fp()]), BOTH);
 
     // One name, not two: the application and the vendor are the same word now.
-    expect(out.data).toContain('### Printed by ZiroEDA version');
+    expect(out.data).toContain('### Printed by Vyzorix EDA version');
     expect(out.data).not.toContain('KiCad');
   });
 });

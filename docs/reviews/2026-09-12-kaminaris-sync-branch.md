@@ -1,4 +1,4 @@
-# Review: kaminaris/ziro-designer `sync` @ 8dbd0736
+# Review: kaminaris/vyzorix-designer `sync` @ 8dbd0736
 
 Reviewed against `origin/main` @ `2a53e6ca` (2026-09-12). Fork point `47d4c0c6`;
 main has moved 26 commits (81k lines) since. The branch is 27 commits and is

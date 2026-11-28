@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import { describe, expect, it } from 'vitest';
-import { invitationsStillWaiting } from '@ziroeda/designer/src/home/share_rows.js';
+import { invitationsStillWaiting } from '@vyzorix/designer/src/home/share_rows.js';
 
 describe('invitationsStillWaiting', () => {
   const a = { token: 't1', email: 'A@X.test', role: 'editor' };

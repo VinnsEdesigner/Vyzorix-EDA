@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_IO_KICAD_SEXPR_PARSER` (pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp):
@@ -18,14 +18,14 @@
  * (append-to-existing is not used).
  */
 
-import { DSNLEXER, PARSE_ERROR, T, type Tok } from '@ziroeda/common/dsnlexer.js';
-import { EMBEDDED_FILES, ParseEmbedded } from '@ziroeda/common/embedded_files.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { type FileDataType, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { FUTURE_FORMAT_ERROR, IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { type KIID, kiidFromString } from '@ziroeda/common/kiid.js';
+import { DSNLEXER, PARSE_ERROR, T, type Tok } from '@vyzorix/common/dsnlexer.js';
+import { EMBEDDED_FILES, ParseEmbedded } from '@vyzorix/common/embedded_files.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { type FileDataType, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { FUTURE_FORMAT_ERROR, IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { type KIID, kiidFromString } from '@vyzorix/common/kiid.js';
 import {
   B_Adhes,
   B_CrtYd,
@@ -47,20 +47,20 @@ import {
   PCB_LAYER_ID,
   Rescue,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { MAX_PAGE_SIZE_PCBNEW_MM, MIN_PAGE_SIZE_MM, PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { STRING_ANY_MAP } from '@ziroeda/common/string_any_map.js';
-import { convertToNewOverbarNotation } from '@ziroeda/common/string_utils.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { MAX_PAGE_SIZE_PCBNEW_MM, MIN_PAGE_SIZE_MM, PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { STRING_ANY_MAP } from '@vyzorix/common/string_any_map.js';
+import { convertToNewOverbarNotation } from '@vyzorix/common/string_utils.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD } from '../../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../../board_connected_item.js';
 import {
@@ -80,7 +80,7 @@ import {
 import { LAYER, LAYER_T } from '../../board_types.js';
 import { FOOTPRINT, FP_3DMODEL } from '../../footprint.js';
 import { GENERATORS_MGR } from '../../generators_mgr.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
 import { NETINFO_ITEM, NETINFO_LIST } from '../../netinfo.js';
 import { PADSTACK } from '../../padstack.js';
 import { PCB_BARCODE } from '../../pcb_barcode.js';
@@ -114,8 +114,8 @@ import {
 
 // Register the generators the board file can name.
 import '../../generators/pcb_tuning_pattern.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `SEXPR_BOARD_FILE_VERSION` (pcb_io_kicad_sexpr.h): the version this build writes. */
 export const SEXPR_BOARD_FILE_VERSION = 20260206;

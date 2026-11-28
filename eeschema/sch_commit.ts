@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_commit.h` / `sch_commit.cpp`: `SCH_COMMIT`, the one way a schematic (or,
@@ -16,34 +16,34 @@
  * `schematic_undo_redo.ts`).
  */
 
-import { CHANGE_TYPE, COMMIT } from '@ziroeda/common/commit.js';
-import type { EDA_BASE_FRAME } from '@ziroeda/common/eda_base_frame.js';
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { CHANGE_TYPE, COMMIT } from '@vyzorix/common/commit.js';
+import type { EDA_BASE_FRAME } from '@vyzorix/common/eda_base_frame.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   EDA_ITEM_ALL_FLAGS,
   ENDPOINT,
   SELECTED,
   SELECTED_BY_DRAG,
   STARTPOINT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { TOOL_ACTION_SCOPE } from '@ziroeda/common/tool/tool_action.js';
-import { RESET_REASON, type TOOL_BASE } from '@ziroeda/common/tool/tool_base.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { TOOL_ACTION_SCOPE } from '@vyzorix/common/tool/tool_action.js';
+import { RESET_REASON, type TOOL_BASE } from '@vyzorix/common/tool/tool_base.js';
 import {
   EVENTS,
   TOOL_ACTIONS,
   TOOL_EVENT,
   TOOL_EVENT_CATEGORY,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import {
   type BASE_SCREEN_LIKE,
   ITEM_PICKER,
   PICKED_ITEMS_LIST,
   UNDO_REDO,
-} from '@ziroeda/common/undo_redo_container.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/undo_redo_container.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import type { SCH_FIELD } from './sch_field.js';
 import { SCH_GROUP } from './sch_group.js';

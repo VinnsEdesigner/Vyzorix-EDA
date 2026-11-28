@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcbexpr_evaluator.h` + `pcbexpr_evaluator.cpp`: LIBEVAL on a
@@ -16,13 +16,13 @@ import {
   DoubleValueFromStringIn,
   DoubleValueFromStringWithUnits,
   type EdaUnits,
-} from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/common/eda_units.js';
 import {
   LayerName,
   type PCB_LAYER_ID,
   PCB_LAYER_ID as LAYER,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/common/layer_id.js';
 import {
   COMPILER,
   CONTEXT,
@@ -33,8 +33,8 @@ import {
   VALUE,
   VAR_REF,
   VAR_TYPE_T,
-} from '@ziroeda/common/libeval_compiler/libeval_compiler.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/libeval_compiler/libeval_compiler.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   ENUM_MAP,
   enumAnyAsString,
@@ -47,11 +47,11 @@ import {
   TYPE_OPT_INT,
   TYPE_STRING,
   type TYPE_ID,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER } from '@ziroeda/common/properties/property_mgr.js';
-import { wildCompareString } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER } from '@vyzorix/common/properties/property_mgr.js';
+import { wildCompareString } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { BOARD } from './board.js';
 import { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
 import { BOARD_ITEM } from './board_item.js';

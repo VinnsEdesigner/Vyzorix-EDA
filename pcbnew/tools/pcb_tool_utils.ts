@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/pcb_tool_utils.cpp`: helpers several PCB tools share.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import type { PCB_TRACK } from '../pcb_track.js';

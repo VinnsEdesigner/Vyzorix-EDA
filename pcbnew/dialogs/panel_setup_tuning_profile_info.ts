@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The "SIMULATION / ANALYSIS PLUMBING" half of
@@ -14,30 +14,30 @@
  * `SetParameter` / `Synthesize` / `Analyse` / `Get*Results` exactly as upstream
  * does, one parameter table per line type.
  */
-import { FromUserUnit, pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { FromUserUnit, pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   IsBackLayer,
   IsFrontLayer,
   IsCopperLayerLowerThan,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { COUPLED_MICROSTRIP } from '@ziroeda/common/transline_calculations/coupled_microstrip.js';
-import { COUPLED_STRIPLINE } from '@ziroeda/common/transline_calculations/coupled_stripline.js';
-import { MICROSTRIP } from '@ziroeda/common/transline_calculations/microstrip.js';
-import { STRIPLINE } from '@ziroeda/common/transline_calculations/stripline.js';
+} from '@vyzorix/common/layer_id.js';
+import { COUPLED_MICROSTRIP } from '@vyzorix/common/transline_calculations/coupled_microstrip.js';
+import { COUPLED_STRIPLINE } from '@vyzorix/common/transline_calculations/coupled_stripline.js';
+import { MICROSTRIP } from '@vyzorix/common/transline_calculations/microstrip.js';
+import { STRIPLINE } from '@vyzorix/common/transline_calculations/stripline.js';
 import {
   SYNTHESIZE_OPTS,
   TRANSLINE_PARAMETERS,
   type TRANSLINE_RESULT,
   TRANSLINE_STATUS,
-} from '@ziroeda/common/transline_calculations/transline_calculation_base.js';
+} from '@vyzorix/common/transline_calculations/transline_calculation_base.js';
 import {
   type BOARD_STACKUP,
   type BOARD_STACKUP_ITEM,
   BOARD_STACKUP_ITEM_TYPE,
 } from '../board_stackup_manager/board_stackup.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** [data] `PANEL_SETUP_TUNING_PROFILE_INFO::RHO`: copper resistivity, ohm·m. */
 export const RHO = 1.72e-8;

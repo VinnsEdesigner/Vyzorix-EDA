@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DS_DRAW_ITEM_BASE::GetMsgPanelInfo` — `common/drawing_sheet/ds_draw_item.cpp:107-168`.
@@ -24,8 +24,8 @@
  */
 import { unescapeString } from '../string_utils.js';
 import type { WksItem, WksItemType, WksOption } from './types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** One `MSG_PANEL_ITEM`: the small upper label and the larger lower value. */
 export interface WksMsgPanelItem {

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_GET_FOOTPRINT_BY_NAME's window (dialog_get_footprint_by_name.cpp) on its base: a row
@@ -12,8 +12,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DIALOG_GET_FOOTPRINT_BY_NAME,
   DialogGetFootprintByName,
-} from '@ziroeda/pcbnew/dialogs/dialog_get_footprint_by_name.js';
-import type { PCB_BASE_FRAME } from '@ziroeda/pcbnew/pcb_base_frame.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_get_footprint_by_name.js';
+import type { PCB_BASE_FRAME } from '@vyzorix/pcbnew/pcb_base_frame.js';
 
 afterEach(cleanup);
 

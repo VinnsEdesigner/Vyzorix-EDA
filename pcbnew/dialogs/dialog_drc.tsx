@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/dialogs/dialog_drc.h` + `.cpp` (DIALOG_DRC): the dialog's state and
@@ -14,30 +14,30 @@
  * to yield to mid-run (`updateUI`'s `SafeYieldFor`).
  */
 import { type JSX, useEffect, useState } from 'react';
-import { ContextMenu, type MenuItem } from '@ziroeda/wx/menu_ui.js';
-import { PROGRESS_REPORTER_BASE } from '@ziroeda/common/widgets/progress_reporter_base.js';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { MALFORMED_B_COURTYARD, MALFORMED_F_COURTYARD } from '@ziroeda/common/eda_item_flags.js';
+import { ContextMenu, type MenuItem } from '@vyzorix/wx/menu_ui.js';
+import { PROGRESS_REPORTER_BASE } from '@vyzorix/common/widgets/progress_reporter_base.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { MALFORMED_B_COURTYARD, MALFORMED_F_COURTYARD } from '@vyzorix/common/eda_item_flags.js';
 import {
   RC_TREE_MODEL,
   type RC_TREE_NODE,
   RC_TREE_NODE_TYPE,
   RC_TREE_VIEW_STATE,
-} from '@ziroeda/common/rc_item.js';
-import type { RC_ITEM } from '@ziroeda/common/rc_item.js';
+} from '@vyzorix/common/rc_item.js';
+import type { RC_ITEM } from '@vyzorix/common/rc_item.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/reporter.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
@@ -54,9 +54,9 @@ import { PCB_ACTIONS } from '../tools/pcb_actions.js';
 import { DRC_TOOL, type ZONE_FILLER_TOOL_LIKE } from '../tools/drc_tool.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import { DIALOG_DRC_BASE } from './dialog_drc_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `BOARD_INSPECTION_TOOL` as the row menu asks it; found by name until stage 3. */
 export interface BOARD_INSPECTION_TOOL_LIKE {

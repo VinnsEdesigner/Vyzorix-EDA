@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp` / `.h`: the PADS Layout binary
  * (`.pcb`) board importer, built on `PADS_IO::BINARY_PARSER`.
  */
 
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import {
   ConvertInvertedNetName,
   FromUTF8,
   GenerateDeterministicUuid,
-} from '@ziroeda/common/io/pads/pads_common.js';
-import { PADS_UNIT_CONVERTER, cRound } from '@ziroeda/common/io/pads/pads_unit_converter.js';
-import { KIID_PATH, kiidFromString } from '@ziroeda/common/kiid.js';
+} from '@vyzorix/common/io/pads/pads_common.js';
+import { PADS_UNIT_CONVERTER, cRound } from '@vyzorix/common/io/pads/pads_unit_converter.js';
+import { KIID_PATH, kiidFromString } from '@vyzorix/common/kiid.js';
 import {
   B_Cu,
   Cmts_User,
@@ -26,15 +26,15 @@ import {
   IsCopperLayer,
   type PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { RPT_SEVERITY_INFO, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { add, EuclideanNormI, sub, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { RPT_SEVERITY_INFO, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { add, EuclideanNormI, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { BOARD } from '../../board.js';
 import { FOOTPRINT } from '../../footprint.js';
 import { NETINFO_ITEM } from '../../netinfo_item.js';
@@ -53,8 +53,8 @@ import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.j
 import { BINARY_PARSER } from './pads_binary_parser.js';
 import { PADS_LAYER_MAPPER, type PADS_LAYER_INFO, PADS_LAYER_TYPE } from './pads_layer_mapper.js';
 import { PADS_LAYER_FUNCTION } from './pads_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });
 

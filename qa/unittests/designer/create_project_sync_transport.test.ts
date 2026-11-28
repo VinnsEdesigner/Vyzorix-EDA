@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Which transport a project gets, and — the point of this file — how hard it
  * is to accidentally make the cross-device one mandatory.
@@ -28,13 +28,13 @@ vi.mock('../../../designer/src/auth/supabaseClient.js', () => ({
 }));
 
 const { createProjectSyncTransport } = await import(
-  '@ziroeda/designer/src/sync/createProjectSyncTransport.js'
+  '@vyzorix/designer/src/sync/createProjectSyncTransport.js'
 );
 const { BroadcastChannelTransport } = await import(
-  '@ziroeda/designer/src/sync/BroadcastChannelTransport.js'
+  '@vyzorix/designer/src/sync/BroadcastChannelTransport.js'
 );
 const { SupabaseRealtimeTransport } = await import(
-  '@ziroeda/designer/src/sync/SupabaseRealtimeTransport.js'
+  '@vyzorix/designer/src/sync/SupabaseRealtimeTransport.js'
 );
 
 /** Enough of a client for the factory, which only ever checks it for null. */

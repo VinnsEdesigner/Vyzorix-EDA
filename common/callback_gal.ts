@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `callback_gal.h` / `common/callback_gal.cpp`: a GAL that hands every
@@ -7,13 +7,13 @@
  * shapes (`EDA_TEXT::GetEffectiveTextShape`) and the plotters draw through it.
  */
 
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   SHAPE_POLY_SET,
   TransformOvalToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { type VECTOR2I, toVECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { type VECTOR2I, toVECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { type GLYPH_LIKE, OUTLINE_GLYPH, type STROKE_GLYPH } from './font/glyph.js';
 import { GAL } from './gal/graphics_abstraction_layer.js';
 import { GAL_DISPLAY_OPTIONS } from './gal/gal_display_options.js';

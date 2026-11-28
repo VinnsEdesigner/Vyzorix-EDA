@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol fields as first-class selectable items.
@@ -14,8 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
 import {
   hitTest,
   refId,
@@ -24,17 +24,17 @@ import {
   collectPinSegments,
   pinId,
   itemRefById,
-} from '@ziroeda/eeschema/tools/hittest.js';
-import { collectAndGuess } from '@ziroeda/eeschema/sch_collectors.js';
-import { moveItems, planMove } from '@ziroeda/eeschema/tools/index.js';
-import { placeSymbol } from '@ziroeda/eeschema/tools/index.js';
-import { moveWithConnections } from '@ziroeda/eeschema/tools/move.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { symbolBodyBBox } from '@ziroeda/eeschema/tools/bbox.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
-import { renderSchematic } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+} from '@vyzorix/eeschema/tools/hittest.js';
+import { collectAndGuess } from '@vyzorix/eeschema/sch_collectors.js';
+import { moveItems, planMove } from '@vyzorix/eeschema/tools/index.js';
+import { placeSymbol } from '@vyzorix/eeschema/tools/index.js';
+import { moveWithConnections } from '@vyzorix/eeschema/tools/move.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { symbolBodyBBox } from '@vyzorix/eeschema/tools/bbox.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
+import { renderSchematic } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 const R = readSymbolLib(
   parse(readFileSync(fileURLToPath(new URL('../../data/R.kicad_sym', import.meta.url)), 'utf8')),

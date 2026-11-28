@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_BASE_FRAME::RecreateToolbars` (`common/eda_base_frame.cpp:1728-1843`).
@@ -27,8 +27,8 @@ import {
   resolveToolbarConfig,
   type ToolbarDefaults,
   type ToolbarLoc,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 
 /**
  * `config()->m_CustomToolbars` for one app — the `aAllowCustom` argument.

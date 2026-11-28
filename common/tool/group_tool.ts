@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GROUP_TOOL` (`common/tool/group_tool.cpp`, `common/tool/group_tool.h`): the
@@ -18,8 +18,8 @@ import type { COMMIT } from '../commit.js';
 import type { EDA_DRAW_FRAME } from '../eda_draw_frame.js';
 import { asEdaGroup, type EDA_GROUP } from '../eda_group.js';
 import { type EDA_ITEM, type EDA_ITEMS, RECURSE_MODE } from '../eda_item.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { ACTION_MENU } from './action_menu.js';
 import type { COROUTINE_BODY } from './coroutine.js';
 import { ACTIONS } from './actions.js';
@@ -29,7 +29,7 @@ import type { SELECTION_TOOL } from './selection_tool.js';
 import type { RESET_REASON } from './tool_base.js';
 import { EVENTS, type TOOL_EVENT } from './tool_event.js';
 import { SYNC_HANDLER, TOOL_INTERACTIVE } from './tool_interactive.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The frame, with the one `EDA_BASE_FRAME` call not yet on our base class. */
 export type GROUP_TOOL_FRAME = EDA_DRAW_FRAME & {

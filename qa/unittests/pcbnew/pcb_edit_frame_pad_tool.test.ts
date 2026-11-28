@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_EDIT_FRAME runs PAD_TOOL: registered with the board editor's tools
@@ -8,15 +8,15 @@
  * from the tool manager, the dialog answered, the other footprint's pad changed.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import type { DIALOG_PUSH_PAD_PROPERTIES } from '@ziroeda/pcbnew/dialogs/dialog_push_pad_properties.js';
-import { wxID_CANCEL } from '@ziroeda/pcbnew/dialogs/dialog_push_pad_properties.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PAD_TOOL } from '@ziroeda/pcbnew/tools/pad_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import type { DIALOG_PUSH_PAD_PROPERTIES } from '@vyzorix/pcbnew/dialogs/dialog_push_pad_properties.js';
+import { wxID_CANCEL } from '@vyzorix/pcbnew/dialogs/dialog_push_pad_properties.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PAD_TOOL } from '@vyzorix/pcbnew/tools/pad_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 
 const U = (n: number): string => `00000000-0000-0000-0000-${String(n).padStart(12, '0')}`;
 

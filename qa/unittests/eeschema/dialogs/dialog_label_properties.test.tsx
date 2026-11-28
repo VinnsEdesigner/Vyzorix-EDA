@@ -1,25 +1,25 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_LABEL_PROPERTIES over its _base: what the constructor shows per label type - the combo
  * for a label, no text entry / Orientation: / Pin length: / Dot .. Rectangle for a directive,
  * Input .. Passive for a global label, no Shape box for a local label; Multiple label input only
  * for a new label, swapping to the multi-line entry; Syntax help opening the frame's window.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
 import {
   DIALOG_LABEL_PROPERTIES,
   DialogLabelProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_label_properties.js';
+} from '@vyzorix/eeschema/dialogs/dialog_label_properties.js';
 import {
   SCH_DIRECTIVE_LABEL,
   SCH_GLOBALLABEL,
   SCH_LABEL,
   type SCH_LABEL_BASE,
-} from '@ziroeda/eeschema/sch_label.js';
+} from '@vyzorix/eeschema/sch_label.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { schFrame, schToolHarness } from '../support/sch_tool_harness.js';

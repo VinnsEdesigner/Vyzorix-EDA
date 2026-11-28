@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PNS_DIFF_PAIR_DIMENSIONS_BASE` (pcbnew/dialogs/dialog_pns_diff_pair_dimensions_base.cpp):
@@ -7,8 +7,8 @@
  * DIALOG_PNS_DIFF_PAIR_DIMENSIONS's (dialog_pns_diff_pair_dimensions.tsx).
  */
 import type { JSX, Ref } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { type CHECK, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { type CHECK, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -18,9 +18,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, FlexGridSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, FlexGridSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER: its entry text, units label and Enable(). */
 export interface UNIT {

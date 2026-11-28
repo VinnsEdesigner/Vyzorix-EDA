@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/altium/pcb_io_altium_designer.cpp`: the Altium Designer
@@ -17,22 +17,22 @@ import {
   ALTIUM_BINARY_PARSER,
   FormatPath,
   latin1ToString,
-} from '@ziroeda/common/io/altium/altium_binary_parser.js';
+} from '@vyzorix/common/io/altium/altium_binary_parser.js';
 import {
   type ALTIUM_PROJECT_VARIANT,
   AltiumUniqueIdToKiid,
   ParseAltiumProjectParameters,
   ParseAltiumProjectVariants,
-} from '@ziroeda/common/io/altium/altium_project_variants.js';
-import { CFBException } from '@ziroeda/common/io/altium/compoundfilereader.js';
-import { IO_FILE_DESC, type IO_FILE_READER } from '@ziroeda/common/io/io_base.js';
-import { COMPOUND_FILE_HEADER, fileHasBinaryHeader } from '@ziroeda/common/io/io_utils.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
-import { wxCmpNoCase, wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/io/altium/altium_project_variants.js';
+import { CFBException } from '@vyzorix/common/io/altium/compoundfilereader.js';
+import { IO_FILE_DESC, type IO_FILE_READER } from '@vyzorix/common/io/io_base.js';
+import { COMPOUND_FILE_HEADER, fileHasBinaryHeader } from '@vyzorix/common/io/io_utils.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
+import { wxCmpNoCase, wxFormat } from '@vyzorix/wx/wxstring.js';
 import { BOARD } from '../../board.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import {
@@ -43,8 +43,8 @@ import {
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
 import { ALTIUM_PCB, ALTIUM_PCB_DIR } from './altium_pcb.js';
 import { ALTIUM_PCB_COMPOUND_FILE } from './altium_pcb_compound_file.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function ApplyAltiumProjectVariantsToBoard(
   aBoard: BOARD,

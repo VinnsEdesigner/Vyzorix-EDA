@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The Gerber Viewer's window (`gerbview/gerbview_frame_ui.tsx`), mounted with a
  * program of the test's own - the `GERBVIEW_APP` designer supplies in the app.
@@ -8,11 +8,11 @@
  * is the frame's chrome and what it asks of the program.
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { DRAW_PANEL_GAL_WINDOW } from '@ziroeda/common/draw_panel_gal.js';
-import { type GERBVIEW_APP, GerbviewFrameWindow } from '@ziroeda/gerbview/gerbview_frame_ui.js';
-import { GERBVIEW_DEFAULTS } from '@ziroeda/gerbview/gerbview_settings.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { DRAW_PANEL_GAL_WINDOW } from '@vyzorix/common/draw_panel_gal.js';
+import { type GERBVIEW_APP, GerbviewFrameWindow } from '@vyzorix/gerbview/gerbview_frame_ui.js';
+import { GERBVIEW_DEFAULTS } from '@vyzorix/gerbview/gerbview_settings.js';
 import { afterEach, describe, expect, it } from 'vitest';
 
 afterEach(() => {

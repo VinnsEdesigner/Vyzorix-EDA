@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Footprint Editor's Preferences pages, handed to the dialog by id.
@@ -14,14 +14,14 @@
  * in that order, which is also the order of this switch.
  */
 import { PanelFpColorSettings } from './PanelFpColorSettings.js';
-import { PanelFpDisplayOptions } from '@ziroeda/pcbnew/dialogs/panel_display_options.js';
-import { PanelFpEditingOptions } from '@ziroeda/pcbnew/dialogs/panel_edit_options.js';
-import { PanelFpFootprintDefaults } from '@ziroeda/pcbnew/dialogs/panel_fp_editor_field_defaults.js';
-import { PanelFpGraphicsDefaults } from '@ziroeda/pcbnew/dialogs/panel_fp_editor_graphics_defaults.js';
+import { PanelFpDisplayOptions } from '@vyzorix/pcbnew/dialogs/panel_display_options.js';
+import { PanelFpEditingOptions } from '@vyzorix/pcbnew/dialogs/panel_edit_options.js';
+import { PanelFpFootprintDefaults } from '@vyzorix/pcbnew/dialogs/panel_fp_editor_field_defaults.js';
+import { PanelFpGraphicsDefaults } from '@vyzorix/pcbnew/dialogs/panel_fp_editor_graphics_defaults.js';
 import { PanelFpGrids } from './PanelFpGrids.js';
 import { PanelFpOriginsAxes } from './PanelFpOriginsAxes.js';
 import { PanelFpToolbars } from './PanelFpToolbars.js';
-import { PanelFpUserLayerNames } from '@ziroeda/pcbnew/dialogs/panel_fp_user_layer_names.js';
+import { PanelFpUserLayerNames } from '@vyzorix/pcbnew/dialogs/panel_fp_user_layer_names.js';
 import {
   resetFpColors,
   resetFpDisplayOptions,
@@ -34,7 +34,7 @@ import {
   resetFpUserLayerNames,
 } from './resets.js';
 import type { PrefsPanelFactory, PrefsPanelModule } from '../../../dialogs/prefs/types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 
 export const createPrefsPanel: PrefsPanelFactory = (id: PrefsPageId): PrefsPanelModule | null => {
   switch (id) {

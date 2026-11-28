@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `WX_LISTBOX` (`common/widgets/wx_listbox.cpp`, `include/widgets/wx_listbox.h`):
@@ -24,7 +24,7 @@
  */
 import { type JSX, type KeyboardEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { PINNING_SYMBOL } from '../lib_tree_model_adapter.js';
-import { wxListBox } from '@ziroeda/wx/listbox.js';
+import { wxListBox } from '@vyzorix/wx/listbox.js';
 import './wx_listbox.css';
 
 /** `wxNOT_FOUND`. */

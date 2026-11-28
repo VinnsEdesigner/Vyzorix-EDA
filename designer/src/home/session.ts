@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Persist the last app view across reloads (localStorage), so a page refresh
@@ -25,7 +25,7 @@ export interface Session {
   startFile?: string | null;
 }
 
-const KEY = 'ziro.session';
+const KEY = 'vyzorix.session';
 
 export function saveSession(s: Session): void {
   try {

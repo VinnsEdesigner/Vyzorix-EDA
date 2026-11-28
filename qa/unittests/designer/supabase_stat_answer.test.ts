@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `hasObject` asks storage `info( path )` and reads its answer here. The
  * failures are the ones production returned on 11-04 for the projects bucket,
@@ -7,7 +7,7 @@
  * statusCode = the body's statusCode).
  */
 import { describe, expect, it } from 'vitest';
-import { statAnswer } from '@ziroeda/designer/src/cloud/supabaseBackend.js';
+import { statAnswer } from '@vyzorix/designer/src/cloud/supabaseBackend.js';
 
 const P = 'u/blobs/1d/1dd2';
 

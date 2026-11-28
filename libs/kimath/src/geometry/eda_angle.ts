@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EDA_ANGLE, a faithful TypeScript port of KiCad's angle class
@@ -12,7 +12,7 @@
  * gt / le / ge. Everything else keeps KiCad's names and semantics exactly.
  */
 
-import { acos, atan2, cos, sin } from '@ziroeda/libc/libm.js';
+import { acos, atan2, cos, sin } from '@vyzorix/libc/libm.js';
 import { KiROUND, equals } from '../math/util.js';
 
 export enum EDA_ANGLE_T {

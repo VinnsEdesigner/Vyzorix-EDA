@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ROUTER_STATUS_VIEW_ITEM` (router_status_view_item.ts): the layers, the
@@ -9,20 +9,20 @@
  * colour, fill/stroke state and horizontal-alignment flip.
  */
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
 // Side effect: registers FONT.loaders.stroke, which FONT.GetFont() needs.
-import '@ziroeda/common/font/stroke_font.js';
-import { parseColor4d, withAlpha, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { GRTextWidth } from '@ziroeda/common/gr_text.js';
-import { GetConstantGlyphHeight } from '@ziroeda/common/preview_items/preview_utils.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { ROUTER_STATUS_VIEW_ITEM } from '@ziroeda/pcbnew/router/router_status_view_item.js';
+import '@vyzorix/common/font/stroke_font.js';
+import { parseColor4d, withAlpha, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { GRTextWidth } from '@vyzorix/common/gr_text.js';
+import { GetConstantGlyphHeight } from '@vyzorix/common/preview_items/preview_utils.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { ROUTER_STATUS_VIEW_ITEM } from '@vyzorix/pcbnew/router/router_status_view_item.js';
 
 const BTNFACE: Color4d = parseColor4d('#373737');
 const BTNTEXT: Color4d = parseColor4d('#f7f7f7');

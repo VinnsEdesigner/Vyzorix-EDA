@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_GENDRILL: every control maps onto EXCELLON_WRITER exactly as
@@ -12,13 +12,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { EXCELLON_WRITER } from '@ziroeda/pcbnew/exporters/gendrill_excellon_writer.js';
-import { GERBER_WRITER } from '@ziroeda/pcbnew/exporters/gendrill_gerber_writer.js';
-import { DRILL_PRECISION, ZEROS_FMT } from '@ziroeda/pcbnew/exporters/gendrill_writer_base.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { DialogGendrill } from '@ziroeda/pcbnew/dialogs/dialog_gendrill.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { EXCELLON_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_excellon_writer.js';
+import { GERBER_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_gerber_writer.js';
+import { DRILL_PRECISION, ZEROS_FMT } from '@vyzorix/pcbnew/exporters/gendrill_writer_base.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { DialogGendrill } from '@vyzorix/pcbnew/dialogs/dialog_gendrill.js';
 
 // Excellon headers and the report carry "now" (a CreationDate / "Created on"
 // line). Pin the clock so a dialog-driven write and a directly-driven

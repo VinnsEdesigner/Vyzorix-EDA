@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > 3D Viewer > Toolbars — `PANEL_TOOLBAR_CUSTOMIZATION`, the
@@ -19,9 +19,9 @@
  */
 import { catalogueFor, ourToolbarId } from '../../../ui/action_catalogue.js';
 import type { JSX } from 'react';
-import { PanelToolbarCustomization } from '@ziroeda/common/dialogs/panel_toolbar_customization.js';
+import { PanelToolbarCustomization } from '@vyzorix/common/dialogs/panel_toolbar_customization.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { VIEWER3D_DEFAULT_TOOLBARS } from '@ziroeda/3d-viewer/toolbars_3d.js';
+import { VIEWER3D_DEFAULT_TOOLBARS } from '@vyzorix/3d-viewer/toolbars_3d.js';
 
 export function PanelViewer3dToolbars({ ctx }: { ctx: PrefsContext }): JSX.Element {
   return (

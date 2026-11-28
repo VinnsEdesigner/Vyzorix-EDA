@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic plot draws its page frame through `PlotDrawingSheet`, as
@@ -12,10 +12,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { sheetToSvg } from '@ziroeda/eeschema/sch_plotter.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { sheetToSvg } from '@vyzorix/eeschema/sch_plotter.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 
 const DIR = resolve(__dirname, '../../data/eeschema/plot_sheet');
 
@@ -27,7 +27,7 @@ function normalise(aSvg: string): string[] {
   for (const line of aSvg.split('\n')) {
     if (line.startsWith('<title>')) continue;
     // The ${KICAD_VERSION} text: its invisible <text>, then its stroked glyphs.
-    if (/>KiCad E\.D\.A\. [^<]*<\/text>|>ZiroEDA[^<]*<\/text>/.test(line)) {
+    if (/>KiCad E\.D\.A\. [^<]*<\/text>|>Vyzorix EDA[^<]*<\/text>/.test(line)) {
       out.pop();
       out.pop();
       skipping = true;

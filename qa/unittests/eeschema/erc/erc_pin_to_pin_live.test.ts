@@ -1,31 +1,31 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ERC_TESTER::TestPinToPin's conflict half (erc.cpp:1017-1286), which no kicad-cli oracle
  * project exercises: the pin map's error and warning, the heaviest pin reported first against
  * its nearest partner, and stacked pins.
  */
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import { ERCE_T, PIN_ERROR } from '@ziroeda/eeschema/erc/erc_settings.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import { ERCE_T, PIN_ERROR } from '@vyzorix/eeschema/erc/erc_settings.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import type { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/common/reporter.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import type { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { describe, expect, it } from 'vitest';
 
 function sheet() {

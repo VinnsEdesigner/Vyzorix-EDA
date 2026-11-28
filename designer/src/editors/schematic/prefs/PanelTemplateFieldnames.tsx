@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Field Name Templates —
@@ -25,7 +25,7 @@
  * the same thing.
  */
 import type { JSX } from 'react';
-import { PanelTemplateFieldnames as TemplateFieldnamesPanel } from '@ziroeda/eeschema/dialogs/panel_template_fieldnames.js';
+import { PanelTemplateFieldnames as TemplateFieldnamesPanel } from '@vyzorix/eeschema/dialogs/panel_template_fieldnames.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
 
 export function PanelTemplateFieldnames({ ctx }: { ctx: PrefsContext }): JSX.Element {

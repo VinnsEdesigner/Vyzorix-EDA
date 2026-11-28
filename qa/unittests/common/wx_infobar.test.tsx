@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * WX_INFOBAR's close button (`AddCloseButton`, wx_infobar.cpp:375-382): it hides the bar, and a
  * caller that keeps state of its own about the message - the app's new-version notice, which
@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
 
 afterEach(cleanup);
 
@@ -21,7 +21,7 @@ describe('Infobar', () => {
     render(
       <Infobar
         icon="information"
-        message="A new version of ZiroEDA is available."
+        message="A new version of Vyzorix EDA is available."
         actionLabel="Reload Now"
         onAction={onAction}
         closable

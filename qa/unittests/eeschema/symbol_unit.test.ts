@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Unit menu's data, counterparts LIB_SYMBOL::GetUnitDisplayName and
@@ -7,16 +7,16 @@
  * are not on the sheet yet.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   setSymbolUnit,
   symbolUnitCount,
   unitDisplayName,
   unitLetter,
   unplacedUnits,
-} from '@ziroeda/eeschema/tools/symbol_unit.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/symbol_unit.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 /** A four-unit part; unit 3 carries a name of its own. */
 const LIB = `(symbol "Amp:LM324"

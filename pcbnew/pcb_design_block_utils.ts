@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_design_block_utils.cpp`: the board editor's half of design
@@ -18,14 +18,14 @@
  * The modals are the design block pane's (`DESIGN_BLOCK_PANE_DIALOGS`), all
  * asynchronous here.
  */
-import { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { SAVE_T } from '@ziroeda/common/design_block_library_adapter.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { wxGetTempDir, wxRemoveFile, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { SAVE_T } from '@vyzorix/common/design_block_library_adapter.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { wxGetTempDir, wxRemoveFile, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD } from './board.js';
 import { BOARD_COMMIT } from './board_commit.js';
 import { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
@@ -36,8 +36,8 @@ import { NETINFO_ITEM } from './netinfo_item.js';
 import type { PCB_EDIT_FRAME } from './pcb_edit_frame.js';
 import { FormatBoard } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { PCB_GROUP } from './pcb_group.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 let s_tempCounter = 0;
 

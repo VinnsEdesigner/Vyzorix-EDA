@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Teardrops, end to end — `PANEL_SETUP_TEARDROPS`.
@@ -27,11 +27,11 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import {
   PanelPcbTeardrops,
   type TeardropsSetup,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_teardrops.js';
-import { EMPTY_PCB } from '@ziroeda/designer/src/home/new_project.js';
-import { TARGET_TD } from '@ziroeda/pcbnew/teardrop/teardrop_parameters.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_teardrops.js';
+import { EMPTY_PCB } from '@vyzorix/designer/src/home/new_project.js';
+import { TARGET_TD } from '@vyzorix/pcbnew/teardrop/teardrop_parameters.js';
 import { readSetup } from './board_setup_test_utils.js';
-import { BoardSetupFromWindow } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
+import { BoardSetupFromWindow } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
 import { freshBoardSetup } from './board_setup_test_utils.js';
 
 afterEach(cleanup);

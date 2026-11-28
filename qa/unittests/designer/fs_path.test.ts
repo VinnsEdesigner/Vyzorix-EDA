@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Paths in the account's tree.
@@ -22,7 +22,7 @@ import {
   join,
   normalize,
   segments,
-} from '@ziroeda/designer/src/fs/path.js';
+} from '@vyzorix/designer/src/fs/path.js';
 
 describe('splitting and rejoining', () => {
   it('drops the empty parts, so a trailing or doubled slash means nothing', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Mouse and Touchpad — `PANEL_MOUSE_SETTINGS`
@@ -34,16 +34,16 @@
  * on screen and the condition it warns about was never shown.
  */
 import type { JSX } from 'react';
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { Check, Group } from './pref_controls.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { Slider } from '../widgets/slider.js';
 import { KiBitmapBundle } from '../bitmap.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import type { COMMON_SETTINGS_DRAFT } from '../settings/common_settings.js';
 import type { MouseDragAction, ScrollModifier } from '../settings/common_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const mouseActionOpts: [MouseDragAction, string][] = [
   ['select', _HKI('Draw selection rectangle')],

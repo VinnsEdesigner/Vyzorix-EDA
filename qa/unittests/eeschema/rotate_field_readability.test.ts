@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A rotated symbol's reference and value keep reading horizontally.
@@ -47,13 +47,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, readSymbolLib, serializeSchematic } from '@ziroeda/eeschema';
-import { transformItems, type TransformAutoplace } from '@ziroeda/eeschema/tools/transform.js';
-import { autoplaceFields, autoplacePlacedSymbol } from '@ziroeda/eeschema/autoplace_fields.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { fieldDrawRotation } from '@ziroeda/eeschema/fieldbox.js';
-import type { LibSymbol, SchSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, readSymbolLib, serializeSchematic } from '@vyzorix/eeschema';
+import { transformItems, type TransformAutoplace } from '@vyzorix/eeschema/tools/transform.js';
+import { autoplaceFields, autoplacePlacedSymbol } from '@vyzorix/eeschema/autoplace_fields.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { fieldDrawRotation } from '@vyzorix/eeschema/fieldbox.js';
+import type { LibSymbol, SchSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 const rawR = readFileSync(
   fileURLToPath(new URL('../../data/R.kicad_sym', import.meta.url)),

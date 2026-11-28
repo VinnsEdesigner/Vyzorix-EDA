@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Bus Alias Definitions panel. Counterpart: `eeschema/dialogs/
@@ -15,22 +15,22 @@
  * (`updateAliasMembers`); aliases load sorted by name, case-blind.
  */
 import { type JSX, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { GetClipboardText } from '@ziroeda/common/clipboard.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
+import { GetClipboardText } from '@vyzorix/common/clipboard.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
 import { PANEL_SETUP_BUSES_BASE } from './panel_setup_buses_base.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_CELL_CHANGING,
   type wxGridEvent,
   wxGridSelectionModes,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import type { BusAlias } from '../schematic_settings.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // The data model lives in schematic_settings.ts (KiCad's data/UI split);
 // re-exported here so the panel stays the import site for its slice.

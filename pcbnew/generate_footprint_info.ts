@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GenerateFootprintInfo` (pcbnew/generate_footprint_info.cpp) — the HTML the
@@ -36,7 +36,7 @@
  * rules included.
  */
 
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 
 /** Every string here is library data, so none of it goes in as markup. */
 function esc(s: string): string {

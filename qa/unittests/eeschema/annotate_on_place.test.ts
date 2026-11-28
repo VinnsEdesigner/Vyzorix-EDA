@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A symbol placed while "Annotate Automatically" is on arrives numbered.
@@ -22,7 +22,7 @@
  * are numbered against.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import {
   annotateSymbols,
   defaultAnnotateOptions,
@@ -33,7 +33,7 @@ import {
   type LibSymbol,
   type Schematic,
   type SchSymbol,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 const SHEET = `(kicad_sch (version 20250114) (generator "eeschema")
   (uuid "0f1e2d3c-0000-0000-0000-000000000000") (lib_symbols)

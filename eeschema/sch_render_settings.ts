@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_RENDER_SETTINGS (`eeschema/sch_render_settings.{h,cpp}`): the
@@ -7,7 +7,7 @@
  * `designer/src/editors/schematic/theme.ts`.)
  *
  * The colours themselves are NOT defined here. They live once, for every
- * editor, in `@ziroeda/common/settings/builtin_color_themes.ts` — a
+ * editor, in `@vyzorix/common/settings/builtin_color_themes.ts` — a
  * mechanical port of `common/settings/builtin_color_themes.h`, which is
  * likewise the single place KiCad defines them. This module only names the
  * schematic layers eeschema's renderer cares about (`SCH_LAYER_ID`) and
@@ -25,18 +25,18 @@ import {
   BUILTIN_DEFAULT_THEME,
   type Color4d,
   toCssColor,
-} from '@ziroeda/common';
-import type { WksSheet } from '@ziroeda/common';
-import type { TextVarResolverFn } from '@ziroeda/common/common.js';
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { brightness, COLOR4D_BLACK, COLOR4D_WHITE } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import type { VECTOR2I } from '@ziroeda/kimath';
-import { TRANSFORM } from '@ziroeda/kimath/src/transform.js';
+} from '@vyzorix/common';
+import type { WksSheet } from '@vyzorix/common';
+import type { TextVarResolverFn } from '@vyzorix/common/common.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { brightness, COLOR4D_BLACK, COLOR4D_WHITE } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import type { VECTOR2I } from '@vyzorix/kimath';
+import { TRANSFORM } from '@vyzorix/kimath/src/transform.js';
 import {
   DEFAULT_LABEL_SIZE_RATIO,
   DEFAULT_LINE_WIDTH_MILS,
@@ -44,7 +44,7 @@ import {
   DEFAULT_TEXT_SIZE,
 } from './default_values.js';
 import { currentEeschemaSettings } from './eeschema_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * Which `SCH_LAYER_ID` each field of `Theme` reads, so that the mapping from

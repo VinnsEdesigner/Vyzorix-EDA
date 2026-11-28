@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Proof that a React panel can be RENDERED and asserted on, not just read.
  *
@@ -24,7 +24,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { PanelColorCode } from '@ziroeda/designer/src/editors/calculator/panels/panel_color_code.js';
+import { PanelColorCode } from '@vyzorix/designer/src/editors/calculator/panels/panel_color_code.js';
 
 describe('the DOM environment is real', () => {
   it('renders a calculator panel and finds its controls', () => {

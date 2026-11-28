@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Types for `fp_index.mjs`, so the qa suite can check the index fields the
  * hosted footprint list is built from against the parsed-board code that has to

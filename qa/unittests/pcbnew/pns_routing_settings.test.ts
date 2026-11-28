@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PNS::ROUTING_SETTINGS: the defaults, the `tools.pns` round-trip and the
@@ -12,7 +12,7 @@
  * against pns_routing_settings.cpp's `m_params`, not derived from the model.
  */
 import { describe, expect, it } from 'vitest';
-import { CornerMode, Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { CornerMode, Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   PnsMode,
@@ -24,8 +24,8 @@ import {
   readRoutingSettings,
   writeRoutingSettings,
   type RoutingSettings,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { DIALOG_PNS_SETTINGS } from '@ziroeda/pcbnew/dialogs/dialog_pns_settings.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { DIALOG_PNS_SETTINGS } from '@vyzorix/pcbnew/dialogs/dialog_pns_settings.js';
 
 /** Every key `m_params` registers, in registration order (plus `meta`). */
 const PARAM_KEYS = [

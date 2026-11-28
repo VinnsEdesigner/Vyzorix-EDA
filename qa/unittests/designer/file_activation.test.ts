@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROJECT_TREE_ITEM::Activate` and the classification before it, against
@@ -21,7 +21,7 @@ import {
   projectFileContext,
   runActivation,
   treeFileType,
-} from '@ziroeda/designer/src/home/file_activation.js';
+} from '@vyzorix/designer/src/home/file_activation.js';
 
 describe("addItemToProjectTree's classification loop", () => {
   it('gives each extension the type GetFileExt names it for', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FILENAME_RESOLVER` (common/filename_resolver.cpp) over the page's mount
@@ -8,18 +8,18 @@
  * library at `/usr/share/kicad/3dmodels`. Every expectation is read off the
  * C++'s order of attempts (`ResolvePath` :246-510) - not off our output.
  */
-import { EMBEDDED_FILE, EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { type COMMON_SETTINGS_LIKE, PGM_BASE } from '@ziroeda/common/pgm_base.js';
-import { InitializeEnvironment } from '@ziroeda/common/settings/common_settings.js';
-import { ENV_VAR_MAP } from '@ziroeda/common/settings/environment.js';
+import { EMBEDDED_FILE, EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { type COMMON_SETTINGS_LIKE, PGM_BASE } from '@vyzorix/common/pgm_base.js';
+import { InitializeEnvironment } from '@vyzorix/common/settings/common_settings.js';
+import { ENV_VAR_MAP } from '@vyzorix/common/settings/environment.js';
 import {
   MEMORY_FILESYSTEM,
   wxMountFileSystem,
   wxReadFileSync,
   wxSetWorkingDirectory,
-} from '@ziroeda/wx/filefn.js';
-import { wxUnsetEnv } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/wx/filefn.js';
+import { wxUnsetEnv } from '@vyzorix/wx/utils.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const LIB = '/usr/share/kicad/3dmodels';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two spellings of a net in a `.kicad_pcb`, either side of
@@ -17,14 +17,14 @@
  * names a net nothing declares, and loads back unconnected.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { head, isList, type SList, type SNode } from '@ziroeda/sexpr/types.js';
-import { arg, numArg } from '@ziroeda/sexpr/query.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_CONNECTED_ITEM } from '@ziroeda/pcbnew/board_connected_item.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ORPHANED_NET } from '@ziroeda/pcbnew/netinfo.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { head, isList, type SList, type SNode } from '@vyzorix/sexpr/types.js';
+import { arg, numArg } from '@vyzorix/sexpr/query.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_CONNECTED_ITEM } from '@vyzorix/pcbnew/board_connected_item.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ORPHANED_NET } from '@vyzorix/pcbnew/netinfo.js';
 import { U } from './support/written_node.js';
 
 const load = (text: string): BOARD => ParseBoard(text);

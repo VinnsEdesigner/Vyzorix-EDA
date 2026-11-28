@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Crash-report scrubbing and the opt-out boundary
@@ -15,19 +15,19 @@ import {
   scrubText,
   scrubUrl,
   type ScrubbableEvent,
-} from '@ziroeda/designer/src/telemetry/scrub.js';
-import { SENTRY, SetSentryBackend } from '@ziroeda/common/app_monitor.js';
+} from '@vyzorix/designer/src/telemetry/scrub.js';
+import { SENTRY, SetSentryBackend } from '@vyzorix/common/app_monitor.js';
 import {
   fromInjectedCallback,
   keepIntegration,
   prepareEvent,
   sentryBackend,
-} from '@ziroeda/designer/src/telemetry/sentry_backend.js';
+} from '@vyzorix/designer/src/telemetry/sentry_backend.js';
 import {
   buildIsStale,
   resetUpdateWatchForTests,
   watchForStaleBuild,
-} from '@ziroeda/designer/src/sw_update.js';
+} from '@vyzorix/designer/src/sw_update.js';
 
 const sentry = (): SENTRY => {
   SetSentryBackend(sentryBackend);
@@ -87,8 +87,8 @@ describe('scrubText', () => {
 
 describe('scrubUrl', () => {
   it('keeps origin and path but drops query and fragment', () => {
-    expect(scrubUrl('https://app.ziro.dev/editor?project=acme-secret&sheet=3#net-VCC')).toBe(
-      'https://app.ziro.dev/editor',
+    expect(scrubUrl('https://app.vyzorix.dev/editor?project=acme-secret&sheet=3#net-VCC')).toBe(
+      'https://app.vyzorix.dev/editor',
     );
   });
 
@@ -110,7 +110,7 @@ describe('scrubEvent', () => {
           type: 'TypeError',
           value: 'cannot serialize my-secret-board.kicad_sch',
           stacktrace: {
-            frames: [{ filename: 'https://app.ziro.dev/a.js?token=abc', abs_path: '/src/a.ts' }],
+            frames: [{ filename: 'https://app.vyzorix.dev/a.js?token=abc', abs_path: '/src/a.ts' }],
           },
         },
       ],
@@ -119,7 +119,7 @@ describe('scrubEvent', () => {
       { category: 'console', message: 'dumping netlist: VCC, GND, SPI_CLK' },
       { category: 'navigation', message: 'to /editor', data: { url: '/editor?project=acme' } },
     ],
-    request: { url: 'https://app.ziro.dev/editor?project=acme', query_string: 'project=acme' },
+    request: { url: 'https://app.vyzorix.dev/editor?project=acme', query_string: 'project=acme' },
     extra: { boardJson: '{...}' },
     user: { email: 'someone@example.com' },
   });
@@ -136,7 +136,7 @@ describe('scrubEvent', () => {
 
   it('strips query strings from stack frame paths', () => {
     const frame = scrubEvent(event()).exception?.values?.[0]?.stacktrace?.frames?.[0];
-    expect(frame?.filename).toBe('https://app.ziro.dev/a.js');
+    expect(frame?.filename).toBe('https://app.vyzorix.dev/a.js');
   });
 
   it('drops console breadcrumbs entirely', () => {
@@ -152,7 +152,7 @@ describe('scrubEvent', () => {
 
   it('drops the request query string', () => {
     const out = scrubEvent(event());
-    expect(out.request?.url).toBe('https://app.ziro.dev/editor');
+    expect(out.request?.url).toBe('https://app.vyzorix.dev/editor');
     expect(out.request?.query_string).toBeUndefined();
   });
 
@@ -220,7 +220,7 @@ describe('an error in a callback the SDK wrapped', () => {
       ],
     },
   });
-  const BUNDLE = 'https://designer.ziroeda.com/assets/index-CWSyUqYM.js';
+  const BUNDLE = 'https://designer.vyzorix.com/assets/index-CWSyUqYM.js';
   const IAB = 'iabjs://navigation_performance_logger_android';
 
   it("is dropped when everything inside the SDK's wrapper is an injected script", () => {

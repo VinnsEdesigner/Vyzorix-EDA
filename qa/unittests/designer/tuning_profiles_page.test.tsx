@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Tuning Profiles: PANEL_SETUP_TUNING_PROFILES's notebook and
@@ -13,9 +13,9 @@ import {
   PanelPcbTuningProfiles,
   validateTuningProfiles,
   delayProfileNames,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_tuning_profiles.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { TuningProfilesData } from '@ziroeda/pcbnew/dialogs/panel_setup_tuning_profiles.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_tuning_profiles.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { TuningProfilesData } from '@vyzorix/pcbnew/dialogs/panel_setup_tuning_profiles.js';
 
 const LAYERS = [
   { id: 'F.Cu', name: 'F.Cu' },

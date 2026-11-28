@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_EDIT_FRAME::ImportFootprint` (`footprint_libraries_utils.cpp:83-233`):
@@ -8,9 +8,9 @@
  * at the origin.
  */
 import { describe, expect, it } from 'vitest';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
 import { attachFootprintFrameCanvas } from './support/footprint_frame_canvas.js';
 
 const mod = (name: string): string => `(footprint "${name}" (layer "F.Cu") (at 5 7)

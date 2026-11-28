@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pcbnew's Gerber plot path — PCB_PLOTTER -> StartPlotBoard -> PlotBoardLayers
@@ -8,17 +8,17 @@
  * layer, the creation date, the drill/place origin and the Protel extensions.
  * Every expected line is one kicad-cli writes for the same input.
  */
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
 import { describe, it, expect } from 'vitest';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { EXCELLON_WRITER } from '@ziroeda/pcbnew/exporters/gendrill_excellon_writer.js';
-import { ZEROS_FMT } from '@ziroeda/pcbnew/exporters/gendrill_writer_base.js';
-import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@ziroeda/pcbnew/pcb_plot_params.js';
-import { PCB_PLOTTER } from '@ziroeda/pcbnew/pcb_plotter.js';
-import { GetGerberProtelExtension } from '@ziroeda/pcbnew/pcbplot.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { EXCELLON_WRITER } from '@vyzorix/pcbnew/exporters/gendrill_excellon_writer.js';
+import { ZEROS_FMT } from '@vyzorix/pcbnew/exporters/gendrill_writer_base.js';
+import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@vyzorix/pcbnew/pcb_plot_params.js';
+import { PCB_PLOTTER } from '@vyzorix/pcbnew/pcb_plotter.js';
+import { GetGerberProtelExtension } from '@vyzorix/pcbnew/pcbplot.js';
 
 const BOARD = `(kicad_pcb (version 20241229) (generator x)
   (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (25 "Edge.Cuts" user))
@@ -166,7 +166,7 @@ describe('page settings (DIALOG_PAGES_SETTINGS on the BOARD)', () => {
     tb.SetTitle('Amp');
     tb.SetDate('2026-07-23');
     tb.SetRevision('1.1');
-    tb.SetCompany('ZiroEDA');
+    tb.SetCompany('Vyzorix EDA');
     tb.SetComment(0, 'first');
     tb.SetComment(2, 'third');
     board.SetTitleBlock(tb);
@@ -200,7 +200,7 @@ describe('a barcode reaches the film', () => {
   const WITH_BARCODE = `(kicad_pcb (version 20241229) (generator x)
   (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (37 "F.SilkS" user "F.Silkscreen") (44 "Dwgs.User" user))
   (net 0 "")
-  (barcode (at 10 20 0) (layer "F.SilkS") (size 8 8) (text "ZIRO") (text_height 1.27)
+  (barcode (at 10 20 0) (layer "F.SilkS") (size 8 8) (text "VYZORIX") (text_height 1.27)
     (type qr) (ecc_level L) (hide yes) (knockout no) (uuid "b1"))
 )`;
 

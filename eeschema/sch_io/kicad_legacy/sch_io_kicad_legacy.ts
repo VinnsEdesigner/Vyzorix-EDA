@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The legacy `.sch` schematic reader — `SCH_IO_KICAD_LEGACY::LoadSchematicFile`
@@ -35,15 +35,15 @@
  * cannot compare anything that contains one.
  */
 
-import { atom, list, str, type SList, type SNode } from '@ziroeda/sexpr/index.js';
-import { convertToNewOverbarNotation } from '@ziroeda/common/string_utils.js';
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import type { Reporter } from '@ziroeda/common/reporter.js';
+import { atom, list, str, type SList, type SNode } from '@vyzorix/sexpr/index.js';
+import { convertToNewOverbarNotation } from '@vyzorix/common/string_utils.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import type { Reporter } from '@vyzorix/common/reporter.js';
 import type { LibSymbol, Schematic } from '../../types.js';
 import { readSchematic } from '../sexpr/read-schematic.js';
 import { writeLibSymbolNode } from '../sexpr/write-symbol-lib.js';
 import { mil, mm, ParseError, Scanner } from './sch_io_kicad_legacy_helpers.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `SCH_LEGACY_SCHEMATIC_FILE_VERSION` is 2 at the s-expression cut-over; the
  *  version the converted node claims is the modern one the reader expects. */

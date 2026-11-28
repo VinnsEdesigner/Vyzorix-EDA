@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What `OUTLINE_FONT` asks of FreeType and HarfBuzz, as one interface, and the
@@ -27,7 +27,7 @@
  * to KiCad's glyph units is `outline_font.ts`'s job, so the face adapter
  * stays a plain reading of the file.
  */
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { parse as parseOpenType, type Font, type Glyph } from 'opentype.js';
 
 /** One drawing command of a glyph outline, in font units. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BACKGROUND_JOB_LIST` and `BACKGROUND_JOB_PANEL`
@@ -37,7 +37,7 @@ import {
   type BackgroundJob,
   type BackgroundJobsMonitor,
 } from './background_jobs_monitor.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * [data] `wxFrame( …, wxSize( 300, 150 ) )`, background_jobs_monitor.cpp:96 —

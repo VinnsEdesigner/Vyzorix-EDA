@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The toolbar zoom selector, and the one zoom table behind it.
@@ -32,11 +32,11 @@ import {
   isZoomSelectPreset,
   zoomPresetLabel,
   zoomSelectLabel,
-} from '@ziroeda/common/settings/zoom_settings.js';
+} from '@vyzorix/common/settings/zoom_settings.js';
 import {
   scaleForZoomFactor,
   zoomFactorForScale,
-} from '@ziroeda/common/widgets/kistatusbar_format.js';
+} from '@vyzorix/common/widgets/kistatusbar_format.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 

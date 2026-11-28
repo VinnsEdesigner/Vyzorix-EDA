@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint tree's right-click menu, row by row, per selection.
@@ -22,8 +22,8 @@ import { describe, expect, it } from 'vitest';
 import {
   footprintTreeContextMenu,
   type FpTreeSelection,
-} from '@ziroeda/pcbnew/tools/footprint_editor_control.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/pcbnew/tools/footprint_editor_control.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 const noop = (): void => {};
 const handlers = { action: noop };

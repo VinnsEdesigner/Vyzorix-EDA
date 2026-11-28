@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Painting a reference image.
@@ -16,7 +16,7 @@
  * in a profiler, which is exactly the kind of thing to hold with a test.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { ReferenceImageCache, base64ToBytes } from '@ziroeda/pcbnew/pcb_reference_image.js';
+import { ReferenceImageCache, base64ToBytes } from '@vyzorix/pcbnew/pcb_reference_image.js';
 
 /** Records path ops instead of drawing, so a scene can be built under node. */
 class RecordingPath2D {

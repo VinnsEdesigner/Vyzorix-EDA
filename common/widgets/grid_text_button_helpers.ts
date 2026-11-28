@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/widgets/grid_text_button_helpers.h` +
@@ -11,14 +11,14 @@
  *
  * The footprint, URL and path editors open other windows through a GRID_TEXT_BUTTON_HOST.
  */
-import type { wxGridCellButtonView } from '@ziroeda/wx/grid_ui.js';
+import type { wxGridCellButtonView } from '@vyzorix/wx/grid_ui.js';
 import { KiBitmapBundle } from '../bitmap.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import type { wxGrid } from '@ziroeda/wx/grid.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import type { wxGrid } from '@vyzorix/wx/grid.js';
 import { allFilesWildcard } from '../wildcards_and_files_ext.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import { GRID_CELL_TEXT_EDITOR } from './grid_text_helpers.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** What the view needs from a text-and-button editor. */
 /** What the grid view needs of an editor with a button (external/wx/grid_ui.tsx). */

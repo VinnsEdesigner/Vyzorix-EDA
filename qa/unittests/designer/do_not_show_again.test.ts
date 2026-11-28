@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIDIALOG`'s "do not show again" memory (`common/kidialog.cpp`), and the two
@@ -16,13 +16,13 @@ import {
   clearDoNotShowAgainDialogs,
   doNotShowAgainAnswer,
   rememberDoNotShowAgain,
-} from '@ziroeda/common/kidialog_do_not_show.js';
+} from '@vyzorix/common/kidialog_do_not_show.js';
 import {
   STORAGE_PREFIX,
   clearDialogState,
   clearDoNotShowAgainSettings,
-} from '@ziroeda/designer/src/prefs/maintenance.js';
-import { COMMON_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/maintenance.js';
+import { COMMON_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
 
 const KEY = 'test/dialog.cpp:Ask';
 

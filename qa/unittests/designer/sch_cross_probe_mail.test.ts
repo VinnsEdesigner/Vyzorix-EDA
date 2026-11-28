@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SCH_EDIT_FRAME::KiwayMailIn` → `ExecuteRemoteCommand` for the net probe
  * (`eeschema/cross-probing.cpp:202-259`), reached through KIWAY as the board
  * sends it, and the two packets the schematic sends back.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { STRTOK } from '@ziroeda/libc/string.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { STRTOK } from '@vyzorix/libc/string.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
 
 // SCH_EDIT_FRAME asks Prj() in its constructor, as KiCad's does: KiCad always has a PGM_BASE.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The application's half of `PGM_BASE::SetLanguage`: where a catalog comes
@@ -13,8 +13,8 @@
  * English. Nothing here puts a message in the bundle; the glob below resolves
  * to 44 URLs.
  */
-import { DEFAULT_LANGUAGE, SetLanguage } from '@ziroeda/common/pgm_base.js';
-import { mergeCatalogs, type wxMsgCatalogData } from '@ziroeda/wx/translation.js';
+import { DEFAULT_LANGUAGE, SetLanguage } from '@vyzorix/common/pgm_base.js';
+import { mergeCatalogs, type wxMsgCatalogData } from '@vyzorix/wx/translation.js';
 import { settings } from './prefs/settings.js';
 
 /** `translation/<lang>.json` to the URL the build gives it. */
@@ -24,8 +24,8 @@ const CATALOG_URLS = import.meta.glob('../../translation/*.json', {
   eager: true,
 }) as Record<string, string>;
 
-/** The `ziroeda` domain: ZiroEDA's own messages, the ones no KiCad catalog has. */
-const ZIROEDA_URLS = import.meta.glob('../../translation/ziroeda/*.json', {
+/** The `vyzorix` domain: Vyzorix EDA's own messages, the ones no KiCad catalog has. */
+const VYZORIXEDA_URLS = import.meta.glob('../../translation/vyzorix/*.json', {
   query: '?url',
   import: 'default',
   eager: true,
@@ -36,9 +36,9 @@ export function catalogUrl(aCatalog: string): string | undefined {
   return CATALOG_URLS[`../../translation/${aCatalog}.json`];
 }
 
-/** The URL of the `ziroeda` domain's catalog for a language, if it has one. */
-export function ziroedaCatalogUrl(aCatalog: string): string | undefined {
-  return ZIROEDA_URLS[`../../translation/ziroeda/${aCatalog}.json`];
+/** The URL of the `vyzorix` domain's catalog for a language, if it has one. */
+export function vyzorixCatalogUrl(aCatalog: string): string | undefined {
+  return VYZORIXEDA_URLS[`../../translation/vyzorix/${aCatalog}.json`];
 }
 
 async function fetchCatalog(aUrl: string): Promise<wxMsgCatalogData> {
@@ -48,14 +48,14 @@ async function fetchCatalog(aUrl: string): Promise<wxMsgCatalogData> {
 }
 
 /**
- * Both domains of a language - `wxTranslations::AddCatalog( "kicad" )` and our own "ziroeda" -
+ * Both domains of a language - `wxTranslations::AddCatalog( "kicad" )` and our own "vyzorix" -
  * as the one catalog the lookup searches. They share no message: ours are, by construction,
  * the messages KiCad's catalogs do not have. Ours failing to load costs only our own text.
  */
 async function loadCatalog(aCatalog: string): Promise<wxMsgCatalogData> {
   const url = catalogUrl(aCatalog);
   if (!url) throw new Error(`no catalog for ${aCatalog}`);
-  const ownUrl = ziroedaCatalogUrl(aCatalog);
+  const ownUrl = vyzorixCatalogUrl(aCatalog);
   const [kicad, own] = await Promise.all([
     fetchCatalog(url),
     ownUrl ? fetchCatalog(ownUrl).catch(() => null) : Promise.resolve(null),

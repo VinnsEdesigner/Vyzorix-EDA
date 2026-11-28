@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Find matching (counterpart eeschema/tools/sch_find_replace_tool.cpp +
@@ -8,8 +8,8 @@
  * sheets/text.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   matchesText,
   findMatches,
@@ -17,7 +17,7 @@ import {
   replaceCommand,
   defaultSearchData,
   type SchSearchData,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 const data = (over: Partial<SchSearchData>): SchSearchData => ({
   ...defaultSearchData(),

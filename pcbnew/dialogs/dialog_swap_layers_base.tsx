@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SWAP_LAYERS_BASE` (pcbnew/dialogs/dialog_swap_layers_base.cpp): the sizer tree, Add()
@@ -7,12 +7,12 @@
  * columns share the grid's width (`OnSize` -> adjustGridColumns).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxALL, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxALL, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { BoxSizer, SizerItem, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_SWAP_LAYERS_BASE_PROPS {
   m_grid: WX_GRID;

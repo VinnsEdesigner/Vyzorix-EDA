@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * React bindings for the settings manager: subscribe components to the
@@ -12,8 +12,8 @@ import {
   KICAD_DEFAULT,
   type Theme,
   themeFromLayerCss,
-} from '@ziroeda/eeschema/sch_render_settings.js';
-import { dsLoadColors, type DsRenderColors } from '@ziroeda/common';
+} from '@vyzorix/eeschema/sch_render_settings.js';
+import { dsLoadColors, type DsRenderColors } from '@vyzorix/common';
 import { colorSettingsById } from './color_settings_list.js';
 
 export function useSettingsVersion(): number {

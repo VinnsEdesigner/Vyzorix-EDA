@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::MEANDER_SKEW_PLACER` — differential-pair **skew** tuning. Counterpart:
@@ -48,7 +48,7 @@
  *     window this class passes down. A pair whose absolute length exceeds
  *     `targetLength.Max()` bails before any skew tuning happens.
  *
- * The full porting spec is `/var/tmp/ziro-router-specs/pns_meander_placer_impl.md`.
+ * The full porting spec is `/var/tmp/vyzorix-router-specs/pns_meander_placer_impl.md`.
  */
 import { DiffPair } from './pns_diff_pair.js';
 import { PnsItemSet } from './pns_itemset.js';
@@ -59,8 +59,8 @@ import { getSnappedStartPoint } from './pns_meander_placer_base.js';
 import { minOptMaxMax, minOptMaxMin, minOptMaxOpt } from './pns_meander.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsItem, PnsLinkedItem } from './pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `MEANDER_SKEW_PLACER`: differential pair skew adjustment algorithm. */
 export class PnsMeanderSkewPlacer extends PnsMeanderPlacer {

@@ -1,26 +1,26 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Three Schematic Setup pages over their _base pairs: Annotation (unit notation, order,
  * numbering, reuse), Pin Conflicts Map (KiCad's erc bitmaps, the state as the tooltip, a click
  * cycling the mirrored pair) and Formatting (the inter-sheet controls following their checkbox,
  * the operating-point ranges by name).
  */
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { DialogSchematicSetup } from '@ziroeda/eeschema/dialogs/dialog_schematic_setup.js';
-import { defaultFormatting, defaultSchematicSetup } from '@ziroeda/eeschema/schematic_settings.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { DialogSchematicSetup } from '@vyzorix/eeschema/dialogs/dialog_schematic_setup.js';
+import { defaultFormatting, defaultSchematicSetup } from '@vyzorix/eeschema/schematic_settings.js';
 import {
   defaultAnnotation,
   PanelEeschemaAnnotationOptions,
-} from '@ziroeda/eeschema/dialogs/panel_eeschema_annotation_options.js';
+} from '@vyzorix/eeschema/dialogs/panel_eeschema_annotation_options.js';
 import {
   PanelSetupFormatting,
   validateFormatting,
-} from '@ziroeda/eeschema/dialogs/panel_setup_formatting.js';
-import { PanelSetupPinmap } from '@ziroeda/eeschema/dialogs/panel_setup_pinmap.js';
-import { defaultErcSettings } from '@ziroeda/eeschema/index.js';
+} from '@vyzorix/eeschema/dialogs/panel_setup_formatting.js';
+import { PanelSetupPinmap } from '@vyzorix/eeschema/dialogs/panel_setup_pinmap.js';
+import { defaultErcSettings } from '@vyzorix/eeschema/index.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

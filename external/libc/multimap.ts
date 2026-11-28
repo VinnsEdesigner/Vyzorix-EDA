@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `std::multimap<K, V>`, for the places KiCad keeps one: CACHED_CONTAINER's FREE_CHUNK_MAP.
  *

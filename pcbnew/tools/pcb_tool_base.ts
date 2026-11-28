@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/pcb_tool_base.h` + `.cpp`: the base of every pcbnew tool -
@@ -7,27 +7,27 @@
  * angle-snap queries. `doInteractiveItemPlacement` and the context menu
  * (`Init`'s CONDITIONAL_MENU) come with the placement tools (#636 stage 3).
  */
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
   TC_COMMAND,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import type { EDA_ITEM_FLAGS } from '@ziroeda/common/eda_item_flags.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type Vec2 as VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { RESET_REASON, TOOL_ID } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_INTERACTIVE } from '@ziroeda/common/tool/tool_interactive.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import type { EDA_ITEM_FLAGS } from '@vyzorix/common/eda_item_flags.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type Vec2 as VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { RESET_REASON, TOOL_ID } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_INTERACTIVE } from '@vyzorix/common/tool/tool_interactive.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import type { BOARD } from '../board.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';

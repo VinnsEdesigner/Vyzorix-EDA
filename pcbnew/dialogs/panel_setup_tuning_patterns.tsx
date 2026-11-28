@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Length-tuning Patterns. Counterpart:
@@ -18,10 +18,10 @@
 
 import { type JSX, useState } from 'react';
 
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import {
   PANEL_SETUP_TUNING_PATTERNS_BASE,
   type TUNING_BLOCK,

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SYMBOL_FIELDS_TABLE over its _base: the splitter with the view controls over the (greyed)
  * variants panel, the Edit / Export notebook, the presets as owner-drawn choices (no native
@@ -12,35 +12,35 @@ import {
   SetMessageDialogPresenter,
   SetInfoPresenter,
   SetQuestionPresenter,
-} from '@ziroeda/common/confirm.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/confirm.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DISPLAY_NAME_COLUMN,
   GROUP_BY_COLUMN,
   LABEL_COLUMN,
   SHOW_FIELD_COLUMN,
-} from '@ziroeda/eeschema/fields_data_model.js';
-import { GetTextExtent } from '@ziroeda/wx/controls.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import type { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+} from '@vyzorix/eeschema/fields_data_model.js';
+import { GetTextExtent } from '@vyzorix/wx/controls.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import type { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_RANGE_SELECTED,
   wxGridCellCoords,
   wxGridEvent,
   wxGridRangeSelectEvent,
-} from '@ziroeda/wx/grid.js';
-import { wxID_CANCEL } from '@ziroeda/wx/menu.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/wx/grid.js';
+import { wxID_CANCEL } from '@vyzorix/wx/menu.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   DIALOG_SYMBOL_FIELDS_TABLE,
   type DIALOG_SYMBOL_FIELDS_TABLE_WINDOW,
   DialogSymbolFieldsTable,
-} from '@ziroeda/eeschema/dialogs/dialog_symbol_fields_table.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
+} from '@vyzorix/eeschema/dialogs/dialog_symbol_fields_table.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schToolHarness } from '../support/sch_tool_harness.js';

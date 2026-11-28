@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Synchronize Sheet Pins (`eeschema/sync_sheet_pin/`) on a live hierarchy, through
@@ -8,18 +8,18 @@
  * sheet pin placed from a label while the dialog stands aside.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LABEL_FLAG_SHAPE, SCH_HIERLABEL } from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SHEET_PIN } from '@ziroeda/eeschema/sch_sheet_pin.js';
-import { SYNC_SHEET_PIN_PREFERENCE } from '@ziroeda/eeschema/sync_sheet_pin/sync_sheet_pin_preference.js';
-import { SHEET_SYNCHRONIZATION_MODEL } from '@ziroeda/eeschema/sync_sheet_pin/sheet_synchronization_model.js';
-import type { PANEL_SYNC_SHEET_PINS } from '@ziroeda/eeschema/sync_sheet_pin/panel_sync_sheet_pins.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_DRAWING_TOOLS } from '@ziroeda/eeschema/tools/sch_drawing_tools.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LABEL_FLAG_SHAPE, SCH_HIERLABEL } from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SHEET_PIN } from '@vyzorix/eeschema/sch_sheet_pin.js';
+import { SYNC_SHEET_PIN_PREFERENCE } from '@vyzorix/eeschema/sync_sheet_pin/sync_sheet_pin_preference.js';
+import { SHEET_SYNCHRONIZATION_MODEL } from '@vyzorix/eeschema/sync_sheet_pin/sheet_synchronization_model.js';
+import type { PANEL_SYNC_SHEET_PINS } from '@vyzorix/eeschema/sync_sheet_pin/panel_sync_sheet_pins.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_DRAWING_TOOLS } from '@vyzorix/eeschema/tools/sch_drawing_tools.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse, openProject, schToolHarness } from './support/sch_tool_harness.js';
 

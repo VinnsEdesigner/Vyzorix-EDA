@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * CONNECTION_GRAPH's NET_MAP iterates as upstream's std::unordered_map<NET_NAME_CODE_CACHE_KEY>
  * does, with connection_graph.h's key hash. Expectations are what
@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { NET_MAP } from '@ziroeda/eeschema/connection_graph.js';
+import { NET_MAP } from '@vyzorix/eeschema/connection_graph.js';
 import { describe, expect, it } from 'vitest';
 
 const PROBE = JSON.parse(

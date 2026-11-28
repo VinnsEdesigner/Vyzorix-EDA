@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/ai",
+  "name": "@vyzorix/ai",
   "version": "0.0.0",
   "description": "AI assistant, app side: the chat pane and the bridges that apply the agent's edits to the open design. The agent itself is a separate server.",
   "license": "GPL-3.0-or-later",
@@ -10,11 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ziroeda/common": "workspace:*",
-    "@ziroeda/eeschema": "workspace:*",
-    "@ziroeda/kimath": "workspace:*",
-    "@ziroeda/pcbnew": "workspace:*",
-    "@ziroeda/wx": "workspace:*",
+    "@vyzorix/common": "workspace:*",
+    "@vyzorix/eeschema": "workspace:*",
+    "@vyzorix/kimath": "workspace:*",
+    "@vyzorix/pcbnew": "workspace:*",
+    "@vyzorix/wx": "workspace:*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-markdown": "^9.1.0",

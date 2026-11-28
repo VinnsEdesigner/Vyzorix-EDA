@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/tool/edit_points.h` + `common/tool/edit_points.cpp`: `EDIT_POINT`
@@ -17,16 +17,16 @@
  * the same place are the same handle to them.
  */
 
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   type EDIT_CONSTRAINT,
   GRID_CONSTRAINT_TYPE,
   type GRID_HELPER,
   SNAP_CONSTRAINT_TYPE,
 } from './edit_constraints.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { editPointColors, parseColor4d, toCss } from '../gal/color4d.js';
 import { EDA_ITEM } from '../eda_item.js';
 import { GAL_SCOPED_ATTRS, GAL_SCOPED_ATTRS_FLAGS } from '../gal/graphics_abstraction_layer.js';

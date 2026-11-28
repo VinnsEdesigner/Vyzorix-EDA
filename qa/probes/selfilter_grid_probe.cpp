@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // Every number the Selection Filter is built out of, asked of the widget that
 // draws it rather than derived from a screenshot or a stylesheet.

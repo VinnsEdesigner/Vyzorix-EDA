@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PLOT` (dialog_plot.cpp): File > Plot.... The window is DIALOG_PLOT_BASE
@@ -15,26 +15,26 @@
  */
 import { useState, type JSX, type MouseEvent } from 'react';
 import { zlibSync } from 'fflate';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { IsCopperLayer, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { DEFAULT_THEME, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { DXF_UNITS, PLOT_FORMAT, PLOT_TEXT_MODE } from '@ziroeda/common/plotters/plotter.js';
-import { LAST_PATH_TYPE } from '@ziroeda/common/project/project_file.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { IsCopperLayer, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { DEFAULT_THEME, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { DXF_UNITS, PLOT_FORMAT, PLOT_TEXT_MODE } from '@vyzorix/common/plotters/plotter.js';
+import { LAST_PATH_TYPE } from '@vyzorix/common/project/project_file.js';
 import {
   Reporter,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
   type ReportLine,
-} from '@ziroeda/common/reporter.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { CheckListBox, moveCurrent } from '@ziroeda/wx/checklst.js';
+} from '@vyzorix/common/reporter.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { CheckListBox, moveCurrent } from '@vyzorix/wx/checklst.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -42,18 +42,18 @@ import {
   wxHORIZONTAL,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { ContextMenu } from '@ziroeda/wx/menu_ui.js';
-import { BoxSizer, SizerItem, StaticBoxSizer } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/defs.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { ContextMenu } from '@vyzorix/wx/menu_ui.js';
+import { BoxSizer, SizerItem, StaticBoxSizer } from '@vyzorix/wx/sizer.js';
 import type { BOARD } from '../board.js';
 import { type DRILL_MARKS, PCB_PLOT_PARAMS } from '../pcb_plot_params.js';
 import { PCB_PLOTTER } from '../pcb_plotter.js';
 import { pcbUnitTextMM, pcbUnitValueMM, unitLabel } from '../pcb_unit_binder.js';
 import { PLOT_MAX_SCALE, PLOT_MIN_SCALE } from '../pcbplot.js';
 import { DIALOG_PLOT_BASE } from './dialog_plot_base.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface Props {
   board: BOARD;

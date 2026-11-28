@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Typed schematic document model.
@@ -13,13 +13,13 @@
  *
  *  2. Every modelled item retains `source`, the `SList` it was read from. Items we
  *     do not modify can be re-serialized straight from `source`, so a save never
- *     reformats or drops fields ZiroEDA does not yet understand. The typed fields
+ *     reformats or drops fields Vyzorix EDA does not yet understand. The typed fields
  *     are for reading/rendering/editing; `source` is the lossless backing store.
  */
 
-import type { SList } from '@ziroeda/sexpr/types.js';
+import type { SList } from '@vyzorix/sexpr/types.js';
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 export type { Vec2 };
 
 /** Line style, matching KiCad's `(stroke (width ..) (type ..) (color ..))`. */

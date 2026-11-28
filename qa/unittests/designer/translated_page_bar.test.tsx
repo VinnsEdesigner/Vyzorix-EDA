@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The offer of the interface's own translation when the browser is translating the page
  * (designer/src/ui/page_translation.ts, TranslatedPageBar.tsx). A class in Thailand read the
@@ -9,16 +9,16 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { languageForLocales } from '@ziroeda/common/pgm_base.js';
-import { SetUsageListener } from '@ziroeda/common/usage_hooks.js';
+import { languageForLocales } from '@vyzorix/common/pgm_base.js';
+import { SetUsageListener } from '@vyzorix/common/usage_hooks.js';
 import {
   languageToOffer,
   subscribePageTranslation,
   translatedTo,
-} from '@ziroeda/designer/src/ui/page_translation.js';
-import { TranslatedPageBar } from '@ziroeda/designer/src/ui/TranslatedPageBar.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
-import { DEFAULT_LANGUAGE } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/designer/src/ui/page_translation.js';
+import { TranslatedPageBar } from '@vyzorix/designer/src/ui/TranslatedPageBar.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
+import { DEFAULT_LANGUAGE } from '@vyzorix/common/pgm_base.js';
 
 const html = document.documentElement;
 

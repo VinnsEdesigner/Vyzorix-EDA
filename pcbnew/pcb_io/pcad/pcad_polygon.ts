@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_polygon.cpp` / `.h`: a `pcbPoly`, and the base of
@@ -7,11 +7,11 @@
  * polygon in a footprint.
  */
 
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { KiROUND, toInt } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { KiROUND, toInt } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import type { FOOTPRINT } from '../../footprint.js';

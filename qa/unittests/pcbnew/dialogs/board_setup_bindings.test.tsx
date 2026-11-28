@@ -1,27 +1,27 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What each control on the selection filter, Board Finish and Physical Stackup writes, and the
  * stackup's labels: a sublayer's "(i/n)", thicknesses in the frame's units, Remove's enable.
  */
-import { SetMessageDialogPresenter } from '@ziroeda/common/confirm.js';
+import { SetMessageDialogPresenter } from '@vyzorix/common/confirm.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { type JSX, useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   type BoardFinish,
   PanelPcbBoardFinish,
-} from '@ziroeda/pcbnew/board_stackup_manager/panel_board_finish.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/panel_board_finish.js';
 import {
   PanelPcbStackup,
   type PhysicalStackup,
-} from '@ziroeda/pcbnew/board_stackup_manager/panel_board_stackup.js';
+} from '@vyzorix/pcbnew/board_stackup_manager/panel_board_stackup.js';
 import {
   DEFAULT_SELECTION_FILTER_OPTIONS,
   SelectionFilterPanel,
-} from '@ziroeda/pcbnew/widgets/panel_selection_filter.js';
+} from '@vyzorix/pcbnew/widgets/panel_selection_filter.js';
 import { freshBoardSetup } from '../../designer/board_setup_test_utils.js';
 
 afterEach(cleanup);

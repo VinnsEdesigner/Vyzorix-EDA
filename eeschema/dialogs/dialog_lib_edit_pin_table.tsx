@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIB_EDIT_PIN_TABLE` (eeschema/dialogs/dialog_lib_edit_pin_table.{h,cpp}): the symbol
@@ -11,52 +11,52 @@
  * column takes the slack instead).
  */
 import { type JSX, useState } from 'react';
-import { CANDIDATE } from '@ziroeda/common/eda_item_flags.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { CSV_WRITER, AutoDecodeCSV } from '@ziroeda/common/io/csv.js';
+import { CANDIDATE } from '@vyzorix/common/eda_item_flags.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { CSV_WRITER, AutoDecodeCSV } from '@vyzorix/common/io/csv.js';
 import {
   GetTabularDataFromClipboard,
   SaveTabularDataToClipboard,
-} from '@ziroeda/common/clipboard.js';
-import { type UnsavedChangesResult, handleUnsavedChanges } from '@ziroeda/common/confirm.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { PIN_NUMBERS } from '@ziroeda/common/pin_numbers.js';
+} from '@vyzorix/common/clipboard.js';
+import { type UnsavedChangesResult, handleUnsavedChanges } from '@vyzorix/common/confirm.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { PIN_NUMBERS } from '@vyzorix/common/pin_numbers.js';
 import {
   type ELECTRICAL_PINTYPE,
   type GRAPHIC_PINSHAPE,
   PIN_ORIENTATION,
-} from '@ziroeda/common/pin_type.js';
+} from '@vyzorix/common/pin_type.js';
 import {
   NULL_REPORTER,
   RPT_SEVERITY_ERROR,
   type Reporter,
   WX_STRING_REPORTER,
-} from '@ziroeda/common/reporter.js';
-import { AccumulateDescriptions, strNumCmp } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/reporter.js';
+import { AccumulateDescriptions, strNumCmp } from '@vyzorix/common/string_utils.js';
 // libeval's NUMERIC_EVALUATOR is not ported; KiCad's NUMERIC_EVALUATOR_COMPAT stands in, as in
 // TEXT_CTRL_EVAL.
-import { NUMERIC_EVALUATOR_COMPAT as NUMERIC_EVALUATOR } from '@ziroeda/common/text_eval/text_eval_wrapper.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
+import { NUMERIC_EVALUATOR_COMPAT as NUMERIC_EVALUATOR } from '@vyzorix/common/text_eval/text_eval_wrapper.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
 import {
   GRID_CELL_ICON_TEXT_POPUP,
   GRID_CELL_ICON_TEXT_RENDERER,
-} from '@ziroeda/common/widgets/grid_icon_text_helpers.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/widgets/grid_icon_text_helpers.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   CsvFileExtension,
   csvFileWildcard,
   csvTsvFileWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
 import {
   wxALIGN_CENTER,
   wxFD_FILE_MUST_EXIST,
   wxFD_OPEN,
   wxFD_OVERWRITE_PROMPT,
   wxFD_SAVE,
-} from '@ziroeda/wx/defs.js';
-import { wxReadFileSync, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/defs.js';
+import { wxReadFileSync, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import {
   type wxGridEvent,
   wxEVT_GRID_CELL_CHANGED,
@@ -68,10 +68,10 @@ import {
   wxGridCellBoolRenderer,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxNOT_FOUND } from '@ziroeda/wx/listbox.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxNOT_FOUND } from '@vyzorix/wx/listbox.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import {
   PinOrientationIcons,
@@ -92,8 +92,8 @@ import {
 } from '../symbol_editor/symbol_edit_frame.js';
 import { currentSymbolEditorSettings } from '../symbol_editor/symbol_editor_settings.js';
 import { DIALOG_LIB_EDIT_PIN_TABLE_BASE } from './dialog_lib_edit_pin_table_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `COL_ORDER` (dialog_lib_edit_pin_table.h:28). */
 export enum COL_ORDER {

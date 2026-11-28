@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LAYER_PRESENTATION` and `LAYER_BOX_SELECTOR` (common/widgets/): the bases
  * the board and GerbView layer widgets derive from.
  */
 import { describe, expect, it } from 'vitest';
-import { type Color4d, COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import { LAYER_PRESENTATION } from '@ziroeda/common/widgets/layer_presentation.js';
-import { LAYER_BOX_SELECTOR } from '@ziroeda/common/widgets/layer_box_selector.js';
+import { type Color4d, COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import { LAYER_PRESENTATION } from '@vyzorix/common/widgets/layer_presentation.js';
+import { LAYER_BOX_SELECTOR } from '@vyzorix/common/widgets/layer_box_selector.js';
 
 const BG: Color4d = { r: 0, g: 0, b: 0.2, a: 1 };
 const RED_HALF: Color4d = { r: 1, g: 0, b: 0, a: 0.5 };

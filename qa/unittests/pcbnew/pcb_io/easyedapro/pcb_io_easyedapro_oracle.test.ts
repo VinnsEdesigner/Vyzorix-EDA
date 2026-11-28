@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_EASYEDAPRO` against KiCad 10.0.6's own import of the same projects.
  *
@@ -29,16 +29,16 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PAD_SHAPE, PADSTACK } from '@ziroeda/pcbnew/padstack.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PAD_SHAPE, PADSTACK } from '@vyzorix/pcbnew/padstack.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   footprintSaveClone,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_IO_EASYEDAPRO } from '@ziroeda/pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_IO_EASYEDAPRO } from '@vyzorix/pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.js';
 import {
   firstDifference,
   normalizeBoard,

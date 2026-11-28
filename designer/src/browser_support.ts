@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * What the app needs from a browser, and what to say when it is missing.
  *
@@ -90,7 +90,7 @@ export function missingFeatures(probes: Probe[] = PROBES): Missing[] {
 export function unsupportedMessage(missing: readonly Missing[]): string {
   const list = missing.map((m) => m.feature).join(', ');
   return (
-    `This browser is missing ${list}, which ZiroEDA needs to run.\n\n` +
+    `This browser is missing ${list}, which Vyzorix EDA needs to run.\n\n` +
     'Please use a current version of Chrome, Edge, Firefox or Safari. ' +
     'Your projects are stored in this browser, so opening the app in a ' +
     'supported one on the same machine will not carry them across — export ' +

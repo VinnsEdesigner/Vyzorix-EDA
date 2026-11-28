@@ -4,19 +4,19 @@
 // then boardFromBOARD, the listener's re-derivation React renders from.
 //   NODE_OPTIONS=--max-old-space-size=12000 node <vite-node> qa/perf/move_commit_timing.mts <board.kicad_pcb>
 import { readFileSync } from 'node:fs';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { parse } from '@ziroeda/sexpr';
-import type { BOARD_ITEM_CONTAINER } from '@ziroeda/pcbnew/board_item_container.js';
-import { boardItemId, moveBoardItems } from '@ziroeda/pcbnew/edit-board.js';
-import { PCB_BASE_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
-import type { FOOTPRINT_EDITOR_SETTINGS_LIKE } from '@ziroeda/pcbnew/pcb_base_frame.js';
-import { boardFromBOARD } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/board_view.js';
-import { commitViewToBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/board_view_commit.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { readBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/read_board.js';
-import type { Board } from '@ziroeda/pcbnew/types.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { parse } from '@vyzorix/sexpr';
+import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
+import { boardItemId, moveBoardItems } from '@vyzorix/pcbnew/edit-board.js';
+import { PCB_BASE_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
+import type { FOOTPRINT_EDITOR_SETTINGS_LIKE } from '@vyzorix/pcbnew/pcb_base_frame.js';
+import { boardFromBOARD } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/board_view.js';
+import { commitViewToBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/board_view_commit.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { readBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/read_board.js';
+import type { Board } from '@vyzorix/pcbnew/types.js';
 
 class TEST_FRAME extends PCB_BASE_EDIT_FRAME {
   readonly settings = new PCBNEW_SETTINGS();

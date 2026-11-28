@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Where Local History's snapshots live.
@@ -10,7 +10,7 @@
  * same two-table idea git uses underneath: an object table addressed by content
  * hash, and a list of snapshots each naming the hashes it is made of.
  *
- * Its own database, not a second table in `ziroeda`. History is bulky, entirely
+ * Its own database, not a second table in `vyzorix`. History is bulky, entirely
  * derived, and the first thing that should go when an origin runs out of room;
  * keeping it separate means it can be dropped without opening the store that
  * holds the projects themselves, and means a corrupt history cannot take the
@@ -38,13 +38,13 @@ import {
   type Snapshot,
   type SnapshotKind,
   type SnapshotFile,
-} from '@ziroeda/common/local_history.js';
+} from '@vyzorix/common/local_history.js';
 import { loadProject, updateProjectFiles, type StoredFile } from './projectStore.js';
 import { sha256Hex } from '../cloud/blobStore.js';
 import { idbHandle } from './idb_open.js';
 import { openRecord, sealRecord } from './local_vault.js';
 
-const DB_NAME = 'ziroeda-history';
+const DB_NAME = 'vyzorix-history';
 const VERSION = 1;
 const SNAPSHOTS = 'snapshots';
 const BLOBS = 'blobs';

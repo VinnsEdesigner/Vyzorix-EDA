@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * designer/src/fs/user_symbols_mount.ts: the account's Symbols folder mounted where KiCad's file
  * reads find it - every file, folder libraries' included - and what KiCad writes there going back
  * to the account.
  */
 import { describe, expect, it } from 'vitest';
-import type { Entry, FileSystem } from '@ziroeda/designer/src/fs/filesystem.js';
-import { mountUserSymbolsFolder } from '@ziroeda/designer/src/fs/user_symbols_mount.js';
-import { wxReadFileSync, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+import type { Entry, FileSystem } from '@vyzorix/designer/src/fs/filesystem.js';
+import { mountUserSymbolsFolder } from '@vyzorix/designer/src/fs/user_symbols_mount.js';
+import { wxReadFileSync, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();

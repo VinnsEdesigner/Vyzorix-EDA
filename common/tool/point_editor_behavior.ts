@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/tool/point_editor_behavior.h` + `common/tool/point_editor_behavior.cpp`:
@@ -32,9 +32,9 @@ import { ADVANCED_CFG } from '../advanced_config.js';
 import type { EdaIuScale } from '../eda_units.js';
 import { ARC_EDIT_MODE } from '../frame_type.js';
 import type { VIEW_CONTROLS } from '../view/view_controls.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SEG, type OPT_VECTOR2I } from '@ziroeda/kimath/src/geometry/seg.js';
-import { INT_MAX, KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SEG, type OPT_VECTOR2I } from '@vyzorix/kimath/src/geometry/seg.js';
+import { INT_MAX, KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   add,
   ECOORD_MAX,
@@ -45,7 +45,7 @@ import {
   sub,
   toVECTOR2I,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import { EC_CONVERGING } from './edit_constraints.js';
 import { type EDIT_POINT, EDIT_POINTS } from './edit_points.js';
 import type { GRID_HELPER } from './grid_helper.js';

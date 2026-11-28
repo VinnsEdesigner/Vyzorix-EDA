@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_FP_EDITOR_FIELD_DEFAULTS_BASE` (pcbnew/dialogs/panel_fp_editor_field_defaults_base.cpp):
@@ -8,8 +8,8 @@
  * PANEL_FP_EDITOR_FIELD_DEFAULTS's (panel_fp_editor_field_defaults.tsx).
  */
 import type { JSX, ReactNode } from 'react';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { StaticText } from '@ziroeda/wx/controls.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxBOTTOM,
   wxEXPAND,
@@ -18,9 +18,9 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_FP_EDITOR_FIELD_DEFAULTS_BASE_PROPS {
   m_fieldPropsGrid: ReactNode;

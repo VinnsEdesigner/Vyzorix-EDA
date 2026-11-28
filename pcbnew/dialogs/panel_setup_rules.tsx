@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_RULES` (pcbnew/dialogs/panel_setup_rules.cpp), Board Setup > Design Rules >
@@ -12,16 +12,16 @@
  */
 
 import { type JSX, useRef, useState } from 'react';
-import { ExpandTextVars } from '@ziroeda/common/common.js';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { RPT_SEVERITY_WARNING, Reporter } from '@ziroeda/common/reporter.js';
-import { StcGotoLine } from '@ziroeda/wx/stc.js';
+import { ExpandTextVars } from '@vyzorix/common/common.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { RPT_SEVERITY_WARNING, Reporter } from '@vyzorix/common/reporter.js';
+import { StcGotoLine } from '@vyzorix/wx/stc.js';
 import type { BOARD } from '../board.js';
 import { DRC_RULES_PARSER } from '../drc/drc_rule_parser.js';
 import { type DRC_RULE, IsComponentClassSelector } from '../drc/drc_rule.js';
 import { PANEL_SETUP_RULES_BASE } from './panel_setup_rules_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The page's text: the project's .kicad_dru, which the frame hands in. */
 export interface CustomRules {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FILE_HISTORY (`common/file_history.cpp`, `include/file_history.h`), ported —
@@ -60,10 +60,10 @@
  * Still to be retro-fitted: the Assign Footprints dialog and gerbview's four
  * separate histories, when those branches land.
  */
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `MAX_FILE_HISTORY_SIZE` (`include/id.h:50`). The hard ceiling the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GRAPHICS_IMPORTER_PCBNEW, the half of graphics import that knows about
@@ -39,17 +39,17 @@ import {
   type IMPORTED_STROKE,
   COLOR4D_UNSPECIFIED,
   setupSplineOrLine,
-} from '@ziroeda/common/import_gfx/graphics_importer.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ARC_HIGH_DEF, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNormI, type Vec2, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+} from '@vyzorix/common/import_gfx/graphics_importer.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ARC_HIGH_DEF, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNormI, type Vec2, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { BOARD_ITEM_CONTAINER } from '../board_item_container.js';
 import { PCB_SHAPE } from '../pcb_shape.js';

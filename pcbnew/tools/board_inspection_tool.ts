@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_INSPECTION_TOOL` (`pcbnew/tools/board_inspection_tool.cpp`,
@@ -14,37 +14,37 @@
  * builds those reports from the view board through the functions in the
  * second half of this file (from `describeSelected` down).
  */
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { type EDA_DRAW_FRAME_LIKE, type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { type EDA_DRAW_FRAME_LIKE, type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   type DIALOG_BOOK_REPORTER,
   WX_HTML_REPORT_BOX_REPORTER,
-} from '@ziroeda/common/dialogs/dialog_book_reporter.js';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { MALFORMED_COURTYARDS } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { RC_ITEM } from '@ziroeda/common/rc_item.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
-import * as KIPLATFORM_UI from '@ziroeda/kiplatform/ui.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { IsCopperLayer, IsFrontLayer } from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/common/dialogs/dialog_book_reporter.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { MALFORMED_COURTYARDS } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { RC_ITEM } from '@vyzorix/common/rc_item.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
+import * as KIPLATFORM_UI from '@vyzorix/kiplatform/ui.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { IsCopperLayer, IsFrontLayer } from '@vyzorix/common/layer_id.js';
 import type { PCB_GROUP } from '../pcb_group.js';
 import type { ZONE } from '../zone.js';
 import { ZONE_CONNECTION } from '../zones.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { pickerEndState } from '@ziroeda/common/tool/picker_tool.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { Vec2 as VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { pickerEndState } from '@vyzorix/common/tool/picker_tool.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { Vec2 as VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -64,9 +64,9 @@ import { DRC_ENGINE } from '../drc/drc_engine.js';
 import { PCB_DRC_CODE } from '../drc/drc_item.js';
 import { type DRC_CONSTRAINT, DRC_CONSTRAINT_T } from '../drc/drc_rule.js';
 import { PAD_ATTRIB } from '../padstack.js';
-import { EscapeHTML } from '@ziroeda/common/string_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { EscapeHTML } from '@vyzorix/common/string_utils.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * What BOARD_INSPECTION_TOOL asks of `PCB_EDIT_FRAME` beyond PCB_BASE_EDIT_FRAME.

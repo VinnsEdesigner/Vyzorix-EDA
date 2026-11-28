@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PCB_EDIT_FRAME half of PCB_CONTROL's display modes: the ratsnest
@@ -11,25 +11,25 @@
  * only for the zone mode and the board flip.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import {
   HIGH_CONTRAST_MODE,
   LAYER_PAIR,
   LAYER_PAIR_INFO,
   RATSNEST_MODE,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { PCB_DISPLAY_OPTIONS } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { PCB_DISPLAY_OPTIONS } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 
 beforeAll(() => {
   installPgm();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * BITMAP2CMP_PANEL, IMAGE_SIZE, DROP_FILE, BITMAP2CMP_FRAME,
  * BITMAP2CMP_CONTROL and BITMAP2CMP_SETTINGS, without a DOM.
@@ -10,13 +10,13 @@
  * prints. Where a derivation is not obvious it is spelled out beside the value.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { WX_IMAGE, wxInitAllImageHandlers } from '@ziroeda/wx/wx_image.js';
-import { pngChunk } from '@ziroeda/wx/imagpng.js';
-import { wxStringToDouble } from '@ziroeda/wx/wxstring.js';
-import type { MessageDialogIcon, YesNoResult } from '@ziroeda/common/confirm_types.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import { WX_IMAGE, wxInitAllImageHandlers } from '@vyzorix/wx/wx_image.js';
+import { pngChunk } from '@vyzorix/wx/imagpng.js';
+import { wxStringToDouble } from '@vyzorix/wx/wxstring.js';
+import type { MessageDialogIcon, YesNoResult } from '@vyzorix/common/confirm_types.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import {
   BITMAP2CMP_SETTINGS,
   CreateKiWindow,
@@ -30,7 +30,7 @@ import {
   type BITMAP2CMP_FRAME,
   type BITMAP2CMP_FRAME_UI,
   type IMAGE_FILE,
-} from '@ziroeda/bitmap2component';
+} from '@vyzorix/bitmap2component';
 
 /* ---------------------------------------------------------------------- */
 /* fixtures: real image files, which wxImage::LoadFile decodes              */
@@ -187,7 +187,7 @@ class FakeUi implements BITMAP2CMP_FRAME_UI {
 }
 
 function makeFrame(
-  stored: Partial<import('@ziroeda/bitmap2component').BITMAP2CMP_SETTINGS_JSON> = {},
+  stored: Partial<import('@vyzorix/bitmap2component').BITMAP2CMP_SETTINGS_JSON> = {},
 ): {
   ui: FakeUi;
   frame: BITMAP2CMP_FRAME;

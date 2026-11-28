@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KICAD_MANAGER_FRAME`'s window title and status-bar line, against
@@ -11,27 +11,27 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 import {
   NO_PROJECT_TITLE,
   READ_ONLY_SUFFIX,
   managerTitle,
   projectStatusText,
-} from '@ziroeda/designer/src/home/manager_frame.js';
+} from '@vyzorix/designer/src/home/manager_frame.js';
 
 describe('the title', () => {
   it('is the project’s basename without its extension', () => {
     // title = fn.GetName() (:1296), which drops the extension.
-    expect(managerTitle('demo', 'ZiroEDA')).toBe('demo — ZiroEDA');
-    expect(managerTitle('demo.kicad_pro', 'ZiroEDA')).toBe('demo — ZiroEDA');
+    expect(managerTitle('demo', 'Vyzorix EDA')).toBe('demo — Vyzorix EDA');
+    expect(managerTitle('demo.kicad_pro', 'Vyzorix EDA')).toBe('demo — Vyzorix EDA');
   });
 
   it('is "[no project loaded]" with no project', () => {
     // _( "[no project loaded]" ) (:1304), brackets and all - not "No project".
     expect(NO_PROJECT_TITLE).toBe('[no project loaded]');
-    expect(managerTitle(null, 'ZiroEDA')).toBe('[no project loaded] — ZiroEDA');
-    expect(managerTitle(undefined, 'ZiroEDA')).toBe('[no project loaded] — ZiroEDA');
-    expect(managerTitle('   ', 'ZiroEDA')).toBe('[no project loaded] — ZiroEDA');
+    expect(managerTitle(null, 'Vyzorix EDA')).toBe('[no project loaded] — Vyzorix EDA');
+    expect(managerTitle(undefined, 'Vyzorix EDA')).toBe('[no project loaded] — Vyzorix EDA');
+    expect(managerTitle('   ', 'Vyzorix EDA')).toBe('[no project loaded] — Vyzorix EDA');
   });
 
   it('appends " [Read Only]" after the name, before the app', () => {
@@ -40,12 +40,12 @@ describe('the title', () => {
     //         title += wxS( " " ) + _( "[Read Only]" );
     // (:1296-1299) - inside the name half, not after the app name.
     expect(READ_ONLY_SUFFIX).toBe('[Read Only]');
-    expect(managerTitle('demo', 'ZiroEDA', true)).toBe('demo [Read Only] — ZiroEDA');
+    expect(managerTitle('demo', 'Vyzorix EDA', true)).toBe('demo [Read Only] — Vyzorix EDA');
   });
 
   it('does not append the suffix when there is no project to be read-only', () => {
     // The else branch has no suffix at all.
-    expect(managerTitle(null, 'ZiroEDA', true)).toBe('[no project loaded] — ZiroEDA');
+    expect(managerTitle(null, 'Vyzorix EDA', true)).toBe('[no project loaded] — Vyzorix EDA');
   });
 
   it('separates with an em dash and one space either side', () => {
@@ -98,9 +98,9 @@ describe('in another language', () => {
   afterEach(() => wxTranslations.Get().SetCatalog(null));
 
   it("translates the title's two phrases and leaves the names alone", () => {
-    expect(managerTitle(null, 'ZiroEDA')).toBe('[Kein Projekt geladen] — ZiroEDA');
-    expect(managerTitle('demo', 'ZiroEDA', true)).toBe('demo [Nur lesbar] — ZiroEDA');
-    expect(managerTitle('demo', 'ZiroEDA')).toBe('demo — ZiroEDA');
+    expect(managerTitle(null, 'Vyzorix EDA')).toBe('[Kein Projekt geladen] — Vyzorix EDA');
+    expect(managerTitle('demo', 'Vyzorix EDA', true)).toBe('demo [Nur lesbar] — Vyzorix EDA');
+    expect(managerTitle('demo', 'Vyzorix EDA')).toBe('demo — Vyzorix EDA');
   });
 
   it('formats the status line through the translated format', () => {

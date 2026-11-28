@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic Setup dialog. Counterpart: `eeschema/dialogs/dialog_schematic_setup.cpp`
@@ -16,7 +16,7 @@
 
 import { useState, type JSX } from 'react';
 import { DEFAULT_PIN_MAP, DEFAULT_SEVERITIES, type ErcSettings } from '../index.js';
-import { PagedDialog, type PagedDialogSection } from '@ziroeda/common/widgets/paged_dialog.js';
+import { PagedDialog, type PagedDialogSection } from '@vyzorix/common/widgets/paged_dialog.js';
 import {
   defaultAnnotation,
   defaultBomPresets,
@@ -29,19 +29,19 @@ import { readSchematicSetupText } from '../project_settings.js';
 import { DialogSchImportSettings, type SchImportOptions } from './dialog_sch_import_settings.js';
 import { PanelSetupSeverities } from './panel_setup_severities.js';
 import { PanelSetupPinmap } from './panel_setup_pinmap.js';
-import { PanelTextVariables } from '@ziroeda/common/dialogs/panel_text_variables.js';
+import { PanelTextVariables } from '@vyzorix/common/dialogs/panel_text_variables.js';
 import { PanelTemplateFieldnames } from './panel_template_fieldnames.js';
 import { PanelEeschemaAnnotationOptions } from './panel_eeschema_annotation_options.js';
 import { PanelSetupFormatting, validateFormatting } from './panel_setup_formatting.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
 import { PanelBomPresets } from './panel_bom_presets.js';
 import { PanelSetupBuses } from './panel_setup_buses.js';
-import { PanelSetupNetclasses } from '@ziroeda/common/dialogs/panel_setup_netclasses.js';
+import { PanelSetupNetclasses } from '@vyzorix/common/dialogs/panel_setup_netclasses.js';
 import {
   PanelEmbeddedFiles,
   type EmbeddedFile,
-} from '@ziroeda/common/dialogs/panel_embedded_files.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/dialogs/panel_embedded_files.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // The dialog's data model lives in schematic_settings.ts (KiCad's
 // SCHEMATIC_SETTINGS data/UI split); re-exported for existing importers.

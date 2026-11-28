@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * `EESCHEMA_APP` (`@ziroeda/eeschema/browser/eeschema_app.ts`): what the Schematic
+ * `EESCHEMA_APP` (`@vyzorix/eeschema/browser/eeschema_app.ts`): what the Schematic
  * Editor's window reaches through the app object, wired to what designer
  * actually has — the same job `pcb/pcbnew_app.tsx` does for `PCBNEW_APP` and
  * `cvpcb_app.tsx` for `CVPCB_APP`. `eeschema` never imports `designer`; this
  * is the one file that answers its interface.
  */
-import { registerAiBridge } from '@ziroeda/ai';
-import { schBridge } from '@ziroeda/ai/sch_bridge.js';
-import type { SchScriptApi } from '@ziroeda/eeschema';
+import { registerAiBridge } from '@vyzorix/ai';
+import { schBridge } from '@vyzorix/ai/sch_bridge.js';
+import type { SchScriptApi } from '@vyzorix/eeschema';
 import { useMemo } from 'react';
-import type { EESCHEMA_APP } from '@ziroeda/eeschema/browser/eeschema_app.js';
+import type { EESCHEMA_APP } from '@vyzorix/eeschema/browser/eeschema_app.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { OpenFileDialog } from '../../fs/OpenFileDialog.js';
 import { SaveAsDialog } from '../../fs/SaveAsDialog.js';
@@ -29,20 +29,20 @@ import { applyHotkeyOverrides } from './hotkey_list.js';
 import { useProjectSync } from '../../sync/ProjectSyncProvider.js';
 import { useAuth } from '../../auth/AuthProvider.js';
 import { PresencePanel } from '../../ui/PresencePanel.js';
-import { DialogAssignFootprints } from '@ziroeda/cvpcb/cvpcb_mainframe_ui.js';
+import { DialogAssignFootprints } from '@vyzorix/cvpcb/cvpcb_mainframe_ui.js';
 import { useCvpcbApp } from './cvpcb_app.js';
 import { DialogSymbolChooser } from './dialogs/dialog_symbol_chooser.js';
 import { DialogRescueEach } from './dialogs/dialog_rescue_each.js';
-import { SymbolChooserFrame } from '@ziroeda/eeschema/symbol_chooser_frame.js';
+import { SymbolChooserFrame } from '@vyzorix/eeschema/symbol_chooser_frame.js';
 import { SYMBOL_CHOOSER_APP } from './symbol_chooser_app.js';
 import {
   CROSS_PROBE_FLASH_INTERVAL_MS,
   CROSS_PROBE_FLASH_LAST_PHASE,
   crossProbeFlashSelection,
   crossProbeViewChange,
-} from '@ziroeda/pcbnew/cross-probing.js';
+} from '@vyzorix/pcbnew/cross-probing.js';
 import type { ComponentProps, JSX } from 'react';
-import { SchematicEditor } from '@ziroeda/eeschema/sch_edit_frame_ui.js';
+import { SchematicEditor } from '@vyzorix/eeschema/sch_edit_frame_ui.js';
 
 /** CvPcb's window with the program's own `CVPCB_APP` — a component so the
  *  `useCvpcbApp()` hook runs inside it. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MIGRATE_3D_MODELS_BASE` (pcbnew/dialogs/dialog_migrate_3d_models_base.cpp): the
@@ -7,8 +7,8 @@
  * right, and Replace Models / Keep Existing under them.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { Button, ListCtrl, Panel, StaticText } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { Button, ListCtrl, Panel, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALL,
   wxEXPAND,
@@ -17,10 +17,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { SplitterWindow } from '@ziroeda/wx/splitter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { SplitterWindow } from '@vyzorix/wx/splitter.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_MIGRATE_3D_MODELS_BASE_PROPS {
   m_missingList: {

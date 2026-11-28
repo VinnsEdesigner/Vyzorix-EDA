@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/board_editor_control.cpp`: the board editor's own tool.
@@ -13,28 +13,28 @@
  * time.
  */
 import type { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { ORIGIN_VIEWITEM } from '@ziroeda/common/origin_viewitem.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { ORIGIN_VIEWITEM } from '@vyzorix/common/origin_viewitem.js';
 import { BOARD_EDITOR_CONTROL_GenD356File } from '../exporters/export_d356.js';
 import { RecreateCmpFile } from '../exporters/export_footprint_associations.js';
 import { BOARD_EDITOR_CONTROL_ExportGenCAD } from '../exporters/export_gencad.js';
-import { footprintAssignmentFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { JOB_EXPORT_PCB_ODB, ODB_UNITS } from '@ziroeda/common/jobs/job_export_pcb_odb.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
+import { footprintAssignmentFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { JOB_EXPORT_PCB_ODB, ODB_UNITS } from '@vyzorix/common/jobs/job_export_pcb_odb.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
 import { GenerateODBPPFiles } from '../dialogs/dialog_export_odbpp.js';
 import { HYPERLYNX_EXPORTER } from '../exporters/export_hyperlynx.js';
 import { EXPORTER_VRML } from '../exporters/exporter_vrml.js';
 import type { ZONE_FILLER_TOOL } from './zone_filler_tool.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { type RESET_REASON, RESET_REASON as RESET } from '@ziroeda/common/tool/tool_base.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { toVECTOR2I, type Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { type RESET_REASON, RESET_REASON as RESET } from '@vyzorix/common/tool/tool_base.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { toVECTOR2I, type Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
@@ -43,40 +43,40 @@ import { PCB_TOOL_BASE } from './pcb_tool_base.js';
 import { BOARD_COMMIT, SKIP_TEARDROPS } from '../board_commit.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
-import { CHANGE_TYPE } from '@ziroeda/common/commit.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { EVENTS } from '@ziroeda/common/tool/actions.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { BUT_LEFT, BUT_RIGHT } from '@ziroeda/common/tool/tool_event.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { CHANGE_TYPE } from '@vyzorix/common/commit.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { EVENTS } from '@vyzorix/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { BUT_LEFT, BUT_RIGHT } from '@vyzorix/common/tool/tool_event.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { FOOTPRINT } from '../footprint.js';
 import { IsZoneFillAction } from './pcb_picker_tool.js';
-import { DS_PROXY_UNDO_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_undo_item.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST } from '@ziroeda/common/undo_redo_container.js';
-import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
+import { DS_PROXY_UNDO_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_undo_item.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST } from '@vyzorix/common/undo_redo_container.js';
+import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
 import { DoSetDrillOrigin } from './pcb_origins.js';
-import { ACTION_MENU, type TOOL_INTERACTIVE_LIKE } from '@ziroeda/common/tool/action_menu.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+import { ACTION_MENU, type TOOL_INTERACTIVE_LIKE } from '@vyzorix/common/tool/action_menu.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import { PCB_SELECTION_CONDITIONS } from './pcb_selection_conditions.js';
 import { ZONE } from '../zone.js';
 import { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import type { BOARD } from '../board.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import { DRAWING_MODE, type DRAWING_TOOL } from './drawing_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `BOARD_EDITOR_CONTROL::TrackWidthInc` / `TrackWidthDec`

@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_SHAPE_PROPERTIES (dialog_shape_properties.cpp), schematic branch, on a live shape: the
  * border and fill shown, OK as one "Edit <shape>" commit, no border as width -1.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { DIALOG_SHAPE_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_shape_properties.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_RULE_AREA } from '@ziroeda/eeschema/sch_rule_area.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { DIALOG_SHAPE_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_shape_properties.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_RULE_AREA } from '@vyzorix/eeschema/sch_rule_area.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

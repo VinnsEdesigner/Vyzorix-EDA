@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reader for the KiCad (s-expression) netlist. Counterpart:
@@ -28,9 +28,9 @@
  */
 
 import { kiidFromName } from '../kiid.js';
-import { parse } from '@ziroeda/sexpr/parser.js';
-import { head, isList, type SList } from '@ziroeda/sexpr/types.js';
-import { arg, args, childNamed, childrenNamed } from '@ziroeda/sexpr/query.js';
+import { parse } from '@vyzorix/sexpr/parser.js';
+import { head, isList, type SList } from '@vyzorix/sexpr/types.js';
+import { arg, args, childNamed, childrenNamed } from '@vyzorix/sexpr/query.js';
 import { COMPONENT, NETLIST, type NETLIST_GROUP, type UNIT_INFO } from './netlist.js';
 
 /** The child lists of a node (the netlist has no bare atoms below the leaves). */

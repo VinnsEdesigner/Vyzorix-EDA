@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_PREVIEW_3D_MODEL::UpdateDummyFootprint: the canvas draws a COPY of the
@@ -8,15 +8,15 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT, FP_3DMODEL } from '@ziroeda/pcbnew/footprint.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT, FP_3DMODEL } from '@vyzorix/pcbnew/footprint.js';
 
 const seen: (BOARD | null)[] = [];
 
-vi.mock('@ziroeda/designer/src/editors/pcb/widgets/footprint_preview_3d.js', async (orig) => {
+vi.mock('@vyzorix/designer/src/editors/pcb/widgets/footprint_preview_3d.js', async (orig) => {
   const real =
     await orig<
-      typeof import('@ziroeda/designer/src/editors/pcb/widgets/footprint_preview_3d.js')
+      typeof import('@vyzorix/designer/src/editors/pcb/widgets/footprint_preview_3d.js')
     >();
   return {
     ...real,
@@ -27,7 +27,7 @@ vi.mock('@ziroeda/designer/src/editors/pcb/widgets/footprint_preview_3d.js', asy
   };
 });
 
-import { FootprintModelPreview3D } from '@ziroeda/designer/src/editors/pcb/widgets/footprint_model_preview_3d.js';
+import { FootprintModelPreview3D } from '@vyzorix/designer/src/editors/pcb/widgets/footprint_model_preview_3d.js';
 
 afterEach(() => {
   cleanup();

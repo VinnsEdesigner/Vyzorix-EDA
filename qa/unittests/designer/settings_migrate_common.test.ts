@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The stored-settings migration reaches the `common` slice.
  *
@@ -39,36 +39,36 @@ afterEach(() => {
 
 describe('migrateStored and the common slice', { timeout: 60_000 }, () => {
   it('turns off a stored centre-on-zoom on a device stamped 6', async () => {
-    localStorage.setItem('ziroeda.settings_version', '6');
-    localStorage.setItem('ziroeda.common', JSON.stringify({ input: { center_on_zoom: true } }));
+    localStorage.setItem('vyzorix.settings_version', '6');
+    localStorage.setItem('vyzorix.common', JSON.stringify({ input: { center_on_zoom: true } }));
     vi.resetModules();
-    const mod = await import('@ziroeda/designer/src/prefs/settings.js');
+    const mod = await import('@vyzorix/designer/src/prefs/settings.js');
     const m = new mod.SettingsManager();
     expect(m.common.input.center_on_zoom).toBe(false);
     // ...and it is written back, so the next load does not depend on it again.
-    expect(JSON.parse(localStorage.getItem('ziroeda.common') ?? '{}').input.center_on_zoom).toBe(
+    expect(JSON.parse(localStorage.getItem('vyzorix.common') ?? '{}').input.center_on_zoom).toBe(
       false,
     );
-    expect(localStorage.getItem('ziroeda.settings_version')).toBe(String(mod.SETTINGS_VERSION));
+    expect(localStorage.getItem('vyzorix.settings_version')).toBe(String(mod.SETTINGS_VERSION));
   });
 
   it('runs the v5 dimming correction from localStorage as well', async () => {
-    localStorage.setItem('ziroeda.settings_version', '4');
+    localStorage.setItem('vyzorix.settings_version', '4');
     localStorage.setItem(
-      'ziroeda.common',
+      'vyzorix.common',
       JSON.stringify({ appearance: { hicontrast_dimming_factor: 80 } }),
     );
     vi.resetModules();
-    const mod = await import('@ziroeda/designer/src/prefs/settings.js');
+    const mod = await import('@vyzorix/designer/src/prefs/settings.js');
     const m = new mod.SettingsManager();
     expect(m.common.appearance.hicontrast_dimming_factor).toBeCloseTo(0.8, 10);
   });
 
   it('keeps a centre-on-zoom ticked again after the migration', async () => {
-    localStorage.setItem('ziroeda.settings_version', '7');
-    localStorage.setItem('ziroeda.common', JSON.stringify({ input: { center_on_zoom: true } }));
+    localStorage.setItem('vyzorix.settings_version', '7');
+    localStorage.setItem('vyzorix.common', JSON.stringify({ input: { center_on_zoom: true } }));
     vi.resetModules();
-    const mod = await import('@ziroeda/designer/src/prefs/settings.js');
+    const mod = await import('@vyzorix/designer/src/prefs/settings.js');
     const m = new mod.SettingsManager();
     expect(m.common.input.center_on_zoom).toBe(true);
   });

@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eda_item.h` / `common/eda_item.cpp`: `EDA_ITEM`, a base class for most
  * all the KiCad significant classes used in schematics and boards.
  */
 
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { EMBEDDED_FILES } from './embedded_files.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import type { EDA_GROUP } from './eda_group.js';
 import type { ORIGIN_TRANSFORMS } from './origin_transforms.js';
 import {
@@ -42,7 +42,7 @@ import { ENUM_MAP, NO_SETTER, PROPERTY_ENUM } from './properties/property.js';
 import { PROPERTY_MANAGER, REGISTER_TYPE } from './properties/property_mgr.js';
 import { VIEW_ITEM } from './view/view_item.js';
 import type { MSG_PANEL_ITEM } from './widgets/msgpanel.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export enum INSPECT_RESULT {
   QUIT = 0,

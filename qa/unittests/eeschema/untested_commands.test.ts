@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The `EditCommand` factories that no test called (#407), found by the
@@ -10,12 +10,12 @@
  * undo puts it back byte for byte, redo puts it forward again.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { setSymbolsCommand } from '@ziroeda/eeschema/annotate.js';
-import { replaceSheetPin } from '@ziroeda/eeschema/tools/sch_sheet_pin_tool.js';
-import type { EditCommand } from '@ziroeda/eeschema/tools/command.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { setSymbolsCommand } from '@vyzorix/eeschema/annotate.js';
+import { replaceSheetPin } from '@vyzorix/eeschema/tools/sch_sheet_pin_tool.js';
+import type { EditCommand } from '@vyzorix/eeschema/tools/command.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const FIXTURE = `(kicad_sch (version 20250114) (generator "test") (paper "A4")
   (lib_symbols

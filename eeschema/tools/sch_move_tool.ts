@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/tools/sch_move_tool.{h,cpp}`: SCH_MOVE_TOOL on the live model - move, drag, break and
@@ -12,7 +12,7 @@
  *    insertion of new bend lines matter, never their iteration order across items.
  *  - wxGetKeyState( WXK_CONTROL ) is the DOM's key state (common/wx/wx_event.ts wxGetKeyState).
  */
-import { type EDA_ITEM, RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { type EDA_ITEM, RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   BRIGHTENED,
   ENDPOINT,
@@ -25,19 +25,19 @@ import {
   SELECTED_BY_DRAG,
   STARTPOINT,
   STRUCT_DELETED,
-} from '@ziroeda/common/eda_item_flags.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ACTIONS, CURSOR_EVENT_TYPE, type INCREMENT } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ACTIONS, CURSOR_EVENT_TYPE, type INCREMENT } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
@@ -49,19 +49,19 @@ import {
   TC_KEYBOARD,
   TC_MOUSE,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { wxGetKeyState } from '@ziroeda/wx/wx_event.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { CHANGE_TYPE } from '@ziroeda/common/commit.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { wxGetKeyState } from '@vyzorix/wx/wx_event.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { CHANGE_TYPE } from '@vyzorix/common/commit.js';
 import { id_eeschema_frm } from '../eeschema_id.js';
 import { AnalyzePoint, PreviewJunctions } from '../junction_helpers.js';
 import { SCH_COLLECTOR } from '../sch_collectors.js';
@@ -96,7 +96,7 @@ import { SCH_DRAG_NET_COLLISION_MONITOR } from './sch_drag_net_collision.js';
 import { SCH_LINE_WIRE_BUS_TOOL } from './sch_line_wire_bus_tool.js';
 import { SCH_SELECTION } from './sch_selection.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // For adding to or removing from selections
 const QUIET_MODE = true;

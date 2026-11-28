@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * File > Open Project: double-clicking a project opens it.
  *
@@ -14,9 +14,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FileChooser } from '@ziroeda/designer/src/fs/FileChooser.js';
-import type { ChooserPlace } from '@ziroeda/designer/src/fs/chooser_types.js';
-import { listFileSystem } from '@ziroeda/designer/src/fs/list_fs.js';
+import { FileChooser } from '@vyzorix/designer/src/fs/FileChooser.js';
+import type { ChooserPlace } from '@vyzorix/designer/src/fs/chooser_types.js';
+import { listFileSystem } from '@vyzorix/designer/src/fs/list_fs.js';
 
 afterEach(cleanup);
 

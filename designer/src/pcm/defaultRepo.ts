@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The bundled default repository.
@@ -470,7 +470,7 @@ const LIB_POWER = `(kicad_symbol_lib
 
 // ---- the repository ----------------------------------------------------------
 
-const ZIRO: Contact = { name: 'ZiroEDA', contact: { web: 'https://github.com/ziroeda' } };
+const VYZORIX: Contact = { name: 'Vyzorix EDA', contact: { web: 'https://github.com/vyzorix' } };
 
 /**
  * The symbol libraries bundled below are KiCad's official library content, not
@@ -513,7 +513,7 @@ function libPkg(
     description,
     descriptionFull: `Symbol library "${libraries.map((l) => l.name).join(', ')}" for the Symbol Editor.`,
     author: KICAD_LIBRARIES,
-    maintainer: ZIRO,
+    maintainer: VYZORIX,
     license: KICAD_LIBRARY_LICENSE,
     resources: KICAD_LIBRARY_RESOURCES,
     category: 'Symbols',
@@ -525,53 +525,53 @@ function libPkg(
 
 const PACKAGES: RepoPackage[] = [
   libPkg(
-    'com.ziroeda.lib.passives',
+    'com.vyzorix.lib.passives',
     'Basic Passives',
     'A starter symbol library: resistor, capacitor and inductor.',
-    [{ name: 'ZiroEDA_Passives', text: LIB_PASSIVES }],
+    [{ name: 'Vyzorix EDA_Passives', text: LIB_PASSIVES }],
     ['resistor', 'capacitor', 'inductor', 'passive'],
   ),
   libPkg(
-    'com.ziroeda.lib.led',
+    'com.vyzorix.lib.led',
     'LED',
     'A single-symbol library with a light-emitting diode.',
-    [{ name: 'ZiroEDA_LED', text: LIB_LED }],
+    [{ name: 'Vyzorix EDA_LED', text: LIB_LED }],
     ['led', 'diode', 'light'],
   ),
   libPkg(
-    'com.ziroeda.lib.diode',
+    'com.vyzorix.lib.diode',
     'Diodes',
     'Diode, Zener and Schottky symbols.',
-    [{ name: 'ZiroEDA_Diode', text: LIB_DIODE }],
+    [{ name: 'Vyzorix EDA_Diode', text: LIB_DIODE }],
     ['diode', 'zener', 'schottky'],
   ),
   libPkg(
-    'com.ziroeda.lib.connector',
+    'com.vyzorix.lib.connector',
     'Connectors',
     'Generic single-row connectors (2- and 3-pin).',
-    [{ name: 'ZiroEDA_Connector', text: LIB_CONNECTOR }],
+    [{ name: 'Vyzorix EDA_Connector', text: LIB_CONNECTOR }],
     ['connector', 'header', 'pins'],
   ),
   libPkg(
-    'com.ziroeda.lib.transistor',
+    'com.vyzorix.lib.transistor',
     'Transistors',
     'Bipolar transistors: NPN and PNP (BCE).',
-    [{ name: 'ZiroEDA_Transistor', text: LIB_TRANSISTOR }],
+    [{ name: 'Vyzorix EDA_Transistor', text: LIB_TRANSISTOR }],
     ['transistor', 'npn', 'pnp', 'bjt'],
   ),
   libPkg(
-    'com.ziroeda.lib.power',
+    'com.vyzorix.lib.power',
     'Power Symbols',
     'Power and ground symbols: GND, VCC, +5V, +3V3.',
-    [{ name: 'ZiroEDA_Power', text: LIB_POWER }],
+    [{ name: 'Vyzorix EDA_Power', text: LIB_POWER }],
     ['power', 'ground', 'gnd', 'vcc'],
   ),
 ];
 
 export const DEFAULT_REPOSITORY: Repository = {
   url: '',
-  name: 'ZiroEDA Default Repository',
+  name: 'Vyzorix EDA Default Repository',
   schemaVersion: 1,
-  maintainer: ZIRO,
+  maintainer: VYZORIX,
   packages: PACKAGES,
 };

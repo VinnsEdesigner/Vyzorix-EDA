@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pads/pads_parser.cpp` / `.h`: `PADS_IO::PARSER`, the PADS
@@ -15,9 +15,9 @@
  * (the byte order of the keys) wherever the C++ iterates one.
  */
 
-import { ParseDouble, ParseInt } from '@ziroeda/common/io/pads/pads_common.js';
-import { ISTRINGSTREAM } from '@ziroeda/libc/sstream.js';
-import { cos, sin, atan2 } from '@ziroeda/libc/libm.js';
+import { ParseDouble, ParseInt } from '@vyzorix/common/io/pads/pads_common.js';
+import { ISTRINGSTREAM } from '@vyzorix/libc/sstream.js';
+import { cos, sin, atan2 } from '@vyzorix/libc/libm.js';
 
 const INT_MIN = -2147483648;
 const INT_MAX = 2147483647;

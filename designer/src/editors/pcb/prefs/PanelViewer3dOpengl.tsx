@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > 3D Viewer > Realtime Renderer — `PANEL_3D_OPENGL_OPTIONS`
@@ -30,11 +30,11 @@
  * port has, and Akshay's call was to leave it.
  */
 import type { JSX } from 'react';
-import { Check, ColorRow, Group, Sel } from '@ziroeda/common/dialogs/pref_controls.js';
+import { Check, ColorRow, Group, Sel } from '@vyzorix/common/dialogs/pref_controls.js';
 import { VIEWER3D_RENDER_DEFAULTS } from '../../../prefs/settings.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `m_choiceAntiAliasingChoices` (`panel_3D_opengl_options_base.cpp:48`) against

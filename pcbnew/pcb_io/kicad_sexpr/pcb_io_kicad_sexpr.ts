@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_IO_KICAD_SEXPR` (pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp):
@@ -9,26 +9,26 @@
  * here; `FormatBoardToFormatter` and `Format( aItem )` are the writer.
  */
 
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { CTL_OMIT_COLOR, CTL_OMIT_HYPERLINK } from '@ziroeda/common/ctl_flags.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { CTL_OMIT_COLOR, CTL_OMIT_HYPERLINK } from '@vyzorix/common/ctl_flags.js';
 import {
   type FileDataType,
   FormatAngle,
   FormatInternalUnits,
   pcbIUScale,
-} from '@ziroeda/common/eda_units.js';
-import { CALLBACK_GAL } from '@ziroeda/common/callback_gal.js';
-import { GENERATOR } from '@ziroeda/common/generator.js';
+} from '@vyzorix/common/eda_units.js';
+import { CALLBACK_GAL } from '@vyzorix/common/callback_gal.js';
+import { GENERATOR } from '@vyzorix/common/generator.js';
 import {
   FormatBool,
   FormatOptBool,
   FormatStreamData,
   FormatUuid,
-} from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { kiidPathAsString } from '@ziroeda/common/kiid.js';
+} from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { kiidPathAsString } from '@vyzorix/common/kiid.js';
 import {
   B_Adhes,
   B_CrtYd,
@@ -49,22 +49,22 @@ import {
   MAX_CU_LAYERS,
   PCB_LAYER_ID,
   User_1,
-} from '@ziroeda/common/layer_id.js';
-import { LAYER_RANGE } from '@ziroeda/common/layer_range.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/layer_id.js';
+import { LAYER_RANGE } from '@vyzorix/common/layer_range.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   type OUTPUTFORMATTER,
   PRETTIFIED_STRING_FORMATTER,
   STRING_FORMATTER,
-} from '@ziroeda/common/richio.js';
-import { IO_ERROR, THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IGNORE_PARENT_GROUP } from '@ziroeda/common/eda_item.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { ReplaceIllegalFileNameChars } from '@ziroeda/common/string_utils.js';
-import { KiCadFootprintFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import { TimestampDir } from '@ziroeda/kiplatform/io.js';
+} from '@vyzorix/common/richio.js';
+import { IO_ERROR, THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IGNORE_PARENT_GROUP } from '@vyzorix/common/eda_item.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { ReplaceIllegalFileNameChars } from '@vyzorix/common/string_utils.js';
+import { KiCadFootprintFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import { TimestampDir } from '@vyzorix/kiplatform/io.js';
 import {
   wxDirEnumerate,
   wxDirExists,
@@ -77,26 +77,26 @@ import {
   wxRemoveDirTree,
   wxRemoveFile,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import type { PCBNEW_SETTINGS } from '../../pcbnew_settings.js';
 import { PCB_IO, type PCB_IO_PROPERTIES } from '../pcb_io.js';
-import { FormatDouble2Str, formatF, formatG } from '@ziroeda/common/string_utils.js';
+import { FormatDouble2Str, formatF, formatG } from '@vyzorix/common/string_utils.js';
 import {
   RECT_CHAMFER_BOTTOM_LEFT,
   RECT_CHAMFER_BOTTOM_RIGHT,
   RECT_CHAMFER_TOP_LEFT,
   RECT_CHAMFER_TOP_RIGHT,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
 import {
   ANGLE_0,
   ANGLE_45,
   ANGLE_90,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD } from '../../board.js';
 import { BOARD_ITEM, ZONE_LAYER_OVERRIDE } from '../../board_item.js';
 import { LAYER, LAYER_T } from '../../board_types.js';
@@ -167,9 +167,9 @@ import {
   PCB_IO_KICAD_SEXPR_PARSER,
   SEXPR_BOARD_FILE_VERSION,
 } from './pcb_io_kicad_sexpr_parser.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `GetMajorMinorVersion()`: the `generator_version` a 10.0.x build writes. */
 export const MAJOR_MINOR_VERSION = '10.0';

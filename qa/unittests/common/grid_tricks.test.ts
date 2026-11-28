@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `WX_GRID` (common/widgets/wx_grid.tsx) and `GRID_TRICKS` (common/
  * grid_tricks.ts) over the headless wxGrid. Each expectation is the C++ walked
@@ -8,17 +8,17 @@
  * paste_text (wxTOKEN_RET_EMPTY), toggleCell, the key hooks and the menus.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { GetClipboardText, SaveClipboard } from '@ziroeda/common/clipboard.js';
+import { GetClipboardText, SaveClipboard } from '@vyzorix/common/clipboard.js';
 import {
   GRID_TRICKS,
   GRIDTRICKS_FIRST_SHOWHIDE,
   GRIDTRICKS_ID_CUT,
   GRIDTRICKS_ID_DELETE,
   GRIDTRICKS_ID_PASTE,
-} from '@ziroeda/common/grid_tricks.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/grid_tricks.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_CELL_CHANGING,
@@ -30,8 +30,8 @@ import {
   wxGridEvent,
   wxGridSelectionModes,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import type { wxMenu } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import type { wxMenu } from '@vyzorix/wx/menu.js';
 import {
   WXK,
   wxEVT_CHAR_HOOK,
@@ -39,7 +39,7 @@ import {
   wxEVT_UPDATE_UI,
   wxKeyEvent,
   wxUpdateUIEvent,
-} from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/wx/wx_event.js';
 
 /** A 3x3 WX_GRID reading "rc" in each cell, with GRID_TRICKS on it. */
 function make(

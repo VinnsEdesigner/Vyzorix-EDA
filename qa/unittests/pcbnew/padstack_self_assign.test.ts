@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PADSTACK::operator=` is safe for `*this = *this`: `doPushPadProperties`
@@ -7,8 +7,8 @@
  * the source pad included.
  */
 import { describe, expect, it } from 'vitest';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_SHAPE, PADSTACK } from '@ziroeda/pcbnew/padstack.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_SHAPE, PADSTACK } from '@vyzorix/pcbnew/padstack.js';
 
 describe('PADSTACK assignment', () => {
   it('a padstack assigned to itself keeps its copper layer properties', () => {

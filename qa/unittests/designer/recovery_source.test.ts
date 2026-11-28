@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The crash-recovery snapshot.
  *
@@ -11,9 +11,9 @@
  * invited to discard their work.
  */
 import { describe, it, expect } from 'vitest';
-import { recoverySnapshotFrom } from '@ziroeda/designer/src/home/recovery_source.js';
-import { recoveryZip } from '@ziroeda/designer/src/home/recovery.js';
-import { expandArchive } from '@ziroeda/designer/src/home/project_archiver.js';
+import { recoverySnapshotFrom } from '@vyzorix/designer/src/home/recovery_source.js';
+import { recoveryZip } from '@vyzorix/designer/src/home/recovery.js';
+import { expandArchive } from '@vyzorix/designer/src/home/project_archiver.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();

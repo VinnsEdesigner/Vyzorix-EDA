@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `CVPCB_MAINFRAME::SaveFootprintAssociation` (cvpcb/readwrite_dlgs.cpp:290):
  * the assignments go to the schematic as a `cvpcb_netlist` in
@@ -7,13 +7,13 @@
  * MAIL_SCH_SAVE, whose answer decides "Schematic saved".
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { CVPCB_MAINFRAME, type CvpcbComponent } from '@ziroeda/cvpcb/cvpcb_mainframe.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { CVPCB_MAINFRAME, type CvpcbComponent } from '@vyzorix/cvpcb/cvpcb_mainframe.js';
 
 class SCH_STUB extends KIWAY_PLAYER {
   readonly received: [MAIL_T, string][] = [];

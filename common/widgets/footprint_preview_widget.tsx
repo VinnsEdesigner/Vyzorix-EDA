@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_PREVIEW_WIDGET` (`include/widgets/footprint_preview_widget.h`,
@@ -15,7 +15,7 @@
  */
 
 import { type JSX, type ReactNode, useEffect, useState } from 'react';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `FOOTPRINT_PREVIEW_PANEL_BASE` as the widget uses it: `DisplayFootprint`'s

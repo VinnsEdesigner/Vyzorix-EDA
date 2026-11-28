@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DS_PROXY_VIEW_ITEM::ViewDraw` (ds_proxy_view_item.cpp:103-152) makes a
@@ -8,16 +8,16 @@
  * settings hold at that draw, on the GAL being drawn on.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
 
 /** A GAL that writes down every draw and colour call it is given. */
 class RECORDING_GAL extends GAL {

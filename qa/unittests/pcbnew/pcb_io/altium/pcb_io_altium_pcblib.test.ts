@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/pcbnew/pcb_io/altium/test_altium_pcblib_import.cpp`: every
@@ -17,12 +17,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import {
   FormatFootprintForLibrary,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_IO_ALTIUM_DESIGNER } from '@ziroeda/pcbnew/pcb_io/altium/pcb_io_altium_designer.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_IO_ALTIUM_DESIGNER } from '@vyzorix/pcbnew/pcb_io/altium/pcb_io_altium_designer.js';
 import { normalizeFootprint, readOracleFile } from '../pcb_io_oracle_support.js';
 
 const DATA = fileURLToPath(

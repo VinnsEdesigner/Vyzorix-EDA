@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ComputeMultiLinePinNumberLayout` (multiline_pin_text.cpp): detects a
@@ -10,9 +10,9 @@ import {
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
   TEXT_ATTRIBUTES,
-} from '@ziroeda/common/font/text_attributes.js';
-import { ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ComputeMultiLinePinNumberLayout } from '@ziroeda/eeschema/multiline_pin_text.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ComputeMultiLinePinNumberLayout } from '@vyzorix/eeschema/multiline_pin_text.js';
 import { describe, expect, it } from 'vitest';
 
 function attrs(overrides: Partial<TEXT_ATTRIBUTES> = {}): TEXT_ATTRIBUTES {

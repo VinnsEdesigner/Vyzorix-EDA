@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Place Next Symbol Unit, counterpart SCH_DRAWING_TOOLS::PlaceNextSymbolUnit:
  * which unit the next placement is, and the copy of the symbol that carries it.
  */
 import { describe, it, expect } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
+import { parse, serialize } from '@vyzorix/sexpr';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
 import {
   cloneSymbolForUnit,
   planNextSymbolUnit,
   unplacedUnits,
   PLACE_NEXT_UNIT_MESSAGES,
-} from '@ziroeda/eeschema/tools/symbol_unit.js';
-import { placeSymbolInstance } from '@ziroeda/eeschema/tools/mutate.js';
-import { moveSymbolTo } from '@ziroeda/eeschema/tools/move.js';
-import { transformSymbol } from '@ziroeda/eeschema/tools/transform.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/symbol_unit.js';
+import { placeSymbolInstance } from '@vyzorix/eeschema/tools/mutate.js';
+import { moveSymbolTo } from '@vyzorix/eeschema/tools/move.js';
+import { transformSymbol } from '@vyzorix/eeschema/tools/transform.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 /** A four-unit part; unit 3 carries a name of its own. */
 const LIB = `(symbol "Amp:LM324"

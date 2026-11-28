@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The board editor's canvas, as `PCB_EDIT_FRAME`'s constructor builds it:
@@ -16,29 +16,29 @@
  * through `PCBNEW_APP`.
  */
 
-import type { DRAW_PANEL_GAL_WINDOW, EDA_DRAW_PANEL_GAL } from '@ziroeda/common/draw_panel_gal.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import type { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import type { DRAW_PANEL_GAL_WINDOW, EDA_DRAW_PANEL_GAL } from '@vyzorix/common/draw_panel_gal.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import type { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { PCB_SELECTION } from '../tools/pcb_selection.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
 import { boardDrawingSheet, PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';
 import type { PCB_DISPLAY_OPTIONS } from '../pcb_painter.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
-import { type KiCursor, kiCursor } from '@ziroeda/common/gal/kicursors.js';
-import { drawPanelWindow } from '@ziroeda/common/gal/gal_window.js';
+import { type KiCursor, kiCursor } from '@vyzorix/common/gal/kicursors.js';
+import { drawPanelWindow } from '@vyzorix/common/gal/gal_window.js';
 
 // ---------------------------------------------------------------------------
 // The wxWindow the panel adopts
 // ---------------------------------------------------------------------------
 
-export { loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
+export { loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
 
 /**
  * `PCB_EDIT_FRAME::PCB_EDIT_FRAME`'s canvas construction: the panel on the

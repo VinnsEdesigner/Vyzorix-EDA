@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /** EDA_VIEW_SWITCHER (common/dialogs/eda_view_switcher.cpp) and its board-editor wiring. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,7 +10,7 @@ import {
   EDA_VIEW_SWITCHER,
   initialSwitcherSelection,
   stepSwitcherSelection,
-} from '@ziroeda/common/dialogs/eda_view_switcher.js';
+} from '@vyzorix/common/dialogs/eda_view_switcher.js';
 
 afterEach(cleanup);
 

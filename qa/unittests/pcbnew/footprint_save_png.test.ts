@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Footprint Editor's File > Export > View as PNG: `FOOTPRINT_EDIT_FRAME::OnSaveFootprintAsPng`
@@ -8,13 +8,13 @@
  * footprint the frame says so. The screenshot is canvas_screenshot.test.ts's; the canvas here
  * answers it with a known image.
  */
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 

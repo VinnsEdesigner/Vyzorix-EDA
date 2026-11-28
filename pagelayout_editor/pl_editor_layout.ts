@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/pl_editor_layout.h` + `pl_editor_layout.cpp`:
  * `PL_EDITOR_LAYOUT`, what the editor previews the sheet on — the page
  * settings and the title block — and its draw item list.
  */
-import { DS_DRAW_ITEM_LIST } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { DS_DRAW_ITEM_LIST } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { PlDataModel } from './pl_data_model.js';
 
 export class PL_EDITOR_LAYOUT {

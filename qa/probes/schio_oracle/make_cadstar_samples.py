@@ -26,7 +26,7 @@ def p(x, y):
 
 HEADER = """ (HEADER
   (FORMAT SCHEMATIC 1 {ver})
-  (JOBFILE "C:\\\\ziro\\\\{name}.scm")
+  (JOBFILE "C:\\\\vyzorix\\\\{name}.scm")
   (JOBTITLE "{title}")
   (GENERATOR "CADSTAR Schematic Editor 2018.0")
   (RESOLUTION
@@ -217,7 +217,7 @@ def part(pid, name, symname, alt, value, gates="A", hide=False, extra_attrs=""):
    (VERSION 2)
    (PARTDEFINITION "{name}-DEF"
 {"    (HIDEPINNAMES)" + chr(10) if hide else ""}{gate_defs}{pins}    (ATTR AT0 "{value}")
-    (ATTR AT2 "Ziro Parts")
+    (ATTR AT2 "Vyzorix Parts")
 {extra_attrs}   )
    (PARTPIN 1)
    (PARTPIN 2)
@@ -271,7 +271,7 @@ def basic():
    (ATTR AT0 "10k"
     {attrloc("TC1", S, r1[0] + 2*G, r1[1] + G, "CENTERRIGHT")}
    )
-   (ATTR AT2 "Ziro Parts"
+   (ATTR AT2 "Vyzorix Parts"
     {attrloc("TC1", S, r1[0], r1[1] + 2*G)}
    )
   )
@@ -507,7 +507,7 @@ def hierarchy():
    (FIGURE FIG1 LC1 NO_SHEET
     (OPENSHAPE {p(0, 10*MM)} {p(80*MM, 10*MM)})
    )
-   (TEXT TXT0 "Ziro test board" TC2 NO_SHEET
+   (TEXT TXT0 "Vyzorix test board" TC2 NO_SHEET
     {p(2*MM, 12*MM)}
    )
    (TEXT TXT1 "Rev A" TC1 NO_SHEET

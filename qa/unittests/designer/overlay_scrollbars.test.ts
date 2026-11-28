@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GTK3 overlay scrollbars.
@@ -30,7 +30,7 @@ import {
   scrollPosForThumbOffset,
   nextOverState,
   fadeRuns,
-} from '@ziroeda/common/widgets/overlay_scrollbars.js';
+} from '@vyzorix/common/widgets/overlay_scrollbars.js';
 
 const CSS = readFileSync(
   fileURLToPath(new URL('../../../common/widgets/shell.css', import.meta.url)),

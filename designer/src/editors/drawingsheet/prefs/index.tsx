@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The seam between the app's Preferences dialog and pl_editor's pages: the
@@ -8,18 +8,18 @@
  * The pages are `pagelayout_editor/`'s.
  */
 import type { JSX } from 'react';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import {
   CreateKiWindow,
   type PL_PREFS_CONTEXT,
   type PL_PREFS_PANEL,
-} from '@ziroeda/pagelayout_editor/pl_editor.js';
+} from '@vyzorix/pagelayout_editor/pl_editor.js';
 import type {
   PrefsContext,
   PrefsPanelFactory,
   PrefsPanelModule,
 } from '../../../dialogs/prefs/types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 import { usePcmVersion } from '../../../pcm/pcmStore.js';
 import { colorSettingsList } from '../../../prefs/color_settings_list.js';
 import { catalogueFor, ourToolbarId } from '../../../ui/action_catalogue.js';

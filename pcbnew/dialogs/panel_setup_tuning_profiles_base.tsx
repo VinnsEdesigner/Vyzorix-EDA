@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_TUNING_PROFILES_BASE` (pcbnew/dialogs/panel_setup_tuning_profiles_base.cpp): the
  * m_tuningProfiles notebook, a PANEL_SETUP_TUNING_PROFILE_INFO a page, over the add / remove row.
  */
 import type { JSX } from 'react';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxHORIZONTAL, wxLEFT, wxTOP } from '@ziroeda/wx/defs.js';
-import { type NotebookPage, Notebook } from '@ziroeda/wx/notebook_ui.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxHORIZONTAL, wxLEFT, wxTOP } from '@vyzorix/wx/defs.js';
+import { type NotebookPage, Notebook } from '@vyzorix/wx/notebook_ui.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_SETUP_TUNING_PROFILES_BASE_PROPS {
   m_tuningProfiles: {

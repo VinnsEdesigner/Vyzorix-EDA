@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue24220/issue24220.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue24220/issue24220.kicad_sch)
 (Date: 2026-09-29T06:57:54)
 $PACKAGES
 ! 'st_02_ipses_connectors_terminalblock_weidmuller-2_p5_08mm' ! 'ST_02' ; J1,

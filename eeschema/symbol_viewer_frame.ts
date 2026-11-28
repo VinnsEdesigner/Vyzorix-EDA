@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_VIEWER_FRAME` (`eeschema/symbol_viewer_frame.cpp`), the Symbol Library Browser: a library
@@ -7,34 +7,34 @@
  * its panes, toolbar and menu bar - is `symbol_viewer_frame_ui.tsx`, which draws this frame's
  * widgets and hands their events back to it.
  */
-import { EdaCombinedMatcher } from '@ziroeda/common';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { SearchTerm } from '@ziroeda/common/eda_pattern_match.js';
-import { PINNING_SYMBOL } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { APP_SETTINGS_BASE, WINDOW_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+import { EdaCombinedMatcher } from '@vyzorix/common';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { SearchTerm } from '@vyzorix/common/eda_pattern_match.js';
+import { PINNING_SYMBOL } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { APP_SETTINGS_BASE, WINDOW_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import {
   ENVVARS_CHANGED,
   type TOOLS_HOLDER_INPUT_SETTINGS,
-} from '@ziroeda/common/tool/tools_holder.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { WX_LISTBOX } from '@ziroeda/common/widgets/wx_listbox.js';
-import { BOX2D, BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { wxChoice, wxNOT_FOUND } from '@ziroeda/wx/choice.js';
-import { wxSearchCtrl } from '@ziroeda/wx/wx_search_ctrl.js';
+} from '@vyzorix/common/tool/tools_holder.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { WX_LISTBOX } from '@vyzorix/common/widgets/wx_listbox.js';
+import { BOX2D, BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { wxChoice, wxNOT_FOUND } from '@vyzorix/wx/choice.js';
+import { wxSearchCtrl } from '@vyzorix/wx/wx_search_ctrl.js';
 import { DEFAULT_LINE_WIDTH_MILS } from './default_values.js';
 import {
   currentEeschemaSettings,
@@ -42,7 +42,7 @@ import {
   eeschemaKifaceSettings,
   updateEeschemaSettings,
 } from './eeschema_settings.js';
-import { storeWindowSettings } from '@ziroeda/common/settings/app_settings.js';
+import { storeWindowSettings } from '@vyzorix/common/settings/app_settings.js';
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import { SymbolLibAdapter } from './project_sch.js';
 import { SCH_BASE_FRAME } from './sch_base_frame.js';
@@ -54,7 +54,7 @@ import { SCH_INSPECTION_TOOL } from './tools/sch_inspection_tool.js';
 import { SCH_SELECTION_TOOL } from './tools/sch_selection_tool.js';
 import { SYMBOL_EDITOR_CONTROL } from './tools/symbol_editor_control.js';
 import { SYMBOL_TYPE } from './libraries/symbol_library_adapter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * What ReCreateSymbolList asks a symbol for: the `LIB_TREE_ITEM` face of LIB_SYMBOL. A LIB_SYMBOL is

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_DESIGN_BLOCK_PANE` (eeschema/widgets/sch_design_block_pane.cpp), the
@@ -15,12 +15,12 @@
  * wide.
  */
 import { useState, type JSX, type ReactNode } from 'react';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import type { DESIGN_BLOCK_LIBRARY_ADAPTER } from '@ziroeda/common/design_block_library_adapter.js';
-import type { LibTreeNode } from '@ziroeda/common/lib_tree_model.js';
-import type { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
-import { PanelDesignBlockChooser } from '@ziroeda/common/widgets/panel_design_block_chooser_ui.js';
-import { Check } from '@ziroeda/common/dialogs/pref_controls.js';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import type { DESIGN_BLOCK_LIBRARY_ADAPTER } from '@vyzorix/common/design_block_library_adapter.js';
+import type { LibTreeNode } from '@vyzorix/common/lib_tree_model.js';
+import type { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
+import { PanelDesignBlockChooser } from '@vyzorix/common/widgets/panel_design_block_chooser_ui.js';
+import { Check } from '@vyzorix/common/dialogs/pref_controls.js';
 import {
   type DESIGN_BLOCK_PLACEMENT_OPTIONS,
   type FILEDLG_IMPORT_SHEET_CONTENTS,
@@ -31,8 +31,8 @@ import {
   SCH_DESIGN_BLOCK_PANE_CHECKBOXES,
   type SCH_DESIGN_BLOCK_PANE,
 } from './sch_design_block_pane.js';
-import { CheckBox } from '@ziroeda/wx/controls.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { CheckBox } from '@vyzorix/wx/controls.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function SchDesignBlockPane({
   pane,

@@ -1,20 +1,20 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_CHANGE_SYMBOLS over its _base: the constructor's two modes - Update keeps the base's
  * labels and hides m_newIdSizer; Change hides m_matchAll, shows the new-id row and relabels
  * every option - plus Select All / None on the field list and the Close / Update buttons.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_CHANGE_SYMBOLS,
   DialogChangeSymbols,
-} from '@ziroeda/eeschema/dialogs/dialog_change_symbols.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { DIALOG_CHANGE_SYMBOLS_MODE } from '@ziroeda/eeschema/tools/sch_edit_tool.js';
+} from '@vyzorix/eeschema/dialogs/dialog_change_symbols.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { DIALOG_CHANGE_SYMBOLS_MODE } from '@vyzorix/eeschema/tools/sch_edit_tool.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from '../support/sch_tool_harness.js';

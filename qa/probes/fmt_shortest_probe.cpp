@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /*
  * fmt's `{}` for a double, from KiCad 10.0.5's own vendored fmt (12.1.0), the
  * expectation source for `shortest` in common/plotters/fmt.ts.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DRC_ENGINE on the live BOARD (#636 stage 4c): `EvalRules` resolves the
@@ -10,29 +10,29 @@
  * path. The expectations are the C++'s precedence, not the code's output.
  */
 import { describe, expect, it } from 'vitest';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
 import {
   Reporter,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DEFAULT_MINCLEARANCE } from '@ziroeda/pcbnew/board_design_settings_defaults.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import { PCB_DRC_CODE } from '@ziroeda/pcbnew/drc/drc_item.js';
-import { DRC_CONSTRAINT_T, DRC_DISALLOW_T, type DRC_RULE } from '@ziroeda/pcbnew/drc/drc_rule.js';
-import { DRC_RULES_PARSER } from '@ziroeda/pcbnew/drc/drc_rule_parser.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_ATTRIB } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
+} from '@vyzorix/common/reporter.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DEFAULT_MINCLEARANCE } from '@vyzorix/pcbnew/board_design_settings_defaults.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import { PCB_DRC_CODE } from '@vyzorix/pcbnew/drc/drc_item.js';
+import { DRC_CONSTRAINT_T, DRC_DISALLOW_T, type DRC_RULE } from '@vyzorix/pcbnew/drc/drc_rule.js';
+import { DRC_RULES_PARSER } from '@vyzorix/pcbnew/drc/drc_rule_parser.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_ATTRIB } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
 
 const mm = (v: number): number => pcbIUScale.mmToIU(v);
 

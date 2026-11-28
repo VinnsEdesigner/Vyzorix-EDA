@@ -3,14 +3,14 @@
 // `kicad-cli pcb drc` on the same files. Not a gate test; run it by name.
 import { readFileSync } from 'node:fs';
 import { it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
-import '@ziroeda/pcbnew/browser/drc_test_providers.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
+import '@vyzorix/pcbnew/browser/drc_test_providers.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DEMO = new URL('../../designer/public/demos/ecc83/', import.meta.url);
 

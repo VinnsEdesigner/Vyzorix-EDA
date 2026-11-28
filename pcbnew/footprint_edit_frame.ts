@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_EDIT_FRAME` (pcbnew/footprint_edit_frame.h) — so far only its
@@ -7,40 +7,40 @@
  * owns the library tree and canvas each command changes, so the frame
  * reaches them through {@link FOOTPRINT_EDIT_FRAME_HOOKS}.
  */
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BITMAP_TYPE } from '@ziroeda/common/bitmap.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { pcbIUScale, PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { FOOTPRINT_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BITMAP_TYPE } from '@vyzorix/common/bitmap.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { pcbIUScale, PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { FOOTPRINT_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
 import {
   PCB_BASE_EDIT_FRAME,
   type PCB_BASE_EDIT_FRAME_DIALOG_HOOKS,
 } from './pcb_base_edit_frame.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
-import type { UnsavedChangesResult } from '@ziroeda/common/confirm.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
+import type { UnsavedChangesResult } from '@vyzorix/common/confirm.js';
 import { PCB_ACTIONS } from './tools/pcb_actions.js';
-import { CLEARANCE_LAYER_FOR, IsCopperLayer, type PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { CLEARANCE_LAYER_FOR, IsCopperLayer, type PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { BOARD, BOARD_USE } from './board.js';
 import type { BOARD_ITEM_CONTAINER } from './board_item_container.js';
 import type { FOOTPRINT } from './footprint.js';
 import { PCB_SCREEN } from './pcb_screen.js';
 import { PCBNEW_SETTINGS } from './pcbnew_settings.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
 import { ARRAY_TOOL } from './tools/array_tool.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { EMBED_TOOL } from '@ziroeda/common/tool/embed_tool.js';
-import { PROPERTIES_TOOL } from '@ziroeda/common/tool/properties_tool.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { EMBED_TOOL } from '@vyzorix/common/tool/embed_tool.js';
+import { PROPERTIES_TOOL } from '@vyzorix/common/tool/properties_tool.js';
 import { PCB_SELECTION_TOOL } from './tools/pcb_selection_tool.js';
 import { EDIT_TOOL } from './tools/edit_tool.js';
 import { PCB_EDIT_TABLE_TOOL } from './tools/pcb_edit_table_tool.js';
@@ -55,8 +55,8 @@ import { PCB_VIEWER_TOOLS } from './tools/pcb_viewer_tools.js';
 import { PCB_GROUP_TOOL } from './tools/pcb_group_tool.js';
 import { CONVERT_TOOL } from './tools/convert_tool.js';
 import { PCB_TOOL_BASE } from './tools/pcb_tool_base.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
 import { FOOTPRINT_EDIT_FRAME_LOAD_SELECT_MIXIN } from './load_select_footprint.js';
 import { FOOTPRINT_EDIT_FRAME_INITPCB_MIXIN } from './initpcb.js';
 import { FOOTPRINT_EDITOR_UTILS_MIXIN } from './footprint_editor_utils.js';
@@ -66,23 +66,23 @@ import {
   type FrameTitleParts,
   READ_ONLY_SUFFIX,
   UNSAVED_SUFFIX,
-} from '@ziroeda/common/use_document_title.js';
-import { gridSizeToIU } from '@ziroeda/common/settings/grid_settings_ui.js';
-import { gridSnappingEnabled } from '@ziroeda/common/draw_panel_gal_grid_cursor.js';
-import { defaultUnitsToggle } from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/use_document_title.js';
+import { gridSizeToIU } from '@vyzorix/common/settings/grid_settings_ui.js';
+import { gridSnappingEnabled } from '@vyzorix/common/draw_panel_gal_grid_cursor.js';
+import { defaultUnitsToggle } from '@vyzorix/common/settings/app_settings_units.js';
 import type { FP_EDIT_JSON_SETTINGS_LIKE as FpEditSettings } from './footprint_editor_settings.js';
 import { FOOTPRINT_EDITOR_CONTROL } from './tools/footprint_editor_control.js';
-import { LIBRARY_EDITOR_CONTROL } from '@ziroeda/common/tool/library_editor_control.js';
-import type { LIB_TREE } from '@ziroeda/common/eda_draw_frame.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
+import { LIBRARY_EDITOR_CONTROL } from '@vyzorix/common/tool/library_editor_control.js';
+import type { LIB_TREE } from '@vyzorix/common/eda_draw_frame.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
 import type { FOOTPRINT_LIBRARY_ADAPTER } from './footprint_library_adapter.js';
 import { LAYER_CLASS, TEXT_ITEM_INFO } from './board_design_settings.js';
-import { LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
+import { LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
 import type { DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR } from './dialogs/dialog_footprint_properties_fp_editor.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** One `(N "Name" type [userName])` row of the `(layers …)` table. */
 export interface PcbLayerDef {

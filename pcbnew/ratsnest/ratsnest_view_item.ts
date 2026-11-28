@@ -1,38 +1,38 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/ratsnest/ratsnest_view_item.h` + `.cpp`: `RATSNEST_VIEW_ITEM`,
  * the VIEW_ITEM that draws the connectivity's airwires on LAYER_RATSNEST.
  */
 
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   brightened,
   brightness,
   type Color4d,
   darkened,
   withAlpha,
-} from '@ziroeda/common/gal/color4d.js';
-import { EDA_ITEM } from '@ziroeda/common/eda_item.js';
+} from '@vyzorix/common/gal/color4d.js';
+import { EDA_ITEM } from '@vyzorix/common/eda_item.js';
 import {
   LAYER_PCB_BACKGROUND,
   LAYER_RATSNEST,
   type PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
 import {
   HIGH_CONTRAST_MODE,
   NET_COLOR_MODE,
   RATSNEST_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
+} from '@vyzorix/common/project/board_project_settings.js';
 import type { CONNECTIVITY_DATA } from '../connectivity/connectivity_data.js';
 import type { PCB_RENDER_SETTINGS } from '../pcb_painter.js';
 import type { PCBNEW_SETTINGS } from '../pcbnew_settings.js';

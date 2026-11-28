@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Connecting GitHub (designer/src/github/github_auth.ts): the callback's state check, the token
  * store, and the session's refresh - the parts where a mistake is a stolen or spent token rather
@@ -23,23 +23,23 @@ import {
   newState,
   saveTokens,
   tokenKey,
-} from '@ziroeda/designer/src/github/github_auth.js';
-import { setLocalVaultKey } from '@ziroeda/designer/src/home/local_vault.js';
+} from '@vyzorix/designer/src/github/github_auth.js';
+import { setLocalVaultKey } from '@vyzorix/designer/src/home/local_vault.js';
 
 const NOW = 1_800_000_000_000;
 const STATE = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG';
 
 describe('the authorize URL', () => {
-  it('names the ZiroEDA GitHub App, its registered callback and the state, and no scope', () => {
+  it('names the Vyzorix EDA GitHub App, its registered callback and the state, and no scope', () => {
     const u = new URL(authorizeUrl(STATE));
     expect(u.origin + u.pathname).toBe('https://github.com/login/oauth/authorize');
-    // The App's registration (App ID 5822864, slug ziroeda), not the retired OAuth app's.
+    // The App's registration (App ID 5822864, slug vyzorix), not the retired OAuth app's.
     expect(u.searchParams.get('client_id')).toBe('Iv23liWBsV0BNxfsmQQ8');
     expect(GITHUB_CLIENT_ID).toBe('Iv23liWBsV0BNxfsmQQ8');
     expect(u.searchParams.get('redirect_uri')).toBe(
-      'https://designer.ziroeda.com/api/github/callback',
+      'https://designer.vyzorix.com/api/github/callback',
     );
-    expect(GITHUB_CALLBACK_URL).toBe('https://designer.ziroeda.com/api/github/callback');
+    expect(GITHUB_CALLBACK_URL).toBe('https://designer.vyzorix.com/api/github/callback');
     // A GitHub App's token reaches what its installation allows; a scope would be ignored.
     expect(u.searchParams.has('scope')).toBe(false);
     expect(u.searchParams.get('state')).toBe(STATE);
@@ -56,7 +56,7 @@ describe('the authorize URL', () => {
 
 describe("the callback page's message", () => {
   const msg = (over: Record<string, unknown>) => ({
-    type: 'ziroeda-github',
+    type: 'vyzorix-github',
     state: STATE,
     access_token: 'gho_fake',
     refresh_token: 'ghr_fake',
@@ -312,7 +312,7 @@ describe("the GitHub window's answer", () => {
     const listeners: ((e: MessageEvent) => void)[] = [];
     let opened = '';
     const win = {
-      location: { origin: 'https://designer.ziroeda.com' },
+      location: { origin: 'https://designer.vyzorix.com' },
       open: (url: string) => {
         opened = url;
         return {};
@@ -346,7 +346,7 @@ describe("the GitHub window's answer", () => {
     await new Promise((r) => setTimeout(r, 20));
     expect(settled).toBe(false);
 
-    w.post('https://designer.ziroeda.com', answer);
+    w.post('https://designer.vyzorix.com', answer);
     expect((await connect).accessToken).toBe('gho_fake');
   });
 });

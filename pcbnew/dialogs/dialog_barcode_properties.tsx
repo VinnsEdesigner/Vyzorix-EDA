@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * @deprecated The plain-object (`PcbBarcode`) form, kept for the properties
@@ -22,20 +22,20 @@
  * committed as an empty symbol.
  */
 import { type JSX, useEffect, useRef, useState } from 'react';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import { DIALOG_BARCODE_PROPERTIES_BASE, type FIELD } from './dialog_barcode_properties_base.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { BARCODE_ECC_T, BARCODE_T, PCB_BARCODE } from '../pcb_barcode.js';
 import type { TransferResult } from './dialog_text_properties.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BarcodeEcc, BarcodeKind } from '@ziroeda/zint';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BarcodeEcc, BarcodeKind } from '@vyzorix/zint';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The Code radio box, in `BARCODE_T` order — which is the order the file's

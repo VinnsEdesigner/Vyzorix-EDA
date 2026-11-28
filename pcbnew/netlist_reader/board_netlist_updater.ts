@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reconciling a board against a netlist. Counterpart:
@@ -37,21 +37,21 @@ import {
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
   Reporter,
-} from '@ziroeda/common/reporter.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { messageTextFromValue } from '@ziroeda/common/eda_units.js';
-import { EscapeHTML, unescapeString as UnescapeString } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/reporter.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { messageTextFromValue } from '@vyzorix/common/eda_units.js';
+import { EscapeHTML, unescapeString as UnescapeString } from '@vyzorix/common/string_utils.js';
 import {
   kiidFromName as KIID_FromName,
   kiidPathAsString,
   niluuid,
   type KIID,
-} from '@ziroeda/common/kiid.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/kiid.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_COMMIT, ZONE_FILL_OP } from '../board_commit.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -73,12 +73,12 @@ import { PCB_GROUP } from '../pcb_group.js';
 import type { ZONE } from '../zone.js';
 import type { COMPONENT_CLASS } from '../component_classes/component_class.js';
 import { COMPONENT_CLASS_MANAGER } from '../component_classes/component_class_manager.js';
-import { kiidFromString } from '@ziroeda/common/kiid.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { kiidFromString } from '@vyzorix/common/kiid.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { fpidIsLegacy, fpidItemName, type COMPONENT, type NETLIST } from './pcb_netlist.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * The frame half BOARD_NETLIST_UPDATER asks for. Upstream's `m_frame` is the

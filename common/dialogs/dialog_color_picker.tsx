@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_COLOR_PICKER` — `common/dialogs/dialog_color_picker.cpp` and its
@@ -22,7 +22,7 @@
  * loops below are upstream's, transcribed.
  */
 
-import { Button, TextCtrl } from '@ziroeda/wx/controls.js';
+import { Button, TextCtrl } from '@vyzorix/wx/controls.js';
 import type { CSSProperties, JSX } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type Color4d, fromHSV, setFromHexString, toHSV, toHexString } from '../gal/color4d.js';
@@ -34,7 +34,7 @@ import {
   saveColorPickerTab,
   type ColorPickerTab,
 } from './dialog_color_picker_tab.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `m_RgbBitmap`/`m_HsvBitmap` are both built `wxSize( 264, 264 )` with a

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/eagle/pcb_io_eagle.cpp` / `.h`: the Eagle 6.x XML board
@@ -43,11 +43,11 @@ import {
   opt_wxString,
   XML_PARSER_ERROR,
   XPATH,
-} from '@ziroeda/common/io/eagle/eagle_parser.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { pcbIUScale, stringFromValue } from '@ziroeda/common/eda_units.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
+} from '@vyzorix/common/io/eagle/eagle_parser.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { pcbIUScale, stringFromValue } from '@vyzorix/common/eda_units.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
 import {
   B_Adhes,
   B_CrtYd,
@@ -84,28 +84,28 @@ import {
   User_7,
   User_8,
   User_9,
-} from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { atoi, ToCDouble } from '@ziroeda/libc/stdlib.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_INFO } from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ReplaceIllegalFileNameChars, UnescapeHTML } from '@ziroeda/common/string_utils.js';
-import { wxXmlDocumentLoad, wxXmlParseError, type wxXmlNode } from '@ziroeda/wx/xml.js';
-import { wxCmp, wxCmpNoCase, wxFormat } from '@ziroeda/wx/wxstring.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { RECT_CHAMFER_ALL } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import { ANGLE_0, ANGLE_360, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GetArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { atan2, cos, hypot, sin } from '@ziroeda/libc/libm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { add, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcMid, RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { atoi, ToCDouble } from '@vyzorix/libc/stdlib.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_INFO } from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ReplaceIllegalFileNameChars, UnescapeHTML } from '@vyzorix/common/string_utils.js';
+import { wxXmlDocumentLoad, wxXmlParseError, type wxXmlNode } from '@vyzorix/wx/xml.js';
+import { wxCmp, wxCmpNoCase, wxFormat } from '@vyzorix/wx/wxstring.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { RECT_CHAMFER_ALL } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import { ANGLE_0, ANGLE_360, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GetArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { atan2, cos, hypot, sin } from '@vyzorix/libc/libm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { add, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcMid, RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { BOARD } from '../../board.js';
 import { ADD_MODE } from '../../board_item_container.js';
 import { LAYER_T } from '../../board_types.js';
@@ -140,8 +140,8 @@ import {
   type LAYER_MAPPING_HANDLER,
 } from '../common/plugin_common_layer_mapping.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 const INT_MAX = 2147483647;
 

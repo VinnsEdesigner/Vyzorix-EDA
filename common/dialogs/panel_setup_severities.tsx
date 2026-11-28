@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_SEVERITIES` — `common/dialogs/panel_setup_severities.cpp`.
@@ -35,7 +35,7 @@
  */
 
 import type { JSX } from 'react';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // The rule table the panel is built from, and its severities. This sat in a
 // separate `severity_items.ts` because qa could not compile `.tsx`; it can, and

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * MEMORY_FILESYSTEM's write listener: how the page keeps the files a mount holds in its own store.
@@ -11,7 +11,7 @@ import {
   wxMountFileSystem,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { describe, expect, it } from 'vitest';
 
 describe('MEMORY_FILESYSTEM.SetWriteListener', () => {

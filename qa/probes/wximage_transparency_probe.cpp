@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /*
  * What does wxImage::LoadFile() make of a PNG's transparency, on the wxGTK
  * KiCad 10.0.5 links? BITMAP2CMP_PANEL treats the two outcomes differently:

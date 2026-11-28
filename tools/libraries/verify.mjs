@@ -5,7 +5,7 @@ import { createHash, createHmac } from 'node:crypto';
 const ACCOUNT = process.env.R2_ACCOUNT_ID;
 const KEY = process.env.R2_ACCESS_KEY_ID;
 const SECRET = process.env.R2_SECRET_ACCESS_KEY;
-const BUCKET = process.env.R2_BUCKET ?? 'ziro-3dmodels';
+const BUCKET = process.env.R2_BUCKET ?? 'vyzorix-3dmodels';
 if (!ACCOUNT || !KEY || !SECRET) {
   // Without this the missing credentials surface as a signature mismatch from
   // the S3 endpoint, which reads like a broken uploader rather than an empty

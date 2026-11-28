@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // The service worker's registration, in place of the one vite-plugin-pwa writes
 // (it emits its own only when public/ has none, and still injects the <script>).

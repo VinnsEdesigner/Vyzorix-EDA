@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `<wx/buffer.h>`: `wxMemoryBuffer`, a growable run of bytes - the part of
  * it KiCad calls.

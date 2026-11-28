@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Paste puts back everything the copy took.
@@ -20,21 +20,21 @@
  * same payload.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   pasteItems,
   translatePayload,
   type PastePayload,
-} from '@ziroeda/eeschema/tools/clipboard.js';
+} from '@vyzorix/eeschema/tools/clipboard.js';
 import {
   makeCircle,
   makeRectangle,
   makeTable,
   makeTextBox,
-} from '@ziroeda/eeschema/tools/build-graphics.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/build-graphics.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const blank = (): Schematic =>
   readSchematic(parse(`(kicad_sch (version 20250114) (paper "A4") (lib_symbols))`));

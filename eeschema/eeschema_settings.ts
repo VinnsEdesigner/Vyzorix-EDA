@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * EESCHEMA_SETTINGS (`eeschema/eeschema_settings.{h,cpp}`): the shape of
@@ -13,22 +13,22 @@ import {
   storeAppSettingsBase,
   loadWindowSettings,
   WINDOW_SETTINGS,
-} from '@ziroeda/common/settings/app_settings.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/settings/app_settings.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import {
   REMOTE_PROVIDER_SETTINGS,
   type REMOTE_PROVIDER_SETTINGS_JSON,
-} from '@ziroeda/common/remote_provider_settings.js';
-import { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { defaultUnits } from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/remote_provider_settings.js';
+import { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { defaultUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   DEFAULT_GRID_INDEX,
   GRID_SIZE_LIST,
   type GridEntry,
   type GridOverride,
   gridEntryOf,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
 
 /** LINE_MODE (sch_line.h): 0 = free, 1 = 90°, 2 = 45°. */
 export type LineMode = 0 | 1 | 2;

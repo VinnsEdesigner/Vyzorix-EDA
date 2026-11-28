@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_PIN_TOOL (eeschema/tools/symbol_editor_pin_tool.cpp), live on the symbol editor's
@@ -9,19 +9,19 @@
  * CreatePin and RepeatPin are reached from SYMBOL_EDITOR_DRAWING_TOOLS, the next stage; they are
  * pinned there.
  */
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
 import {
   TA_MOUSE_MOTION,
   TA_NONE,
   TC_MESSAGE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { SYMBOL_EDITOR_PIN_TOOL } from '@ziroeda/eeschema/tools/symbol_editor_pin_tool.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { SYMBOL_EDITOR_PIN_TOOL } from '@vyzorix/eeschema/tools/symbol_editor_pin_tool.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, mouse } from './support/sch_tool_harness.js';
 import { G, type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';

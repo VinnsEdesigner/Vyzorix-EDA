@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Serialise read-modify-write on a stored project record.
  *
@@ -47,7 +47,7 @@ export async function withRecordLock<T>(
   fn: () => Promise<T>,
   api: LockManagerLike | null = locksApi(),
 ): Promise<T> {
-  const name = `ziro-project:${id}`;
+  const name = `vyzorix-project:${id}`;
   if (api) return api.request(name, fn);
 
   // Fallback: chain on the previous operation for this record. The tail keeps

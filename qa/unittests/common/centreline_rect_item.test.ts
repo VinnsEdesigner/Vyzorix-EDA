@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * CENTRELINE_RECT_ITEM (common/preview_items/centreline_rect_item.cpp): the
@@ -10,11 +10,11 @@ import { describe, expect, it } from 'vitest';
 import {
   CENTRELINE_RECT_ITEM,
   getRectangleAlongCentreLine,
-} from '@ziroeda/common/preview_items/centreline_rect_item.js';
-import { TWO_POINT_GEOMETRY_MANAGER } from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/common/preview_items/centreline_rect_item.js';
+import { TWO_POINT_GEOMETRY_MANAGER } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 
 describe('getRectangleAlongCentreLine', () => {
   it('lays the rectangle out as the C++ diagram says, for a horizontal centre line', () => {

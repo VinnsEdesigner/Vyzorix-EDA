@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DS_DATA_MODEL`, `DS_DATA_ITEM*` and `DS_DRAW_ITEM*`, against numbers
@@ -21,27 +21,27 @@
  *   BuildFullText (ds_painter.cpp:116-230)
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
 import {
   CORNER_ANCHOR,
   DS_DATA_ITEM,
   DS_DATA_ITEM_POLYGONS,
   DS_DATA_ITEM_TEXT,
   PAGE_OPTION,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
 import {
   DS_DRAW_ITEM_LIST,
   DS_DRAW_ITEM_RECT,
-} from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
+} from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
 import {
   LAYER_DRAWINGSHEET,
   LAYER_DRAWINGSHEET_PAGE1,
   LAYER_DRAWINGSHEET_PAGEn,
-} from '@ziroeda/common/layer_id.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/common/layer_id.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 
 let model: DS_DATA_MODEL;
 

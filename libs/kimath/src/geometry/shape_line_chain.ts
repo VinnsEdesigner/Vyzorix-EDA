@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_LINE_CHAIN` (`geometry/shape_line_chain.h`, `src/geometry/shape_line_chain.cpp`):
@@ -29,7 +29,7 @@ import { SHAPE_ARC } from './shape_arc.js';
 import { SHAPE_POLY_SET } from './shape_poly_set.js';
 import type { ERROR_LOC } from '../convert_basic_shapes_to_polygon.js';
 import type { CornerStrategy } from './shape_poly_set_algorithms.js';
-import type { Path64 } from '@ziroeda/clipper2/clipper.core.js';
+import type { Path64 } from '@vyzorix/clipper2/clipper.core.js';
 
 /** `ssize_t`-indexed pair `( first, second )` of `m_shapes`. */
 export type SHAPE_PAIR = [number, number];

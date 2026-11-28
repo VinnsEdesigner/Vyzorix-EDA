@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/clear_gbr_drawlayers.cpp`: `GERBVIEW_FRAME::Clear_DrawLayers` and
@@ -8,12 +8,12 @@
  * `IsOK` is modal in the C++; here it is a promise, so both are async.
  */
 
-import { IsOK } from '@ziroeda/common/confirm.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { IsOK } from '@vyzorix/common/confirm.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export async function Clear_DrawLayers(this: GERBVIEW_FRAME, query: boolean): Promise<boolean> {
   if (this.GetGerberLayout() === null) return false;

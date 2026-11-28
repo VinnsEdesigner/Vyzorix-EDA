@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSL-1.0
 // Clipper2 1.3.0, Angus Johnson 2010-2023 (http://www.angusj.com), ported to
-// TypeScript for ZiroEDA. Boost Software License 1.0.
+// TypeScript for Vyzorix EDA. Boost Software License 1.0.
 /**
  * `clipper.core.h`: points, rectangles and the geometry helpers the engine
  * and the offsetter share.

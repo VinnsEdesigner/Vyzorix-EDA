@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ACTION_MENU, CONDITIONAL_MENU and the manager's context-menu round trip,
@@ -19,26 +19,26 @@
  *       shown is a CLONE; closing unselected sends CHOICE -1 then CLOSED.
  */
 import { describe, expect, it } from 'vitest';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { main_id } from '@ziroeda/common/id.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { CONDITIONAL_MENU } from '@ziroeda/common/tool/conditional_menu.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { main_id } from '@vyzorix/common/id.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { CONDITIONAL_MENU } from '@vyzorix/common/tool/conditional_menu.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
 import {
   TA_CHOICE_MENU_CHOICE,
   TA_CHOICE_MENU_CLOSED,
   TA_CHOICE_MENU_UPDATE,
   TC_COMMAND,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { wxMenuEvent, wxMenuEventType } from '@ziroeda/wx/menu.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
-import { GRID_MENU } from '@ziroeda/common/tool/grid_menu.js';
-import { ZOOM_MENU } from '@ziroeda/common/tool/zoom_menu.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { wxMenuEvent, wxMenuEventType } from '@vyzorix/wx/menu.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
+import { GRID_MENU } from '@vyzorix/common/tool/grid_menu.js';
+import { ZOOM_MENU } from '@vyzorix/common/tool/zoom_menu.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
 
 const never = (): boolean => false;
 

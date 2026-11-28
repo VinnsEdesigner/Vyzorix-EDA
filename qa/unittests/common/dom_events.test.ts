@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The DOM to wx event conversion (`wx/dom_events.ts`): wxGTK's rules for a
@@ -8,13 +8,13 @@
  * DCLICK), the button state after the event, and the key codes.
  */
 import { describe, expect, it } from 'vitest';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
 import {
   wxKeyCodeFromDom,
   wxMouseEventFromDom,
   wxWheelEventFromDom,
-} from '@ziroeda/wx/dom_events.js';
-import { wxGetKeyState, wxMouseWheelAxis } from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/wx/dom_events.js';
+import { wxGetKeyState, wxMouseWheelAxis } from '@vyzorix/wx/wx_event.js';
 
 const target = {
   getBoundingClientRect: () => ({ left: 10, top: 20 }),

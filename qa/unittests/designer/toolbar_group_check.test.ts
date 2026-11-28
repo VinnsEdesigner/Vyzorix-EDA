@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Units toolbar group is never a check item — in EVERY editor that builds it.
@@ -35,25 +35,25 @@
  * green while the schematic editor sat lit.
  */
 import { describe, expect, it } from 'vitest';
-import { LEFT_TOOLBAR, RIGHT_TOOLBAR } from '@ziroeda/eeschema/toolbars_sch_editor.js';
-import { DS_LEFT_TOOLBAR } from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { PCB_LEFT_TOOLBAR, PCB_RIGHT_TOOLBAR } from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
-import { GBR_LEFT_TOOLBAR } from '@ziroeda/gerbview/toolbars_gerber.js';
+import { LEFT_TOOLBAR, RIGHT_TOOLBAR } from '@vyzorix/eeschema/toolbars_sch_editor.js';
+import { DS_LEFT_TOOLBAR } from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { PCB_LEFT_TOOLBAR, PCB_RIGHT_TOOLBAR } from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
+import { GBR_LEFT_TOOLBAR } from '@vyzorix/gerbview/toolbars_gerber.js';
 import {
   SYM_LEFT_TOOLBAR,
   SYM_RIGHT_TOOLBAR,
-} from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
-import { FP_LEFT_TOOLBAR, FP_RIGHT_TOOLBAR } from '@ziroeda/pcbnew/toolbars_footprint_editor.js';
+} from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
+import { FP_LEFT_TOOLBAR, FP_RIGHT_TOOLBAR } from '@vyzorix/pcbnew/toolbars_footprint_editor.js';
 import {
   actionIsToolbarToggle,
   GROUP_ACTION_TOOLBAR_TOGGLE,
-} from '@ziroeda/common/tool/actions_state.js';
+} from '@vyzorix/common/tool/actions_state.js';
 import {
   groupIsCheckItem,
   type ToolButton,
   type ToolEntry,
   type ToolGroup,
-} from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/tool/action_toolbar_types.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

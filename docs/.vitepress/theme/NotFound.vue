@@ -15,10 +15,10 @@ import { withBase } from 'vitepress';
       <a class="btn primary" :href="withBase('/')">← Back to docs</a>
       <a
         class="btn"
-        href="https://designer.ziroeda.com"
+        href="https://designer.vyzorix.com"
         target="_blank"
         rel="noopener"
-        >Launch Ziro Designer →</a
+        >Launch Vyzorix Designer →</a
       >
     </div>
   </div>

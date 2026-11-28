@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Place all units" steps past the units already on the sheet.
@@ -19,7 +19,7 @@
  * well, which is what stops a 4001 skipping units occupied by a 4011.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import {
   isUnannotatedUnitOccupied,
   makeSymbol,
@@ -27,7 +27,7 @@ import {
   readSymbolLib,
   type LibSymbol,
   type SchSymbol,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 const part = (name: string, prefix = 'U'): LibSymbol => {
   const raw = readSymbolLib(

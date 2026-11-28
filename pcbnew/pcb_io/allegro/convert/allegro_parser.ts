@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright Quilter and The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/allegro/convert/allegro_parser.h` / `.cpp`: reads a `.brd`
@@ -10,8 +10,8 @@
  * here the reader is passed alongside (`U32`, `S32`, `U16`, `U8`, `LL`,
  * `ARR( n )`), which is the same choice written out.
  */
-import { IO_ERROR, THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
+import { IO_ERROR, THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
 import { BRD_DB } from './allegro_db.js';
 import {
   BLK_0x01_ARC,
@@ -100,8 +100,8 @@ import {
   X12,
 } from './allegro_pcb_structs.js';
 import type { FILE_STREAM } from './allegro_stream.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `%#010x` / `%#010zx`. */
 const hex010 = (v: number): string =>

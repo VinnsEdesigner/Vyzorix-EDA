@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/netlist_reader/`: the base NETLIST/COMPONENT model
@@ -18,9 +18,9 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { COMPONENT, NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import { loadKicadNetlist } from '@ziroeda/common/netlist_reader/kicad_netlist_reader.js';
-import { guessNetlistFileType } from '@ziroeda/common/netlist_reader/netlist_reader.js';
+import { COMPONENT, NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import { loadKicadNetlist } from '@vyzorix/common/netlist_reader/kicad_netlist_reader.js';
+import { guessNetlistFileType } from '@vyzorix/common/netlist_reader/netlist_reader.js';
 
 const DATA = fileURLToPath(
   new URL('../../data/eeschema/netlist_oracle/issue24330/', import.meta.url),

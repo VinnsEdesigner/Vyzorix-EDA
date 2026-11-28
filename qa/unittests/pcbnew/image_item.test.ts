@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reference images as real board items, and how much board they cover.
@@ -21,15 +21,15 @@
  * header offsets being parsed are the ones a KiCad file actually carries.
  */
 import { describe, expect, it } from 'vitest';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { PCB_REFERENCE_IMAGE } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { FALLBACK_PIXELS, imageSizeIU, iuPerPixel } from '@ziroeda/pcbnew/pcb_reference_image.js';
-import { DEFAULT_PPI, pngPPI, pngPixelSize } from '@ziroeda/wx/png_meta.js';
-import { pngCrc32 } from '@ziroeda/wx/imagpng.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { PCB_REFERENCE_IMAGE } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { FALLBACK_PIXELS, imageSizeIU, iuPerPixel } from '@vyzorix/pcbnew/pcb_reference_image.js';
+import { DEFAULT_PPI, pngPPI, pngPixelSize } from '@vyzorix/wx/png_meta.js';
+import { pngCrc32 } from '@vyzorix/wx/imagpng.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
 
 const MM = (n: number): number => mmToIU(n);
 

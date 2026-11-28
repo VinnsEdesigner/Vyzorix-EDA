@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol annotation. Counterpart: `eeschema/annotate.cpp`
@@ -65,16 +65,16 @@ export function isSplitNeeded(ref: string): boolean {
   return last === '?' || (last >= '0' && last <= '9');
 }
 
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   RPT_SEVERITY_ACTION as RPT_SEVERITY_ACTION_LIVE,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
   type Reporter as REPORTER,
-} from '@ziroeda/common/reporter.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/reporter.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { SCH_COMMIT } from './sch_commit.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import type { SCH_FIELD } from './sch_field.js';
@@ -91,8 +91,8 @@ import { SCH_SCREENS } from './sch_screen.js';
 import type { SCH_SHEET } from './sch_sheet.js';
 import { SCH_SHEET_LIST, type SCH_SHEET_PATH, SYMBOL_FILTER } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The selection annotate.cpp reads from SCH_SELECTION_TOOL: none yet (see above). */
 function annotationSelection(_aFrame: SCH_EDIT_FRAME): EDA_ITEM[] {

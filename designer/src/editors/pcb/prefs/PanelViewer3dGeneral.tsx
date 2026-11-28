@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > 3D Viewer > General — `PANEL_3D_DISPLAY_OPTIONS`
@@ -37,11 +37,11 @@
  * for a reader to discover.
  */
 import type { JSX } from 'react';
-import { Check, Group, Num, Sel } from '@ziroeda/common/dialogs/pref_controls.js';
-import { Slider } from '@ziroeda/common/widgets/slider.js';
+import { Check, Group, Num, Sel } from '@vyzorix/common/dialogs/pref_controls.js';
+import { Slider } from '@vyzorix/common/widgets/slider.js';
 import type { PrefsContext } from '../../../dialogs/prefs/types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `m_materialPropertiesChoices` (`panel_3D_display_options_base.cpp:56`)

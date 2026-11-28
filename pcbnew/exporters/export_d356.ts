@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * IPC-D-356 bare-board test netlist.
@@ -30,19 +30,19 @@
  * silently changes the net names on any board with long or colliding names.
  */
 
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { ipcD356FileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { ipcD356FileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import type { BOARD } from '../board.js';
 import { NETINFO_LIST } from '../netinfo_list.js';
 import { PAD_ATTRIB, PAD_SHAPE, PADSTACK } from '../padstack.js';
 import type { PCB_VIA } from '../pcb_track.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** One row of the netlist, `D356_RECORD`. */
 export interface D356Record {

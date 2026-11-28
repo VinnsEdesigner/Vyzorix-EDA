@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue18119/issue18119.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue18119/issue18119.kicad_sch)
 (Date: 2026-09-29T06:57:20)
 $PACKAGES
 ! 'conn_01x01_connector_pinheader_2_54mm_pinheader_1x01_p2_54mm_horizontal' ! 'Conn_01x01' ; J1,

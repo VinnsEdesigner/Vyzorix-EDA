@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/wx/grid_ui.tsx`, the page's wxGrid window, over a WX_GRID with
  * GRID_TRICKS: the page's clicks and keys reach the model the way wxGTK's
@@ -8,11 +8,11 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { GetClipboardText, SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridSelectionModes, wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+import { GetClipboardText, SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridSelectionModes, wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 
 afterEach(cleanup);
 

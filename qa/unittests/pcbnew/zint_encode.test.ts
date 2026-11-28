@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Our Zint port against Zint itself.
@@ -23,8 +23,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { encodeBarcode } from '@ziroeda/zint';
-import type { BarcodeEcc, BarcodeKind } from '@ziroeda/zint';
+import { encodeBarcode } from '@vyzorix/zint';
+import type { BarcodeEcc, BarcodeKind } from '@vyzorix/zint';
 
 interface Case {
   kind: BarcodeKind;
@@ -169,7 +169,7 @@ describe('the shape of the answer', () => {
     // fixture above cannot catch that on its own — a missing arm would simply
     // stop producing cases to compare.
     for (const kind of ['code39', 'code128', 'datamatrix', 'qr', 'microqr'] as const) {
-      const { symbol, error } = encodeBarcode(kind, 'L', 'ZIRO1');
+      const { symbol, error } = encodeBarcode(kind, 'L', 'VYZORIX1');
 
       expect(error, kind).toBe('');
       expect(symbol, kind).not.toBeNull();
@@ -200,7 +200,7 @@ describe('the two-dimensional symbologies', () => {
 
   it('QR puts a finder pattern in three corners and not the fourth', () => {
     // The one structural feature no amount of mask or data can move.
-    const g = gridOf('qr', 'M', 'ZIROEDA');
+    const g = gridOf('qr', 'M', 'VYZORIXEDA');
     const n = g.length;
     const finderAt = (r: number, c: number): boolean =>
       g[r]!.slice(c, c + 7) === '1111111' && g[r + 6]!.slice(c, c + 7) === '1111111';
@@ -241,10 +241,10 @@ describe('the two-dimensional symbologies', () => {
     // `PCB_BARCODE`'s dialog offers the same four levels for both kinds, and
     // Micro QR has only three (`qr.c:2199-2201`). A user who picks H and
     // switches kind gets this, and it is Zint's own wording.
-    expect(encodeBarcode('microqr', 'H', 'ZIRO').error).toBe(
+    expect(encodeBarcode('microqr', 'H', 'VYZORIX').error).toBe(
       'Error 566: Error correction level H not available',
     );
-    expect(encodeBarcode('qr', 'H', 'ZIRO').error).toBe('');
+    expect(encodeBarcode('qr', 'H', 'VYZORIX').error).toBe('');
   });
 
   it('Micro QR takes 35 characters at most', () => {
@@ -322,7 +322,7 @@ describe('Data Matrix', () => {
   it('draws the L-shaped finder: solid left and bottom, dashed top and right', () => {
     // The one feature no data can move, and the reason a Data Matrix scans in
     // any orientation.
-    const g = gridOf('datamatrix', 'L', 'ZIROEDA');
+    const g = gridOf('datamatrix', 'L', 'VYZORIXEDA');
     const n = g.length;
 
     expect(g.map((row) => row[0]).join('')).toBe('1'.repeat(n));

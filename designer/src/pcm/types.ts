@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Plugin and Content Manager (PCM), data model.
@@ -17,7 +17,7 @@
  * metadata is still modelled for interop with repositories that host archives.
  */
 
-import type { ColorThemeContents } from '@ziroeda/common';
+import type { ColorThemeContents } from '@vyzorix/common';
 
 /** PCM_PACKAGE_TYPE (pcm_data.h): the content categories the manager handles. */
 export type PackageKind = 'plugin' | 'fab' | 'library' | 'datasource' | 'colortheme';

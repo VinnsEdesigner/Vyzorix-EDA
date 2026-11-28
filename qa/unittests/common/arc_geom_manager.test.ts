@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ARC_GEOM_MANAGER` (`common/preview_items/arc_geom_manager.cpp`) — pcbnew's
@@ -11,7 +11,7 @@
  * where that matters the trace is written out.
  */
 import { describe, expect, it } from 'vitest';
-import { ARC_GEOM_MANAGER, ARC_STEPS } from '@ziroeda/common/preview_items/arc_geom_manager.js';
+import { ARC_GEOM_MANAGER, ARC_STEPS } from '@vyzorix/common/preview_items/arc_geom_manager.js';
 
 /** One click: the motion that precedes it, then the click. */
 function click(mgr: ARC_GEOM_MANAGER, p: { x: number; y: number }): void {

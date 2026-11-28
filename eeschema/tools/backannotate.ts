@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/tools/backannotate.cpp` / `.h`: BACK_ANNOTATE, which receives the board's netlist
@@ -15,14 +15,14 @@
  * reference object. Nothing reads `m_refs` or `m_multiUnitsRefs` after the changelist is made,
  * so the one write through it (`SetUnit` after a unit swap) is seen by nothing else.
  */
-import { DescribeRef } from '@ziroeda/common/common.js';
-import { DSNLEXER } from '@ziroeda/common/dsnlexer.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { IS_NEW, SKIP_STRUCT } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { PTREE, Scan } from '@ziroeda/common/ptree.js';
+import { DescribeRef } from '@vyzorix/common/common.js';
+import { DSNLEXER } from '@vyzorix/common/dsnlexer.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { IS_NEW, SKIP_STRUCT } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { PTREE, Scan } from '@vyzorix/common/ptree.js';
 import {
   NULL_REPORTER,
   type Reporter,
@@ -30,10 +30,10 @@ import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { AccumulateDescriptions, EscapeHTML } from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/reporter.js';
+import { AccumulateDescriptions, EscapeHTML } from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { headlessPcbNetlist } from '../browser/headless_pcb_netlist.js';
 import { CONNECTION_SUBGRAPH } from '../connection_graph.js';
 import type { LIB_SYMBOL, UNIT_PIN_INFO } from '../lib_symbol.js';
@@ -61,8 +61,8 @@ import {
   SwapPinGeometry,
   SymbolHasSheetInstances,
 } from './sch_tool_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** wxString's operator<: code-point order. */
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A project and the GitHub repository it is linked to: the first push, a
@@ -39,7 +39,7 @@
  *
  * ## The link
  *
- * Kept in the project as `.ziroeda-git.json`, a dotfile at the project root.
+ * Kept in the project as `.vyzorix-git.json`, a dotfile at the project root.
  * Not under a dot-folder: `isToolingPath` files are dropped from the cloud push
  * (cloudStore's cloudUpsert), and the link has to travel with the files it
  * describes - a second device that pulled the project's files from the
@@ -53,8 +53,8 @@ import { treeFileType } from '../home/file_activation.js';
 import { mapLimit } from '../map_limit.js';
 import { base64ToBytes, bytesToBase64 } from '../cloud/crypto.js';
 import { headFiles } from './git_status.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import {
   type GitTreeEntry,
   type GitTreeItem,
@@ -81,7 +81,7 @@ export class GitSyncError extends Error {}
 // --- the link ----------------------------------------------------------------
 
 /** The project's link to its repository, at the project root. */
-export const GIT_LINK_FILE = '.ziroeda-git.json';
+export const GIT_LINK_FILE = '.vyzorix-git.json';
 
 export interface GitLink {
   v: 1;
@@ -466,7 +466,7 @@ async function seedEmptyRepository(
   if ((await getBranchHead(f, owner, name, branch)) !== seed.commit)
     throw new GitSyncError(
       wxFormat(
-        _('Someone else pushed to %s while ZiroEDA was filling it, so nothing was overwritten.'),
+        _('Someone else pushed to %s while Vyzorix EDA was filling it, so nothing was overwritten.'),
         `${owner}/${name}`,
       ),
     );
@@ -513,7 +513,7 @@ export async function pushNewRepository(
     if (e instanceof GithubApiError && (e.status === 403 || e.status === 404))
       throw new GithubAccessError(
         _(
-          'GitHub did not let ZiroEDA create a repository. ZiroEDA may be limited to the repositories you chose for it: give it access to all repositories on GitHub, or create the repository there, give ZiroEDA access to it, and choose Use an existing repository.',
+          'GitHub did not let Vyzorix EDA create a repository. Vyzorix EDA may be limited to the repositories you chose for it: give it access to all repositories on GitHub, or create the repository there, give Vyzorix EDA access to it, and choose Use an existing repository.',
         ),
       );
     throw e;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Drawing Sheet Editor has to LOOK like `pl_editor`.
@@ -33,11 +33,11 @@ import {
   DS_MARQUEE,
   DS_PAGE_BORDER_COLOR,
   DS_SELECTED_COLOR,
-} from '@ziroeda/common';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { FRAME_TITLE_SEPARATOR, frameTitleName } from '@ziroeda/common/use_document_title.js';
-import { PL_EDITOR_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { DEFAULT_GRID_INDEX, GRID_SIZE_LIST } from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { FRAME_TITLE_SEPARATOR, frameTitleName } from '@vyzorix/common/use_document_title.js';
+import { PL_EDITOR_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { DEFAULT_GRID_INDEX, GRID_SIZE_LIST } from '@vyzorix/common/settings/grid_settings_ui.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const read = (rel: string): string =>

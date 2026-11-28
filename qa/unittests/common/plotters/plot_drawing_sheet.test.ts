@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PlotDrawingSheet` against KiCad's own: `qa/data/eeschema/plot_sheet/` holds
@@ -13,17 +13,17 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { COLOR4D_BLACK } from '@ziroeda/common/gal/color4d.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { COLOR4D_BLACK } from '@vyzorix/common/gal/color4d.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
 import {
   GetDefaultPlotExtension,
   PlotDrawingSheet,
-} from '@ziroeda/common/plotters/common_plot_functions.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
-import { plotterRenderSettings } from '@ziroeda/common/render_settings.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+} from '@vyzorix/common/plotters/common_plot_functions.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
+import { plotterRenderSettings } from '@vyzorix/common/render_settings.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 
 const DIR = resolve(__dirname, '../../../data/eeschema/plot_sheet');
 
@@ -36,7 +36,7 @@ function normalise(aSvg: string): string[] {
   for (const line of lines) {
     if (line.startsWith('<title>')) continue;
     // The ${KICAD_VERSION} text: its invisible <text>, then its stroked glyphs.
-    if (/>KiCad E\.D\.A\. [^<]*<\/text>|>ZiroEDA[^<]*<\/text>/.test(line)) {
+    if (/>KiCad E\.D\.A\. [^<]*<\/text>|>Vyzorix EDA[^<]*<\/text>/.test(line)) {
       out.pop(); // the <text ...> head
       out.pop();
       skipping = true;

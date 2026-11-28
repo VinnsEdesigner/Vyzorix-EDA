@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // KiCad's own common/gbr_metadata.cpp, linked in and asked: the oracle for
 // common/gbr_metadata.ts. time() is defined here, so wxDateTime::GetTimeNow()

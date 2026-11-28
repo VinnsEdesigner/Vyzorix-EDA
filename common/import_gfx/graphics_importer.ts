@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * GRAPHICS_IMPORTER and GRAPHICS_IMPORTER_BUFFER, the half of the DXF/SVG
@@ -42,20 +42,20 @@
 
 import { LINE_STYLE } from '../stroke_params.js';
 import type { Color4d } from '../gal/color4d.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { segApproxCollinear } from '@ziroeda/kimath/src/geometry/seg.js';
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { EuclideanNormI } from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { segApproxCollinear } from '@vyzorix/kimath/src/geometry/seg.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { EuclideanNormI } from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   buildPolysetFromOrientedPaths,
   fracture,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set_algorithms.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set_algorithms.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '../eda_text.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `COLOR4D::UNSPECIFIED`, the fully transparent black the importer treats as "no colour". */
 export const COLOR4D_UNSPECIFIED: Color4d = { r: 0, g: 0, b: 0, a: 0 };

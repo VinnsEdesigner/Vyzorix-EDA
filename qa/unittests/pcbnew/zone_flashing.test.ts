@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `ZONE_FILLER::Fill`'s conditional-flashing determination
  * (`zone_filler.cpp:576-676`), which settles - before any zone is poured, and
@@ -54,19 +54,19 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ZONE_LAYER_OVERRIDE } from '@ziroeda/pcbnew/board_item.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ZONE_FILLER } from '@ziroeda/pcbnew/zone_filler.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ZONE_LAYER_OVERRIDE } from '@vyzorix/pcbnew/board_item.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ZONE_FILLER } from '@vyzorix/pcbnew/zone_filler.js';
 
 const BOARD_PATH = resolve(
   import.meta.dirname,

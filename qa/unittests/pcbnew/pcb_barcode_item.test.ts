@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_BARCODE (`pcbnew/pcb_barcode.cpp`) over the Zint port. Every expected
@@ -8,12 +8,12 @@
  * 1.27 mm default text), not derived from our port.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BARCODE_T, PCB_BARCODE } from '@ziroeda/pcbnew/pcb_barcode.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BARCODE_T, PCB_BARCODE } from '@vyzorix/pcbnew/pcb_barcode.js';
 
 const box = (
   p:

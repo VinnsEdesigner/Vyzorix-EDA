@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `MODEL_ZONES_OVERVIEW` - `pcbnew/zone_manager/model_zones_overview.{h,cpp}`:
@@ -14,14 +14,14 @@
  * The Layers cell's icon is `MakeBitmapForLayers`' bitmap; it is returned as the
  * rectangles that bitmap is drawn from, for the view to paint.
  */
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import type { LSEQ } from '@ziroeda/common/lseq.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import type { LSEQ } from '@vyzorix/common/lseq.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import type { BOARD } from '../board.js';
 import type { ZONE } from '../zone.js';
 import type { ZONE_SETTINGS_BAG } from '../zone_settings_bag.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export const LAYER_BAR_WIDTH = 16;
 export const LAYER_BAR_HEIGHT = 16;

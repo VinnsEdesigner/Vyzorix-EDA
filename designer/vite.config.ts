@@ -127,8 +127,8 @@ export default defineConfig({
       // no CSP nonce and we want the register call to stay out of the entry.
       injectRegister: 'script-defer',
       manifest: {
-        name: 'ZiroEDA',
-        short_name: 'ZiroEDA',
+        name: 'Vyzorix EDA',
+        short_name: 'Vyzorix EDA',
         description: 'Browser-native, KiCad-compatible schematic and PCB design.',
         start_url: '/',
         display: 'standalone',
@@ -212,7 +212,7 @@ export default defineConfig({
             org: SENTRY_ORG,
             project: SENTRY_PROJECT,
             authToken: SENTRY_AUTH_TOKEN,
-            // The ZiroEDA project lives in Sentry's EU region. The CLI defaults
+            // The Vyzorix EDA project lives in Sentry's EU region. The CLI defaults
             // to the US instance, where the upload appears to succeed and then
             // binds to nothing, so this must be set explicitly.
             url: process.env.SENTRY_URL ?? 'https://de.sentry.io/',

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `bitmap2component/bitmap2cmp_frame.cpp` + `.h`: `BITMAP2CMP_FRAME`, the
@@ -18,20 +18,20 @@
  *   The name offered is the source image's, with the format's extension
  *   (`EnsureFileExtension` / `SetExt`), where KiCad's dialog starts empty.
  */
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { unityScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { unityScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import {
   drawingSheetWildcard,
   imageFileWildcard,
   kicadFootprintFileWildcard,
   kicadSymbolLibWildcard,
   psFileWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import { BITMAP2CMP_CONTROL } from './bitmap2cmp_control.js';
 import {
   BITMAP2CMP_PANEL,
@@ -48,9 +48,9 @@ import {
   type OUTPUT_FMT_ID,
   type STRING_BUFFER,
 } from './bitmap2component.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The window's services: the panel's, plus the frame's own dialogs and bars. */
 export interface BITMAP2CMP_FRAME_UI extends BITMAP2CMP_PANEL_UI {

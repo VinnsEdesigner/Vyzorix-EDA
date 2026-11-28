@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Common — `PANEL_COMMON_SETTINGS`
@@ -60,7 +60,7 @@ import { Check, Group, Num, Radio, Sel } from './pref_controls.js';
 import { ZoomCorrectionCtrl, type ZoomCorrectionUnits } from '../widgets/zoom_correction_ctrl.js';
 import { useState } from 'react';
 import type { COMMON_SETTINGS_DRAFT } from '../settings/common_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The three sizes `PANEL_COMMON_SETTINGS`' radios write

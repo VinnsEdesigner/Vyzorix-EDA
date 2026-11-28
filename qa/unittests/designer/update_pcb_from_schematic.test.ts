@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Update PCB from Schematic" over a real project: the Arduino_Uno template, whose
@@ -17,7 +17,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, afterEach, beforeEach } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 
 // The off-screen SCH_EDIT_FRAME the headless netlist opens needs the program's settings
 // manager, as the app has from InitPgm.
@@ -25,13 +25,13 @@ import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js'
 SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER()));
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));
 afterEach(() => SetPgm(null));
-import { Reporter, RPT_SEVERITY_ACTION } from '@ziroeda/common';
-import { formatSchematicNetlist } from '@ziroeda/eeschema/cross-probing.js';
-import { setHeadlessNetlistProvider } from '@ziroeda/pcbnew/browser/headless_netlist.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { kiidPathAsString } from '@ziroeda/common/kiid.js';
+import { Reporter, RPT_SEVERITY_ACTION } from '@vyzorix/common';
+import { formatSchematicNetlist } from '@vyzorix/eeschema/cross-probing.js';
+import { setHeadlessNetlistProvider } from '@vyzorix/pcbnew/browser/headless_netlist.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { kiidPathAsString } from '@vyzorix/common/kiid.js';
 import { libraryLoader, runLiveUpdate } from '../pcbnew/support/netlist_update_harness.js';
-import { fetchNetlistFromSchematic } from '@ziroeda/pcbnew/browser/headless_netlist.js';
+import { fetchNetlistFromSchematic } from '@vyzorix/pcbnew/browser/headless_netlist.js';
 
 // The app registers the headless MAIL_SCH_GET_NETLIST answer at startup
 // (pgm_app.ts: `setHeadlessNetlistProvider(formatSchematicNetlist)`), since

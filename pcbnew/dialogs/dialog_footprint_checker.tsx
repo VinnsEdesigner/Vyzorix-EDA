@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FOOTPRINT_CHECKER` (pcbnew/dialogs/dialog_footprint_checker.cpp), the footprint
@@ -8,18 +8,18 @@
  * pads, net ties, clipped silk), and the markers tree selects, focuses and deletes them.
  */
 import { type JSX, useEffect, useReducer, useState } from 'react';
-import { MALFORMED_B_COURTYARD, MALFORMED_F_COURTYARD } from '@ziroeda/common/eda_item_flags.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
-import { RC_TREE_MODEL, type RC_TREE_NODE, RC_TREE_VIEW_STATE } from '@ziroeda/common/rc_item.js';
+import { MALFORMED_B_COURTYARD, MALFORMED_F_COURTYARD } from '@vyzorix/common/eda_item_flags.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
+import { RC_TREE_MODEL, type RC_TREE_NODE, RC_TREE_VIEW_STATE } from '@vyzorix/common/rc_item.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/reporter.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { DRC_ITEM, DRC_ITEMS_PROVIDER, PCB_DRC_CODE } from '../drc/drc_item.js';
 import type { FOOTPRINT } from '../footprint.js';

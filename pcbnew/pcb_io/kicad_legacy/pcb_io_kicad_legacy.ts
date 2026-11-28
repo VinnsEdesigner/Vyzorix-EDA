@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp` / `.h`: the reader
@@ -13,13 +13,13 @@
  * below, so a malformed line is read the way KiCad reads it.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { DSNLEXER } from '@ziroeda/common/dsnlexer.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { kiidFromString } from '@ziroeda/common/kiid.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { DSNLEXER } from '@vyzorix/common/dsnlexer.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { kiidFromString } from '@vyzorix/common/kiid.js';
 import {
   B_Adhes,
   B_Cu,
@@ -38,26 +38,26 @@ import {
   F_Paste,
   F_SilkS,
   type PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { strtodPrefix, ToCDoubleOk } from '@ziroeda/libc/stdlib.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { NETCLASS } from '@ziroeda/common/netclass.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { LINE_READER } from '@ziroeda/common/richio.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
+} from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { strtodPrefix, ToCDoubleOk } from '@vyzorix/libc/stdlib.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { LINE_READER } from '@vyzorix/common/richio.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
 import {
   convertToNewOverbarNotation,
   ReplaceIllegalFileNameChars,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD, LEGACY_BOARD_FILE_VERSION } from '../../board.js';
 import { LAYER_CLASS, VIA_DIMENSION } from '../../board_design_settings.js';
 import { ADD_MODE } from '../../board_item_container.js';
@@ -88,9 +88,9 @@ import { ZONE } from '../../zone.js';
 import { ZONE_BORDER_DISPLAY_STYLE, ZONE_FILL_MODE, ZONE_SETTINGS } from '../../zone_settings.js';
 import { ZONE_CONNECTION } from '../../zones.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export const FOOTPRINT_LIBRARY_HEADER = 'PCBNEW-LibModule-V1';
 export const FOOTPRINT_LIBRARY_HEADER_CNT = 18;

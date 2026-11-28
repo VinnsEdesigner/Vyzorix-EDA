@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint autoplacer: AR_AUTOPLACER's cost matrix, its cost function and,
@@ -13,23 +13,23 @@
  * what a divergence would look like on a real board.
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { pcbMmToIU as mmToIU } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import { ADD_MODE } from '@ziroeda/pcbnew/board_item_container.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo.js';
-import { PAD } from '@ziroeda/pcbnew/pad.js';
-import { PAD_SHAPE, PADSTACK } from '@ziroeda/pcbnew/padstack.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { AR_AUTOPLACER, AR_RESULT } from '@ziroeda/pcbnew/autorouter/ar_autoplacer.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { pcbMmToIU as mmToIU } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import { ADD_MODE } from '@vyzorix/pcbnew/board_item_container.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo.js';
+import { PAD } from '@vyzorix/pcbnew/pad.js';
+import { PAD_SHAPE, PADSTACK } from '@vyzorix/pcbnew/padstack.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { AR_AUTOPLACER, AR_RESULT } from '@vyzorix/pcbnew/autorouter/ar_autoplacer.js';
 import {
   AR_MATRIX,
   AR_SIDE_BOTTOM,
@@ -37,9 +37,9 @@ import {
   CELL_IS_MODULE,
   CELL_IS_ZONE,
   CELL_OP,
-} from '@ziroeda/pcbnew/autorouter/ar_matrix.js';
-import { AUTOPLACE_TOOL } from '@ziroeda/pcbnew/autorouter/autoplace_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/pcbnew/autorouter/ar_matrix.js';
+import { AUTOPLACE_TOOL } from '@vyzorix/pcbnew/autorouter/autoplace_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { select, type TOOL_HARNESS, toolHarness } from './support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 

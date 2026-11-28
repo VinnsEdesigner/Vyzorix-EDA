@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_IO_KICAD_SEXPR_PARSER`'s item readers (pcb_io_kicad_sexpr_parser.cpp
@@ -11,14 +11,14 @@
  * `Rotate( { 0, 0 }, fp->GetOrientation() )` + `Move( fp->GetPosition() )`.
  */
 
-import { DSNLEXER, T, type Tok } from '@ziroeda/common/dsnlexer.js';
-import { ParseEmbedded } from '@ziroeda/common/embedded_files.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FetchUnitsFromString, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { convertToNewOverbarNotation } from '@ziroeda/common/string_utils.js';
-import { FUTURE_FORMAT_ERROR, IO_ERROR, PARSE_ERROR } from '@ziroeda/common/exceptions.js';
-import { type KIID, kiidFromString } from '@ziroeda/common/kiid.js';
+import { DSNLEXER, T, type Tok } from '@vyzorix/common/dsnlexer.js';
+import { ParseEmbedded } from '@vyzorix/common/embedded_files.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FetchUnitsFromString, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { convertToNewOverbarNotation } from '@vyzorix/common/string_utils.js';
+import { FUTURE_FORMAT_ERROR, IO_ERROR, PARSE_ERROR } from '@vyzorix/common/exceptions.js';
+import { type KIID, kiidFromString } from '@vyzorix/common/kiid.js';
 import {
   B_Cu,
   B_Fab,
@@ -29,13 +29,13 @@ import {
   Margin,
   type PCB_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { LINE_STYLE, STROKE_PARAMS, STROKE_PARAMS_PARSER } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T, GetUserFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
+} from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { LINE_STYLE, STROKE_PARAMS, STROKE_PARAMS_PARSER } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T, GetUserFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
 import {
   ERROR_LOC,
   RECT_CHAMFER_BOTTOM_LEFT,
@@ -43,17 +43,17 @@ import {
   RECT_CHAMFER_TOP_LEFT,
   RECT_CHAMFER_TOP_RIGHT,
   RECT_NO_CHAMFER,
-} from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_45, ANGLE_90, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, ANGLE_45, ANGLE_90, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   CornerStrategy,
   SHAPE_POLY_SET,
   TransformOvalToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../../board.js';
 import { DEFAULT_LINE_WIDTH } from '../../board_design_settings_defaults.js';
 import type { BOARD_ITEM } from '../../board_item.js';
@@ -128,8 +128,8 @@ import {
   type PCB_IO_KICAD_SEXPR_PARSER,
   SEXPR_BOARD_FILE_VERSION,
 } from './pcb_io_kicad_sexpr_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `const_cast<KIID&>( item->m_Uuid ) = CurStrToKIID()`. */
 function setUuid(aItem: BOARD_ITEM, aUuid: KIID): void {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A browser gives no focus to a control that is not being rendered, and `visibility: hidden`
  * is not rendered (HTML's "focusable area"). happy-dom focuses it anyway, so a test there

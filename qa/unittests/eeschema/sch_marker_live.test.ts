@@ -1,31 +1,31 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_MARKER, ERC_ITEM and ERC_SETTINGS (eeschema stage E3b), each
  * expectation read off sch_marker.cpp / erc_item.cpp / erc_settings.cpp.
  */
 import { describe, expect, it } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_UNDEFINED,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import { ERC_SETTINGS, ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/common/reporter.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import { ERC_SETTINGS, ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 /** A schematic with one top sheet and one sub-sheet, a junction on each. */
 function twoSheets() {

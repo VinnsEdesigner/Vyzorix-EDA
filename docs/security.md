@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- Copyright (C) 2026 ZiroEDA and contributors. -->
+<!-- Copyright (C) 2026 Vyzorix EDA and contributors. -->
 
-# How ZiroEDA protects your designs
+# How Vyzorix EDA protects your designs
 
-We built ZiroEDA so that **your projects are readable only by you and the people
+We built Vyzorix EDA so that **your projects are readable only by you and the people
 you choose to share them with — and by no one else, including us.**
 
 This page explains what that means in plain terms: what is protected, what we
@@ -64,14 +64,14 @@ that no one but you can read them.
 
 ## Your files stay yours
 
-ZiroEDA lives in the cloud because that is what makes it useful: open your
+Vyzorix EDA lives in the cloud because that is what makes it useful: open your
 projects from anywhere, share them, and work on them together. Encryption is
 what makes that safe. And you are never locked in: export any project at any
 time as ordinary KiCad files that open in desktop KiCad.
 
 ## It's open source — you don't have to take our word for it
 
-ZiroEDA is open source. The encryption is built on standard, well-studied
+Vyzorix EDA is open source. The encryption is built on standard, well-studied
 cryptography (the same primitives your browser and bank use), and anyone can
 read exactly how it works in our code. You can also run the whole thing on your
 own server if you'd rather not use ours at all.

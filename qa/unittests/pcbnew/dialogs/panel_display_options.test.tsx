@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_DISPLAY_OPTIONS (panel_display_options.cpp): the shared Pads / Clearance
@@ -12,7 +12,7 @@ import {
   NET_NAMES_CHOICES,
   PanelFpDisplayOptions,
   TRACK_CLEARANCE_CHOICES,
-} from '@ziroeda/pcbnew/dialogs/panel_display_options.js';
+} from '@vyzorix/pcbnew/dialogs/panel_display_options.js';
 
 afterEach(cleanup);
 

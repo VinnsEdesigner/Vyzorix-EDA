@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Print dialog. Counterpart: `eeschema/printing/dialog_print.cpp` (DIALOG_PRINT
@@ -26,12 +26,12 @@
  * "Print" runs SCH_PRINTOUT through wxPrinter into the browser's print flow.
  */
 
-import { Button, Combo } from '@ziroeda/wx/controls.js';
+import { Button, Combo } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
 import { BUILTIN_THEMES } from '../sch_render_settings.js';
 import type { EESCHEMA_SETTINGS_STORE } from '../browser/eeschema_app.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 interface Props {
   /** TransferDataFromWindow's print, after SavePrintOptions: SCH_PRINTOUT reads the options back. */

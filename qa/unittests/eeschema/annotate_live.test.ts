@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * annotate.cpp's SCH_EDIT_FRAME members on the live model: AnnotateSymbols, DeleteAnnotation,
@@ -8,29 +8,29 @@
  */
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
 import {
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_WARNING,
   Reporter,
-} from '@ziroeda/common/reporter.js';
-import { ERCE_T } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
+} from '@vyzorix/common/reporter.js';
+import { ERCE_T } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
 import {
   ANNOTATE_ALGO_T,
   ANNOTATE_ORDER_T,
   ANNOTATE_SCOPE_T,
   SCH_REFERENCE_LIST,
-} from '@ziroeda/eeschema/sch_reference_list.js';
-import { SYMBOL_FILTER } from '@ziroeda/eeschema/sch_sheet_path.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/eeschema/sch_reference_list.js';
+import { SYMBOL_FILTER } from '@vyzorix/eeschema/sch_sheet_path.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const hooks: SCH_EDIT_FRAME_HOOKS = {

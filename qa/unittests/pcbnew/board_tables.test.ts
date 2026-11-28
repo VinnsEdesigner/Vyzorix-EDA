@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_tables/`: the two `PCB_TABLE`s Place > Board Characteristics
@@ -7,16 +7,16 @@
  * `board_stackup_table.cpp`).
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { Build_Board_Characteristics_Table } from '@ziroeda/pcbnew/board_tables/board_characteristics_table.js';
-import { Build_Board_Stackup_Table } from '@ziroeda/pcbnew/board_tables/board_stackup_table.js';
-import { BS_EDGE_CONNECTOR_BEVELLED } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { Build_Board_Characteristics_Table } from '@vyzorix/pcbnew/board_tables/board_characteristics_table.js';
+import { Build_Board_Stackup_Table } from '@vyzorix/pcbnew/board_tables/board_stackup_table.js';
+import { BS_EDGE_CONNECTOR_BEVELLED } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 

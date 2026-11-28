@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The wx widgets translate what they draw, and redraw when the language
  * changes - `EDA_BASE_FRAME::ShowChangedLanguage`, for a React tree. The
@@ -9,12 +9,12 @@
  */
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Button, CheckBox, RadioBox, StaticBox, StaticText } from '@ziroeda/wx/controls.js';
-import { Dialog } from '@ziroeda/wx/dialog.js';
-import { MenuBar } from '@ziroeda/wx/menu_ui.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
-import type { Menu } from '@ziroeda/wx/menu.js';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+import { Button, CheckBox, RadioBox, StaticBox, StaticText } from '@vyzorix/wx/controls.js';
+import { Dialog } from '@vyzorix/wx/dialog.js';
+import { MenuBar } from '@vyzorix/wx/menu_ui.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
+import type { Menu } from '@vyzorix/wx/menu.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 
 const GERMAN = new wxMsgCatalog({
   language: 'de',

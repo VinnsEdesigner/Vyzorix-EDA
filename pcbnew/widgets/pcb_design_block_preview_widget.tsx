@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_DESIGN_BLOCK_PREVIEW_WIDGET` (pcbnew/widgets/pcb_design_block_preview_widget.cpp):
@@ -15,19 +15,19 @@
  * block with no board file shows no preview.
  */
 import { useEffect, useMemo, useRef, type JSX } from 'react';
-import type { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { drawPanelWindow, loadBitmapFontImage } from '@ziroeda/common/gal/gal_window.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { wxFileExists, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import type { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { drawPanelWindow, loadBitmapFontImage } from '@vyzorix/common/gal/gal_window.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { wxFileExists, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import type { BOARD } from '../board.js';
 import type { PCB_FIELD } from '../pcb_field.js';
 import { ParseBoard } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `DisplayDesignBlock`'s load: the block's board, or null when it has none or

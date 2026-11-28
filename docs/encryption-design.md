@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- Copyright (C) 2026 ZiroEDA and contributors. -->
+<!-- Copyright (C) 2026 Vyzorix EDA and contributors. -->
 
 # End-to-end encryption: design
 
@@ -13,7 +13,7 @@ collaborators the owner has explicitly shared it with. It is *not* readable by:
 
 - us, the operators of the service;
 - anyone who obtains a copy of the database or the object store;
-- any other ZiroEDA user.
+- any other Vyzorix EDA user.
 
 To everyone in that second list, a stored board is indistinguishable from random
 bytes. This is a mathematical property, not an access-control rule the server
@@ -82,7 +82,7 @@ project on a server we promised cannot read anything.
 
 - The client derives `passwordKey = Argon2id(password, salt, ops, mem)`. This is
   the KEK. It never leaves the device.
-- The client derives `loginSecret = HKDF-SHA256(passwordKey, "ziro-login-v1")`
+- The client derives `loginSecret = HKDF-SHA256(passwordKey, "vyzorix-login-v1")`
   and gives THAT to Supabase as the account's password. The reference design
   does the same thing for its SRP input (a `loginctx` subkey off the KEK). From
   the login secret the server can recover neither the password nor the KEK.
@@ -187,7 +187,7 @@ mode with a loud warning. Do not silently mix them.
 | Asymmetric seal (share a project key) | `crypto_box_seal` (X25519) | **ECDH P-256** ephemeral-static → HKDF-SHA256 → AES-256-GCM; stored as `ephPub ‖ iv ‖ ct` |
 | Key derivation / domain separation | `crypto_kdf` | **HKDF-SHA256** |
 | Password stretch | Argon2id (`crypto_pwhash`, SENSITIVE limits) | **Argon2id** via `hash-wasm`, same limits and ladder; pinned to libsodium's output. (PBKDF2-SHA256 descriptors from the first accounts still open.) |
-| Login secret for the auth server | `crypto_kdf` subkey of the KEK (`loginctx`) | **HKDF-SHA256** of the KEK, label `ziro-login-v1` |
+| Login secret for the auth server | `crypto_kdf` subkey of the KEK (`loginctx`) | **HKDF-SHA256** of the KEK, label `vyzorix-login-v1` |
 
 GCM nonce discipline: a fresh `crypto.getRandomValues` 96-bit IV per encryption,
 stored with the ciphertext. Random 96-bit IVs are safe well beyond the message

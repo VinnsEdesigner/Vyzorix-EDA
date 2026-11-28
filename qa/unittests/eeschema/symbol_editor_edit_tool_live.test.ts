@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_EDIT_TOOL (eeschema/tools/symbol_editor_edit_tool.cpp), live on the symbol editor's
  * frame: rotate, mirror, swap, delete (pins, synchronized pins, fields hidden not removed), undo
  * and redo.
  */
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import type { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import type { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { G, type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/footprint_libraries_utils.cpp`: FOOTPRINT_EDIT_FRAME's library
@@ -8,29 +8,29 @@
  * FOOTPRINT_LIBRARY_ADAPTER (`footprint_library_adapter.ts`).
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import type { FOOTPRINT } from './footprint.js';
 import type { FOOTPRINT_EDIT_FRAME } from './footprint_edit_frame.js';
 import { PCB_ACTIONS } from './tools/pcb_actions.js';
 import { PAD_TOOL } from './tools/pad_tool.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
-import { confirmRevertMessage, DisplayInfoMessage, IsOK } from '@ziroeda/common/confirm.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
+import { confirmRevertMessage, DisplayInfoMessage, IsOK } from '@vyzorix/common/confirm.js';
 import {
   KiCadFootprintFileExtension,
   kicadFootprintLibWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { ensureFileExtension as EnsureFileExtension } from '@ziroeda/common/common.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { ensureFileExtension as EnsureFileExtension } from '@vyzorix/common/common.js';
 import { PCB_FILE_T, PCB_IO_MGR, PLUGIN_REGISTRY } from './pcb_io/pcb_io_mgr.js';
 import { fpNameOf } from './footprint_library_adapter.js';
 import {
   FormatFootprintForLibrary,
   ParseFootprintFile,
 } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `FOOTPRINT_EDIT_FRAME`'s `footprint_libraries_utils.cpp` half, mixed into that class by `footprint_edit_frame.ts`. */
 export class FOOTPRINT_LIBRARIES_UTILS_MIXIN {

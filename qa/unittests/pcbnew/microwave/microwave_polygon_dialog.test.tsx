@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * MWAVE_POLYGONAL_SHAPE_DLG (microwave_polygon.cpp:60-243): what its window
@@ -8,14 +8,14 @@
  */
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { MwavePolygonalShapeDlg } from '@ziroeda/pcbnew/microwave/microwave_polygon.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { MwavePolygonalShapeDlg } from '@vyzorix/pcbnew/microwave/microwave_polygon.js';
 import {
   g_MwaveShape,
   g_PolyEdges,
   g_ShapeSize,
   MWAVE_POLY_SHAPE_TYPE,
-} from '@ziroeda/pcbnew/microwave/microwave_polygon.js';
+} from '@vyzorix/pcbnew/microwave/microwave_polygon.js';
 
 const FILE = ['Unit=MM', 'XScale=10', 'YScale=2', '$COORD', '0 0.5', '1 1', '$ENDCOORD', ''].join(
   '\n',

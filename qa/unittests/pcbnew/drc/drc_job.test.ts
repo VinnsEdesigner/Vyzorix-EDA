@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `runDrcJob` is the DRC as it crosses into a worker: the board rebuilt from
  * its own text, and every violation coming back as plain data. Two things have
@@ -15,15 +15,15 @@
  */
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { DRC_ITEM } from '@ziroeda/pcbnew/drc/drc_item.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { DRC_ITEM } from '@vyzorix/pcbnew/drc/drc_item.js';
 import {
   type DRC_JOB_REQUEST,
   type DRC_JOB_VIOLATION,
   runDrcJob,
-} from '@ziroeda/pcbnew/browser/drc_job.js';
-import type { PCB_MARKER } from '@ziroeda/pcbnew/pcb_marker.js';
+} from '@vyzorix/pcbnew/browser/drc_job.js';
+import type { PCB_MARKER } from '@vyzorix/pcbnew/pcb_marker.js';
 import { HAVE_TEST_DATA, LoadBoard, PCBNEW_TEST_DATA_DIR } from './drc_test_utils.js';
 
 const suite = HAVE_TEST_DATA ? describe : describe.skip;
@@ -162,7 +162,7 @@ suite('runDrcJob: the DRC across a worker boundary', () => {
     // DRC_TEST_PROVIDER_MISC::testOutline: nothing on Edge.Cuts is DRCE_INVALID_OUTLINE with
     // `SetItems( m_board )`. A board's id is not in its file, so the rebuilt board must take the
     // editor's, or the editor resolves the item to DELETED_BOARD_ITEM ("(Deleted Item)").
-    const { PCB_DRC_CODE } = await import('@ziroeda/pcbnew/drc/drc_item.js');
+    const { PCB_DRC_CODE } = await import('@vyzorix/pcbnew/drc/drc_item.js');
     const request = requestFor('issue24525/issue24525');
     const noEdges = {
       ...request,
@@ -205,9 +205,9 @@ suite('runDrcJob: the DRC across a worker boundary', () => {
   });
 
   it('reads the marker back out of the wire data', { timeout: 120_000 }, async () => {
-    const { PCB_MARKER: MARKER } = await import('@ziroeda/pcbnew/pcb_marker.js');
-    const { DRC_ITEM: ITEM } = await import('@ziroeda/pcbnew/drc/drc_item.js');
-    const { drcJobPathShapes } = await import('@ziroeda/pcbnew/browser/drc_job.js');
+    const { PCB_MARKER: MARKER } = await import('@vyzorix/pcbnew/pcb_marker.js');
+    const { DRC_ITEM: ITEM } = await import('@vyzorix/pcbnew/drc/drc_item.js');
+    const { drcJobPathShapes } = await import('@vyzorix/pcbnew/browser/drc_job.js');
 
     const got = await jobViolations('creepage/creepage');
     const wire = got[0]!;

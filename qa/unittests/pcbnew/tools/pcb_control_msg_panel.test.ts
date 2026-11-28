@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_CONTROL::UpdateMessagePanel (pcbnew/tools/pcb_control.cpp:2378-2884),
@@ -8,13 +8,13 @@
  * area for any selection.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { PCB_CONTROL } from '@ziroeda/pcbnew/tools/pcb_control.js';
-import { PCB_SELECTION_TOOL } from '@ziroeda/pcbnew/tools/pcb_selection_tool.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { PCB_CONTROL } from '@vyzorix/pcbnew/tools/pcb_control.js';
+import { PCB_SELECTION_TOOL } from '@vyzorix/pcbnew/tools/pcb_selection_tool.js';
 import { type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/widgets/search_handlers.cpp`: `PCB_SEARCH_HANDLER` and its seven
@@ -22,18 +22,18 @@
  *    `ShowBoardSetupDialog`). The editor hands them in; a test hands in
  *    recorders.
  */
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { SEARCH_PANE_SELECTION_ZOOM } from '@ziroeda/common/settings/app_settings.js';
-import { KICAD_T, BaseType } from '@ziroeda/core/typeinfo.js';
-import { EDA_SEARCH_DATA, EDA_SEARCH_MATCH_MODE } from '@ziroeda/common/eda_search_data.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { EdaDataType } from '@ziroeda/common/eda_units.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { COORD_TYPES_T, ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import { COORD_TYPES_T as COORDS } from '@ziroeda/common/origin_transforms.js';
-import { strNumCmp, unescapeString } from '@ziroeda/common/string_utils.js';
-import type { SearchColumn, SearchHandler } from '@ziroeda/common/widgets/search_pane_types.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { SEARCH_PANE_SELECTION_ZOOM } from '@vyzorix/common/settings/app_settings.js';
+import { KICAD_T, BaseType } from '@vyzorix/core/typeinfo.js';
+import { EDA_SEARCH_DATA, EDA_SEARCH_MATCH_MODE } from '@vyzorix/common/eda_search_data.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { EdaDataType } from '@vyzorix/common/eda_units.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { COORD_TYPES_T, ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import { COORD_TYPES_T as COORDS } from '@vyzorix/common/origin_transforms.js';
+import { strNumCmp, unescapeString } from '@vyzorix/common/string_utils.js';
+import type { SearchColumn, SearchHandler } from '@vyzorix/common/widgets/search_pane_types.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import {
@@ -52,8 +52,8 @@ import type { PCB_TEXT } from '../pcb_text.js';
 import type { PCB_TEXTBOX } from '../pcb_textbox.js';
 import type { PCB_VIA } from '../pcb_track.js';
 import type { ZONE } from '../zone.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `PCB_EDIT_FRAME`, as far as `search_handlers.cpp` reads it. */
 export interface PcbSearchFrame {

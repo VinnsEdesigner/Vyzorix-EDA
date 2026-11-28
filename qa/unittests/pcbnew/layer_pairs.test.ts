@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LAYER_PAIR_SETTINGS` (`pcbnew/layer_pairs.cpp`). Cases derived directly
@@ -8,14 +8,14 @@
  * isn't an enabled preset, and the two change events.
  */
 import { describe, expect, it } from 'vitest';
-import { LAYER_PAIR, LAYER_PAIR_INFO } from '@ziroeda/common/project/board_project_settings.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { LAYER_PAIR, LAYER_PAIR_INFO } from '@vyzorix/common/project/board_project_settings.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   LAYER_PAIR_SETTINGS,
   PCB_CURRENT_LAYER_PAIR_CHANGED,
   PCB_LAYER_PAIR_PRESETS_CHANGED,
-} from '@ziroeda/pcbnew/layer_pairs.js';
-import type { wxEvent } from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/pcbnew/layer_pairs.js';
+import type { wxEvent } from '@vyzorix/wx/wx_event.js';
 
 const { F_Cu, B_Cu, In1_Cu, In2_Cu } = PCB_LAYER_ID;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The GitHub server functions as Cloudflare Pages runs them: `functions/api/github/*.js`, each the
  * Node handler from `api/github/` behind `api/github/_fetch_adapter.js`, called with a Fetch API
@@ -31,7 +31,7 @@ const callback = await route('callback');
 const refresh = await route('refresh');
 const revoke = await route('revoke');
 
-const SITE = 'https://designer.ziroeda.com';
+const SITE = 'https://designer.vyzorix.com';
 const SECRET = { GITHUB_APP_CLIENT_SECRET: 'test-secret-not-real' };
 const STATE = 'a'.repeat(43);
 
@@ -63,7 +63,7 @@ describe('the adapter', () => {
       headers: expect.objectContaining({
         origin: SITE,
         'x-mixed-case': 'v',
-        host: 'designer.ziroeda.com',
+        host: 'designer.vyzorix.com',
       }),
       body: '{"k":1}',
     });
@@ -92,7 +92,7 @@ describe('the adapter', () => {
 });
 
 describe('/api/github/callback on Pages', () => {
-  it('refuses a sign-in that did not come from ZiroEDA, with the page and its headers', async () => {
+  it('refuses a sign-in that did not come from Vyzorix EDA, with the page and its headers', async () => {
     const answer = await callback({
       request: new Request(`${SITE}/api/github/callback?code=x`),
       env: SECRET,
@@ -103,7 +103,7 @@ describe('/api/github/callback on Pages', () => {
     expect(answer.headers.get('content-security-policy')).toMatch(
       /^default-src 'none'; script-src 'nonce-/,
     );
-    expect(await answer.text()).toMatch(/did not come from ZiroEDA/);
+    expect(await answer.text()).toMatch(/did not come from Vyzorix EDA/);
   });
 
   it('says GitHub is not set up when the Pages project has no secret', async () => {
@@ -154,7 +154,7 @@ describe('/api/github/refresh and /revoke on Pages', () => {
   });
 
   it('refresh: a preview address is its own origin', async () => {
-    const preview = 'https://abc123.ziroeda-designer.pages.dev';
+    const preview = 'https://abc123.vyzorix-designer.pages.dev';
     const answer = await refresh({
       request: new Request(`${preview}/api/github/refresh`, {
         method: 'POST',

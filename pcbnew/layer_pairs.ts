@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/layer_pairs.h` / `.cpp`: `LAYER_PAIR_SETTINGS`, the management class
@@ -20,10 +20,10 @@
  * here (the grid arc, the tool dispatcher) reads events the moment they're
  * raised.
  */
-import { LAYER_PAIR, LAYER_PAIR_INFO } from '@ziroeda/common/project/board_project_settings.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { wxEvent, wxEvtHandler, wxNewEventType } from '@ziroeda/wx/wx_event.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { LAYER_PAIR, LAYER_PAIR_INFO } from '@vyzorix/common/project/board_project_settings.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { wxEvent, wxEvtHandler, wxNewEventType } from '@vyzorix/wx/wx_event.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `wxDECLARE_EVENT( PCB_LAYER_PAIR_PRESETS_CHANGED, wxCommandEvent )`. */
 export const PCB_LAYER_PAIR_PRESETS_CHANGED = wxNewEventType();

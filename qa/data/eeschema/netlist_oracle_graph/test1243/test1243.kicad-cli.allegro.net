@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/test1243/test1243.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/test1243/test1243.kicad_sch)
 (Date: 2026-09-29T06:58:16)
 $PACKAGES
 ! 'a3p060-xvqx100_package_qfp_tqfp-100_14x14mm_p0_5mm' ! 'A3P060-xVQx100' ; U1

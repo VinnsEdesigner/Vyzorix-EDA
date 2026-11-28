@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SELECTION_FILTER_BASE` (pcbnew/widgets/panel_selection_filter_base.cpp): the selection
@@ -7,10 +7,10 @@
  * PANEL_SELECTION_FILTER's (panel_selection_filter.tsx).
  */
 import type { JSX } from 'react';
-import { type CHECK, CheckBox } from '@ziroeda/wx/controls.js';
-import { wxBOTTOM, wxLEFT, wxRIGHT, wxTOP } from '@ziroeda/wx/defs.js';
-import { GridBagSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { type CHECK, CheckBox } from '@vyzorix/wx/controls.js';
+import { wxBOTTOM, wxLEFT, wxRIGHT, wxTOP } from '@vyzorix/wx/defs.js';
+import { GridBagSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A filter checkbox and its right click. */
 export type FILTER_CHECK = CHECK & { onRightClick?: (aX: number, aY: number) => void };

@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `qa/tests/common/test_text_attributes.cpp`, transcribed (minus the `std::hash` checks). */
 import { describe, expect, it } from 'vitest';
-import { FONT } from '@ziroeda/common/font/font.js';
-import '@ziroeda/common/font/stroke_font.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import '@vyzorix/common/font/stroke_font.js';
 import {
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
   TEXT_ATTRIBUTES,
-} from '@ziroeda/common/font/text_attributes.js';
-import { COLOR4D_UNSPECIFIED, LEGACY_COLORS } from '@ziroeda/common/gal/color4d.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { COLOR4D_UNSPECIFIED, LEGACY_COLORS } from '@vyzorix/common/gal/color4d.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 
 describe('TextAttributes', () => {
   it('Compare', () => {

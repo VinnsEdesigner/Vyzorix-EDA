@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PCB editor's clipboard: cut, copy, copy-with-reference, paste and paste
@@ -67,24 +67,24 @@
  *    in our model, so their `DeepClone` branch has nothing to port to.
  */
 
-import { newKiid } from '@ziroeda/common/kiid.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import type { FOOTPRINT } from './footprint.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   CTL_FOR_CLIPBOARD,
   MAJOR_MINOR_VERSION,
   PCB_IO_KICAD_SEXPR,
 } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { SEXPR_BOARD_FILE_VERSION } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
-import { PRETTIFIED_STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { FORMAT_MODE } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { GENERATOR } from '@ziroeda/common/generator.js';
-import { GetClipboardText, SaveClipboard } from '@ziroeda/common/clipboard.js';
+import { PRETTIFIED_STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { FORMAT_MODE } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { GENERATOR } from '@vyzorix/common/generator.js';
+import { GetClipboardText, SaveClipboard } from '@vyzorix/common/clipboard.js';
 import { PCB_IO_KICAD_SEXPR_PARSER } from './pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM } from './board_item.js';
 import { FOOTPRINT as FOOTPRINT_CLASS } from './footprint.js';

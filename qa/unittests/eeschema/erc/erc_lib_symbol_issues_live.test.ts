@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ERC_TESTER::TestLibSymbolIssues` (erc.cpp) against a project symbol table: a library the
@@ -8,20 +8,20 @@
  * these portably - kicad-cli resolves libraries through the machine's own global table - so the
  * table here is built for the test.
  */
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const BODY = (

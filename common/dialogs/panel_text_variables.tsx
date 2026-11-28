@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Text Variables panel. Counterpart: `common/dialogs/panel_text_variables.cpp`
@@ -23,12 +23,12 @@ import {
   wxGridCellAttr,
   type wxGridEvent,
   wxGridSelectionModes,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import { useStringGrid } from '../widgets/wx_grid.js';
 import type { PROJECT } from '../project.js';
 import type { TextVar } from '../project/project_file.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** PANEL_TEXT_VARIABLES's transfers (common/dialogs/panel_text_variables.cpp): the project's text_variables. */
 export const PANEL_TEXT_VARIABLES = {

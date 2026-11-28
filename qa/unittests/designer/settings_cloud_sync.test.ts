@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Settings following the account rather than the browser.
@@ -34,7 +34,7 @@ import {
   sliceStorageKey,
   normalizeUserColors,
   type SettingsSlice,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 import {
   decideSlice,
   installSettingsSync,
@@ -42,9 +42,9 @@ import {
   resetSettingsSyncWarning,
   SETTINGS_PUSH_DEBOUNCE_MS,
   syncSettings,
-} from '@ziroeda/designer/src/cloud/settingsSync.js';
-import { setCloudBackend } from '@ziroeda/designer/src/cloud/cloudStore.js';
-import type { CloudBackend, SettingsRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/settingsSync.js';
+import { setCloudBackend } from '@vyzorix/designer/src/cloud/cloudStore.js';
+import type { CloudBackend, SettingsRow } from '@vyzorix/designer/src/cloud/backend.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/dialogs/dialog_draw_layers_settings.cpp` + `.h`:
@@ -14,16 +14,16 @@
  * NUMERIC_EVALUATOR yet, so a typed expression reads as its leading number.
  */
 
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   DoubleValueFromStringIn,
   type EdaUnits,
   stringFromValue,
-} from '@ziroeda/common/eda_units.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/eda_units.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import type { GERBER_FILE_IMAGE } from '../gerber_file_image.js';
 import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `m_rbScopeChoices` (`dialog_draw_layers_settings_base.cpp:88`). */
 export const DRAW_LAYERS_SCOPE_CHOICES = [

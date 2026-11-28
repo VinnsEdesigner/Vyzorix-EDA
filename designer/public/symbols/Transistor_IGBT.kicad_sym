@@ -1,6 +1,6 @@
 (kicad_symbol_lib
 	(version 20241209)
-	(generator "ziroeda")
+	(generator "vyzorix")
 	(symbol "IRG4PF50W"
 			(pin_names
 				(offset 0)

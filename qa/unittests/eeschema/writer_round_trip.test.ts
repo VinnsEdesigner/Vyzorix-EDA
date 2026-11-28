@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Does an edit to a modelled field actually reach the file?
@@ -17,10 +17,10 @@
  * eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp.
  */
 import { describe, it, expect } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse, serialize } from '@vyzorix/sexpr';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const sch = (body: string): Schematic =>
   readSchematic(parse(`(kicad_sch (version 20250114) (lib_symbols) ${body})`));

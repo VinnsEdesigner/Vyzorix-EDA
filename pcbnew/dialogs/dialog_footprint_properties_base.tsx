@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FOOTPRINT_PROPERTIES_BASE` (dialog_footprint_properties_base.cpp): the sizer tree, Add()
@@ -9,9 +9,9 @@
  * (dialog_footprint_properties.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { TextCombo } from '@ziroeda/wx/combobox.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { TextCombo } from '@vyzorix/wx/combobox.js';
 import {
   Button,
   type CHECK as CHECK_T,
@@ -20,7 +20,7 @@ import {
   Choice,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -31,10 +31,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import type { wxGrid } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { Notebook, type NotebookPage } from '@ziroeda/wx/notebook_ui.js';
+} from '@vyzorix/wx/defs.js';
+import type { wxGrid } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { Notebook, type NotebookPage } from '@vyzorix/wx/notebook_ui.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -43,9 +43,9 @@ import {
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The base's fixed choice lists. */
 export const BOARD_SIDE_CHOICES = [_HKI('Front'), _HKI('Back')] as const;

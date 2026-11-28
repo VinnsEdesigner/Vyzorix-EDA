@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * eeschema/net_navigator.cpp: SCH_EDIT_FRAME's Net Navigator, mixed into the frame by
@@ -12,12 +12,12 @@
  * selected. Wires, junctions and bus entries carry a net but are not listed.
  */
 
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { unescapeString, wildCompareString } from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { wxTreeItemId, type wxTreeItemIdValue } from '@ziroeda/wx/treectrl.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { unescapeString, wildCompareString } from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { wxTreeItemId, type wxTreeItemIdValue } from '@vyzorix/wx/treectrl.js';
 import type { CONNECTION_SUBGRAPH } from './connection_graph.js';
 import type { SCH_BUS_BUS_ENTRY, SCH_BUS_WIRE_ENTRY } from './sch_bus_entry.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
@@ -31,9 +31,9 @@ import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_SHEET_PIN } from './sch_sheet_pin.js';
 import { SCH_ACTIONS } from './tools/sch_actions.js';
 import { updateEeschemaSettings } from './eeschema_settings.js';
-import { wxID_HIGHEST, wxMenu } from '@ziroeda/wx/menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxID_HIGHEST, wxMenu } from '@vyzorix/wx/menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `NET_NAVIGATOR_ITEM_DATA` (sch_edit_frame.h:91), here beside the frame methods that make it: a net navigator row's sheet and item. */
 export class NET_NAVIGATOR_ITEM_DATA {

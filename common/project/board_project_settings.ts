@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/project/board_project_settings.h`: the enums the items read, the
  * two structs `PROJECT_LOCAL_SETTINGS` carries per project, and the per-board
  * records `PROJECT_FILE` stores (presets, viewports, layer pairs, IPC-2581).
  */
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import { GAL_SET, PCB_LAYER_ID } from '../layer_id.js';
 import { LSET } from '../lset.js';
 

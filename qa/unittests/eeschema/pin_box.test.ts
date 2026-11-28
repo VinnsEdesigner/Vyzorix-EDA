@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_PIN::GetBoundingBox` / `PIN_LAYOUT_CACHE::GetPinBoundingBox`, pinned
@@ -13,11 +13,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { libPinBoundingBox, altIconBox } from '@ziroeda/eeschema/pin_layout_cache.js';
-import type { LibSymbol, LibPin } from '@ziroeda/eeschema/types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { libPinBoundingBox, altIconBox } from '@vyzorix/eeschema/pin_layout_cache.js';
+import type { LibSymbol, LibPin } from '@vyzorix/eeschema/types.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 /**
  * One library symbol carrying one pin, built from the caller's tokens.

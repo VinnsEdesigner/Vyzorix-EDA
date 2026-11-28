@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Size and Modified columns, against measurements of the real thing.
@@ -16,7 +16,7 @@
  * for the same instant — which is the branch, not the formatting.
  */
 import { describe, expect, it } from 'vitest';
-import { YESTERDAY, formatModified, formatSize } from '@ziroeda/designer/src/fs/format.js';
+import { YESTERDAY, formatModified, formatSize } from '@vyzorix/designer/src/fs/format.js';
 
 describe('Size, as g_format_size prints it', () => {
   for (const [bytes, shown] of [

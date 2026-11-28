@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The whole router, assembled and driven over a real board.
@@ -25,29 +25,29 @@
  */
 import { describe, expect, it } from 'vitest';
 import { describePreview, fakeView, previewItems } from './pns_preview_view.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 import {
   PnsSession,
   type PnsSessionOptions,
   shoveSettingsFrom,
-} from '@ziroeda/pcbnew/router/router_tool.js';
+} from '@vyzorix/pcbnew/router/router_tool.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   type RoutingSettings,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { PnsRouterMode } from '@ziroeda/pcbnew/router/pns_router.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { PnsRouterMode } from '@vyzorix/pcbnew/router/pns_router.js';
 import {
   BOARD_DESIGN_SETTINGS,
   DIFF_PAIR_DIMENSION,
   VIA_DIMENSION,
-} from '@ziroeda/pcbnew/board_design_settings.js';
-import type { PnsDesignSettings } from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
+} from '@vyzorix/pcbnew/board_design_settings.js';
+import type { PnsDesignSettings } from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
 
 const MM = 1e6;
 const W = 0.25 * MM;

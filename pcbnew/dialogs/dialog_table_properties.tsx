@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLE_PROPERTIES` (pcbnew/dialogs/dialog_table_properties.cpp): the class is the
@@ -29,19 +29,19 @@
  * the width is >= 0); the window carries the -1 so the box can.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { IN_EDIT } from '@ziroeda/common/eda_item_flags.js';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { GRID_CELL_COLOR_RENDERER } from '@ziroeda/common/widgets/grid_color_swatch_helpers.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { IsBackLayer } from '@ziroeda/common/layer_id.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { LINE_STYLE, LINE_STYLE_NAMES } from '@ziroeda/common/stroke_params.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { IN_EDIT } from '@vyzorix/common/eda_item_flags.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { GRID_CELL_COLOR_RENDERER } from '@vyzorix/common/widgets/grid_color_swatch_helpers.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { IsBackLayer } from '@vyzorix/common/layer_id.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { LINE_STYLE, LINE_STYLE_NAMES } from '@vyzorix/common/stroke_params.js';
 import { BOARD_COMMIT, SKIP_CONNECTIVITY } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { PCB_LAYER_BOX_SELECTOR } from '../pcb_layer_box_selector.js';
@@ -49,8 +49,8 @@ import { PCB_TEXT_SYNTAX_HELP } from '../pcb_text_help_md.js';
 import { DIALOG_TABLE_PROPERTIES_BASE } from './dialog_table_properties_base.js';
 import type { PCB_TABLE } from '../pcb_table.js';
 import type { TransferResult } from './dialog_text_properties.js';
-import type { LineStyleToken } from '@ziroeda/common/stroke_params.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import type { LineStyleToken } from '@vyzorix/common/stroke_params.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** Every control on the dialog, flattened. The cell texts are the grid. */
 export interface TableValues {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * eeschema/cross-probing.cpp on the live model: findItemsFromSyncSelection and the KiwayMailIn
@@ -8,24 +8,24 @@
  * arithmetic.
  */
 import { resolve } from 'node:path';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { mmToIU, schIUScale } from '@ziroeda/common/eda_units.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { findItemsFromSyncSelection } from '@ziroeda/eeschema/cross-probing.js';
-import { SCH_REFERENCE_LIST } from '@ziroeda/eeschema/sch_reference_list.js';
-import { SYMBOL_FILTER, type SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import type { SCH_ITEM } from '@ziroeda/eeschema/sch_item.js';
-import { SCH_CLEANUP_FLAGS } from '@ziroeda/eeschema/schematic.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { BOX2D, BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { mmToIU, schIUScale } from '@vyzorix/common/eda_units.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { findItemsFromSyncSelection } from '@vyzorix/eeschema/cross-probing.js';
+import { SCH_REFERENCE_LIST } from '@vyzorix/eeschema/sch_reference_list.js';
+import { SYMBOL_FILTER, type SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import type { SCH_ITEM } from '@vyzorix/eeschema/sch_item.js';
+import { SCH_CLEANUP_FLAGS } from '@vyzorix/eeschema/schematic.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { BOX2D, BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

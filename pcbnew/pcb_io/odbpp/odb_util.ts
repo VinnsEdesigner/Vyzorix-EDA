@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/odbpp/odb_util.{h,cpp}` and `odb_defines.h`: the ODB++ enums and name rules, the
@@ -8,9 +8,9 @@
  * The tree writer keeps every file it is handed in memory (path -> text) along with the folders it
  * made, and the plugin hands them on through its file writer: the browser has no folder to make.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PCB_SHAPE } from '../../pcb_shape.js';
 
 // odb_defines.h

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Reconciliation is a fast-forward on a version integer, and no clock takes
@@ -37,15 +37,15 @@ import {
   markSynced,
   saveProject,
   updateProjectFiles,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 import {
   cloudGet,
   cloudUpsert,
   setCloudBackend,
   StaleBaseError,
-} from '@ziroeda/designer/src/cloud/cloudStore.js';
-import { resolveKeepBoth, syncAllProjects } from '@ziroeda/designer/src/cloud/sync.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/cloudStore.js';
+import { resolveKeepBoth, syncAllProjects } from '@vyzorix/designer/src/cloud/sync.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 const text = (s: string): Uint8Array => new TextEncoder().encode(s);
@@ -106,7 +106,7 @@ beforeEach(async () => {
   setCloudBackend(backend);
   // fake-indexeddb persists across tests in a file; start from an empty store
   // or a leftover project makes the reconcile counts meaningless.
-  const { deleteProject } = await import('@ziroeda/designer/src/home/projectStore.js');
+  const { deleteProject } = await import('@vyzorix/designer/src/home/projectStore.js');
   for (const p of await listProjects()) await deleteProject(p.id);
 });
 afterEach(() => setCloudBackend(null));

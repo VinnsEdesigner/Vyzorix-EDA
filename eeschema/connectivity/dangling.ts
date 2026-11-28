@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Dangling-pin detection, the model side of KiCad's dangling-state pass
@@ -12,7 +12,7 @@
  */
 
 import type { Schematic, LibSymbol, SchSymbol, Vec2 } from '../types.js';
-import { symbolTransform, localToWorld } from '@ziroeda/kimath/src/transform.js';
+import { symbolTransform, localToWorld } from '@vyzorix/kimath/src/transform.js';
 import { SegmentIndex, onSegment } from './segment_index.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
 

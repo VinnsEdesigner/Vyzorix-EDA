@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD_ADAPTER::GetLayerColors()`'s `m_UseStackupColors` block
@@ -22,9 +22,9 @@ import {
   findColor,
   mix,
   stackupColors,
-} from '@ziroeda/3d-viewer/board_adapter_colors.js';
-import type { BOARD_STACKUP } from '@ziroeda/pcbnew/board_stackup_manager/board_stackup.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/3d-viewer/board_adapter_colors.js';
+import type { BOARD_STACKUP } from '@vyzorix/pcbnew/board_stackup_manager/board_stackup.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const ch = (v: number): number => v / 255;
 

@@ -1,20 +1,20 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SHEET_PIN_PROPERTIES over its _base: the units label, Syntax help opening the frame's
  * syntax-help window, an invalid name refused with "Invalid signal name" (and OK not taken), and
  * a valid one handed back.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   DIALOG_SHEET_PIN_PROPERTIES,
   DialogSheetPinProperties,
-} from '@ziroeda/eeschema/dialogs/dialog_sheet_pin_properties.js';
-import { LABEL_FLAG_SHAPE, SCH_HIERLABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SHEET_PIN } from '@ziroeda/eeschema/sch_sheet_pin.js';
+} from '@vyzorix/eeschema/dialogs/dialog_sheet_pin_properties.js';
+import { LABEL_FLAG_SHAPE, SCH_HIERLABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SHEET_PIN } from '@vyzorix/eeschema/sch_sheet_pin.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { schFrame, schToolHarness } from '../support/sch_tool_harness.js';

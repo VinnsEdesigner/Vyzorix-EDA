@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * CACHED_CONTAINER_RAM through the add/delete churn of a drag: every live item keeps its own
@@ -19,10 +19,10 @@
  *
  * The GL here is the GPU: bufferData allocates its copy, bufferSubData writes into it.
  */
-import { VERTEX_SIZE, type VERTEX_STORAGE } from '@ziroeda/common/gal/opengl/vertex_common.js';
-import { CACHED_CONTAINER_RAM } from '@ziroeda/common/gal/opengl/vertex_container.js';
-import { VERTEX_ITEM } from '@ziroeda/common/gal/opengl/vertex_item.js';
-import type { VERTEX_MANAGER } from '@ziroeda/common/gal/opengl/vertex_manager.js';
+import { VERTEX_SIZE, type VERTEX_STORAGE } from '@vyzorix/common/gal/opengl/vertex_common.js';
+import { CACHED_CONTAINER_RAM } from '@vyzorix/common/gal/opengl/vertex_container.js';
+import { VERTEX_ITEM } from '@vyzorix/common/gal/opengl/vertex_item.js';
+import type { VERTEX_MANAGER } from '@vyzorix/common/gal/opengl/vertex_manager.js';
 import { describe, expect, it } from 'vitest';
 
 /** A WebGL2 context whose one buffer is a byte array. */

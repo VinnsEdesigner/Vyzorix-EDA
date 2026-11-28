@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/easyeda/sch_easyeda_parser.cpp` / `.h`: `SCH_EASYEDA_PARSER`,
@@ -12,33 +12,33 @@
  * `KiROUND( schIUScale.MilsToIU( aValue * 10 ) )` and `MilsToIU` takes an
  * `int`, so `aValue * 10` is truncated first.
  */
-import { EASYEDA_PARSER_BASE } from '@ziroeda/common/io/easyeda/easyeda_parser_base.js';
-import { POWER_FLAG_STYLE } from '@ziroeda/common/io/easyeda/easyeda_parser_structs.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ENDPOINT, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { RPT_SEVERITY_WARNING, type Reporter } from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
+import { EASYEDA_PARSER_BASE } from '@vyzorix/common/io/easyeda/easyeda_parser_base.js';
+import { POWER_FLAG_STYLE } from '@vyzorix/common/io/easyeda/easyeda_parser_structs.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ENDPOINT, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { RPT_SEVERITY_WARNING, type Reporter } from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
 import {
   ESCAPE_CONTEXT,
   EscapeString,
   UnescapeHTML,
   wxSplit,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { base64ToBytes } from '@ziroeda/common/drawing_sheet/ds_bitmap.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { ResizeD, type Vec2, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { base64ToBytes } from '@vyzorix/common/drawing_sheet/ds_bitmap.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { ResizeD, type Vec2, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { ConvertImageToLibShapes } from '../../gfx_import_utils.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_BITMAP } from '../../sch_bitmap.js';
@@ -55,8 +55,8 @@ import { SCH_SYMBOL } from '../../sch_symbol.js';
 import { SCH_TEXT } from '../../sch_text.js';
 import type { SCHEMATIC } from '../../schematic.js';
 import { SYMBOL_ORIENTATION_T } from '../../symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // clang-format off
 const c_attributesWhitelist: readonly string[] = [

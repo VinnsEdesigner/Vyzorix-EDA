@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_DRAWING_TOOLS (tools/sch_drawing_tools.cpp) as a TOOL on the frame's TOOL_MANAGER: the
@@ -7,35 +7,35 @@
  * sheet-pin actions. Dialogs are answered through the frame's hooks, as the window answers them.
  */
 import { resolve } from 'node:path';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_EDIT_FRAME, SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_EDIT_FRAME, SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
 import {
   LABEL_FLAG_SHAPE,
   type SCH_LABEL_BASE,
   SCH_HIERLABEL,
-} from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
+} from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
 import { readFileSync } from 'node:fs';
-import { DESIGN_BLOCK } from '@ziroeda/common/design_block.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { DESIGN_BLOCK } from '@vyzorix/common/design_block.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   MEMORY_FILESYSTEM,
   wxMountFileSystem,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
-import type { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { DIALOG_SHEET_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_sheet_properties.js';
-import type { SHEET_PROPERTIES_RESULT } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+} from '@vyzorix/wx/filefn.js';
+import type { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { DIALOG_SHEET_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_sheet_properties.js';
+import type { SHEET_PROPERTIES_RESULT } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * An overbar makes a text box TALLER, and that changes where the text is drawn.
@@ -43,9 +43,9 @@
  * constants. Nothing here asks the code under test what it thinks.
  */
 import { describe, expect, it } from 'vitest';
-import { fieldTextBox } from '@ziroeda/eeschema/fieldbox.js';
-import { labelTextBox, textPenWidth } from '@ziroeda/eeschema/tools/bbox.js';
-import type { SchField } from '@ziroeda/eeschema/types.js';
+import { fieldTextBox } from '@vyzorix/eeschema/fieldbox.js';
+import { labelTextBox, textPenWidth } from '@vyzorix/eeschema/tools/bbox.js';
+import type { SchField } from '@vyzorix/eeschema/types.js';
 
 /** `KiROUND`: half away from zero. */
 const kiRound = (v: number): number => Math.sign(v) * Math.round(Math.abs(v));

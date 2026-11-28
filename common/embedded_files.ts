@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/embedded_files.h` / `common/embedded_files.cpp` and the
@@ -23,10 +23,10 @@
  */
 
 import { compress, decompress, init as zstdInit } from '@bokuweb/zstd-wasm';
-import { mmh3HashToStringV1 as mmh3HashToString } from '@ziroeda/kimath/src/mmh3_hash.js';
+import { mmh3HashToStringV1 as mmh3HashToString } from '@vyzorix/kimath/src/mmh3_hash.js';
 import { type DSNLEXER, DSNLEXER as DSNLEXER_CLASS, PARSE_ERROR, T, type Tok } from './dsnlexer.js';
 import { PATHS } from './paths.js';
-import { hash256_hex_string } from '@ziroeda/picosha2';
+import { hash256_hex_string } from '@vyzorix/picosha2';
 import type { OUTPUTFORMATTER } from './richio.js';
 import {
   MEMORY_FILESYSTEM,
@@ -35,7 +35,7 @@ import {
   wxGetTempDir,
   wxNormalizePath,
   wxReadFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 
 /** `FILEEXT::KiCadUriPrefix`. */
 export const KiCadUriPrefix = 'kicad-embed';

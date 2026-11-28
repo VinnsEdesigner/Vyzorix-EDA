@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * TextCombo, the editable wxComboBox: free text in the entry, a drop-down of suggestions drawn
  * with the wxChoice popup, a pick replacing the text, Enter the dialog's default button.
  */
-import { TextCombo } from '@ziroeda/wx/combobox.js';
+import { TextCombo } from '@vyzorix/wx/combobox.js';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';

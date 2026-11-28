@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Factories for schematic graphic items, bus entries, hierarchical sheets and
@@ -10,9 +10,9 @@
  * (no coordinate inversion, unlike symbol-library graphics).
  */
 
-import { list, atom, str, type SList, type SNode } from '@ziroeda/sexpr/types.js';
-import { iuToMM, mmToIU } from '@ziroeda/common/eda_units.js';
-import { newKiid } from '@ziroeda/common/kiid.js';
+import { list, atom, str, type SList, type SNode } from '@vyzorix/sexpr/types.js';
+import { iuToMM, mmToIU } from '@vyzorix/common/eda_units.js';
+import { newKiid } from '@vyzorix/common/kiid.js';
 import type {
   LibGraphic,
   SchBusEntry,

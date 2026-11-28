@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TEXT_CTRL_EVAL` (common/widgets/text_ctrl_eval.cpp): evaluate on focus
@@ -9,7 +9,7 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { TextCtrlEval, textCtrlEvaluate } from '@ziroeda/common/widgets/text_ctrl_eval.js';
+import { TextCtrlEval, textCtrlEvaluate } from '@vyzorix/common/widgets/text_ctrl_eval.js';
 
 afterEach(cleanup);
 

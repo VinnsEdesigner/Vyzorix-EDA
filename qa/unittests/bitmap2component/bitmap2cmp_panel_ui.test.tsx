@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BITMAP2CMP_PANEL`'s window (`bitmap2cmp_panel_ui.tsx`), rendered.
@@ -15,8 +15,8 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { type JSX, useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import type { YesNoResult } from '@ziroeda/common/confirm_types.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import type { YesNoResult } from '@vyzorix/common/confirm_types.js';
 import {
   CreateKiWindow,
   FOOTPRINT_FMT,
@@ -24,8 +24,8 @@ import {
   type BITMAP2CMP_FRAME,
   type BITMAP2CMP_FRAME_UI,
   type IMAGE_FILE,
-} from '@ziroeda/bitmap2component';
-import { Bitmap2cmpPanel } from '@ziroeda/bitmap2component/bitmap2cmp_panel_ui.js';
+} from '@vyzorix/bitmap2component';
+import { Bitmap2cmpPanel } from '@vyzorix/bitmap2component/bitmap2cmp_panel_ui.js';
 
 afterEach(cleanup);
 

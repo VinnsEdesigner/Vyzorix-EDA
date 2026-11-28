@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_PADS` and `PADS_IO::BINARY_PARSER` against KiCad 10.0.6.
  *
@@ -23,13 +23,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { NETCLASS } from '@ziroeda/common/netclass.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { BINARY_PARSER } from '@ziroeda/pcbnew/pcb_io/pads/pads_binary_parser.js';
-import { PCB_IO_PADS } from '@ziroeda/pcbnew/pcb_io/pads/pcb_io_pads.js';
-import { PCB_IO_PADS_BINARY } from '@ziroeda/pcbnew/pcb_io/pads/pcb_io_pads_binary.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { BINARY_PARSER } from '@vyzorix/pcbnew/pcb_io/pads/pads_binary_parser.js';
+import { PCB_IO_PADS } from '@vyzorix/pcbnew/pcb_io/pads/pcb_io_pads.js';
+import { PCB_IO_PADS_BINARY } from '@vyzorix/pcbnew/pcb_io/pads/pcb_io_pads_binary.js';
 import { installNodeOutlineFaces } from '../../../../perf/node_outline_faces.mjs';
 import {
   firstDifference,
@@ -211,7 +211,7 @@ describe("PADS_IO::BINARY_PARSER against KiCad 10.0.6's own", () => {
 
 describe('PCB_IO_MGR finds the PADS plugin', () => {
   it('an .asc board is PADS; a binary .pcb is nobody’s, as in 10.0.6', async () => {
-    const { PCB_IO_MGR, PCB_FILE_T } = await import('@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js');
+    const { PCB_IO_MGR, PCB_FILE_T } = await import('@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js');
     const asc = 'LCORE_2_LCORE_2.asc';
     const pcb = 'LCORE_2.pcb';
     const read = (p: string) => (p === asc || p === pcb ? readOracleFile(`${DATA}${p}.gz`) : null);

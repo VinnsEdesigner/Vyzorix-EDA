@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A schematic field is never mirrored, so its box never takes the mirrored arm.
@@ -32,8 +32,8 @@
  * the alternative — a comment alone — is exactly what a later reader "fixes".
  */
 import { describe, expect, it } from 'vitest';
-import { fieldTextBox } from '@ziroeda/eeschema/fieldbox.js';
-import type { SchField } from '@ziroeda/eeschema/types.js';
+import { fieldTextBox } from '@vyzorix/eeschema/fieldbox.js';
+import type { SchField } from '@vyzorix/eeschema/types.js';
 
 const SIZE = 1270000;
 

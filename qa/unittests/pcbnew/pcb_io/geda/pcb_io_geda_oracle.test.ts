@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PCB_IO_GEDA` against KiCad 10.0.6's own reading of the same files.
  *
  * The boards are KiCad's `qa/data/pcbnew/io/geda`, gzipped, and
- * `synthetic_ziro_features.pcb` (ours; `synthetic_ziro_features.make.py`
+ * `synthetic_vyzorix_features.pcb` (ours; `synthetic_vyzorix_features.make.py`
  * writes it): arcs on copper and elsewhere, the old "(" units, Pin( and Pad(
  * forms, every layer name mapLayer knows, a comment inside a parameter list,
  * a non-ASCII byte, a text with no scale, a polygon. Each `.pcb.kicad_pcb` is
@@ -17,16 +17,16 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PCB_IO_GEDA } from '@ziroeda/pcbnew/pcb_io/geda/pcb_io_geda.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PCB_IO_GEDA } from '@vyzorix/pcbnew/pcb_io/geda/pcb_io_geda.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   footprintSaveClone,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { installNodeOutlineFaces } from '../../../../perf/node_outline_faces.mjs';
 import {
   firstDifference,
@@ -45,7 +45,7 @@ const BOARDS = [
   'onsolder_test.pcb',
   'powermeter.pcb',
   'scsi2sd.pcb',
-  'synthetic_ziro_features.pcb',
+  'synthetic_vyzorix_features.pcb',
 ];
 
 function io(aName: string, aData?: Uint8Array): PCB_IO_GEDA {
@@ -171,7 +171,7 @@ describe('PCB_IO_GEDA footprint library against kicad-cli 10.0.6', () => {
 
 describe('PCB_IO_MGR finds the gEDA plugin', () => {
   it('a gEDA .pcb board is gEDA / Lepton EDA', async () => {
-    const { PCB_IO_MGR, PCB_FILE_T } = await import('@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js');
+    const { PCB_IO_MGR, PCB_FILE_T } = await import('@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js');
     const name = BOARDS[1]!;
     const read = (p: string) => (p === name ? readOracleFile(`${DATA}${name}.gz`) : null);
 

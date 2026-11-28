@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every flag in `read-board.ts` that upstream reads with
@@ -23,22 +23,22 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { UNCONNECTED_LAYER_MODE } from '@ziroeda/pcbnew/padstack.js';
-import type { PCB_DIMENSION_BASE } from '@ziroeda/pcbnew/pcb_dimension.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { UNCONNECTED_LAYER_MODE } from '@vyzorix/pcbnew/padstack.js';
+import type { PCB_DIMENSION_BASE } from '@vyzorix/pcbnew/pcb_dimension.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 import {
   FormatBoard,
   FormatFootprintForLibrary,
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const dataFile = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../data/${rel}`, import.meta.url)), 'utf8');

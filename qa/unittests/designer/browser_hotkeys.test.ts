@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Stopping the browser acting on a key the app has bound.
@@ -15,8 +15,8 @@ import {
   isBrowserReserved,
   isTypingTarget,
   planClaim,
-} from '@ziroeda/common/browser_hotkeys.js';
-import { buildHotkeySections } from '@ziroeda/designer/src/ui/hotkeys_inventory.js';
+} from '@vyzorix/common/browser_hotkeys.js';
+import { buildHotkeySections } from '@vyzorix/designer/src/ui/hotkeys_inventory.js';
 
 describe('what a page can and cannot take', () => {
   it('never claims a combo the browser reserves', () => {

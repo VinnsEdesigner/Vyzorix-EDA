@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROPERTIES_PANEL` (`common/widgets/properties_panel.{h,cpp}`), the model
@@ -13,7 +13,7 @@
  * and only refreshes values when the set of available properties has not
  * changed; this always rebuilds, which yields the same grid.
  */
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { EDA_ITEM } from '../eda_item.js';
 import { FRAME_T } from '../frame_type.js';
 import {
@@ -46,9 +46,9 @@ import {
 } from '../properties/property.js';
 import { PROPERTY_MANAGER } from '../properties/property_mgr.js';
 import type { UNITS_PROVIDER } from '../units_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What the panel asks its `EDA_BASE_FRAME* m_frame`. */
 export interface PROPERTIES_PANEL_FRAME {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_LABEL_PROPERTIES (dialog_label_properties.cpp) on live labels, over FIELDS_GRID_TABLE
@@ -8,15 +8,15 @@
  * label's copies through SetLabelList, the add / move / delete handlers and the duplicate-name veto.
  */
 import { resolve } from 'node:path';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { DIALOG_LABEL_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_label_properties.js';
-import { FIELDS_DATA_COL_ORDER } from '@ziroeda/eeschema/fields_grid_table.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { DIALOG_LABEL_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_label_properties.js';
+import { FIELDS_DATA_COL_ORDER } from '@vyzorix/eeschema/fields_grid_table.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
 import {
   LABEL_FLAG_SHAPE,
   SCH_DIRECTIVE_LABEL,
@@ -24,7 +24,7 @@ import {
   SCH_LABEL,
   type SCH_LABEL_BASE,
   SPIN_STYLE,
-} from '@ziroeda/eeschema/sch_label.js';
+} from '@vyzorix/eeschema/sch_label.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

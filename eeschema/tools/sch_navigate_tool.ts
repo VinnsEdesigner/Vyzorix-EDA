@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hierarchy navigation. Counterpart: `eeschema/tools/sch_navigate_tool.cpp`
@@ -8,14 +8,14 @@
  * order (SCH_SHEET_LIST virtual page numbers) for Previous/Next Sheet.
  */
 
-import { GetAssociatedDocument, ResolveUriByEnvVars } from '@ziroeda/common/eda_doc.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { GetAssociatedDocument, ResolveUriByEnvVars } from '@vyzorix/common/eda_doc.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import type { SheetTreeNode } from '../project.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
@@ -23,8 +23,8 @@ import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_SELECTION_TOOL } from './sch_selection_tool.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface SheetRef {
   path: string;

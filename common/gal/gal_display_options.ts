@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/gal/gal_display_options.h` + `common/gal/gal_display_options.cpp`.
  * What a frame owns is `GAL_DISPLAY_OPTIONS_IMPL` (gal_display_options_common.ts),
  * which reads the settings into these.
  */
-import { OBSERVABLE } from '@ziroeda/core/observable.js';
+import { OBSERVABLE } from '@vyzorix/core/observable.js';
 import { DPI_SCALING } from '../dpi_scaling.js';
 
 /**

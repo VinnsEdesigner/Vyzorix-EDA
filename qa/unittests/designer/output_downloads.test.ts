@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Generated output is downloaded, not filed into the project (output_downloads.ts): one file as
  * itself, the files of one run as one zip with their folders.
  */
-import { wxZipInputStream } from '@ziroeda/wx/zipstrm.js';
+import { wxZipInputStream } from '@vyzorix/wx/zipstrm.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   bundleOutputs,
   OUTPUT_DOWNLOADER,
   type OUTPUT_DOWNLOAD,
-} from '@ziroeda/designer/src/output_downloads.js';
+} from '@vyzorix/designer/src/output_downloads.js';
 
 const bytes = (s: string) => new TextEncoder().encode(s);
 const text = (b: Uint8Array) => new TextDecoder().decode(b);

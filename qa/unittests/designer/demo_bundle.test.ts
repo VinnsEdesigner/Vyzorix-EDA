@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Opening a demo from its one-object bundle.
  *
@@ -12,8 +12,8 @@
  * which is the whole class of bug the bundle exists to remove.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { type DemoMeta, openDemo } from '@ziroeda/designer/src/home/demos.js';
-import { zipArchive } from '@ziroeda/designer/src/home/project_archiver.js';
+import { type DemoMeta, openDemo } from '@vyzorix/designer/src/home/demos.js';
+import { zipArchive } from '@vyzorix/designer/src/home/project_archiver.js';
 
 const enc = new TextEncoder();
 

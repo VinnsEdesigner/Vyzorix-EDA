@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * File > Import > Sheet (`SCH_ACTIONS::importSheet`).
@@ -13,8 +13,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildMenus } from '@ziroeda/eeschema/menubar.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
+import { buildMenus } from '@vyzorix/eeschema/menubar.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
 
 const EDITOR = readFileSync(
   fileURLToPath(new URL('../../../eeschema/sch_edit_frame_ui.tsx', import.meta.url)),

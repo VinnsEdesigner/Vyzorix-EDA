@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/tools/drc_tool.h` + `.cpp`: the tool that owns the DRC dialog and
@@ -10,19 +10,19 @@
  * the tool drives it through `DIALOG_DRC_LIKE`, the subset of DIALOG_DRC's
  * surface the C++ tool calls. The Design Rule Editor dialog is not ported.
  */
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import type { RC_ITEM } from '@ziroeda/common/rc_item.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { RESET_REASON, TOOL_STATE_FUNC } from '@ziroeda/common/tool/tool_base.js';
-import { EVENTS, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import type { RC_ITEM } from '@vyzorix/common/rc_item.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { RESET_REASON, TOOL_STATE_FUNC } from '@vyzorix/common/tool/tool_base.js';
+import { EVENTS, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { BOARD_COMMIT, SKIP_SET_DIRTY, SKIP_UNDO } from '../board_commit.js';
-import { kiidFromString } from '@ziroeda/common/kiid.js';
+import { kiidFromString } from '@vyzorix/common/kiid.js';
 import type { DRC_ENGINE } from '../drc/drc_engine.js';
 import {
   type DRC_JOB_HOOKS,
@@ -42,7 +42,7 @@ import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { PCB_MARKER } from '../pcb_marker.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The DIALOG_DRC surface DRC_TOOL drives. */
 export interface DIALOG_DRC_LIKE {

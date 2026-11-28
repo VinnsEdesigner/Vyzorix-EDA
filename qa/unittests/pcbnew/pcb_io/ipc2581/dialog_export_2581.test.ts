@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_EXPORT_2581::GenerateFile: the job's options reach the plugin (units, precision,
  * version), and Compress writes a zip whose one entry is `<name>.xml` holding the same document.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { wxZipInputStream } from '@ziroeda/wx/zipstrm.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { wxZipInputStream } from '@vyzorix/wx/zipstrm.js';
 import {
   IPC2581_UNITS,
   IPC2581_VERSION,
   JOB_EXPORT_PCB_IPC2581,
-} from '@ziroeda/common/jobs/job_export_pcb_ipc2581.js';
-import { GenerateFile } from '@ziroeda/pcbnew/dialogs/dialog_export_2581.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/common/jobs/job_export_pcb_ipc2581.js';
+import { GenerateFile } from '@vyzorix/pcbnew/dialogs/dialog_export_2581.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const BOARD = new URL(
   '../../../../data/pcbnew/resave/blindvias_kicad_cli.kicad_pcb',

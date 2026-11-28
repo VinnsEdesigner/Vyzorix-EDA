@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic's message panel, as SCH_INSPECTION_TOOL::UpdateMessagePanel fills it
@@ -9,21 +9,21 @@
  * never updated, so the panel stayed empty.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_LABEL_BASE } from '@ziroeda/eeschema/sch_label.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import type { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import type { SCH_JUNCTION } from '@ziroeda/eeschema/sch_junction.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_LABEL_BASE } from '@vyzorix/eeschema/sch_label.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import type { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import type { SCH_JUNCTION } from '@vyzorix/eeschema/sch_junction.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, MM, openProject, schToolHarness } from './support/sch_tool_harness.js';
 

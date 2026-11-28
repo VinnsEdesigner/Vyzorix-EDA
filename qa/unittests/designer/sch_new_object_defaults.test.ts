@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Defaults for New Objects" (Preferences > Schematic Editor > Editing
@@ -12,10 +12,10 @@
  * has to reach the item, and it has to stop there.
  */
 import { describe, expect, it } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
-import { makeSheet } from '@ziroeda/eeschema/tools/build-graphics.js';
-import { addItems } from '@ziroeda/eeschema/tools/mutate.js';
+import { parse, serialize } from '@vyzorix/sexpr';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
+import { makeSheet } from '@vyzorix/eeschema/tools/build-graphics.js';
+import { addItems } from '@vyzorix/eeschema/tools/mutate.js';
 
 const MM = 10000;
 const AT = { x: 100 * MM, y: 100 * MM };

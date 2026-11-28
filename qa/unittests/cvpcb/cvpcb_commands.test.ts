@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Assign Footprints (cvpcb) commands: what the OK button, the save button, the
@@ -31,7 +31,7 @@ import {
   undoAssociation,
   UNSAVED_ASSOCIATIONS_MESSAGE,
   type CvpcbAssociations,
-} from '@ziroeda/cvpcb/cvpcb_mainframe.js';
+} from '@vyzorix/cvpcb/cvpcb_mainframe.js';
 import {
   associate,
   copyAssoc,
@@ -40,16 +40,16 @@ import {
   deleteAssoc,
   pasteAssoc,
   DELETE_ALL_CONFIRMATION,
-} from '@ziroeda/cvpcb/tools/cvpcb_association_tool.js';
-import { changeFocus, gotoNA } from '@ziroeda/cvpcb/tools/cvpcb_control.js';
-import { SCHEMATIC_SAVED_STATUS } from '@ziroeda/cvpcb/readwrite_dlgs.js';
+} from '@vyzorix/cvpcb/tools/cvpcb_association_tool.js';
+import { changeFocus, gotoNA } from '@vyzorix/cvpcb/tools/cvpcb_control.js';
+import { SCHEMATIC_SAVED_STATUS } from '@vyzorix/cvpcb/readwrite_dlgs.js';
 import {
   handleUnsavedChanges,
   UNSAVED_CHANGES_DISCARD_LABEL,
   UNSAVED_CHANGES_EXTENDED,
   UNSAVED_CHANGES_SAVE_LABEL,
   UNSAVED_CHANGES_TITLE,
-} from '@ziroeda/common/confirm.js';
+} from '@vyzorix/common/confirm.js';
 
 const comp = (reference: string, footprint = ''): CvpcbComponent => ({
   reference,

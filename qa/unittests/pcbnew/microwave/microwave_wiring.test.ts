@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The five Place > Draw Microwave Shapes rows reach the tool.
@@ -13,9 +13,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { buildPcbMenus, type PcbMenuState } from '@ziroeda/pcbnew/menubar_pcb_editor.js';
-import { PCB_ACTIONS, MICROWAVE_FOOTPRINT_SHAPE } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { buildPcbMenus, type PcbMenuState } from '@vyzorix/pcbnew/menubar_pcb_editor.js';
+import { PCB_ACTIONS, MICROWAVE_FOOTPRINT_SHAPE } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 
 const STATE: PcbMenuState = {
   hasSchematic: true,

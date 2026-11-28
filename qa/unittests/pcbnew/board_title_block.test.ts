@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * BOARD::SetTitleBlock is `m_titles = aTitleBlock`: the board keeps its own TITLE_BLOCK and
  * copies into it, so whatever holds a reference to it - the drawing sheet's proxy item - shows
  * the new texts, as KiCad's does after Page Settings.
  */
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import { describe, expect, it } from 'vitest';
 
 describe('BOARD::SetTitleBlock', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `ZONE_FILLER::Fill` on the live BOARD, vertex for vertex against the fills
  * KiCad itself wrote into the `qa/data/zone_fill/` boards (see the README
@@ -14,20 +14,20 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ZONE_LAYER_OVERRIDE } from '@ziroeda/pcbnew/board_item.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ZONE_FILLER } from '@ziroeda/pcbnew/zone_filler.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ZONE_LAYER_OVERRIDE } from '@vyzorix/pcbnew/board_item.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ZONE_FILLER } from '@vyzorix/pcbnew/zone_filler.js';
 
 const DATA = resolve(import.meta.dirname, '../../data/zone_fill');
 

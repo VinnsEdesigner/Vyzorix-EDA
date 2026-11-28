@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * wxJPEGHandler through WX_IMAGE and BITMAP_BASE, against what wx's own libjpeg calls give with the
@@ -19,7 +19,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
 import {
   WX_IMAGE,
   wxBitmapType,
@@ -30,7 +30,7 @@ import {
   wxIMAGE_OPTION_RESOLUTIONUNIT,
   wxIMAGE_OPTION_RESOLUTIONX,
   wxIMAGE_OPTION_RESOLUTIONY,
-} from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/wx/wx_image.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const DATA = resolve(__dirname, '../../data/wx/jpeg');

@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The hosted symbol libraries are KiCad's installed ones, and as read-only as their install path
  * is upstream. A fetched symbol file is read by the library code but is not writable through the
  * wx helpers, so the Symbol Editor reports "Library is read-only" and offers a copy. Writable, a
  * Save of a hosted symbol went into page memory that was gone on the next load.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   configureSymbolLibraryAdapter,
   fetchHostedSymbolFile,
-} from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
+} from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
 import {
   wxIsDirWritable,
   wxIsFileWritable,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 beforeEach(() => {

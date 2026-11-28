@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The per-symbol library split, checked against real libraries.
@@ -18,8 +18,8 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib, type LibSymbol } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib, type LibSymbol } from '@vyzorix/eeschema';
 import { extendsOf, perSymbolFiles, topLevelSymbols } from '../../../tools/libraries/split.mjs';
 
 const SYMBOLS = fileURLToPath(new URL('../../../designer/public/symbols/', import.meta.url));

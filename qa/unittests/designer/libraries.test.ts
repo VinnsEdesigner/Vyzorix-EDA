@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The complete official symbol + footprint libraries must parse with our
@@ -9,9 +9,9 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib, type LibSymbol } from '@ziroeda/eeschema';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib, type LibSymbol } from '@vyzorix/eeschema';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const SYM_STAGED = fileURLToPath(new URL('../../../tools/libraries/out/symbols/', import.meta.url));
 const FP_SRC = fileURLToPath(new URL('../../../kicad-footprints-src/', import.meta.url));

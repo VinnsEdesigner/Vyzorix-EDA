@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The project manager's launcher tiles and its left toolbar, as data.
@@ -11,8 +11,8 @@
  * and help lines, which is all the backdrop may show.
  */
 import type { JSX } from 'react';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 // KiCad's own dark-theme icons (GPL), vendored under assets/.
 const tileUrl = (id: string): string | undefined => svgUrl('launcher', id);

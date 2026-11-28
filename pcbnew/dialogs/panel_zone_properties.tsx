@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Copper Zone Properties, headless.
@@ -17,14 +17,14 @@
  */
 
 import { type JSX, useRef, useState } from 'react';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { pcbUnitText, pcbUnitValue, unitLabel } from '../pcb_unit_binder.js';
 import { ZoneLayerPropertiesGrid } from '../zone_layer_properties_grid.js';
 import { PANEL_ZONE_PROPERTIES_BASE, type UNIT_FIELD } from './panel_zone_properties_base.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { LSET_Name, LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { LSET_Name, LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { BOARD_COMMIT, SKIP_CONNECTIVITY } from '../board_commit.js';
 import { ORPHANED_NET } from '../netinfo.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
@@ -50,7 +50,7 @@ import type { TransferResult } from './dialog_text_properties.js';
 import type { CONVERT_SETTINGS } from '../pcbnew_settings.js';
 import { CONVERSION_BOX, type ConversionBoxValues } from '../tools/convert_settings_dialog.js';
 import type { RuleAreaKeepout, ZonePlacementArea } from './dialog_rule_area_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** Every field PANEL_ZONE_PROPERTIES edits. */
 export interface ZoneValues {

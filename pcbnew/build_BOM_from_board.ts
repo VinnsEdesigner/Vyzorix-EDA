@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/build_BOM_from_board.cpp`: the CSV bill of materials the board
@@ -28,7 +28,7 @@
  * `FP_EXCLUDE_FROM_BOM` — a fiducial or a mounting hole — contributes neither
  * a line nor a count, so the quantities are what somebody has to buy.
  */
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
 import type { BOARD } from './board.js';
 import { FP_EXCLUDE_FROM_BOM } from './footprint.js';
 

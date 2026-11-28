@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two rows the theme choice ends on, and the theme they make.
@@ -27,17 +27,17 @@ import {
   colorThemeOptions,
   NEW_THEME,
   THEME_SEPARATOR,
-} from '@ziroeda/common/dialogs/panel_color_settings.js';
-import { FOOTPRINT_NAME_VALIDATOR } from '@ziroeda/common/validators.js';
+} from '@vyzorix/common/dialogs/panel_color_settings.js';
+import { FOOTPRINT_NAME_VALIDATOR } from '@vyzorix/common/validators.js';
 
-import { PanelEeschemaColorSettings } from '@ziroeda/designer/src/editors/schematic/prefs/PanelEeschemaColorSettings.js';
-import { PanelFpColorSettings } from '@ziroeda/designer/src/editors/footprint/prefs/PanelFpColorSettings.js';
-import { pcbThemeWithOverrides } from '@ziroeda/pcbnew/pcbTheme.js';
-import { normalizeUserThemes, FPEDIT_DEFAULTS } from '@ziroeda/designer/src/prefs/settings.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { FpEditSettings, UserColorTheme } from '@ziroeda/designer/src/prefs/settings.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { PrefsContext } from '@ziroeda/designer/src/dialogs/prefs/types.js';
+import { PanelEeschemaColorSettings } from '@vyzorix/designer/src/editors/schematic/prefs/PanelEeschemaColorSettings.js';
+import { PanelFpColorSettings } from '@vyzorix/designer/src/editors/footprint/prefs/PanelFpColorSettings.js';
+import { pcbThemeWithOverrides } from '@vyzorix/pcbnew/pcbTheme.js';
+import { normalizeUserThemes, FPEDIT_DEFAULTS } from '@vyzorix/designer/src/prefs/settings.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { FpEditSettings, UserColorTheme } from '@vyzorix/designer/src/prefs/settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { PrefsContext } from '@vyzorix/designer/src/dialogs/prefs/types.js';
 
 // FOOTPRINT_NAME_VALIDATOR's excludes (validators.cpp:51), which the "New
 // Theme..." entry applies: the theme's name is also its file name.

@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/pads/pads_sch_schematic_builder.cpp` / `.h`: wires, junctions, net labels,
  * symbol fields, title blocks and hierarchical sheets from a parsed PADS Logic schematic.
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { PADS_ATTRIBUTE_MAPPER } from '@ziroeda/common/io/pads/pads_attribute_mapper.js';
-import { ConvertInvertedNetName, FromUTF8 } from '@ziroeda/common/io/pads/pads_common.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { KiCadSchematicFileExtension } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { PADS_ATTRIBUTE_MAPPER } from '@vyzorix/common/io/pads/pads_attribute_mapper.js';
+import { ConvertInvertedNetName, FromUTF8 } from '@vyzorix/common/io/pads/pads_common.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { KiCadSchematicFileExtension } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { SCH_FIELD } from '../../sch_field.js';
 import { SCH_JUNCTION } from '../../sch_junction.js';
 import { LABEL_FLAG_SHAPE, SCH_GLOBALLABEL, SCH_HIERLABEL, SPIN_STYLE } from '../../sch_label.js';

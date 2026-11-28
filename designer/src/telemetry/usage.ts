@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
- * Anonymous usage counts: how many people use ZiroEDA, which screens they use,
+ * Anonymous usage counts: how many people use Vyzorix EDA, which screens they use,
  * for how long, and where they came from. No KiCad counterpart (KiCad collects
  * nothing); the crash-report side of telemetry is `sentry_backend.ts`.
  *
@@ -30,7 +30,7 @@ import { settings } from '../prefs/settings.js';
 import { parseRoute } from '../nav/route.js';
 import { campaignOf, referrerHost, screenOf } from './usage_screen.js';
 import { loadTiming, type NavTiming, UsageEvents } from './usage_events.js';
-import { SetUsageListener } from '@ziroeda/common/usage_hooks.js';
+import { SetUsageListener } from '@vyzorix/common/usage_hooks.js';
 
 const env: Record<string, string | undefined> =
   (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
@@ -39,7 +39,7 @@ const KEY: string | undefined = env.VITE_POSTHOG_KEY;
 const HOST: string = env.VITE_POSTHOG_HOST ?? 'https://eu.i.posthog.com';
 const BASE: string = env.BASE_URL || '/';
 
-const ID_KEY = 'ziroeda.usageId';
+const ID_KEY = 'vyzorix.usageId';
 const MINUTE = 60_000;
 const SESSION_IDLE = 30 * MINUTE;
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ACTION_MENU::AddClose` / `AddQuit` / `AddQuitOrClose`, ported —
@@ -58,8 +58,8 @@
  * and lives in exactly one table.
  */
 import { browserSafeKey } from '../browser_reserved.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
 import { main_id } from '../id.js';
 import {
   wxID_ANY,
@@ -69,8 +69,8 @@ import {
   type wxMenuEvent,
   wxMenuEventType,
   wxMenuItem,
-} from '@ziroeda/wx/menu.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/wx/menu.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { ACTIONS } from './actions.js';
 import type { TOOL_ACTION } from './tool_action.js';
 import {
@@ -90,8 +90,8 @@ import { DIVERGENT_KEY_NAMES } from './action_menu_key_names.js';
 /** GTK's label for a key KiCad's own key-name table spells another way. */
 const GTK_KEY_NAMES = new Map(DIVERGENT_KEY_NAMES.map(([gtk, kicad]) => [kicad, gtk]));
 import type { TOOL_MANAGER } from './tool_manager.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What ACTION_MENU asks of its tool: `m_tool->GetManager()`. */
 export interface TOOL_INTERACTIVE_LIKE {

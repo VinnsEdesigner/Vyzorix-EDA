@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/tool/common_tools.cpp` + `include/tool/common_tools.h`:
@@ -18,11 +18,11 @@ import { RENDER_TARGET } from '../gal/definitions.js';
 import { IsImperialUnit, IsMetricUnit } from '../units_provider.js';
 import type { VIEW_CONTROLS } from '../view/view_controls.js';
 import { VIEW_UPDATE_FLAGS } from '../view/view_item.js';
-import { WXK } from '@ziroeda/wx/wx_keycodes.js';
-import { wxGetKeyState } from '@ziroeda/wx/wx_event.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 as VECTOR2D, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { WXK } from '@vyzorix/wx/wx_keycodes.js';
+import { wxGetKeyState } from '@vyzorix/wx/wx_event.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 as VECTOR2D, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { ACTIONS, CURSOR_EVENT_TYPE, EVENTS } from './actions.js';
 import { RESET_REASON } from './tool_base.js';
 import {
@@ -40,7 +40,7 @@ import {
   TOOL_EVENT,
 } from './tool_event.js';
 import { SYNC_HANDLER, TOOL_INTERACTIVE } from './tool_interactive.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * The set of "Zoom to Fit" types that can be performed.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The router's spatial index: everything on the board, filed by layer and by
@@ -52,10 +52,10 @@
  * calls it, and because it has an observable consequence: between the two calls,
  * queries find nothing while `getItemsForNet` finds everything.
  */
-import { shapeBBox } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import { shapeBBox } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import { hasNet, type NetHandle } from './pns_item.js';
 import { PnsKind, type PnsItem } from './pns_item.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 
 /** An axis-aligned box, as `BOX2I`. */
 interface Box {

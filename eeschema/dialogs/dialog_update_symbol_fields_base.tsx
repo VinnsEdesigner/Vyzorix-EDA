@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_UPDATE_SYMBOL_FIELDS_BASE` (eeschema/dialogs/dialog_update_symbol_fields_base.cpp): the
@@ -8,9 +8,9 @@
  * DIALOG_UPDATE_SYMBOL_FIELDS's.
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { CheckListBox } from '@ziroeda/wx/checklst.js';
-import { Button, type CHECK, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { CheckListBox } from '@vyzorix/wx/checklst.js';
+import { Button, type CHECK, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -21,15 +21,15 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   SizerItem,
   Spacer,
   StaticBoxSizer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_UPDATE_SYMBOL_FIELDS_BASE_PROPS {
   /** m_parentSymbolReadOnly's value. */

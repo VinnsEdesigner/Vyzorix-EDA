@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_VIEW (`eeschema/sch_view.{h,cpp}`): the VIEW a schematic or symbol is drawn in. It
@@ -7,17 +7,17 @@
  * drawing sheet as a view item, and repaints an item's children with it.
  */
 
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL_LAYER_ID, SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { type VIEW_ITEM, VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { Vec2 } from '@ziroeda/kimath';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL_LAYER_ID, SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { type VIEW_ITEM, VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { Vec2 } from '@vyzorix/kimath';
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import type { SCH_EDIT_FRAME } from './sch_edit_frame.js';
 import type { SCH_ITEM } from './sch_item.js';

@@ -195,7 +195,7 @@ counterpart's actual home). `sch_navigate_tool.ts` → `eeschema/tools/`
 (KiCad: `tools/sch_navigate_tool.cpp`).
 
 Each move needed its own imports fixed by hand once: a file that crossed
-*into* the `eeschema` package still had `@ziroeda/eeschema`-prefixed imports
+*into* the `eeschema` package still had `@vyzorix/eeschema`-prefixed imports
 for symbols now in its own package (self-imports don't resolve here), so
 `fields_grid_table.ts`, `generate_alias_info.ts`, `schematic_settings.ts`,
 `symbol_search_terms.ts` and `tools/sch_navigate_tool.ts` each got that one
@@ -700,7 +700,7 @@ self-alias imports rewritten by `qa/probes/deself_imports.mjs`.
 
 **Step 1 — the render cluster** (`render/renderer.ts`, `render/plot.ts`,
 `theme.ts`, which the previous pass called "genuinely `designer/`-coupled"):
-it was not. `theme.ts` only ever imported `@ziroeda/common`, and the one
+it was not. `theme.ts` only ever imported `@vyzorix/common`, and the one
 `designer/` edge left in `renderer.ts` was `drawField` from the symbol
 editor's painter, which is itself pure. Order that made each step a plain
 move:
@@ -717,7 +717,7 @@ KiCad has it is not a move (both define `MM`, `Viewport`, grid helpers).
 
 Two traps found on the way:
 
-- `sch_painter.ts`'s `'@ziroeda/eeschema'` imports became `'./index.js'`,
+- `sch_painter.ts`'s `'@vyzorix/eeschema'` imports became `'./index.js'`,
   not the declaring modules — splitting them changes module evaluation order,
   and `eeschema/`'s index has cycles (`project_settings.ts` reads
   `ERC_ITEMS` from `./index.js` at module scope).

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerbview_painter.h` + `.cpp`: `GERBVIEW_RENDER_SETTINGS` (the
@@ -11,29 +11,29 @@
  * here depends on which, as upstream's painter does not depend on Cairo or
  * OpenGL.
  */
-import { brightened, type Color4d, COLOR4D_WHITE, darkened } from '@ziroeda/common/gal/color4d.js';
-import { PAINTER } from '@ziroeda/common/gal/painter.js';
-import type { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
+import { brightened, type Color4d, COLOR4D_WHITE, darkened } from '@vyzorix/common/gal/color4d.js';
+import { PAINTER } from '@vyzorix/common/gal/painter.js';
+import type { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
 import {
   GAL_LAYER_ID,
   GERBER_DRAWLAYERS_COUNT,
   GERBVIEW_LAYER_ID,
   IsDCodeLayer,
   LAYER_DRAWINGSHEET,
-} from '@ziroeda/common/layer_id.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { RENDER_SETTINGS } from '@ziroeda/common/render_settings.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { ANGLE_360, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/layer_id.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { RENDER_SETTINGS } from '@vyzorix/common/render_settings.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { ANGLE_360, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { APERTURE_DEF_HOLETYPE, APERTURE_T, type D_CODE } from './dcode.js';
 import { GBR_BASIC_SHAPE_TYPE, GERBER_DRAW_ITEM } from './gerber_draw_item.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import { GERBVIEW_SETTINGS } from './gerbview_settings.js';
 
 /** `COLOR4D( 0, 0, 0, 0 )`. */

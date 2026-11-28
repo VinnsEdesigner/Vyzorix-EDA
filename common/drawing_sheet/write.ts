@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `.kicad_wks` writer: serialize a `WksSheet` back to drawing-sheet source text.
@@ -18,8 +18,8 @@
  *    out as base64 `(data "…" "…")` chunks.
  */
 
-import { list, atom, str, type SNode, type SList } from '@ziroeda/sexpr/types.js';
-import { serialize } from '@ziroeda/sexpr/serializer.js';
+import { list, atom, str, type SNode, type SList } from '@vyzorix/sexpr/types.js';
+import { serialize } from '@vyzorix/sexpr/serializer.js';
 import { GENERATOR, GENERATOR_VERSION } from '../generator.js';
 import { formatDouble2Str } from '../plotters/fmt.js';
 import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '../font/text_attributes.js';

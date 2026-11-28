@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/eeschema.cpp`: the `eeschema` KIFACE — one kiface serving both the
@@ -25,13 +25,13 @@
  * worker pool. `HandleJob` / `HandleJobConfig` — the CLI jobs handler
  * (`eeschema_jobs_handler`, not ported: no CLI).
  */
-import { CopySexprFile } from '@ziroeda/common/gestfich.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
+import { CopySexprFile } from '@vyzorix/common/gestfich.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 import {
   type EeschemaSettings,
   setEeschemaSettingsProvider,
@@ -42,8 +42,8 @@ import {
   setSymbolEditorSettingsProvider,
   setUpdateSymbolEditorSettingsProvider,
 } from './symbol_editor/symbol_editor_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `kiface( "eeschema", KIWAY::FACE_SCH )`. [data] */
 export const EESCHEMA_KIFACE_NAME = 'eeschema';

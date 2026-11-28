@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_ERC` (eeschema/dialogs/dialog_erc.cpp): the Electrical Rules Checker over
@@ -11,26 +11,26 @@
  * file dialog, showing and hiding the window - is the window's ({@link DIALOG_ERC_WINDOW}).
  */
 import { useEffect, useState, type JSX } from 'react';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
-import { FACE_T } from '@ziroeda/common/kiway.js';
-import { numberBadge, type NumberBadgeState } from '@ziroeda/common/widgets/number_badge.js';
-import { PROGRESS_REPORTER_BASE } from '@ziroeda/common/widgets/progress_reporter_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
+import { FACE_T } from '@vyzorix/common/kiway.js';
+import { numberBadge, type NumberBadgeState } from '@vyzorix/common/widgets/number_badge.js';
+import { PROGRESS_REPORTER_BASE } from '@vyzorix/common/widgets/progress_reporter_base.js';
 import {
   RC_TREE_MODEL,
   type RC_TREE_NODE,
   RC_TREE_NODE_TYPE,
   RC_TREE_VIEW_STATE,
-} from '@ziroeda/common/rc_item.js';
-import { RcTreeView } from '@ziroeda/common/widgets/rc_tree_view.js';
+} from '@vyzorix/common/rc_item.js';
+import { RcTreeView } from '@vyzorix/common/widgets/rc_tree_view.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ContextMenu, type MenuItem } from '@ziroeda/wx/menu_ui.js';
+} from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ContextMenu, type MenuItem } from '@vyzorix/wx/menu_ui.js';
 import { ERC_TESTER } from '../erc/erc.js';
 import { ERC_ITEM } from '../erc/erc_item.js';
 import { ERC_REPORT } from '../erc/erc_report.js';
@@ -44,9 +44,9 @@ import { SCH_ACTIONS } from '../tools/sch_actions.js';
 import { SCH_EDIT_TOOL } from '../tools/sch_edit_tool.js';
 import { SCH_INSPECTION_TOOL } from '../tools/sch_inspection_tool.js';
 import { DIALOG_ERC_BASE } from './dialog_erc_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What wx gives the dialog that a page has to be handed: its sub-dialogs, file and window. */
 export interface DIALOG_ERC_WINDOW {

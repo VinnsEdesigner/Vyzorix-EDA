@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/video/video.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/video/video.kicad_sch)
 (Date: 2026-09-29T06:58:37)
 $PACKAGES
 ! '100_resistor_smd_r_1206_3216metric_pad1_24x1_80mm_handsolder' ! '100' ; R2,

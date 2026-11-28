@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Point editor: the handles a single selected item carries, and what dragging
@@ -45,9 +45,9 @@ import { resolveCell } from './table_cells.js';
 import { resizeCellEdge } from './table_layout.js';
 import { sheetPinBBox } from './bbox.js';
 import { imageSizeIU } from './image_size.js';
-import { ARC_LOW_DEF_MM, mmToIU, schIUScale } from '@ziroeda/common/eda_units.js';
+import { ARC_LOW_DEF_MM, mmToIU, schIUScale } from '@vyzorix/common/eda_units.js';
 import type { EditCommand } from './command.js';
-import type { ARC_EDIT_MODE } from '@ziroeda/common/frame_type.js';
+import type { ARC_EDIT_MODE } from '@vyzorix/common/frame_type.js';
 import {
   ArcEditPointPositions,
   DragArcEditPoint,
@@ -55,7 +55,7 @@ import {
   DragCircleEditPoint,
   DragPolygonEditPoint,
   PolygonEditHandles,
-} from '@ziroeda/common/tool/point_editor_behavior.js';
+} from '@vyzorix/common/tool/point_editor_behavior.js';
 import { ArcEditMode } from './arc_edit.js';
 
 /** A square handle on a corner or vertex (EDIT_POINT), or a circle at an edge

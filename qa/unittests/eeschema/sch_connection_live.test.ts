@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The live SCH_CONNECTION and SCH_ITEM's per-sheet connection map (eeschema stage
@@ -7,21 +7,21 @@
  * the rest are read off sch_connection.cpp / sch_item.cpp.
  */
 import { describe, expect, it } from 'vitest';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { BUS_ALIAS } from '@ziroeda/eeschema/bus_alias.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ELECTRICAL_PINTYPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { BUS_ALIAS } from '@vyzorix/eeschema/bus_alias.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
 import {
   CONNECTION_TYPE,
   SCH_CONNECTION,
   type SCH_CONNECTION_GRAPH,
-} from '@ziroeda/eeschema/sch_connection.js';
-import { SCH_GLOBALLABEL, SCH_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
-import { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/eeschema/sch_connection.js';
+import { SCH_GLOBALLABEL, SCH_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
+import { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 
 /** A graph that answers bus aliases from a table, and no subgraphs. */
 function aliasGraph(aliases: Record<string, string[]>): SCH_CONNECTION_GRAPH {

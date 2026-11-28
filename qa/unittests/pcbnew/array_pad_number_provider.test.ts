@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ARRAY_PAD_NUMBER_PROVIDER` (`pcbnew/array_pad_number_provider.cpp`): the
  * numbers the Array tool gives the pads it copies.
  */
 import { describe, expect, it } from 'vitest';
-import { ARRAY_PAD_NUMBER_PROVIDER } from '@ziroeda/pcbnew/array_pad_number_provider.js';
-import { ARRAY_AXIS } from '@ziroeda/common/array_axis.js';
-import { ARRAY_GRID_OPTIONS } from '@ziroeda/common/array_options.js';
+import { ARRAY_PAD_NUMBER_PROVIDER } from '@vyzorix/pcbnew/array_pad_number_provider.js';
+import { ARRAY_AXIS } from '@vyzorix/common/array_axis.js';
+import { ARRAY_GRID_OPTIONS } from '@vyzorix/common/array_options.js';
 
 /** A 3x3 grid numbered 1,2,3,... from the primary axis. */
 const grid = (extra: { shouldNumber?: boolean; numberingStartIsSpecified?: boolean } = {}) => {

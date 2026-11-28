@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Interactive wire-drawing model (counterpart eeschema/tools/
@@ -8,7 +8,7 @@
  * commit with automatic junctions.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import {
   readSchematic,
   startSegments,
@@ -18,7 +18,7 @@ import {
   finishWires,
   isTerminalPoint,
   type WireSeg,
-} from '@ziroeda/eeschema';
+} from '@vyzorix/eeschema';
 
 const seg = (ax: number, ay: number, bx: number, by: number): WireSeg => ({
   a: { x: ax, y: ay },

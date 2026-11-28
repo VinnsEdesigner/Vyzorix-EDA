@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_TOOLBAR_CUSTOMIZATION` — the page itself.
@@ -20,28 +20,28 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { useState, type JSX } from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { PanelToolbarCustomization } from '@ziroeda/common/dialogs/panel_toolbar_customization.js';
-import { resetToolbarsPanel } from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+import { PanelToolbarCustomization } from '@vyzorix/common/dialogs/panel_toolbar_customization.js';
+import { resetToolbarsPanel } from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   configFromEntries,
   storedToolbarConfig,
   TOOLBAR_SETTINGS_DEFAULTS,
   type ToolbarDefaults,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   DS_DEFAULT_TOOLBARS,
   DS_LEFT_TOOLBAR,
   DS_TOP_TOOLBAR,
-} from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { SYM_DEFAULT_TOOLBARS } from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
+} from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { SYM_DEFAULT_TOOLBARS } from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
 import {
   ACTION_CATALOGUE,
   catalogueFor,
   ourToolbarId,
-} from '@ziroeda/designer/src/ui/action_catalogue.js';
-import { PCB_DEFAULT_TOOLBARS } from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
-import { SCH_DEFAULT_TOOLBARS } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+} from '@vyzorix/designer/src/ui/action_catalogue.js';
+import { PCB_DEFAULT_TOOLBARS } from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
+import { SCH_DEFAULT_TOOLBARS } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 
 afterEach(cleanup);
 

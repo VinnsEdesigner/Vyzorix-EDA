@@ -1,16 +1,16 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KICAD_MESSAGE_DIALOG (confirm.h, the native message box on GTK): the style word picks one button
  * or two, SetOKCancelLabels names them, wxCANCEL_DEFAULT moves the default, and ShowModal answers
  * wxID_OK / wxID_CANCEL.
  */
-import { ShowKicadMessageDialog } from '@ziroeda/common/confirm.js';
-import { InstallMessageDialogPresenter } from '@ziroeda/common/confirm_ui.js';
-import { wxCANCEL, wxCANCEL_DEFAULT, wxICON_QUESTION, wxOK } from '@ziroeda/wx/defs.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import { ShowKicadMessageDialog } from '@vyzorix/common/confirm.js';
+import { InstallMessageDialogPresenter } from '@vyzorix/common/confirm_ui.js';
+import { wxCANCEL, wxCANCEL_DEFAULT, wxICON_QUESTION, wxOK } from '@vyzorix/wx/defs.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { act } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * MAIL_SCH_GET_NETLIST: `PCB_EDIT_FRAME::FetchNetlistFromSchematic`
  * (pcbnew/pcb_edit_frame.cpp:2352) asking, `SCH_EDIT_FRAME::KiwayMailIn`
@@ -8,20 +8,20 @@
  */
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, afterEach, beforeEach } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 
 // The off-screen SCH_EDIT_FRAME the headless netlist opens needs the program's settings
 // manager, as the app has from InitPgm.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));
 afterEach(() => SetPgm(null));
-import { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { SCH_EDIT_FRAME } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { formatSchematicNetlist } from '@ziroeda/eeschema/cross-probing.js';
-import { setHeadlessNetlistProvider } from '@ziroeda/pcbnew/browser/headless_netlist.js';
-import { FetchNetlistFromSchematic } from '@ziroeda/pcbnew/pcb_edit_frame.js';
+import { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { SCH_EDIT_FRAME } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { formatSchematicNetlist } from '@vyzorix/eeschema/cross-probing.js';
+import { setHeadlessNetlistProvider } from '@vyzorix/pcbnew/browser/headless_netlist.js';
+import { FetchNetlistFromSchematic } from '@vyzorix/pcbnew/pcb_edit_frame.js';
 
 // The app registers the headless MAIL_SCH_GET_NETLIST answer at startup
 // (pgm_app.ts: `setHeadlessNetlistProvider(formatSchematicNetlist)`), since

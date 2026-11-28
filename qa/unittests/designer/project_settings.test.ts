@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic Setup persistence: read/write of SCHEMATIC_SETTINGS / ERC_SETTINGS /
@@ -7,18 +7,18 @@
  * (eeschema/project_settings.ts).
  */
 import { describe, it, expect } from 'vitest';
-import { wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+import { wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 import {
   findProjectPro,
   readSchematicSetup,
   readSchematicSetupText,
   writeSchematicSetupText,
-} from '@ziroeda/eeschema/project_settings.js';
+} from '@vyzorix/eeschema/project_settings.js';
 import {
   defaultSchematicSetup,
   type SchematicSetup,
-} from '@ziroeda/eeschema/schematic_settings.js';
-import { projectJson } from '@ziroeda/designer/src/home/new_project.js';
+} from '@vyzorix/eeschema/schematic_settings.js';
+import { projectJson } from '@vyzorix/designer/src/home/new_project.js';
 
 const TEMPLATE = projectJson('proj', '00000000-0000-0000-0000-000000000000');
 
@@ -117,7 +117,7 @@ function customSetup(): SchematicSetup {
     { name: 'CTRL', members: ['CLK', 'EN'] },
   ];
   s.textVars = [
-    { name: 'PROJ', value: 'Ziro' },
+    { name: 'PROJ', value: 'Vyzorix' },
     { name: 'REV', value: 'B' },
   ];
   return s;
@@ -264,7 +264,7 @@ describe('schematic setup .kicad_pro persistence', () => {
           },
         ],
       },
-      text_variables: { PROJ: 'Ziro' },
+      text_variables: { PROJ: 'Vyzorix' },
     });
 
     const s = readSchematicSetupText(kicad);
@@ -332,7 +332,7 @@ describe('schematic setup .kicad_pro persistence', () => {
     });
     expect(s.netClasses.classes[2]!.color).toBe('#ff0000');
     expect(s.netClasses.assignments).toEqual([{ pattern: 'VCC*', netClass: 'A' }]);
-    expect(s.textVars).toEqual([{ name: 'PROJ', value: 'Ziro' }]);
+    expect(s.textVars).toEqual([{ name: 'PROJ', value: 'Vyzorix' }]);
 
     // Unknown severity keys survive an unchanged OK.
     const rewritten = writeSchematicSetupText(kicad, s)!;

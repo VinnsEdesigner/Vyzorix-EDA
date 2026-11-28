@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * 3D viewer menu bar, transcribed from KiCad's
@@ -14,12 +14,12 @@
  * check items whose state is the viewer's, and every entry needs a handler.
  */
 
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { addClose } from '@ziroeda/common/tool/action_menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { addClose } from '@vyzorix/common/tool/action_menu.js';
 import type { Grid3D } from './viewer3d_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface Viewer3DMenuState {
   grid: Grid3D;

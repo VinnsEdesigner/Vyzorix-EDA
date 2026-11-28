@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `XNODE` and `XATTR` (include/xnode.h, common/xnode.cpp): a `wxXmlNode` tree
@@ -12,7 +12,7 @@
  * list (so `GetNext()` means what it does in wx), and attributes keep their
  * insertion order.
  */
-import { wxXmlNodeType } from '@ziroeda/wx/xml.js';
+import { wxXmlNodeType } from '@vyzorix/wx/xml.js';
 import { Prettify } from './io/kicad/kicad_io_utils.js';
 import { type OUTPUTFORMATTER, STRING_FORMATTER } from './richio.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The sample schematic Preferences > Colors previews —
@@ -24,8 +24,8 @@
  * page is editing, which is the whole point of it: change a colour and this
  * repaints in that colour, exactly as upstream's `KIGFX::VIEW` does.
  */
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, sheetFieldMargin, type Schematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, sheetFieldMargin, type Schematic } from '@vyzorix/eeschema';
 
 /**
  * The uuid of the one item `createPreviewItems` selects, `t2` — `LABEL_{0}`
@@ -67,7 +67,7 @@ const today = (): string => new Date().toLocaleDateString();
  * `m_page->SetWidthMils( 6000 ); m_page->SetHeightMils( 5000 )` (`:255-256`)
  * with `PAGE_SIZE_TYPE::User`, and the title `_( "Color Preview" )` (`:252`).
  */
-const PREVIEW_TEXT = `(kicad_sch (version 20250114) (generator "ziro")
+const PREVIEW_TEXT = `(kicad_sch (version 20250114) (generator "vyzorix")
   (paper "User" ${mil(6000)} ${mil(5000)})
   (title_block (title "Color Preview") (date "${today()}"))
 

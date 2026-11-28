@@ -1,29 +1,29 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_report.h` + `.cpp`: the DRC report writers. Both return
  * the report text - the file is the caller's (the designer's file manager)
  * where the C++ writes to `aFullFileName`.
  */
-import { GetMajorMinorPatchVersion } from '@ziroeda/common/build_version.js';
-import { type EdaUnits, pcbIUScale, unitLabel } from '@ziroeda/common/eda_units.js';
-import type { RC_ITEMS_PROVIDER } from '@ziroeda/common/rc_item.js';
+import { GetMajorMinorPatchVersion } from '@vyzorix/common/build_version.js';
+import { type EdaUnits, pcbIUScale, unitLabel } from '@vyzorix/common/eda_units.js';
+import type { RC_ITEMS_PROVIDER } from '@vyzorix/common/rc_item.js';
 import type {
   DRC_REPORT as RC_JSON_DRC_REPORT,
   IGNORED_CHECK,
   VIOLATION,
-} from '@ziroeda/common/rc_json_schema.js';
-import { violationToJson } from '@ziroeda/common/rc_json_schema.js';
+} from '@vyzorix/common/rc_json_schema.js';
+import { violationToJson } from '@vyzorix/common/rc_json_schema.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { GetISO8601CurrentDateTime } from '@ziroeda/common/string_utils.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { formatSeverities } from '@ziroeda/common/widgets/report_severity.js';
+} from '@vyzorix/common/reporter.js';
+import { GetISO8601CurrentDateTime } from '@vyzorix/common/string_utils.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { formatSeverities } from '@vyzorix/common/widgets/report_severity.js';
 import type { BOARD } from '../board.js';
 import { DRC_ITEM } from './drc_item.js';
 

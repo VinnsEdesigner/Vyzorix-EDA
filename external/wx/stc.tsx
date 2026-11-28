@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxStyledTextCtrl` (wx/stc/stc.h). Ours is a multi-line wxTextCtrl; what it keeps from
  * Scintilla is the size a sizer gives it.

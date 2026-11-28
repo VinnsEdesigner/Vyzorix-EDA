@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Teardrops on disk: `(teardrops …)` on pads and vias, `(attr (teardrop (type
@@ -7,15 +7,15 @@
  * TEARDROP_MANAGER builds and writes is teardrop_manager.test.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 import {
   TEARDROP_PARAMETERS,
   TEARDROP_TYPE,
-} from '@ziroeda/pcbnew/teardrop/teardrop_parameters.js';
-import { FormatBoard, ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/teardrop/teardrop_parameters.js';
+import { FormatBoard, ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
 

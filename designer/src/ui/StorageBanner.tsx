@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { useEffect, useState, type JSX } from 'react';
 import {
@@ -10,8 +10,8 @@ import {
 } from '../home/storageHealth.js';
 import { downloadRecoveryZip } from '../home/recovery.js';
 import './errorBoundary.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const fmtMB = (n?: number): string => (n === undefined ? '?' : `${Math.round(n / 1e6)} MB`);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The extent of a selection and of a whole sheet — the walk behind Zoom to
@@ -12,13 +12,13 @@
  * computing an empty box and doing nothing at all.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { contentBBox, selectionBBox } from '@ziroeda/eeschema/tools/scene_bbox.js';
-import { isEmpty } from '@ziroeda/eeschema/tools/bbox.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { LibSymbol, Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { contentBBox, selectionBBox } from '@vyzorix/eeschema/tools/scene_bbox.js';
+import { isEmpty } from '@vyzorix/eeschema/tools/bbox.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { LibSymbol, Schematic } from '@vyzorix/eeschema/types.js';
 
 /** One of every item kind that carries geometry, each somewhere different. */
 const SCH = `(kicad_sch (version 20250114) (generator "test") (paper "A4")

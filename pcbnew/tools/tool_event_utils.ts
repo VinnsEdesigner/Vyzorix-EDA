@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_EVT_UTILS` (pcbnew/tools/tool_event_utils.h, .cpp): helpers for reading
  * the tool events pcbnew's tools share.
  */
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 

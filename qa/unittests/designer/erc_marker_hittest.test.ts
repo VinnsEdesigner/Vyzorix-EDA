@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ERC markers are clickable. `SCH_SELECTION_TOOL` says so in one line —
@@ -23,8 +23,8 @@
  *     }
  */
 import { describe, it, expect } from 'vitest';
-import { hitTestErcMarker } from '@ziroeda/eeschema/sch_painter.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { hitTestErcMarker } from '@vyzorix/eeschema/sch_painter.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const AT = { x: mmToIU(100), y: mmToIU(100) };
 /** The marker polygon is 13 units of 0.15 mm, growing +x/+y from the anchor. */

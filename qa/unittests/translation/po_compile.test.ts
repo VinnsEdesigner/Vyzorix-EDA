@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `tools/translation/po_compile.mjs`, the `.po` compiler, against gettext's
  * rules: hand-written sources for each rule, then - where the machine has
@@ -229,7 +229,7 @@ describe('the served bytes', () => {
 
 /** What `msgfmt` put in a `.mo`, read back with `msgunfmt`. */
 function msgfmtMessages(aPo: string): Map<string, string | string[]> {
-  const dir = mkdtempSync(join(tmpdir(), 'ziro-po-'));
+  const dir = mkdtempSync(join(tmpdir(), 'vyzorix-po-'));
   try {
     const mo = join(dir, 'out.mo');
     execFileSync('msgfmt', ['-o', mo, aPo], { stdio: 'ignore' });

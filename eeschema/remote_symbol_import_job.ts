@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `REMOTE_SYMBOL_IMPORT_JOB` (eeschema/remote_symbol_import_job.{h,cpp},
@@ -22,13 +22,13 @@
  * `wxWebView` and hands this job the manifest the page posts back. That panel
  * is not one of the ported files, so nothing in the app starts a job yet.
  */
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import type { REMOTE_PROVIDER_METADATA } from '@ziroeda/common/remote_provider_metadata.js';
-import type { REMOTE_PROVIDER_PART_MANIFEST } from '@ziroeda/common/remote_provider_models.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import type { REMOTE_PROVIDER_METADATA } from '@vyzorix/common/remote_provider_metadata.js';
+import type { REMOTE_PROVIDER_PART_MANIFEST } from '@vyzorix/common/remote_provider_models.js';
 import { currentEeschemaSettings } from './eeschema_settings.js';
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import {
@@ -49,8 +49,8 @@ import {
   WriteRemoteBinaryFile,
 } from './remote_symbol_import_utils.js';
 import { SCH_IO_KICAD_SEXPR } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface REMOTE_SYMBOL_IMPORT_CONTEXT {
   symbol_name: string;

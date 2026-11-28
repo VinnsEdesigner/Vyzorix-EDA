@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * WIDGET_HOTKEY_LIST's edit path (widget_hotkey_list.cpp): HK_PROMPT_DIALOG in DialogShim, a
@@ -13,12 +13,12 @@ import {
   type KICAD_MESSAGE_DIALOG_ARG,
   SetErrorPresenter,
   SetMessageDialogPresenter,
-} from '@ziroeda/common/confirm.js';
-import { resetModalStack } from '@ziroeda/common/dialog_shim.js';
-import type { HotkeySection } from '@ziroeda/common/hotkey_store.js';
-import { WidgetHotkeyList } from '@ziroeda/common/widgets/widget_hotkey_list.js';
-import { wxNO_DEFAULT, wxYES_NO } from '@ziroeda/wx/defs.js';
-import { wxID_NO, wxID_YES } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/confirm.js';
+import { resetModalStack } from '@vyzorix/common/dialog_shim.js';
+import type { HotkeySection } from '@vyzorix/common/hotkey_store.js';
+import { WidgetHotkeyList } from '@vyzorix/common/widgets/widget_hotkey_list.js';
+import { wxNO_DEFAULT, wxYES_NO } from '@vyzorix/wx/defs.js';
+import { wxID_NO, wxID_YES } from '@vyzorix/wx/menu.js';
 
 const entry = (name: string, command: string, keys: string) => ({
   name,

@@ -78,7 +78,7 @@ export function perSymbolFiles(parts) {
   return parts.map(({ name }) => ({
     name,
     text: wrapLib(
-      'ziro_library_split',
+      'vyzorix_library_split',
       chainOf(name)
         .map((b) => `\t${b}`)
         .join('\n'),

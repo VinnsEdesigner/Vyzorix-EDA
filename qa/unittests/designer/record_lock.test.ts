@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Serialising read-modify-write on a project record.
  *
@@ -14,7 +14,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   resetRecordLocksForTests,
   withRecordLock,
-} from '@ziroeda/designer/src/home/record_lock.js';
+} from '@vyzorix/designer/src/home/record_lock.js';
 
 beforeEach(() => resetRecordLocksForTests());
 
@@ -90,7 +90,7 @@ describe('the interleaving this prevents', () => {
     const locks = fakeLocks();
     await withRecordLock('p1', async () => undefined, locks);
     await withRecordLock('p2', async () => undefined, locks);
-    expect(locks.names).toEqual(['ziro-project:p1', 'ziro-project:p2']);
+    expect(locks.names).toEqual(['vyzorix-project:p1', 'vyzorix-project:p2']);
   });
 });
 

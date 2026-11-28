@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/schematic.cpp`: `SCHEMATIC::ResolveTextVar`, the resolver a
@@ -8,11 +8,11 @@
  * and SCH_SHEET_PATH classes are not ported; the caller gives what this reads
  * of them as a {@link TextVarContext}.
  */
-import type { OutStr } from '@ziroeda/common/eda_item.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import type { TextVarResolverFn } from '@ziroeda/common/common.js';
+import type { OutStr } from '@vyzorix/common/eda_item.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import type { TextVarResolverFn } from '@vyzorix/common/common.js';
 
 /** What `SCHEMATIC::ResolveTextVar` reads of the schematic, the sheet path and the project. */
 export interface TextVarContext {
@@ -104,12 +104,12 @@ export function schematicTextVarResolver(ctx: TextVarContext): TextVarResolverFn
 // points, RecomputeIntersheetRefs' field autoplacement, SaveToHistory.
 // ---------------------------------------------------------------------------
 
-import { EDA_ITEM as EDA_ITEM_E3 } from '@ziroeda/common/eda_item.js';
-import type { OutStr as OutStrE3 } from '@ziroeda/common/eda_item.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { type KIID, KIID_PATH, niluuid } from '@ziroeda/common/kiid.js';
-import { KICAD_T as KICAD_T_E3 } from '@ziroeda/core/typeinfo.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
+import { EDA_ITEM as EDA_ITEM_E3 } from '@vyzorix/common/eda_item.js';
+import type { OutStr as OutStrE3 } from '@vyzorix/common/eda_item.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { type KIID, KIID_PATH, niluuid } from '@vyzorix/common/kiid.js';
+import { KICAD_T as KICAD_T_E3 } from '@vyzorix/core/typeinfo.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
 import { BUS_ALIAS } from './bus_alias.js';
 import { CONNECTION_GRAPH, CONNECTION_SUBGRAPH } from './connection_graph.js';
 import { ERC_SETTINGS, sortedExclusions } from './erc/erc_settings.js';
@@ -121,9 +121,9 @@ import { SCH_COMMIT } from './sch_commit.js';
 import { SCH_JUNCTION } from './sch_junction.js';
 import type { SCH_LINE } from './sch_line.js';
 import type { SCH_NO_CONNECT } from './sch_no_connect.js';
-import { SELECTED_BY_DRAG, STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { SELECTED_BY_DRAG, STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { SCH_RULE_AREA } from './sch_rule_area.js';
 import { SCH_SCREEN, SCH_SCREENS } from './sch_screen.js';
 import { SCH_SHEET } from './sch_sheet.js';
@@ -131,7 +131,7 @@ import { SCH_SHEET_LIST, SCH_SHEET_PATH, SYMBOL_FILTER } from './sch_sheet_path.
 import { type SCH_REFERENCE, SCH_REFERENCE_LIST } from './sch_reference_list.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
 import { SCHEMATIC_SETTINGS } from './schematic_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The `SCHEMATIC_SETTINGS` the items read: the class itself now. */
 export type SCHEMATIC_SETTINGS_LIKE = SCHEMATIC_SETTINGS;

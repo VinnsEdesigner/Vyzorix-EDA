@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * File > Open Project from GitHub... (#640): a link to any public GitHub project, opened read-only
  * as before, and - below it - the person's own repositories, once their GitHub is connected.
@@ -11,7 +11,7 @@
  * is told so afterwards, as it was.
  *
  * The second half is ours. Not connected, it offers the connection. Connected, it lists the KiCad
- * projects on the default branch of each repository the ZiroEDA GitHub App may use, under their
+ * projects on the default branch of each repository the Vyzorix EDA GitHub App may use, under their
  * repository; one chosen there opens as the person's own project, linked to its repository and its
  * folder in it, so Commit and Pull work from the project tree's Version Control menu. A project on
  * another branch is reached through the link, which takes a branch's address.
@@ -24,8 +24,8 @@ import {
   StaticLine,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -35,10 +35,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { DialogShim, StdDialogButtons } from '@ziroeda/common/dialog_shim.js';
+} from '@vyzorix/wx/defs.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { DialogShim, StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
 import type { GithubRepo } from './github_api.js';
 import type { RepoProjects } from './github_project.js';
 
@@ -142,9 +142,9 @@ export function repoListStatus(aList: GithubRepoList): string {
     case 'error':
       return aList.error ?? '';
     case 'ready':
-      if (aList.all.length === 0) return _('ZiroEDA cannot use any of your repositories yet.');
+      if (aList.all.length === 0) return _('Vyzorix EDA cannot use any of your repositories yet.');
       if (aList.found.length === 0)
-        return _('None of the repositories ZiroEDA can use holds a KiCad project.');
+        return _('None of the repositories Vyzorix EDA can use holds a KiCad project.');
       return '';
   }
 }
@@ -218,7 +218,7 @@ export function DialogOpenFromGithub({
               </SizerItem>
             ))}
 
-            {/* Ours: the person's own repositories, through the ZiroEDA GitHub App. */}
+            {/* Ours: the person's own repositories, through the Vyzorix EDA GitHub App. */}
             <SizerItem flag={wxEXPAND | wxALL} border={5}>
               <StaticLine />
             </SizerItem>

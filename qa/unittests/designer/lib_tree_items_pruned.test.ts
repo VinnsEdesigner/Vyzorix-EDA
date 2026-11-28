@@ -8,13 +8,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readSymbolLib } from '@ziroeda/eeschema';
-import { parse, type SNode } from '@ziroeda/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema';
+import { parse, type SNode } from '@vyzorix/sexpr';
 import { describe, expect, it } from 'vitest';
-import { LIB_TREE_PRUNE, libTreeItem, readLibTreeItems } from '@ziroeda/eeschema/lib_tree_item.js';
+import { LIB_TREE_PRUNE, libTreeItem, readLibTreeItems } from '@vyzorix/eeschema/lib_tree_item.js';
 
 const BUNDLED = fileURLToPath(new URL('../../../designer/public/symbols/', import.meta.url));
-const FIXTURE = join(homedir(), 'ziro-perf-fixtures/symbols');
+const FIXTURE = join(homedir(), 'vyzorix-perf-fixtures/symbols');
 
 const libraries = (dir: string): string[] =>
   existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.kicad_sym')) : [];

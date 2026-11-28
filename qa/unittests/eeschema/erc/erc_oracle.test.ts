@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * ERC_TESTER against kicad-cli's own `sch erc --format json` report of 43 projects
  * (qa/data/eeschema/erc_oracle, KiCad 10.0.6), loaded the way kicad-cli loads them
@@ -11,19 +11,19 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import { ERC_REPORT } from '@ziroeda/eeschema/erc/erc_report.js';
-import { SHEETLIST_ERC_ITEMS_PROVIDER } from '@ziroeda/eeschema/erc/erc_settings.js';
+} from '@vyzorix/common/reporter.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import { ERC_REPORT } from '@vyzorix/eeschema/erc/erc_report.js';
+import { SHEETLIST_ERC_ITEMS_PROVIDER } from '@vyzorix/eeschema/erc/erc_settings.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 
 // ERC_TESTER asks Pgm() for the library manager, as KiCad's always-present PGM_BASE answers.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

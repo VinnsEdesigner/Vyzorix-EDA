@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The chooser's libraries are every enabled, visible row of the symbol tables, as
@@ -13,8 +13,8 @@ import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import {
   configureSymbolLibraryAdapter,
   hostedSymbolLibraryUri,
@@ -23,9 +23,9 @@ import {
   loadSymbol,
   loadedLibraryItems,
   preloadLibraryItems,
-} from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { hostedLibraryTable } from '@ziroeda/common/dialogs/lib_table_panel.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { hostedLibraryTable } from '@vyzorix/common/dialogs/lib_table_panel.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const R = readFileSync(resolve(__dirname, '../../data/R.kicad_sym'), 'utf8');

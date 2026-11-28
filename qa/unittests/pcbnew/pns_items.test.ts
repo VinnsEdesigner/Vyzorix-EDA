@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The concrete router items a node stores: segment, arc, via, virtual via,
@@ -28,15 +28,15 @@
  *   padstack slot, not by board layer, and a normal via keeps everything under
  *   slot 0 — including the answer to `shape(-1)`.
  */
-import { UNCONNECTED_LAYER_MODE } from '@ziroeda/pcbnew/padstack.js';
+import { UNCONNECTED_LAYER_MODE } from '@vyzorix/pcbnew/padstack.js';
 import { describe, expect, it } from 'vitest';
-import { LineMarker, PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsArc } from '@ziroeda/pcbnew/router/pns_arc.js';
-import { PnsHole } from '@ziroeda/pcbnew/router/pns_hole.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsVia, PnsVVia, ViaStackMode } from '@ziroeda/pcbnew/router/pns_via.js';
+import { LineMarker, PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsArc } from '@vyzorix/pcbnew/router/pns_arc.js';
+import { PnsHole } from '@vyzorix/pcbnew/router/pns_hole.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsVia, PnsVVia, ViaStackMode } from '@vyzorix/pcbnew/router/pns_via.js';
 
 // ----- SEGMENT ------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Type column's words, against a measurement of the real GTK chooser.
@@ -20,7 +20,7 @@ import {
   UNKNOWN_TYPE,
   fileExtension,
   fileTypeLabel,
-} from '@ziroeda/designer/src/fs/file_types.js';
+} from '@vyzorix/designer/src/fs/file_types.js';
 
 describe('the six KiCad types that ship an icon show their own comment', () => {
   for (const [name, label] of [

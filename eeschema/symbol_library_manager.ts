@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_LIBRARY_MANAGER` (eeschema/symbol_editor/symbol_library_manager.{h,cpp}) with its
@@ -8,29 +8,29 @@
  * library's SCH_IO plugin.
  */
 
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { NormalizePath } from '@ziroeda/common/env_paths.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { KICTL_CREATE } from '@ziroeda/common/kiway_player.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { NormalizePath } from '@vyzorix/common/env_paths.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { KICTL_CREATE } from '@vyzorix/common/kiway_player.js';
 import {
   type LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
 import { SymbolLibAdapter } from './project_sch.js';
 import type { SCH_BASE_FRAME } from './sch_base_frame.js';
 import { SCH_FILE_T, SCH_IO_MGR } from './sch_io/sch_io_mgr.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { EMBEDDED_FILE } from '@ziroeda/common/embedded_files.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { EMBEDDED_FILE } from '@vyzorix/common/embedded_files.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import { SCH_SCREEN } from './sch_screen.js';
 import type { SCH_IO_PROPERTIES } from './sch_io/sch_io.js';
 import type { SCH_IO } from './sch_io/sch_io_mgr.js';
 import { SCH_IO_KICAD_SEXPR } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `SYMBOL_NAME_FILTER` (symbol_library_manager.h). */
 export enum SYMBOL_NAME_FILTER {

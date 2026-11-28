@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SVG_PLOTTER, the SVG 1.1 plot back-end, transcribed from
@@ -54,9 +54,9 @@
  * outline-font polygon callback; both are noted where they would have run.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { type EDA_ANGLE, ANGLE_180 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { RotatePointD } from '@ziroeda/kimath/src/trigo.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { type EDA_ANGLE, ANGLE_180 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { RotatePointD } from '@vyzorix/kimath/src/trigo.js';
 import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '../eda_text.js';
 import type { Color4d } from '../gal/color4d.js';
 import type { PlotterRenderSettings } from '../render_settings.js';

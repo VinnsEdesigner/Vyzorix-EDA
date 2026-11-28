@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_CONTROL's display modes (pcbnew/tools/pcb_control.cpp:217-470,
@@ -8,23 +8,23 @@
  * items that read it.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { EVENTS } from '@ziroeda/common/tool/actions.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { WX_INFOBAR, WX_INFOBAR_HYPERLINK } from '@ziroeda/common/eda_base_frame.js';
-import { FILL_T } from '@ziroeda/common/eda_shape.js';
+import { EVENTS } from '@vyzorix/common/tool/actions.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { WX_INFOBAR, WX_INFOBAR_HYPERLINK } from '@vyzorix/common/eda_base_frame.js';
+import { FILL_T } from '@vyzorix/common/eda_shape.js';
 import {
   HIGH_CONTRAST_MODE,
   NET_COLOR_MODE,
   ZONE_DISPLAY_MODE,
-} from '@ziroeda/common/project/board_project_settings.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_CONTROL } from '@ziroeda/pcbnew/tools/pcb_control.js';
+} from '@vyzorix/common/project/board_project_settings.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_CONTROL } from '@vyzorix/pcbnew/tools/pcb_control.js';
 import { type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 

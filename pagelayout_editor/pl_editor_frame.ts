@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/pl_editor_frame.h` + `pl_editor_frame.cpp`:
@@ -12,10 +12,10 @@
  */
 
 import { InvokeDialogPrint, InvokeDialogPrintPreview } from './dialogs/dialogs_for_printing.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
-import { type Color4d, LEGACY_COLORS } from '@ziroeda/common/gal/color4d.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
+import { type Color4d, LEGACY_COLORS } from '@vyzorix/common/gal/color4d.js';
 import {
   CORNER_ANCHOR,
   DS_DATA_ITEM,
@@ -23,42 +23,42 @@ import {
   DS_DATA_ITEM_POLYGONS,
   DS_DATA_ITEM_TEXT,
   DS_ITEM_TYPE,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { DS_DRAW_ITEM_BASE } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import { EDA_DRAW_FRAME, PL_EDITOR_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import { drawSheetIUScale, toUserUnit } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { LAYER_DRAWINGSHEET_PAGE1, LAYER_DRAWINGSHEET_PAGEn } from '@ziroeda/common/layer_id.js';
-import { ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import { formatG } from '@ziroeda/common/string_utils.js';
-import type { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import { EDITOR_CONDITIONS } from '@ziroeda/common/tool/editor_conditions.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { DS_DRAW_ITEM_BASE } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import { EDA_DRAW_FRAME, PL_EDITOR_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import { drawSheetIUScale, toUserUnit } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { LAYER_DRAWINGSHEET_PAGE1, LAYER_DRAWINGSHEET_PAGEn } from '@vyzorix/common/layer_id.js';
+import { ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import { formatG } from '@vyzorix/common/string_utils.js';
+import type { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import { EDITOR_CONDITIONS } from '@vyzorix/common/tool/editor_conditions.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
 import {
   TOOL_MANAGER,
   type TOOL_MANAGER_VIEW_CONTROLS,
-} from '@ziroeda/common/tool/tool_manager.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_manager.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { DIALOG_INSPECTOR } from './dialogs/design_inspector.js';
 import { PROPERTIES_FRAME } from './dialogs/properties_frame.js';
 import {
@@ -85,9 +85,9 @@ import { PL_POINT_EDITOR } from './tools/pl_point_editor.js';
 import { PL_EDITOR_CONTROL } from './tools/pl_editor_control.js';
 import { PL_SELECTION_TOOL } from './tools/pl_selection_tool.js';
 import { PlDataModel } from './pl_data_model.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `PL_EDITOR_FRAME_NAME`, the frame's wx name (common/eda_draw_frame.ts has it). [data] */
 export { PL_EDITOR_FRAME_NAME };

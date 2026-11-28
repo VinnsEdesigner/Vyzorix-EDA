@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_ZONE_MANAGER` - `pcbnew/zone_manager/dialog_zone_manager.{h,cpp}`,
@@ -16,9 +16,9 @@
  * (`dialogs/panel_zone_properties.ts`), seen here as {@link PANEL_ZONE_PROPERTIES_LIKE}.
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type JSX } from 'react';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { toCss } from '@ziroeda/common/gal/color4d.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { toCss } from '@vyzorix/common/gal/color4d.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import {
   PANEL_ZONE_PROPERTIES,
   type PANEL_ZONE_PROPERTIES_FRAME,
@@ -43,16 +43,16 @@ import {
 } from './zone_preview_notebook.js';
 
 /** What the dialog reads and does on its `PCB_BASE_FRAME`. */
-import { DataViewCtrl, DataViewIconText } from '@ziroeda/wx/dataview_ui.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
+import { DataViewCtrl, DataViewIconText } from '@vyzorix/wx/dataview_ui.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
 import { DIALOG_ZONE_MANAGER_BASE } from './dialog_zone_manager_base.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { BOARD } from '../board.js';
 import type { ZONE } from '../zone.js';
 import { AutoAssignZonePriorities } from '../zone_utils.js';
 import { ZONE_SETTINGS_BAG } from '../zone_settings_bag.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** The part of `PANEL_ZONE_PROPERTIES` the dialog calls. */
 export interface PANEL_ZONE_PROPERTIES_LIKE {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The launcher's menu bar (upstream counterpart: kicad/menubar.cpp,
@@ -10,14 +10,14 @@
  */
 
 import { IMPORT_FORMAT_ORDER, IMPORT_FORMATS, type ImportFormat } from './import_project.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { DEFAULT_FILE_HISTORY_SIZE, openRecentMenuItem } from '@ziroeda/common/file_history.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { DEFAULT_FILE_HISTORY_SIZE, openRecentMenuItem } from '@vyzorix/common/file_history.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
 import type { ProjectMeta } from './projectStore.js';
 import type { DemoMeta } from './demos.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const SEP: MenuItem = { sep: true };
 

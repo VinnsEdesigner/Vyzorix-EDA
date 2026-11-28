@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup dialog. Counterpart: `pcbnew/dialogs/dialog_board_setup.cpp`
@@ -21,20 +21,20 @@
  * (shared PANEL_SETUP_NETCLASSES) and Text Variables (shared PANEL_TEXT_VARIABLES).
  * Values seed from the project's .kicad_pro and commit on OK.
  */
-import { DisplayErrorMessage, ShowKicadMessageDialog } from '@ziroeda/common/confirm.js';
-import { wxICON_WARNING, wxNO, wxNO_DEFAULT, wxYES } from '@ziroeda/wx/defs.js';
+import { DisplayErrorMessage, ShowKicadMessageDialog } from '@vyzorix/common/confirm.js';
+import { wxICON_WARNING, wxNO, wxNO_DEFAULT, wxYES } from '@vyzorix/wx/defs.js';
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
-import type { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import type { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   PagedDialog,
   type PagedDialogError,
   type PagedDialogSection,
-} from '@ziroeda/common/widgets/paged_dialog.js';
+} from '@vyzorix/common/widgets/paged_dialog.js';
 
-import { PanelTextVariables } from '@ziroeda/common/dialogs/panel_text_variables.js';
-import { PanelSetupNetclasses } from '@ziroeda/common/dialogs/panel_setup_netclasses.js';
-import { PanelEmbeddedFiles } from '@ziroeda/common/dialogs/panel_embedded_files.js';
-import { PanelSetupSeverities } from '@ziroeda/common/dialogs/panel_setup_severities.js';
+import { PanelTextVariables } from '@vyzorix/common/dialogs/panel_text_variables.js';
+import { PanelSetupNetclasses } from '@vyzorix/common/dialogs/panel_setup_netclasses.js';
+import { PanelEmbeddedFiles } from '@vyzorix/common/dialogs/panel_embedded_files.js';
+import { PanelSetupSeverities } from '@vyzorix/common/dialogs/panel_setup_severities.js';
 import { PanelSetupDefaults } from './panel_setup_defaults.js';
 import { PanelSetupConstraints, validateConstraints } from './panel_setup_constraints.js';
 import {
@@ -57,27 +57,27 @@ import { PanelPcbCustomRules } from './panel_setup_rules.js';
 import { delayProfileNames, validateTuningProfiles } from './panel_setup_tuning_profiles.js';
 import type { BOARD } from '../board.js';
 import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
 import { ParseBoard } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { DialogImportSettings, type ImportSettingsOpts } from './dialog_import_settings.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
-import type { TextVar } from '@ziroeda/common/project/project_file.js';
-import type { NetClassesData } from '@ziroeda/common/project/net_settings.js';
-import type { EmbeddedFilesData } from '@ziroeda/common/embedded_files.js';
-import { AllCuMask, LSET_Name } from '@ziroeda/common/layer_ids.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
+import type { TextVar } from '@vyzorix/common/project/project_file.js';
+import type { NetClassesData } from '@vyzorix/common/project/net_settings.js';
+import type { EmbeddedFilesData } from '@vyzorix/common/embedded_files.js';
+import { AllCuMask, LSET_Name } from '@vyzorix/common/layer_ids.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { PANEL_SETUP_NETCLASSES } from '@ziroeda/common/dialogs/panel_setup_netclasses.js';
-import { PANEL_TEXT_VARIABLES } from '@ziroeda/common/dialogs/panel_text_variables.js';
-import { PANEL_EMBEDDED_FILES } from '@ziroeda/common/dialogs/panel_embedded_files.js';
+} from '@vyzorix/common/reporter.js';
+import { PANEL_SETUP_NETCLASSES } from '@vyzorix/common/dialogs/panel_setup_netclasses.js';
+import { PANEL_TEXT_VARIABLES } from '@vyzorix/common/dialogs/panel_text_variables.js';
+import { PANEL_EMBEDDED_FILES } from '@vyzorix/common/dialogs/panel_embedded_files.js';
 import { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
 import { DRC_ITEM } from '../drc/drc_item.js';
 import {
@@ -122,8 +122,8 @@ import {
   type ComponentClassesData,
   PANEL_ASSIGN_COMPONENT_CLASSES,
 } from './panel_assign_component_classes.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * What DIALOG_BOARD_SETUP's pages hold while it is shown: each panel's own

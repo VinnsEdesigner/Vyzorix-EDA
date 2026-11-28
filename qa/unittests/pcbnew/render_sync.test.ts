@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * RENDER_SYNC (pcbnew/browser/render_sync.ts): every edit pushed through BOARD_COMMIT on the
  * window's board reaches the render worker's copy, and leaves it equal - item for item, as each
@@ -7,21 +7,21 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { BOARD_COMMIT } from '@ziroeda/pcbnew/board_commit.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { BOARD_CONNECTED_ITEM } from '@ziroeda/pcbnew/board_connected_item.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { BOARD_CONNECTED_ITEM } from '@vyzorix/pcbnew/board_connected_item.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
 import {
   ApplyRenderSync,
   FormatRenderSyncItems,
   RENDER_SYNC,
-} from '@ziroeda/pcbnew/browser/render_sync.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
+} from '@vyzorix/pcbnew/browser/render_sync.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 import { type TOOL_HARNESS, toolHarness } from './support/pcb_tool_harness.js';

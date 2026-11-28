@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/component_classes/component_class_manager.h` + `.cpp`: the board's
@@ -13,9 +13,9 @@
 import {
   COMPONENT_CLASS_ASSIGNMENT_DATA,
   CONDITION_TYPE,
-} from '@ziroeda/common/project/component_class_settings.js';
-import { PARSE_ERROR } from '@ziroeda/common/dsnlexer.js';
-import { RPT_SEVERITY_ERROR, WX_STRING_REPORTER } from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/project/component_class_settings.js';
+import { PARSE_ERROR } from '@vyzorix/common/dsnlexer.js';
+import { RPT_SEVERITY_ERROR, WX_STRING_REPORTER } from '@vyzorix/common/reporter.js';
 import type { BOARD } from '../board.js';
 import { DRC_RULES_PARSER } from '../drc/drc_rule_parser.js';
 import type { FOOTPRINT } from '../footprint.js';

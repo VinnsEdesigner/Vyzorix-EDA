@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/altium/altium_parser_pcb.cpp` / `.h`: one record class per
@@ -8,17 +8,17 @@
  * records carry. Coordinates come out in KiCad units, Y down.
  */
 
-import { ALTIUM_BINARY_PARSER } from '@ziroeda/common/io/altium/altium_binary_parser.js';
+import { ALTIUM_BINARY_PARSER } from '@vyzorix/common/io/altium/altium_binary_parser.js';
 import {
   ALTIUM_PROPS_UTILS,
   type ALTIUM_PROPS,
-} from '@ziroeda/common/io/altium/altium_props_utils.js';
-import { THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { ToULong } from '@ziroeda/libc/stdlib.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/io/altium/altium_props_utils.js';
+import { THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { ToULong } from '@vyzorix/libc/stdlib.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export { ALTIUM_BINARY_PARSER };
 

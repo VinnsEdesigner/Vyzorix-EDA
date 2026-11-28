@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `VECTOR2<T>::Resize( T aNewLength )` takes a `T`, and for `VECTOR2I` that is
  * `int32_t` - so a caller passing a double has it narrowed by the language
@@ -15,7 +15,7 @@
  * violation blanked the canvas.
  */
 import { describe, expect, it } from 'vitest';
-import { ResizeI } from '@ziroeda/kimath/src/math/vector2.js';
+import { ResizeI } from '@vyzorix/kimath/src/math/vector2.js';
 
 describe('ResizeI narrows its length, as the C++ signature does', () => {
   it('does not throw on the fractional length PCB_MARKER passes', () => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/initpcb.cpp`: `PCB_EDIT_FRAME::Clear_Pcb`. Upstream this also
@@ -16,12 +16,12 @@
  * the class (and its ancestors'), and `pcb_edit_frame.ts` merges it in with
  * `applyMixins`/`interface … extends INITPCB_MIXIN`.
  */
-import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
+import { RPT_SEVERITY_ERROR, RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
 import { BOARD, BOARD_USE } from './board.js';
 import { PCB_DRC_CODE as DRCE } from './drc/drc_item.js';
 import type { FOOTPRINT_EDIT_FRAME } from './footprint_edit_frame.js';
 import type { PCB_EDIT_FRAME } from './pcb_edit_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `PCB_EDIT_FRAME`'s `initpcb.cpp` half, mixed into that class by `pcb_edit_frame.ts`. */
 export class INITPCB_MIXIN {

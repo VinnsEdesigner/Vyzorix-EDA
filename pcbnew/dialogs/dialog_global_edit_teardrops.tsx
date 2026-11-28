@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Edit Teardrops, the global edit behind `Edit → Edit Teardrops…`.
@@ -18,21 +18,21 @@
  */
 
 import { type JSX, useReducer, useState } from 'react';
-import { KiBitmapBundle } from '@ziroeda/common/bitmap.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import type { CHECK3 } from '@ziroeda/wx/wx_checkbox.js';
+import { KiBitmapBundle } from '@vyzorix/common/bitmap.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import type { CHECK3 } from '@vyzorix/wx/wx_checkbox.js';
 import {
   DIALOG_GLOBAL_EDIT_TEARDROPS_BASE,
   type ENTRY,
   type TEARDROP_RADIO,
 } from './dialog_global_edit_teardrops_base.js';
-import { CHANGE_TYPE } from '@ziroeda/common/commit.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { INDETERMINATE_ACTION } from '@ziroeda/common/widgets/ui_common.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
+import { CHANGE_TYPE } from '@vyzorix/common/commit.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { INDETERMINATE_ACTION } from '@vyzorix/common/widgets/ui_common.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import { APPEND_UNDO, BOARD_COMMIT, SKIP_TEARDROPS } from '../board_commit.js';
@@ -42,7 +42,7 @@ import type { PCB_EDIT_FRAME } from '../pcb_edit_frame.js';
 import type { PCB_VIA } from '../pcb_track.js';
 import { TEARDROP_MANAGER } from '../teardrop/teardrop.js';
 import { TARGET_TD, type TEARDROP_PARAMETERS } from '../teardrop/teardrop_parameters.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 // Globals to remember filters during a session
 let g_netclassFilter = '';

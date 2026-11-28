@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * LoadGlobalSymbolTables (eeschema/libraries/symbol_library_adapter.ts): the program's global
@@ -7,23 +7,23 @@
  * which here is the hosted set. The windows call it once they have the hosted index.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { KICAD_SETTINGS } from '@ziroeda/common/settings/kicad_settings.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { KICAD_SETTINGS } from '@vyzorix/common/settings/kicad_settings.js';
 import {
   configureSymbolLibraryAdapter,
   isHostedSymbolLibraryRow,
   LoadGlobalSymbolTables,
   loadIndex,
-} from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
+} from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
 
 const SYM = LIBRARY_TABLE_TYPE.SYMBOL;
 const dec = new TextDecoder();

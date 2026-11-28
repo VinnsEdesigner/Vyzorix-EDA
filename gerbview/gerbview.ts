@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerbview.h`: the RS-274 interpreter's three enums.
@@ -9,17 +9,17 @@
  */
 
 import { createElement, type JSX } from 'react';
-import { PanelGridSettings } from '@ziroeda/common/dialogs/panel_grid_settings.js';
-import { PanelToolbarCustomization } from '@ziroeda/common/dialogs/panel_toolbar_customization.js';
-import { GERB_IU_PER_MM, gerbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { toStatusUnits } from '@ziroeda/common/settings/app_settings_units.js';
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
-import type { CatalogueAction } from '@ziroeda/common/tool/action_toolbar_types.js';
+import { PanelGridSettings } from '@vyzorix/common/dialogs/panel_grid_settings.js';
+import { PanelToolbarCustomization } from '@vyzorix/common/dialogs/panel_toolbar_customization.js';
+import { GERB_IU_PER_MM, gerbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { toStatusUnits } from '@vyzorix/common/settings/app_settings_units.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
+import type { CatalogueAction } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   resetToolbarsPanel,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import { resetGerbviewColorSettings } from './dialogs/panel_gerbview_color_settings.js';
 import { PanelGerbviewColorSettings } from './dialogs/panel_gerbview_color_settings_ui.js';
 import { resetGerbviewDisplayOptions } from './dialogs/panel_gerbview_display_options.js';

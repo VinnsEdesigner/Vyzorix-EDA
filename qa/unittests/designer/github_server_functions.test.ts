@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The two Vercel functions that hold the OAuth client secret (api/github/callback.js and
  * refresh.js), called as Vercel calls them - a request and a response - with GitHub replaced by a
@@ -85,13 +85,13 @@ describe('GET /api/github/callback', () => {
           client_id: 'Iv23liWBsV0BNxfsmQQ8',
           client_secret: 'test-secret-not-real',
           code: 'c0de',
-          redirect_uri: 'https://designer.ziroeda.com/api/github/callback',
+          redirect_uri: 'https://designer.vyzorix.com/api/github/callback',
         },
       },
     ]);
     expect(res.statusCode).toBe(200);
     expect(res.pageData()).toEqual({
-      type: 'ziroeda-github',
+      type: 'vyzorix-github',
       state: STATE,
       access_token: 'gho_fake',
       refresh_token: 'ghr_fake',
@@ -103,7 +103,7 @@ describe('GET /api/github/callback', () => {
     // To this page's own origin - never '*' - and on the same-origin channel.
     expect(res.body).toContain('window.opener.postMessage(data, window.location.origin)');
     expect(res.body).not.toContain("'*'");
-    expect(res.body).toContain('new BroadcastChannel("ziroeda-github")');
+    expect(res.body).toContain('new BroadcastChannel("vyzorix-github")');
     expect(res.headers['cache-control']).toBe('no-store');
     expect(res.headers['referrer-policy']).toBe('no-referrer');
     const nonce = /script-src 'nonce-([0-9a-f]+)'/.exec(
@@ -119,7 +119,7 @@ describe('GET /api/github/callback', () => {
     expect(gh.calls).toEqual([]);
     expect(res.statusCode).toBe(503);
     expect(res.pageData()).toEqual({
-      type: 'ziroeda-github',
+      type: 'vyzorix-github',
       state: STATE,
       error: 'not_configured',
       error_description: 'GitHub is not set up on this server yet.',
@@ -184,7 +184,7 @@ const post = (body: unknown, headers: Record<string, string>, asStream = false) 
       })
     : { method: 'POST', headers, body, url: '/api/github/refresh' };
 
-const SAME = { origin: 'https://designer.ziroeda.com', host: 'designer.ziroeda.com' };
+const SAME = { origin: 'https://designer.vyzorix.com', host: 'designer.vyzorix.com' };
 
 describe('POST /api/github/refresh', () => {
   it('trades the refresh token with the secret and returns the new pair', async () => {
@@ -228,9 +228,9 @@ describe('POST /api/github/refresh', () => {
   it('answers only its own origin', async () => {
     const gh = tokenEndpoint({ access_token: 'gho_new' });
     for (const headers of [
-      { origin: 'https://evil.example', host: 'designer.ziroeda.com' } as Record<string, string>,
-      { host: 'designer.ziroeda.com' },
-      { origin: 'http://designer.ziroeda.com', host: 'designer.ziroeda.com' },
+      { origin: 'https://evil.example', host: 'designer.vyzorix.com' } as Record<string, string>,
+      { host: 'designer.vyzorix.com' },
+      { origin: 'http://designer.vyzorix.com', host: 'designer.vyzorix.com' },
     ]) {
       const res = new FakeRes();
       await createRefreshHandler({ fetch: gh.f, env: SECRET_ENV })(
@@ -314,7 +314,7 @@ describe('GET /api/github/callback, as the GitHub App sends people back', () => 
     expect(gh.calls).toHaveLength(1);
     expect(gh.calls[0]!.body.code).toBe('c0de');
     expect(res.pageData()).toMatchObject({
-      type: 'ziroeda-github',
+      type: 'vyzorix-github',
       state: STATE,
       setup_action: 'install',
       installation_id: 4242,
@@ -333,7 +333,7 @@ describe('GET /api/github/callback, as the GitHub App sends people back', () => 
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Repository access updated.');
     expect(res.pageData()).toEqual({
-      type: 'ziroeda-github',
+      type: 'vyzorix-github',
       event: 'access-updated',
       installation_id: 4242,
     });
@@ -348,7 +348,7 @@ describe('GET /api/github/callback, as the GitHub App sends people back', () => 
     );
     expect(gh.calls).toEqual([]);
     expect(res.pageData()).toEqual({
-      type: 'ziroeda-github',
+      type: 'vyzorix-github',
       event: 'access-updated',
       installation_id: 7,
     });
@@ -363,7 +363,7 @@ describe('GET /api/github/callback, as the GitHub App sends people back', () => 
     );
     expect(gh.calls).toEqual([]);
     expect(res.pageData()).toEqual({
-      type: 'ziroeda-github',
+      type: 'vyzorix-github',
       event: 'access-updated',
       installation_id: 9,
     });
@@ -377,7 +377,7 @@ describe('GET /api/github/callback, as the GitHub App sends people back', () => 
       res,
     );
     expect(gh.calls).toEqual([]);
-    expect(res.body).toContain('Go back to ZiroEDA and choose Connect GitHub... again.');
+    expect(res.body).toContain('Go back to Vyzorix EDA and choose Connect GitHub... again.');
     expect(res.pageData()).not.toHaveProperty('access_token');
   });
 
@@ -479,7 +479,7 @@ describe('POST /api/github/revoke', () => {
     await createRevokeHandler({ fetch: gh.f, env: SECRET_ENV })(
       post(
         { access_token: 'ghu_fake' },
-        { origin: 'https://evil.example', host: 'designer.ziroeda.com' },
+        { origin: 'https://evil.example', host: 'designer.vyzorix.com' },
       ),
       foreign,
     );

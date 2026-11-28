@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `APP_SETTINGS_BASE::DefaultGridSizeList()` and its default index — the grid
@@ -18,7 +18,7 @@
  */
 
 import { messageTextFromValue, type StatusUnits, unitText } from '../widgets/kistatusbar_format.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** Which row of `DefaultGridSizeList()`'s switch a frame lands on. */
 export type GridApp =

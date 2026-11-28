@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Free functions from `libs/kimath/include/geometry/geometry_utils.h`.
@@ -11,7 +11,7 @@
  * `DRAWING_TOOL::constrainDimension`. A copy parked next to any one of those
  * callers is a copy the other three will drift from.
  */
-import { acos, cos } from '@ziroeda/libc/libm.js';
+import { acos, cos } from '@vyzorix/libc/libm.js';
 import type { BOX2I } from '../math/box2.js';
 import { INT_MAX, INT_MIN, KiROUND } from '../math/util.js';
 import type { Vec2, VECTOR2I } from '../math/vector2.js';

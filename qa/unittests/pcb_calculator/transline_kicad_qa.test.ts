@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KiCad master's transline QA vectors, ported from
@@ -24,7 +24,7 @@ import {
   microstripSoldermaskDeltaQ,
   rectWaveguideAnalyze,
   twistedPairAnalyze,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 
 const mm = 1e-3;
 const um = 1e-6;

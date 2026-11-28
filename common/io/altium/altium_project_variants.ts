@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/altium/altium_project_variants.cpp`: the assembly variants and
@@ -15,8 +15,8 @@
 
 import { nameGeneratorSha1 } from '../../kiid.js';
 import type { KIID } from '../../kiid.js';
-import { ToLong } from '@ziroeda/libc/stdlib.js';
-import { wxCmpNoCase } from '@ziroeda/wx/wxstring.js';
+import { ToLong } from '@vyzorix/libc/stdlib.js';
+import { wxCmpNoCase } from '@vyzorix/wx/wxstring.js';
 
 /**
  * A single component variation within an Altium project variant.

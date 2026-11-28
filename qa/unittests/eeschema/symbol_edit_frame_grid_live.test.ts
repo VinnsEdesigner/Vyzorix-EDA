@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The symbol editor's grid is `symbol_editor.json`'s, through the machinery every GAL frame
@@ -7,16 +7,16 @@
  * not eeschema's) and puts the current grid on the GAL; Next / Preset move it; and
  * EE_GRID_HELPER::GetItemGrid applies the symbol editor's per-item overrides.
  */
-import { gridSizeToIU } from '@ziroeda/eeschema/eeschema_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { gridSizeToIU } from '@vyzorix/eeschema/eeschema_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
   setSymbolEditorSettingsProvider,
   setUpdateSymbolEditorSettingsProvider,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import { EE_GRID_HELPER } from '@ziroeda/eeschema/tools/ee_grid_helper.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import { EE_GRID_HELPER } from '@vyzorix/eeschema/tools/ee_grid_helper.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

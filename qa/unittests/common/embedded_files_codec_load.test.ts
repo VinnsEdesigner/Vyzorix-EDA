@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Loading the zstd codec EMBEDDED_FILES needs (common/embedded_files.ts), when the network
  * does not cooperate.
@@ -35,7 +35,7 @@ vi.mock(
   },
 );
 
-const { EMBEDDED_FILES, fetchCodecWasm } = await import('@ziroeda/common/embedded_files.js');
+const { EMBEDDED_FILES, fetchCodecWasm } = await import('@vyzorix/common/embedded_files.js');
 
 const WASM = readFileSync(
   fileURLToPath(

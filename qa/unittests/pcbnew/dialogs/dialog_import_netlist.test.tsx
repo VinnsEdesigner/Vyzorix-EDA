@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_IMPORT_NETLIST (dialog_import_netlist.cpp): OK only loads and tests,
@@ -8,13 +8,13 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { RPT_SEVERITY_ACTION, type ReportLine } from '@ziroeda/common/reporter.js';
-import { SetFileDialog } from '@ziroeda/wx/filedlg.js';
+import { RPT_SEVERITY_ACTION, type ReportLine } from '@vyzorix/common/reporter.js';
+import { SetFileDialog } from '@vyzorix/wx/filedlg.js';
 import {
   DEFAULT_IMPORT_NETLIST_OPTIONS,
   DialogImportNetlist,
   type ImportNetlistOptions,
-} from '@ziroeda/pcbnew/dialogs/dialog_import_netlist.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_import_netlist.js';
 
 afterEach(() => {
   cleanup();

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Project drawing-sheet reference: read/write schematic.page_layout_descr_file
@@ -12,7 +12,7 @@ import {
   listProjectSheetFiles,
   parseProjectSheet,
   resolveActiveSheet,
-} from '@ziroeda/common';
+} from '@vyzorix/common';
 
 const PRO = JSON.stringify({ meta: { version: 3 }, schematic: { meta: { version: 1 } } }, null, 2);
 const WKS = `(kicad_wks (version 20231118) (generator "pl_editor")

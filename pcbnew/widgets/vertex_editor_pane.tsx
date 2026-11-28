@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_VERTEX_EDITOR_PANE` (`pcbnew/widgets/vertex_editor_pane.cpp`, new in
@@ -17,18 +17,18 @@
  */
 
 import { type JSX, useRef } from 'react';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import type { ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { useStringGrid } from '@ziroeda/common/widgets/wx_grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import type { SHAPE_POLY_SET, VERTEX_INDEX } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import type { ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { useStringGrid } from '@vyzorix/common/widgets/wx_grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import type { SHAPE_POLY_SET, VERTEX_INDEX } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_SHAPE } from '../pcb_shape.js';
 import type { ZONE } from '../zone.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const INT_MIN = -2147483648;
 const INT_MAX = 2147483647;

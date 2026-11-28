@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every modelled field of a **library symbol** survives a save.
@@ -17,10 +17,10 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { serializeSymbolLib } from '@ziroeda/eeschema/sch_io/sexpr/write-symbol-lib.js';
-import type { LibSymbol } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { serializeSymbolLib } from '@vyzorix/eeschema/sch_io/sexpr/write-symbol-lib.js';
+import type { LibSymbol } from '@vyzorix/eeschema/types.js';
 
 /** Modelled but deliberately not round-tripped, and why. Branch keys apply to everything under them. */
 const EXCLUDED: Record<string, string> = {

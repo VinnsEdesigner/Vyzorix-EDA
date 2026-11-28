@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import { describe, expect, it } from 'vitest';
-import { segIntersect, segIntersectLines } from '@ziroeda/kimath/src/geometry/seg.js';
-import { rescale64 } from '@ziroeda/kimath/src/math/util.js';
-import type { Seg } from '@ziroeda/kimath/src/geometry/corner_operations.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { segIntersect, segIntersectLines } from '@vyzorix/kimath/src/geometry/seg.js';
+import { rescale64 } from '@vyzorix/kimath/src/math/util.js';
+import type { Seg } from '@vyzorix/kimath/src/geometry/corner_operations.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): VECTOR2I => ({ x, y });
 const S = (ax: number, ay: number, bx: number, by: number): Seg => ({

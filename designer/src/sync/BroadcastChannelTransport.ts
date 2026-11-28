@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 import type {
   EditorKind,
   PeerRole,
   PresenceInfo,
   ProjectSyncPayload,
   ProjectSyncTransport,
-} from '@ziroeda/eeschema/browser/project_sync_transport.js';
+} from '@vyzorix/eeschema/browser/project_sync_transport.js';
 
 type WireMessage =
   | {
@@ -81,7 +81,7 @@ export class BroadcastChannelTransport implements ProjectSyncTransport {
     this.selfSheetPath = sheetPath;
     this.selfDisplayName = identity.displayName;
     this.selfRole = 'editor';
-    this.channel = new BroadcastChannel(`ziro-project-sync:${this.projectId}`);
+    this.channel = new BroadcastChannel(`vyzorix-project-sync:${this.projectId}`);
     this.channel.addEventListener('message', (event: MessageEvent<WireMessage>) =>
       this.handleWireMessage(event.data),
     );

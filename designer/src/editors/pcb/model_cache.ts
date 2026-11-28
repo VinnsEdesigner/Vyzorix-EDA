@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The tessellation cache — KiCad's `.3dc` cache, in IndexedDB.
@@ -34,9 +34,9 @@
 import { idbHandle } from '../../home/idb_open.js';
 import { openRecord, sealRecord } from '../../home/local_vault.js';
 import { sha256Hex } from '../../cloud/blobStore.js';
-import { type Tessellation, tessellationBytes } from '@ziroeda/3d-viewer/occt_types.js';
+import { type Tessellation, tessellationBytes } from '@vyzorix/3d-viewer/occt_types.js';
 
-const DB_NAME = 'ziroeda-3dcache';
+const DB_NAME = 'vyzorix-3dcache';
 const VERSION = 1;
 const STORE = 'tessellations';
 

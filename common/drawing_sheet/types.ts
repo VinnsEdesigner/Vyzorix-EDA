@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Drawing-sheet (page-layout) model, ported from KiCad's `pl_editor` /
@@ -134,7 +134,7 @@ export interface WksBitmap extends WksItemBase {
   ppi: number;
   /**
    * Natural pixel dimensions of the decoded image, when known. Not part of the
-   * `.kicad_wks` format (KiCad derives them by decoding the PNG); ZiroEDA caches
+   * `.kicad_wks` format (KiCad derives them by decoding the PNG); Vyzorix EDA caches
    * them on the model so DOM-free code (bbox, hit-testing) can size the image.
    */
   pxW?: number;
@@ -190,7 +190,7 @@ export const DEFAULT_SETUP: WksSetup = {
 };
 
 /**
- * `.kicad_wks` format version ZiroEDA writes (ds_file_versions.h,
+ * `.kicad_wks` format version Vyzorix EDA writes (ds_file_versions.h,
  * SEXPR_WORKSHEET_FILE_VERSION: 20231118 = generator_version + V8 cleanup).
  */
 export const WKS_FILE_VERSION = 20231118;

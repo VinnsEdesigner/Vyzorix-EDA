@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROPERTIES_FRAME` (pagelayout_editor/dialogs/properties_frame.cpp), the
@@ -20,7 +20,7 @@
  *       dirty; the idle then pushes ONE undo copy and OnModify()s.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { BITMAP_BASE } from '@ziroeda/common/bitmap_base.js';
+import { BITMAP_BASE } from '@vyzorix/common/bitmap_base.js';
 import {
   CORNER_ANCHOR,
   DS_DATA_ITEM,
@@ -29,21 +29,21 @@ import {
   DS_DATA_ITEM_TEXT,
   DS_ITEM_TYPE,
   PAGE_OPTION,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { DEFAULT_FONT_NAME, KICAD_FONT_NAME } from '@ziroeda/common/font/stroke_font.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { DEFAULT_FONT_NAME, KICAD_FONT_NAME } from '@vyzorix/common/font/stroke_font.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
 import {
   CORNER_CHOICES,
   FONT_CHOICES,
   PAGE_OPTION_CHOICES,
   type PROPERTIES_FRAME,
-} from '@ziroeda/pagelayout_editor/dialogs/properties_frame.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { PL_SELECTION_TOOL } from '@ziroeda/pagelayout_editor/tools/pl_selection_tool.js';
+} from '@vyzorix/pagelayout_editor/dialogs/properties_frame.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { PL_SELECTION_TOOL } from '@vyzorix/pagelayout_editor/tools/pl_selection_tool.js';
 import { type Harness, makeHarness, settle } from './pl_editor_fixture.js';
-import { PlDataModel, SetPlDataModel } from '@ziroeda/pagelayout_editor/pl_data_model.js';
+import { PlDataModel, SetPlDataModel } from '@vyzorix/pagelayout_editor/pl_data_model.js';
 
 let model: DS_DATA_MODEL;
 

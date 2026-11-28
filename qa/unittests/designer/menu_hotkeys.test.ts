@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The accelerator a menu declares, and what it takes to press it.
@@ -19,8 +19,8 @@ import {
   matchesAccelerator,
   parseAccelerator,
   type HotkeyEvent,
-} from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import type { Menu } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import type { Menu } from '@vyzorix/wx/menu.js';
 
 /** A keyboard event with nothing held down, overridden per case. */
 const ev = (key: string, mods: Partial<HotkeyEvent> = {}): HotkeyEvent => ({

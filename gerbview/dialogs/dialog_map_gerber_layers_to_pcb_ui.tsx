@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE` (`dialog_map_gerber_layers_to_pcb_base.cpp`),
@@ -32,18 +32,18 @@
  * Title `_("Layer Selection")` (`_base.h:62`).
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { type JSX, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { DialogShim, StdDialogButtons } from '@ziroeda/common/dialog_shim.js';
-import { measureTextWidth } from '@ziroeda/common/widgets/text_ctrl_width.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { GERBER_DRAWLAYERS_COUNT } from '@ziroeda/common/layer_id.js';
+import { DialogShim, StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
+import { measureTextWidth } from '@vyzorix/common/widgets/text_ctrl_width.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { GERBER_DRAWLAYERS_COUNT } from '@vyzorix/common/layer_id.js';
 import {
   COPPER_LAYERS_COUNT_CHOICES,
   type DIALOG_MAP_GERBER_LAYERS_TO_PCB,
   mappedLayerSizingLabels,
 } from './dialog_map_gerber_layers_to_pcb.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const COMBO_OPTIONS = COPPER_LAYERS_COUNT_CHOICES.map((label, i) => ({ value: String(i), label }));
 

@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxWindow::Raise()` on a KIWAY_PLAYER: the frame brought to the front. A page has one window,
  * so the program shows the frame's type - `Kiway().Player( type )` - as SYMBOL_EDITOR_CONTROL's
  * Add to Schematic needs before it posts placeSymbol to the schematic editor.
  */
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

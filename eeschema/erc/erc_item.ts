@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/erc/erc_item.h` / `erc_item.cpp`: `ERC_ITEM`, an `RC_ITEM` for ERC
@@ -15,13 +15,13 @@
  * the ERC dialog is not on the live model yet).
  */
 
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RC_ITEM } from '@ziroeda/common/rc_item.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RC_ITEM } from '@vyzorix/common/rc_item.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import { ERCE_T } from './erc_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /*
  * The item templates are built on first use, not at module load: ERCE_T lives in

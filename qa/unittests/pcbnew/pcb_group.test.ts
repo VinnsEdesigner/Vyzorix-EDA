@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_GROUP over BOARD_ITEM + EDA_GROUP (`pcbnew/pcb_group.cpp`). Every
@@ -9,13 +9,13 @@
  * derived from our port.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PCB_GROUP } from '@ziroeda/pcbnew/pcb_group.js';
-import { PCB_TRACK, PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PCB_GROUP } from '@vyzorix/pcbnew/pcb_group.js';
+import { PCB_TRACK, PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 
 const box = (g: PCB_GROUP): [number, number, number, number] => {
   const r = g.GetBoundingBox();

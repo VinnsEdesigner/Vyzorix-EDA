@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic editor menu bar. Counterpart: `eeschema/menubar.cpp`
@@ -19,13 +19,13 @@
  *   - `toggle(id)` flips a CHECK setting (View toggles).
  */
 
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { addQuitOrClose } from '@ziroeda/common/tool/action_menu.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { addQuitOrClose } from '@vyzorix/common/tool/action_menu.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export interface MenuHandlers {
   tool: (id: string) => void;

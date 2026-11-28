@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The schematic importers' oracle harness: what `SCH_EDIT_FRAME::importFile`
  * does with a foreign file (eeschema/files-io.cpp:1511-1620), step for step,
@@ -13,23 +13,23 @@
  */
 import { basename, dirname, join } from 'node:path';
 import { readdirSync, readFileSync } from 'node:fs';
-import type { CHOOSE_PROJECT_HANDLER } from '@ziroeda/common/io/common/plugin_common_choose_project.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import type { CHOOSE_PROJECT_HANDLER } from '@vyzorix/common/io/common/plugin_common_choose_project.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
-import { SCH_SCREENS } from '@ziroeda/eeschema/sch_screen.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_FILE_T, SCH_IO_MGR } from '@ziroeda/eeschema/sch_io/sch_io_mgr.js';
-import type { SCH_IO as SCH_IO_BASE } from '@ziroeda/eeschema/sch_io/sch_io.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { ReconcileImportedFootprintFields } from '@ziroeda/eeschema/files-io.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_EDIT_FRAME, type SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_CLEANUP_FLAGS, SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
+import { SCH_SCREENS } from '@vyzorix/eeschema/sch_screen.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_FILE_T, SCH_IO_MGR } from '@vyzorix/eeschema/sch_io/sch_io_mgr.js';
+import type { SCH_IO as SCH_IO_BASE } from '@vyzorix/eeschema/sch_io/sch_io.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import { ReconcileImportedFootprintFields } from '@vyzorix/eeschema/files-io.js';
 
 const hooks: SCH_EDIT_FRAME_HOOKS = {
   crossProbingSettings: () => ({}) as ReturnType<SCH_EDIT_FRAME_HOOKS['crossProbingSettings']>,

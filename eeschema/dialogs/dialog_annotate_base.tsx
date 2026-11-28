@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_ANNOTATE_BASE` (eeschema/dialogs/dialog_annotate_base.cpp): the sizer tree, Add() for
@@ -7,12 +7,12 @@
  * Annotation beside the standard pair. The behaviour is DIALOG_ANNOTATE's (dialog_annotate.tsx).
  */
 import type { JSX } from 'react';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { ReportLine, Severity } from '@ziroeda/common/reporter.js';
-import { HtmlReportPanel } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { Button, type CHECK, CheckBox, RadioButton, TextCtrl } from '@ziroeda/wx/controls.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { ReportLine, Severity } from '@vyzorix/common/reporter.js';
+import { HtmlReportPanel } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { Button, type CHECK, CheckBox, RadioButton, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -23,7 +23,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -32,8 +32,8 @@ import {
   StaticBoxSizer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A radio group: which button is set, and which (if any) is disabled. */
 export interface RADIO_GROUP {

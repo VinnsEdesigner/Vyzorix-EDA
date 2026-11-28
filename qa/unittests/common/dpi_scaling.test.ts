@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DPI_SCALING` / `DPI_SCALING_COMMON` (common/dpi_scaling*.cpp) and
@@ -9,17 +9,17 @@
  * (dpi_scaling_common.cpp:86-116), and GAL's grid pen is
  * m_scaleFactor * line_width + 0.25 (graphics_abstraction_layer.cpp:124).
  */
-import { DPI_SCALING } from '@ziroeda/common/dpi_scaling.js';
-import { DPI_SCALING_COMMON } from '@ziroeda/common/dpi_scaling_common.js';
-import { GAL_DISPLAY_OPTIONS_IMPL } from '@ziroeda/common/gal_display_options_common.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+import { DPI_SCALING } from '@vyzorix/common/dpi_scaling.js';
+import { DPI_SCALING_COMMON } from '@vyzorix/common/dpi_scaling_common.js';
+import { GAL_DISPLAY_OPTIONS_IMPL } from '@vyzorix/common/gal_display_options_common.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import {
   CROSS_HAIR_MODE,
   GRID_SNAPPING,
   GRID_STYLE,
-} from '@ziroeda/common/gal/gal_display_options.js';
-import { WINDOW_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { SetEnvVarLookup } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/common/gal/gal_display_options.js';
+import { WINDOW_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { SetEnvVarLookup } from '@vyzorix/wx/utils.js';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const config = (canvas_scale: number) => ({ m_Appearance: { canvas_scale } });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The shield at the right end of the project manager's status bar, saying on hover that the
@@ -17,7 +17,7 @@
 import type { JSX } from 'react';
 
 export const ENCRYPTED_TIP =
-  "Your projects are end-to-end encrypted so ZiroEDA's servers will never see them.";
+  "Your projects are end-to-end encrypted so Vyzorix EDA's servers will never see them.";
 
 export function EncryptedIcon(): JSX.Element {
   return (

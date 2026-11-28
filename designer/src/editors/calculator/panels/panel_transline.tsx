@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Transmission Lines" panel, analysis/synthesis for the nine line types.
@@ -30,7 +30,7 @@
  * upstream's 0.2 and 0.2.
  */
 
-import { RadioButton, TextCtrl } from '@ziroeda/wx/controls.js';
+import { RadioButton, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   CONDUCTOR_RESISTIVITIES,
   LOSS_TANGENTS,
@@ -53,10 +53,10 @@ import {
   twistedPairAnalyze,
   twistedPairSynthesize,
   unitPropagationDelay,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 import { type CSSProperties, type JSX, useState } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
 import {
   ANGLE_UNITS,
   FREQ_UNITS,
@@ -84,10 +84,10 @@ import {
   type CalcTransLineName,
   type PcbCalculatorTransLine,
 } from '../../../prefs/settings.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // KiCad's own dark-theme artwork (GPL), vendored under assets/.
 /**

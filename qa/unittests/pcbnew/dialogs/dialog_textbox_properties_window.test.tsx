@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TEXTBOX_PROPERTIES's window (dialog_textbox_properties.cpp) on its base, over a live
@@ -9,17 +9,17 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { LSET_NameToLayer } from '@ziroeda/common/layer_ids.js';
-import { GetPenSizeForNormal } from '@ziroeda/common/gr_text.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { LSET_NameToLayer } from '@vyzorix/common/layer_ids.js';
+import { GetPenSizeForNormal } from '@vyzorix/common/gr_text.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_TEXTBOX_PROPERTIES,
   DialogTextBoxProperties,
   type TextBoxValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_textbox_properties.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PCB_TEXTBOX } from '@ziroeda/pcbnew/pcb_textbox.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_textbox_properties.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PCB_TEXTBOX } from '@vyzorix/pcbnew/pcb_textbox.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 afterEach(cleanup);

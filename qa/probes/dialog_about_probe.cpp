@@ -32,7 +32,7 @@ class App : public wxApp {
     wxStaticBitmap* m_bitmapApp = new wxStaticBitmap(d, wxID_ANY, bmp);
     bSizerTitle->Add(m_bitmapApp, 1, wxALIGN_CENTER | wxALL, 5);
     wxBoxSizer* b_apptitleSizer = new wxBoxSizer(wxVERTICAL);
-    wxStaticText* title = new wxStaticText(d, wxID_ANY, "ZiroEDA PCB Editor", wxDefaultPosition,
+    wxStaticText* title = new wxStaticText(d, wxID_ANY, "Vyzorix EDA PCB Editor", wxDefaultPosition,
                                            wxDefaultSize, wxALIGN_CENTER_HORIZONTAL);
     title->SetFont(wxFont(14, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxEmptyString));
     b_apptitleSizer->Add(title, 0, wxALIGN_CENTER | wxALL, 5);

@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SHAPE_PROPERTIES in the symbol editor (dialog_shape_properties.cpp's
  * `dynamic_cast<SYMBOL_EDIT_FRAME*>` branches): the fill radios and their custom colour, Private,
  * common to all units / body styles, the symbol editor's default line width, and the read-only
  * OK for a symbol that cannot be edited.
  */
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_SHAPE_PROPERTIES,
   type SHAPE_DIALOG_VALUES,
-} from '@ziroeda/eeschema/dialogs/dialog_shape_properties.js';
-import type { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
+} from '@vyzorix/eeschema/dialogs/dialog_shape_properties.js';
+import type { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
 import {
   currentSymbolEditorSettings,
   setSymbolEditorSettingsProvider,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from '../support/symbol_edit_harness.js';
 

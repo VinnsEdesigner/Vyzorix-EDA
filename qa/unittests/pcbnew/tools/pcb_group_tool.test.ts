@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_GROUP_TOOL (pcbnew/tools/pcb_group_tool.cpp) and the GROUP_TOOL base it
@@ -8,18 +8,18 @@
  * each expectation is read off the C++ line it cites.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   type DIALOG_GROUP_PROPERTIES,
   SetGroupPropertiesDialogFactory,
-} from '@ziroeda/common/tool/group_tool.js';
-import { BUT_LEFT, TA_MOUSE_CLICK } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { PCB_GROUP } from '@ziroeda/pcbnew/pcb_group.js';
-import { PCB_GROUP_TOOL } from '@ziroeda/pcbnew/tools/pcb_group_tool.js';
-import { PCB_PICKER_TOOL } from '@ziroeda/pcbnew/tools/pcb_picker_tool.js';
+} from '@vyzorix/common/tool/group_tool.js';
+import { BUT_LEFT, TA_MOUSE_CLICK } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { PCB_GROUP } from '@vyzorix/pcbnew/pcb_group.js';
+import { PCB_GROUP_TOOL } from '@vyzorix/pcbnew/tools/pcb_group_tool.js';
+import { PCB_PICKER_TOOL } from '@vyzorix/pcbnew/tools/pcb_picker_tool.js';
 import {
   byUuid,
   ids,

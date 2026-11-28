@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SCH_IMPORT_SETTINGS` (eeschema/dialogs/dialog_sch_import_settings.cpp): Schematic
@@ -14,12 +14,12 @@
  * default (upstream opens in the schematic's folder).
  */
 import { type JSX, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { projectFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
-import { WxFileDialog } from '@ziroeda/wx/filedlg.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { projectFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
+import { WxFileDialog } from '@vyzorix/wx/filedlg.js';
 import { DIALOG_SCH_IMPORT_SETTINGS_BASE } from './dialog_sch_import_settings_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface SchImportOptions {
   formatting: boolean;

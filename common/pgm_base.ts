@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pgm_base.h`: the process-wide `PGM_BASE`, reached through `Pgm()` /
@@ -16,8 +16,8 @@ import type { MOUSE_DRAG_ACTION } from './mouse_drag_action.js';
 import { PROJECT_VAR_NAME } from './project.js';
 import type { COMMON_SETTINGS_ENVIRONMENT } from './settings/common_settings.js';
 import { ENV_VAR_MAP } from './settings/environment.js';
-import { wxGetEnv, wxSetEnv } from '@ziroeda/wx/utils.js';
-import { _, type wxMsgCatalogData, wxMsgCatalog, wxTranslations } from '@ziroeda/wx/translation.js';
+import { wxGetEnv, wxSetEnv } from '@vyzorix/wx/utils.js';
+import { _, type wxMsgCatalogData, wxMsgCatalog, wxTranslations } from '@vyzorix/wx/translation.js';
 import type { COLOR_SETTINGS } from './settings/color_settings.js';
 
 /** `COMMON_SETTINGS`, the slice the GAL, the panel and the view controls read. */
@@ -101,7 +101,7 @@ export interface COMMON_SETTINGS_INPUT {
 export { DEFAULT_THEME, SETTINGS_MANAGER } from './settings/settings_manager.js';
 import { SETTINGS_MANAGER } from './settings/settings_manager.js';
 import { LIBRARY_MANAGER } from './libraries/library_manager.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `::GetColorSettings( aName )`: `Pgm().GetSettingsManager().GetColorSettings( aName )`. */
 export function GetColorSettings(aName: string): COLOR_SETTINGS {
@@ -294,7 +294,7 @@ export function SetPgm(aPgm: PGM_BASE | null): void {
  * upstream writes nothing: a user who never opens the menu keeps following
  * their browser, and one who picks a row keeps that row.
  *
- * The lookup itself is wx's (`@ziroeda/wx/translation.js`); this file only
+ * The lookup itself is wx's (`@vyzorix/wx/translation.js`); this file only
  * decides which catalog is in it.
  */
 

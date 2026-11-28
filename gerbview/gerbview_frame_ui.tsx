@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Gerber Viewer's window: the wx half of `GERBVIEW_FRAME`
@@ -19,7 +19,7 @@
  * configured, and the GL window the canvas becomes.
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import {
   type DragEvent as ReactDragEvent,
   type JSX,
@@ -31,42 +31,42 @@ import {
   useRef,
   useState,
 } from 'react';
-import { parseColor4d, toCss } from '@ziroeda/common/gal/color4d.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
+import { parseColor4d, toCss } from '@vyzorix/common/gal/color4d.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
 import {
   MessageDialogError,
   MessageDialogOk,
   MessageDialogOkCancel,
-} from '@ziroeda/common/dialogs/dialog_message.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
+} from '@vyzorix/common/dialogs/dialog_message.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
 import {
   GERBER_DRAW_LAYER,
   GERBER_DRAWLAYERS_COUNT,
   GERBVIEW_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { MenuBar, type Menu } from '@ziroeda/wx/menu_ui.js';
-import { ActionMenuPopup } from '@ziroeda/common/tool/action_menu_popup.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
-import { formatTitle, useDocumentTitle } from '@ziroeda/common/use_document_title.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { MsgPanel } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { ensureTextCtrlWidth, measureTextWidth } from '@ziroeda/common/widgets/text_ctrl_width.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
-import { wxPrinter } from '@ziroeda/wx/printer.js';
-import { s_tempFileSystem } from '@ziroeda/wx/filefn.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import type { DRAW_PANEL_GAL_WINDOW } from '@ziroeda/common/draw_panel_gal.js';
-import type { PGM_BASE } from '@ziroeda/common/pgm_base.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/layer_id.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { MenuBar, type Menu } from '@vyzorix/wx/menu_ui.js';
+import { ActionMenuPopup } from '@vyzorix/common/tool/action_menu_popup.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
+import { formatTitle, useDocumentTitle } from '@vyzorix/common/use_document_title.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { MsgPanel } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { ensureTextCtrlWidth, measureTextWidth } from '@vyzorix/common/widgets/text_ctrl_width.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
+import { wxPrinter } from '@vyzorix/wx/printer.js';
+import { s_tempFileSystem } from '@vyzorix/wx/filefn.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import type { DRAW_PANEL_GAL_WINDOW } from '@vyzorix/common/draw_panel_gal.js';
+import type { PGM_BASE } from '@vyzorix/common/pgm_base.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import { graphicLayerKey } from './dialogs/panel_gerbview_color_settings.js';
 import type { DIALOG_DRAW_LAYERS_SETTINGS } from './dialogs/dialog_draw_layers_settings.js';
 import type { DIALOG_PRINT_GERBVIEW } from './dialogs/dialog_print_gerbview.js';
@@ -98,9 +98,9 @@ import {
   renderRows,
 } from './widgets/layer_widget.js';
 import './gerbview_frame.css';
-import '@ziroeda/common/widgets/shell.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import '@vyzorix/common/widgets/shell.css';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The layers manager's starting width: `.BestSize( m_LayersManager->GetBestSize() )`

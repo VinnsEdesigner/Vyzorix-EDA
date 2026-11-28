@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_LIBRARY_MANAGER, LIB_BUFFER and SYMBOL_BUFFER (eeschema/symbol_library_manager.cpp):
@@ -10,16 +10,16 @@ import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import type { SCH_BASE_FRAME } from '@ziroeda/eeschema/sch_base_frame.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import type { SCH_BASE_FRAME } from '@vyzorix/eeschema/sch_base_frame.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import {
   SYMBOL_LIBRARY_MANAGER,
   SYMBOL_NAME_FILTER,
-} from '@ziroeda/eeschema/symbol_library_manager.js';
+} from '@vyzorix/eeschema/symbol_library_manager.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const LIB = '/libs/mine.kicad_sym';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/events_called_functions.cpp`: the frame's toolbar event handlers,
@@ -10,8 +10,8 @@
  * set by its own box, so a net and a D-code can be highlighted at once.
  */
 
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import type { wxChoice } from '@ziroeda/wx/choice.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import type { wxChoice } from '@vyzorix/wx/choice.js';
 import type { GERBVIEW_FRAME } from './gerbview_frame.js';
 import type { GERBVIEW_PAINTER, GERBVIEW_RENDER_SETTINGS } from './gerbview_painter.js';
 

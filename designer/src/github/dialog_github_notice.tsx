@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A message about the GitHub connection that ends in a link to GitHub - "Change repository access
  * on GitHub", "Install on GitHub" - which a message box cannot carry: wxRichMessageDialog has no
@@ -11,11 +11,11 @@
  * which a browser lets through only from the gesture itself.
  */
 import type { JSX } from 'react';
-import { HyperlinkCtrl, StaticText } from '@ziroeda/wx/controls.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
-import { wxALL, wxLEFT, wxRIGHT, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { DialogShim, StdDialogButtons } from '@ziroeda/common/dialog_shim.js';
+import { HyperlinkCtrl, StaticText } from '@vyzorix/wx/controls.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
+import { wxALL, wxLEFT, wxRIGHT, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { DialogShim, StdDialogButtons } from '@vyzorix/common/dialog_shim.js';
 
 /** Wrapped as a message box wraps its text, so a paragraph does not make a wide dialog (ours). */
 const WRAP = 440;

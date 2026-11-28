@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::POLYGON_ITEM::drawPreviewShape`
@@ -13,7 +13,7 @@
  * never strokes the loop.
  */
 import { describe, expect, it } from 'vitest';
-import { drawPolygonItem } from '@ziroeda/common/preview_items/polygon_item.js';
+import { drawPolygonItem } from '@vyzorix/common/preview_items/polygon_item.js';
 
 interface Call {
   op: string;

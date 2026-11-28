@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_TABLECELL_PROPERTIES_BASE` (eeschema/dialogs/dialog_tablecell_properties_base.cpp): the
@@ -10,12 +10,12 @@
  * m_cellTextCtrl is a wxStyledTextCtrl upstream; here a multi-line wxTextCtrl (no Scintilla).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { BitmapButton } from '@ziroeda/common/widgets/bitmap_button.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { FontChoice } from '@ziroeda/common/widgets/font_choice.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { BitmapButton } from '@vyzorix/common/widgets/bitmap_button.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { FontChoice } from '@vyzorix/common/widgets/font_choice.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
 import {
   Button,
   type CHOICE,
@@ -24,7 +24,7 @@ import {
   Panel,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -36,8 +36,8 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Simplebook } from '@ziroeda/wx/simplebook.js';
+} from '@vyzorix/wx/defs.js';
+import { Simplebook } from '@vyzorix/wx/simplebook.js';
 import {
   BoxSizer,
   FlexGridSizer,
@@ -46,10 +46,10 @@ import {
   Spacer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { type CHECK3, TriStateCheck } from '@ziroeda/wx/wx_checkbox.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { type CHECK3, TriStateCheck } from '@vyzorix/wx/wx_checkbox.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** One BITMAP_BUTTON of an alignment group. */
 export interface ALIGN_BUTTON {

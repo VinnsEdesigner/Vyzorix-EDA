@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor's greyed-out state, as the frame actually renders it.
@@ -26,21 +26,21 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SymbolEditorMount as SymbolEditor } from '@ziroeda/designer/src/editors/symbol/symbol_edit_frame_app.js';
-import { settings as appSettings } from '@ziroeda/designer/src/prefs/settings.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SymbolEditorMount as SymbolEditor } from '@vyzorix/designer/src/editors/symbol/symbol_edit_frame_app.js';
+import { settings as appSettings } from '@vyzorix/designer/src/prefs/settings.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
 
 // No WebGL here: the canvas is the tool harness's stand-in, which is what the frame's tools need
 // (SYMBOL_EDIT_FRAME::setupTools runs on it), and the font atlas is not fetched.
-vi.mock('@ziroeda/common/gal/gal_window.js', async (orig) => ({
-  ...(await orig<typeof import('@ziroeda/common/gal/gal_window.js')>()),
+vi.mock('@vyzorix/common/gal/gal_window.js', async (orig) => ({
+  ...(await orig<typeof import('@vyzorix/common/gal/gal_window.js')>()),
   loadBitmapFontImage: () => Promise.resolve({} as ImageBitmap),
 }));
-vi.mock('@ziroeda/eeschema/browser/sch_canvas.js', async () => {
+vi.mock('@vyzorix/eeschema/browser/sch_canvas.js', async () => {
   const { schToolHarness } = await import('../eeschema/support/sch_tool_harness.js');
   return {
     createSchDrawPanel: (aFrame: NonNullable<Parameters<typeof schToolHarness>[0]>) => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_BASE_FRAME::GetLibSymbol (sch_base_frame.cpp:282) in the browser: a hosted library symbol is
@@ -8,9 +8,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { configureSymbolLibraryAdapter } from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { configureSymbolLibraryAdapter } from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { schFrame } from './support/sch_tool_harness.js';
 

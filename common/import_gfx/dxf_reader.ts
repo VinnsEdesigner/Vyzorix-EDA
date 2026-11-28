@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 // Portions derived from dxflib, copyright RibbonSoft GmbH (GPL-2.0-or-later).
 /**
@@ -567,7 +567,7 @@ export abstract class DL_CREATION_ADAPTER {
 
 /**
  * `DL_Dxf`, reduced to reading. (The writing half of the C++ class is a DXF
- * *plotter*, which ZiroEDA already has in `plotters/DXF_plotter.ts`.)
+ * *plotter*, which Vyzorix EDA already has in `plotters/DXF_plotter.ts`.)
  */
 export class DXF_READER {
   private values = new Map<number, string>();

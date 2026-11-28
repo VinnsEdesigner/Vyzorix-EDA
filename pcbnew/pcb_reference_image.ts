@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_reference_image.h` / `pcb_reference_image.cpp`:
@@ -19,8 +19,8 @@
  * eeschema/tools/image_size.ts, rather than splitting into common/.
  */
 
-import type { EDA_DRAW_FRAME_LIKE } from '@ziroeda/common/eda_item.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import type { EDA_DRAW_FRAME_LIKE } from '@vyzorix/common/eda_item.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   BITMAP_LAYER_FOR,
   FLASHING,
@@ -28,28 +28,28 @@ import {
   GAL_LAYER_ID,
   LayerName,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { pixelSizeIu, REFERENCE_IMAGE } from '@ziroeda/common/reference_image.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { pngPPI, pngPixelSize } from '@ziroeda/wx/png_meta.js';
-import { type FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/common/layer_id.js';
+import { pixelSizeIu, REFERENCE_IMAGE } from '@vyzorix/common/reference_image.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { pngPPI, pngPixelSize } from '@vyzorix/wx/png_meta.js';
+import { type FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import {
   KIGEOM_BoxHitTestBox,
   KIGEOM_BoxHitTestChain,
   KIGEOM_BoxHitTestPoint,
-} from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { type VECTOR2I, add } from '@ziroeda/kimath/src/math/vector2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { HIGH_CONTRAST_MODE } from '@ziroeda/common/project/board_project_settings.js';
+} from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { type VECTOR2I, add } from '@vyzorix/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { HIGH_CONTRAST_MODE } from '@vyzorix/common/project/board_project_settings.js';
 import { BOARD_ITEM } from './board_item.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -65,12 +65,12 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   TYPE_STRING,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
 
 import type { PCB_VIEW_FOR_LOD } from './pcb_shape.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * Object to handle a bitmap image that can be inserted in a PCB.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Cross-probing a row in the ERC dialog has to make its marker unmistakable.
@@ -30,9 +30,9 @@
  * it had done nothing.
  */
 import { describe, it, expect } from 'vitest';
-import { drawErcMarkers } from '@ziroeda/eeschema/sch_painter.js';
-import { KICAD_CLASSIC, KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { drawErcMarkers } from '@vyzorix/eeschema/sch_painter.js';
+import { KICAD_CLASSIC, KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 interface Op {
   kind: 'fill' | 'stroke';

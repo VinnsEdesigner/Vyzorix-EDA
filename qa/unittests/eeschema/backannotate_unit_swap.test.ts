@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * qa/tests/eeschema/test_backannotate_unit_swap.cpp, case for case: PlanBackannotateUnitSwaps.
@@ -8,7 +8,7 @@ import {
   type BACKANNOTATE_UNIT_SWAP_CANDIDATE,
   type BACKANNOTATE_UNIT_SWAP_PLAN,
   PlanBackannotateUnitSwaps,
-} from '@ziroeda/eeschema/tools/backannotate.js';
+} from '@vyzorix/eeschema/tools/backannotate.js';
 import { describe, expect, it } from 'vitest';
 
 function make_candidate(

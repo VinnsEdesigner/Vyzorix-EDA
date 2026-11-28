@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_OUTSET_ITEMS's window (dialog_outset_items.cpp) on its base: the greyed grid and layer
@@ -9,14 +9,14 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 import {
   DIALOG_OUTSET_ITEMS,
   DialogOutsetItems,
-} from '@ziroeda/pcbnew/dialogs/dialog_outset_items.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { OUTSET_PARAMETERS } from '@ziroeda/pcbnew/tools/item_modification_routine.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_outset_items.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { OUTSET_PARAMETERS } from '@vyzorix/pcbnew/tools/item_modification_routine.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 afterEach(cleanup);

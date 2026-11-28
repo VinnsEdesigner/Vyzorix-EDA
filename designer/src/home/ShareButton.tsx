@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Share a project: the button, and the panel that hangs off it.
@@ -29,11 +29,11 @@
  * at all, so "Invited" is shown as a state rather than as a confirmation.
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useCallback, useRef, useState, type JSX } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { useDismissOnOutside } from '@ziroeda/common/widgets/use_dismiss_on_outside.js';
-import { Icon } from '@ziroeda/common/widgets/icons.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { useDismissOnOutside } from '@vyzorix/common/widgets/use_dismiss_on_outside.js';
+import { Icon } from '@vyzorix/common/widgets/icons.js';
 import { cloudBackend } from '../cloud/cloudStore.js';
 import { inviteUrlFor, shareUrlFor } from '../cloud/invites.js';
 import { cloudBackend as backendFor, rotateProjectKey } from '../cloud/cloudStore.js';
@@ -42,9 +42,9 @@ import { avatarColorFor } from '../auth/avatar_color.js';
 import { profileInitial } from '../auth/profile.js';
 import { invitationsStillWaiting } from './share_rows.js';
 import { cloudIdentityOf } from './projectStore.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 type Role = 'viewer' | 'editor';
 type LinkAccess = Role | null;

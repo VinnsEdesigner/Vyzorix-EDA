@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Embedded Files panel. Counterpart:
@@ -9,18 +9,18 @@
  * schematic are referenced elsewhere as ${EMBED_...}.
  */
 
-import { Button, CheckBox } from '@ziroeda/wx/controls.js';
+import { Button, CheckBox } from '@vyzorix/wx/controls.js';
 import { type JSX, useLayoutEffect, useRef, useState } from 'react';
 import type { EmbeddedFile, EmbeddedFilesData } from '../embedded_files.js';
 import { SaveClipboard } from '../clipboard.js';
 import { GRID_TRICKS, GRIDTRICKS_FIRST_CLIENT_ID } from '../grid_tricks.js';
 import { Icon } from '../widgets/icons.js';
 import { WX_GRID } from '../widgets/wx_grid.js';
-import { type wxGridEvent, wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import type { wxMenu, wxMenuEvent } from '@ziroeda/wx/menu.js';
+import { type wxGridEvent, wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import type { wxMenu, wxMenuEvent } from '@vyzorix/wx/menu.js';
 import { EMBEDDED_FILE, EMBEDDED_FILES, FILE_TYPE } from '../embedded_files.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** PANEL_EMBEDDED_FILES's transfers (common/dialogs/panel_embedded_files.cpp). */
 export const PANEL_EMBEDDED_FILES = {

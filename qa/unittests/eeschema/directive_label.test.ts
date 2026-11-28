@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Netclass directive labels (SCH_DIRECTIVE_LABEL): the flag geometry
@@ -7,22 +7,22 @@
  * it hands to the net it sits on.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { makeDirectiveLabel, makeWire } from '@ziroeda/eeschema/tools/build.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { makeDirectiveLabel, makeWire } from '@vyzorix/eeschema/tools/build.js';
 import {
   directiveBox,
   directiveGraphic,
   directiveNetclass,
   directiveNetclassAssignments,
-} from '@ziroeda/eeschema/tools/directive_label.js';
-import { computeNetlist } from '@ziroeda/eeschema/connectivity/nets.js';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { addItems, deleteByIds } from '@ziroeda/eeschema/tools/mutate.js';
-import { moveItems } from '@ziroeda/eeschema/tools/move.js';
-import { refId } from '@ziroeda/eeschema/tools/hittest.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/directive_label.js';
+import { computeNetlist } from '@vyzorix/eeschema/connectivity/nets.js';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { addItems, deleteByIds } from '@vyzorix/eeschema/tools/mutate.js';
+import { moveItems } from '@vyzorix/eeschema/tools/move.js';
+import { refId } from '@vyzorix/eeschema/tools/hittest.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const EMPTY = `(kicad_sch (version 20250114) (generator "eeschema"))`;
 const load = (): Schematic => readSchematic(parse(EMPTY));

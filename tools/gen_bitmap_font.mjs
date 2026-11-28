@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Regenerate the bitmap-font atlas from a KiCad checkout.
@@ -208,7 +208,7 @@ for (const g of kept) flat.push(g.px, g.py, g.w, g.h, g.minx, g.miny, g.maxy, g.
 const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(4).replace(/0+$/, ''));
 
 const ts = `// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 // The font itself is Ubuntu, under the Ubuntu Font Licence 1.0.
 //

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `NET_SETTINGS` — `common/project/net_settings.cpp`.
@@ -314,8 +314,8 @@ import { pcbIUScale, schIUScale } from '../eda_units.js';
 import { CombinedMatcherContext, EdaCombinedMatcher } from '../eda_pattern_match.js';
 import { NETCLASS } from '../netclass.js';
 import type { OutStr } from '../font/font.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const isSuperSubOverbar = (c: string | undefined): boolean => c === '^' || c === '_' || c === '~';
 

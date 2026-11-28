@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_TABLE` / `SCH_TABLECELL`, `SCH_BITMAP`, `SCH_GROUP` and `SCH_RULE_AREA` of the
@@ -7,16 +7,16 @@
  * sch_tablecell.cpp, sch_bitmap.cpp, sch_group.cpp and sch_rule_area.cpp.
  */
 import { describe, expect, it } from 'vitest';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_BITMAP } from '@ziroeda/eeschema/sch_bitmap.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import { SCH_DIRECTIVE_LABEL } from '@ziroeda/eeschema/sch_label.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_RULE_AREA } from '@ziroeda/eeschema/sch_rule_area.js';
-import { SCH_TABLE } from '@ziroeda/eeschema/sch_table.js';
-import { SCH_TABLECELL } from '@ziroeda/eeschema/sch_tablecell.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_BITMAP } from '@vyzorix/eeschema/sch_bitmap.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import { SCH_DIRECTIVE_LABEL } from '@vyzorix/eeschema/sch_label.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_RULE_AREA } from '@vyzorix/eeschema/sch_rule_area.js';
+import { SCH_TABLE } from '@vyzorix/eeschema/sch_table.js';
+import { SCH_TABLECELL } from '@vyzorix/eeschema/sch_tablecell.js';
 
 const table2x2 = (): SCH_TABLE => {
   const t = new SCH_TABLE();

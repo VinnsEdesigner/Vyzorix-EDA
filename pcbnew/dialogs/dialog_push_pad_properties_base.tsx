@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PUSH_PAD_PROPERTIES_BASE` (pcbnew/dialogs/dialog_push_pad_properties_base.cpp): the
@@ -7,11 +7,11 @@
  * DIALOG_PUSH_PAD_PROPERTIES's (dialog_push_pad_properties.tsx).
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { type CHECK, CheckBox } from '@ziroeda/wx/controls.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, StaticBoxSizer, StdDialogButtonSizer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { type CHECK, CheckBox } from '@vyzorix/wx/controls.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, StaticBoxSizer, StdDialogButtonSizer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_PUSH_PAD_PROPERTIES_BASE_PROPS {
   title: string;

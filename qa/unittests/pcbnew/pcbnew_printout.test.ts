@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCBNEW_PRINTOUT (`pcbnew/pcbnew_printout.cpp`) and DIALOG_PRINT_PCBNEW
@@ -7,25 +7,25 @@
  * page carries, and what the dialog makes of its controls.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   type DIALOG_PRINT_PCBNEW,
   PRINT_LAYER_MENU,
-} from '@ziroeda/pcbnew/dialogs/dialog_print_pcbnew.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DRILL_MARKS } from '@ziroeda/pcbnew/pcb_plot_params.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_print_pcbnew.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DRILL_MARKS } from '@vyzorix/pcbnew/pcb_plot_params.js';
 import {
   PAGINATION_T,
   PCBNEW_PRINTOUT,
   PCBNEW_PRINTOUT_SETTINGS,
-} from '@ziroeda/pcbnew/pcbnew_printout.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/pcbnew/pcbnew_printout.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 
 const BOARD_TEXT = `(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
   (general (thickness 1.6) (legacy_teardrops no)) (paper "A4")

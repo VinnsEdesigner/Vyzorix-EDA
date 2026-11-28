@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::PREVIEW::TWO_POINT_ASSISTANT` — the readout beside the cursor while
@@ -31,10 +31,10 @@ import type { EdaIuScale, EdaUnits } from '../eda_units.js';
 import { GAL_LAYER_ID } from '../layer_id.js';
 import type { VIEW } from '../view/view.js';
 import type { TWO_POINT_GEOMETRY_MANAGER } from './two_point_geom_manager.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { EuclideanNorm, sub } from '@ziroeda/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { EuclideanNorm, sub } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   angleLabel,
   DimensionLabel,

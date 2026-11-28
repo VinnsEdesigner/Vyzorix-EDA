@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/plotters/common_plot_functions.cpp`: `GetDefaultPlotExtension` and
@@ -28,8 +28,8 @@ import type { PAGE_INFO } from '../page_info.js';
 import { RENDER_SETTINGS } from '../render_settings.js';
 import { wxStringSplit } from '../string_utils.js';
 import type { PROJECT_TEXT_VARS, TITLE_BLOCK } from '../title_block.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { DXF_PLOTTER } from './DXF_plotter.js';
 import { GERBER_PLOTTER } from './GERBER_plotter.js';
 import { PDF_PLOTTER } from './PDF_plotter.js';

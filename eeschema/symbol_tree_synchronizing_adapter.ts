@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_TREE_SYNCHRONIZING_ADAPTER`
@@ -39,11 +39,11 @@
  * hooks are methods here for the same reason.
  */
 
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
 import {
   LibTreeModelAdapter,
   type LibTreeNodeAttr,
-} from '@ziroeda/common/lib_tree_model_adapter.js';
+} from '@vyzorix/common/lib_tree_model_adapter.js';
 
 /**
  * The `LIB_SYMBOL_LIBRARY_MANAGER` and `SYMBOL_EDIT_FRAME` questions this

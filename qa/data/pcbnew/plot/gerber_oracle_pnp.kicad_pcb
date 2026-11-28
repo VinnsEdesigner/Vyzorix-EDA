@@ -602,7 +602,7 @@
 		(layer "Edge.Cuts")
 		(uuid "a1b2c3d4-0000-4000-8000-000000000029")
 	)
-	(gr_text "ZIRO 1.0"
+	(gr_text "VYZORIX 1.0"
 		(at 50 20 0)
 		(layer "F.SilkS")
 		(uuid "a1b2c3d4-0000-4000-8000-000000000037")

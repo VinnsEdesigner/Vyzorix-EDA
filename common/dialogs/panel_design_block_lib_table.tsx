@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Manage Design Block Libraries. Counterpart: `common/dialogs/panel_design_block_lib_table.cpp`
@@ -29,9 +29,9 @@ import { PATHS } from '../paths.js';
 import { PgmOrNull } from '../pgm_base.js';
 import { findProjectFile, projectRelativePath, projectRoot } from '../project_paths.js';
 import { KiCadDesignBlockLibPathExtension } from '../wildcards_and_files_ext.js';
-import { wxDirEnumerate, wxDirExists, wxFileExists, wxMkdir } from '@ziroeda/wx/filefn.js';
+import { wxDirEnumerate, wxDirExists, wxFileExists, wxMkdir } from '@vyzorix/wx/filefn.js';
 import { PANEL_DESIGN_BLOCK_LIB_TABLE_BASE } from './panel_design_block_lib_table_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 type ProjectFile = { name: string; text: string };
 

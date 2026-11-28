@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_SYMBOL_PROPERTIES (dialog_symbol_properties.cpp) on a live symbol: the fields shown
@@ -9,19 +9,19 @@
  * return codes, and SCH_PIN_TABLE_DATA_MODEL's rows.
  */
 import { resolve } from 'node:path';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T, type TEMPLATE_FIELDNAME } from '@ziroeda/common/template_fieldnames.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T, type TEMPLATE_FIELDNAME } from '@vyzorix/common/template_fieldnames.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   DIALOG_SYMBOL_PROPERTIES,
   PIN_TABLE_COL_ORDER,
-} from '@ziroeda/eeschema/dialogs/dialog_symbol_properties.js';
-import { FIELDS_DATA_COL_ORDER } from '@ziroeda/eeschema/fields_grid_table.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SYMBOL_ORIENTATION_T } from '@ziroeda/eeschema/symbol.js';
-import { SYMBOL_PROPS_RETVALUE } from '@ziroeda/eeschema/tools/sch_edit_tool.js';
+} from '@vyzorix/eeschema/dialogs/dialog_symbol_properties.js';
+import { FIELDS_DATA_COL_ORDER } from '@vyzorix/eeschema/fields_grid_table.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SYMBOL_ORIENTATION_T } from '@vyzorix/eeschema/symbol.js';
+import { SYMBOL_PROPS_RETVALUE } from '@vyzorix/eeschema/tools/sch_edit_tool.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

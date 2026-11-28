@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDIT_FRAME::LoadSettings` / `SaveSettings` and the base classes' halves
@@ -8,21 +8,21 @@
  * frame now registers, which is what changes the units those two persist.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   PCB_EDIT_FRAME,
   type PCB_EDIT_FRAME_HOOKS,
   pcbCheckedSet,
-} from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_SELECTION_TOOL } from '@ziroeda/pcbnew/tools/pcb_selection_tool.js';
-import { WINDOW_ACTION_BRIDGE } from '@ziroeda/pcbnew/tools/window_action_bridge.js';
+} from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_SELECTION_TOOL } from '@vyzorix/pcbnew/tools/pcb_selection_tool.js';
+import { WINDOW_ACTION_BRIDGE } from '@vyzorix/pcbnew/tools/window_action_bridge.js';
 
 beforeAll(() => {
   installPgm();

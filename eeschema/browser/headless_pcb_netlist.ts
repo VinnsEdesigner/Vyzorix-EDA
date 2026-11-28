@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The board's netlist when no board frame is running - what KiCad gets by opening pcbnew off
  * screen in `BACK_ANNOTATE::FetchNetlistFromPCB` (`Kiway().Player( FRAME_PCB_EDITOR, true )` +

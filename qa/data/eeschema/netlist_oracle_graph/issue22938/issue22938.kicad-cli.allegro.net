@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue22938/issue22938.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue22938/issue22938.kicad_sch)
 (Date: 2026-09-29T06:57:37)
 $PACKAGES
 ! '100nf_0ibf_rcl_c_1206_3216metric' ! '100nF' ; C34,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The central-value ratchet: colours and chrome metrics, per launcher.
@@ -497,7 +497,7 @@ const BASELINE: Record<string, { colours: number; metrics: number }> = {
   // `height: 18` was always there, hidden from this scanner because the file's
   // `import.meta.glob('../assets/manager/*.svg')` read as an unterminated
   // block comment (`/*.svg`) and blanked the rest of the file. The glob is
-  // gone (`@ziroeda/bitmaps_png`), so the literal is visible.
+  // gone (`@vyzorix/bitmaps_png`), so the literal is visible.
   // 7/8 -> 6/4 on 09-26: home/dialogs/dialog_about.tsx is gone, and with it
   // its `#7fb4e6` link colour (--link-fg is HOTLIGHT) and the four inline
   // sizes of a hand-drawn stub. DIALOG_ABOUT lives in common/dialog_about.
@@ -533,7 +533,7 @@ const BASELINE: Record<string, { colours: number; metrics: number }> = {
   // ERC gauge, a spinner arc, a tab marker and the placeholder colour were
   // painting their own literal where wx reports one system colour. Twenty-three
   // of them. Found by scanning for the specificity trap rather than by eye —
-  // /home/akshay/ziro-parity/probes/specificity_trap.py.
+  // /home/akshay/vyzorix-parity/probes/specificity_trap.py.
   //
   // And twenty more from a second scan, restated_tokens.py: literals writing a
   // value a token already holds. Note the count fell by 20, not by 28 — eight

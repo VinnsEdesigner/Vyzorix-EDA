@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SHAPE_T::BEZIER`: a **cubic**, stored as four control points.
@@ -23,13 +23,13 @@
  * `SET_START`, `SET_CONTROL1`, `SET_END`, `SET_CONTROL2`.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { makeBezier } from '@ziroeda/eeschema/tools/build-graphics.js';
-import { hitTest } from '@ziroeda/eeschema/tools/hittest.js';
-import { dragHandle, editHandles, pointEditTarget } from '@ziroeda/eeschema/tools/point_editor.js';
-import type { LibSymbol, Schematic, Vec2 } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { makeBezier } from '@vyzorix/eeschema/tools/build-graphics.js';
+import { hitTest } from '@vyzorix/eeschema/tools/hittest.js';
+import { dragHandle, editHandles, pointEditTarget } from '@vyzorix/eeschema/tools/point_editor.js';
+import type { LibSymbol, Schematic, Vec2 } from '@vyzorix/eeschema/types.js';
 
 const at = (x: number, y: number): Vec2 => ({ x: mmToIU(x), y: mmToIU(y) });
 

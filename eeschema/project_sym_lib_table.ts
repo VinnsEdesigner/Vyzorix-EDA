@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The project's symbol library table. Counterpart: `eeschema/symbol_lib_table.cpp`
@@ -19,19 +19,19 @@
  * The hosted libraries stand in for the global table, as they do for footprints.
  */
 
-import { parse } from '@ziroeda/sexpr';
+import { parse } from '@vyzorix/sexpr';
 import { readSymbolLib } from './sch_io/sexpr/read-schematic.js';
 import type { LibSymbol } from './types.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
 import {
   type ADD_LIBRARY_RESULT,
   libraryTableOf,
   parseFpLibTable,
   type FpLibRow,
-} from '@ziroeda/common/fp_lib_table.js';
-import { findProjectFile as findProjectFileByUri } from '@ziroeda/common/project_paths.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/fp_lib_table.js';
+import { findProjectFile as findProjectFileByUri } from '@vyzorix/common/project_paths.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A project file as the editor holds it. */
 export interface ProjectFile {

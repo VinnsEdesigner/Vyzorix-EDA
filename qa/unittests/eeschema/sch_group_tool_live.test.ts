@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_GROUP_TOOL (tools/sch_group_tool.cpp, over common GROUP_TOOL) on the TOOL_MANAGER.
  */
 import { resolve } from 'node:path';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_SCH_IMPORT_SETTINGS (dialog_sch_import_settings.cpp): every option opens unchecked,
  * Select All leaves Annotation alone, OK without a chosen file is "File not found.", and a file
  * chosen through Browse is handed over with the options.
  */
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { DialogSchImportSettings } from '@ziroeda/eeschema/dialogs/dialog_sch_import_settings.js';
-import { SetFileDialog, type WxFileDialogProps } from '@ziroeda/wx/filedlg.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { DialogSchImportSettings } from '@vyzorix/eeschema/dialogs/dialog_sch_import_settings.js';
+import { SetFileDialog, type WxFileDialogProps } from '@vyzorix/wx/filedlg.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

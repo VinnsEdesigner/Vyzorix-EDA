@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Assign Footprints (cvpcb) panes: the row order of the library list, the
@@ -11,13 +11,13 @@
  * rebuild, `CVPCB_MAINFRAME::OnSelectComponent` and `onTextFilterChangedTimer`.
  */
 import { describe, it, expect } from 'vitest';
-import { buildLibrariesList } from '@ziroeda/cvpcb/cvpcb_mainframe.js';
+import { buildLibrariesList } from '@vyzorix/cvpcb/cvpcb_mainframe.js';
 import {
   footprintSelectionAfterRebuild,
   rowFootprintId,
-} from '@ziroeda/cvpcb/footprints_listbox.js';
-import { selectedLibraryOf } from '@ziroeda/cvpcb/library_listbox.js';
-import { typeAheadRow } from '@ziroeda/cvpcb/listbox_base.js';
+} from '@vyzorix/cvpcb/footprints_listbox.js';
+import { selectedLibraryOf } from '@vyzorix/cvpcb/library_listbox.js';
+import { typeAheadRow } from '@vyzorix/cvpcb/listbox_base.js';
 
 // ---------------------------------------------------------------------------
 // B4: BuildLibrariesList

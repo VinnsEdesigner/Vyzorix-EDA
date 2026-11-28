@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_PCBNEW_DISPLAY_ORIGIN` (`pcbnew/dialogs/panel_pcbnew_display_origin.cpp`
@@ -34,7 +34,7 @@
  */
 import type { JSX } from 'react';
 import { PANEL_PCBNEW_DISPLAY_ORIGIN_BASE } from './panel_pcbnew_display_origin_base.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `m_pageOrigin` / `m_drillPlaceOrigin` / `m_gridOrigin`

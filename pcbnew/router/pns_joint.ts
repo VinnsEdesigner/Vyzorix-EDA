@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A point where board items meet, and the list of what meets there.
@@ -40,7 +40,7 @@ import { PnsItemSet } from './pns_itemset.js';
 import { PnsKind, PnsItem, type PnsLinkedItem } from './pns_item.js';
 import { PnsLayerRange } from './pns_layerset.js';
 import type { NetHandle } from './pns_item.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /**
  * `JOINT::HASH_TAG`: what a joint is hashed by inside a node's joint map.

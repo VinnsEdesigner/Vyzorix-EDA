@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_FILTER_COMBOBOX` (eeschema/widgets/symbol_filter_combobox.cpp): a read-only FILTER_COMBOBOX
@@ -10,8 +10,8 @@ import {
   FilterComboCtrl,
   filterListContent,
   sortStringList,
-} from '@ziroeda/common/widgets/filter_combobox.js';
-import { wxMatches } from '@ziroeda/wx/utils.js';
+} from '@vyzorix/common/widgets/filter_combobox.js';
+import { wxMatches } from '@vyzorix/wx/utils.js';
 import type { JSX } from 'react';
 
 /** `kNoParentSymbol`. [data] */

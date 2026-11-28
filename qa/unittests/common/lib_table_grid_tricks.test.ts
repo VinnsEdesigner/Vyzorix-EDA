@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * LIB_TABLE_GRID_DATA_MODEL (common/libraries/lib_table_grid_data_model.cpp)
@@ -7,8 +7,8 @@
  * WX_GRID. Each expectation is the C++ walked by hand.
  */
 import { describe, expect, it } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { LIB_TABLE_GRID_TRICKS } from '@ziroeda/common/lib_table_grid_tricks.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { LIB_TABLE_GRID_TRICKS } from '@vyzorix/common/lib_table_grid_tricks.js';
 import {
   COL_DESCR,
   COL_ENABLED,
@@ -17,13 +17,13 @@ import {
   COL_URI,
   COL_VISIBLE,
   LIB_TABLE_GRID_DATA_MODEL,
-} from '@ziroeda/common/libraries/lib_table_grid_data_model.js';
+} from '@vyzorix/common/libraries/lib_table_grid_data_model.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   type LIBRARY_TABLE_ROW,
-} from '@ziroeda/common/libraries/library_table.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 
 const TABLE = `(sym_lib_table
   (version 7)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Color Code" memo panel, the resistor colour-band reference chart.
@@ -25,14 +25,14 @@
  * (`ToleranceSelection`, panel_color_code.cpp:75-83).
  */
 
-import { RadioButton } from '@ziroeda/wx/controls.js';
+import { RadioButton } from '@vyzorix/wx/controls.js';
 import { type JSX, useState } from 'react';
 import { Group } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { CALC_ART_SIZE } from '../art_sizes.js';
 import { settings } from '../../../prefs/settings.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _ } from '@ziroeda/wx/translation.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** KiCad's own dark-theme artwork (GPL), vendored under assets/. */
 /**

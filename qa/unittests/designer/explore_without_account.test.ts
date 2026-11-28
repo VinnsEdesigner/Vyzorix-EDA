@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Signed out, you are in the app (#639): where a visitor with no account may
  * go, what AuthGate draws for them, and sign-up in a new tab.
@@ -16,7 +16,7 @@ import {
   type GateState,
   type OpenedWindow,
   wallRedirect,
-} from '@ziroeda/designer/src/auth/explore.js';
+} from '@vyzorix/designer/src/auth/explore.js';
 
 describe('explorerMayVisit', () => {
   it('lets a visitor with no account into home, the demos and the standalone tools', () => {
@@ -85,7 +85,7 @@ describe('goToAuth: the full-page sign-up, in a new tab', () => {
 });
 
 describe('closeIfOpenedByApp: the sign-up tab hands back and closes, as EasyEDA does', () => {
-  const tab = (opener: OpenedWindow['opener'], origin = 'https://app.ziroeda.com') => {
+  const tab = (opener: OpenedWindow['opener'], origin = 'https://app.vyzorix.com') => {
     const log: string[] = [];
     const win: OpenedWindow = {
       opener,
@@ -95,7 +95,7 @@ describe('closeIfOpenedByApp: the sign-up tab hands back and closes, as EasyEDA 
     return { win, log };
   };
   const ours = (log: string[], closed = false) => ({
-    location: { origin: 'https://app.ziroeda.com' },
+    location: { origin: 'https://app.vyzorix.com' },
     closed,
     focus: () => log.push('focus opener'),
   });
@@ -110,7 +110,7 @@ describe('closeIfOpenedByApp: the sign-up tab hands back and closes, as EasyEDA 
 
   it('opened by the marketing site (another origin): stays open', () => {
     const { win, log } = tab({
-      location: { origin: 'https://www.ziroeda.com' },
+      location: { origin: 'https://www.vyzorix.com' },
       closed: false,
       focus: () => {},
     });

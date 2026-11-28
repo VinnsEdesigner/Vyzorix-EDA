@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `APP_MONITOR` (common/app_monitor.cpp) over a backend of the test's own:
  * what reaches Sentry, when, and what upstream's opt-in files do.
@@ -13,9 +13,9 @@ import {
   SENTRY,
   type SENTRY_BACKEND,
   SetSentryBackend,
-} from '@ziroeda/common/app_monitor.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { HandleAssert, HandleException } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/app_monitor.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { HandleAssert, HandleException } from '@vyzorix/common/pgm_base.js';
 
 interface Fake extends SENTRY_BACKEND {
   marker: boolean;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The strings and sizes GerbView's frame chrome is made of.
@@ -11,12 +11,12 @@
  * each becomes a decision with a name, which is the only kind a test can check.
  */
 import { describe, expect, it } from 'vitest';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { layersPaneWidth } from '@ziroeda/gerbview/widgets/layer_widget.js';
-import { GERBER_FILE_IMAGE } from '@ziroeda/gerbview/gerber_file_image.js';
-import { GERBER_FILE_IMAGE_LIST } from '@ziroeda/gerbview/gerber_file_image_list.js';
-import { GERBVIEW_FRAME } from '@ziroeda/gerbview/gerbview_frame.js';
-import { GERBVIEW_SETTINGS } from '@ziroeda/gerbview/gerbview_settings.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { layersPaneWidth } from '@vyzorix/gerbview/widgets/layer_widget.js';
+import { GERBER_FILE_IMAGE } from '@vyzorix/gerbview/gerber_file_image.js';
+import { GERBER_FILE_IMAGE_LIST } from '@vyzorix/gerbview/gerber_file_image_list.js';
+import { GERBVIEW_FRAME } from '@vyzorix/gerbview/gerbview_frame.js';
+import { GERBVIEW_SETTINGS } from '@vyzorix/gerbview/gerbview_settings.js';
 import { parseGerber } from '../gerbview/load_image.js';
 
 /**

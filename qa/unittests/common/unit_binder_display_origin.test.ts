@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The parts of `UNIT_BINDER` (common/widgets/unit_binder.cpp) that the
@@ -13,10 +13,10 @@
  * expected texts below are derived from.
  */
 import { describe, expect, it } from 'vitest';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { TEST_PCB_FRAME } from '../pcbnew/support/test_pcb_frame.js';
 
 const MM = 1_000_000;

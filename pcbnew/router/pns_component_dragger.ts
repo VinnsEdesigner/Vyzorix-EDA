@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::COMPONENT_DRAGGER`, dragging a footprint with its tracks attached.
@@ -31,7 +31,7 @@
  * fail.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import type { NetHandle } from './pns_item.js';
 import type { PnsArc } from './pns_arc.js';
 import { PNS_UNDEFINED_LAYER, PnsDragAlgo, PnsDragMode } from './pns_drag_algo.js';

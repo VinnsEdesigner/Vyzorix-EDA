@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The shared `Toolbar` widget actually pops the menu, on a right-click and on
@@ -21,12 +21,12 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
 import {
   DS_LEFT_TOOLBAR,
   DS_RIGHT_TOOLBAR,
-} from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { PCB_LEFT_TOOLBAR } from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
+} from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { PCB_LEFT_TOOLBAR } from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
 
 // `qa` has no testing-library setup file, so the auto-cleanup that ships with
 // one is not running: without this every render stays in the document and the

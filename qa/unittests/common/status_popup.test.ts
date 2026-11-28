@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `STATUS_POPUP` / `STATUS_TEXT_POPUP` (common/status_popup.cpp): a window of
  * its own, hidden until `Popup`, placed by `Move`, hidden again by the
  * `Expire` timer, which a second `Expire` restarts (wxTimer::StartOnce).
  */
-import { STATUS_TEXT_POPUP } from '@ziroeda/common/status_popup.js';
+import { STATUS_TEXT_POPUP } from '@vyzorix/common/status_popup.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const windowOf = (): HTMLElement | null => document.querySelector('.ze-status-popup');
@@ -72,7 +72,7 @@ describe('STATUS_TEXT_POPUP', () => {
 
 describe('KIPLATFORM::UI::GetMousePosition', () => {
   it('knows the pointer anywhere in the page, not only over a canvas', async () => {
-    const UI = await import('@ziroeda/kiplatform/ui.js');
+    const UI = await import('@vyzorix/kiplatform/ui.js');
     const target = document.createElement('div');
     document.body.appendChild(target);
     // A handler that swallows the event does not hide it: the platform listens

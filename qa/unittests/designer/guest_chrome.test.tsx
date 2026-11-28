@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The chrome a signed-out person sees, now that an account is optional
  * (auth/explore.ts): the account button's menu, the Help menu's Support Chat
@@ -9,13 +9,13 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { AccountButton } from '@ziroeda/designer/src/ui/AccountButton.js';
-import { EncryptedIcon, ENCRYPTED_TIP } from '@ziroeda/designer/src/ui/EncryptedIcon.js';
+import { AccountButton } from '@vyzorix/designer/src/ui/AccountButton.js';
+import { EncryptedIcon, ENCRYPTED_TIP } from '@vyzorix/designer/src/ui/EncryptedIcon.js';
 import {
   setSupportChatOpener,
   standardHelpMenu,
-} from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { TooltipLayer } from '@ziroeda/common/widgets/tooltip.js';
+} from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { TooltipLayer } from '@vyzorix/common/widgets/tooltip.js';
 
 afterEach(() => {
   cleanup();

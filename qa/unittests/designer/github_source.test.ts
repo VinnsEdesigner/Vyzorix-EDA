@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Open from GitHub (#640): a public repository's KiCad project, opened
  * read-only as a demo whose id is its address path. The fetch runs against a
@@ -21,11 +21,11 @@ import {
   openGithubProject,
   pickProject,
   type TreeEntry,
-} from '@ziroeda/designer/src/home/github_source.js';
-import { parseRoute, routeHref } from '@ziroeda/designer/src/nav/route.js';
-import { explorerMayVisit } from '@ziroeda/designer/src/auth/explore.js';
+} from '@vyzorix/designer/src/home/github_source.js';
+import { parseRoute, routeHref } from '@vyzorix/designer/src/nav/route.js';
+import { explorerMayVisit } from '@vyzorix/designer/src/auth/explore.js';
 
-const AT = 'https://designer.ziroeda.com';
+const AT = 'https://designer.vyzorix.com';
 const blob = (path: string): TreeEntry => ({ path, type: 'blob' });
 
 describe('the GitHub id and address', () => {
@@ -551,7 +551,7 @@ describe('App takes a chosen project as the open it asked for', () => {
 
 describe('the project tree lists every sheet of a project in a Git repository', () => {
   it('showAllSchematics: a sub-sheet hides normally, and shows from GitHub (project_tree_pane.cpp:505)', async () => {
-    const { isHiddenTreeNode } = await import('@ziroeda/designer/src/home/project_tree.js');
+    const { isHiddenTreeNode } = await import('@vyzorix/designer/src/home/project_tree.js');
     const projects = new Set(['interchange-pcb-hackpad']);
     const root = 'interchange-pcb-hackpad.kicad_pro';
     // The manual: "normally the tree view only shows the schematic root sheet".

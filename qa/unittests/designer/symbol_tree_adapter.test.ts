@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_TREE_SYNCHRONIZING_ADAPTER::GetValue` and `::GetAttr`
@@ -15,12 +15,12 @@
  * the one thing BOTH adapters do and the chooser must not lose it.
  */
 import { describe, expect, it } from 'vitest';
-import { LibTreeNode, LibTreeNodeType } from '@ziroeda/common/lib_tree_model.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
+import { LibTreeNode, LibTreeNodeType } from '@vyzorix/common/lib_tree_model.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
 import {
   SymbolTreeSynchronizingAdapter,
   type SymbolTreeSource,
-} from '@ziroeda/eeschema/symbol_tree_synchronizing_adapter.js';
+} from '@vyzorix/eeschema/symbol_tree_synchronizing_adapter.js';
 
 /** A frame/manager that says no to everything, overridden per case. */
 const source = (over: Partial<SymbolTreeSource> = {}): SymbolTreeSource => ({

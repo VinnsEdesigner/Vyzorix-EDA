@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Wire hop-over geometry, SCH_LINE::ShouldHopOver + BuildWireWithHopShape
@@ -15,9 +15,9 @@ import {
   buildWireWithHopShape,
   shouldHopOver,
   type HopShapePart,
-} from '@ziroeda/eeschema/tools/hop_over.js';
-import { makeBus, makeWire } from '@ziroeda/eeschema/tools/build.js';
-import type { SchLine, Vec2 } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/hop_over.js';
+import { makeBus, makeWire } from '@vyzorix/eeschema/tools/build.js';
+import type { SchLine, Vec2 } from '@vyzorix/eeschema/types.js';
 
 const w = (x1: number, y1: number, x2: number, y2: number): SchLine =>
   makeWire({ x: x1, y: y1 }, { x: x2, y: y2 });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDIT_FRAME's library operations (eeschema/symbol_editor/symbol_editor.cpp), live: New
@@ -7,17 +7,17 @@
  * questions), Copy to the clipboard flattened, Duplicate (from the library and from the clipboard,
  * a derived copy keeping its parent), Revert of a symbol and of a library, Revert All.
  */
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
 import {
   type KICAD_MESSAGE_DIALOG_ARG,
   SetMessageDialogPresenter,
   SetQuestionPresenter,
-} from '@ziroeda/common/confirm.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { NEW_SYMBOL_PROPERTIES } from '@ziroeda/eeschema/symbol_editor/lib_symbol_library_manager.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/confirm.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { NEW_SYMBOL_PROPERTIES } from '@vyzorix/eeschema/symbol_editor/lib_symbol_library_manager.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

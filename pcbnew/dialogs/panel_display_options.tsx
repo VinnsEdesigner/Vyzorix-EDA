@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_DISPLAY_OPTIONS` (`pcbnew/dialogs/panel_display_options.cpp` and its
@@ -13,12 +13,12 @@
  * satisfies both, and this module names nothing of the designer.
  */
 import { useState, type ComponentProps, type JSX } from 'react';
-import type { CrossProbingGroup } from '@ziroeda/common/dialogs/cross_probing_group.js';
-import { PanelGalOptions } from '@ziroeda/common/dialogs/panel_gal_options.js';
-import { wxEXPAND, wxRIGHT } from '@ziroeda/wx/defs.js';
-import { SizerItem } from '@ziroeda/wx/sizer.js';
+import type { CrossProbingGroup } from '@vyzorix/common/dialogs/cross_probing_group.js';
+import { PanelGalOptions } from '@vyzorix/common/dialogs/panel_gal_options.js';
+import { wxEXPAND, wxRIGHT } from '@vyzorix/wx/defs.js';
+import { SizerItem } from '@vyzorix/wx/sizer.js';
 import { PANEL_DISPLAY_OPTIONS_BASE } from './panel_display_options_base.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 type GalWin = ComponentProps<typeof PanelGalOptions>['win'];
 type CrossProbing = ComponentProps<typeof CrossProbingGroup>['value'];

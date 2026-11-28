@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_SETUP_DEFAULTS (pcbnew/dialogs/panel_setup_defaults.cpp): text & graphics, dimensions and
@@ -8,9 +8,9 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import type { DimensionDefaults } from '@ziroeda/pcbnew/dialogs/panel_setup_dimensions.js';
-import { PanelSetupDefaults } from '@ziroeda/pcbnew/dialogs/panel_setup_defaults.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import type { DimensionDefaults } from '@vyzorix/pcbnew/dialogs/panel_setup_dimensions.js';
+import { PanelSetupDefaults } from '@vyzorix/pcbnew/dialogs/panel_setup_defaults.js';
 import { freshBoardSetup } from '../../designer/board_setup_test_utils.js';
 
 afterEach(cleanup);

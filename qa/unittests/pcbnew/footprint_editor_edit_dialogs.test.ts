@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint editor's Edit-menu dialogs reach its window: FOOTPRINT_EDITOR_CONTROL's
@@ -8,11 +8,11 @@
  * PCB_EDIT_FRAME alone, where PAD_TOOL returns at once.
  */
 import { describe, expect, it } from 'vitest';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { FOOTPRINT_EDIT_FRAME } from '@ziroeda/pcbnew/footprint_edit_frame.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import type { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import type { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { FOOTPRINT_EDIT_FRAME } from '@vyzorix/pcbnew/footprint_edit_frame.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import type { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import type { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
 import { attachFootprintFrameCanvas } from './support/footprint_frame_canvas.js';
 
 const BOARD = `(kicad_pcb (version 20240108) (generator "pcbnew")

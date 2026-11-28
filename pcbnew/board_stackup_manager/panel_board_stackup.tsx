@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Board Stackup > Physical Stackup. Counterpart:
@@ -32,14 +32,14 @@
  * solderMaskMaterial / silkscreenMaterial).
  */
 
-import { Button, CheckBox, Choice, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { Button, CheckBox, Choice, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useRef, useState } from 'react';
-import { ShowKicadMessageDialog } from '@ziroeda/common/confirm.js';
-import { unitLabelText } from '@ziroeda/common/eda_units.js';
-import { wxCENTER, wxOK } from '@ziroeda/wx/defs.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
-import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
+import { ShowKicadMessageDialog } from '@vyzorix/common/confirm.js';
+import { unitLabelText } from '@vyzorix/common/eda_units.js';
+import { wxCENTER, wxOK } from '@vyzorix/wx/defs.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
+import { pcbIUScale, pcbIuToMM, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -48,13 +48,13 @@ import {
   wxHORIZONTAL,
   wxLEFT,
   wxRIGHT,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem } from '@ziroeda/wx/sizer.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem } from '@vyzorix/wx/sizer.js';
 import {
   COPPER_LAYER_CHOICES,
   PANEL_SETUP_BOARD_STACKUP_BASE,
 } from './panel_board_stackup_base.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
 import { BOARD_STACKUP_ITEM_TYPE } from './board_stackup.js';
 import {
   DIELECTRIC_SUBSTRATE,
@@ -64,12 +64,12 @@ import {
 import { GetStandardColors } from './stackup_predefined_prms.js';
 import { BuildStackupReport } from './board_stackup_reporter.js';
 import { DialogDielectricMaterial, type Substrate } from './dialog_dielectric_list_manager.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { parseUnitValue, stringFromValue } from '@ziroeda/common/widgets/unit_binder.js';
-import { EdaListDialog } from '@ziroeda/common/dialogs/eda_list_dialog.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { parseUnitValue, stringFromValue } from '@vyzorix/common/widgets/unit_binder.js';
+import { EdaListDialog } from '@vyzorix/common/dialogs/eda_list_dialog.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import type { BOARD } from '../board.js';
 import { BOARD_DESIGN_SETTINGS } from '../board_design_settings.js';
 import {
@@ -80,9 +80,9 @@ import {
   KEY_PREPREG,
 } from './board_stackup.js';
 import { type BoardFinish, edgeConnectorOf } from './panel_board_finish.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** An additional dielectric sublayer (BOARD_STACKUP_ITEM's DIELECTRIC_PRMS
  *  entries past index 0, the `addsublayer` groups of the file format). */

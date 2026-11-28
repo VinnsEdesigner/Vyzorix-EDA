@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_EXPORT_2581 (`dialog_export_2581_base.cpp` + `dialog_export_2581.{h,cpp}`), File >
@@ -34,19 +34,19 @@ import {
   RPT_SEVERITY_ERROR,
   Reporter,
   type ReportLine,
-} from '@ziroeda/common/reporter.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+} from '@vyzorix/common/reporter.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   IPC2581_UNITS,
   IPC2581_VERSION,
   JOB_EXPORT_PCB_IPC2581,
-} from '@ziroeda/common/jobs/job_export_pcb_ipc2581.js';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
+} from '@vyzorix/common/jobs/job_export_pcb_ipc2581.js';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
 import { DIALOG_EXPORT_2581_BASE } from './dialog_export_2581_base.js';
 import type { BOARD } from '../board.js';
 import { PCB_IO_IPC2581 } from '../pcb_io/ipc2581/pcb_io_ipc2581.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface Props {
   board: BOARD;

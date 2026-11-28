@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Electrical Spacing" panel, two calculators like KiCad: the IPC-2221
@@ -9,7 +9,7 @@
  * and `panel_electrical_spacing_iec60664.cpp`.
  */
 
-import { TextCtrl } from '@ziroeda/wx/controls.js';
+import { TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useMemo, useState } from 'react';
 import {
   IPC2221_CASES,
@@ -23,15 +23,15 @@ import {
   iec60664,
   printfG,
   ratedImpulseWithstandVoltageV,
-} from '@ziroeda/pcb_calculator';
-import { Combo } from '@ziroeda/wx/combobox.js';
+} from '@vyzorix/pcb_calculator';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import { Field, Group, LEN_UNITS, fmt, parseNum } from '../fields.js';
 import { useCalcSaveSettings } from '../calc_settings.js';
 import { CALC_ART_SIZE } from '../art_sizes.js';
 import { settings } from '../../../prefs/settings.js';
-import { svgUrl } from '@ziroeda/bitmaps_png';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { svgUrl } from '@vyzorix/bitmaps_png';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `DoubleFromString` on a field that will not parse yields 0, and that is what
  *  `SaveSettings` then stores (panel_electrical_spacing_iec60664.cpp). */

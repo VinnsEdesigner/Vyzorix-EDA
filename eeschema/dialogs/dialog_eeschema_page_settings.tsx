@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_EESCHEMA_PAGE_SETTINGS` —
@@ -35,19 +35,19 @@
  */
 
 import type { JSX } from 'react';
-import { DialogPageSettings } from '@ziroeda/common/dialogs/dialog_page_settings.js';
-import { pageSettingsValue, toPaperToken } from '@ziroeda/common/dialogs/dialog_page_settings.js';
-import { type PAGE_INFO, pageInfoOfPaper, paperOfPageInfo } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+import { DialogPageSettings } from '@vyzorix/common/dialogs/dialog_page_settings.js';
+import { pageSettingsValue, toPaperToken } from '@vyzorix/common/dialogs/dialog_page_settings.js';
+import { type PAGE_INFO, pageInfoOfPaper, paperOfPageInfo } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { type SCH_SCREEN, SCH_SCREENS } from '../sch_screen.js';
 import {
   COMMENT_COUNT,
   type PageExportFlags,
   type PageSettingsValue,
-} from '@ziroeda/common/dialogs/dialog_page_settings.js';
-import type { EdaUnits } from '@ziroeda/common/widgets/unit_binder.js';
-import type { WksSheet } from '@ziroeda/common';
+} from '@vyzorix/common/dialogs/dialog_page_settings.js';
+import type { EdaUnits } from '@vyzorix/common/widgets/unit_binder.js';
+import type { WksSheet } from '@vyzorix/common';
 
 // The subclass's constructor / destructor pair. These were in the page
 // settings model; DIALOG_EESCHEMA_PAGE_SETTINGS is the only code upstream that

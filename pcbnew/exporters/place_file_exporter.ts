@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Footprint position files — what a pick-and-place machine is programmed from.
@@ -30,15 +30,15 @@ import {
   GENERATOR_APPLICATION,
   GENERATOR_VENDOR,
   GENERATOR_VERSION,
-} from '@ziroeda/common/generator.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/common/generator.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   GetISO8601CurrentDateTime,
   strNumCmp,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
-import { FIELD_T, GetCanonicalFieldName } from '@ziroeda/common/template_fieldnames.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/string_utils.js';
+import { FIELD_T, GetCanonicalFieldName } from '@vyzorix/common/template_fieldnames.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import { FP_SMD, type FOOTPRINT } from '../footprint.js';
 

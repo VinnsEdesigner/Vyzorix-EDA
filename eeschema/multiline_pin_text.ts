@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/multiline_pin_text.cpp`/`.h`: layout for a (possibly)
@@ -13,13 +13,13 @@
  * produced somewhere, rather than reinvented per-caller later.
  */
 
-import { ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   GR_TEXT_H_ALIGN_T,
   GR_TEXT_V_ALIGN_T,
   type TEXT_ATTRIBUTES,
-} from '@ziroeda/common/font/text_attributes.js';
+} from '@vyzorix/common/font/text_attributes.js';
 
 /** A 2D point in IU; `VECTOR2D` upstream, kept integral like the rest of this codebase. */
 export interface MultilinePinTextPos {

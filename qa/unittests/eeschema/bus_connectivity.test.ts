@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Bus connectivity in the netlist: bus subgraphs form from bus lines + labels,
@@ -7,9 +7,9 @@
  * bus (CONNECTION_GRAPH's bus neighbor propagation).
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
-import { computeNetlist } from '@ziroeda/eeschema/connectivity/nets.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
+import { computeNetlist } from '@vyzorix/eeschema/connectivity/nets.js';
 
 const doc = (body: string) =>
   readSchematic(parse(`(kicad_sch (version 20230121) (generator eeschema) ${body})`));

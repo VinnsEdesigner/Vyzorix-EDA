@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Statistics.
@@ -35,21 +35,21 @@ import {
 import type { BOARD } from '../board.js';
 import { DRILL_LINE_ITEM_COL_ID, DRILL_LINE_ITEM_COMPARE } from '../board_statistics.js';
 import { PAD_DRILL_SHAPE } from '../padstack.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxALIGN_CENTER,
   wxEVT_GRID_COL_SORT,
   wxGridCellAttr,
   type wxGridEvent,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxALIGN_LEFT, wxALIGN_RIGHT } from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxALIGN_LEFT, wxALIGN_RIGHT } from '@vyzorix/wx/defs.js';
 import { DIALOG_BOARD_STATISTICS_BASE } from './dialog_board_statistics_base.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 interface Props {
   board: BOARD;

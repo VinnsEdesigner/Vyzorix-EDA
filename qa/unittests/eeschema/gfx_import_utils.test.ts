@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ConvertImageToPolygons` / `ConvertImageToLibShapes` (gfx_import_utils.cpp):
  * quantize a raster image to one filled `SCH_SHAPE` polygon per surviving
  * colour.
  */
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import {
   ConvertImageToLibShapes,
   ConvertImageToPolygons,
-} from '@ziroeda/eeschema/gfx_import_utils.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
+} from '@vyzorix/eeschema/gfx_import_utils.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
 import { describe, expect, it } from 'vitest';
 
 /** A small wxImage, black, with an opaque alpha plane when asked, and a pixel setter. */

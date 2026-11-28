@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Reset to Defaults" resets the page that is open, and nothing else.
@@ -50,51 +50,51 @@ import {
   type PcbnewSettings,
   type PlEditorSettings,
   type PrivacySettings,
-} from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/designer/src/prefs/settings.js';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
-import { EESCHEMA_DEFAULTS, type EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { PrefsContext } from '@ziroeda/designer/src/dialogs/prefs/types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
-import { TOOLBAR_APPS, type ToolbarApp } from '@ziroeda/designer/src/prefs/settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
+import { EESCHEMA_DEFAULTS, type EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { PrefsContext } from '@vyzorix/designer/src/dialogs/prefs/types.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
+import { TOOLBAR_APPS, type ToolbarApp } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   TOOLBAR_SETTINGS_DEFAULTS,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   resetCommonPanel,
   resetMaintenancePanel,
   resetMousePanel,
-} from '@ziroeda/designer/src/dialogs/prefs/panels/resets.js';
+} from '@vyzorix/designer/src/dialogs/prefs/panels/resets.js';
 import {
   resetEeschemaColorSettings,
   resetEeschemaDisplayOptions,
   resetEeschemaEditingOptions,
   resetEeschemaGrids,
   resetEeschemaToolbars,
-} from '@ziroeda/designer/src/editors/schematic/prefs/resets.js';
+} from '@vyzorix/designer/src/editors/schematic/prefs/resets.js';
 import {
   resetPcbDisplayOptions,
   resetPcbEditingOptions,
   resetPcbOriginsAxes,
   resetPcbToolbars,
-} from '@ziroeda/designer/src/editors/pcb/prefs/resets.js';
+} from '@vyzorix/designer/src/editors/pcb/prefs/resets.js';
 import {
   resetSymbolEditorDisplayOptions,
   resetSymbolEditorEditingOptions,
   resetSymbolEditorGrids,
   resetSymbolEditorToolbars,
-} from '@ziroeda/designer/src/editors/symbol/prefs/resets.js';
-import { createPrefsPanel as createGerbviewPrefsPanel } from '@ziroeda/designer/src/editors/gerbview/prefs/index.js';
+} from '@vyzorix/designer/src/editors/symbol/prefs/resets.js';
+import { createPrefsPanel as createGerbviewPrefsPanel } from '@vyzorix/designer/src/editors/gerbview/prefs/index.js';
 
 /** A gerbview page's ResetPanel, through the KIFACE switch that makes the page. */
 const gbrReset =
   (aId: 'gbr-colors' | 'gbr-display' | 'gbr-grids' | 'gbr-excellon' | 'gbr-toolbars') =>
   (aCtx: PrefsContext): void =>
     createGerbviewPrefsPanel(aId)!.reset!(aCtx);
-import { createPrefsPanel as createPlEditorPrefsPanel } from '@ziroeda/designer/src/editors/drawingsheet/prefs/index.js';
+import { createPrefsPanel as createPlEditorPrefsPanel } from '@vyzorix/designer/src/editors/drawingsheet/prefs/index.js';
 
 /** A pl_editor page's ResetPanel, through the KIFACE switch that makes the page. */
 const dsReset =

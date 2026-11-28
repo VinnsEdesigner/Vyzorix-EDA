@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_FOOTPRINT_PROPERTIES on a live FOOTPRINT (dialog_footprint_properties.cpp).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   DIALOG_FOOTPRINT_PROPERTIES,
   type FootprintValues,
-} from '@ziroeda/pcbnew/dialogs/dialog_footprint_properties.js';
-import { FP_3DMODEL, FP_DNP, FP_SMD, FP_THROUGH_HOLE } from '@ziroeda/pcbnew/footprint.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { ZONE_CONNECTION } from '@ziroeda/pcbnew/zones.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_footprint_properties.js';
+import { FP_3DMODEL, FP_DNP, FP_SMD, FP_THROUGH_HOLE } from '@vyzorix/pcbnew/footprint.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { ZONE_CONNECTION } from '@vyzorix/pcbnew/zones.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);

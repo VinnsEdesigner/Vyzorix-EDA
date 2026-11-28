@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_TABLE_GRID_TRICKS` (common/lib_table_grid_tricks.cpp,
@@ -36,11 +36,11 @@ import {
 } from './libraries/lib_table_grid_data_model.js';
 import { LIBRARY_TABLE, LIBRARY_TABLE_ROW } from './libraries/library_table.js';
 import type { WX_GRID } from './widgets/wx_grid.js';
-import { type wxGridEvent, wxGridTableRequest } from '@ziroeda/wx/grid.js';
-import type { wxMenu, wxMenuEvent } from '@ziroeda/wx/menu.js';
-import { type wxKeyEvent, wxMOD_CONTROL } from '@ziroeda/wx/wx_event.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { type wxGridEvent, wxGridTableRequest } from '@vyzorix/wx/grid.js';
+import type { wxMenu, wxMenuEvent } from '@vyzorix/wx/menu.js';
+import { type wxKeyEvent, wxMOD_CONTROL } from '@vyzorix/wx/wx_event.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const LIB_TABLE_GRID_TRICKS_ACTIVATE_SELECTED = GRIDTRICKS_FIRST_CLIENT_ID;
 const LIB_TABLE_GRID_TRICKS_DEACTIVATE_SELECTED = GRIDTRICKS_FIRST_CLIENT_ID + 1;

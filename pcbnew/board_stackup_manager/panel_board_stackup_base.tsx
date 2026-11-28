@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_BOARD_STACKUP_BASE` (pcbnew/board_stackup_manager/panel_board_stackup_base.cpp):
@@ -19,7 +19,7 @@ import {
   StaticBitmap,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_HORIZONTAL,
   wxALIGN_CENTER_VERTICAL,
@@ -31,10 +31,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { ScrolledWindow } from '@ziroeda/wx/scrolwin.js';
-import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { ScrolledWindow } from '@vyzorix/wx/scrolwin.js';
+import { BoxSizer, FlexGridSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 /** m_choiceCopperLayersChoices: 2, 4, … 32. */
 export const COPPER_LAYER_CHOICES = Array.from({ length: 16 }, (_, i) => String((i + 1) * 2));

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * GET /api/github/callback?code=...&state=...[&installation_id=...&setup_action=...]
  *
- * Where GitHub sends the person back from the ZiroEDA GitHub App: after
+ * Where GitHub sends the person back from the Vyzorix EDA GitHub App: after
  * "Authorize" (the web flow), after installing it - "Request user
  * authorization (OAuth) during installation" is on, so an install ends here
  * with a `code` too, and `setup_action=install` - and, with "Redirect on
@@ -29,8 +29,8 @@
  * GitHub's "Sharing your GitHub App").
  *
  * An arrival with no state of ours - repository access changed from GitHub's
- * own settings page, which ZiroEDA did not open with one - trades nothing. It
- * only says so, and tells any open ZiroEDA window (`event: 'access-updated'`)
+ * own settings page, which Vyzorix EDA did not open with one - trades nothing. It
+ * only says so, and tells any open Vyzorix EDA window (`event: 'access-updated'`)
  * so it lists the repositories again.
  *
  * Plain ESM with no dependencies (Node 20's fetch). Tokens are never logged.
@@ -38,15 +38,15 @@
 
 const TOKEN_URL = 'https://github.com/login/oauth/access_token';
 /**
- * The ZiroEDA GitHub App's client id: public, and the default when the environment does not set
+ * The Vyzorix EDA GitHub App's client id: public, and the default when the environment does not set
  * one. Deliberately NOT `GITHUB_CLIENT_ID`: that variable still holds the retired OAuth app's id,
  * and paired with the App's secret every exchange would fail.
  */
 const DEFAULT_CLIENT_ID = 'Iv23liWBsV0BNxfsmQQ8';
 /** The callback URL registered with the App (the exchange names the same one). */
-const DEFAULT_REDIRECT_URI = 'https://designer.ziroeda.com/api/github/callback';
+const DEFAULT_REDIRECT_URI = 'https://designer.vyzorix.com/api/github/callback';
 
-export const MESSAGE_TYPE = 'ziroeda-github';
+export const MESSAGE_TYPE = 'vyzorix-github';
 export const NOT_CONFIGURED = 'GitHub is not set up on this server yet.';
 /** What the app's `newState` makes: base64url, 43 characters; a little room either way. */
 const STATE_RE = /^[A-Za-z0-9_-]{16,128}$/;
@@ -135,7 +135,7 @@ export function createCallbackHandler(options = {}) {
       sendPage(
         res,
         200,
-        "Your request to install ZiroEDA was sent to the organization's owners. Once one of them approves it, connect GitHub again from ZiroEDA.",
+        "Your request to install Vyzorix EDA was sent to the organization's owners. Once one of them approves it, connect GitHub again from Vyzorix EDA.",
       );
       return;
     }
@@ -146,14 +146,14 @@ export function createCallbackHandler(options = {}) {
       }
       if (setup === 'install') {
         accessUpdated(
-          'ZiroEDA is installed on GitHub. Go back to ZiroEDA and choose Connect GitHub... again.',
+          'Vyzorix EDA is installed on GitHub. Go back to Vyzorix EDA and choose Connect GitHub... again.',
         );
         return;
       }
       sendPage(
         res,
         400,
-        'This sign-in did not come from ZiroEDA. Close this window and connect GitHub again from the app.',
+        'This sign-in did not come from Vyzorix EDA. Close this window and connect GitHub again from the app.',
       );
       return;
     }

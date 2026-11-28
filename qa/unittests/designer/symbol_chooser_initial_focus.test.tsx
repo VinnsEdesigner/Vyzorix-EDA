@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Choose Symbol opens with the Filter focused, so you press A and type.
  *
@@ -14,11 +14,11 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
 import { hiddenTakesNoFocus } from '../common/support/hidden_takes_no_focus.js';
 
-vi.mock('@ziroeda/eeschema/widgets/panel_symbol_chooser.js', () => ({
+vi.mock('@vyzorix/eeschema/widgets/panel_symbol_chooser.js', () => ({
   // The panel's own job is tested elsewhere; here it is what the dialog asks for the target.
   PanelSymbolChooser: forwardRef(function FakePanel(_props: unknown, ref) {
     const input = useRef<HTMLInputElement>(null);
@@ -31,7 +31,7 @@ vi.mock('@ziroeda/eeschema/widgets/panel_symbol_chooser.js', () => ({
 }));
 
 const { DialogSymbolChooser } = await import(
-  '@ziroeda/designer/src/editors/schematic/dialogs/dialog_symbol_chooser.js'
+  '@vyzorix/designer/src/editors/schematic/dialogs/dialog_symbol_chooser.js'
 );
 
 let restore: (() => void) | null = null;

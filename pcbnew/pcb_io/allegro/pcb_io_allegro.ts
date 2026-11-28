@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright Quilter and The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/allegro/pcb_io_allegro.h` / `.cpp`: the Cadence Allegro
@@ -7,11 +7,11 @@
  * (convert/allegro_parser.ts), phase 2 builds the BOARD from it
  * (allegro_builder.ts).
  */
-import { THROW_IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { fileHasBinaryHeader } from '@ziroeda/common/io/io_utils.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { RPT_SEVERITY_ERROR, Reporter } from '@ziroeda/common/reporter.js';
+import { THROW_IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { fileHasBinaryHeader } from '@vyzorix/common/io/io_utils.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { RPT_SEVERITY_ERROR, Reporter } from '@vyzorix/common/reporter.js';
 import { BOARD } from '../../board.js';
 import {
   type INPUT_LAYER_DESC,
@@ -22,7 +22,7 @@ import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.j
 import { BOARD_BUILDER } from './allegro_builder.js';
 import { PARSER } from './convert/allegro_parser.js';
 import { FILE_STREAM } from './convert/allegro_stream.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 function checkFileHeader(aData: Uint8Array | null): boolean {
   // Pre-v18 files contain the string "all" at offset 0xF8 (start of version string)

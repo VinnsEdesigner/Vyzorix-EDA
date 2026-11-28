@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `ZONE_FILLER::Fill`'s conditional-flashing determination, against KiCad's own
  * answer for the same board.
@@ -22,14 +22,14 @@
  *     npx tsx perf/zone_flashing_oracle.mts <board.kicad_pcb>
  */
 import { readFileSync } from 'node:fs';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/read_board.js';
-import { ZONE_LAYER_OVERRIDE } from '@ziroeda/pcbnew/board_item.js';
-import { ZONE_FILLER } from '@ziroeda/pcbnew/zone_filler.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/read_board.js';
+import { ZONE_LAYER_OVERRIDE } from '@vyzorix/pcbnew/board_item.js';
+import { ZONE_FILLER } from '@vyzorix/pcbnew/zone_filler.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
 
 await EMBEDDED_FILES.InitCodec();
 

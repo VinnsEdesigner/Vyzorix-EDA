@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIB_NEW_SYMBOL` (eeschema/dialogs/dialog_lib_new_symbol.{h,cpp}) over
@@ -12,28 +12,28 @@
  * The controls' state lives in NEW_SYMBOL_DIALOG_STATE, which the handlers change as the C++
  * handlers change the controls; the getters read it as upstream's read the controls.
  */
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { GetFieldValidationErrorMessage } from '@ziroeda/common/validators.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { GetFieldValidationErrorMessage } from '@vyzorix/common/validators.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import {
   UNIT_BINDER,
   type UNIT_BINDER_UNITS_PROVIDER,
   unitLabel,
-} from '@ziroeda/common/widgets/unit_binder.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/widgets/unit_binder.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { DEFAULT_PIN_NAME_OFFSET } from '../default_values.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
 import type { NEW_SYMBOL_PROPERTIES } from '../symbol_editor/lib_symbol_library_manager.js';
 import { symbolFilterValue } from '../widgets/symbol_filter_combobox.js';
 import {
   DIALOG_LIB_NEW_SYMBOL_BASE,
   type NEW_SYMBOL_CONTROL,
 } from './dialog_lib_new_symbol_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `getDerivativeName( aParentName )`. */
 function getDerivativeName(aParentName: string): string {

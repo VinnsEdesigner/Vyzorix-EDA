@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_ZONE_PROPERTIES_BASE` (pcbnew/dialogs/panel_zone_properties_base.cpp): the panel the Copper
@@ -7,9 +7,9 @@
  * props; the behaviour is PANEL_ZONE_PROPERTIES's (panel_zone_properties.tsx).
  */
 import type { JSX, ReactNode } from 'react';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { type NetInfoList, NetSelector } from '@ziroeda/common/widgets/net_selector.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { type NetInfoList, NetSelector } from '@vyzorix/common/widgets/net_selector.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
 import {
   type CHECK,
   type CHOICE,
@@ -17,7 +17,7 @@ import {
   Choice,
   StaticText,
   TextCtrl,
-} from '@ziroeda/wx/controls.js';
+} from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -29,11 +29,11 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { Notebook } from '@ziroeda/wx/notebook_ui.js';
-import { BoxSizer, GridBagSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { Notebook } from '@vyzorix/wx/notebook_ui.js';
+import { BoxSizer, GridBagSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** A UNIT_BINDER (or a plain wxTextCtrl with its unit text): label, text, unit, Enable(). */
 export interface UNIT_FIELD {

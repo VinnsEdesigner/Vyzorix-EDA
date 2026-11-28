@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pieces the draggers stand on: `LINE::DragCorner`/`DragSegment` as
@@ -19,17 +19,17 @@
  *   only reason `GetTrailLeadVector` stays a *lead* rather than drifting.
  */
 import { describe, expect, it } from 'vitest';
-import { PnsLine, PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
+import { PnsLine, PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
 import {
   chainSplit,
   lineDragArc,
   lineDragCorner,
   lineDragSegment,
-} from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsMouseTrailTracer } from '@ziroeda/pcbnew/router/pns_mouse_trail_tracer.js';
-import { dragCorner, dragCornerInternal } from '@ziroeda/pcbnew/router/pns_line.js';
-import { Direction45, Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsMouseTrailTracer } from '@vyzorix/pcbnew/router/pns_mouse_trail_tracer.js';
+import { dragCorner, dragCornerInternal } from '@vyzorix/pcbnew/router/pns_line.js';
+import { Direction45, Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

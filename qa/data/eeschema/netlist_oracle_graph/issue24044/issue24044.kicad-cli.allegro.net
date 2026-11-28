@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/issue24044/issue24044.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/issue24044/issue24044.kicad_sch)
 (Date: 2026-09-29T06:57:50)
 $PACKAGES
 ! 'conn_01x04_socket_connector_phoenix_mc_phoenixcontact_mcv_1_5_4-g-3_5_1x04_p3_50mm_vertical' ! 'Conn_01x04_Socket' ; J1

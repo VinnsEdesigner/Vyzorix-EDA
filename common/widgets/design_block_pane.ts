@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DESIGN_BLOCK_PANE` (common/widgets/design_block_pane.{h,cpp}), the logic
@@ -22,9 +22,9 @@ import type { LibTreeNode } from '../lib_tree_model.js';
 import type { LIBRARY_MANAGER } from '../libraries/library_manager.js';
 import { LIBRARY_TABLE_SCOPE, LIBRARY_TABLE_TYPE } from '../libraries/library_table.js';
 import { KiCadDesignBlockLibPathExtension } from '../wildcards_and_files_ext.js';
-import { wxDirExists, wxFileExists } from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxDirExists, wxFileExists } from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The modals the pane raises, each answered by the window. */
 export interface DESIGN_BLOCK_PANE_DIALOGS {

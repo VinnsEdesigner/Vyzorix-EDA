@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * KICAD_MANAGER_FRAME's menu bar (kicad/menubar.cpp), where it differs from
  * ours in ways a screenshot does not show.
  */
 import { describe, expect, it } from 'vitest';
-import { type ManagerMenuHandlers, buildManagerMenus } from '@ziroeda/designer/src/home/menubar.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import { type ManagerMenuHandlers, buildManagerMenus } from '@vyzorix/designer/src/home/menubar.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 const noop = (): void => undefined;
 const handlers = {

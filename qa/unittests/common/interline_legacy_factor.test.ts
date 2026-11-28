@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The stroke font's line pitch, pinned to the two C++ constants it is made of.
@@ -25,9 +25,9 @@
  * at all, including none.
  */
 import { describe, expect, it } from 'vitest';
-import { interline, layoutText } from '@ziroeda/common/font/stroke_font.js';
-import { fontInterline } from '@ziroeda/common/font/text_box.js';
-import { INTERLINE_PITCH, STROKE_LEGACY_FACTOR } from '@ziroeda/common/font/font_metrics.js';
+import { interline, layoutText } from '@vyzorix/common/font/stroke_font.js';
+import { fontInterline } from '@vyzorix/common/font/text_box.js';
+import { INTERLINE_PITCH, STROKE_LEGACY_FACTOR } from '@vyzorix/common/font/font_metrics.js';
 
 /** stroke_font.cpp's LEGACY_FACTOR and font_metrics.h's m_InterlinePitch. */
 const CPP_PITCH = 1.68 * 0.9583;

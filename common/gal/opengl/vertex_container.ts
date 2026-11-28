@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gal/opengl/vertex_container.h` + `.cpp`, `noncached_container.h` + `.cpp`,
@@ -13,8 +13,8 @@
 import { checkGlError } from './utils.js';
 import { VERTEX_SIZE, VERTEX_STORAGE } from './vertex_common.js';
 import type { VERTEX_ITEM } from './vertex_item.js';
-import { STD_MULTIMAP } from '@ziroeda/libc/multimap.js';
-import { wxASSERT } from '@ziroeda/wx/wx_assert.js';
+import { STD_MULTIMAP } from '@vyzorix/libc/multimap.js';
+import { wxASSERT } from '@vyzorix/wx/wx_assert.js';
 
 export abstract class VERTEX_CONTAINER {
   ///< Free space left in the container, expressed in vertices

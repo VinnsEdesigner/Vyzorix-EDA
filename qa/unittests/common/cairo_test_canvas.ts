@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A recording Canvas 2D context for the Cairo GAL tests: Node has no canvas and
  * happy-dom's is a stub, so every call and every property set is logged, and
@@ -16,7 +16,7 @@ import {
   type CAIRO_SURFACE_BACKING,
   type CANVAS_2D,
   cairo_set_surface_factory,
-} from '@ziroeda/cairo/cairo.js';
+} from '@vyzorix/cairo/cairo.js';
 
 export type LogEntry = [string, ...unknown[]];
 

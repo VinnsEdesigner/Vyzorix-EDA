@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * ROUTER_TOOL on TOOL_MANAGER (router_tool.cpp): the routing actions arm
@@ -7,12 +7,12 @@
  * it or Esc abandons the head, and the via and layer commands move the head
  * between copper layers mid-route.
  */
-import type { DIALOG_PNS_DIFF_PAIR_DIMENSIONS } from '@ziroeda/pcbnew/dialogs/dialog_pns_diff_pair_dimensions.js';
-import type { DIALOG_TRACK_VIA_SIZE } from '@ziroeda/pcbnew/dialogs/dialog_track_via_size.js';
+import type { DIALOG_PNS_DIFF_PAIR_DIMENSIONS } from '@vyzorix/pcbnew/dialogs/dialog_pns_diff_pair_dimensions.js';
+import type { DIALOG_TRACK_VIA_SIZE } from '@vyzorix/pcbnew/dialogs/dialog_track_via_size.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   AS_GLOBAL,
   BUT_RIGHT,
@@ -22,16 +22,16 @@ import {
   TA_MOUSE_MOTION,
   TC_COMMAND,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { CornerMode } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { DRC_ENGINE } from '@ziroeda/pcbnew/drc/drc_engine.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PnsMode, type RoutingSettings } from '@ziroeda/pcbnew/router/pns_routing_settings.js';
-import { VIA_DIMENSION } from '@ziroeda/pcbnew/board_design_settings.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { CornerMode } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { DRC_ENGINE } from '@vyzorix/pcbnew/drc/drc_engine.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PnsMode, type RoutingSettings } from '@vyzorix/pcbnew/router/pns_routing_settings.js';
+import { VIA_DIMENSION } from '@vyzorix/pcbnew/board_design_settings.js';
 import {
   DEFAULT_ROUTER_SIZES,
   sizesAddLayerPair,
@@ -39,17 +39,17 @@ import {
   sizesGetLayerBottom,
   sizesGetLayerTop,
   sizesPairedLayer,
-} from '@ziroeda/pcbnew/router/pns_router.js';
-import { copySizes } from '@ziroeda/pcbnew/router/pns_tool_base.js';
+} from '@vyzorix/pcbnew/router/pns_router.js';
+import { copySizes } from '@vyzorix/pcbnew/router/pns_tool_base.js';
 import {
   ACT_CustomTrackWidth,
   ACT_PlaceThroughVia,
   ACT_SwitchCornerModeToNext,
   ROUTER_TOOL,
-} from '@ziroeda/pcbnew/router/router_tool.js';
+} from '@vyzorix/pcbnew/router/router_tool.js';
 import { MM, mm, mouse, type TOOL_HARNESS, toolHarness } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
-import type { DIALOG_PNS_SETTINGS } from '@ziroeda/pcbnew/dialogs/dialog_pns_settings.js';
+import type { DIALOG_PNS_SETTINGS } from '@vyzorix/pcbnew/dialogs/dialog_pns_settings.js';
 
 /** Two pads of N1 on F.Cu, 10 mm apart, and a lone pad of N2. */
 const BOARD_TEXT = `(kicad_pcb (version 20241229) (generator "pcbnew")

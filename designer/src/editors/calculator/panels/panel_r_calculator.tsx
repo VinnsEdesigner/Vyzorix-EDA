@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Resistor Calculator" panel, approximate a required value with 2 to 4
@@ -14,7 +14,7 @@
  * below carrying `r_calculator_help.md` verbatim.
  */
 
-import { RadioButton, TextCtrl } from '@ziroeda/wx/controls.js';
+import { RadioButton, TextCtrl } from '@vyzorix/wx/controls.js';
 import { type JSX, useState } from 'react';
 import {
   ESERIES,
@@ -25,11 +25,11 @@ import {
   type Resistance,
   resApproximationText,
   resEquivCalc,
-} from '@ziroeda/pcb_calculator';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
+} from '@vyzorix/pcb_calculator';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
 import { parseNum } from '../fields.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // The resistor calculator offers only the coarser series (E1…E24).
 const R_SERIES = ESERIES.filter((e) => e.id <= ESeriesId.E24);

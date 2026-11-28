@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `UNIT_BINDER` — one numeric entry that follows the frame's display unit.
@@ -27,8 +27,8 @@
  * is what lets the numbers be tested without a DOM.
  */
 
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   DoubleValueFromStringIn,
   FromUserUnit,
@@ -40,8 +40,8 @@ import { type EdaIuScale, SCH_IU_PER_MM, drawSheetIUScale } from '../index.js';
 import { COORD_TYPES_T, type ORIGIN_TRANSFORMS } from '../origin_transforms.js';
 import type { StatusUnits } from './kistatusbar_format.js';
 import { INDETERMINATE_ACTION, INDETERMINATE_STATE } from './ui_common.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `EDA_UNITS`, restricted to the three a drawing frame's toolbar offers. Same

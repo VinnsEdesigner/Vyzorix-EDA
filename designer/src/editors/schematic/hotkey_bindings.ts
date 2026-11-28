@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * User hotkey bindings: rebinding a key, and clearing one.
@@ -38,7 +38,7 @@ import {
   eventFromCombo,
   RESERVED_HOTKEYS,
   isReservedHotkey,
-} from '@ziroeda/common/hotkeys_basic_keys.js';
+} from '@vyzorix/common/hotkeys_basic_keys.js';
 
 export { type KeyLike, comboFromEvent, eventFromCombo, RESERVED_HOTKEYS, isReservedHotkey };
 

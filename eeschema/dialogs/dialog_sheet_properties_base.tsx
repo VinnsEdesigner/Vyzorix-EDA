@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SHEET_PROPERTIES_BASE` (eeschema/dialogs/dialog_sheet_properties_base.cpp): the sizer
@@ -8,12 +8,12 @@
  * The behaviour is DIALOG_SHEET_PROPERTIES's.
  */
 import type { JSX, ReactNode } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { ColorSwatch } from '@ziroeda/common/widgets/color_swatch.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { Infobar } from '@ziroeda/common/widgets/wx_infobar.js';
-import { type CHECK, CheckBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { ColorSwatch } from '@vyzorix/common/widgets/color_swatch.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { Infobar } from '@vyzorix/common/widgets/wx_infobar.js';
+import { type CHECK, CheckBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -24,7 +24,7 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   SizerItem,
@@ -32,9 +32,9 @@ import {
   StaticBoxSizer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The two tooltips the base sets on the exclusion boxes. */
 const EXCLUDE_FROM_BOM_TIP =

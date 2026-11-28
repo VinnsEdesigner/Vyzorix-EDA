@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `schErcLines`, the script API's ERC: ERC_TESTER on a schematic loaded on its own, its errors
  * and warnings read back with the items named the way the AI bridge reads them - a pin as
@@ -7,11 +7,11 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { schErcLines } from '@ziroeda/eeschema/sch_script_api.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { schErcLines } from '@vyzorix/eeschema/sch_script_api.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

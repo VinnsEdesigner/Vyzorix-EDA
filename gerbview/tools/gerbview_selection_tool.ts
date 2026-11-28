@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/tools/gerbview_selection_tool.cpp` + `.h`:
@@ -9,16 +9,16 @@
  * double click zooms to fit.
  */
 
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { unescapeString as UnescapeString } from '@ziroeda/common/string_utils.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_TOOL } from '@ziroeda/common/tool/selection_tool.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { unescapeString as UnescapeString } from '@vyzorix/common/string_utils.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_TOOL } from '@vyzorix/common/tool/selection_tool.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_LEFT,
   BUT_MIDDLE,
@@ -29,19 +29,19 @@ import {
   MD_SHIFT,
   TA_UNDO_REDO_PRE,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { GBR_NETINFO_TYPE } from '@ziroeda/common/gbr_netlist_metadata.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { GBR_NETINFO_TYPE } from '@vyzorix/common/gbr_netlist_metadata.js';
 import { GERBER_COLLECTOR } from '../gerber_collectors.js';
 import type { GERBER_DRAW_ITEM } from '../gerber_draw_item.js';
 import type { GERBVIEW_FRAME } from '../gerbview_frame.js';
 import { GERBVIEW_ACTIONS } from './gerbview_actions.js';
 import { GERBVIEW_SELECTION } from './gerbview_selection.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The "Highlight" submenu: for a single selected item, the component, net,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Schematic Editor > Colors — `PANEL_EESCHEMA_COLOR_SETTINGS`
@@ -22,9 +22,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { COLOR_LAYERS } from '@ziroeda/designer/src/editors/schematic/prefs/schColorLayers.js';
-import { colorThemeOptions } from '@ziroeda/common/dialogs/panel_color_settings.js';
-import { COLOR_PREVIEW_SCHEMATIC } from '@ziroeda/designer/src/editors/schematic/prefs/color_preview_schematic.js';
+import { COLOR_LAYERS } from '@vyzorix/designer/src/editors/schematic/prefs/schColorLayers.js';
+import { colorThemeOptions } from '@vyzorix/common/dialogs/panel_color_settings.js';
+import { COLOR_PREVIEW_SCHEMATIC } from '@vyzorix/designer/src/editors/schematic/prefs/color_preview_schematic.js';
 
 const CSS = readFileSync(resolve(process.cwd(), '../common/widgets/shell.css'), 'utf8');
 

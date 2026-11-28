@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME`'s undo and redo (eeschema/symbol_editor/symbol_editor_undo_redo.cpp): the
@@ -10,10 +10,10 @@
  * mixin, applied to SYMBOL_EDIT_FRAME by symbol_edit_frame.ts (the pattern of
  * schematic_undo_redo.ts). Each method takes `this: SYMBOL_EDIT_FRAME`.
  */
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import { UR_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import { UR_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import type { SYMBOL_EDIT_FRAME } from './symbol_edit_frame.js';
 

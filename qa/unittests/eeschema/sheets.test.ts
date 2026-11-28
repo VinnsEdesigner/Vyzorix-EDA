@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hierarchical sheets: SCH_SHEET parsing/round-trip, sheet-pin connectivity,
  * and the project hierarchy helpers (SCH_SHEET_LIST equivalent).
  */
 import { describe, it, expect } from 'vitest';
-import { parse, serialize } from '@ziroeda/sexpr/index.js';
-import { readSchematic, writeSchematic } from '@ziroeda/eeschema';
+import { parse, serialize } from '@vyzorix/sexpr/index.js';
+import { readSchematic, writeSchematic } from '@vyzorix/eeschema';
 import {
   buildSheetTree,
   findRootFile,
   repairPageNumbersOnLoad,
   sheetFile,
   sheetName,
-} from '@ziroeda/eeschema/project.js';
-import { comparePageNum } from '@ziroeda/eeschema/sch_sheet_path.js';
+} from '@vyzorix/eeschema/project.js';
+import { comparePageNum } from '@vyzorix/eeschema/sch_sheet_path.js';
 import { existsSync, readFileSync } from 'node:fs';
-import { moveItems } from '@ziroeda/eeschema/tools/move.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { moveItems } from '@vyzorix/eeschema/tools/move.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const SHEET = `(sheet (at 100 50) (size 40 30)
   (stroke (width 0.1524) (type solid)) (fill (color 255 255 194 1.0))

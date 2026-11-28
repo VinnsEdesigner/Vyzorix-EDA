@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ENV_VAR` (include/env_vars.h, common/env_vars.cpp): the environment
@@ -8,9 +8,9 @@
  */
 import { GetMajorMinorPatchTuple } from './build_version.js';
 import type { ENV_VAR_MAP } from './settings/environment.js';
-import { wxGetEnv } from '@ziroeda/wx/utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxGetEnv } from '@vyzorix/wx/utils.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export namespace ENV_VAR {
   /**

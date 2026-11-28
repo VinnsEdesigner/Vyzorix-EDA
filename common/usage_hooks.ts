@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * A browser-only seam with no KiCad counterpart (KiCad collects no usage counts).
  *
- * ZiroEDA's anonymous usage counts (designer/src/telemetry/usage.ts) listen here for the
+ * Vyzorix EDA's anonymous usage counts (designer/src/telemetry/usage.ts) listen here for the
  * few things only common/ sees first, such as an edit landing on a frame's undo list.
  * Nothing is sent from this module: with no listener every call does nothing, and what
  * a listener receives is a name and plain numbers or labels, never project content.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LINE_STYLE`, the dash pattern of a stroke — KiCad's `common/stroke_params.h`.
@@ -148,18 +148,18 @@ import {
   ANGLE_360,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ClipLine } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { type SHAPE, SHAPE_TYPE, SHAPE_TYPE_asString } from '@ziroeda/kimath/src/geometry/shape.js';
-import type { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import type { SHAPE_RECT } from '@ziroeda/kimath/src/geometry/shape_rect.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import type { SHAPE_SIMPLE } from '@ziroeda/kimath/src/geometry/shape_simple.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { hypot } from '@ziroeda/libc/libm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ClipLine } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { type SHAPE, SHAPE_TYPE, SHAPE_TYPE_asString } from '@vyzorix/kimath/src/geometry/shape.js';
+import type { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import type { SHAPE_RECT } from '@vyzorix/kimath/src/geometry/shape_rect.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import type { SHAPE_SIMPLE } from '@vyzorix/kimath/src/geometry/shape_simple.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { hypot } from '@vyzorix/libc/libm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { type Color4d, COLOR4D_UNSPECIFIED } from './gal/color4d.js';
 import { type DSNLEXER, T } from './dsnlexer.js';
 import { type EdaIuScale, FormatInternalUnits } from './eda_units.js';
@@ -168,8 +168,8 @@ import type { OUTPUTFORMATTER } from './richio.js';
 import { FormatDouble2Str } from './string_utils.js';
 import type { UNITS_PROVIDER } from './units_provider.js';
 import { MSG_PANEL_ITEM } from './widgets/msgpanel.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `LINE_STYLE_DESC`. */
 export interface LINE_STYLE_DESC_T {

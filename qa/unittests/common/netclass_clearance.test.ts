@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `netClassClearanceMM` — the clearance the DRC engine resolves for a net.
@@ -18,8 +18,8 @@ import {
   netClassClearanceMM,
   netClassHumanReadableName,
   resolveEffectiveNetClass,
-} from '@ziroeda/common/project/net_settings.js';
-import type { NetClass, NetClassesData } from '@ziroeda/common/project/net_settings.js';
+} from '@vyzorix/common/project/net_settings.js';
+import type { NetClass, NetClassesData } from '@vyzorix/common/project/net_settings.js';
 
 const cls = (name: string, clearance: string): ReturnType<typeof blankNetClass> => ({
   ...blankNetClass(name),

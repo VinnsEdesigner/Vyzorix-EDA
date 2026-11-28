@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The zoom actions' hotkeys are this platform's, not macOS's.
@@ -24,7 +24,7 @@
  * (which has no key) and Ctrl++ under `zoomIn` (whose key is F1).
  */
 import { describe, expect, it } from 'vitest';
-import { HOTKEYS } from '@ziroeda/designer/src/editors/schematic/hotkeys.js';
+import { HOTKEYS } from '@vyzorix/designer/src/editors/schematic/hotkeys.js';
 
 /** The row for an action id, or a failure naming what is actually there. */
 function row(id: string) {

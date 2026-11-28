@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::MEANDER_PLACER_BASE` — what the single-track, differential-pair and
@@ -69,13 +69,13 @@
  * {@link chainSplitRange} — the meander placers are their only callers.
  *
  * The full porting spec, with `file:line` for every claim, is
- * `/var/tmp/ziro-router-specs/pns_meander_placer_impl.md`.
+ * `/var/tmp/vyzorix-router-specs/pns_meander_placer_impl.md`.
  */
 import { PnsConstraintType } from './pns_node.js';
 import { PnsKind } from './pns_item.js';
 import type { PnsLineChain } from './pns_line.js';
 import { MeanderType, copyMeanderSettings, defaultMeanderSettings } from './pns_meander.js';
-import { segDistanceToPoint, segNearestPoint } from '@ziroeda/kimath/src/geometry/seg.js';
+import { segDistanceToPoint, segNearestPoint } from '@vyzorix/kimath/src/geometry/seg.js';
 import type { MeanderPlacer, MeanderSettings, MeanderShape, MeanderedLine } from './pns_meander.js';
 import type { PnsConstraint } from './pns_node.js';
 import type { NetHandle } from './pns_item.js';
@@ -85,7 +85,7 @@ import type { PnsNode } from './pns_node.js';
 import type { PnsSegment } from './pns_segment.js';
 import type { PnsSolid } from './pns_solid.js';
 import type { Seg } from './pns_line.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ---------------------------------------------------------------------------
 // The world outside the router core (pns_router.h, pns_topology.h)
@@ -227,7 +227,7 @@ export interface MeanderPlacerHost {
 export {
   segDistanceToPoint,
   segNearestPoint,
-} from '@ziroeda/kimath/src/geometry/seg.js';
+} from '@vyzorix/kimath/src/geometry/seg.js';
 
 /** `SEG::Side( aP )` — the sign of the cross product, `+1`/`0`/`-1`. */
 export function segSide(aSeg: Seg, aP: Vec2): number {

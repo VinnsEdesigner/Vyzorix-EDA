@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Hotkey List's inventory, which is collected from the menu builders and
@@ -17,17 +17,17 @@ import {
   filterHotkeys,
   hotkeyConflicts,
   type HotkeySection,
-} from '@ziroeda/designer/src/ui/hotkeys_inventory.js';
-import { HOTKEYS, actionName } from '@ziroeda/designer/src/editors/schematic/hotkeys.js';
+} from '@vyzorix/designer/src/ui/hotkeys_inventory.js';
+import { HOTKEYS, actionName } from '@vyzorix/designer/src/editors/schematic/hotkeys.js';
 import {
   APP_ORDER,
   APP_REGISTRIES,
   SECTION_NAMES,
   hasRegistry,
   qualify,
-} from '@ziroeda/designer/src/ui/hotkey_apps.js';
-import { buildManagerMenus } from '@ziroeda/designer/src/home/menubar.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/designer/src/ui/hotkey_apps.js';
+import { buildManagerMenus } from '@vyzorix/designer/src/home/menubar.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 
 const sections: HotkeySection[] = buildHotkeySections();
 const rows = sections.flatMap((s) => s.entries);

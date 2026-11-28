@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Every colour in the app is picked through the one `COLOR_SWATCH`.
@@ -22,8 +22,8 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { color4dToItemColor, itemColorToColor4d } from '@ziroeda/eeschema/dialogs/item_color.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { color4dToItemColor, itemColorToColor4d } from '@vyzorix/eeschema/dialogs/item_color.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
 /** The Drawing Sheet Editor's screens, beside KiCad's `pagelayout_editor/`. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * NETINFO_LIST: the board's net table. Counterpart: `pcbnew/netinfo_list.cpp` (NETINFO_LIST) and
@@ -12,7 +12,7 @@
  * what these helpers do, keeping `Board.nets` and `Board.source` in lockstep.
  */
 
-import { unescapeString, wxSplit } from '@ziroeda/common/string_utils.js';
+import { unescapeString, wxSplit } from '@vyzorix/common/string_utils.js';
 import { NETINFO_ITEM, type NETNAMES_MAP, type NETCODES_MAP } from './netinfo_item.js';
 import type { BOARD } from './board.js';
 import { BOARD_ITEM } from './board_item.js';

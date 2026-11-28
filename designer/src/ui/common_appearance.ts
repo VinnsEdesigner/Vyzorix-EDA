@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_BASE_FRAME::CommonSettingsChanged` (`common/eda_base_frame.cpp:959-995`),
@@ -30,7 +30,7 @@
  * reader is the stylesheet come through here.
  */
 import { settings } from '../prefs/settings.js';
-import { setZoomCorrection } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { setZoomCorrection } from '@vyzorix/common/widgets/kistatusbar_format.js';
 
 /**
  * `appearance.toolbar_icon_size`'s range, `PARAM<int>( …, 24, 16, 64 )`
@@ -40,7 +40,7 @@ import { setZoomCorrection } from '@ziroeda/common/widgets/kistatusbar_format.js
 export const TOOLBAR_ICON_MIN = 16;
 export const TOOLBAR_ICON_MAX = 64;
 
-export { TOOLBAR_ICON_SIZES } from '@ziroeda/common/dialogs/panel_common_settings.js';
+export { TOOLBAR_ICON_SIZES } from '@vyzorix/common/dialogs/panel_common_settings.js';
 
 /**
  * Push the appearance settings the stylesheet reads onto `root`.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What `PANEL_SYM_LIB_TABLE` (eeschema/dialogs/panel_sym_lib_table.cpp) and
@@ -35,7 +35,7 @@
  *  - The page shown first is the project's, as this dialog always opened.
  */
 import { type JSX, type ReactNode, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
 import { DIALOG_EDIT_LIBRARY_TABLES } from './dialog_edit_library_tables.js';
 import { DIALOG_PLUGIN_OPTIONS } from './dialog_plugin_options.js';
 import {
@@ -79,12 +79,12 @@ import {
 } from '../libraries/library_table.js';
 import { PgmOrNull } from '../pgm_base.js';
 import type { KICAD_SETTINGS } from '../settings/kicad_settings.js';
-import { wxICON_ERROR, wxOK } from '@ziroeda/wx/defs.js';
+import { wxICON_ERROR, wxOK } from '@vyzorix/wx/defs.js';
 import type { WX_GRID } from '../widgets/wx_grid.js';
-import { wxAuiNotebook } from '@ziroeda/wx/aui_notebook.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxAuiNotebook } from '@vyzorix/wx/aui_notebook.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `m_pluginChoices`: the formats this build reads (see the file comment). */
 const PLUGIN_CHOICES = ['KiCad'];

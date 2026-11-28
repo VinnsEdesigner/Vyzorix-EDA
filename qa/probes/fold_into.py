@@ -94,7 +94,7 @@ def main(helper, target):
             if spec.startswith('.') and resolves_to(f, spec, helper):
                 new = os.path.relpath(stem(target) + '.js', os.path.dirname(f))
                 return m.group(1) + (new if new.startswith('.') else './' + new) + m.group(3)
-            if spec.startswith('@ziroeda/') and spec.endswith(h_js.split('/', 1)[-1]) and stem(spec).endswith(stem(helper).split('/', 1)[-1]):
+            if spec.startswith('@vyzorix/') and spec.endswith(h_js.split('/', 1)[-1]) and stem(spec).endswith(stem(helper).split('/', 1)[-1]):
                 # Re-express the TARGET's path from the package root: a target
                 # in another directory of the package (dialogs/x -> ./x) must
                 # not keep the helper's directory (09-26: dialog_shim).

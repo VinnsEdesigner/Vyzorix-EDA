@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A board editor without the window, for driving pcbnew's tools through the
@@ -8,32 +8,32 @@
  * invoked as `PCB_EDIT_FRAME::setupTools` leaves it, and the TOOL_EVENTs the
  * dispatcher makes.
  */
-import type { PCB_BASE_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_base_edit_frame.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import type { TOOL_BASE } from '@ziroeda/common/tool/tool_base.js';
-import { AS_GLOBAL, BUT_LEFT, TC_MOUSE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
+import type { PCB_BASE_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import type { TOOL_BASE } from '@vyzorix/common/tool/tool_base.js';
+import { AS_GLOBAL, BUT_LEFT, TC_MOUSE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import type {
   TOOL_MANAGER,
   TOOL_MANAGER_VIEW_CONTROLS,
-} from '@ziroeda/common/tool/tool_manager.js';
-import { wxMenuEvent, wxMenuEventType } from '@ziroeda/wx/menu.js';
-import { VC_SETTINGS } from '@ziroeda/common/view/view_controls.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import { PCB_SELECTION_TOOL } from '@ziroeda/pcbnew/tools/pcb_selection_tool.js';
+} from '@vyzorix/common/tool/tool_manager.js';
+import { wxMenuEvent, wxMenuEventType } from '@vyzorix/wx/menu.js';
+import { VC_SETTINGS } from '@vyzorix/common/view/view_controls.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import { PCB_SELECTION_TOOL } from '@vyzorix/pcbnew/tools/pcb_selection_tool.js';
 import type { TEST_PCB_FRAME } from './test_pcb_frame.js';
 
 export const MM = 1_000_000;

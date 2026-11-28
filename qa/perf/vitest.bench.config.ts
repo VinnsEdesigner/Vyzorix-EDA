@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The perf harness runs under its own config so `*.bench.tsx` files stay out of
  * the CI gate (`vitest run` at the qa root collects `*.test.*` only) while still

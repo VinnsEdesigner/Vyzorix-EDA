@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZOOM_CORRECTION_CTRL` (common/widgets/zoom_correction_ctrl.cpp) — the whole
@@ -34,12 +34,12 @@
  * as a ratio to the reference pixel, and the page is never told the physical
  * size of anything. So Detect is the best guess and the ruler is the answer.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useEffect, useId, useRef, useState, type JSX } from 'react';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { SpinCtrl } from '@ziroeda/wx/spin_ctrl.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { SpinCtrl } from '@vyzorix/wx/spin_ctrl.js';
 import { GAL_SCREEN_DPI } from './kistatusbar_format.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `ADVANCED_CFG::m_ScreenDPI`, whose default is 91

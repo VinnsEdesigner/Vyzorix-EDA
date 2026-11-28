@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Display Options —
@@ -40,11 +40,11 @@
  * KiCad's own struct instead of like its negation.
  */
 import type { JSX } from 'react';
-import { Check, Group, Num, Radio } from '@ziroeda/common/dialogs/pref_controls.js';
-import { PanelGalOptions } from '@ziroeda/common/dialogs/panel_gal_options.js';
+import { Check, Group, Num, Radio } from '@vyzorix/common/dialogs/pref_controls.js';
+import { PanelGalOptions } from '@vyzorix/common/dialogs/panel_gal_options.js';
 import type { GBR_PREFS_CONTEXT } from '../gerbview.js';
 import { GBR_PAGE_SIZE_CHOICES, OPACITY_RANGE } from './panel_gerbview_display_options.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function PanelGerbviewDisplayOptions({ ctx }: { ctx: GBR_PREFS_CONTEXT }): JSX.Element {
   const { gerbview, upGbr } = ctx;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/libeval_compiler/libeval_compiler.h` +
@@ -23,8 +23,8 @@
  */
 import { DoubleValueFromString, type EdaUnits } from '../eda_units.js';
 import { wildCompareString } from '../string_utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export const TR_OP_BINARY_MASK = 0x200;
 export const TR_OP_UNARY_MASK = 0x100;

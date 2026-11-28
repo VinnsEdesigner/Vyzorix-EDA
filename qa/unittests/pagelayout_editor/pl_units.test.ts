@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The small units of pagelayout_editor/, against their C++:
@@ -15,19 +15,19 @@
  *       row's enable condition from setupUIConditions.
  */
 import { describe, expect, it } from 'vitest';
-import { DS_ITEM_TYPE } from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DRAW_ITEM_LINE } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { type TOOL_ACTION, TOOLBAR_STATE } from '@ziroeda/common/tool/tool_action.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { DS_ITEM_TYPE } from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DRAW_ITEM_LINE } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { type TOOL_ACTION, TOOLBAR_STATE } from '@vyzorix/common/tool/tool_action.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   doReCreateMenuBar,
   type PlEditorMenuHandlers,
-} from '@ziroeda/pagelayout_editor/menubar.js';
-import { SaveFileAs } from '@ziroeda/pagelayout_editor/pl_editor.js';
-import { PL_EDITOR_SETTINGS } from '@ziroeda/pagelayout_editor/pl_editor_settings.js';
-import { PL_ACTIONS } from '@ziroeda/pagelayout_editor/tools/pl_actions.js';
-import { PL_SELECTION } from '@ziroeda/pagelayout_editor/tools/pl_selection.js';
+} from '@vyzorix/pagelayout_editor/menubar.js';
+import { SaveFileAs } from '@vyzorix/pagelayout_editor/pl_editor.js';
+import { PL_EDITOR_SETTINGS } from '@vyzorix/pagelayout_editor/pl_editor_settings.js';
+import { PL_ACTIONS } from '@vyzorix/pagelayout_editor/tools/pl_actions.js';
+import { PL_SELECTION } from '@vyzorix/pagelayout_editor/tools/pl_selection.js';
 
 describe('PL_ACTIONS', () => {
   it('names the actions as the C++ does', () => {

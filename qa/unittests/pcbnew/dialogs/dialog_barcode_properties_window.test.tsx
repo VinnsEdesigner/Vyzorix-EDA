@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_BARCODE_PROPERTIES's window (dialog_barcode_properties.cpp) on its base: OnUpdateUI's
@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   type BarcodeValues,
   DialogBarcodeProperties,
-} from '@ziroeda/pcbnew/dialogs/dialog_barcode_properties.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_barcode_properties.js';
 
 afterEach(cleanup);
 

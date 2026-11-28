@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_FP_EDIT_PAD_TABLE` (`pcbnew/dialogs/dialog_fp_edit_pad_table.cpp` +
@@ -24,36 +24,36 @@
  */
 import { type JSX, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { DIALOG_FP_EDIT_PAD_TABLE_BASE } from './dialog_fp_edit_pad_table_base.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { type EdaUnits, pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { strNumCmp } from '@ziroeda/common/string_utils.js';
-import { PIN_NUMBERS } from '@ziroeda/common/pin_numbers.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { type EdaUnits, pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { strNumCmp } from '@vyzorix/common/string_utils.js';
+import { PIN_NUMBERS } from '@vyzorix/common/pin_numbers.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
 import {
   GRID_CELL_MARK_AS_NULLABLE,
   GRID_CELL_TEXT_EDITOR,
-} from '@ziroeda/common/widgets/grid_text_helpers.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
+} from '@vyzorix/common/widgets/grid_text_helpers.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_SELECT_CELL,
   type wxGridEvent,
   wxGridCellAttr,
   wxGridStringTable,
-} from '@ziroeda/wx/grid.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { Vec2 as VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/wx/grid.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { Vec2 as VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { FOOTPRINT } from '../footprint.js';
 import { PAD } from '../pad.js';
 import { PAD_ATTRIB, PAD_SHAPE, PADSTACK } from '../padstack.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `DIALOG_FP_EDIT_PAD_TABLE::COLS`: column indices (after adding the Type column). */
 export enum COLS {

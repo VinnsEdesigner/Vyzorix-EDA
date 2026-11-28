@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The project tree's Version Control submenu as drawn: a flyout off the popup (the shared menu's
  * own), whose rows reach the host by id, and whose greyed rows reach nothing.
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ProjectTreePane } from '@ziroeda/designer/src/home/project_tree_pane.js';
-import type { VcsMenuState } from '@ziroeda/designer/src/home/project_tree_menu.js';
+import { ProjectTreePane } from '@vyzorix/designer/src/home/project_tree_pane.js';
+import type { VcsMenuState } from '@vyzorix/designer/src/home/project_tree_menu.js';
 
 afterEach(cleanup);
 

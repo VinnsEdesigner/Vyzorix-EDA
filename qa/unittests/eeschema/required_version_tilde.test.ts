@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Empty property values are valid": before 20250318 a file wrote an empty
@@ -7,9 +7,9 @@
  * 20250318, sch_io_kicad_sexpr_parser.cpp:1105 for library symbols, :2327
  * for schematic fields). From 20250318 on, "~" is a literal tilde.
  */
-import { parse } from '@ziroeda/sexpr/index.js';
-import { serialize } from '@ziroeda/sexpr/serializer.js';
-import { readSchematic, readSymbolLib, writeSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { serialize } from '@vyzorix/sexpr/serializer.js';
+import { readSchematic, readSymbolLib, writeSchematic } from '@vyzorix/eeschema';
 import { describe, expect, it } from 'vitest';
 
 const sheet = (version: number): string => `(kicad_sch (version ${version}) (generator eeschema)

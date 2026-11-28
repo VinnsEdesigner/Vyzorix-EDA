@@ -31,7 +31,7 @@ for i in 0 1 2 3; do node convert.mjs --batch step glb $i 4 & done; wait
 cat glb/failed-*.log 2>/dev/null  # should be empty
 
 # 3. Upload to the R2 bucket (keys = <Lib>.3dshapes/<Model>.glb at bucket root)
-rclone copy glb r2:ziro-3dmodels --transfers 16
+rclone copy glb r2:vyzorix-3dmodels --transfers 16
 
 # 4. Write the catalogue the app serves itself (DIALOG_MIGRATE_3D_MODELS's
 #    STEP_CATALOG: a bucket cannot be listed from a page)

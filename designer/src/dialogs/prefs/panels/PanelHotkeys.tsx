@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Hotkeys — `PANEL_HOTKEYS_EDITOR`, which the base frame adds
@@ -11,7 +11,7 @@
  * It keeps its own props rather than taking the whole working copy.
  */
 import type { JSX } from 'react';
-import { PanelHotkeysEditor } from '@ziroeda/common/dialogs/panel_hotkeys_editor.js';
+import { PanelHotkeysEditor } from '@vyzorix/common/dialogs/panel_hotkeys_editor.js';
 import { buildHotkeySections } from '../../../ui/hotkeys_inventory.js';
 import type { PrefsContext } from '../types.js';
 

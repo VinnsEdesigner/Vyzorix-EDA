@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The autoplacer's STRUCTURE, pinned against `eeschema/autoplace_fields.cpp`
@@ -12,11 +12,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema/sch_io/sexpr/read-schematic.js';
-import { autoplacedFields } from '@ziroeda/eeschema/autoplace_fields.js';
-import type { Schematic, SchSymbol, LibSymbol } from '@ziroeda/eeschema/types.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema/sch_io/sexpr/read-schematic.js';
+import { autoplacedFields } from '@vyzorix/eeschema/autoplace_fields.js';
+import type { Schematic, SchSymbol, LibSymbol } from '@vyzorix/eeschema/types.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   symbolOrientation,
   SYM_MIRROR_X,
@@ -25,7 +25,7 @@ import {
   SYM_ORIENT_90,
   SYM_ORIENT_180,
   SYM_ORIENT_270,
-} from '@ziroeda/kimath/src/transform.js';
+} from '@vyzorix/kimath/src/transform.js';
 
 const OPTS = { allowRejustify: true, alignToGrid: true };
 

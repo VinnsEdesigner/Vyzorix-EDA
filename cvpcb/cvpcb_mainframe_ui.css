@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
-   Copyright (C) 2026 ZiroEDA and contributors.
+   Copyright (C) 2026 Vyzorix EDA and contributors.
    Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 
    Assign Footprints (CVPCB_MAINFRAME): the three list panes with their wxAUI
@@ -239,7 +239,7 @@
      qa/probes/cvpcb_listbox_probe.cpp ("aui pane border size 1"). */
   border: 1px solid var(--chrome-border);
   /* A window's frame and its drop shadow are the window manager's, not the
-     app's: the same two tokens `.ze-modal` reads, so every ZiroEDA window is
+     app's: the same two tokens `.ze-modal` reads, so every Vyzorix EDA window is
      decorated once. A local shadow here is drift by definition. */
   border-radius: var(--window-radius) var(--window-radius) 0 0;
   box-shadow: var(--window-shadow);

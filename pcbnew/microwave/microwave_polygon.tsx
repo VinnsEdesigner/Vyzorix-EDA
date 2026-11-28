@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/microwave/microwave_polygon.cpp`: `MWAVE_POLYGONAL_SHAPE_DLG`'s
@@ -18,12 +18,12 @@
  * (or the previous call's scale, since the statics persist) sets the size.
  */
 import { type JSX, useRef, useState } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { unitEntryText, unitEntryValue } from '@ziroeda/common/dialogs/dialog_unit_entry.js';
-import type { EdaIuScale } from '@ziroeda/common/eda_units.js';
-import { type EdaUnits, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import { Button, RadioBox, StaticText, TextCtrl } from '@ziroeda/wx/controls.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { unitEntryText, unitEntryValue } from '@vyzorix/common/dialogs/dialog_unit_entry.js';
+import type { EdaIuScale } from '@vyzorix/common/eda_units.js';
+import { type EdaUnits, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import { Button, RadioBox, StaticText, TextCtrl } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxALL,
@@ -32,26 +32,26 @@ import {
   wxLEFT,
   wxRIGHT,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
+} from '@vyzorix/wx/defs.js';
 import {
   BoxSizer,
   SizerItem,
   StaticBoxSizer,
   StdDialogButtonSizer,
   StretchSpacer,
-} from '@ziroeda/wx/sizer.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { STROKE_PARAMS, LINE_STYLE } from '@ziroeda/common/stroke_params.js';
+} from '@vyzorix/wx/sizer.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { STROKE_PARAMS, LINE_STYLE } from '@vyzorix/common/stroke_params.js';
 import type { FOOTPRINT } from '../footprint.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
 import { ADD_MODE } from '../board_item_container.js';
 import { createBaseFootprint } from './microwave_footprint.js';
 import type { MICROWAVE_HOST } from './microwave_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `g_PolyShapeType`: the dialog's `wxRadioBox` selection. */
 export enum MWAVE_POLY_SHAPE_TYPE {

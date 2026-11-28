@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BOARD::GetLayerName / LayerName — the name a layer wears in front of the
@@ -10,10 +10,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GetLayerName, LayerName } from '@ziroeda/common/layer_ids.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { GetLayerName, LayerName } from '@vyzorix/common/layer_ids.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const demo = (): BOARD =>
   ParseBoard(

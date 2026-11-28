@@ -93,11 +93,11 @@ progress_reporter_base	-	already common/widgets/progress_reporter_base.ts
 # tool_cursors SelectionFilterPanel selection_filter_panel
 # stay in designer (the app, KiCad's kicad/; or import designer's prefs/home/editors):
 # about_titles AccountButton action_catalogue browser_hotkeys browser_reserved HomeLink hotkey_apps
-# hotkey_list_action hotkeys_inventory StorageBanner SaveIndicator saveIndicator.css ZiroLogo
+# hotkey_list_action hotkeys_inventory StorageBanner SaveIndicator saveIndicator.css VyzorixLogo
 # toolbar_bitmaps toolbarIcons icons.tsx ErrorBoundary errorBoundary.css file_chooser.css
 # common_appearance dialog_hotkey_list kicursors TextFormatBar useToolbarEntries view_controls
 # ReadOnlyNotice dialog_control_state useDialogControl
-toolbarIcons.ts	bitmap_store.ts	common/bitmap_store.cpp (name → bitmap, over @ziroeda/bitmaps_png)
+toolbarIcons.ts	bitmap_store.ts	common/bitmap_store.cpp (name → bitmap, over @vyzorix/bitmaps_png)
 toolbar_bitmaps.ts	bitmap_store_actions.ts	ours: tool id → BITMAPS name (each TOOL_ACTION's .Icon())
 browser_reserved.ts	browser_reserved.ts	ours: the combos the browser keeps
 browser_hotkeys.ts	browser_hotkeys.ts	ours: the browser's own key handling

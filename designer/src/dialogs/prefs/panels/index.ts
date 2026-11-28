@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The generic pages' factory.
@@ -11,12 +11,12 @@
  * same factory shape so the shell has exactly one way to reach a page, and so
  * that adding a generic page and adding an editor page are the same edit.
  */
-import { PanelCommonSettings } from '@ziroeda/common/dialogs/panel_common_settings.js';
-import { PanelMouseSettings } from '@ziroeda/common/dialogs/panel_mouse_settings.js';
+import { PanelCommonSettings } from '@vyzorix/common/dialogs/panel_common_settings.js';
+import { PanelMouseSettings } from '@vyzorix/common/dialogs/panel_mouse_settings.js';
 import { PanelHotkeys } from './PanelHotkeys.js';
-import { PanelSpacemouse } from '@ziroeda/common/dialogs/panel_spacemouse.js';
-import { PanelGitRepos } from '@ziroeda/common/dialogs/git/panel_git_repos.js';
-import { PanelMaintenance } from '@ziroeda/common/dialogs/panel_maintenance.js';
+import { PanelSpacemouse } from '@vyzorix/common/dialogs/panel_spacemouse.js';
+import { PanelGitRepos } from '@vyzorix/common/dialogs/git/panel_git_repos.js';
+import { PanelMaintenance } from '@vyzorix/common/dialogs/panel_maintenance.js';
 import {
   resetCommonPanel,
   resetGitPanel,
@@ -25,7 +25,7 @@ import {
   resetSpacemousePanel,
 } from './resets.js';
 import type { PrefsPanelFactory, PrefsPanelModule } from '../types.js';
-import type { PrefsPageId } from '@ziroeda/common/frame_type.js';
+import type { PrefsPageId } from '@vyzorix/common/frame_type.js';
 
 export const createPrefsPanel: PrefsPanelFactory = (id: PrefsPageId): PrefsPanelModule | null => {
   switch (id) {

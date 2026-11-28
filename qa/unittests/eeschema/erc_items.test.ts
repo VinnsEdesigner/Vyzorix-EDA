@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Violation Severity list must stay identical to KiCad's, the same rules,
@@ -13,7 +13,7 @@
  * error and then names the exceptions.
  */
 import { describe, it, expect } from 'vitest';
-import { DEFAULT_SEVERITIES, ERC_ITEMS, type ErcCode } from '@ziroeda/eeschema/erc/erc_settings.js';
+import { DEFAULT_SEVERITIES, ERC_ITEMS, type ErcCode } from '@vyzorix/eeschema/erc/erc_settings.js';
 
 const UPSTREAM: [group: string, key: string, title: string, severity: string][] = [
   ['Connections', 'pin_not_connected', 'Pin not connected', 'error'],

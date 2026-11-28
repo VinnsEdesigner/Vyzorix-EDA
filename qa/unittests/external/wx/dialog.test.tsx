@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * wxDialog's wxEVT_CHAR_HOOK: the window sees a key before the focused control does, even a
  * control that stops the key's propagation; a key the hook consumes never reaches the control.
  */
-import { Dialog } from '@ziroeda/wx/dialog.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
+import { Dialog } from '@vyzorix/wx/dialog.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the Drawing Sheet Editor says when you use its File menu.
@@ -34,7 +34,7 @@ import {
   dsSaveBecomesSaveAs,
   dsUnableToLoadMsg,
   dsUnableToWriteMsg,
-} from '@ziroeda/pagelayout_editor/files.js';
+} from '@vyzorix/pagelayout_editor/files.js';
 
 /** The sheet that was open in the driven session. */
 const SHEET = '/home/akshay/pl_audit_home/sheets/probe.kicad_wks';
@@ -204,7 +204,7 @@ describe('the seams the strings above have to reach', () => {
     // The whole call, not the phrase: the phrase survives in the JSX comment
     // that records why the status write was wrong, and `statements` cannot see
     // inside a `{/* … */}` block's continuation lines.
-    expect(statements(EDITOR, "setStatus('ZiroEDA Drawing Sheet Editor')")).toHaveLength(0);
+    expect(statements(EDITOR, "setStatus('Vyzorix EDA Drawing Sheet Editor')")).toHaveLength(0);
     expect(statements(EDITOR, 'frame.SetAboutPresenter(() => setAboutOpen(true));')).toHaveLength(
       1,
     );

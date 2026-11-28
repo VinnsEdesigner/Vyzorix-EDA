@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/settings/aui_settings.cpp` + `include/settings/aui_settings.h`: how
@@ -11,7 +11,7 @@
  * perspective, which nothing here writes as JSON.
  */
 
-import type { wxPoint } from '@ziroeda/wx/dc.js';
+import type { wxPoint } from '@vyzorix/wx/dc.js';
 import type { JsonValue } from './json_settings_internals.js';
 
 /** `wxSize`: `x` is the width and `y` the height, as wx's own members are. */

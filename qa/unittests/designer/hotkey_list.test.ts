@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Hotkey List's contents, counterpart `ACTIONS::listHotKeys` /
@@ -21,10 +21,10 @@ import {
   buildHotkeyList,
   hotkeysMissingFromList,
   menuShortcutsMissingFromList,
-} from '@ziroeda/designer/src/editors/schematic/hotkey_list.js';
-import { HOTKEYS, HOTKEY_SECTIONS } from '@ziroeda/designer/src/editors/schematic/hotkeys.js';
-import { buildMenus, TOOL_HOTKEYS } from '@ziroeda/eeschema/menubar.js';
-import type { Menu } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/designer/src/editors/schematic/hotkey_list.js';
+import { HOTKEYS, HOTKEY_SECTIONS } from '@vyzorix/designer/src/editors/schematic/hotkeys.js';
+import { buildMenus, TOOL_HOTKEYS } from '@vyzorix/eeschema/menubar.js';
+import type { Menu } from '@vyzorix/wx/menu.js';
 
 const handlers = new Proxy({}, { get: () => () => {} }) as Parameters<typeof buildMenus>[0];
 const menus = (): Menu[] => buildMenus(handlers);

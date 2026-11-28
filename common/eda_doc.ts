@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/eda_doc.h` + `common/eda_doc.cpp`: `GetAssociatedDocument`, which
@@ -18,10 +18,10 @@
 import { ExpandEnvVarSubstitutions, ExpandTextVars, type TextVarResolverFn } from './common.js';
 import { DisplayErrorMessage } from './confirm.js';
 import { type EMBEDDED_FILES, KiCadUriPrefix } from './embedded_files.js';
-import { wxFileExists, wxNormalizePath, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { wxLaunchDefaultBrowser } from '@ziroeda/wx/utils.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxFileExists, wxNormalizePath, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { wxLaunchDefaultBrowser } from '@vyzorix/wx/utils.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `wxTheMimeTypesManager->GetFileTypeFromExtension()` with `EDAfallbacks`

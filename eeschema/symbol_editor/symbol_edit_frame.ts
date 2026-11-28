@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDIT_FRAME` (eeschema/symbol_editor/symbol_edit_frame.h), on
@@ -8,35 +8,35 @@
  * reaches them through {@link SYMBOL_EDIT_FRAME_HOOKS}.
  */
 import type { LIB_SYMBOL } from '../lib_symbol.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { EDITOR_CONDITIONS } from '@ziroeda/common/tool/editor_conditions.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { EDITOR_CONDITIONS } from '@vyzorix/common/tool/editor_conditions.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { EMBED_TOOL } from '@ziroeda/common/tool/embed_tool.js';
-import { PICKER_TOOL } from '@ziroeda/common/tool/picker_tool.js';
-import { PROPERTIES_TOOL } from '@ziroeda/common/tool/properties_tool.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import { RSTRING_T } from '@ziroeda/common/project.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { EMBED_TOOL } from '@vyzorix/common/tool/embed_tool.js';
+import { PICKER_TOOL } from '@vyzorix/common/tool/picker_tool.js';
+import { PROPERTIES_TOOL } from '@vyzorix/common/tool/properties_tool.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import { RSTRING_T } from '@vyzorix/common/project.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   ENVVARS_CHANGED,
   type TOOLS_HOLDER_INPUT_SETTINGS,
-} from '@ziroeda/common/tool/tools_holder.js';
-import type { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import type { wxEvent } from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/common/tool/tools_holder.js';
+import type { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import type { wxEvent } from '@vyzorix/wx/wx_event.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import { SCH_SCREEN } from '../sch_screen.js';
 import { SCH_ACTIONS } from '../tools/sch_actions.js';
@@ -48,44 +48,44 @@ import { SYMBOL_EDITOR_EDIT_TOOL } from '../tools/symbol_editor_edit_tool.js';
 import { SYMBOL_EDITOR_CONTROL } from '../tools/symbol_editor_control.js';
 import { SYMBOL_EDITOR_PIN_TOOL } from '../tools/symbol_editor_pin_tool.js';
 import { SYMBOL_EDITOR_DRAWING_TOOLS } from '../tools/symbol_editor_drawing_tools.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
-import { wxID_CANCEL } from '@ziroeda/wx/menu.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
+import { wxID_CANCEL } from '@vyzorix/wx/menu.js';
 import { SYMBOL_EDITOR_MOVE_TOOL } from '../tools/symbol_editor_move_tool.js';
-import { LIBRARY_EDITOR_CONTROL } from '@ziroeda/common/tool/library_editor_control.js';
+import { LIBRARY_EDITOR_CONTROL } from '@vyzorix/common/tool/library_editor_control.js';
 import { LIB_SYMBOL_LIBRARY_MANAGER } from './lib_symbol_library_manager.js';
-import { wxCopyFile, wxFileExists, wxRemoveFile } from '@ziroeda/wx/filefn.js';
-import { niluuid, type KIID } from '@ziroeda/common/kiid.js';
+import { wxCopyFile, wxFileExists, wxRemoveFile } from '@vyzorix/wx/filefn.js';
+import { niluuid, type KIID } from '@vyzorix/common/kiid.js';
 import {
   DisplayErrorMessage,
   ShowKicadMessageDialog,
   type UnsavedChangesResult,
-} from '@ziroeda/common/confirm.js';
+} from '@vyzorix/common/confirm.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { NormalizePath } from '@ziroeda/common/env_paths.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { NormalizePath } from '@vyzorix/common/env_paths.js';
 import {
   GetUseGlobalTable,
   MakeFileDlgHookNewLibrary,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
 import {
   KiCadSymbolLibFileExtension,
   kicadSymbolLibWildcard,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
-import { wxICON_ERROR, wxOK } from '@ziroeda/wx/defs.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
+import { wxICON_ERROR, wxOK } from '@vyzorix/wx/defs.js';
 import { SCH_IO_MGR } from '../sch_io/sch_io_mgr.js';
-import type { wxFileDialogCustomizeHook } from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
+import type { wxFileDialogCustomizeHook } from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
 import { SYMBOL_EDITOR_UNDO_REDO_MIXIN } from './symbol_editor_undo_redo.js';
 import { SYMBOL_EDITOR_FILES_MIXIN, SYMBOL_EDITOR_MIXIN } from './symbol_editor.js';
 import { SYMBOL_EDITOR_IMPORT_EXPORT_MIXIN } from './symbol_editor_import_export.js';
 import { SYMBOL_EDITOR_PLOTTER_MIXIN } from './symbol_editor_plotter.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { SCH_FIELD } from '../sch_field.js';
 import type { SCH_ITEM } from '../sch_item.js';
@@ -96,16 +96,16 @@ import {
   symbolEditorKifaceSettings,
   type SymbolEditorSettings,
 } from './symbol_editor_settings.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { LIB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { LIB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
 import { SCH_BASE_FRAME } from '../sch_base_frame.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export interface SYMBOL_EDIT_FRAME_HOOKS {
   /**

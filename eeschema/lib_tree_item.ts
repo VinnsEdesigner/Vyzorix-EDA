@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIB_TREE_ITEM` (include/lib_tree_item.h:40-88) — everything the library tree
@@ -32,10 +32,10 @@
 // SCH_BASE_FRAME is still being defined.
 import { readSymbolLib } from './sch_io/sexpr/read-schematic.js';
 import type { LibSymbol } from './types.js';
-import { parse, type PruneOptions } from '@ziroeda/sexpr';
+import { parse, type PruneOptions } from '@vyzorix/sexpr';
 import { symbolChooserFields } from './lib_symbol.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { type SearchTerm, searchTerm } from '@ziroeda/common/eda_pattern_match.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { type SearchTerm, searchTerm } from '@vyzorix/common/eda_pattern_match.js';
 
 /** One symbol, reduced to what `LIB_TREE_ITEM` exposes. */
 export interface LibTreeItem {

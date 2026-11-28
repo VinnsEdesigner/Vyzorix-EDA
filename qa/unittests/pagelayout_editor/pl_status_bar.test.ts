@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pl_editor sizes its own status-bar panes, and not the way every other draw
@@ -26,10 +26,10 @@ import { fileURLToPath } from 'node:url';
 import {
   PL_EDITOR_STATUS_TEMPLATES,
   plCoordFields,
-} from '@ziroeda/pagelayout_editor/pl_editor_frame.js';
-import { formatG } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { mmToIU } from '@ziroeda/common';
-import { STATUS_FIELD_TEMPLATES } from '@ziroeda/common/widgets/kistatusbar_field.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_frame.js';
+import { formatG } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { mmToIU } from '@vyzorix/common';
+import { STATUS_FIELD_TEMPLATES } from '@vyzorix/common/widgets/kistatusbar_field.js';
 
 describe('the pl_editor dims[] table', () => {
   it('sizes pane 5 for the longest coordinate origin, not for "Inches"', () => {

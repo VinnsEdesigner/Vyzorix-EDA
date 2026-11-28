@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_COMPONENT. Counterpart: `pcbnew/netlist_reader/pcb_component.{h,cpp}`.
@@ -7,7 +7,7 @@
  * The PCB-specific extension of COMPONENT that owns the FOOTPRINT loaded for
  * its FPID (`std::unique_ptr<FOOTPRINT> m_footprint` upstream).
  */
-import { COMPONENT } from '@ziroeda/common/netlist_reader/netlist.js';
+import { COMPONENT } from '@vyzorix/common/netlist_reader/netlist.js';
 import type { FOOTPRINT } from '../footprint.js';
 
 export class PCB_COMPONENT extends COMPONENT {

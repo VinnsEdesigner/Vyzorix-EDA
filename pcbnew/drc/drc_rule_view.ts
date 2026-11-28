@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Custom design rules: the `.kicad_dru` model and its parser.
@@ -21,9 +21,9 @@
  *     (constraint <type> [(min <v>)] [(max <v>)] [(opt <v>)] | <enum> | "<expr>"))
  */
 
-import { parse } from '@ziroeda/sexpr/index.js';
-import { head, isList, type SList, type SNode } from '@ziroeda/sexpr/types.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { head, isList, type SList, type SNode } from '@vyzorix/sexpr/types.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
 
 /** DRC_CONSTRAINT_T. Only the names appearing in `.kicad_dru` are listed. */
 export type DrcConstraintType =

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/settings/layer_settings_utils.cpp` + its header: the names the
@@ -12,7 +12,7 @@
  * *string* is `ly_points`, and that is what a file carries.
  */
 import { GAL_LAYER_ID, GAL_SET } from '../layer_id.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export enum VISIBILITY_LAYER {
   TRACKS = 0,

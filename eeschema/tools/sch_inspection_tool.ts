@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_INSPECTION_TOOL` (eeschema/tools/sch_inspection_tool.{h,cpp}): ERC dialog and marker
@@ -9,21 +9,21 @@
  * The ERC dialog, the bus syntax help and the diff's canvas are the window's; the frame hands
  * them over (SCH_EDIT_FRAME::GetErcDialog and friends).
  */
-import type { BOOK_REPORTER_PANEL } from '@ziroeda/common/dialogs/dialog_book_reporter.js';
-import type { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { GetAssociatedDocument } from '@ziroeda/common/eda_doc.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { RC_ITEM } from '@ziroeda/common/rc_item.js';
-import { EscapeHTML } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { GetMsgPanelDisplayUuid, MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { BOOK_REPORTER_PANEL } from '@vyzorix/common/dialogs/dialog_book_reporter.js';
+import type { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { GetAssociatedDocument } from '@vyzorix/common/eda_doc.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { RC_ITEM } from '@vyzorix/common/rc_item.js';
+import { EscapeHTML } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { GetMsgPanelDisplayUuid, MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { ERCE_T } from '../erc/erc_settings.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
@@ -35,14 +35,14 @@ import type { SCH_MARKER } from '../sch_marker.js';
 import { SCH_SYMBOL } from '../sch_symbol.js';
 import { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { CheckLibSymbol } from '../symbol_checker.js';
-import { DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import { SYMBOL_DIFF_WIDGET } from '../widgets/symbol_diff_widget.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_CONDITIONS, SCH_SELECTION_TOOL } from './sch_selection_tool.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class SCH_INSPECTION_TOOL extends SCH_TOOL_BASE<SCH_BASE_FRAME> {
   constructor() {

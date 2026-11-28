@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The model side of DIALOG_LABEL_PROPERTIES: a label's orientation
@@ -8,10 +8,10 @@
  * (SCH_SCREEN::GetLabelOrientationForPoint).
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { serialize } from '@ziroeda/sexpr/serializer.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { makeLabel, makeWire } from '@ziroeda/eeschema/tools/build.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { serialize } from '@vyzorix/sexpr/serializer.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { makeLabel, makeWire } from '@vyzorix/eeschema/tools/build.js';
 import {
   SPIN_ANGLE,
   cleanLabelFields,
@@ -21,12 +21,12 @@ import {
   setNodeFields,
   spinOfAngle,
   wireLabelDriverName,
-} from '@ziroeda/eeschema/tools/label_properties.js';
-import { pinSpinStyle } from '@ziroeda/eeschema/symb_transforms_utils.js';
-import { computeNetlist } from '@ziroeda/eeschema/connectivity/nets.js';
-import { makeLabel as buildLabel } from '@ziroeda/eeschema/tools/build.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/label_properties.js';
+import { pinSpinStyle } from '@vyzorix/eeschema/symb_transforms_utils.js';
+import { computeNetlist } from '@vyzorix/eeschema/connectivity/nets.js';
+import { makeLabel as buildLabel } from '@vyzorix/eeschema/tools/build.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const SHEET = `(kicad_sch (version 20250114) (generator "eeschema")
   (global_label "VCC" (shape input) (at 50 50 0)

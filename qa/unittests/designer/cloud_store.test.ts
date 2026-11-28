@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The cloud commit protocol, exercised against a transport that fails.
@@ -28,9 +28,9 @@ import {
   cloudListMeta,
   cloudUpsert,
   setCloudBackend,
-} from '@ziroeda/designer/src/cloud/cloudStore.js';
-import { blobPath, sha256Hex } from '@ziroeda/designer/src/cloud/blobStore.js';
-import type { CloudBackend, ProjectRow } from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/cloudStore.js';
+import { blobPath, sha256Hex } from '@vyzorix/designer/src/cloud/blobStore.js';
+import type { CloudBackend, ProjectRow } from '@vyzorix/designer/src/cloud/backend.js';
 
 const USER = 'user-1';
 

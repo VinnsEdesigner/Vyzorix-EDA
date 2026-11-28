@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_ZONES` (pcbnew/dialogs/panel_setup_zones.cpp): Board Setup's default properties for
@@ -7,7 +7,7 @@
  * selector, on PANEL_SETUP_ZONES_BASE.
  */
 import type { JSX } from 'react';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import type { BOARD } from '../board.js';
 import { ORPHANED_NET } from '../netinfo.js';
 import { ZONE_SETTINGS } from '../zone_settings.js';

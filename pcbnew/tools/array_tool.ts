@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ARRAY_TOOL` (pcbnew/tools/array_tool.cpp): Create Array, in the board and the footprint
@@ -7,14 +7,14 @@
  * since it can ask to pick a point; the frame draws it (ARRAY_TOOL_FRAME) and answers with the
  * options its OK left, or null - and `onDialogClosed` does the work in one BOARD_COMMIT.
  */
-import type { ARRAY_OPTIONS } from '@ziroeda/common/array_options.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { ARRAY_PAD_NUMBER_PROVIDER } from '../array_pad_number_provider.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import { DIALOG_CREATE_ARRAY } from '../dialogs/dialog_create_array.js';
@@ -27,9 +27,9 @@ import { BOARD_REANNOTATE_TOOL } from './board_reannotate_tool.js';
 import { PCB_SELECTION } from './pcb_selection.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `TransformItem` (array_tool.cpp:44-50): move the item by the array

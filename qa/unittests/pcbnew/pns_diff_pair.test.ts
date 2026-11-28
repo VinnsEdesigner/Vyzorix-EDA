@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The differential-pair geometry: how a pair leaves a pad, a via or an existing
@@ -44,16 +44,16 @@ import {
   segCollinear,
   segIntersect,
   segIntersectLines,
-} from '@ziroeda/pcbnew/router/pns_diff_pair.js';
-import { segApproxParallel, segLineProject } from '@ziroeda/kimath/src/geometry/seg.js';
-import { RangedNum } from '@ziroeda/pcbnew/router/ranged_num.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { AngleType, Direction45 } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { Perpendicular, ResizeI } from '@ziroeda/kimath/src/math/vector2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/pcbnew/router/pns_diff_pair.js';
+import { segApproxParallel, segLineProject } from '@vyzorix/kimath/src/geometry/seg.js';
+import { RangedNum } from '@vyzorix/pcbnew/router/ranged_num.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { AngleType, Direction45 } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { Perpendicular, ResizeI } from '@vyzorix/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

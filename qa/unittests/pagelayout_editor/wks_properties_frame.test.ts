@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PROPERTIES_FRAME` (pagelayout_editor/dialogs/properties_frame.cpp) — which
@@ -24,7 +24,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_FONT_NAME, KICAD_FONT_NAME } from '@ziroeda/common/font/stroke_font.js';
+import { DEFAULT_FONT_NAME, KICAD_FONT_NAME } from '@vyzorix/common/font/stroke_font.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const read = (rel: string): string =>
@@ -160,7 +160,7 @@ describe('DSP-21 — the panel takes its metrics from the theme', () => {
   });
 
   it('marks the selected tab in the desktop accent, not in a blue of our own', () => {
-    // [px] sampled off ziro-dsp/shots/k_tab.png: rgb(238, 84, 31), which is
+    // [px] sampled off vyzorix-dsp/shots/k_tab.png: rgb(238, 84, 31), which is
     // --chrome-active (#e95420). This block carries no hex colour of its own.
     const CSS = read('../../../common/widgets/shell.css');
     const start = CSS.indexOf('---- Drawing Sheet Editor properties panel');

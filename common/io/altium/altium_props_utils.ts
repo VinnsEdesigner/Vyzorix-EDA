@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/altium/altium_props_utils.cpp`: typed reads out of an Altium
@@ -7,8 +7,8 @@
  * here a `Map<string, string>`.
  */
 
-import { ToCDoubleOk, atoi, strtodPrefix } from '@ziroeda/libc/stdlib.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import { ToCDoubleOk, atoi, strtodPrefix } from '@vyzorix/libc/stdlib.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 
 /** An Altium property record: `std::map<wxString, wxString>`. */
 export type ALTIUM_PROPS = Map<string, string>;

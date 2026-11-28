@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `COMMON_SETTINGS` (common/settings/common_settings.cpp): the one settings
@@ -13,7 +13,7 @@
  */
 import { ENV_VAR } from '../env_vars.js';
 import { PATHS } from '../paths.js';
-import { wxGetEnv } from '@ziroeda/wx/utils.js';
+import { wxGetEnv } from '@vyzorix/wx/utils.js';
 import { ENV_VAR_ITEM, type ENV_VAR_MAP } from './environment.js';
 import { deepMerge } from './json_settings.js';
 

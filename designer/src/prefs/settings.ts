@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Application settings, mirroring KiCad's JSON settings files.
@@ -24,28 +24,28 @@
  * there. That is that deployment's design, not a degraded hosted one.
  */
 
-import { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { AUI_PANELS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { setColorPickerTabStore } from '@ziroeda/common/dialogs/dialog_color_picker_tab.js';
-import type { RegulatorData } from '@ziroeda/pcb_calculator';
-import { defaultUnits } from '@ziroeda/common/settings/app_settings_units.js';
+import { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { AUI_PANELS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { setColorPickerTabStore } from '@vyzorix/common/dialogs/dialog_color_picker_tab.js';
+import type { RegulatorData } from '@vyzorix/pcb_calculator';
+import { defaultUnits } from '@vyzorix/common/settings/app_settings_units.js';
 import {
   DEFAULT_GRID_INDEX,
   GRID_SIZE_LIST,
   type GridEntry,
   type GridOverride,
   gridEntryOf,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
 import {
   normalizeToolbarSettings,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   DEFAULT_ROUTING_SETTINGS,
   writeRoutingSettings,
   type RoutingSettingsJson,
-} from '@ziroeda/pcbnew/router/pns_routing_settings.js';
+} from '@vyzorix/pcbnew/router/pns_routing_settings.js';
 
 // ----- COMMON_SETTINGS ---------------------------------------------------------
 
@@ -54,7 +54,7 @@ import {
 // COMMON_SETTINGS (common/settings/common_settings.cpp) lives in common/ since
 // 09-26, as upstream's does, so the Preferences panels in common/dialogs can
 // read it. Re-exported here for this module's callers.
-export * from '@ziroeda/common/settings/common_settings.js';
+export * from '@vyzorix/common/settings/common_settings.js';
 import {
   COMMON_DEFAULTS,
   type CommonSettings,
@@ -63,32 +63,32 @@ import {
   mergeCommon,
   migrateCommonSettings,
   normalizeDialogControls,
-} from '@ziroeda/common/settings/common_settings.js';
-export { deepMerge } from '@ziroeda/common/settings/json_settings.js';
-import { deepMerge } from '@ziroeda/common/settings/json_settings.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
-import { KICAD_SETTINGS } from '@ziroeda/common/settings/kicad_settings.js';
-import { EESCHEMA_DEFAULTS, type EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import { OnKifaceStart as eeschemaOnKifaceStart } from '@ziroeda/eeschema/eeschema.js';
+} from '@vyzorix/common/settings/common_settings.js';
+export { deepMerge } from '@vyzorix/common/settings/json_settings.js';
+import { deepMerge } from '@vyzorix/common/settings/json_settings.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
+import { KICAD_SETTINGS } from '@vyzorix/common/settings/kicad_settings.js';
+import { EESCHEMA_DEFAULTS, type EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import { OnKifaceStart as eeschemaOnKifaceStart } from '@vyzorix/eeschema/eeschema.js';
 import {
   FOOTPRINT_VIEWER_JSON_DEFAULTS,
   type FOOTPRINT_VIEWER_JSON_SETTINGS,
-} from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/pcbnew/pcbnew_settings.js';
 import {
   SYMBOL_EDITOR_DEFAULTS,
   type SymbolEditorSettings,
-} from '@ziroeda/eeschema/symbol_editor/symbol_editor_settings.js';
+} from '@vyzorix/eeschema/symbol_editor/symbol_editor_settings.js';
 import {
   SETTINGS_MANAGER,
   type SETTINGS_FILE,
   type SETTINGS_STORE,
-} from '@ziroeda/common/settings/settings_manager.js';
+} from '@vyzorix/common/settings/settings_manager.js';
 import {
   BITMAP2CMP_SETTINGS,
   type BITMAP2CMP_SETTINGS_JSON,
-} from '@ziroeda/bitmap2component/bitmap2cmp_settings.js';
+} from '@vyzorix/bitmap2component/bitmap2cmp_settings.js';
 
-export type { GridOverride } from '@ziroeda/common/settings/grid_settings_ui.js';
+export type { GridOverride } from '@vyzorix/common/settings/grid_settings_ui.js';
 
 // ----- PCBNEW_SETTINGS ---------------------------------------------------------
 
@@ -187,7 +187,7 @@ export interface PcbnewSettings {
    * which upstream builds as a NESTED_SETTINGS at exactly this path
    * (pns_tool_base.cpp:103), so the sub-keys are KiCad's own spellings; the
    * model, its defaults and the round-trip live in
-   * `@ziroeda/pcbnew/router/pns_routing_settings.ts`.
+   * `@vyzorix/pcbnew/router/pns_routing_settings.ts`.
    */
   tools: {
     pns: RoutingSettingsJson;
@@ -572,18 +572,18 @@ export const PCBNEW_DEFAULTS: PcbnewSettings = {
 export {
   type PlEditorSettings,
   PL_EDITOR_DEFAULTS,
-} from '@ziroeda/pagelayout_editor/pl_editor_settings.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_settings.js';
 import {
   type PlEditorSettings,
   PL_EDITOR_DEFAULTS,
-} from '@ziroeda/pagelayout_editor/pl_editor_settings.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_settings.js';
 
 // ----- SYMBOL_EDITOR_SETTINGS ("symbol_editor.json") ---------------------------
 
 // ----- GERBVIEW_SETTINGS ("gerbview.json") -------------------------------------
 
-export { type GerbviewSettings, GERBVIEW_DEFAULTS } from '@ziroeda/gerbview/gerbview_settings.js';
-import { type GerbviewSettings, GERBVIEW_DEFAULTS } from '@ziroeda/gerbview/gerbview_settings.js';
+export { type GerbviewSettings, GERBVIEW_DEFAULTS } from '@vyzorix/gerbview/gerbview_settings.js';
+import { type GerbviewSettings, GERBVIEW_DEFAULTS } from '@vyzorix/gerbview/gerbview_settings.js';
 
 // ----- FOOTPRINT_EDITOR_SETTINGS ("fpedit.json") -------------------------------
 
@@ -1502,7 +1502,7 @@ export interface PcbCalculatorRegulators {
   /**
    * The custom-regulator library.
    *
-   * ZiroEDA-only, and the one key in this file with no upstream counterpart.
+   * Vyzorix EDA-only, and the one key in this file with no upstream counterpart.
    * Upstream this is a `.pcbcalc` *file on disk* named by `data_file` and read
    * by `PANEL_REGULATOR::ReadDataFile` (datafile_read_write.cpp); a browser has
    * no disk, so the file's contents live here, next to the name that would have
@@ -1792,12 +1792,12 @@ export type Bitmap2CmpSettings = BITMAP2CMP_SETTINGS_JSON;
 /** The seven PARAM defaults, from the settings class itself. */
 export const BITMAP2CMP_DEFAULTS: Bitmap2CmpSettings = new BITMAP2CMP_SETTINGS().ToJson();
 
-// ----- PRIVACY (ZiroEDA-specific) -------------------------------------------------
+// ----- PRIVACY (Vyzorix EDA-specific) -------------------------------------------------
 
 /**
  * Not a KiCad settings mirror: KiCad is a desktop application and collects
  * nothing, so it has no equivalent. Kept in its own store rather than folded
- * into CommonSettings so `ziroeda.common` stays a faithful `common.json`.
+ * into CommonSettings so `vyzorix.common` stays a faithful `common.json`.
  */
 export interface PrivacySettings {
   /** Send anonymous crash reports. Opt-out: on by default. */
@@ -1836,25 +1836,25 @@ export const SETTINGS_VERSION = 9;
  * Four, not three, even though this shipped alongside v3's
  * `migrateBitmap2CmpKey`. A migration needs a version nobody has stamped yet:
  * anyone who ran a build carrying v3 but not this one already has `3` in
- * `ziroeda.settings_version`, so a `from < 3` gate would never fire for them
+ * `vyzorix.settings_version`, so a `from < 3` gate would never fire for them
  * and their custom regulators would be stranded — which is the one thing this
  * migration exists to prevent.
  */
-export const LEGACY_REGULATOR_KEY = 'ziro.calculator.regulators';
+export const LEGACY_REGULATOR_KEY = 'vyzorix.calculator.regulators';
 
 /**
  * The localStorage key the Image Converter's settings used before they became a
  * slice, and the only reason `migrateStored` does anything but load.
  *
  * They were always this object under always these key names — `bitmap2cmp.ts`
- * had ported `BITMAP2CMP_SETTINGS` faithfully — but under `ziroeda.bitmap2cmp`,
+ * had ported `BITMAP2CMP_SETTINGS` faithfully — but under `vyzorix.bitmap2cmp`,
  * which is the *class* name abbreviation rather than the settings *file*
  * basename every other slice is named for (`APP_SETTINGS_BASE(
  * "bitmap2component", … )`, bitmap2cmp_settings.cpp:33). Renaming it to match
  * would strand anyone who has already set a threshold, so the value moves with
  * the key.
  */
-export const LEGACY_BITMAP2CMP_KEY = 'ziroeda.bitmap2cmp';
+export const LEGACY_BITMAP2CMP_KEY = 'vyzorix.bitmap2cmp';
 
 /**
  * The settings *files*, in KiCad's sense: one independently stored,
@@ -1872,7 +1872,7 @@ export const LEGACY_BITMAP2CMP_KEY = 'ziroeda.bitmap2cmp';
  * `cloud/settingsSync.ts` for why the granularity matters and what it costs.
  *
  * `privacy` has no upstream counterpart (KiCad collects nothing), and is a file
- * of its own here for the reason `PRIVACY_DEFAULTS` gives: so `ziroeda.common`
+ * of its own here for the reason `PRIVACY_DEFAULTS` gives: so `vyzorix.common`
  * stays a faithful `common.json`.
  */
 export const SETTINGS_SLICES = [
@@ -1961,7 +1961,7 @@ export const toolbarSlice = (app: ToolbarApp): SettingsSlice => `${app}-toolbars
 export const sliceStorageKey = (slice: SettingsSlice): string => settingsStorageKey(slice);
 
 /** Where any settings file lives in localStorage, synced slice or not. */
-export const settingsStorageKey = (filename: string): string => `ziroeda.${filename}`;
+export const settingsStorageKey = (filename: string): string => `vyzorix.${filename}`;
 
 /**
  * Apply every correction newer than `from` to one stored eeschema settings
@@ -2112,7 +2112,7 @@ export function migrateBitmap2CmpKey(): boolean {
 }
 
 function migrateStored(): void {
-  const versionKey = 'ziroeda.settings_version';
+  const versionKey = 'vyzorix.settings_version';
   try {
     const from = Number(localStorage.getItem(versionKey) ?? '0');
     if (from >= SETTINGS_VERSION) return;
@@ -2128,7 +2128,7 @@ function migrateStored(): void {
         localStorage.setItem(sliceStorageKey(slice), JSON.stringify(s));
     }
 
-    // v3: `ziroeda.bitmap2cmp` -> `ziroeda.bitmap2component`.
+    // v3: `vyzorix.bitmap2cmp` -> `vyzorix.bitmap2component`.
     if (from < 3) migrateBitmap2CmpKey();
 
     // v4: the calculator's regulator library into `pcb_calculator.regulators`.
@@ -2240,8 +2240,8 @@ export function normalizeHotkeys(parsed: unknown): Record<string, string | null>
 }
 
 // A user theme file's shape is COLOR_SETTINGS', so it lives in common/settings.
-export type { UserColorTheme } from '@ziroeda/common/settings/color_theme_file.js';
-import type { UserColorTheme } from '@ziroeda/common/settings/color_theme_file.js';
+export type { UserColorTheme } from '@vyzorix/common/settings/color_theme_file.js';
+import type { UserColorTheme } from '@vyzorix/common/settings/color_theme_file.js';
 
 /**
  * `colors.themes`. Free-form for the same reason `colors.user` is: `deepMerge`
@@ -2274,7 +2274,7 @@ export function normalizeUserColors(parsed: unknown): Record<string, string> {
 
 /**
  * `SETTINGS_LOC::USER`'s directory, in a browser: one localStorage key per
- * settings file, `ziroeda.<basename>`. The {@link SETTINGS_STORE} the
+ * settings file, `vyzorix.<basename>`. The {@link SETTINGS_STORE} the
  * `SETTINGS_MANAGER` reads and writes through.
  *
  * Reads the global `localStorage` on every call rather than capturing it, so a
@@ -2427,11 +2427,11 @@ type SliceFiles = { [K in SettingsSlice]: SLICE_SETTINGS<SliceValues[K]> };
  * the strings.
  */
 export const LEGACY_KICAD_KEYS = {
-  leftWinWidth: 'ziro.leftWinWidth',
-  historyShown: 'ziroeda.localHistoryShown',
-  recentTemplates: 'ziro.recentTemplates',
-  templateFilter: 'ziro.templateFilterChoice',
-  templateWindowSize: 'ziro.templateWindowSize',
+  leftWinWidth: 'vyzorix.leftWinWidth',
+  historyShown: 'vyzorix.localHistoryShown',
+  recentTemplates: 'vyzorix.recentTemplates',
+  templateFilter: 'vyzorix.templateFilterChoice',
+  templateWindowSize: 'vyzorix.templateWindowSize',
 } as const;
 
 /**
@@ -2519,7 +2519,7 @@ export interface SliceStamp {
 }
 
 /** Where the stamps live. Deliberately not one of the slices: see `touch`. */
-const STAMPS_KEY = 'ziroeda.settings_sync';
+const STAMPS_KEY = 'vyzorix.settings_sync';
 
 function loadStamps(): Record<string, SliceStamp> {
   try {
@@ -2982,7 +2982,7 @@ export const settings = new SettingsManager();
 
 // `PGM_BASE` owns `COMMON_SETTINGS` upstream and the common dialogs reach it
 // through `Pgm()`. Installing the store here, where the settings live, is that
-// hand-over: any dialog in `@ziroeda/common` reads the same file as the app.
+// hand-over: any dialog in `@vyzorix/common` reads the same file as the app.
 
 setColorPickerTabStore({
   get: () => settings.common.color_picker.default_tab,

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Solder Mask/Paste: KiCad 10 enters the paste clearance and its
@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   type MaskPaste,
   PanelPcbMaskPaste,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_mask_and_paste.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_mask_and_paste.js';
 import { freshBoardSetup } from './board_setup_test_utils.js';
 
 afterEach(cleanup);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_EDIT_FRAME::KiwayMailIn`'s `MAIL_FP_EDIT` target
@@ -9,7 +9,7 @@
  * could not reach it; each expectation below is that rule applied by hand.
  */
 import { describe, expect, it } from 'vitest';
-import { fpTargetOf } from '@ziroeda/pcbnew/footprint_editor_utils.js';
+import { fpTargetOf } from '@vyzorix/pcbnew/footprint_editor_utils.js';
 
 describe('fpTargetOf', () => {
   it('names the library after its .pretty folder and the footprint after the file', () => {

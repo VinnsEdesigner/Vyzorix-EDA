@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_VIEWER_FRAME::AddFootprintToPCB` (footprint_viewer_frame.cpp:744-801)
@@ -9,24 +9,24 @@
  * committed — and the board editor is raised with `placeFootprint` posted.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { NETINFO_ITEM } from '@ziroeda/pcbnew/netinfo_item.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { FOOTPRINT_LIBRARY_STORE } from '@ziroeda/pcbnew/footprint_library_adapter.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { NETINFO_ITEM } from '@vyzorix/pcbnew/netinfo_item.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { FOOTPRINT_LIBRARY_STORE } from '@vyzorix/pcbnew/footprint_library_adapter.js';
 import {
   FOOTPRINT_VIEWER_FRAME,
   FPVIEWER_CONSTANTS,
   FPVIEWER_NO_BOARD,
   FPVIEWER_PLACEMENT_IN_PROGRESS,
-} from '@ziroeda/pcbnew/footprint_viewer_frame.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_CONTROL } from '@ziroeda/pcbnew/tools/pcb_control.js';
-import { PCB_VIEWER_TOOLS } from '@ziroeda/pcbnew/tools/pcb_viewer_tools.js';
+} from '@vyzorix/pcbnew/footprint_viewer_frame.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_CONTROL } from '@vyzorix/pcbnew/tools/pcb_control.js';
+import { PCB_VIEWER_TOOLS } from '@vyzorix/pcbnew/tools/pcb_viewer_tools.js';
 import { harnessCanvas, type HARNESS_MOUSE } from './support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 

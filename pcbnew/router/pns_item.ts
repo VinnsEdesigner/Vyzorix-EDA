@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The router's own copy of a board item, and the rule that decides whether two
@@ -50,12 +50,12 @@ import {
   collideShapeLists,
   getShapeCollider,
   locatingShapeCollider,
-} from '@ziroeda/kimath/src/geometry/shape_collisions.js';
+} from '@vyzorix/kimath/src/geometry/shape_collisions.js';
 import type { PnsRouterIface } from './pns_router.js';
 import type { CollisionNode, CollisionSearchContext, PnsRuleResolver } from './pns_node.js';
 import { PnsLayerRange } from './pns_layerset.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 // ----- nets --------------------------------------------------------------------
 
@@ -67,7 +67,7 @@ import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
  * The one piece of structure upstream *does* rely on is that a handle can be
  * null, and `if( net )` is how it asks. `null`/`undefined` are that null; every
  * other value, **including the number 0**, is a real handle. That matters: a
- * future router interface that maps Ziro's numeric net codes onto handles must
+ * future router interface that maps Vyzorix's numeric net codes onto handles must
  * not hand back `0` for "no net", or index buckets and same-net collision
  * skipping will both silently change behaviour.
  */

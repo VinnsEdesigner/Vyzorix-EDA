@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `(barcode …)` in and out of a `.kicad_pcb`.
@@ -22,19 +22,19 @@ import { describe, expect, it, vi } from 'vitest';
 // Every read assembles the barcode's symbol (`PCB_BARCODE::AssembleBarcode`,
 // the parser's last step), and a knockout QR takes a second or more.
 vi.setConfig({ testTimeout: 30_000 });
-import { head } from '@ziroeda/sexpr/index.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { GENERATOR } from '@ziroeda/common/generator.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { BARCODE_ECC_T, BARCODE_T, PCB_BARCODE } from '@ziroeda/pcbnew/pcb_barcode.js';
+import { head } from '@vyzorix/sexpr/index.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { GENERATOR } from '@vyzorix/common/generator.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { BARCODE_ECC_T, BARCODE_T, PCB_BARCODE } from '@vyzorix/pcbnew/pcb_barcode.js';
 import {
   FormatBoard,
   ParseBoard,
   ParseFootprintFile,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { flatText, writtenNode } from './support/written_node.js';
 
 const MM = (n: number): number => pcbIUScale.mmToIU(n);
@@ -56,7 +56,7 @@ const only = (b: BOARD): PCB_BARCODE => {
 const fpBarcodes = (fp: FOOTPRINT): PCB_BARCODE[] => barcodesOf(fp.GraphicalItems());
 
 describe('reading the tokens (parsePCB_BARCODE)', () => {
-  const FULL = `(at 20 30 45) (layer "F.SilkS") (size 8 8) (text "ZIRO-1")
+  const FULL = `(at 20 30 45) (layer "F.SilkS") (size 8 8) (text "VYZORIX-1")
     (text_height 1.5) (type qr) (ecc_level M) (hide no) (knockout yes)
     (margins 2 3) (uuid "aaaaaaaa-0000-0000-0000-000000000001")`;
 
@@ -68,7 +68,7 @@ describe('reading the tokens (parsePCB_BARCODE)', () => {
     expect(bc.GetLayer()).toBe(PCB_LAYER_ID.F_SilkS);
     expect(bc.GetWidth()).toBe(MM(8));
     expect(bc.GetHeight()).toBe(MM(8));
-    expect(bc.GetText()).toBe('ZIRO-1');
+    expect(bc.GetText()).toBe('VYZORIX-1');
     expect(bc.GetTextSize()).toBe(MM(1.5));
     expect(bc.GetKind()).toBe(BARCODE_T.QR_CODE);
     expect(bc.GetErrorCorrection()).toBe(BARCODE_ECC_T.M);
@@ -275,7 +275,7 @@ describe('round-tripping', () => {
     const src = `(kicad_pcb (version 20241229) (generator "${GENERATOR}")
     (layers (0 "F.Cu" signal) (2 "B.Cu" signal))
     (net 0 "")
-    (barcode (at 20 30 45) (layer "F.SilkS") (size 8 8) (text "ZIRO-1") (text_height 1.5)
+    (barcode (at 20 30 45) (layer "F.SilkS") (size 8 8) (text "VYZORIX-1") (text_height 1.5)
       (type qr) (ecc_level M) (hide no) (knockout yes) (margins 2 3)
       (uuid "aaaaaaaa-0000-0000-0000-000000000001"))
   )`;
@@ -283,7 +283,7 @@ describe('round-tripping', () => {
     // KiCad's formatter normalises the fixture on the first save; the second
     // save writes the same bytes, barcode included.
     const once = FormatBoard(ParseBoard(src));
-    expect(once).toContain('(text "ZIRO-1")');
+    expect(once).toContain('(text "VYZORIX-1")');
     expect(FormatBoard(ParseBoard(once))).toBe(once);
   });
 

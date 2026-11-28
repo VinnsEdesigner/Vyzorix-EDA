@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The eeschema end of `IFACE::PreloadLibraries` — what
@@ -28,10 +28,10 @@
  * assignment list and ERC's footprint tests stop waiting mid-work.
  */
 
-import type { Schematic } from '@ziroeda/eeschema';
+import type { Schematic } from '@vyzorix/eeschema';
 import { preloadBundle, preloadLibraries, workQueueAdapter } from '../../libraryPreload.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
 import { symbolPreloadWork } from './symbols/index.js';
 import { terminatePreloadPool } from './symbols/preload_pool.js';
 import { footprintPreloadWork } from '../../widgets/footprint_list.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/preview_items/simple_overlay_item.cpp` +
@@ -14,7 +14,7 @@ import { EDA_ITEM } from '../eda_item.js';
 import type { GAL } from '../gal/graphics_abstraction_layer.js';
 import { GAL_LAYER_ID } from '../layer_id.js';
 import type { VIEW } from '../view/view.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 
 /**
  * SIMPLE_OVERLAY_ITEM is class that represents a visual area drawn on

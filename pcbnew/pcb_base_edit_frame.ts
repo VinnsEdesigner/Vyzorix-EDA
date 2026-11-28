@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_BASE_EDIT_FRAME` (pcbnew/pcb_base_edit_frame.h/.cpp): the common base
@@ -12,9 +12,9 @@
  * doc comment for why this class can't just `extends` it directly the way
  * `PCB_BASE_FRAME` is extended.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import type { PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import type { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import type { PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import type { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { DIALOG_TEXT_PROPERTIES } from './dialogs/dialog_text_properties.js';
 import type { PCB_TABLECELL } from './pcb_tablecell.js';
 import {
@@ -63,8 +63,8 @@ export interface IMPORT_GRAPHICS_RESULT {
 import type { DIALOG_COPPER_ZONE } from './dialogs/dialog_copper_zones.js';
 import type { DIALOG_NON_COPPER_ZONES_EDITOR } from './dialogs/dialog_non_copper_zones_properties.js';
 import type { DIALOG_RULE_AREA_PROPERTIES } from './dialogs/dialog_rule_area_properties.js';
-import { ANGLE_90, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { applyMixins } from '@ziroeda/core/mixins.js';
+import { ANGLE_90, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
 import { DRC_ENGINE } from './drc/drc_engine.js';
 /**
  * Each `drc_test_provider_*.cpp` registers itself with a file-scope
@@ -76,15 +76,15 @@ import { DRC_ENGINE } from './drc/drc_engine.js';
  * so the providers are pulled in here.
  */
 import './browser/drc_test_providers.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { EVENTS } from '@ziroeda/common/tool/tool_event.js';
-import { DEFAULT_THEME, GetColorSettings } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { EVENTS } from '@vyzorix/common/tool/tool_event.js';
+import { DEFAULT_THEME, GetColorSettings } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 import type {
   LAYER_PRESET,
   PCB_SELECTION_FILTER_OPTIONS,
   VIEWPORT,
-} from '@ziroeda/common/project/board_project_settings.js';
+} from '@vyzorix/common/project/board_project_settings.js';
 import type { BOARD } from './board.js';
 import type { PCB_VIEW } from './pcb_view.js';
 import { PCB_BASE_FRAME } from './pcb_base_frame.js';
@@ -93,7 +93,7 @@ import { UNDO_REDO_MIXIN } from './undo_redo.js';
 import type { DIALOG_POSITION_RELATIVE } from './dialogs/dialog_position_relative.js';
 import type { DIALOG_OFFSET_ITEM } from './dialogs/dialog_offset_item.js';
 import type { DIALOG_CREATE_ARRAY } from './dialogs/dialog_create_array.js';
-import type { ARRAY_OPTIONS } from '@ziroeda/common/array_options.js';
+import type { ARRAY_OPTIONS } from '@vyzorix/common/array_options.js';
 
 /**
  * `APPEARANCE_CONTROLS` as the frame calls it (`pcbnew/widgets/appearance_controls.h`):

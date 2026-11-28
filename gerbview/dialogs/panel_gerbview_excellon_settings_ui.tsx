@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Gerber Viewer > Excellon Options —
@@ -47,7 +47,7 @@
  * (`panel_gerbview_excellon_settings.cpp:32-36`).
  */
 import type { JSX } from 'react';
-import { Group, Radio, Sel } from '@ziroeda/common/dialogs/pref_controls.js';
+import { Group, Radio, Sel } from '@vyzorix/common/dialogs/pref_controls.js';
 import type { GBR_PREFS_CONTEXT } from '../gerbview.js';
 import {
   EXCELLON_DIGIT_CHOICES,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/pads/sch_io_pads.cpp` / `.h`: `SCH_IO_PADS`, the PADS Logic ASCII schematic
@@ -9,27 +9,27 @@
  * `m_errorMessages` is an `unordered_map` upstream, so its reporting order is unspecified
  * there; ours reports in insertion order.
  */
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
 import {
   FromUTF8,
   GenerateDeterministicUuid,
   PadsLineStyleToKiCad,
-} from '@ziroeda/common/io/pads/pads_common.js';
-import { kiidFromString } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { RPT_SEVERITY_WARNING, type Severity } from '@ziroeda/common/reporter.js';
-import { STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/io/pads/pads_common.js';
+import { kiidFromString } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { RPT_SEVERITY_WARNING, type Severity } from '@vyzorix/common/reporter.js';
+import { STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { SYMBOL_LIBRARY_ADAPTER } from '../../libraries/symbol_library_adapter.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_JUNCTION } from '../../sch_junction.js';
@@ -53,9 +53,9 @@ import {
 } from './pads_sch_parser.js';
 import { PADS_SCH_SCHEMATIC_BUILDER } from './pads_sch_schematic_builder.js';
 import { PADS_SCH_SYMBOL_BUILDER } from './pads_sch_symbol_builder.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const isdigit = (c: string | undefined): boolean => c !== undefined && c >= '0' && c <= '9';
 const isalpha = (c: string | undefined): boolean =>

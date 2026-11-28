@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Automatic footprint association: the `.equ` file format and the match.
@@ -22,13 +22,13 @@
  *    the "not found in any of the project footprint libraries" branch instead
  *    of the one under test.
  */
-import { FOOTPRINT_LIST_IMPL } from '@ziroeda/pcbnew/footprint_info_impl.js';
+import { FOOTPRINT_LIST_IMPL } from '@vyzorix/pcbnew/footprint_info_impl.js';
 import { describe, it, expect } from 'vitest';
 import {
   type CvpcbComponent,
   emptyAssociations,
   footprintOf,
-} from '@ziroeda/cvpcb/cvpcb_mainframe.js';
+} from '@vyzorix/cvpcb/cvpcb_mainframe.js';
 import {
   automaticFootprintMatching,
   buildEquivalenceList,
@@ -41,7 +41,7 @@ import {
   parseEquivalenceFile,
   sortEquivalences,
   type FootprintEquivalence,
-} from '@ziroeda/cvpcb/auto_associate.js';
+} from '@vyzorix/cvpcb/auto_associate.js';
 
 const comp = (
   reference: string,

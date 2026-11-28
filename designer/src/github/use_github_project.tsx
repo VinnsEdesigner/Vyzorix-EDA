@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The project manager's Git commands, over GitHub: `PROJECT_TREE_PANE`'s `onGit*` handlers
@@ -12,17 +12,17 @@
  * order things happen in, the dialogs, and the store writes.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
-import { DIALOG_GIT_COMMIT } from '@ziroeda/common/dialogs/git/dialog_git_commit.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
+import { DIALOG_GIT_COMMIT } from '@vyzorix/common/dialogs/git/dialog_git_commit.js';
 import {
   DIALOG_GIT_SWITCH,
   type GitSwitchResult,
-} from '@ziroeda/common/dialogs/git/dialog_git_switch.js';
-import type { ProgressSnapshot } from '@ziroeda/common/widgets/progress_reporter_snapshot.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/common/dialogs/git/dialog_git_switch.js';
+import type { ProgressSnapshot } from '@vyzorix/common/widgets/progress_reporter_snapshot.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import type { PickedHomeFile } from '../home/files.js';
 import {
   deleteProjectPath,
@@ -233,7 +233,7 @@ export function useGithubProject(host: GithubProjectHost): GithubProject {
     };
   }, [userKey]);
 
-  // An install, or the person changing ZiroEDA's repositories on GitHub (in its window, or in a
+  // An install, or the person changing Vyzorix EDA's repositories on GitHub (in its window, or in a
   // tab of their own): what was listed is stale.
   useEffect(
     () =>
@@ -464,7 +464,7 @@ export function useGithubProject(host: GithubProjectHost): GithubProject {
               setNotice({
                 caption: _('Connect GitHub'),
                 message: _(
-                  'GitHub did not report ZiroEDA installed on any of your accounts. If you asked an organization to install it, connect again once its owners have approved it.',
+                  'GitHub did not report Vyzorix EDA installed on any of your accounts. If you asked an organization to install it, connect again once its owners have approved it.',
                 ),
               });
               return;
@@ -473,12 +473,12 @@ export function useGithubProject(host: GithubProjectHost): GithubProject {
               caption: _('Connect GitHub'),
               message: wxFormat(
                 _(
-                  'You are signed in to GitHub as %s, but ZiroEDA is not installed on your account yet.',
+                  'You are signed in to GitHub as %s, but Vyzorix EDA is not installed on your account yet.',
                 ),
                 info.login,
               ),
               detail: _(
-                'Installing it is where you choose which repositories ZiroEDA may use: all of them, or only the ones you select.',
+                'Installing it is where you choose which repositories Vyzorix EDA may use: all of them, or only the ones you select.',
               ),
               action: { label: _('Install on GitHub...'), run: () => connect(aThen, 'install') },
             });
@@ -511,13 +511,13 @@ export function useGithubProject(host: GithubProjectHost): GithubProject {
     setBranches([]);
     setNotice({
       caption: _('Disconnect GitHub'),
-      message: _('ZiroEDA is disconnected from GitHub on this device.'),
+      message: _('Vyzorix EDA is disconnected from GitHub on this device.'),
       detail:
         (problem
           ? `${wxFormat(_('GitHub could not be told to revoke the connection (%s), but this device no longer holds it.'), problem)}\n\n`
           : '') +
         _(
-          'ZiroEDA is still installed on GitHub. To uninstall it, or to change which repositories it may use, open your installed GitHub Apps.',
+          'Vyzorix EDA is still installed on GitHub. To uninstall it, or to change which repositories it may use, open your installed GitHub Apps.',
         ),
       link: { label: _('Installed GitHub Apps'), url: GITHUB_INSTALLATIONS_SETTINGS },
     });
@@ -568,7 +568,7 @@ export function useGithubProject(host: GithubProjectHost): GithubProject {
       const { setLoading } = hostRef.current;
       setLoading({
         title: _('Push to GitHub'),
-        label: _('Listing the repositories ZiroEDA can use...'),
+        label: _('Listing the repositories Vyzorix EDA can use...'),
       });
       try {
         setPushRepos((await appRepos()).repos);

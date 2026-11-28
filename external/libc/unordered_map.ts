@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `std::unordered_map<std::string, T>` as libstdc++ (GCC 13, the toolchain KiCad 10.0.6 is
  * built with here) keeps one, for the places KiCad's output order IS that map's iteration

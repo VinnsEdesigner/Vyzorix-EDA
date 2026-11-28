@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The stock-catalogue bundle store, against a real IndexedDB.
@@ -16,14 +16,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // fflate is a `designer` dependency and does not resolve from `qa`, so the
 // fixtures are built with the app's own wrappers around it — which also means
 // they exercise the same writer the real bundle is read by.
-import { gzip } from '@ziroeda/designer/src/home/gzip.js';
-import { zipArchive } from '@ziroeda/designer/src/home/project_archiver.js';
+import { gzip } from '@vyzorix/designer/src/home/gzip.js';
+import { zipArchive } from '@vyzorix/designer/src/home/project_archiver.js';
 import {
   clearBundles,
   ensureBundle,
   readFootprintLibrary,
   readLibraryBlob,
-} from '@ziroeda/designer/src/libraryBundleStore.js';
+} from '@vyzorix/designer/src/libraryBundleStore.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -112,7 +112,7 @@ describe('a bundle becomes resident once', () => {
       symbols: { ...MANIFEST.symbols, key: 'symbols/bundle-cccc.zip' },
     };
     serve(next, { 'bundle-cccc.zip': await symbolBundle() });
-    const fresh = await import('@ziroeda/designer/src/libraryBundleStore.js');
+    const fresh = await import('@vyzorix/designer/src/libraryBundleStore.js');
 
     expect(await fresh.ensureBundle('symbols')).toBe(true);
     // A new catalogue is a new URL — that is what makes `immutable` safe.

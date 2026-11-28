@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp` / `.h`: the EasyEDA
@@ -20,7 +20,7 @@ import {
   ReadProjectOrDeviceFile,
   ShortenLibName,
   ToKiCadLibID,
-} from '@ziroeda/common/io/easyedapro/easyedapro_import_utils.js';
+} from '@vyzorix/common/io/easyedapro/easyedapro_import_utils.js';
 import {
   type BLOB,
   BLOB_from_json,
@@ -28,13 +28,13 @@ import {
   PCB_ATTR_from_json,
   type POURED,
   POURED_from_json,
-} from '@ziroeda/common/io/easyedapro/easyedapro_parser.js';
+} from '@vyzorix/common/io/easyedapro/easyedapro_parser.js';
 import {
   type CHOOSE_PROJECT_HANDLER,
   PROJECT_CHOOSER_PLUGIN,
-} from '@ziroeda/common/io/common/plugin_common_choose_project.js';
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
+} from '@vyzorix/common/io/common/plugin_common_choose_project.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
 import {
   isObject,
   isString,
@@ -46,8 +46,8 @@ import {
   jSize,
   jStr,
   type JSON_VALUE,
-} from '@ziroeda/common/json_common.js';
-import { RPT_SEVERITY_WARNING } from '@ziroeda/common/reporter.js';
+} from '@vyzorix/common/json_common.js';
+import { RPT_SEVERITY_WARNING } from '@vyzorix/common/reporter.js';
 import { BOARD } from '../../board.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import { PCB_IO, type PCB_IO_PROJECT, type PCB_IO_PROPERTIES } from '../pcb_io.js';
@@ -56,9 +56,9 @@ import {
   PCB_IO_EASYEDAPRO_PARSER,
   type POURED_MAP,
 } from './pcb_io_easyedapro_parser.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface PRJ_DATA {
   m_Footprints: FOOTPRINT_MAP;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * CONVERT_TOOL (pcbnew/tools/convert_tool.cpp) driven through the tool
@@ -12,45 +12,45 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { SKIP_STRUCT } from '@ziroeda/common/eda_item_flags.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { SKIP_STRUCT } from '@vyzorix/common/eda_item_flags.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
 import {
   DXF_IMPORT_PLUGIN,
   DXF_IMPORT_UNITS,
-} from '@ziroeda/common/import_gfx/dxf_import_plugin.js';
-import { PCB_LAYER_ID, UNDEFINED_LAYER } from '@ziroeda/common/layer_id.js';
-import type { LSET } from '@ziroeda/common/lset.js';
-import { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KIGEOM_RoundNW, KIGEOM_RoundSE } from '@ziroeda/kimath/src/geometry/vector_utils.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { DIALOG_OUTSET_ITEMS } from '@ziroeda/pcbnew/dialogs/dialog_outset_items.js';
-import { GRAPHICS_IMPORTER_PCBNEW } from '@ziroeda/pcbnew/import_gfx/graphics_importer_pcbnew.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import type { PCB_ARC, PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { CONVERT_SETTINGS, CONVERT_STRATEGY } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/common/import_gfx/dxf_import_plugin.js';
+import { PCB_LAYER_ID, UNDEFINED_LAYER } from '@vyzorix/common/layer_id.js';
+import type { LSET } from '@vyzorix/common/lset.js';
+import { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KIGEOM_RoundNW, KIGEOM_RoundSE } from '@vyzorix/kimath/src/geometry/vector_utils.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { DIALOG_OUTSET_ITEMS } from '@vyzorix/pcbnew/dialogs/dialog_outset_items.js';
+import { GRAPHICS_IMPORTER_PCBNEW } from '@vyzorix/pcbnew/import_gfx/graphics_importer_pcbnew.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import type { PCB_ARC, PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { CONVERT_SETTINGS, CONVERT_STRATEGY } from '@vyzorix/pcbnew/pcbnew_settings.js';
 import {
   CONVERSION_BOX,
   CONVERT_SETTINGS_DIALOG,
-} from '@ziroeda/pcbnew/tools/convert_settings_dialog.js';
+} from '@vyzorix/pcbnew/tools/convert_settings_dialog.js';
 import {
   CONVERT_TOOL,
   type CONVERT_TOOL_FRAME,
   ResetOutsetParams,
-} from '@ziroeda/pcbnew/tools/convert_tool.js';
+} from '@vyzorix/pcbnew/tools/convert_tool.js';
 import {
   CALLABLE_BASED_HANDLER,
   OUTSET_ROUTINE,
   type OUTSET_PARAMETERS,
-} from '@ziroeda/pcbnew/tools/item_modification_routine.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import { PCB_SELECTION_CONDITIONS } from '@ziroeda/pcbnew/tools/pcb_selection_conditions.js';
-import { GetBoardItemWidth } from '@ziroeda/pcbnew/tools/pcb_tool_utils.js';
-import type { ZONE } from '@ziroeda/pcbnew/zone.js';
-import type { ZONE_SETTINGS } from '@ziroeda/pcbnew/zone_settings.js';
+} from '@vyzorix/pcbnew/tools/item_modification_routine.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import { PCB_SELECTION_CONDITIONS } from '@vyzorix/pcbnew/tools/pcb_selection_conditions.js';
+import { GetBoardItemWidth } from '@vyzorix/pcbnew/tools/pcb_tool_utils.js';
+import type { ZONE } from '@vyzorix/pcbnew/zone.js';
+import type { ZONE_SETTINGS } from '@vyzorix/pcbnew/zone_settings.js';
 import {
   byUuid,
   MM,

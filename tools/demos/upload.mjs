@@ -5,7 +5,7 @@
  *
  * Usage:
  *   R2_ACCOUNT_ID=… R2_ACCESS_KEY_ID=… R2_SECRET_ACCESS_KEY=… \
- *   R2_BUCKET=ziro-3dmodels R2_PREFIX=demos node tools/demos/upload.mjs
+ *   R2_BUCKET=vyzorix-3dmodels R2_PREFIX=demos node tools/demos/upload.mjs
  *
  * Skips only: python_scripts_examples (not a project), dotfiles, CMakeLists.
  * After upload set VITE_DEMOS_URL=https://<public-r2-host>/<prefix>.
@@ -22,7 +22,7 @@ const SRC = join(ROOT, 'kicad-src/demos');
 const ACCOUNT = process.env.R2_ACCOUNT_ID;
 const KEY = process.env.R2_ACCESS_KEY_ID;
 const SECRET = process.env.R2_SECRET_ACCESS_KEY;
-const BUCKET = process.env.R2_BUCKET ?? 'ziro-3dmodels';
+const BUCKET = process.env.R2_BUCKET ?? 'vyzorix-3dmodels';
 const PREFIX = (process.env.R2_PREFIX ?? 'demos').replace(/\/+$/, '');
 if (!ACCOUNT || !KEY || !SECRET) {
   console.error('Set R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.');

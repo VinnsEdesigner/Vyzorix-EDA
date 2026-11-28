@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_no_connect.h` / `eeschema/sch_no_connect.cpp`: `SCH_NO_CONNECT`.
@@ -7,23 +7,23 @@
  * Not here: `Plot`, `GetMenuImage`.
  */
 
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_270, ANGLE_90 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KIGEOM_BoxHitTestChain } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_270, ANGLE_90 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KIGEOM_BoxHitTestChain } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { DEFAULT_NOCONNECT_SIZE } from './default_values.js';
 import { DANGLING_END_ITEM, DANGLING_END_T, SCH_ITEM } from './sch_item.js';
 import type { SCH_SHEET_PATH } from './sch_sheet_path.js';
-import type { PLOTTER } from '@ziroeda/common/plotters/plotter.js';
+import type { PLOTTER } from '@vyzorix/common/plotters/plotter.js';
 import type { SCH_PLOT_OPTS } from './sch_plotter.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const samePt = (a: VECTOR2I, b: VECTOR2I): boolean => a.x === b.x && a.y === b.y;
 

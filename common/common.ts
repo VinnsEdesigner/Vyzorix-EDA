@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Counterpart: `common/common.cpp` — the small free functions every editor
@@ -49,7 +49,7 @@ export const DRAWING_SHEET_FILE_EXTENSION = 'kicad_wks';
 
 import { ENV_VAR } from './env_vars.js';
 import { EscapeHTML } from './string_utils.js';
-import { wxGetEnv } from '@ziroeda/wx/utils.js';
+import { wxGetEnv } from '@vyzorix/wx/utils.js';
 import type { OutStr } from './font/font.js';
 import { EXPRESSION_EVALUATOR } from './text_eval/text_eval_wrapper.js';
 

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The scanner behind the translation ratchet: the string literals in a source
  * file that are KiCad messages and are not marked for translation.
  *
  * "Is a KiCad message" is a fact, not a heuristic: the text is a msgid in the
  * compiled catalogs (`translation/*.json`), which are KiCad's own `.po` files.
- * A string ZiroEDA wrote itself is in no catalog and is never counted - there
+ * A string Vyzorix EDA wrote itself is in no catalog and is never counted - there
  * is no translation for it to be missing.
  *
  * "Marked" means the literal is an argument of `_()`, `wxGetTranslation()`,
@@ -18,7 +18,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { wxStripMenuCodes } from '@ziroeda/wx/translation.js';
+import { wxStripMenuCodes } from '@vyzorix/wx/translation.js';
 
 /** The calls that make a literal translated or translatable. */
 export const TRANSLATION_CALLS: ReadonlySet<string> = new Set([

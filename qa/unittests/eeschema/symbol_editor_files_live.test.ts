@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDIT_FRAME's loading and saving (eeschema/symbol_editor/symbol_editor.cpp), live: a symbol
@@ -7,22 +7,22 @@
  * it), Save As with its library-table options, Save All's question per library, and the symbol
  * that came from the schematic.
  */
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
-import { SetErrorPresenter, type UnsavedChangesResult } from '@ziroeda/common/confirm.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
+import { SetErrorPresenter, type UnsavedChangesResult } from '@vyzorix/common/confirm.js';
 import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
-import { SYMBOL_EDITOR_DRAWING_TOOLS } from '@ziroeda/eeschema/tools/symbol_editor_drawing_tools.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
+import { SYMBOL_EDITOR_DRAWING_TOOLS } from '@vyzorix/eeschema/tools/symbol_editor_drawing_tools.js';
 import {
   type SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK,
   SYMBOL_SAVEAS_TYPE,
-} from '@ziroeda/eeschema/widgets/symbol_library_save_as_filedlg_hook.js';
+} from '@vyzorix/eeschema/widgets/symbol_library_save_as_filedlg_hook.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

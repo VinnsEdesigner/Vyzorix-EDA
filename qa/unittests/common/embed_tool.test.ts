@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * EMBED_TOOL (`common/tool/embed_tool.cpp`): the two actions, run through the
  * frame's TOOL_MANAGER the way a caller runs them, against the model's
@@ -8,17 +8,17 @@
  * calls with `aOverwrite = false`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { EMBEDDED_FILES, FILE_TYPE } from '@ziroeda/common/embedded_files.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { EMBED_TOOL } from '@ziroeda/common/tool/embed_tool.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { wxGetTempDir, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { installPgm } from '@ziroeda/designer/src/editors/pcb/pcb_canvas.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { EMBEDDED_FILES, FILE_TYPE } from '@vyzorix/common/embedded_files.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { EMBED_TOOL } from '@vyzorix/common/tool/embed_tool.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { wxGetTempDir, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { installPgm } from '@vyzorix/designer/src/editors/pcb/pcb_canvas.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const enc = (s: string): Uint8Array => new TextEncoder().encode(s);
 const dir = `${wxGetTempDir()}/embed_tool_test`;

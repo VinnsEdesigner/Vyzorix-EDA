@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIBRARY_MANAGER_ADAPTER` (common/libraries/library_manager.cpp,
@@ -25,7 +25,7 @@ import {
   wxNormalizePath,
   wxReadFileSync,
   wxWriteFileSync,
-} from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/wx/filefn.js';
 import { PATHS } from '../paths.js';
 import type { PROJECT } from '../project.js';
 import type { KICAD_SETTINGS } from '../settings/kicad_settings.js';
@@ -38,8 +38,8 @@ import {
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
 } from './library_table.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `LIBRARY_MANAGER` (common/libraries/library_manager.{h,cpp}), the part an

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/widgets/gbr_layer_box_selector.h` + `.cpp`:
@@ -12,10 +12,10 @@
  * write. The frame draws the rows through the shared `Combo`.
  */
 
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { GAL_LAYER_ID, GERBER_DRAW_LAYER } from '@ziroeda/common/layer_id.js';
-import { LAYER_BOX_SELECTOR } from '@ziroeda/common/widgets/layer_box_selector.js';
-import { LAYER_PRESENTATION } from '@ziroeda/common/widgets/layer_presentation.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { GAL_LAYER_ID, GERBER_DRAW_LAYER } from '@vyzorix/common/layer_id.js';
+import { LAYER_BOX_SELECTOR } from '@vyzorix/common/widgets/layer_box_selector.js';
+import { LAYER_PRESENTATION } from '@vyzorix/common/widgets/layer_presentation.js';
 import { GERBER_FILE_IMAGE_LIST } from '../gerber_file_image_list.js';
 
 /** `wxNOT_FOUND`. */

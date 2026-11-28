@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The router's preview on a VIEW: `PNS_KICAD_IFACE::SetView`, `DisplayItem`,
@@ -7,16 +7,16 @@
  * through a whole routing session, against a recording view.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { GAL_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { NET_COLOR_MODE } from '@ziroeda/common/project/board_project_settings.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { GAL_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { NET_COLOR_MODE } from '@vyzorix/common/project/board_project_settings.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import { fakeView } from './pns_preview_view.js';
-import { PnsSession, updateDragStatus } from '@ziroeda/pcbnew/router/router_tool.js';
-import { ROUTER_PREVIEW_ITEM } from '@ziroeda/pcbnew/router/router_preview_item.js';
+import { PnsSession, updateDragStatus } from '@vyzorix/pcbnew/router/router_tool.js';
+import { ROUTER_PREVIEW_ITEM } from '@vyzorix/pcbnew/router/router_preview_item.js';
 
 const MM = 1e6;
 

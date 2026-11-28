@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 //
 // What GTK actually draws for a wxCheckBox, both states. LAYER_WIDGET's
 // visibility column is a plain wxCheckBox (gerbview/widgets/layer_widget.cpp:347),

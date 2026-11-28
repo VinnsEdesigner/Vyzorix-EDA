@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PAD::GetSolderMaskExpansion()` / `PAD::GetSolderPasteMargin()`
@@ -16,13 +16,13 @@
  * on the board while still looking wired.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@ziroeda/pcbnew/pcb_plot_params.js';
-import { PCB_PLOTTER } from '@ziroeda/pcbnew/pcb_plotter.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@vyzorix/pcbnew/pcb_plot_params.js';
+import { PCB_PLOTTER } from '@vyzorix/pcbnew/pcb_plotter.js';
 
 /** The board's Solder Mask/Paste page (BOARD_DESIGN_SETTINGS). */
 interface Page {

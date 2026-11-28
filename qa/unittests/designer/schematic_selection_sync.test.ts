@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Remote selection and the claim it makes, in the schematic editor
  * (designer/src/sync/). The board editor's equivalents are covered by

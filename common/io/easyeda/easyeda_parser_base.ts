@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/io/easyeda/easyeda_parser_base.cpp` / `.h`: what the EasyEDA Std
@@ -10,17 +10,17 @@
  * in the callers; each component goes through the (virtual) `ScaleSize`.
  */
 
-import { BezierPoly } from '@ziroeda/kimath/src/bezier_curves.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { hypot } from '@ziroeda/libc/libm.js';
-import { Perpendicular, ResizeD, type Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { BezierPoly } from '@vyzorix/kimath/src/bezier_curves.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { hypot } from '@vyzorix/libc/libm.js';
+import { Perpendicular, ResizeD, type Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { IO_ERROR } from '../../exceptions.js';
-import { strtodPrefix, ToCDoubleOk } from '@ziroeda/libc/stdlib.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { strtodPrefix, ToCDoubleOk } from '@vyzorix/libc/stdlib.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** What `TransformTextToBaseline` reads and writes of an `EDA_TEXT`. */
 export interface EASYEDA_TEXT_LIKE {

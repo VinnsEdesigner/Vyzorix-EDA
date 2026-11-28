@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCHEMATIC_SETTINGS and ERC_SETTINGS as the project file's nested settings, made and loaded by
@@ -10,17 +10,17 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import type { JsonValue } from '@ziroeda/common/settings/json_settings_internals.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import { ERCE_T, PIN_ERROR } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/common/reporter.js';
+import type { JsonValue } from '@vyzorix/common/settings/json_settings_internals.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import { ERCE_T, PIN_ERROR } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { describe, expect, it } from 'vitest';
 
 const DATA = resolve(__dirname, '../../data');

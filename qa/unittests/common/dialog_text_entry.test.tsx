@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * WX_TEXT_ENTRY_DIALOG (common/dialogs/dialog_text_entry.cpp), and the two
  * "Exclusion Comment" callers that used the browser's prompt() instead.
@@ -12,8 +12,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ShowTextEntryModal,
   WX_TEXT_ENTRY_DIALOG,
-} from '@ziroeda/common/dialogs/dialog_text_entry.js';
-import { FOOTPRINT_NAME_VALIDATOR } from '@ziroeda/common/validators.js';
+} from '@vyzorix/common/dialogs/dialog_text_entry.js';
+import { FOOTPRINT_NAME_VALIDATOR } from '@vyzorix/common/validators.js';
 
 afterEach(cleanup);
 

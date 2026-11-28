@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Import Graphics. Counterpart: `DIALOG_IMPORT_GFX_SCH`
@@ -28,24 +28,24 @@
  * `$INSUNITS` is measured in — the header wins whenever there is one.
  */
 
-import { Button, Combo, RadioButton } from '@ziroeda/wx/controls.js';
+import { Button, Combo, RadioButton } from '@vyzorix/wx/controls.js';
 import { useMemo, useState, type JSX } from 'react';
-import type { GRAPHICS_IMPORTER } from '@ziroeda/common/import_gfx/graphics_importer.js';
+import type { GRAPHICS_IMPORTER } from '@vyzorix/common/import_gfx/graphics_importer.js';
 import {
   fileExtension,
   getImportableFileTypes,
   getPlugin,
   getPluginByExt,
-} from '@ziroeda/common/import_gfx/graphics_import_mgr.js';
+} from '@vyzorix/common/import_gfx/graphics_import_mgr.js';
 import {
   DXF_IMPORT_PLUGIN,
   DXF_IMPORT_UNITS,
-} from '@ziroeda/common/import_gfx/dxf_import_plugin.js';
+} from '@vyzorix/common/import_gfx/dxf_import_plugin.js';
 import type { SCH_ITEM } from '../sch_item.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * What DIALOG_IMPORT_GFX_SCH hands back on OK: `GetImportedItems()` and

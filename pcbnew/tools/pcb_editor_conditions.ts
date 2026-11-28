@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDITOR_CONDITIONS` (pcbnew/tools/pcb_editor_conditions.{h,cpp}): the
  * conditions the pcbnew frames add to EDITOR_CONDITIONS, for their UI updates.
  */
-import { EDITOR_CONDITIONS } from '@ziroeda/common/tool/editor_conditions.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import type { SELECTION_CONDITION } from '@ziroeda/common/tool/selection_conditions.js';
-import type { ZONE_DISPLAY_MODE } from '@ziroeda/common/project/board_project_settings.js';
+import { EDITOR_CONDITIONS } from '@vyzorix/common/tool/editor_conditions.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { SELECTION_CONDITION } from '@vyzorix/common/tool/selection_conditions.js';
+import type { ZONE_DISPLAY_MODE } from '@vyzorix/common/project/board_project_settings.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import type { PCB_VIEWERS_SETTINGS_BASE } from '../pcbnew_settings.js';
 

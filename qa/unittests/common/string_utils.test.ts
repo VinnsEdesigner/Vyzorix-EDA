@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The shared string helpers, against KiCad's own cases where it has them:
@@ -16,7 +16,7 @@ import {
   strNumCmp,
   valueStringCompare,
   wildCompareString,
-} from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/string_utils.js';
 
 describe('wildCompareString', () => {
   it('matches case-insensitively when the caller asks for it', () => {

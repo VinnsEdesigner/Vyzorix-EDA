@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDITOR_EDIT_TOOL` (eeschema/tools/symbol_editor_edit_tool.{h,cpp}): the symbol editor's
@@ -16,45 +16,45 @@
  *
  * Stacked pins (ConvertStackedPins, ExplodeStackedPin) and Update Symbol Fields.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   GetFlippedHAlignment,
   GetFlippedVAlignment,
-} from '@ziroeda/common/font/text_attributes.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+} from '@vyzorix/common/font/text_attributes.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { strNumCmp, titleCaps } from '@ziroeda/common/string_utils.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { strNumCmp, titleCaps } from '@vyzorix/common/string_utils.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import { SCH_IO_KICAD_SEXPR } from '../sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_TEXT } from '../sch_text.js';
 import { GetSelectedItemsAsText } from './sch_tool_utils.js';
-import { GetClipboardUTF8, SaveClipboard } from '@ziroeda/common/clipboard.js';
-import { FORMAT_MODE, Prettify } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { IS_NEW, IS_PASTED, SELECTED, STRUCT_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { LexicographicalCompare } from '@ziroeda/kimath/src/math/vector2.js';
+import { GetClipboardUTF8, SaveClipboard } from '@vyzorix/common/clipboard.js';
+import { FORMAT_MODE, Prettify } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { IS_NEW, IS_PASTED, SELECTED, STRUCT_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { LexicographicalCompare } from '@vyzorix/kimath/src/math/vector2.js';
 import type { SCH_SHAPE } from '../sch_shape.js';
 import type { SCH_FIELD } from '../sch_field.js';
 import type { SCH_ITEM } from '../sch_item.js';
 import { SCH_PIN } from '../sch_pin.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_CONDITIONS, SCH_SELECTION_TOOL } from './sch_selection_tool.js';
@@ -62,8 +62,8 @@ import { SCH_TOOL_BASE } from './sch_tool_base.js';
 import { SYMBOL_EDITOR_DRAWING_TOOLS } from './symbol_editor_drawing_tools.js';
 import { SYMBOL_EDITOR_MOVE_TOOL } from './symbol_editor_move_tool.js';
 import { SYMBOL_EDITOR_PIN_TOOL } from './symbol_editor_pin_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const veq = (a: VECTOR2I, b: VECTOR2I): boolean => a.x === b.x && a.y === b.y;
 

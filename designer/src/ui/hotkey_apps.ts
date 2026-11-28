@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The apps a hotkey can belong to, and which of them have an action registry.
@@ -44,7 +44,7 @@
  * exists.
  */
 import { HOTKEYS as EESCHEMA_HOTKEYS } from '../editors/schematic/hotkeys.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * HOTKEY_STORE::Init walks a `std::map<std::string, HOTKEY>` keyed by the

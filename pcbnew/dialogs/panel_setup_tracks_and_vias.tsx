@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Pre-defined Sizes. Counterpart:
@@ -9,21 +9,21 @@
  * `dialog_board_setup.tsx` until it was split out to the file KiCad keeps it in.
  */
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridSelectionModes, wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridSelectionModes, wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 import {
   PANEL_SETUP_TRACKS_AND_VIAS_BASE,
   type SIZE_GRID,
 } from './panel_setup_tracks_and_vias_base.js';
-import { pcbIUScale, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { pcbIUScale, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import { PCB_VIA, VIA_PARAMETER_ERROR_FIELD } from '../pcb_track.js';
 import type { BOARD } from '../board.js';
 import { DIFF_PAIR_DIMENSION, VIA_DIMENSION } from '../board_design_settings.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 export interface ViaSize {
   diameter: number;

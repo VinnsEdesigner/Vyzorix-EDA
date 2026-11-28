@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::MOUSE_TRAIL_TRACER` — the posture solver.
@@ -27,10 +27,10 @@
  * Not ported: the `PNS_DBG` debug-decorator calls, which are no-ops in a release
  * build.
  */
-import { AngleType, Direction45, Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { AngleType, Direction45, Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
 import { PnsLineChain } from './pns_line.js';
-import { segSquaredDistanceToSeg } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { segSquaredDistanceToSeg } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class PnsMouseTrailTracer {
   private mTrail = new PnsLineChain();

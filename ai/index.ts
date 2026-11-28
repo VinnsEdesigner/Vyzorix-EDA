@@ -9,5 +9,5 @@ export {
   allBridges,
   registerAiBridge,
 } from './ai_bridge.js';
-// sch_bridge.ts is imported by path ('@ziroeda/ai/sch_bridge.js') from the
+// sch_bridge.ts is imported by path ('@vyzorix/ai/sch_bridge.js') from the
 // schematic frame's lazy chunk, so the entry chunk never pulls in eeschema.

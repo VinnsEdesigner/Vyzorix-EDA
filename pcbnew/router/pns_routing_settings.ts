@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PNS::ROUTING_SETTINGS, every persistent setting of the interactive router.
@@ -16,7 +16,7 @@
  * one. The two derived predicates (`pnsFollowMouse`, `pnsAllowDrcViolations`)
  * are the parts with a decision in them, and they are here for the same reason.
  */
-import { CornerMode, Direction45, Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
+import { CornerMode, Direction45, Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
 
 /** PNS_MODE (pns_routing_settings.h): the router's collision regime. */
 export enum PnsMode {

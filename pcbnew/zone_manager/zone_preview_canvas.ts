@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZONE_PREVIEW_CANVAS` and `ZONE_PAINTER` -
@@ -14,20 +14,20 @@
  * (`wxEVT_RIGHT_UP`, `wxEVT_SIZE`); the canvas exposes what they call:
  * {@link ZONE_PREVIEW_CANVAS.OnResize}, {@link ZoomFitScreen}, {@link UnlockZoom}.
  */
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import type { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import type { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
 import {
   type DRAW_PANEL_GAL_PARENT,
   type DRAW_PANEL_GAL_WINDOW,
   GAL_TYPE,
-} from '@ziroeda/common/draw_panel_gal.js';
-import { PCB_LAYER_ID, PCB_LAYER_ID_COUNT } from '@ziroeda/common/layer_id.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
+} from '@vyzorix/common/draw_panel_gal.js';
+import { PCB_LAYER_ID, PCB_LAYER_ID_COUNT } from '@vyzorix/common/layer_id.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
 import type { BOARD } from '../board.js';
 import { PCB_DRAW_PANEL_GAL } from '../pcb_draw_panel_gal.js';
 import { PCB_PAINTER } from '../pcb_painter.js';

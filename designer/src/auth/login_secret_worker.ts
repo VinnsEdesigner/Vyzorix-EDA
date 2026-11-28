@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `loginSecret` off the main thread, for priming it while the form is being
  * filled in (login_secret_cache.ts): half a second of Argon2id on the main

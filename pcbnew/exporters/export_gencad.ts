@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/exporters/export_gencad.cpp`: `BOARD_EDITOR_CONTROL::ExportGenCAD`,
  * File > Export > GenCAD... — the options dialog, then GENCAD_EXPORTER.
  */
 
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import {
   DIALOG_GENCAD_EXPORT_OPTIONS,
@@ -15,8 +15,8 @@ import {
   GENCAD_EXPORT_OPT,
 } from '../dialogs/dialog_gencad_export_options.js';
 import { GENCAD_EXPORTER } from './export_gencad_writer.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The frame `ExportGenCAD` runs on. */
 export interface EXPORT_GENCAD_FRAME extends DIALOG_GENCAD_EXPORT_OPTIONS_FRAME {

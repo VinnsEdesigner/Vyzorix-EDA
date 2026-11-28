@@ -361,7 +361,7 @@ around it) that all eleven Board Setup panels read and write; folding it into
 `board_design_settings.ts`'s live class would be the consumer migration
 stage 6 hasn't reached, not a file move.
 
-`pcbnew/package.json` gained `@ziroeda/bitmaps_png` (three
+`pcbnew/package.json` gained `@vyzorix/bitmaps_png` (three
 moved panels use its icons; nothing in the package had needed it before).
 
 **Also moved since (09-28), same reasoning:**
@@ -369,7 +369,7 @@ moved panels use its icons; nothing in the package had needed it before).
 - `widgets/appearance_controls.tsx` (`appearance_controls.cpp`) + its three
   support modules `appearance_layers.ts`, `appearance_objects.ts`,
   `appearance_presets.ts` — shared by both frames and, it turned out, zero
-  `designer/` imports of its own (only React + `@ziroeda/common`). This was
+  `designer/` imports of its own (only React + `@vyzorix/common`). This was
   going to be the largest `PCBNEW_APP` surface (`AppearanceControlsProps` is
   ~30 fields plus the Nets-page and object/opacity nested types); it needed no
   interface at all. `appearance_controls.css` moved with it by hand
@@ -410,7 +410,7 @@ Not moved, and why:
   `FootprintCanvas.tsx` all import it.
 
   `PcbEditor.tsx` unblocked partway: the #636 helper now hands off dialog
-  patches (`~/ziro-handoff/*.patch`, one per five dialogs) against the
+  patches (`~/vyzorix-handoff/*.patch`, one per five dialogs) against the
   working file instead of leaving it interleaved; the first
   (`PcbPropertiesPanel` onto the live BOARD) applied and committed clean
   through a private index (its own teardrop-BOARD refactor is still
@@ -446,7 +446,7 @@ Not moved, and why:
   - `renderBoard.ts`'s font assets — `font/outline_fonts.ts`,
     `font/draw_outline_text.ts`, `render/gl/bitmap_text.ts` +
     `render/gl/bitmap_font.ts` — turned out to have **zero** `designer/`
-    imports at all (only `@ziroeda/common/font/*`/`@ziroeda/kimath`; checking
+    imports at all (only `@vyzorix/common/font/*`/`@vyzorix/kimath`; checking
     `common/font/` first, as asked, found the answer). All four moved to
     `common/font/` and `common/gal/opengl/` (beside `opengl_gal.ts`,
     `OPENGL_GAL::BitmapText`'s layout half). `renderBoard.ts` itself is still

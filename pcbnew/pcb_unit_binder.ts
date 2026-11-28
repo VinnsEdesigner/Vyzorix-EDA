@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `UNIT_BINDER`, bound to the board's internal unit.
@@ -22,11 +22,11 @@
  * it shows 1.5 on a board whose own status bar reads mils.
  */
 
-import { pcbIuToMM, pcbIUScale, pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { parseUnitValue, stringFromValue } from '@ziroeda/common/widgets/unit_binder.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { pcbIuToMM, pcbIUScale, pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { parseUnitValue, stringFromValue } from '@vyzorix/common/widgets/unit_binder.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 
-export { unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
+export { unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
 
 /** `UNIT_BINDER::SetValue`: board IU out, in the frame's units. */
 export function pcbUnitText(iu: number, units: StatusUnits): string {

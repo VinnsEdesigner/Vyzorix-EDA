@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/footprint_courtyard_index.h` / `.cpp` (new in 10.0.6):
@@ -13,9 +13,9 @@
  * actually reach the item, while the precise per-side collision test
  * downstream is unchanged.
  */
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { RTree } from '@ziroeda/kimath/src/thirdparty/rtree.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { RTree } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 import type { BOARD } from './board.js';
 import type { FOOTPRINT } from './footprint.js';
 

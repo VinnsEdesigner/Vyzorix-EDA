@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup, the `.kicad_pro` side: the dialog's values against the live
@@ -7,13 +7,13 @@
  * TUNING_PROFILES / text_variables, and the file SaveProject() writes.
  */
 import { describe, it, expect } from 'vitest';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { CONDITION_TYPE } from '@ziroeda/common/project/component_class_settings.js';
-import { findProjectPro } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { EMPTY_PCB, projectJson } from '@ziroeda/designer/src/home/new_project.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { CONDITION_TYPE } from '@vyzorix/common/project/component_class_settings.js';
+import { findProjectPro } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { EMPTY_PCB, projectJson } from '@vyzorix/designer/src/home/new_project.js';
 import { readSetup, writeProject } from './board_setup_test_utils.js';
 import { freshBoardSetup } from './board_setup_test_utils.js';
-import type { BoardSetupValues } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
+import type { BoardSetupValues } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
 
 /** The dialog's values for a `.kicad_pro`, over a fresh two-layer board. */
 const readPro = (aProText: string): BoardSetupValues =>

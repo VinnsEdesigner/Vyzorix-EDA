@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MULTICHANNEL_GENERATE_RULE_AREAS_BASE` (pcbnew/dialogs/dialog_multichannel_generate_
@@ -7,18 +7,18 @@
  * class builds into m_panel1, m_panel2 and the Groups page it appends.
  */
 import type { JSX } from 'react';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { type CHECK, CheckBox } from '@ziroeda/wx/controls.js';
-import { wxALL, wxEXPAND, wxHORIZONTAL, wxLEFT, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { Notebook, type NotebookPage } from '@ziroeda/wx/notebook_ui.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { type CHECK, CheckBox } from '@vyzorix/wx/controls.js';
+import { wxALL, wxEXPAND, wxHORIZONTAL, wxLEFT, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { Notebook, type NotebookPage } from '@vyzorix/wx/notebook_ui.js';
 import {
   BoxSizer,
   FlexGridSizer,
   SizerItem,
   Spacer,
   StdDialogButtonSizer,
-} from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface DIALOG_MULTICHANNEL_GENERATE_RULE_AREAS_BASE_PROPS {
   /** m_sourceNotebook's pages: Sheets, Component Classes, and the class's Groups. */

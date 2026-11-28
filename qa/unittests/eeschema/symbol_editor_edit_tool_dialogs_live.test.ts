@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDITOR_EDIT_TOOL's dialogs (eeschema/tools/symbol_editor_edit_tool.cpp): Properties
@@ -7,19 +7,19 @@
  * in the library tree but not loaded) and the pin table, live on the symbol editor's frame. The
  * window is played by the showModal hook, which edits what a dialog would.
  */
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import type { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import type { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import type { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import type { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { SYMBOL_EDITOR_DRAWING_TOOLS } from '@ziroeda/eeschema/tools/symbol_editor_drawing_tools.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { TA_NONE, TC_MESSAGE, TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import type { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import type { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import type { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { SYMBOL_EDITOR_DRAWING_TOOLS } from '@vyzorix/eeschema/tools/symbol_editor_drawing_tools.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 

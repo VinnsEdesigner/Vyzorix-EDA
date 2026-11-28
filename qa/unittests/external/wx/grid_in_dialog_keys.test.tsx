@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Typing into a wxGrid that sits in a dialog, the way the Symbol Fields Table is used.
  *
@@ -16,13 +16,13 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { claimBrowserHotkeys, type FocusLike } from '@ziroeda/common/browser_hotkeys.js';
-import { frameKeyBlocked, type HotkeyEvent } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { Dialog } from '@ziroeda/wx/dialog.js';
-import { wxGridSelectionModes, wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
+import { claimBrowserHotkeys, type FocusLike } from '@vyzorix/common/browser_hotkeys.js';
+import { frameKeyBlocked, type HotkeyEvent } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { Dialog } from '@vyzorix/wx/dialog.js';
+import { wxGridSelectionModes, wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
 
 let release: (() => void) | null = null;
 

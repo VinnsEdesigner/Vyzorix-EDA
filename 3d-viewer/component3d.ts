@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Load and place footprint 3D models in the three.js scene, replicating KiCad's
@@ -35,11 +35,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { VRMLLoader } from 'three/addons/loaders/VRMLLoader.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT, FP_3DMODEL } from '@ziroeda/pcbnew/footprint.js';
-import { PROJECT_PCB } from '@ziroeda/pcbnew/project_pcb.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { wxFindMount, wxMountFileSystem, wxReadFileSync } from '@ziroeda/wx/filefn.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT, FP_3DMODEL } from '@vyzorix/pcbnew/footprint.js';
+import { PROJECT_PCB } from '@vyzorix/pcbnew/project_pcb.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { wxFindMount, wxMountFileSystem, wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import { loadCadModel } from './loadmodel.js';
 import {
   HostedLibraryMount,
@@ -54,8 +54,8 @@ export {
   SetHosted3DCatalog,
 } from './3d_cache/3d_cache.js';
 import { stepFaceMaterial, type SMaterial, type Vec3 } from './gl_fixed_function.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const VRML_UNIT_MM = 2.54; // legacy VRML model unit = 0.1 inch (WRL2BASE)
 

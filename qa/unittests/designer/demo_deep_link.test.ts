@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `/demo/<id>/pcb` typed into the address bar opened the PCB editor on an
  * **untitled empty board**: "untitled [Read Only] — PCB Editor", 0 pads, 0
@@ -18,9 +18,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { DemoMeta } from '@ziroeda/designer/src/home/demos.js';
-import { launchDemoFrame } from '@ziroeda/designer/src/home/demos.js';
-import type { PickedHomeFile } from '@ziroeda/designer/src/home/files.js';
+import type { DemoMeta } from '@vyzorix/designer/src/home/demos.js';
+import { launchDemoFrame } from '@vyzorix/designer/src/home/demos.js';
+import type { PickedHomeFile } from '@vyzorix/designer/src/home/files.js';
 
 const SRC = resolve(import.meta.dirname, '../../../designer/src');
 

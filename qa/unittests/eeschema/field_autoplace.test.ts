@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A field's "Allow automatic placement" flag, the last thing
@@ -10,8 +10,8 @@
  * token keeps not carrying it.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic, replaceSymbol } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic, replaceSymbol } from '@vyzorix/eeschema';
 
 const doc = (extra: string) =>
   readSchematic(

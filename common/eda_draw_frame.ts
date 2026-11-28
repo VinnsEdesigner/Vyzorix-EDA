@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_DRAW_FRAME` (include/eda_draw_frame.h, common/eda_draw_frame.cpp): the
@@ -29,8 +29,8 @@ import { type Color4d, LEGACY_COLORS } from './gal/color4d.js';
 import { EDITOR_CONDITIONS } from './tool/editor_conditions.js';
 import { ACTION_CONDITIONS } from './tool/action_manager.js';
 import { GAL_DISPLAY_OPTIONS_IMPL } from './gal_display_options_common.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import type { EdaIuScale, EdaUnits } from './eda_units.js';
 import { KIWAY_PLAYER } from './kiway_player.js';
 import type { FRAME_T } from './frame_type.js';
@@ -58,8 +58,8 @@ import type { TOOL_MENU } from './tool/tool_menu.js';
 import { ZOOM_MENU } from './tool/zoom_menu.js';
 import { IsImperialUnit } from './units_provider.js';
 import { RENDER_TARGET } from './gal/definitions.js';
-import { type wxChoice, wxNOT_FOUND } from '@ziroeda/wx/choice.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import { type wxChoice, wxNOT_FOUND } from '@vyzorix/wx/choice.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import type { wxFileDialogCustomizeHook } from './widgets/filedlg_hook_new_library.js';
 import {
   wxDD_DEFAULT_STYLE,
@@ -69,14 +69,14 @@ import {
   wxFD_OPEN,
   wxFD_OVERWRITE_PROMPT,
   wxFD_SAVE,
-} from '@ziroeda/wx/defs.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/wx/defs.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import { BITMAP_TYPE } from './bitmap.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `GRID_HELPER` as `COMMON_TOOLS::CursorControl` reads it. A frame that

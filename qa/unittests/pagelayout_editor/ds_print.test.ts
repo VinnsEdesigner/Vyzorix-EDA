@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `PLEDITOR_PRINTOUT` (pagelayout_editor/dialogs/dialogs_for_printing.cpp): two
  * pages, each fitted to the paper by wxPrintout, drawn black on the wxDC print
@@ -9,17 +9,17 @@
  * from `qa/probes/printout_fit_probe.cpp` - not read back off the port.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { DS_DRAW_ITEM_LIST } from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import { GetGRForceBlackPenState } from '@ziroeda/common/gr_basic.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { wxDC } from '@ziroeda/wx/dc.js';
-import { LEGACY_COLORS } from '@ziroeda/common/gal/color4d.js';
-import { PLEDITOR_PRINTOUT } from '@ziroeda/pagelayout_editor/dialogs/dialogs_for_printing.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { DS_DRAW_ITEM_LIST } from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import { GetGRForceBlackPenState } from '@vyzorix/common/gr_basic.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { wxDC } from '@vyzorix/wx/dc.js';
+import { LEGACY_COLORS } from '@vyzorix/common/gal/color4d.js';
+import { PLEDITOR_PRINTOUT } from '@vyzorix/pagelayout_editor/dialogs/dialogs_for_printing.js';
 import { makeHarness } from './pl_editor_fixture.js';
-import { PlDataModel, SetPlDataModel } from '@ziroeda/pagelayout_editor/pl_data_model.js';
+import { PlDataModel, SetPlDataModel } from '@vyzorix/pagelayout_editor/pl_data_model.js';
 
 /** A 2D context that records every stroke: its colour and width. */
 class RECORDING_CTX {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Output-messages panel. Counterpart: `common/widgets/wx_html_report_panel.cpp`
@@ -10,7 +10,7 @@
  * and "Error:"/"Warning:" prefixes generateHtml() writes.
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useMemo, type JSX } from 'react';
 import {
   orderedReportLines,
@@ -23,7 +23,7 @@ import {
   type Severity,
 } from '../reporter.js';
 import { NumberBadge } from './number_badge.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** The panel's own definition of "all" (wx_html_report_panel.cpp). */
 export const RPT_SEVERITY_ALL =

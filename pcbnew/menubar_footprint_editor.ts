@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_EDIT_FRAME::doReCreateMenuBar`
@@ -40,12 +40,12 @@
  * action twice.
  */
 
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { addClose } from '@ziroeda/common/tool/action_menu.js';
-import { browserSafeKey } from '@ziroeda/common/browser_reserved.js';
-import { standardHelpMenu } from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { addClose } from '@vyzorix/common/tool/action_menu.js';
+import { browserSafeKey } from '@vyzorix/common/browser_reserved.js';
+import { standardHelpMenu } from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const SEP: MenuItem = { sep: true };
 

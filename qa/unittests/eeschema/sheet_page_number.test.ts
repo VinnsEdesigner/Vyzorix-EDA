@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Sheet instance page numbers (counterpart sch_sheet_path.cpp /
@@ -13,15 +13,15 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
 import {
   instanceKey,
   getSheetPageNumber,
   getRootPageNumber,
   setSheetPageNumberCommand,
   setRootPageNumberCommand,
-} from '@ziroeda/eeschema/sch_sheet_path.js';
+} from '@vyzorix/eeschema/sch_sheet_path.js';
 
 const fixture = readFileSync(
   fileURLToPath(new URL('../../data/complex_hierarchy.kicad_sch', import.meta.url)),

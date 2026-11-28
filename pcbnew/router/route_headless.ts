@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The interactive router without the mouse, for scripted routing (the AI):
  * `PnsSession`s from a point to a point, kept only when one arrives.

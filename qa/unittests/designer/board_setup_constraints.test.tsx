@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Board Setup > Design Rules > Constraints — `PANEL_SETUP_CONSTRAINTS`
@@ -28,14 +28,14 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { DialogBoardSetup } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
+import { DialogBoardSetup } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
 import { freshBoardSetup } from './board_setup_test_utils.js';
-import type { BoardSetupValues } from '@ziroeda/pcbnew/dialogs/dialog_board_setup.js';
+import type { BoardSetupValues } from '@vyzorix/pcbnew/dialogs/dialog_board_setup.js';
 import {
   clampMaxErrorMM,
   MAX_ERROR_SIZE_MM,
   MIN_ERROR_SIZE_MM,
-} from '@ziroeda/pcbnew/dialogs/panel_setup_constraints.js';
+} from '@vyzorix/pcbnew/dialogs/panel_setup_constraints.js';
 
 afterEach(cleanup);
 

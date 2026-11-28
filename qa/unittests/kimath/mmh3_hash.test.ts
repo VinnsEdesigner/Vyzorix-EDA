@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * mmh3HashToString against KiCad's own MMH3_HASH: every digest is what
  * qa/probes/mmh3_probe.cpp, built on the pinned reference's mmh3_hash.h, printed.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { mmh3HashToString, mmh3HashToStringV1 } from '@ziroeda/kimath/src/mmh3_hash.js';
+import { mmh3HashToString, mmh3HashToStringV1 } from '@vyzorix/kimath/src/mmh3_hash.js';
 import { describe, expect, it } from 'vitest';
 
 const PROBE = JSON.parse(

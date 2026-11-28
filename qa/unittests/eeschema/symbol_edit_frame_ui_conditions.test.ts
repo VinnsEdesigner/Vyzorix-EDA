@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SYMBOL_EDIT_FRAME::setupUIConditions (symbol_edit_frame.cpp:448-660), asked of the live frame
@@ -8,21 +8,21 @@
  * leave live, and which toggles are checked.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { IS_MOVING } from '@ziroeda/common/eda_item_flags.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
+import { IS_MOVING } from '@vyzorix/common/eda_item_flags.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
 import {
   symbolEditorCheckedIds,
   symbolEditorDisabledIds,
   symbolEditorIdChecked,
   symbolEditorIdEnabled,
-} from '@ziroeda/eeschema/symbol_editor/toolbars_symbol_editor.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
+} from '@vyzorix/eeschema/symbol_editor/toolbars_symbol_editor.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
 import {
   LIB_TEXT,
   type SYMBOL_EDIT_HARNESS,

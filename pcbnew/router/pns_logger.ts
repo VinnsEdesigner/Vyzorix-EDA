@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::LOGGER` — `pcbnew/router/pns_logger.{h,cpp}`. A flat event log the
@@ -34,7 +34,7 @@
  *    not match `KIID::operator<`'s byte comparison.
  */
 
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PnsItem } from './pns_item.js';
 import { PnsSizesSettings } from './pns_sizes_settings.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `${REFERENCE}` and `${VALUE}` follow the field they quote.
@@ -12,11 +12,11 @@
  * "REF**" on F.Fab beside its real designator on the silkscreen.
  */
 import { describe, it, expect } from 'vitest';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { BOARD, BOARD_USE } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import { ParseFootprintFile } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { BOARD, BOARD_USE } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import { ParseFootprintFile } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 /** A library footprint the way KiCad ships one: REF** plus a `${REFERENCE}`. */
 const SRC = `(footprint "D_DO-41"

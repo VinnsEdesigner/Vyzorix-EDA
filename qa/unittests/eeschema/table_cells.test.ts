@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Table cells as selectable items: `SCH_SELECTION_TOOL::Selectable` for
  * `SCH_TABLECELL`, and the cell-to-table promotion move and rotate ask for.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   cellAt,
   cellIdAt,
@@ -18,8 +18,8 @@ import {
   resolveCell,
   tableCellId,
   tableOfCellId,
-} from '@ziroeda/eeschema/tools/table_cells.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+} from '@vyzorix/eeschema/tools/table_cells.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const mm = (n: number): number => n * 10000;
 

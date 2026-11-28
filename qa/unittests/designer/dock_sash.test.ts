@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The dock sash grows the pane the way wxAUI does, per edge.
@@ -12,7 +12,7 @@
  * sign, the pane's own MinSize, and a window too narrow for both.
  */
 import { describe, expect, it } from 'vitest';
-import { dockedPaneWidth, resizeDock } from '@ziroeda/wx/wx_aui_sash_geometry.js';
+import { dockedPaneWidth, resizeDock } from '@vyzorix/wx/wx_aui_sash_geometry.js';
 
 describe('resizeDock', () => {
   it('grows a right-docked pane when the pointer moves left', () => {

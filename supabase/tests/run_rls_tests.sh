@@ -15,8 +15,8 @@ cd "$(dirname "$0")/../.."
 
 # Overridable for a machine that has another tag cached; the chain and the
 # tests do not depend on anything between the two.
-IMAGE=${ZIRO_RLS_IMAGE:-public.ecr.aws/supabase/postgres:17.6.1.141}
-NAME=${ZIRO_RLS_CONTAINER:-ziro-rls-test}
+IMAGE=${VYZORIX_RLS_IMAGE:-public.ecr.aws/supabase/postgres:17.6.1.141}
+NAME=${VYZORIX_RLS_CONTAINER:-vyzorix-rls-test}
 
 docker rm -f "$NAME" >/dev/null 2>&1
 docker run -d --name "$NAME" -e POSTGRES_PASSWORD=pw -e POSTGRES_DB=postgres "$IMAGE" >/dev/null

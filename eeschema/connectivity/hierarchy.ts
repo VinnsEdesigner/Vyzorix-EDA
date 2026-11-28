@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Hierarchy-wide connectivity. Counterpart: the sheet-crossing half of
@@ -28,7 +28,7 @@
  * sheets, which is what lets ERC treat them as one net.
  */
 
-import { escapeNetName } from '@ziroeda/common/string_utils.js';
+import { escapeNetName } from '@vyzorix/common/string_utils.js';
 import type { Schematic } from '../types.js';
 import { sheetName } from '../project.js';
 import { refId } from '../tools/hittest.js';

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { parse } from '@ziroeda/sexpr';
-import { readSymbolLib } from '@ziroeda/eeschema';
-const DIR = '/home/akshay/ziro-perf-fixtures/symbols';
+import { parse } from '@vyzorix/sexpr';
+import { readSymbolLib } from '@vyzorix/eeschema';
+const DIR = '/home/akshay/vyzorix-perf-fixtures/symbols';
 for (const name of ['Relay', 'Device', 'MCU_ST_STM32H7']) {
   const text = readFileSync(`${DIR}/${name}.kicad_sym`, 'utf8');
   let s = performance.now();

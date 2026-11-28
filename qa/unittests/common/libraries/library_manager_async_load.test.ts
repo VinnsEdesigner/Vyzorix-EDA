@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LIBRARY_MANAGER_ADAPTER::AsyncLoad()` (library_manager.cpp:1796-1960), which
@@ -10,17 +10,17 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { LOAD_STATUS } from '@ziroeda/common/libraries/library_manager.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { LOAD_STATUS } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
 import { schFrame } from '../../eeschema/support/sch_tool_harness.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@ziroeda/wx/filefn.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem } from '@vyzorix/wx/filefn.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const R = readFileSync(resolve(__dirname, '../../../data/R.kicad_sym'), 'utf8');

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sync_sheet_pin/sheet_synchronization_model.h` / `.cpp`: one of the three lists of a
@@ -12,7 +12,7 @@ import {
   type wxDataViewItemAttr,
   type wxDataViewModelNotifier,
   wxDataViewVirtualListModel,
-} from '@ziroeda/wx/dataview.js';
+} from '@vyzorix/wx/dataview.js';
 import { getElectricalTypeLabel, type LABEL_FLAG_SHAPE } from '../sch_label.js';
 import type { SCH_SHEET } from '../sch_sheet.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_fields_grid_table.h` / `.cpp`: `PCB_FIELDS_GRID_TABLE`, the
@@ -26,19 +26,19 @@
  *   minimal stand-in — a bare degree number, same "reads as typed" contract
  *   `WX_GRID`'s auto-eval columns already have.
  */
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   type wxAttrKind,
   wxGridCellAttr,
   wxGridCellBoolEditor,
   wxGridCellBoolRenderer,
-} from '@ziroeda/wx/grid.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { IsBackLayer, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
+} from '@vyzorix/wx/grid.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { IsBackLayer, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { PCB_FIELD } from './pcb_field.js';
-import { toCssColor } from '@ziroeda/common/gal/color4d.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
+import { toCssColor } from '@vyzorix/common/gal/color4d.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
 import { GRID_CELL_LAYER_RENDERER, GRID_CELL_LAYER_SELECTOR } from './grid_layer_box_helpers.js';
 import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
 import { PCB_LAYER_PRESENTATION } from './pcb_layer_presentation.js';

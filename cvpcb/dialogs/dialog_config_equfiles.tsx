@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Manage Footprint Association Files. Counterparts:
@@ -53,17 +53,17 @@
  * `OnOkClick` is the only writer upstream too (`:104-118`).
  */
 
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useLayoutEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { wxGridStringTable } from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
-import { MessageDialogError } from '@ziroeda/common/dialogs/dialog_message.js';
-import { equFileWildcard } from '@ziroeda/common/wildcards_and_files_ext.js';
-import type { ChooserFilter, OpenedFile } from '@ziroeda/wx/filedlg.js';
-import { projectRoot, type ProjectFile } from '@ziroeda/common/project_paths.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { wxGridStringTable } from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
+import { MessageDialogError } from '@vyzorix/common/dialogs/dialog_message.js';
+import { equFileWildcard } from '@vyzorix/common/wildcards_and_files_ext.js';
+import type { ChooserFilter, OpenedFile } from '@vyzorix/wx/filedlg.js';
+import { projectRoot, type ProjectFile } from '@vyzorix/common/project_paths.js';
 import {
   addEquFile,
   equFilePathFor,
@@ -74,8 +74,8 @@ import {
   type EquFileList,
 } from '../cvpcb_equ_files.js';
 import './dialog_config_equfiles.css';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * What the program's Open dialog (the account's project tree) is asked of

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The avatar colour is ente's: their palette, their seed (the sum of the
  * address's code points), their modulus. Pinned against values computed by
@@ -10,7 +10,7 @@ import {
   AVATAR_COLORS,
   avatarColorFor,
   avatarColorSeed,
-} from '@ziroeda/designer/src/auth/avatar_color.js';
+} from '@vyzorix/designer/src/auth/avatar_color.js';
 
 describe('avatarColorFor', () => {
   it("carries ente's 23-colour palette in its order", () => {

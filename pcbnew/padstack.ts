@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PADSTACK (pcbnew/padstack.h / pcbnew/padstack.cpp).
@@ -18,24 +18,24 @@ import {
   IsFrontLayer,
   IsNonCopperLayer,
   PCB_LAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   ANGLE_0,
   ANGLE_45,
   ANGLE_90,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from './board.js';
 import type { BOARD_ITEM } from './board_item.js';
-import type { EDA_SHAPE } from '@ziroeda/common/eda_shape.js';
+import type { EDA_SHAPE } from '@vyzorix/common/eda_shape.js';
 import type { PCB_SHAPE } from './pcb_shape.js';
 import { ZONE_CONNECTION } from './zones.js';
-import { ENUM_MAP } from '@ziroeda/common/properties/property.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { ENUM_MAP } from '@vyzorix/common/properties/property.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * `IMPLEMENT_ENUM_TO_WXANY( PAD_DRILL_POST_MACHINING_MODE )` and

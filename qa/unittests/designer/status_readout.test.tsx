@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Moving the mouse must not re-render the editor frame.
@@ -26,7 +26,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it, afterEach } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { useRef, type JSX } from 'react';
-import { useStatusReadout } from '@ziroeda/common/use_status_readout.js';
+import { useStatusReadout } from '@vyzorix/common/use_status_readout.js';
 
 afterEach(cleanup);
 

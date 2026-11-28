@@ -1,15 +1,15 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_BOOK_REPORTER and WX_HTML_REPORT_BOX (common/), and the pages
  * BOARD_INSPECTION_TOOL writes into them (pcbnew's inspectPages).
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DialogBookReporter } from '@ziroeda/common/dialogs/dialog_book_reporter_ui.js';
-import { DIALOG_BOOK_REPORTER } from '@ziroeda/common/dialogs/dialog_book_reporter.js';
-import { reportBoxHtml } from '@ziroeda/common/widgets/wx_html_report_box.js';
+import { DialogBookReporter } from '@vyzorix/common/dialogs/dialog_book_reporter_ui.js';
+import { DIALOG_BOOK_REPORTER } from '@vyzorix/common/dialogs/dialog_book_reporter.js';
+import { reportBoxHtml } from '@vyzorix/common/widgets/wx_html_report_box.js';
 
 afterEach(cleanup);
 

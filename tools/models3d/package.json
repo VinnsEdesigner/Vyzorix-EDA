@@ -1,5 +1,5 @@
 {
-  "name": "ziro-models3d-pipeline",
+  "name": "vyzorix-models3d-pipeline",
   "private": true,
   "type": "module",
   "description": "Builds the hosted 3D-model library: KiCad packages3D STEP -> glTF (.glb).",

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pcbnew/zone_manager/{model_zones_overview,board_edges_bounding_item}, read
@@ -9,33 +9,33 @@
  * MakeBitmapForLayers' four-stripe cap.
  */
 import { describe, expect, it } from 'vitest';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ZONE } from '@ziroeda/pcbnew/zone.js';
-import { ZONE_SETTINGS_BAG } from '@ziroeda/pcbnew/zone_settings_bag.js';
-import { BOARD_EDGES_BOUNDING_ITEM } from '@ziroeda/pcbnew/zone_manager/board_edges_bounding_item.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ZONE } from '@vyzorix/pcbnew/zone.js';
+import { ZONE_SETTINGS_BAG } from '@vyzorix/pcbnew/zone_settings_bag.js';
+import { BOARD_EDGES_BOUNDING_ITEM } from '@vyzorix/pcbnew/zone_manager/board_edges_bounding_item.js';
 import {
   ZONE_PAINTER,
   ZONE_PREVIEW_CANVAS,
-} from '@ziroeda/pcbnew/zone_manager/zone_preview_canvas.js';
+} from '@vyzorix/pcbnew/zone_manager/zone_preview_canvas.js';
 import {
   ZONE_PREVIEW_NOTEBOOK,
   type ZONE_PREVIEW_CANVAS_LIKE,
-} from '@ziroeda/pcbnew/zone_manager/zone_preview_notebook.js';
+} from '@vyzorix/pcbnew/zone_manager/zone_preview_notebook.js';
 import {
   MakeBitmapForLayers,
   MODEL_ZONES_OVERVIEW,
   ZONE_INDEX_MOVEMENT,
   ZONES_OVERVIEW_COL,
   type MODEL_ZONES_OVERVIEW_VIEW,
-} from '@ziroeda/pcbnew/zone_manager/model_zones_overview.js';
+} from '@vyzorix/pcbnew/zone_manager/model_zones_overview.js';
 
 function zone(board: BOARD, name: string, priority: number, layer = PCB_LAYER_ID.F_Cu): ZONE {
   const z = new ZONE(board);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `KIGFX::CONSTRUCTION_GEOM` - `include/preview_items/construction_geom.h` +
@@ -30,19 +30,19 @@
  * upstream has are both in this same file's `ViewDraw`.
  */
 
-import { BOX2ISafe, type BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { ClipLine } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { BOX2ISafe, type BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { ClipLine } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import {
   KIGEOM_ClipHalfLineToBox,
   KIGEOM_ClipLineToBox,
-} from '@ziroeda/kimath/src/geometry/shape_utils.js';
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import { HALF_LINE } from '@ziroeda/kimath/src/geometry/half_line.js';
-import { LINE } from '@ziroeda/kimath/src/geometry/line.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/shape_utils.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import { HALF_LINE } from '@vyzorix/kimath/src/geometry/half_line.js';
+import { LINE } from '@vyzorix/kimath/src/geometry/line.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `KIGFX::CONSTRUCTION_GEOM::DRAWABLE` (`construction_geom.h:47`): the variant's members. */
 export type CONSTRUCTION_GEOM_DRAWABLE = SEG | LINE | HALF_LINE | CIRCLE | SHAPE_ARC | VECTOR2I;

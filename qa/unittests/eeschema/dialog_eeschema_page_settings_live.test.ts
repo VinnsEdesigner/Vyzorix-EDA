@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_EESCHEMA_PAGE_SETTINGS (dialog_eeschema_page_settings.cpp) on a live hierarchy: the
@@ -7,9 +7,9 @@
  * its field into every other screen - and only that field.
  */
 import { resolve } from 'node:path';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { DIALOG_EESCHEMA_PAGE_SETTINGS } from '@ziroeda/eeschema/dialogs/dialog_eeschema_page_settings.js';
-import { SCH_SCREENS, type SCH_SCREEN } from '@ziroeda/eeschema/sch_screen.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { DIALOG_EESCHEMA_PAGE_SETTINGS } from '@vyzorix/eeschema/dialogs/dialog_eeschema_page_settings.js';
+import { SCH_SCREENS, type SCH_SCREEN } from '@vyzorix/eeschema/sch_screen.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schToolHarness } from './support/sch_tool_harness.js';
 

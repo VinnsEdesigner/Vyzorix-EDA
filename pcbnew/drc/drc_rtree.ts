@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_rtree.h`: an R-tree for fast spatial and layer indexing of
  * connectable items. Non-owning.
  */
-import { LSET } from '@ziroeda/common/lset.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { type OutInt, type SHAPE, SHAPE_TYPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_NULL } from '@ziroeda/kimath/src/geometry/shape_null.js';
-import { SHAPE_POLY_SET, type TRI } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RTree } from '@ziroeda/kimath/src/thirdparty/rtree.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { type OutInt, type SHAPE, SHAPE_TYPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_NULL } from '@vyzorix/kimath/src/geometry/shape_null.js';
+import { SHAPE_POLY_SET, type TRI } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RTree } from '@vyzorix/kimath/src/thirdparty/rtree.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { PCB_FIELD } from '../pcb_field.js';
 

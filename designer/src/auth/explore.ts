@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Signed out, you are in the app - all of it. An account is optional: a project is made, opened,
  * saved and kept on this device without one, the way Excalidraw works; signing in adds the
@@ -20,7 +20,7 @@ export function explorerMayVisit(aRoute: Route): boolean {
 }
 
 /** Where the visitor was heading before the wall replaced the address. */
-const DEST_KEY = 'ziro.postAuthRoute';
+const DEST_KEY = 'vyzorix.postAuthRoute';
 
 export function rememberDestination(route: Route): void {
   // An auth route is not a destination; remembering one would restore the wall.

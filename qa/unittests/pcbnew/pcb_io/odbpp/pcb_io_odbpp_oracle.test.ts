@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PCB_IO_ODBPP against `kicad-cli pcb export odb --compression none` (KiCad 10.0.6) on eight boards
  * (qa/data/pcbnew/odbpp_oracle/regen.sh): millimetres at 2 decimals, and ecc83-pp in inches at 4.
@@ -17,8 +17,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PCB_IO_ODBPP } from '@ziroeda/pcbnew/pcb_io/odbpp/pcb_io_odbpp.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_IO_ODBPP } from '@vyzorix/pcbnew/pcb_io/odbpp/pcb_io_odbpp.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = new URL('../../../../data/pcbnew/odbpp_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../../../data/pcbnew/resave/', import.meta.url).pathname;

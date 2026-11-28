@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_item_container.h`: `BOARD_ITEM_CONTAINER`, the abstract
@@ -8,7 +8,7 @@
  * @see BOARD
  */
 
-import type { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { BOARD_ITEM } from './board_item.js';
 
 export enum ADD_MODE {

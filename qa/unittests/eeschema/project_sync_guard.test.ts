@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Which schematic sheets may cross between tabs of one project.
  *
@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import {
   mayApplyRemoteSheet,
   mayPublishSheet,
-} from '@ziroeda/eeschema/browser/project_sync_guard.js';
+} from '@vyzorix/eeschema/browser/project_sync_guard.js';
 
 const PH = 'untitled.kicad_sch';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_GRID_HELPER on the live BOARD (pcb_grid_helper.cpp:507-2068): the
@@ -8,12 +8,12 @@
  * selection's own.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import type { BOARD_ITEM } from '@ziroeda/pcbnew/board_item.js';
-import { MAGNETIC_OPTIONS, MAGNETIC_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
-import { PCB_GRID_HELPER } from '@ziroeda/pcbnew/tools/pcb_grid_helper.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
+import { MAGNETIC_OPTIONS, MAGNETIC_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
+import { PCB_GRID_HELPER } from '@vyzorix/pcbnew/tools/pcb_grid_helper.js';
 import { byUuid, mm, type TOOL_HARNESS, toolHarness, U } from '../support/pcb_tool_harness.js';
 import { TEST_PCB_FRAME } from '../support/test_pcb_frame.js';
 
@@ -172,7 +172,7 @@ describe('barcode and point anchors (computeAnchors, pcb_grid_helper.cpp:1790-17
     (41 "Dwgs.User" user "User.Drawings"))
   (setup (pad_to_mask_clearance 0))
   (net 0 "")
-  (barcode (at 100 100 0) (layer "Dwgs.User") (size 8 8) (text "ZIRO")
+  (barcode (at 100 100 0) (layer "Dwgs.User") (size 8 8) (text "VYZORIX")
     (text_height 1.27) (type qr) (ecc_level L) (hide yes) (knockout no)
     (uuid "00000000-0000-4000-8000-000000000051"))
   (point (at 120 100) (size 1.5) (layer "F.SilkS") (uuid "00000000-0000-4000-8000-000000000061"))

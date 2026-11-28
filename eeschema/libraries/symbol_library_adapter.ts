@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Symbol library access. Counterpart: `eeschema/libraries/symbol_library_adapter.cpp`
@@ -21,17 +21,17 @@
  * function below reads the host through that seam rather than importing
  * `libraryHosts.ts` or `widgets/library_loading.ts` directly.
  */
-import { parse } from '@ziroeda/sexpr';
-import { ENV_VAR } from '@ziroeda/common/env_vars.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import { parse } from '@vyzorix/sexpr';
+import { ENV_VAR } from '@vyzorix/common/env_vars.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   type LIB_DATA,
   type LIB_STATUS,
   LIBRARY_MANAGER,
   LIBRARY_MANAGER_ADAPTER,
   LOAD_STATUS,
-} from '@ziroeda/common/libraries/library_manager.js';
+} from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_ERROR,
   type LIBRARY_RESULT,
@@ -39,29 +39,29 @@ import {
   type LIBRARY_TABLE_ROW,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
+} from '@vyzorix/common/libraries/library_table.js';
 import {
   type HOSTED_LIBRARY,
   hostedLibraryTable,
   SetStockLibraryTable,
-} from '@ziroeda/common/libraries/library_manager.js';
+} from '@vyzorix/common/libraries/library_manager.js';
 import {
   MEMORY_FILESYSTEM,
   wxFileExists,
   wxMountFileSystem,
   wxReadFileSync,
-} from '@ziroeda/wx/filefn.js';
-import { Pgm, PgmOrNull } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/wx/filefn.js';
+import { Pgm, PgmOrNull } from '@vyzorix/common/pgm_base.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import { PropPowerSymsOnly } from '../sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
 import { SCH_FILE_T, type SCH_IO, SCH_IO_MGR } from '../sch_io/sch_io_mgr.js';
 import { readSymbolLib } from '../sch_io/sexpr/read-schematic.js';
 import type { LibSymbol } from '../types.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { searchTerm, type SearchTerm } from '@ziroeda/common';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { searchTerm, type SearchTerm } from '@vyzorix/common';
 import { libTreeItem, symbolProperty, type LibTreeItem } from '../lib_tree_item.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type { LibTreeItem } from '../lib_tree_item.js';
 /** Re-exported so callers keep one import site for symbol access. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Footprint drop-down of the symbol chooser. Mirrors
@@ -19,8 +19,8 @@
  */
 import type { JSX } from 'react';
 import { FootprintChoice } from './footprint_choice.js';
-import type { OwnerDrawnItem } from '@ziroeda/wx/odcombo.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { OwnerDrawnItem } from '@vyzorix/wx/odcombo.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface FootprintSelectWidgetProps {
   /** The symbol's default footprint LIB_ID text ('' = none). */

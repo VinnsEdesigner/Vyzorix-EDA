@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pieces DIALOG_LABEL_PROPERTIES edits that live in the model rather than
@@ -15,8 +15,8 @@
  * keeps everything we don't model (positions, fonts, hyperlinks) byte-stable.
  */
 
-import { head, isList, type SList, type SNode } from '@ziroeda/sexpr/index.js';
-import { childrenNamed } from '@ziroeda/sexpr/query.js';
+import { head, isList, type SList, type SNode } from '@vyzorix/sexpr/index.js';
+import { childrenNamed } from '@vyzorix/sexpr/query.js';
 import { readField } from '../sch_io/sexpr/read-schematic.js';
 import { buildPropertyNode, patchProperty } from '../sch_io/sexpr/write-schematic.js';
 import type { LibSymbol, SchField, SchLabel, SchSymbol, Schematic, Vec2 } from '../types.js';

@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-import { Button } from '@ziroeda/wx/controls.js';
-import { registerAiBridge } from '@ziroeda/ai';
-import { projectBridge } from '@ziroeda/ai/app_bridge.js';
-import { showDoc } from '@ziroeda/ai/doc_viewer.js';
+import { Button } from '@vyzorix/wx/controls.js';
+import { registerAiBridge } from '@vyzorix/ai';
+import { projectBridge } from '@vyzorix/ai/app_bridge.js';
+import { showDoc } from '@vyzorix/ai/doc_viewer.js';
 import type { Entry } from '../fs/filesystem.js';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { preloadBundle } from '../libraryPreload.js';
-import { MenuBar, type Menu } from '@ziroeda/wx/menu_ui.js';
+import { MenuBar, type Menu } from '@vyzorix/wx/menu_ui.js';
 import { HomeLink } from '../ui/HomeLink.js';
 import { AccountButton } from '../ui/AccountButton.js';
 import { EncryptedIcon } from '../ui/EncryptedIcon.js';
-import { URL_GET_INVOLVED } from '@ziroeda/common/tool/common_control.js';
+import { URL_GET_INVOLVED } from '@vyzorix/common/tool/common_control.js';
 
 /** The community chat the account menu offers (VITE_COMMUNITY_CHAT_URL); unset, no row. */
 const COMMUNITY_CHAT_URL = import.meta.env.VITE_COMMUNITY_CHAT_URL || undefined;
@@ -20,7 +20,7 @@ import { adoptProjectKey, projectKeyFor } from '../cloud/session_keys.js';
 import { RecoveryKeyDialog } from '../auth/RecoveryKeyDialog.js';
 import { DeleteAccountDialog } from '../auth/DeleteAccountDialog.js';
 import { ShareButton } from './ShareButton.js';
-import { PRODUCT } from '@ziroeda/common/eda_base_frame_about_titles.js';
+import { PRODUCT } from '@vyzorix/common/eda_base_frame_about_titles.js';
 import { profilePhotoUrl } from '../auth/profile.js';
 import {
   localIdForCloudUid,
@@ -51,9 +51,9 @@ import {
   isGithubId,
   openGithubProject,
 } from './github_source.js';
-import { SingleChoiceDialog } from '@ziroeda/common/dialogs/dialog_single_choice.js';
-import { DisplayErrorMessage, DisplayInfoMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { ShowTextEntryModal } from '@ziroeda/common/dialogs/dialog_text_entry.js';
+import { SingleChoiceDialog } from '@vyzorix/common/dialogs/dialog_single_choice.js';
+import { DisplayErrorMessage, DisplayInfoMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { ShowTextEntryModal } from '@vyzorix/common/dialogs/dialog_text_entry.js';
 import {
   IMPORT_FORMATS,
   acceptFor,
@@ -83,8 +83,8 @@ import {
   redeemPendingInvite,
   type ProjectRole,
 } from '../cloud/invites.js';
-import { ProgressDialog, nextPaint } from '@ziroeda/common/widgets/wx_progress_reporters.js';
-import type { ProgressSnapshot } from '@ziroeda/common/widgets/progress_reporter_snapshot.js';
+import { ProgressDialog, nextPaint } from '@vyzorix/common/widgets/wx_progress_reporters.js';
+import type { ProgressSnapshot } from '@vyzorix/common/widgets/progress_reporter_snapshot.js';
 import {
   loadTemplates,
   createFromTemplate,
@@ -106,7 +106,7 @@ import {
   openDemo,
   type DemoMeta,
 } from './demos.js';
-import '@ziroeda/common/widgets/shell.css';
+import '@vyzorix/common/widgets/shell.css';
 import type { PickedHomeFile } from './files.js';
 import {
   EMPTY_PCB,
@@ -136,12 +136,12 @@ import {
   projectFileContext,
   runActivation,
 } from './file_activation.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { showHotkeyList } from '@ziroeda/common/hotkeys_basic.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
 import { TextViewerDialog } from './dialogs/dialog_text_viewer.js';
 import { buildManagerMenus } from './menubar.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
 import { PreferencesDialog } from '../dialogs/PreferencesDialog.js';
 import { settings } from '../prefs/settings.js';
 import { useCommonSettings } from '../prefs/useSettings.js';
@@ -153,15 +153,15 @@ import { type CloudOnlyProject, cloudOnlyProjects } from '../cloud/catalog.js';
 import {
   NEW_PROJECT_FOLDER_FILTERS,
   OPEN_PROJECT_FILTERS,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
 import { normalize as normalizePath, segments } from '../fs/path.js';
-import { EllipsizedField } from '@ziroeda/common/widgets/wx_ellipsized_static_text_ui.js';
+import { EllipsizedField } from '@vyzorix/common/widgets/wx_ellipsized_static_text_ui.js';
 import { managerTitle, projectStatusText } from './manager_frame.js';
 import { type LauncherId, showPlayerRefusal } from './show_player.js';
-import { MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
-import { INFO_CAPTION } from '@ziroeda/common/confirm_types.js';
-import { KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import { buttonTooltipFor, tooltipFor } from '@ziroeda/common/widgets/tooltip.js';
+import { MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
+import { INFO_CAPTION } from '@vyzorix/common/confirm_types.js';
+import { KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import { buttonTooltipFor, tooltipFor } from '@vyzorix/common/widgets/tooltip.js';
 import { ProjectTreePane, mgrUrl } from './project_tree_pane.js';
 import { type MgrAction, MGR_TOOLS, TILES, tileIcon } from './launcher_tiles.js';
 import { WelcomeCard } from './WelcomeCard.js';
@@ -173,7 +173,7 @@ import {
   recordSnapshot,
   restoreSnapshot,
 } from './local_history_store.js';
-import { RestoreLocalHistoryDialog } from '@ziroeda/common/dialogs/dialog_restore_local_history.js';
+import { RestoreLocalHistoryDialog } from '@vyzorix/common/dialogs/dialog_restore_local_history.js';
 import {
   RESTORE_CAPTION,
   RESTORE_EXTENDED,
@@ -181,11 +181,11 @@ import {
   RESTORE_YES_LABEL,
   restoreConfirmMessage,
   type Snapshot,
-} from '@ziroeda/common/local_history.js';
+} from '@vyzorix/common/local_history.js';
 import {
   MessageDialogYesNo,
   MessageDialogYesNoCancel,
-} from '@ziroeda/common/dialogs/dialog_message.js';
+} from '@vyzorix/common/dialogs/dialog_message.js';
 import { formatSize } from '../fs/format.js';
 import { useGithubProject } from '../github/use_github_project.js';
 
@@ -200,9 +200,9 @@ import {
 } from './project_picker.js';
 import { projectFileText } from './files.js';
 import { isToolingPath, readIngestFiles } from './project_picker.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { useTranslations } from '@ziroeda/wx/translation_ui.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { useTranslations } from '@vyzorix/wx/translation_ui.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 const enc = new TextEncoder();
 
 /** One project that would not sync, as reported by `syncAllProjects`. */
@@ -2489,7 +2489,7 @@ export function HomePage({
 
         {/* launcher tiles (fixed) with the Recent Projects list scrolling below */}
         <div className={picked ? 'ze-launchers' : 'ze-launchers ze-launchers-welcome'}>
-          {/* ZiroEDA only: with no project open, the three ways in (WelcomeCard.tsx). */}
+          {/* Vyzorix EDA only: with no project open, the three ways in (WelcomeCard.tsx). */}
           {!picked && (
             <WelcomeCard
               available={new Set(demos.filter(isListedDemo).map((d) => d.id))}

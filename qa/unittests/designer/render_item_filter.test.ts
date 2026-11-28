@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `hiddenItems` and `onlyItems`: drawing a subset of a sheet (#449).
@@ -23,12 +23,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, refId } from '@ziroeda/eeschema';
-import { renderSchematic } from '@ziroeda/eeschema/sch_painter.js';
-import { DEFAULT_RENDER_OPTS } from '@ziroeda/eeschema/sch_render_settings.js';
-import { Scene } from '@ziroeda/designer/src/render/gl/scene.js';
-import type { Theme } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, refId } from '@vyzorix/eeschema';
+import { renderSchematic } from '@vyzorix/eeschema/sch_painter.js';
+import { DEFAULT_RENDER_OPTS } from '@vyzorix/eeschema/sch_render_settings.js';
+import { Scene } from '@vyzorix/designer/src/render/gl/scene.js';
+import type { Theme } from '@vyzorix/eeschema/sch_render_settings.js';
 
 const SCALE = 0.00002;
 const SRC = readFileSync(

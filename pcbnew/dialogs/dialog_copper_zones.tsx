@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Copper Zone Properties. Counterparts: `dialog_copper_zones_base.cpp` (the
@@ -39,7 +39,7 @@
  */
 
 import { type JSX, useState } from 'react';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { CONVERT_SETTINGS } from '../pcbnew_settings.js';
 import { CONVERSION_BOX, type ConversionBoxValues } from '../tools/convert_settings_dialog.js';
@@ -56,7 +56,7 @@ import {
   editZoneParamsCommit,
   zoneSettingsToValues,
 } from './panel_zone_properties.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * `DIALOG_COPPER_ZONE` + `PANEL_ZONE_PROPERTIES` on a live copper ZONE, as

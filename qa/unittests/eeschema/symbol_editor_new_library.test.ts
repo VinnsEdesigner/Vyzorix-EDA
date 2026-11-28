@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A new symbol library, and Save Library As, named rather than placed (SCH_BASE_FRAME::
@@ -10,27 +10,27 @@
  * path, so a global row is written where it lasts.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { LIBRARY_MANAGER } from '@ziroeda/common/libraries/library_manager.js';
+import { LIBRARY_MANAGER } from '@vyzorix/common/libraries/library_manager.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PATHS } from '@ziroeda/common/paths.js';
-import { Pgm } from '@ziroeda/common/pgm_base.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PATHS } from '@vyzorix/common/paths.js';
+import { Pgm } from '@vyzorix/common/pgm_base.js';
 import type {
   FILEDLG_HOOK_NEW_LIBRARY,
   wxFileDialogCustomizeHook,
-} from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { LoadGlobalSymbolTables } from '@ziroeda/eeschema/libraries/symbol_library_adapter.js';
-import { SymbolLibAdapter } from '@ziroeda/eeschema/project_sch.js';
+} from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { LoadGlobalSymbolTables } from '@vyzorix/eeschema/libraries/symbol_library_adapter.js';
+import { SymbolLibAdapter } from '@vyzorix/eeschema/project_sch.js';
 import {
   SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK,
   SYMBOL_SAVEAS_TYPE,
-} from '@ziroeda/eeschema/widgets/symbol_library_save_as_filedlg_hook.js';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@ziroeda/wx/filefn.js';
+} from '@vyzorix/eeschema/widgets/symbol_library_save_as_filedlg_hook.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxReadFileSync } from '@vyzorix/wx/filefn.js';
 import { type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';
 
 const SYM = LIBRARY_TABLE_TYPE.SYMBOL;

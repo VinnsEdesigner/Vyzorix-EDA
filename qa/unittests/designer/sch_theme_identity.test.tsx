@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * useSchematicTheme hands back one object per set of colours - the theme's id, the user's own
@@ -13,12 +13,12 @@
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { useState } from 'react';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   usePlEditorColors,
   useSchematicTheme,
   useSymbolEditorTheme,
-} from '@ziroeda/designer/src/prefs/useSettings.js';
+} from '@vyzorix/designer/src/prefs/useSettings.js';
 
 afterEach(cleanup);
 

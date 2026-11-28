@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_INCREMENT_ANNOTATIONS_BASE has no derived class upstream: the tool reads the members
  * back after ShowModal() == wxID_OK. Here OK writes them into the tool's values, Cancel leaves
  * them alone, and nothing is refused (the .fbp's validator is wxFILTER_NONE).
  */
-import { DIALOG_INCREMENT_ANNOTATIONS_BASE } from '@ziroeda/eeschema/dialogs/dialog_increment_annotations_base.js';
-import type { INCREMENT_ANNOTATIONS_VALUES } from '@ziroeda/eeschema/tools/sch_editor_control.js';
+import { DIALOG_INCREMENT_ANNOTATIONS_BASE } from '@vyzorix/eeschema/dialogs/dialog_increment_annotations_base.js';
+import type { INCREMENT_ANNOTATIONS_VALUES } from '@vyzorix/eeschema/tools/sch_editor_control.js';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

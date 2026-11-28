@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A `CanvasRenderingContext2D`-shaped recorder that produces GPU geometry.
@@ -47,7 +47,7 @@ import { triangulateRings } from './holes.js';
 import {
   layoutBitmapText,
   type BitmapTextPlacement,
-} from '@ziroeda/common/gal/opengl/bitmap_text.js';
+} from '@vyzorix/common/gal/opengl/bitmap_text.js';
 import { BITMAP_MINPX_FLAG, type ImageSource, parseColor, type Rgba, type Scene } from './scene.js';
 import type { GlPath } from './gl_path.js';
 

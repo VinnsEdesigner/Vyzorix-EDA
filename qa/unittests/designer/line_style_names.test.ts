@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The line-style names come from one table, the way KiCad's do.
@@ -37,7 +37,7 @@ import {
   WIRE_STYLE_NAMES,
   lineStyleComboValue,
   lineStyleLabel,
-} from '@ziroeda/common/stroke_params.js';
+} from '@vyzorix/common/stroke_params.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
@@ -161,7 +161,7 @@ describe('every dialog that lists line styles', () => {
   it('takes them from the shared table', () => {
     for (const [name, src] of Object.entries(CALL_SITES)) {
       // The shared dialog lives in common and imports the table relatively.
-      expect(src, name).toMatch(/from '(?:@ziroeda\/common\/|\.\.\/)stroke_params\.js'/);
+      expect(src, name).toMatch(/from '(?:@vyzorix\/common\/|\.\.\/)stroke_params\.js'/);
       expect(src, name).toMatch(/LINE_STYLE_NAMES|WIRE_STYLE_NAMES|LINE_STYLE_CHOICES/);
     }
   });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The file chooser's type combo, against `common/wildcards_and_files_ext.cpp`
@@ -18,7 +18,7 @@ import {
   OPEN_PROJECT_FILTERS,
   allFilesWildcard,
   fileFilter,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
 
 describe('AddFileExtListToFilter', () => {
   it('joins the extensions with "; ", each starred and dotted', () => {

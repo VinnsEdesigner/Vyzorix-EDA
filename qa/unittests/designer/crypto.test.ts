@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The end-to-end encryption core.
  *
@@ -51,8 +51,8 @@ import {
   decodeRecoveryKey,
   bytesToBase64,
   base64ToBytes,
-} from '@ziroeda/designer/src/cloud/crypto.js';
-import { BIP39_ENGLISH } from '@ziroeda/designer/src/cloud/bip39_english.js';
+} from '@vyzorix/designer/src/cloud/crypto.js';
+import { BIP39_ENGLISH } from '@vyzorix/designer/src/cloud/bip39_english.js';
 
 const bytes = (s: string): Uint8Array => new TextEncoder().encode(s);
 const text = (b: Uint8Array): string => new TextDecoder().decode(b);
@@ -271,7 +271,7 @@ describe('recovery-key presentation: 24 words, BIP-39', () => {
     [words[1], words[2]] = [words[2]!, words[1]!];
     await expect(decodeRecoveryKey(words.join(' '))).rejects.toThrow(/incorrect recovery key/);
     // A word not in the list at all.
-    words[0] = 'zirosoft';
+    words[0] = 'vyzorixsoft';
     await expect(decodeRecoveryKey(words.join(' '))).rejects.toThrow(/incorrect recovery key/);
   });
 
@@ -530,7 +530,7 @@ describe('the login secret: what the auth server gets instead of the password', 
   });
 
   it('the real function, once, against libsodium', async () => {
-    // Salt: SHA-256("ziro-login-v1\\0someone@example.com")[0..16), from Python's
+    // Salt: SHA-256("vyzorix-login-v1\\0someone@example.com")[0..16), from Python's
     // hashlib; stretch: PyNaCl crypto_pwhash_alg(ARGON2ID13, 2, 64 MiB). Pinned
     // so a change in the salt construction or the limits is a failed test and
     // not a locked-out account.

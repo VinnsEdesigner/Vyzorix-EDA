@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIB_SYMBOL_PROPERTIES` (eeschema/dialogs/dialog_lib_symbol_properties.{h,cpp}): the
@@ -17,58 +17,58 @@
  * resetSize() and the remembered dialog size.
  */
 import { type JSX, type MouseEvent, useReducer, useState } from 'react';
-import { DisplayErrorMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { GetRefDesPrefix } from '@ziroeda/common/refdes_utils.js';
+import { DisplayErrorMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { GetRefDesPrefix } from '@vyzorix/common/refdes_utils.js';
 import {
   ESCAPE_CONTEXT,
   EscapeString,
   strNumCmp,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
   FIELD_T,
   FieldNamesAreDuplicates,
   GetUserFieldName,
   TEMPLATES,
-} from '@ziroeda/common/template_fieldnames.js';
-import { GetFieldValidationErrorMessage } from '@ziroeda/common/validators.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { GetFieldValidationErrorMessage } from '@vyzorix/common/validators.js';
 import {
   LISTBOX_TRICKS,
   LISTBOX_TRICKS_ID,
   LISTBOX_TRICKS_MENU,
-} from '@ziroeda/common/widgets/listbox_tricks.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { UNIT_BINDER, unitLabel } from '@ziroeda/common/widgets/unit_binder.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/widgets/listbox_tricks.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { UNIT_BINDER, unitLabel } from '@vyzorix/common/widgets/unit_binder.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   type EmbeddedFilesData,
   PANEL_EMBEDDED_FILES,
   PanelEmbeddedFiles,
-} from '@ziroeda/common/dialogs/panel_embedded_files.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { WX_TEXT_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_text_entry.js';
+} from '@vyzorix/common/dialogs/panel_embedded_files.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { WX_TEXT_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_text_entry.js';
 import {
   type wxGridEvent,
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_CELL_CHANGING,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxListBox } from '@ziroeda/wx/listbox.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxListBox } from '@vyzorix/wx/listbox.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { currentEeschemaSettings } from '../eeschema_settings.js';
 import { FIELDS_DATA_COL_ORDER, FIELDS_GRID_TABLE } from '../fields_grid_table.js';
 import { LIB_SYMBOL } from '../lib_symbol.js';
 import { SCH_FIELD } from '../sch_field.js';
-import { UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
+import { UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
 import type { SYMBOL_EDIT_FRAME } from '../symbol_editor/symbol_edit_frame.js';
 import { DIALOG_LIB_SYMBOL_PROPERTIES_BASE } from './dialog_lib_symbol_properties_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 const { FDC_NAME, FDC_VALUE } = FIELDS_DATA_COL_ORDER;
 

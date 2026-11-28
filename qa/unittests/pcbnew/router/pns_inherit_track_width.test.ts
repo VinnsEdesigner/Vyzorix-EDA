@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Automatically select track width" — `PNS_KICAD_IFACE_BASE::inheritTrackWidth`
@@ -8,17 +8,17 @@
  * route.
  */
 import { describe, expect, it } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD_DESIGN_SETTINGS } from '@ziroeda/pcbnew/board_design_settings.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { PnsItem } from '@ziroeda/pcbnew/router/pns_item.js';
-import { PnsKind } from '@ziroeda/pcbnew/router/pns_item.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD_DESIGN_SETTINGS } from '@vyzorix/pcbnew/board_design_settings.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { PnsItem } from '@vyzorix/pcbnew/router/pns_item.js';
+import { PnsKind } from '@vyzorix/pcbnew/router/pns_item.js';
 import {
   PNS_KICAD_IFACE,
   PnsDesignSettingsFromBds,
-} from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
-import { PnsNode } from '@ziroeda/pcbnew/router/pns_node.js';
-import { DEFAULT_ROUTER_SIZES, type PnsRouterSizes } from '@ziroeda/pcbnew/router/pns_router.js';
+} from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
+import { PnsNode } from '@vyzorix/pcbnew/router/pns_node.js';
+import { DEFAULT_ROUTER_SIZES, type PnsRouterSizes } from '@vyzorix/pcbnew/router/pns_router.js';
 
 const MM = 1e6;
 const U = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;

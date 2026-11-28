@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/bitmap_base.h` / `common/bitmap_base.cpp`: `BITMAP_BASE`, the
@@ -16,13 +16,13 @@
 
 import type { Color4d } from './gal/color4d.js';
 import { GetGRForceBlackPenState } from './gr_basic.js';
-import type { wxDC } from '@ziroeda/wx/dc.js';
+import type { wxDC } from '@vyzorix/wx/dc.js';
 import { type KIID, newKiid } from './kiid.js';
-import { FLIP_DIRECTION } from '@ziroeda/core/mirror.js';
-import { ANGLE_0, ANGLE_90, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { FLIP_DIRECTION } from '@vyzorix/core/mirror.js';
+import { ANGLE_0, ANGLE_90, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   WX_IMAGE,
   wxBitmapType,
@@ -30,7 +30,7 @@ import {
   wxIMAGE_OPTION_RESOLUTIONX,
   wxIMAGE_OPTION_RESOLUTIONY,
   wxImageResolution,
-} from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/wx/wx_image.js';
 
 /** The `PLOTTER` members `PlotImage` reaches. -- PLOTTER class pending (#636 stage 4) */
 export interface PLOTTER_FOR_IMAGE {

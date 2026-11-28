@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Symbol Editor's left-toolbar toggle state, as pure data and one function.
@@ -11,13 +11,13 @@
  * every audit this editor has had, because no test could name the value.
  */
 
-import { defaultUnitsToggle } from '@ziroeda/common/settings/app_settings_units.js';
+import { defaultUnitsToggle } from '@vyzorix/common/settings/app_settings_units.js';
 import { SYMBOL_EDITOR_DEFAULTS, type SymbolEditorSettings } from './symbol_editor_settings.js';
 import {
   switchUnits,
   toggleIdUnits,
   unitsToggleId,
-} from '@ziroeda/common/settings/app_settings_units.js';
+} from '@vyzorix/common/settings/app_settings_units.js';
 
 /**
  * The left toolbar's cycling groups — `AppendGroup( TOOLBAR_GROUP_CONFIG(...) )`

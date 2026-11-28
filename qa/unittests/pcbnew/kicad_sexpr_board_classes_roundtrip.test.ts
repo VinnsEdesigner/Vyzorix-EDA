@@ -8,17 +8,17 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { GENERATOR } from '@ziroeda/common/generator.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { PCB_SHAPE } from '@ziroeda/pcbnew/pcb_shape.js';
-import { PCB_TEXT } from '@ziroeda/pcbnew/pcb_text.js';
-import { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_IO_KICAD_SEXPR_PARSER } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { GENERATOR } from '@vyzorix/common/generator.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { PCB_SHAPE } from '@vyzorix/pcbnew/pcb_shape.js';
+import { PCB_TEXT } from '@vyzorix/pcbnew/pcb_text.js';
+import { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 
 const RESAVE = fileURLToPath(new URL('../../data/pcbnew/resave/', import.meta.url));
 const boards = readdirSync(RESAVE)

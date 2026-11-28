@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_CHANGE_SYMBOLS (dialog_change_symbols.cpp) on the live schematic: the opening checklist
@@ -9,24 +9,24 @@
  * lines for a missing symbol and for nothing matched.
  */
 import { resolve } from 'node:path';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR } from '@ziroeda/common/reporter.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { MEMORY_FILESYSTEM, wxMountFileSystem, wxWriteFileSync } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { RPT_SEVERITY_ACTION, RPT_SEVERITY_ERROR } from '@vyzorix/common/reporter.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { MEMORY_FILESYSTEM, wxMountFileSystem, wxWriteFileSync } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   CHANGE_SYMBOLS_MATCH,
   DIALOG_CHANGE_SYMBOLS,
-} from '@ziroeda/eeschema/dialogs/dialog_change_symbols.js';
+} from '@vyzorix/eeschema/dialogs/dialog_change_symbols.js';
 import {
   setUpdateEeschemaSettingsProvider,
   type EeschemaSettings,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import { SCH_IO_KICAD_SEXPR } from '@ziroeda/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { DIALOG_CHANGE_SYMBOLS_MODE } from '@ziroeda/eeschema/tools/sch_edit_tool.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import { SCH_IO_KICAD_SEXPR } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { DIALOG_CHANGE_SYMBOLS_MODE } from '@vyzorix/eeschema/tools/sch_edit_tool.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

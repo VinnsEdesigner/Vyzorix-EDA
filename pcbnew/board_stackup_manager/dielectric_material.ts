@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/board_stackup_manager/dielectric_material.h` + `.cpp`: the
  * substrates a stackup row can name, with their εr and tanδ, for the gerber
  * job file and the Physical Stackup page.
  */
-import { UIDouble2Str } from '@ziroeda/common/string_utils.js';
+import { UIDouble2Str } from '@vyzorix/common/string_utils.js';
 import {
   DEFAULT_EPSILON_R_SILKSCREEN,
   DEFAULT_EPSILON_R_SOLDERMASK,

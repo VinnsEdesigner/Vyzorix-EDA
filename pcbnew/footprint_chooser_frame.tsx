@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_CHOOSER_FRAME` (pcbnew/footprint_chooser_frame.cpp) — what the
@@ -30,7 +30,7 @@
  * the 3D preview (and its holder board) and the 3D viewer child frame — arrive
  * as {@link FOOTPRINT_CHOOSER_FRAME_APP}; designer's file is now the wiring.
  */
-import { Button, CheckBox } from '@ziroeda/wx/controls.js';
+import { Button, CheckBox } from '@vyzorix/wx/controls.js';
 import { useCallback, useEffect, useMemo, useState, type JSX, type ReactNode } from 'react';
 import { PanelFootprintChooser } from './widgets/panel_footprint_chooser.js';
 import type { FootprintTreeFilter } from './fp_tree_model_adapter.js';
@@ -38,11 +38,11 @@ import { footprintHistory } from './load_select_footprint.js';
 import type { FootprintIndexLibrary } from './footprint_info_impl.js';
 import type { BOARD } from './board.js';
 import type { FOOTPRINT } from './footprint.js';
-import type { FOOTPRINT_PREVIEW_PANEL_BASE } from '@ziroeda/common/widgets/footprint_preview_widget.js';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
-import { BitmapButton, BitmapButtonSeparator } from '@ziroeda/common/widgets/bitmap_button.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import type { FOOTPRINT_PREVIEW_PANEL_BASE } from '@vyzorix/common/widgets/footprint_preview_widget.js';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
+import { BitmapButton, BitmapButtonSeparator } from '@vyzorix/common/widgets/bitmap_button.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * `inline static bool m_showDescription = true; m_showFpMode = true;

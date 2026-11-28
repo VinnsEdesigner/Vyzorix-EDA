@@ -1,5 +1,5 @@
 /**
- * ZiroEDA docs theme.
+ * Vyzorix EDA docs theme.
  *
  * Built on the stock VitePress default theme (the same theme the reference docs
  * use), so typography and sidebar sizing stay at VitePress defaults and match.
@@ -71,7 +71,7 @@
   --vp-c-brand-1: var(--zx-gold-deep);
 }
 
-/* ---- Dark palette (near-black, ziroeda brand) ---- */
+/* ---- Dark palette (near-black, vyzorix brand) ---- */
 .dark {
   --vp-c-bg: #08080a;
   --vp-c-bg-alt: #0d0d10;
@@ -119,7 +119,7 @@
 
 /* ---- Full-width content: fill the window between sidebar and TOC.
    (The reference uses a narrower centered column; this is a deliberate
-   ziroeda choice.) ---- */
+   vyzorix choice.) ---- */
 :root {
   --vp-layout-max-width: 100%;
 }
@@ -149,7 +149,7 @@
   }
 }
 
-/* ---- Announcement banner (ziroeda.com top strip) ---- */
+/* ---- Announcement banner (vyzorix.com top strip) ---- */
 :root {
   --vp-layout-top-height: 36px;
 }

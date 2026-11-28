@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The parts of FOOTPRINT_CHOOSER_FRAME a screenshot against KiCad showed
@@ -13,17 +13,17 @@ import {
   addFootprintToHistory,
   clearFootprintHistory,
   footprintHistory,
-} from '@ziroeda/pcbnew/load_select_footprint.js';
+} from '@vyzorix/pcbnew/load_select_footprint.js';
 import {
   addFootprintHistory,
   addFootprintLibraries,
-} from '@ziroeda/pcbnew/fp_tree_model_adapter.js';
+} from '@vyzorix/pcbnew/fp_tree_model_adapter.js';
 import {
   footprintLibraryDescription,
   symbolLibraryDescription,
-} from '@ziroeda/common/lib_table_descriptions.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import type { FootprintIndexLibrary } from '@ziroeda/pcbnew/footprint_info_impl.js';
+} from '@vyzorix/common/lib_table_descriptions.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import type { FootprintIndexLibrary } from '@vyzorix/pcbnew/footprint_info_impl.js';
 
 const INDEX: FootprintIndexLibrary[] = [
   { name: 'Battery', footprints: ['BatteryClip_A', 'BatteryClip_B'], pads: [2, 2] },

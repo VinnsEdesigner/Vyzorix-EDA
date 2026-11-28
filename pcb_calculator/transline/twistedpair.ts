@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Twisted pair, faithful port of KiCad's
@@ -15,7 +15,7 @@ import {
   type TcElectrical,
   ZF0,
   skinDepth,
-} from '@ziroeda/common/transline_calculations/tc_common.js';
+} from '@vyzorix/common/transline_calculations/tc_common.js';
 import type { TranslineAnalysis } from './transline.js';
 
 export interface TwistedPairPhysical {

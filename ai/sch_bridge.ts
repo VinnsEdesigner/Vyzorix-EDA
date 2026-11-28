@@ -5,7 +5,7 @@
  *
  * Pilot scope: the current sheet only, no buses, no hierarchy.
  */
-import { pageSizeMM } from '@ziroeda/common/page_info.js';
+import { pageSizeMM } from '@vyzorix/common/page_info.js';
 import {
   type EditCommand,
   type LibGraphic,
@@ -35,9 +35,9 @@ import {
   replaceSymbol,
   schSymbolLibraryName,
   setPageSettingsCommand,
-} from '@ziroeda/eeschema';
-import { pinBodyEnd } from '@ziroeda/eeschema/symbol_editor/symbol_renderer.js';
-import { localToWorld, symbolTransform } from '@ziroeda/kimath/src/transform.js';
+} from '@vyzorix/eeschema';
+import { pinBodyEnd } from '@vyzorix/eeschema/symbol_editor/symbol_renderer.js';
+import { localToWorld, symbolTransform } from '@vyzorix/kimath/src/transform.js';
 import type { AiBridge, ApplyResult, ToolOutput } from './ai_bridge.js';
 import { itemName, overlaps, partSize, strays } from './sch_layout.js';
 import {

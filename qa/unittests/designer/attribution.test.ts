@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Attribution for the KiCad work this project reuses
@@ -17,7 +17,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DEFAULT_REPOSITORY } from '@ziroeda/designer/src/pcm/defaultRepo.js';
+import { DEFAULT_REPOSITORY } from '@vyzorix/designer/src/pcm/defaultRepo.js';
 
 const ROOT = new URL('../../../', import.meta.url).pathname;
 const read = (p: string): string => readFileSync(join(ROOT, p), 'utf8');
@@ -44,7 +44,7 @@ describe('NOTICE.md', () => {
     );
   });
 
-  it('states that ZiroEDA is not affiliated with the KiCad project', () => {
+  it('states that Vyzorix EDA is not affiliated with the KiCad project', () => {
     expect(notice).toMatch(/not affiliated with or endorsed by/i);
   });
 });
@@ -56,9 +56,9 @@ describe('bundled packages name their real author', () => {
     expect(packages.some((p) => p.kind === 'library')).toBe(true);
   });
 
-  it('never claims ZiroEDA authored KiCad library content', () => {
+  it('never claims Vyzorix EDA authored KiCad library content', () => {
     for (const pkg of packages.filter((p) => p.kind === 'library')) {
-      expect(pkg.author.name).not.toMatch(/ziro/i);
+      expect(pkg.author.name).not.toMatch(/vyzorix/i);
       expect(pkg.author.name).toContain('KiCad');
     }
   });

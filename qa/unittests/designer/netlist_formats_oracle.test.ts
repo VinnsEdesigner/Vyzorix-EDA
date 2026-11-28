@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Export Netlist formats against what `kicad-cli sch export netlist --format <f>`
@@ -17,11 +17,11 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { loadProjectSchematic, symbolLibraryUri } from '@ziroeda/eeschema/cross-probing.js';
+import { loadProjectSchematic, symbolLibraryUri } from '@vyzorix/eeschema/cross-probing.js';
 import {
   WriteNetListText,
   type NetlistFormat,
-} from '@ziroeda/eeschema/netlist_exporters/netlist_generator.js';
+} from '@vyzorix/eeschema/netlist_exporters/netlist_generator.js';
 
 const DATA = new URL('../../data/eeschema/', import.meta.url).pathname;
 const ORACLES = [

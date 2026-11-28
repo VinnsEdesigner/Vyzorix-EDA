@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/dialogs/dialog_edit_symbols_libid.cpp`: DIALOG_EDIT_SYMBOLS_LIBID, the dialog to
@@ -14,21 +14,21 @@
  * own wrapping here; OnSizeGrid / AdjustGridColumns are the grid view's column sizing.
  */
 import { type JSX, useReducer } from 'react';
-import { DisplayErrorMessage, DisplayInfoMessage } from '@ziroeda/common/confirm.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GRID_TRICKS } from '@ziroeda/common/grid_tricks.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@ziroeda/common/string_utils.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { DisplayErrorMessage, DisplayInfoMessage } from '@vyzorix/common/confirm.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GRID_TRICKS } from '@vyzorix/common/grid_tricks.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ESCAPE_CONTEXT, EscapeString, unescapeString } from '@vyzorix/common/string_utils.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   wxEVT_GRID_CELL_LEFT_DCLICK,
   type wxGridEvent,
   wxGridSelectionModes,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
-import { wxCmp, wxFormat } from '@ziroeda/wx/wxstring.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
+import { wxCmp, wxFormat } from '@vyzorix/wx/wxstring.js';
 import { SymbolLibAdapter } from '../project_sch.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
@@ -37,7 +37,7 @@ import type { SCH_SCREEN } from '../sch_screen.js';
 import { SYMBOL_FILTER } from '../sch_sheet_path.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { DIALOG_EDIT_SYMBOLS_LIBID_BASE } from './dialog_edit_symbols_libid_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export const COL_REFS = 0;
 export const COL_CURR_LIBID = 1;

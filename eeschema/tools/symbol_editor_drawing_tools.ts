@@ -1,34 +1,34 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_EDITOR_DRAWING_TOOLS` (eeschema/tools/symbol_editor_drawing_tools.{h,cpp}): the tool
  * responsible for drawing / placing items in the symbol editor - body outlines, text boxes, pins,
  * text, the anchor - Repeat Last Item, and Import Graphics.
  */
-import { type KIID, niluuid } from '@ziroeda/common/kiid.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { IS_MOVING, IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { type Color4d, COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { GR_TEXT_H_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { NoPrintableChars } from '@ziroeda/common/string_utils.js';
-import { ACTIONS, type INCREMENT } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_HORIZONTAL, type EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
-import { wxCENTER, wxOK } from '@ziroeda/wx/defs.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
+import { type KIID, niluuid } from '@vyzorix/common/kiid.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { IS_MOVING, IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { type Color4d, COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { GR_TEXT_H_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { NoPrintableChars } from '@vyzorix/common/string_utils.js';
+import { ACTIONS, type INCREMENT } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_HORIZONTAL, type EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
+import { wxCENTER, wxOK } from '@vyzorix/wx/defs.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
 import { SCH_SELECTION } from './sch_selection.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import { SCH_COMMIT } from '../sch_commit.js';
@@ -44,8 +44,8 @@ import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
 import { SYMBOL_EDITOR_PIN_TOOL } from './symbol_editor_pin_tool.js';
 import type { IMPORT_GFX_RESULT } from '../import_gfx/dialog_import_gfx_sch.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export class SYMBOL_EDITOR_DRAWING_TOOLS extends SCH_TOOL_BASE<SYMBOL_EDIT_FRAME> {
   private m_lastTextBold = false;

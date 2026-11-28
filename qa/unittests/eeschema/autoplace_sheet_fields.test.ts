@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_SHEET::AutoplaceFields` (sch_sheet.cpp:897).
@@ -22,9 +22,9 @@
  * and until now the engine only knew how to place a symbol's.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { autoplaceSheetFields, readSchematic, type SchField } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr';
+import { autoplaceSheetFields, readSchematic, type SchField } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 /** 6 mils, KiCad's DEFAULT_LINE_WIDTH_MILS, in schematic IU. */
 const PEN = mmToIU(0.1524);

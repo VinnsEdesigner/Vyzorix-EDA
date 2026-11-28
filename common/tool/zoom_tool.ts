@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZOOM_TOOL` (`common/tool/zoom_tool.cpp`) — the drag-a-rectangle zoom behind
@@ -22,7 +22,7 @@ import { KICURSOR } from '../gal/cursors.js';
 import { SELECTION_AREA } from '../preview_items/selection_area.js';
 import type { VIEW_CONTROLS } from '../view/view_controls.js';
 import { VIEW_UPDATE_FLAGS } from '../view/view_item.js';
-import { toVECTOR2I, type Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import { toVECTOR2I, type Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { ACTIONS } from './actions.js';
 import { RESET_REASON } from './tool_base.js';
 import { BUT_LEFT, BUT_RIGHT, type TOOL_EVENT } from './tool_event.js';

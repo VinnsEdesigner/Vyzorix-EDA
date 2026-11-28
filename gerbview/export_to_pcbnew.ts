@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/export_to_pcbnew.h` + `.cpp`: `GBR_TO_PCB_EXPORTER`, GerbView's
@@ -29,14 +29,14 @@
  * (`common/generator.ts`), which every writer here uses. `writePcbZoneItem`
  * sits behind an `#if 1 ... #else` upstream and is unreachable: not ported.
  */
-import { GENERATOR, GENERATOR_VERSION } from '@ziroeda/common/generator.js';
-import { formatDouble2Str } from '@ziroeda/common/plotters/fmt.js';
-import { FLIP_DIRECTION } from '@ziroeda/kimath/src/core/mirror.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNorm, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { GetRotated } from '@ziroeda/kimath/src/trigo.js';
+import { GENERATOR, GENERATOR_VERSION } from '@vyzorix/common/generator.js';
+import { formatDouble2Str } from '@vyzorix/common/plotters/fmt.js';
+import { FLIP_DIRECTION } from '@vyzorix/kimath/src/core/mirror.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNorm, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { GetRotated } from '@vyzorix/kimath/src/trigo.js';
 import {
   AllCuMask,
   AllTechMask,
@@ -47,12 +47,12 @@ import {
   LSET_Name,
   UNDEFINED_LAYER,
   UserMask,
-} from '@ziroeda/common/layer_ids.js';
+} from '@vyzorix/common/layer_ids.js';
 import { APERTURE_T, D_CODE } from './dcode.js';
 import { EXCELLON_IMAGE } from './excellon_read_drill_file.js';
 import { GBR_BASIC_SHAPE_TYPE, type GERBER_DRAW_ITEM } from './gerber_draw_item.js';
 import type { GERBER_FILE_IMAGE } from './gerber_file_image.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 
 /** `EXPORT_SLOT`. */
 export class EXPORT_SLOT {

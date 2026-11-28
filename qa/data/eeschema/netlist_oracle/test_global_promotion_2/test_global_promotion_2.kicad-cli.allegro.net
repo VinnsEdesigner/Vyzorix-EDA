@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle/test_global_promotion_2/test_global_promotion_2.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle/test_global_promotion_2/test_global_promotion_2.kicad_sch)
 (Date: 2026-09-29T06:56:16)
 $PACKAGES
 ! 'conn_01x03_male_connector_pinheader_2_54mm_pinheader_1x03_p2_54mm_vertical' ! 'Conn_01x03_Male' ; J1,

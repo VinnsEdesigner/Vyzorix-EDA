@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/connectivity/connectivity_data.h` + `.cpp`: a wrapper class
@@ -8,22 +8,22 @@
  * The spinlock and the thread pool are gone: every method runs to completion
  * on the one thread, which is the order the C++ serialises to.
  */
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import { IS_DELETED } from '@ziroeda/common/eda_item_flags.js';
-import { PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import { IS_DELETED } from '@vyzorix/common/eda_item_flags.js';
+import { PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   add,
   Distance,
   SquaredEuclideanNorm,
   sub,
   VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_CONNECTED_ITEM } from '../board_connected_item.js';
 import type { BOARD_ITEM } from '../board_item.js';
@@ -44,7 +44,7 @@ import {
 import { type CN_ANCHOR, type CN_CLUSTER, CN_ZONE_LAYER } from './connectivity_items.js';
 import { INT_MAX } from './connectivity_items.js';
 import { FROM_TO_CACHE } from './from_to_cache.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface CN_DISJOINT_NET_ENTRY {
   net: number;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ITEM::Hull` and `SHAPE_LINE_CHAIN::PathLength`.
@@ -15,17 +15,17 @@
  * makes an obstacle look nearest rather than furthest.
  */
 import { describe, expect, it } from 'vitest';
-import { PnsLayerRange } from '@ziroeda/pcbnew/router/pns_layerset.js';
-import { PnsLineChain } from '@ziroeda/pcbnew/router/pns_line.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
-import { PnsSolid } from '@ziroeda/pcbnew/router/pns_solid.js';
-import { PnsVia } from '@ziroeda/pcbnew/router/pns_via.js';
-import { PnsArc } from '@ziroeda/pcbnew/router/pns_arc.js';
-import { PnsHole } from '@ziroeda/pcbnew/router/pns_hole.js';
-import { PnsLine } from '@ziroeda/pcbnew/router/pns_line.js';
-import { itemHull } from '@ziroeda/pcbnew/router/pns_utils.js';
-import { arcHull, convexHull, segmentHull } from '@ziroeda/pcbnew/router/pns_utils.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { PnsLayerRange } from '@vyzorix/pcbnew/router/pns_layerset.js';
+import { PnsLineChain } from '@vyzorix/pcbnew/router/pns_line.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
+import { PnsSolid } from '@vyzorix/pcbnew/router/pns_solid.js';
+import { PnsVia } from '@vyzorix/pcbnew/router/pns_via.js';
+import { PnsArc } from '@vyzorix/pcbnew/router/pns_arc.js';
+import { PnsHole } from '@vyzorix/pcbnew/router/pns_hole.js';
+import { PnsLine } from '@vyzorix/pcbnew/router/pns_line.js';
+import { itemHull } from '@vyzorix/pcbnew/router/pns_utils.js';
+import { arcHull, convexHull, segmentHull } from '@vyzorix/pcbnew/router/pns_utils.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const V = (x: number, y: number): Vec2 => ({ x, y });
 

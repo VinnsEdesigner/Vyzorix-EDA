@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `view/view.h` + `common/view/view.cpp`: `KIGFX::VIEW`, the layered,
@@ -7,12 +7,12 @@
  * `VIEW_ITEM_DATA`, the per-item state the view keeps on each item.
  */
 
-import { BOX2D, BOX2I, BOX2ISafe } from '@ziroeda/kimath/src/math/box2.js';
-import { INT_MAX, INT_MIN } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { CornerStrategy, SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+import { BOX2D, BOX2I, BOX2ISafe } from '@vyzorix/kimath/src/math/box2.js';
+import { INT_MAX, INT_MIN } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { CornerStrategy, SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import { UNDEFINED_LAYER } from '../layer_id.js';
 import { MAX_LAYERS_FOR_VIEW, RENDER_TARGET } from '../gal/definitions.js';
 import { type GAL, GAL_UPDATE_CONTEXT } from '../gal/graphics_abstraction_layer.js';
@@ -21,8 +21,8 @@ import { VIEW_GROUP } from './view_group.js';
 import { type VIEW_ITEM, VIEW_UPDATE_FLAGS, VIEW_VISIBILITY_FLAGS } from './view_item.js';
 import { VIEW_OVERLAY } from './view_overlay.js';
 import { VIEW_RTREE } from './view_rtree.js';
-import { wxASSERT } from '@ziroeda/wx/wx_assert.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { wxASSERT } from '@vyzorix/wx/wx_assert.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const { NONE, APPEARANCE, COLOR, GEOMETRY, LAYERS, INITIAL_ADD, REPAINT, ALL } = VIEW_UPDATE_FLAGS;
 const { VISIBLE, HIDDEN, OVERLAY_HIDDEN } = VIEW_VISIBILITY_FLAGS;

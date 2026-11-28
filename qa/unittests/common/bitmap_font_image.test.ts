@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `loadBitmapFontImage` (common/gal/gal_window.ts): the atlas is fetched once and shared, but a
  * failed fetch is not the atlas - the next panel asks again rather than every canvas in the tab
@@ -27,7 +27,7 @@ describe('loadBitmapFontImage', () => {
     );
 
     vi.resetModules();
-    const { loadBitmapFontImage } = await import('@ziroeda/common/gal/gal_window.js');
+    const { loadBitmapFontImage } = await import('@vyzorix/common/gal/gal_window.js');
 
     await expect(loadBitmapFontImage()).rejects.toThrow('bitmap font atlas: 504');
     expect(await loadBitmapFontImage()).toBe(bitmap);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The Allegro importer end to end (PCB_IO_ALLEGRO: parser + BOARD_BUILDER) against
  * KiCad 10.0.6's own conversion of the same boards (`kicad-cli pcb import`), with the
@@ -11,9 +11,9 @@
  */
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { FormatBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_FILE_T, PCB_IO_MGR } from '@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { FormatBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_FILE_T, PCB_IO_MGR } from '@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js';
 import {
   firstDifference,
   normalizeBoard,

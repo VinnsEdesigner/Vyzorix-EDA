@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `wxMemoryInputStream` (wx 3.2.4 mstream.cpp, with the wxInputStream and wxStreamBuffer parts of
  * stream.cpp it runs through), as far as the image handlers read it. What a truncated file comes

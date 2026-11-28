@@ -1,5 +1,5 @@
 {
-  "name": "@ziroeda/gerbview",
+  "name": "@vyzorix/gerbview",
   "version": "0.0.0",
   "description": "Gerber viewer mirroring KiCad's gerbview/: the RS-274X and Excellon readers, the image model (GERBER_FILE_IMAGE, GERBER_DRAW_ITEM, D_CODE, APERTURE_MACRO), the image list and the layout.",
   "license": "GPL-3.0-or-later",
@@ -10,13 +10,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ziroeda/common": "workspace:*",
-    "@ziroeda/core": "workspace:*",
-    "@ziroeda/include": "workspace:*",
-    "@ziroeda/kimath": "workspace:*",
-    "@ziroeda/libc": "workspace:*",
-    "@ziroeda/pcbnew": "workspace:*",
-    "@ziroeda/wx": "workspace:*",
+    "@vyzorix/common": "workspace:*",
+    "@vyzorix/core": "workspace:*",
+    "@vyzorix/include": "workspace:*",
+    "@vyzorix/kimath": "workspace:*",
+    "@vyzorix/libc": "workspace:*",
+    "@vyzorix/pcbnew": "workspace:*",
+    "@vyzorix/wx": "workspace:*",
     "fflate": "^0.8.3",
     "react": "^18.3.1"
   },

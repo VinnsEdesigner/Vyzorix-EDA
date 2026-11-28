@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * No file dialog lists the account's shared folders at its root.
@@ -19,7 +19,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import type { Entry, FileSystem } from '@ziroeda/designer/src/fs/filesystem.js';
+import type { Entry, FileSystem } from '@vyzorix/designer/src/fs/filesystem.js';
 
 /** The account root as the store hands it back: the four, and two projects. */
 const ROOT: Entry[] = [
@@ -48,12 +48,12 @@ const fakeStore = (): FileSystem => ({
   async remove() {},
 });
 
-vi.mock('@ziroeda/designer/src/fs/project_store_fs.js', () => ({
+vi.mock('@vyzorix/designer/src/fs/project_store_fs.js', () => ({
   projectStoreFileSystem: () => fakeStore(),
 }));
 
-const { OpenFileDialog } = await import('@ziroeda/designer/src/fs/OpenFileDialog.js');
-const { SaveAsDialog } = await import('@ziroeda/designer/src/fs/SaveAsDialog.js');
+const { OpenFileDialog } = await import('@vyzorix/designer/src/fs/OpenFileDialog.js');
+const { SaveAsDialog } = await import('@vyzorix/designer/src/fs/SaveAsDialog.js');
 
 afterEach(cleanup);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/fields_grid_table.h` / `.cpp`: FIELDS_GRID_TABLE, the fields grid of the symbol,
@@ -11,32 +11,32 @@ import {
   EscapeString,
   ESCAPE_CONTEXT,
   unescapeString,
-} from '@ziroeda/common/string_utils.js';
-import { ensureFileExtension } from '@ziroeda/common/common.js';
-import type { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { FONT, KICAD_FONT_NAME } from '@ziroeda/common/font/font.js';
-import { DEFAULT_FONT_NAME } from '@ziroeda/common/font/stroke_font.js';
-import { BUNDLED_FAMILIES } from '@ziroeda/common/font/outline_fonts.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { parseColor4d, toCssString } from '@ziroeda/common/gal/color4d.js';
-import { DO_TRANSLATE, FIELD_T, GetDefaultFieldName } from '@ziroeda/common/template_fieldnames.js';
-import { FIELD_VALIDATOR } from '@ziroeda/common/validators.js';
+} from '@vyzorix/common/string_utils.js';
+import { ensureFileExtension } from '@vyzorix/common/common.js';
+import type { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { FONT, KICAD_FONT_NAME } from '@vyzorix/common/font/font.js';
+import { DEFAULT_FONT_NAME } from '@vyzorix/common/font/stroke_font.js';
+import { BUNDLED_FAMILIES } from '@vyzorix/common/font/outline_fonts.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { parseColor4d, toCssString } from '@vyzorix/common/gal/color4d.js';
+import { DO_TRANSLATE, FIELD_T, GetDefaultFieldName } from '@vyzorix/common/template_fieldnames.js';
+import { FIELD_VALIDATOR } from '@vyzorix/common/validators.js';
 import {
   fileFilter,
   KiCadSchematicFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
 import {
   GRID_CELL_FPID_EDITOR,
   GRID_CELL_PATH_EDITOR,
   GRID_CELL_URL_EDITOR,
   type GRID_TEXT_BUTTON_HOST,
-} from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { GRID_CELL_TEXT_EDITOR } from '@ziroeda/common/widgets/grid_text_helpers.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { type WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { GRID_CELL_TEXT_EDITOR } from '@vyzorix/common/widgets/grid_text_helpers.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { type WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   type wxAttrKind,
   wxALIGN_CENTER,
@@ -46,9 +46,9 @@ import {
   wxGridCellBoolEditor,
   wxGridCellBoolRenderer,
   wxGridCellChoiceEditor,
-} from '@ziroeda/wx/grid.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/wx/grid.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ANGLE_HORIZONTAL, ANGLE_VERTICAL } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import { LIB_SYMBOL } from './lib_symbol.js';
 import type { SCH_BASE_FRAME } from './sch_base_frame.js';
 import { SCH_FIELD } from './sch_field.js';
@@ -56,7 +56,7 @@ import { SCH_LABEL_BASE } from './sch_label.js';
 import { SCH_SHEET } from './sch_sheet.js';
 import { SCH_SYMBOL } from './sch_symbol.js';
 import type { SCHEMATIC_SETTINGS } from './schematic_settings.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `DEFAULT_FONT_NAME` (fields_grid_table.cpp:60). */
 const FIELDS_DEFAULT_FONT_NAME = DEFAULT_FONT_NAME;

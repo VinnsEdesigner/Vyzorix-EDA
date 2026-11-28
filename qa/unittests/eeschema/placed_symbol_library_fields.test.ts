@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A placed symbol carries every field its library symbol defines.
@@ -33,13 +33,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSymbolLib } from '@ziroeda/eeschema/index.js';
-import { makeSymbol } from '@ziroeda/eeschema/tools/build.js';
-import { autoplacePlacedSymbol } from '@ziroeda/eeschema/autoplace_fields.js';
-import { transformSymbol } from '@ziroeda/eeschema/tools/transform.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import type { SchField, SchSymbol, Vec2 } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSymbolLib } from '@vyzorix/eeschema/index.js';
+import { makeSymbol } from '@vyzorix/eeschema/tools/build.js';
+import { autoplacePlacedSymbol } from '@vyzorix/eeschema/autoplace_fields.js';
+import { transformSymbol } from '@vyzorix/eeschema/tools/transform.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import type { SchField, SchSymbol, Vec2 } from '@vyzorix/eeschema/types.js';
 
 /** Stock `Device:C`, copied from /usr/share/kicad/symbols/Device.kicad_sym. */
 const C = readSymbolLib(

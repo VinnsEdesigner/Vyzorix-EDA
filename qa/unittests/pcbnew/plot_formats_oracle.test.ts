@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SVG, PDF, PostScript and DXF board plots against KiCad's own:
@@ -14,14 +14,14 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { setFromHexString } from '@ziroeda/common/gal/color4d.js';
-import type { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { DXF_UNITS, DXF_OUTLINE_MODE, PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@ziroeda/pcbnew/pcb_plot_params.js';
-import { PCB_PLOTTER } from '@ziroeda/pcbnew/pcb_plotter.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { setFromHexString } from '@vyzorix/common/gal/color4d.js';
+import type { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { DXF_UNITS, DXF_OUTLINE_MODE, PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { DRILL_MARKS, PCB_PLOT_PARAMS } from '@vyzorix/pcbnew/pcb_plot_params.js';
+import { PCB_PLOTTER } from '@vyzorix/pcbnew/pcb_plotter.js';
 
 const DIR = resolve(__dirname, '../../data/pcbnew/plot');
 const ORACLE = resolve(DIR, 'fmt_oracle');
@@ -172,7 +172,7 @@ function dropVersionText(aLines: string[]): string[] {
   const out: string[] = [];
 
   for (let i = 0; i < aLines.length; i++) {
-    if (!/>(KiCad E\.D\.A\. [^<]*|ZiroEDA[^<]*)<\/text>$/.test(aLines[i]!)) {
+    if (!/>(KiCad E\.D\.A\. [^<]*|Vyzorix EDA[^<]*)<\/text>$/.test(aLines[i]!)) {
       out.push(aLines[i]!);
       continue;
     }

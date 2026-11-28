@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { describe, expect, it } from 'vitest';
 import {
@@ -22,7 +22,7 @@ import {
   printfG,
   trackWidth,
   viaSize,
-} from '@ziroeda/pcb_calculator';
+} from '@vyzorix/pcb_calculator';
 
 describe('track width (IPC-2221)', () => {
   it('matches the published external example: 1 A, 10 °C, 35 µm → ~0.25 mm', () => {

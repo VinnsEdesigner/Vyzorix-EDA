@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_eda_angle.cpp` (EdaAngle), transcribed,
@@ -19,7 +19,7 @@ import {
   ANGLE_VERTICAL,
   EDA_ANGLE,
   FULL_CIRCLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
 
 //                 [0,360)   (-360,0]    [-90,90]   (-180,180]   [-360,360)
 // Original     Normalized    NormNeg      Norm90      Norm180      Norm720

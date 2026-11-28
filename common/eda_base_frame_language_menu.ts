@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDA_BASE_FRAME::AddMenuLanguageList` (common/eda_base_frame.cpp:2062-2087)
@@ -58,8 +58,8 @@
  * the same in every locale - `noTranslate` on the menu row, since the menu
  * itself translates its labels when it draws them.
  */
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 import { DEFAULT_LANGUAGE, type LanguageDescr, LanguagesList } from './pgm_base.js';
 
 export { DEFAULT_LANGUAGE, type LanguageDescr };

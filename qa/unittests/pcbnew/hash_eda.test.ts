@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `hash_fp_item` (`common/hash_eda.cpp`): which differences change a hash and
@@ -9,11 +9,11 @@
  * leaves out must not.
  */
 import { describe, expect, it } from 'vitest';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { hashFootprint, writeGenCad } from '@ziroeda/pcbnew/exporters/export_gencad_writer.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import { HASH_FLAGS, hash_fp_item } from '@ziroeda/pcbnew/hash_eda.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { hashFootprint, writeGenCad } from '@vyzorix/pcbnew/exporters/export_gencad_writer.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { HASH_FLAGS, hash_fp_item } from '@vyzorix/pcbnew/hash_eda.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const GENCAD =
   HASH_FLAGS.HASH_POS | HASH_FLAGS.REL_COORD | HASH_FLAGS.HASH_ROT | HASH_FLAGS.HASH_LAYER;

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The two Schematic Editor pages this port did not have: Data Sources
@@ -16,22 +16,22 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PanelSchDataSources } from '@ziroeda/designer/src/editors/schematic/prefs/PanelSchDataSources.js';
+import { PanelSchDataSources } from '@vyzorix/designer/src/editors/schematic/prefs/PanelSchDataSources.js';
 import {
   HORIZONTAL_ACTIONS,
   MOUSE_DEFAULTS,
   PanelSimulatorPreferences,
   TRACKPAD_DEFAULTS,
   VERTICAL_ACTIONS,
-} from '@ziroeda/designer/src/editors/schematic/prefs/PanelSimulatorPreferences.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { PrefsContext } from '@ziroeda/designer/src/dialogs/prefs/types.js';
+} from '@vyzorix/designer/src/editors/schematic/prefs/PanelSimulatorPreferences.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { PrefsContext } from '@vyzorix/designer/src/dialogs/prefs/types.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import { OMITTED_PAGES, PAGES } from '@ziroeda/designer/src/dialogs/prefs/registry.js';
-import { pcm } from '@ziroeda/designer/src/pcm/pcmStore.js';
-import type { RepoPackage } from '@ziroeda/designer/src/pcm/types.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import { OMITTED_PAGES, PAGES } from '@vyzorix/designer/src/dialogs/prefs/registry.js';
+import { pcm } from '@vyzorix/designer/src/pcm/pcmStore.js';
+import type { RepoPackage } from '@vyzorix/designer/src/pcm/types.js';
 
 afterEach(cleanup);
 
@@ -151,21 +151,21 @@ describe('Data Sources lists what the PCM has installed', () => {
   });
 
   it('labels a row "name (version) — repository", and sorts case-insensitively', () => {
-    install('org.z', 'Zeta parts', 'datasource', 'Ziro');
-    install('org.a', 'alpha parts', 'datasource', 'Ziro');
+    install('org.z', 'Zeta parts', 'datasource', 'Vyzorix');
+    install('org.a', 'alpha parts', 'datasource', 'Vyzorix');
     render(<PanelSchDataSources />);
     expect(
       Array.from(document.querySelectorAll('.ze-datasources-row')).map((r) => r.textContent),
-    ).toEqual(['alpha parts (1.2.0) — Ziro', 'Zeta parts (1.2.0) — Ziro']);
+    ).toEqual(['alpha parts (1.2.0) — Vyzorix', 'Zeta parts (1.2.0) — Vyzorix']);
     // `_( "Installed data sources are listed above." )` (`:136`).
     expect(screen.getByText('Installed data sources are listed above.')).toBeTruthy();
   });
 
   it('shows only the data sources, not every installed package', () => {
     // `if( type != PT_DATASOURCE ) continue;`
-    install('org.ds', 'A source', 'datasource', 'Ziro');
-    install('org.lib', 'A library', 'library', 'Ziro');
-    install('org.plug', 'A plugin', 'plugin', 'Ziro');
+    install('org.ds', 'A source', 'datasource', 'Vyzorix');
+    install('org.lib', 'A library', 'library', 'Vyzorix');
+    install('org.plug', 'A plugin', 'plugin', 'Vyzorix');
     render(<PanelSchDataSources />);
     const rows = Array.from(document.querySelectorAll('.ze-datasources-row')).map(
       (r) => r.textContent ?? '',

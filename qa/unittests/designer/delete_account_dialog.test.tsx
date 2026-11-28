@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The delete-account dialog's gating, which is ente's: the summary has to
  * load before the checkbox can be ticked, the checkbox before the critical
@@ -9,7 +9,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { DeleteAccountDialog } from '@ziroeda/designer/src/auth/DeleteAccountDialog.js';
+import { DeleteAccountDialog } from '@vyzorix/designer/src/auth/DeleteAccountDialog.js';
 
 afterEach(cleanup);
 
@@ -47,7 +47,7 @@ describe('DeleteAccountDialog', () => {
     );
     await fillReasonStep();
     const box = screen.getByRole('checkbox') as HTMLInputElement;
-    const del = screen.getByRole('button', { name: 'Delete ZiroEDA account' }) as HTMLButtonElement;
+    const del = screen.getByRole('button', { name: 'Delete Vyzorix EDA account' }) as HTMLButtonElement;
     expect(box.disabled).toBe(true);
     expect(del.disabled).toBe(true);
 
@@ -98,7 +98,7 @@ describe('DeleteAccountDialog', () => {
       expect((screen.getByRole('checkbox') as HTMLInputElement).disabled).toBe(false),
     );
     fireEvent.click(screen.getByRole('checkbox'));
-    fireEvent.click(screen.getByRole('button', { name: 'Delete ZiroEDA account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Vyzorix EDA account' }));
 
     expect(screen.getByRole('dialog').querySelector('.ze-modal-header')?.textContent).toContain(
       'Password',
@@ -127,7 +127,7 @@ describe('DeleteAccountDialog', () => {
       expect((screen.getByRole('checkbox') as HTMLInputElement).disabled).toBe(false),
     );
     fireEvent.click(screen.getByRole('checkbox'));
-    fireEvent.click(screen.getByRole('button', { name: 'Delete ZiroEDA account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Vyzorix EDA account' }));
     fireEvent.change(screen.getByLabelText('Password', { selector: 'input' }), {
       target: { value: 'wrong' },
     });

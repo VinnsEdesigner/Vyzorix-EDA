@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_track.h` / `pcb_track.cpp`: a single base class (PCB_TRACK)
@@ -18,18 +18,18 @@
  * is left in place as a comment with the answer the C++ gives without them.
  */
 
-import { ptrLess } from '@ziroeda/core/kicad_algo.js';
-import { PCB_EDIT_FRAME_NAME } from '@ziroeda/common/eda_draw_frame.js';
-import type { EDA_DRAW_FRAME_LIKE, INSPECTOR } from '@ziroeda/common/eda_item.js';
-import { INSPECT_RESULT } from '@ziroeda/common/eda_item.js';
+import { ptrLess } from '@vyzorix/core/kicad_algo.js';
+import { PCB_EDIT_FRAME_NAME } from '@vyzorix/common/eda_draw_frame.js';
+import type { EDA_DRAW_FRAME_LIKE, INSPECTOR } from '@vyzorix/common/eda_item.js';
+import { INSPECT_RESULT } from '@vyzorix/common/eda_item.js';
 import {
   type EDA_ITEM_FLAGS,
   ENDPOINT,
   ROUTER_TRANSIENT,
   STARTPOINT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { OutStr } from '@ziroeda/common/font/font.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { OutStr } from '@vyzorix/common/font/font.js';
 import {
   FLASHING,
   GAL_LAYER_ID,
@@ -47,9 +47,9 @@ import {
   PCB_LAYER_ID,
   PCBNEW_LAYER_ID_START,
   ToLAYER_ID,
-} from '@ziroeda/common/layer_id.js';
-import { LAYER_RANGE } from '@ziroeda/common/layer_range.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
+} from '@vyzorix/common/layer_id.js';
+import { LAYER_RANGE } from '@vyzorix/common/layer_range.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
 import {
   ENUM_MAP,
   type INSPECTABLE_ITEM,
@@ -60,33 +60,33 @@ import {
   TYPE_INT,
   TYPE_OPT_INT,
   type VALIDATOR_RESULT,
-} from '@ziroeda/common/properties/property.js';
-import { PROPERTY_MANAGER, REGISTER_TYPE } from '@ziroeda/common/properties/property_mgr.js';
-import { VALIDATION_ERROR_MSG } from '@ziroeda/common/properties/property_validators.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { unescapeString } from '@ziroeda/common/string_utils.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { MINOPTMAX } from '@ziroeda/core/minoptmax.js';
-import { FLIP_DIRECTION, MIRROR } from '@ziroeda/core/mirror.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import type { ERROR_LOC } from '@ziroeda/kimath/src/convert_basic_shapes_to_polygon.js';
-import { ANGLE_0, ANGLE_360, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ClipLine, KIGEOM_ShapeHitTest } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import type { SHAPE } from '@ziroeda/kimath/src/geometry/shape.js';
-import { SHAPE_ARC } from '@ziroeda/kimath/src/geometry/shape_arc.js';
-import { SHAPE_CIRCLE } from '@ziroeda/kimath/src/geometry/shape_circle.js';
-import type { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+} from '@vyzorix/common/properties/property.js';
+import { PROPERTY_MANAGER, REGISTER_TYPE } from '@vyzorix/common/properties/property_mgr.js';
+import { VALIDATION_ERROR_MSG } from '@vyzorix/common/properties/property_validators.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { unescapeString } from '@vyzorix/common/string_utils.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { MINOPTMAX } from '@vyzorix/core/minoptmax.js';
+import { FLIP_DIRECTION, MIRROR } from '@vyzorix/core/mirror.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import type { ERROR_LOC } from '@vyzorix/kimath/src/convert_basic_shapes_to_polygon.js';
+import { ANGLE_0, ANGLE_360, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ClipLine, KIGEOM_ShapeHitTest } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import type { SHAPE } from '@vyzorix/kimath/src/geometry/shape.js';
+import { SHAPE_ARC } from '@vyzorix/kimath/src/geometry/shape_arc.js';
+import { SHAPE_CIRCLE } from '@vyzorix/kimath/src/geometry/shape_circle.js';
+import type { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import {
   type SHAPE_POLY_SET,
   TransformArcToPolygon,
   TransformCircleToPolygon,
   TransformOvalToPolygon,
-} from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SHAPE_SEGMENT } from '@ziroeda/kimath/src/geometry/shape_segment.js';
-import { BOX2I, BOX2ISafe } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SHAPE_SEGMENT } from '@vyzorix/kimath/src/geometry/shape_segment.js';
+import { BOX2I, BOX2ISafe } from '@vyzorix/kimath/src/math/box2.js';
 import {
   Distance,
   EuclideanNormI,
@@ -95,8 +95,8 @@ import {
   equal,
   sub,
   toVECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcCenterI, RotatePoint, TestSegmentHit } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcCenterI, RotatePoint, TestSegmentHit } from '@vyzorix/kimath/src/trigo.js';
 import { BOARD_CONNECTED_ITEM } from './board_connected_item.js';
 import { BOARD_ITEM, ZONE_LAYER_OVERRIDE } from './board_item.js';
 import {
@@ -121,9 +121,9 @@ import {
   UNDEFINED_DRILL_DIAMETER,
   VIATYPE,
 } from './pcb_track_types.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export * from './pcb_track_types.js';
 

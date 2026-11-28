@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * How a DRC/ERC violation row is presented, against the wxDataViewCtrl
  * `RC_TREE_MODEL` puts them in.
@@ -15,8 +15,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { RC_TREE_ATTR } from '@ziroeda/common/rc_item.js';
-import { rcTreeRowStyle } from '@ziroeda/common/widgets/rc_tree_style.js';
+import type { RC_TREE_ATTR } from '@vyzorix/common/rc_item.js';
+import { rcTreeRowStyle } from '@vyzorix/common/widgets/rc_tree_style.js';
 
 const WHITE = { r: 1, g: 1, b: 1, a: 1 };
 

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * COLLECTOR::Remove( EDA_ITEM* ) is std::erase_if: every copy goes, the rest keep their order.
  * The by-index form erases one slot.
  */
-import { COLLECTOR } from '@ziroeda/common/collector.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
+import { COLLECTOR } from '@vyzorix/common/collector.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
 import { describe, expect, it } from 'vitest';
 
 const items = ['a', 'b', 'c', 'd'].map((name) => ({ name }) as unknown as EDA_ITEM);

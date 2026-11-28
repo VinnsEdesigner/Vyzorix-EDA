@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LISTBOX_TRICKS` (common/widgets/listbox_tricks.{h,cpp}): the right-click menu and the keys a
  * multi-select wxListBox of strings gets - Copy, Cut, Paste, Duplicate, Delete - and the
  * EDA_EVT_LISTBOX_CHANGED its owner listens for. Used by the footprint-filter lists.
  */
-import type { wxListBox } from '@ziroeda/wx/listbox.js';
-import { wxNOT_FOUND } from '@ziroeda/wx/listbox.js';
+import type { wxListBox } from '@vyzorix/wx/listbox.js';
+import { wxNOT_FOUND } from '@vyzorix/wx/listbox.js';
 import { GetClipboardUTF8, SaveClipboard } from '../clipboard.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The menu ids (listbox_tricks.h). */
 export enum LISTBOX_TRICKS_ID {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SetTrackSegmentWidth` (`pcbnew/edit_track_width.cpp`). A default `BOARD`'s
@@ -9,12 +9,12 @@
  * not a derived or invented number.
  */
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { PICKED_ITEMS_LIST } from '@ziroeda/common/undo_redo_container.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { VIA_DIMENSION } from '@ziroeda/pcbnew/board_design_settings.js';
-import { SetTrackSegmentWidth } from '@ziroeda/pcbnew/edit_track_width.js';
-import { PCB_TRACK, PCB_VIA, VIATYPE } from '@ziroeda/pcbnew/pcb_track.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { PICKED_ITEMS_LIST } from '@vyzorix/common/undo_redo_container.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { VIA_DIMENSION } from '@vyzorix/pcbnew/board_design_settings.js';
+import { SetTrackSegmentWidth } from '@vyzorix/pcbnew/edit_track_width.js';
+import { PCB_TRACK, PCB_VIA, VIATYPE } from '@vyzorix/pcbnew/pcb_track.js';
 
 const MM = (mm: number) => pcbIUScale.mmToIU(mm);
 

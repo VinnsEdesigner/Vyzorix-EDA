@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_PCBNEW_COLOR_SETTINGS`' preview (pcbnew/dialogs/panel_pcbnew_color_settings.cpp
@@ -9,25 +9,25 @@
  * edited. The panel draws on a GAL with no output.
  */
 import { describe, expect, it } from 'vitest';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_LAYER_ID, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import { BOARD_USE, type BOARD } from '@ziroeda/pcbnew/board.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_LAYER_ID, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import { BOARD_USE, type BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   createPreviewItems,
   currentColorSettings,
   g_previewBoard,
   updatePreview,
   zoomFitPreview,
-} from '@ziroeda/pcbnew/dialogs/panel_pcbnew_color_settings.js';
-import { FOOTPRINT_PREVIEW_PANEL } from '@ziroeda/pcbnew/footprint_preview_panel.js';
-import type { PCB_DRAW_PANEL_GAL } from '@ziroeda/pcbnew/pcb_draw_panel_gal.js';
-import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from '@ziroeda/pcbnew/pcb_painter.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/pcbnew/dialogs/panel_pcbnew_color_settings.js';
+import { FOOTPRINT_PREVIEW_PANEL } from '@vyzorix/pcbnew/footprint_preview_panel.js';
+import type { PCB_DRAW_PANEL_GAL } from '@vyzorix/pcbnew/pcb_draw_panel_gal.js';
+import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from '@vyzorix/pcbnew/pcb_painter.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 
 class STUB_GAL extends GAL {
   override ResizeScreen(aWidth: number, aHeight: number): void {

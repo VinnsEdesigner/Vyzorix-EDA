@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Project Rescue Helper's dialog. Counterpart:
@@ -35,19 +35,19 @@
  *     made." A port that set the flag and left the rescue running would do the
  *     opposite of what the button promises.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
-import type { LibSymbol } from '@ziroeda/eeschema';
+import type { LibSymbol } from '@vyzorix/eeschema';
 import {
   rescueActionDescription,
   type DialogRescueEachProps,
-} from '@ziroeda/eeschema/project_rescue.js';
-import { unescapeString } from '@ziroeda/common';
+} from '@vyzorix/eeschema/project_rescue.js';
+import { unescapeString } from '@vyzorix/common';
 import { SymbolPreviewWidget } from '../widgets/symbol_preview_widget.js';
-import { MessageDialogYesNo } from '@ziroeda/common/dialogs/dialog_message.js';
-import { DialogShim } from '@ziroeda/common/dialog_shim.js';
+import { MessageDialogYesNo } from '@vyzorix/common/dialogs/dialog_message.js';
+import { DialogShim } from '@vyzorix/common/dialog_shim.js';
 import './dialog_rescue_each.css';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const INFO =
   'This schematic was made using older symbol libraries which may break the schematic. ' +

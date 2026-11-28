@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The board editor opens a DIFFERENT board onto a blank sheet. KiCad never
  * shows the previous board under "Load PCB": changing or closing the project

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/ratsnest/ratsnest_data.h` + `.cpp`: the ratsnest of one net — its
@@ -9,10 +9,10 @@
  * `m_nodes` is a `std::multiset` ordered by CN_PTR_CMP (x, then y): a sorted
  * array here, equal keys kept in insertion order as the multiset keeps them.
  */
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
-import { SquaredEuclideanNorm, sub, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { Delaunator, INVALID_INDEX } from '@ziroeda/kimath/src/thirdparty/delaunator.js';
-import type { LSET } from '@ziroeda/common/lset.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
+import { SquaredEuclideanNorm, sub, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { Delaunator, INVALID_INDEX } from '@vyzorix/kimath/src/thirdparty/delaunator.js';
+import type { LSET } from '@vyzorix/common/lset.js';
 import { CN_EDGE } from '../connectivity/connectivity_algo.js';
 import {
   CN_ANCHOR,

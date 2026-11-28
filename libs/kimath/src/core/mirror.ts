@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/core/mirror.h`: FLIP_DIRECTION and the MIRROR helpers used
  * throughout BOARD_ITEM::Flip and the shapes.
  *
- * KiCad's kimath depends on libs/core; in this workspace @ziroeda/core
+ * KiCad's kimath depends on libs/core; in this workspace @vyzorix/core
  * depends on kimath for its vector type, so the header lives HERE and
- * @ziroeda/core re-exports it - one definition either way.
+ * @vyzorix/core re-exports it - one definition either way.
  */
 
 import type { VECTOR2I } from '../math/vector2.js';

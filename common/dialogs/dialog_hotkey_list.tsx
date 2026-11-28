@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIST_HOTKEYS` (common/dialogs/dialog_hotkey_list.cpp): Help > List
@@ -8,12 +8,12 @@
  * and OK writes them back (`WriteHotKeyConfig`); the app's host that opens it
  * on ACTIONS::listHotKeys is `designer/src/ui/hotkey_list_host.tsx`.
  */
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { useState, type JSX } from 'react';
 import { PanelHotkeysEditor } from './panel_hotkeys_editor.js';
 import type { HotkeyOverrides, HotkeySection } from '../hotkey_store.js';
 import { DialogShim } from '../dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function HotkeyListDialog({
   actions,

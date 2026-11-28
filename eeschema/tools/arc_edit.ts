@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The "Arc editing mode" preference (`EESCHEMA_SETTINGS::m_Drawing.arc_edit_mode`)
@@ -13,8 +13,8 @@
  * through `DragArcEditPoint`; this file keeps only the names.
  */
 
-import type { ARC_EDIT_MODE } from '@ziroeda/common/frame_type.js';
-import { IncrementArcEditMode } from '@ziroeda/common/tool/point_editor_behavior.js';
+import type { ARC_EDIT_MODE } from '@vyzorix/common/frame_type.js';
+import { IncrementArcEditMode } from '@vyzorix/common/tool/point_editor_behavior.js';
 
 /**
  * `ARC_EDIT_MODE` (settings/app_settings.h), in the order the enum declares it,

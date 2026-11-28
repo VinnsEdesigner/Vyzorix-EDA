@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
-/** @ziroeda/eeschema, schematic engine mirroring KiCad's eeschema/. */
+/** @vyzorix/eeschema, schematic engine mirroring KiCad's eeschema/. */
 export * from './types.js';
 export {
   readSchematic,
@@ -44,7 +44,7 @@ export * from './netlist_exporters/netlist_exporter_spice.js';
 export * from './netlist_exporters/netlist_exporter_spice_model.js';
 
 import { writeSchematic as _writeSchematic } from './sch_io/sexpr/write-schematic.js';
-import { serialize as _serialize } from '@ziroeda/sexpr/serializer.js';
+import { serialize as _serialize } from '@vyzorix/sexpr/serializer.js';
 import type { Schematic as _Schematic } from './types.js';
 
 /** Serialize an edited schematic back to `.kicad_sch` text. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/pcad/pcad_pcb.cpp` / `.h`: the whole P-CAD design — layer
@@ -12,11 +12,11 @@
  * are a small object that reads this PCB's tables.
  */
 
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { PCB_LAYER_ID, ToLAYER_ID } from '@ziroeda/common/layer_id.js';
-import type { XNODE } from '@ziroeda/common/xnode.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { PCB_LAYER_ID, ToLAYER_ID } from '@vyzorix/common/layer_id.js';
+import type { XNODE } from '@vyzorix/common/xnode.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { BOARD } from '../../board.js';
 import type { FOOTPRINT } from '../../footprint.js';
 import { NETINFO_ITEM } from '../../netinfo_item.js';
@@ -46,8 +46,8 @@ import {
   TrimRight,
   ValidateName,
 } from './pcad2kicad_common.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // std::numeric_limits<long>::max(), as a sort key only
 const LONG_MAX = Number.MAX_SAFE_INTEGER;

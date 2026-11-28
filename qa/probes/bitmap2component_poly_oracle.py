@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 ZiroEDA and contributors.
+# Copyright (C) 2026 Vyzorix EDA and contributors.
 """
 Oracle for BITMAPCONV_INFO::createOutputData's polygon half: the outlines a
 footprint export writes, for bitmaps with curves and holes (the KiCad-written

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * An item's own colour, and the one conversion between how the schematic stores
@@ -19,7 +19,7 @@
  * are allowed, so that channel now survives a round trip.
  */
 
-import { type Color4d, COLOR4D_UNSPECIFIED, color4dChannel } from '@ziroeda/common/gal/color4d.js';
+import { type Color4d, COLOR4D_UNSPECIFIED, color4dChannel } from '@vyzorix/common/gal/color4d.js';
 
 /** Item colour as stored: [r, g, b] 0-255 plus alpha 0-1; unset = layer colour. */
 export type ItemColor = readonly [number, number, number, number];

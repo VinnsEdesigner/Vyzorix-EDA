@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/gerbview_frame.cpp` + `gerbview_frame.h`: `GERBVIEW_FRAME`, the
@@ -18,14 +18,14 @@
  * here.
  */
 
-import type { Color4d } from '@ziroeda/common/gal/color4d.js';
-import { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { CANDIDATE } from '@ziroeda/common/eda_item_flags.js';
-import { BASE_SCREEN } from '@ziroeda/common/base_screen.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
+import type { Color4d } from '@vyzorix/common/gal/color4d.js';
+import { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { CANDIDATE } from '@vyzorix/common/eda_item_flags.js';
+import { BASE_SCREEN } from '@vyzorix/common/base_screen.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
 import {
   GAL_LAYER_ID,
   GERBER_DCODE_LAYER,
@@ -33,35 +33,35 @@ import {
   GERBER_DRAWLAYERS_COUNT,
   GERBVIEW_LAYER_ID,
   UNDEFINED_LAYER,
-} from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { DEFAULT_THEME, GetColorSettings } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import type { SELECTION_CONDITION } from '@ziroeda/common/tool/selection_conditions.js';
-import { ACTION_CONDITIONS } from '@ziroeda/common/tool/action_manager.js';
-import { EDITOR_CONDITIONS } from '@ziroeda/common/tool/editor_conditions.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { COMMON_CONTROL } from '@ziroeda/common/tool/common_control.js';
-import { COMMON_TOOLS } from '@ziroeda/common/tool/common_tools.js';
-import { ABOUT_TITLES } from '@ziroeda/common/eda_base_frame_about_titles.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { TOOL_DISPATCHER } from '@ziroeda/common/tool/tool_dispatcher.js';
+} from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { DEFAULT_THEME, GetColorSettings } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import type { SELECTION_CONDITION } from '@vyzorix/common/tool/selection_conditions.js';
+import { ACTION_CONDITIONS } from '@vyzorix/common/tool/action_manager.js';
+import { EDITOR_CONDITIONS } from '@vyzorix/common/tool/editor_conditions.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { COMMON_CONTROL } from '@vyzorix/common/tool/common_control.js';
+import { COMMON_TOOLS } from '@vyzorix/common/tool/common_tools.js';
+import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { TOOL_DISPATCHER } from '@vyzorix/common/tool/tool_dispatcher.js';
 import {
   TOOL_MANAGER,
   type TOOL_MANAGER_VIEW_CONTROLS,
-} from '@ziroeda/common/tool/tool_manager.js';
-import { ZOOM_TOOL } from '@ziroeda/common/tool/zoom_tool.js';
-import type { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import type { wxChoice } from '@ziroeda/wx/choice.js';
-import { messageTextFromValue } from '@ziroeda/common/eda_units.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_manager.js';
+import { ZOOM_TOOL } from '@vyzorix/common/tool/zoom_tool.js';
+import type { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import { VIEW_UPDATE_FLAGS, type VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import type { wxChoice } from '@vyzorix/wx/choice.js';
+import { messageTextFromValue } from '@vyzorix/common/eda_units.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { Clear_DrawLayers, Erase_Current_DrawLayer } from './clear_gbr_drawlayers.js';
-import type { ChooserFilter } from '@ziroeda/wx/filedlg.js';
+import type { ChooserFilter } from '@vyzorix/wx/filedlg.js';
 import {
   LoadAutodetectedFiles,
   LoadExcellonFiles,
@@ -85,12 +85,12 @@ import {
   type GERBER_FILE_IMAGE_LIST,
   GERBER_ORDER_ENUM,
 } from './gerber_file_image_list.js';
-import { wxDirExists, wxFileExists } from '@ziroeda/wx/filefn.js';
+import { wxDirExists, wxFileExists } from '@vyzorix/wx/filefn.js';
 import { DIALOG_DRAW_LAYERS_SETTINGS } from './dialogs/dialog_draw_layers_settings.js';
 import type { DIALOG_MAP_GERBER_LAYERS_TO_PCB } from './dialogs/dialog_map_gerber_layers_to_pcb.js';
 import { SELECT_LAYER_DIALOG } from './dialogs/dialog_select_one_pcb_layer.js';
 import type { DIALOG_PRINT_GERBVIEW } from './dialogs/dialog_print_gerbview.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import type { GERBVIEW_DRAW_PANEL_GAL } from './gerbview_draw_panel_gal.js';
 import type { GERBVIEW_PAINTER } from './gerbview_painter.js';
 import type { GERBVIEW_SETTINGS } from './gerbview_settings.js';
@@ -108,9 +108,9 @@ import { GERBVIEW_SELECTION_TOOL } from './tools/gerbview_selection_tool.js';
 import type { DCODE_SELECTION_BOX } from './widgets/dcode_selection_box.js';
 import { GERBER_LAYER_WIDGET } from './widgets/gerbview_layer_widget.js';
 import type { GBR_LAYER_BOX_SELECTOR } from './widgets/gbr_layer_box_selector.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export const GERBVIEW_FRAME_NAME = 'GerberFrame';
 

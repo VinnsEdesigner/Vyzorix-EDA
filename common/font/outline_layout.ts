@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A multi-line, marked-up text run laid out with an `OutlineFont` — the
@@ -22,7 +22,7 @@
  *     for every font. It comes back separately as `bars` so the renderer
  *     strokes it with the text's pen while filling the glyphs.
  */
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { metricsInterline, overbarVerticalPosition } from './font_metrics.js';
 import type { BBox, OutlineFont, OutlineGlyph } from './outline_font.js';
 import { parseMarkup, splitTextLines, type TextHAlign } from './stroke_font.js';

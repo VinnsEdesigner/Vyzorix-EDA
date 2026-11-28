@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Simulation model resolution (counterpart SIM_MODEL::ReadTypeFromFields /
@@ -7,13 +7,13 @@
  * TestSimModelIssues turns into markers.
  */
 import { describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   findSpiceModel,
   readTypeFromFields,
   simModelTypeIssue,
-} from '@ziroeda/eeschema/sim/sim_model.js';
+} from '@vyzorix/eeschema/sim/sim_model.js';
 
 /** A two-pin symbol with the given fields. */
 const symbolWith = (fields: string, ref = 'R1') => {

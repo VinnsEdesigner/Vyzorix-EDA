@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Preferences > Footprint Editor > Colors: the program's half of
@@ -11,7 +11,7 @@ import type { JSX } from 'react';
 import {
   PanelFpColorSettings as Page,
   type PANEL_COLOR_SETTINGS_HOST,
-} from '@ziroeda/pcbnew/dialogs/panel_fp_editor_color_settings.js';
+} from '@vyzorix/pcbnew/dialogs/panel_fp_editor_color_settings.js';
 import { usePcmVersion } from '../../../pcm/pcmStore.js';
 import { colorSettingsList } from '../../../prefs/color_settings_list.js';
 import { themeFilesFor } from '../../../prefs/theme_files.js';

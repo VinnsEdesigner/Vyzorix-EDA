@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `EDIT_TABLE_TOOL_BASE<T_TABLE, T_TABLECELL, T_COMMIT>`
@@ -15,15 +15,15 @@
 
 import type { EDA_ITEM } from '../eda_item.js';
 import { STRUCT_DELETED } from '../eda_item_flags.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { ACTIONS, EVENTS } from './actions.js';
 import type { CONDITIONAL_MENU } from './conditional_menu.js';
 import type { SELECTION } from './selection.js';
 import { type SELECTION_CONDITION, SELECTION_CONDITIONS } from './selection_conditions.js';
 import type { TOOL_EVENT } from './tool_event.js';
 import type { TOOL_MANAGER } from './tool_manager.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** What the base asks of a table cell (SCH_TABLECELL, PCB_TABLECELL). */
 export interface EDIT_TABLECELL_LIKE extends EDA_ITEM {

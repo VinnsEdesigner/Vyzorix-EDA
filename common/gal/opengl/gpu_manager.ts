@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gal/opengl/gpu_manager.h` + `.cpp`: `KIGFX::GPU_MANAGER`, the class that
@@ -27,7 +27,7 @@ import {
   VERTEX_SIZE,
 } from './vertex_common.js';
 import type { VERTEX_ITEM } from './vertex_item.js';
-import { wxASSERT } from '@ziroeda/wx/wx_assert.js';
+import { wxASSERT } from '@vyzorix/wx/wx_assert.js';
 
 /**
  * Class to handle uploading vertices and indices to GPU in drawing purposes.

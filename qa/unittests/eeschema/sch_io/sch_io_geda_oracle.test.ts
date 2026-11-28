@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The gEDA / Lepton EDA schematic importer against real eeschema 10.0.6.
  *
@@ -21,8 +21,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_IO_GEDA } from '@ziroeda/eeschema/sch_io/geda/sch_io_geda.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_IO_GEDA } from '@vyzorix/eeschema/sch_io/geda/sch_io_geda.js';
 import { importThroughFrame, minus, pinsAsSet, SCH_FILE_T, topLevelItems } from './import_arm.js';
 
 const DIR = resolve(__dirname, '../../../data/eeschema/import_oracle/geda');

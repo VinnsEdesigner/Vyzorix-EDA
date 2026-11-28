@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 ZiroEDA and contributors.
+# Copyright (C) 2026 Vyzorix EDA and contributors.
 """
 Write qa/data/bitmap2component/potrace_oracle.json: a set of bitmaps and the
 path list KiCad 10.0.5's own vendored potracelib traces from each, as printed

@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_POINT_EDITOR` (eeschema/tools/sch_point_editor.{h,cpp}): drag handles on the selected
  * shape, rule area, text box, table cell, sheet, image or graphic line, with the
  * per-item POINT_EDIT_BEHAVIORs it builds them from.
  */
-import type { COMMIT } from '@ziroeda/common/commit.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ENDPOINT, IS_MOVING, STARTPOINT } from '@ziroeda/common/eda_item_flags.js';
-import { type EDA_SHAPE, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ARC_EDIT_MODE, FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ANGLE_ITEM } from '@ziroeda/common/preview_items/angle_item.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { EC_PERPLINE } from '@ziroeda/common/tool/edit_constraints.js';
-import { EDIT_POINT, EDIT_POINTS } from '@ziroeda/common/tool/edit_points.js';
-import { GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
+import type { COMMIT } from '@vyzorix/common/commit.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ENDPOINT, IS_MOVING, STARTPOINT } from '@vyzorix/common/eda_item_flags.js';
+import { type EDA_SHAPE, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ARC_EDIT_MODE, FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ANGLE_ITEM } from '@vyzorix/common/preview_items/angle_item.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { EC_PERPLINE } from '@vyzorix/common/tool/edit_constraints.js';
+import { EDIT_POINT, EDIT_POINTS } from '@vyzorix/common/tool/edit_points.js';
+import { GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
 import {
   EDA_ARC_POINT_EDIT_BEHAVIOR,
   EDA_BEZIER_POINT_EDIT_BEHAVIOR,
@@ -28,21 +28,21 @@ import {
   EDA_TABLECELL_POINT_EDIT_BEHAVIOR,
   IncrementArcEditMode,
   POINT_EDIT_BEHAVIOR,
-} from '@ziroeda/common/tool/point_editor_behavior.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import type { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import { BUT_LEFT, MD_SHIFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { KIGEOM_GetSegsInDirection } from '@ziroeda/kimath/src/geometry/shape_utils.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { INT_MAX } from '@ziroeda/kimath/src/math/util.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { Directions } from '@ziroeda/kimath/src/geometry/direction45.js';
-import { ARC_LOW_DEF_MM } from '@ziroeda/kimath/src/base_units.js';
+} from '@vyzorix/common/tool/point_editor_behavior.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import type { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import { BUT_LEFT, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { KIGEOM_GetSegsInDirection } from '@vyzorix/kimath/src/geometry/shape_utils.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { INT_MAX } from '@vyzorix/kimath/src/math/util.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { Directions } from '@vyzorix/kimath/src/geometry/direction45.js';
+import { ARC_LOW_DEF_MM } from '@vyzorix/kimath/src/base_units.js';
 import type { SCH_BASE_FRAME } from '../sch_base_frame.js';
 import type { SCH_BITMAP } from '../sch_bitmap.js';
 import { SCH_COMMIT } from '../sch_commit.js';
@@ -62,7 +62,7 @@ import { updateEeschemaSettings } from '../eeschema_settings.js';
 import { EE_GRID_HELPER } from './ee_grid_helper.js';
 import { SCH_ACTIONS } from './sch_actions.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const pointEditorTypes: readonly KICAD_T[] = [
   KICAD_T.SCH_SHAPE_T,

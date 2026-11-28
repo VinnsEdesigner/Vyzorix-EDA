@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The thread a DRC runs on — our `GetKiCadThreadPool()` worker for
@@ -22,7 +22,7 @@
  * which is what upstream's handler-per-violation gives it too.
  */
 import type { DRC_JOB_REQUEST, DRC_JOB_VIOLATION } from './drc_job.js';
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
 import { runDrcJob } from './drc_job.js';
 import {
   type FILL_JOB_REQUEST,

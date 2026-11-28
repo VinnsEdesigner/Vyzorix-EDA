@@ -3,7 +3,7 @@
 // the triangle count Euler gives for a point set with a known hull, an
 // empty circumcircle for every triangle — not the port's own output.
 import { describe, expect, it } from 'vitest';
-import { Delaunator, INVALID_INDEX } from '@ziroeda/kimath/src/thirdparty/delaunator.js';
+import { Delaunator, INVALID_INDEX } from '@vyzorix/kimath/src/thirdparty/delaunator.js';
 
 function inCircle(
   ax: number,

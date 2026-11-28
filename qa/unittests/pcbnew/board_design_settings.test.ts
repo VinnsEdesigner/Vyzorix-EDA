@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** BOARD_DESIGN_SETTINGS as the project file's `board.design_settings`. */
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SETTINGS_MANAGER } from '@ziroeda/common/pgm_base.js';
-import type { JsonObject } from '@ziroeda/common/settings/json_settings.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/pgm_base.js';
+import type { JsonObject } from '@vyzorix/common/settings/json_settings.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   BOARD_DESIGN_SETTINGS,
   TEXT_ITEM_INFO,
   VIA_DIMENSION,
-} from '@ziroeda/pcbnew/board_design_settings.js';
-import { VIATYPE } from '@ziroeda/pcbnew/pcb_track_types.js';
+} from '@vyzorix/pcbnew/board_design_settings.js';
+import { VIATYPE } from '@vyzorix/pcbnew/pcb_track_types.js';
 
 // A project KiCad 10 wrote (schema 2, 66 severities, every defaults.zones key).
 // KiCad's own qa file, copied into qa/data so CI (which has no kicad-reference) runs this.

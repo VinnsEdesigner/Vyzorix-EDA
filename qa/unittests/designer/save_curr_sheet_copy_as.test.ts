@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `Save Current Sheet Copy As...` — SCH_ACTIONS::saveCurrSheetCopyAs, handled
@@ -7,12 +7,12 @@
  * through SCH_EDIT_FRAME::saveSchematicFile (files-io.cpp:989-1081).
  */
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ensureFileExtension, KICAD_SCHEMATIC_FILE_EXTENSION } from '@ziroeda/common';
-import { savedFileMessage } from '@ziroeda/eeschema/files-io.js';
+import { ensureFileExtension, KICAD_SCHEMATIC_FILE_EXTENSION } from '@vyzorix/common';
+import { savedFileMessage } from '@vyzorix/eeschema/files-io.js';
 
 const EDITOR = join(__dirname, '../../../eeschema/sch_edit_frame_ui.tsx');
 const MENUBAR = join(__dirname, '../../../eeschema/menubar.ts');

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/bitmap.ts` and `BITMAP_STORE`, and the disabled bitmap: every row
  * of the conversion table is a line of `qa/probes/convert_disabled_probe.cpp`
@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { svgUrl } from '@ziroeda/bitmaps_png';
+import { svgUrl } from '@vyzorix/bitmaps_png';
 import {
   GetBitmapStore,
   KiBitmap,
@@ -15,9 +15,9 @@ import {
   KiDisabledBitmapBundle,
   KiIconScale,
   KiScaledBitmap,
-} from '@ziroeda/common/bitmap.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+} from '@vyzorix/common/bitmap.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import { describe, expect, it } from 'vitest';
 
 const PROBE: [number, [number, number, number], [number, number, number]][] = [

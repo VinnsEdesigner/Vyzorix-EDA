@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Our KiCad netlist against the one `kicad-cli sch export netlist` writes for
@@ -18,13 +18,13 @@
  * iterates in insertion order. Porting the R-tree would close it.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { exportKicadNetlist, formatSchematicNetlist } from '@ziroeda/eeschema/cross-probing.js';
+import { exportKicadNetlist, formatSchematicNetlist } from '@vyzorix/eeschema/cross-probing.js';
 import {
   fetchNetlistFromSchematic,
   setHeadlessNetlistProvider,
-} from '@ziroeda/pcbnew/browser/headless_netlist.js';
+} from '@vyzorix/pcbnew/browser/headless_netlist.js';
 import { beforeAll, describe, expect, it, afterEach, beforeEach } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 
 // The off-screen SCH_EDIT_FRAME the headless netlist opens needs the program's settings
 // manager, as the app has from InitPgm.

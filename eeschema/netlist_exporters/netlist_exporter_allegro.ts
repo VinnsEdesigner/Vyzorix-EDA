@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/netlist_exporters/netlist_exporter_allegro.cpp` (`NETLIST_EXPORTER_ALLEGRO`):
@@ -29,9 +29,9 @@
  * `designer/netlist_formats_oracle.test.ts`.
  */
 
-import { GetISO8601CurrentDateTime, strNumCmp } from '@ziroeda/common/string_utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { stdSort } from '@ziroeda/clipper2/clipper.core.js';
+import { GetISO8601CurrentDateTime, strNumCmp } from '@vyzorix/common/string_utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { stdSort } from '@vyzorix/clipper2/clipper.core.js';
 import type { SCH_PIN } from '../sch_pin.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';

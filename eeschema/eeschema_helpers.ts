@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/eeschema_helpers.cpp`/`.h`: `EESCHEMA_HELPERS`, the headless
@@ -20,17 +20,17 @@
  * anyway, so nothing needs a second, headless load path to short-circuit
  * against.
  */
-import type { TOP_LEVEL_SHEET_INFO } from '@ziroeda/common/project/project_file.js';
-import { KICAD_SCHEMATIC_FILE_EXTENSION } from '@ziroeda/common/common.js';
-import { wxNormalizePath } from '@ziroeda/wx/filefn.js';
-import type { PROJECT } from '@ziroeda/common/project.js';
+import type { TOP_LEVEL_SHEET_INFO } from '@vyzorix/common/project/project_file.js';
+import { KICAD_SCHEMATIC_FILE_EXTENSION } from '@vyzorix/common/common.js';
+import { wxNormalizePath } from '@vyzorix/wx/filefn.js';
+import type { PROJECT } from '@vyzorix/common/project.js';
 import { SCH_CLEANUP_FLAGS, SCHEMATIC } from './schematic.js';
 import { SCH_SCREENS } from './sch_screen.js';
 import {
   SCH_IO_KICAD_SEXPR,
   type SCH_FILE_READER,
 } from './sch_io/kicad_sexpr/sch_io_kicad_sexpr.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `SCH_IO_MGR::SCH_FILE_T`, as far as `LoadSchematic`'s dispatch needs it. */
 export enum SCH_FILE_T {

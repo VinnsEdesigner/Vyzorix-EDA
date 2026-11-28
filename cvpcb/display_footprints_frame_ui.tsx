@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The window of `DISPLAY_FOOTPRINTS_FRAME` (`display_footprints_frame.ts`):
@@ -32,10 +32,10 @@ import {
   useRef,
   useState,
 } from 'react';
-import { PCB_IU_PER_MM } from '@ziroeda/common/eda_units.js';
-import { EDA_FRAME_DEFAULT_SIZE, EDA_FRAME_MIN_SIZE } from '@ziroeda/common/eda_base_frame_size.js';
-import { useModalEscape } from '@ziroeda/common/dialog_shim.js';
-import type { COMMON_SETTINGS_LIKE } from '@ziroeda/common/pgm_base.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common/eda_units.js';
+import { EDA_FRAME_DEFAULT_SIZE, EDA_FRAME_MIN_SIZE } from '@vyzorix/common/eda_base_frame_size.js';
+import { useModalEscape } from '@vyzorix/common/dialog_shim.js';
+import type { COMMON_SETTINGS_LIKE } from '@vyzorix/common/pgm_base.js';
 import {
   EDIT_GRIDS_LABEL,
   GRID_LIST_SEPARATOR,
@@ -43,29 +43,29 @@ import {
   DEFAULT_GRID_INDEX,
   gridChoiceLabel,
   gridSizesIU,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
-import { ZOOM_LIST, zoomChoices } from '@ziroeda/common/settings/zoom_settings.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { KISTATUSBAR_FIELDS, KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
-import { MsgPanel, type MsgPanelItem } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import type { FOOTPRINT_LIBRARY_ADAPTER } from '@ziroeda/pcbnew/footprint_library_adapter.js';
-import { usePcbDrawPanel } from '@ziroeda/pcbnew/browser/pcb_draw_panel_gal_host.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
+import { ZOOM_LIST, zoomChoices } from '@vyzorix/common/settings/zoom_settings.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { KISTATUSBAR_FIELDS, KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
+import { MsgPanel, type MsgPanelItem } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import type { FOOTPRINT_LIBRARY_ADAPTER } from '@vyzorix/pcbnew/footprint_library_adapter.js';
+import { usePcbDrawPanel } from '@vyzorix/pcbnew/browser/pcb_draw_panel_gal_host.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { DISPLAY_FOOTPRINTS_FRAME } from './display_footprints_frame.js';
 import {
   DISPLAY_FP_CONTROL,
   DISPLAY_FP_LEFT_TOOLBAR,
   DISPLAY_FP_TOP_TOOLBAR,
 } from './toolbars_display_footprints.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /**
  * What this window draws with and cannot own itself: `Pgm()` for the canvas,

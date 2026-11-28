@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_UNUSED_PAD_LAYERS (pcbnew/dialogs/dialog_unused_pad_layers.cpp) on a
@@ -7,12 +7,12 @@
  * cites its line.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
-import type { DIALOG_UNUSED_PAD_LAYERS } from '@ziroeda/pcbnew/dialogs/dialog_unused_pad_layers.js';
-import type { PAD } from '@ziroeda/pcbnew/pad.js';
-import type { PCB_VIA } from '@ziroeda/pcbnew/pcb_track.js';
-import { GLOBAL_EDIT_TOOL } from '@ziroeda/pcbnew/tools/global_edit_tool.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
+import type { DIALOG_UNUSED_PAD_LAYERS } from '@vyzorix/pcbnew/dialogs/dialog_unused_pad_layers.js';
+import type { PAD } from '@vyzorix/pcbnew/pad.js';
+import type { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
+import { GLOBAL_EDIT_TOOL } from '@vyzorix/pcbnew/tools/global_edit_tool.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
 import { byUuid, select, type TOOL_HARNESS, toolHarness, U } from '../support/pcb_tool_harness.js';
 import { GLOBAL_EDIT_TEST_FRAME } from '../support/global_edit_test_frame.js';
 

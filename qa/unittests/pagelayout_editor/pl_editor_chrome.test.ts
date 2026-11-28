@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * What the Drawing Sheet Editor's canvas shows beyond the sheet: the pointer
@@ -17,16 +17,16 @@
  *       (pl_draw_panel_gal.cpp:115-117).
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { MD_CTRL, MD_SHIFT, TA_MOUSE_CLICK } from '@ziroeda/common/tool/tool_event.js';
-import { wxUpdateUIEvent } from '@ziroeda/wx/wx_event.js';
-import { PL_ACTIONS } from '@ziroeda/pagelayout_editor/tools/pl_actions.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { MD_CTRL, MD_SHIFT, TA_MOUSE_CLICK } from '@vyzorix/common/tool/tool_event.js';
+import { wxUpdateUIEvent } from '@vyzorix/wx/wx_event.js';
+import { PL_ACTIONS } from '@vyzorix/pagelayout_editor/tools/pl_actions.js';
 import { makeHarness, mouse, toolbar } from './pl_editor_fixture.js';
-import { PlDataModel, SetPlDataModel } from '@ziroeda/pagelayout_editor/pl_data_model.js';
+import { PlDataModel, SetPlDataModel } from '@vyzorix/pagelayout_editor/pl_data_model.js';
 
 beforeEach(() => {
   SetPgm(new PGM_BASE());

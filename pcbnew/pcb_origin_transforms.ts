@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `pcbnew/pcb_origin_transforms.h` + `.cpp`. */
-import { COORD_TYPES_T, ORIGIN_TRANSFORMS } from '@ziroeda/common/origin_transforms.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { COORD_TYPES_T, ORIGIN_TRANSFORMS } from '@vyzorix/common/origin_transforms.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
 
 export class PCB_ORIGIN_TRANSFORMS extends ORIGIN_TRANSFORMS {

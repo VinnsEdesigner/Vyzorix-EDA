@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_RULES_BASE` (pcbnew/dialogs/panel_setup_rules_base.cpp): the panel's sizer tree,
@@ -8,9 +8,9 @@
  * page; the behaviour is PANEL_SETUP_RULES's (panel_setup_rules.tsx).
  */
 import type { JSX, RefObject } from 'react';
-import { WX_HTML_REPORT_BOX } from '@ziroeda/common/widgets/wx_html_report_box.js';
-import { StdBitmapButton } from '@ziroeda/common/widgets/std_bitmap_button.js';
-import { HyperlinkCtrl, StaticText } from '@ziroeda/wx/controls.js';
+import { WX_HTML_REPORT_BOX } from '@vyzorix/common/widgets/wx_html_report_box.js';
+import { StdBitmapButton } from '@vyzorix/common/widgets/std_bitmap_button.js';
+import { HyperlinkCtrl, StaticText } from '@vyzorix/wx/controls.js';
 import {
   wxALIGN_CENTER_VERTICAL,
   wxBOTTOM,
@@ -20,10 +20,10 @@ import {
   wxRIGHT,
   wxTOP,
   wxVERTICAL,
-} from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { StyledTextCtrl } from '@ziroeda/wx/stc.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { StyledTextCtrl } from '@vyzorix/wx/stc.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_SETUP_RULES_BASE_PROPS {
   onSyntaxHelp: () => void;

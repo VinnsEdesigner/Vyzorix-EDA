@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CONDITIONAL_MENU` — `common/tool/conditional_menu.cpp`.
@@ -26,9 +26,9 @@
  * — is how a menu quietly stops matching: the conditions end up spelled once in
  * the layout rather than once per row, and a rule that should vanish stays.
  */
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import { wxItemKind, wxMenuItem } from '@ziroeda/wx/menu.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import { wxItemKind, wxMenuItem } from '@vyzorix/wx/menu.js';
 import { ACTION_MENU, type TOOL_INTERACTIVE_LIKE } from './action_menu.js';
 import { SELECTION } from './selection.js';
 import { type SELECTION_CONDITION, SELECTION_CONDITIONS } from './selection_conditions.js';

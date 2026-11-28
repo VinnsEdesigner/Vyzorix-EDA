@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_SYMBOL_PROPERTIES` (eeschema/dialogs/dialog_symbol_properties.cpp) with its
@@ -15,19 +15,19 @@
  * PANEL_EMBEDDED_FILES' add / remove / export, and KIUI::SelectReferenceNumber on first focus.
  */
 import { type JSX, useReducer, useState } from 'react';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { PIN_NUMBERS } from '@ziroeda/common/pin_numbers.js';
-import { strNumCmp, unescapeString } from '@ziroeda/common/string_utils.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { PIN_NUMBERS } from '@vyzorix/common/pin_numbers.js';
+import { strNumCmp, unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
   FIELD_T,
   FieldNamesAreDuplicates,
   GetUserFieldName,
-} from '@ziroeda/common/template_fieldnames.js';
-import { GRID_CELL_COMBOBOX } from '@ziroeda/common/widgets/grid_combobox.js';
-import { GRID_CELL_ICON_TEXT_RENDERER } from '@ziroeda/common/widgets/grid_icon_text_helpers.js';
-import type { GRID_TEXT_BUTTON_HOST } from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { WX_GRID, WX_GRID_TABLE_BASE } from '@ziroeda/common/widgets/wx_grid.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { GRID_CELL_COMBOBOX } from '@vyzorix/common/widgets/grid_combobox.js';
+import { GRID_CELL_ICON_TEXT_RENDERER } from '@vyzorix/common/widgets/grid_icon_text_helpers.js';
+import type { GRID_TEXT_BUTTON_HOST } from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { WX_GRID, WX_GRID_TABLE_BASE } from '@vyzorix/common/widgets/wx_grid.js';
 import { DIALOG_SYMBOL_PROPERTIES_BASE } from './dialog_symbol_properties_base.js';
 import {
   type wxAttrKind,
@@ -37,9 +37,9 @@ import {
   wxGridCellAttr,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { wxID_OK } from '@vyzorix/wx/menu.js';
 import { FIELDS_DATA_COL_ORDER, FIELDS_GRID_TABLE } from '../fields_grid_table.js';
 import type { LIB_SYMBOL } from '../lib_symbol.js';
 import { PinShapeIcons, PinShapeNames, PinTypeIcons, PinTypeNames } from '../pin_type.js';
@@ -50,8 +50,8 @@ import { SCH_PIN } from '../sch_pin.js';
 import type { SCH_SYMBOL } from '../sch_symbol.js';
 import { SYMBOL_ORIENTATION_T } from '../symbol.js';
 import { SYMBOL_PROPS_RETVALUE } from '../tools/sch_edit_tool.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The pin table's columns (dialog_symbol_properties.cpp:58). */
 export enum PIN_TABLE_COL_ORDER {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_item.h` / `drc_item.cpp`: `PCB_DRC_CODE`, `DRC_ITEM` over
@@ -10,12 +10,12 @@
  * settings key per code); everything that lists DRC checks reads it here.
  */
 
-import { RC_ITEM, RC_ITEMS_PROVIDER } from '@ziroeda/common/rc_item.js';
-import { type KIID, niluuid } from '@ziroeda/common/kiid.js';
-import { MARKER_T } from '@ziroeda/common/marker_base.js';
+import { RC_ITEM, RC_ITEMS_PROVIDER } from '@vyzorix/common/rc_item.js';
+import { type KIID, niluuid } from '@vyzorix/common/kiid.js';
+import { MARKER_T } from '@vyzorix/common/marker_base.js';
 import type { BOARD } from '../board.js';
 import type { PCB_MARKER } from '../pcb_marker.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 export enum PCB_DRC_CODE {
   DRCE_FIRST = 1,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DESIGN_BLOCK_CONTROL` (common/tool/design_block_control.{h,cpp}): the Design Blocks tree's
@@ -22,7 +22,7 @@ import { SELECTION_CONDITIONS } from './selection_conditions.js';
 import type { RESET_REASON } from './tool_base.js';
 import type { TOOL_EVENT } from './tool_event.js';
 import { SYNC_HANDLER, TOOL_INTERACTIVE } from './tool_interactive.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** `current->m_LibId`: the row's LIB_ID (a library row has no item name). */
 export function TreeNodeLibId(aNode: LibTreeNode): LIB_ID {

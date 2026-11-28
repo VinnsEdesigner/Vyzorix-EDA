@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `BOARD::DpCoupledNet` and `PNS_PCBNEW_RULE_RESOLVER::DpNetPair`
@@ -17,15 +17,15 @@
  * lets `findDpPrimitivePair` say `pair.primP()` is always on P.
  */
 import { describe, expect, it } from 'vitest';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   PNS_KICAD_IFACE,
   PNS_PCBNEW_RULE_RESOLVER,
-} from '@ziroeda/pcbnew/router/pns_kicad_iface.js';
-import { PnsSession } from '@ziroeda/pcbnew/router/router_tool.js';
-import { PnsRouterMode } from '@ziroeda/pcbnew/router/pns_router.js';
-import { PnsSegment } from '@ziroeda/pcbnew/router/pns_segment.js';
+} from '@vyzorix/pcbnew/router/pns_kicad_iface.js';
+import { PnsSession } from '@vyzorix/pcbnew/router/router_tool.js';
+import { PnsRouterMode } from '@vyzorix/pcbnew/router/pns_router.js';
+import { PnsSegment } from '@vyzorix/pcbnew/router/pns_segment.js';
 
 const MM = 1_000_000;
 

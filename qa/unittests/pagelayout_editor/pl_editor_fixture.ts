@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A `PL_EDITOR_FRAME` on a real TOOL_MANAGER and a real VIEW, for the tests
@@ -12,29 +12,29 @@
  * from queues a test fills: `open` / `saveAs` paths, `unsaved` answers,
  * `pageSettings` OK/Cancel, the image the chooser returns.
  */
-import { DS_PAINTER } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import type { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
+import { DS_PAINTER } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import type { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
 import {
   AS_GLOBAL,
   BUT_LEFT,
   TA_MOUSE_MOTION,
   TC_MOUSE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { VC_SETTINGS } from '@ziroeda/common/view/view_controls.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { DIALOG_INSPECTOR } from '@ziroeda/pagelayout_editor/dialogs/design_inspector.js';
-import { PL_DRAW_PANEL_GAL } from '@ziroeda/pagelayout_editor/pl_draw_panel_gal.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { VC_SETTINGS } from '@vyzorix/common/view/view_controls.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { DIALOG_INSPECTOR } from '@vyzorix/pagelayout_editor/dialogs/design_inspector.js';
+import { PL_DRAW_PANEL_GAL } from '@vyzorix/pagelayout_editor/pl_draw_panel_gal.js';
 import {
   PL_EDITOR_FRAME,
   type PL_EDITOR_FRAME_HOST,
-} from '@ziroeda/pagelayout_editor/pl_editor_frame.js';
-import { PL_EDITOR_SETTINGS } from '@ziroeda/pagelayout_editor/pl_editor_settings.js';
+} from '@vyzorix/pagelayout_editor/pl_editor_frame.js';
+import { PL_EDITOR_SETTINGS } from '@vyzorix/pagelayout_editor/pl_editor_settings.js';
 
 class STUB_GAL extends GAL {}
 

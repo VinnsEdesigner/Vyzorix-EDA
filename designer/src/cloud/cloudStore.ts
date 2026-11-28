@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The cloud half of project persistence, as a commit protocol.
@@ -561,7 +561,7 @@ export async function cloudMissingObjects(
  * Throws rather than returning false: a caller that cannot ask must not
  * continue down a path whose whole premise is a reliable answer.
  */
-const PROBE_BYTES = new TextEncoder().encode('ziro-store-probe-v1');
+const PROBE_BYTES = new TextEncoder().encode('vyzorix-store-probe-v1');
 
 export async function assertStoreAnswers(userId: string): Promise<void> {
   const be = need();

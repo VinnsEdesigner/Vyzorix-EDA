@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_BASE_EDIT_FRAME's window half (`pcbnew/pcb_base_edit_frame.cpp`): the
@@ -32,12 +32,12 @@ import { type JSX, type ReactNode, useCallback, useState, useSyncExternalStore }
 import type { PCB_VERTEX_EDITOR_PANE } from './widgets/vertex_editor_pane.js';
 import { PcbVertexEditorPane } from './widgets/vertex_editor_pane.js';
 
-import { DisplayErrorMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { WX_PT_ENTRY_DIALOG } from '@ziroeda/common/dialogs/dialog_unit_entry.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import type { StatusUnits } from '@ziroeda/common/widgets/kistatusbar_format.js';
+import { DisplayErrorMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { WX_PT_ENTRY_DIALOG } from '@vyzorix/common/dialogs/dialog_unit_entry.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import type { StatusUnits } from '@vyzorix/common/widgets/kistatusbar_format.js';
 import type { BOARD } from './board.js';
 import { layerBoxName } from './pcb_layer_box_selector.js';
 import {
@@ -98,7 +98,7 @@ import {
   DialogFpEditPadTable,
 } from './dialogs/dialog_fp_edit_pad_table.js';
 import type { PCB_TABLE } from './pcb_table.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** [data] `.FloatingSize( 320, 360 )`, `.MinSize( 260, 200 )` (`pcb_base_edit_frame.cpp:452-454`). */
 export const VERTEX_EDITOR_FLOATING_SIZE = { width: 320, height: 360 } as const;

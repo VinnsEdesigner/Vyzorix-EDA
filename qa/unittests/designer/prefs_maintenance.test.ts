@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_MAINTENANCE`'s two live actions (common/dialogs/panel_maintenance.cpp).
@@ -21,7 +21,7 @@ import {
   STORAGE_PREFIX,
   clearFileHistory,
   resetAllSettings,
-} from '@ziroeda/designer/src/prefs/maintenance.js';
+} from '@vyzorix/designer/src/prefs/maintenance.js';
 
 /** Enough of the Storage interface for the two functions under test. */
 function fakeStore(entries: Record<string, string>): Storage {
@@ -91,6 +91,6 @@ describe('the prefix', () => {
   it('is asked of sliceStorageKey rather than written again', () => {
     // If the two ever disagree, every key here is the wrong key and both
     // functions silently become no-ops.
-    expect(STORAGE_PREFIX).toBe('ziroeda');
+    expect(STORAGE_PREFIX).toBe('vyzorix');
   });
 });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_test_provider_text_dims.cpp`.
@@ -9,18 +9,18 @@
  * - DRCE_TEXT_HEIGHT
  * - DRCE_TEXT_THICKNESS
  */
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import type { OUTLINE_GLYPH } from '@ziroeda/common/font/glyph.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { RPT_SEVERITY_IGNORE } from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF } from '@ziroeda/kimath/src/base_units.js';
-import { CornerStrategy } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import type { OUTLINE_GLYPH } from '@vyzorix/common/font/glyph.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { RPT_SEVERITY_IGNORE } from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF } from '@vyzorix/kimath/src/base_units.js';
+import { CornerStrategy } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import { DRC_ITEM, PCB_DRC_CODE } from './drc_item.js';
 import { DRC_CONSTRAINT_T } from './drc_rule.js';
 import { DRC_REGISTER_TEST_PROVIDER, DRC_TEST_PROVIDER } from './drc_test_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class DRC_TEST_PROVIDER_TEXT_DIMS extends DRC_TEST_PROVIDER {
   override GetName(): string {

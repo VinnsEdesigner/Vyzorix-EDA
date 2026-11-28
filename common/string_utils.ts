@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * String helpers shared across the editors. Counterpart:
@@ -11,7 +11,7 @@
  */
 import type { OutStr } from './font/font.js';
 import { ResolveUriByEnvVars } from './eda_doc.js';
-import { wxDirExists, wxFileExists, wxNormalizePath } from '@ziroeda/wx/filefn.js';
+import { wxDirExists, wxFileExists, wxNormalizePath } from '@vyzorix/wx/filefn.js';
 
 /**
  * EscapeString( …, CTX_NETNAME ), make a string safe to use as (part of) a net

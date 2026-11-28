@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The keystroke itself, not just the registry `modal_escape.test.ts` covers.
@@ -36,7 +36,7 @@ beforeAll(() => {
 });
 
 const { cancelTopModal, pushModalCancel, resetModalStack } = await import(
-  '@ziroeda/common/dialog_shim.js'
+  '@vyzorix/common/dialog_shim.js'
 );
 
 afterEach(() => resetModalStack());

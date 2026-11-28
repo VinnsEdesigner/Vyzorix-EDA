@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_io/altium/sch_io_altium.cpp` / `.h`: `SCH_IO_ALTIUM`, the Altium schematic
@@ -15,74 +15,74 @@
  *
  * Not ported: `FONTCONFIG_REPORTER_SCOPE` (font substitution warnings).
  */
-import { IO_FILE_DESC } from '@ziroeda/common/io/io_base.js';
-import { IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { ALTIUM_ASCII_PARSER } from '@ziroeda/common/io/altium/altium_ascii_parser.js';
+import { IO_FILE_DESC } from '@vyzorix/common/io/io_base.js';
+import { IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { ALTIUM_ASCII_PARSER } from '@vyzorix/common/io/altium/altium_ascii_parser.js';
 import {
   ALTIUM_BINARY_PARSER,
   ALTIUM_BINARY_READER,
   ALTIUM_COMPOUND_FILE,
   ALTIUM_COMPRESSED_READER,
-} from '@ziroeda/common/io/altium/altium_binary_parser.js';
+} from '@vyzorix/common/io/altium/altium_binary_parser.js';
 import {
   AltiumPinDesignatorToKiCad,
   AltiumPinNamesToKiCad,
   AltiumSchSpecialStringsToKiCadVariables,
   AltiumToKiCadLibID,
-} from '@ziroeda/common/io/altium/altium_parser_utils.js';
-import { ParseAltiumProjectVariants } from '@ziroeda/common/io/altium/altium_project_variants.js';
-import { ALTIUM_PROPS_UTILS } from '@ziroeda/common/io/altium/altium_props_utils.js';
-import { CFBException } from '@ziroeda/common/io/altium/compoundfilereader.js';
+} from '@vyzorix/common/io/altium/altium_parser_utils.js';
+import { ParseAltiumProjectVariants } from '@vyzorix/common/io/altium/altium_project_variants.js';
+import { ALTIUM_PROPS_UTILS } from '@vyzorix/common/io/altium/altium_props_utils.js';
+import { CFBException } from '@vyzorix/common/io/altium/compoundfilereader.js';
 import {
   COMPOUND_FILE_HEADER,
   fileHasBinaryHeader,
   fileStartsWithPrefix,
-} from '@ziroeda/common/io/io_utils.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { IS_NEW } from '@ziroeda/common/eda_item_flags.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
+} from '@vyzorix/common/io/io_utils.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { IS_NEW } from '@vyzorix/common/eda_item_flags.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
 import {
   type Color4d,
   COLOR4D_UNSPECIFIED,
   LEGACY_COLORS,
   withAlpha,
-} from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
+} from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
 import {
   RPT_SEVERITY_DEBUG,
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_INFO,
   RPT_SEVERITY_WARNING,
   type Severity,
-} from '@ziroeda/common/reporter.js';
-import { LINE_STYLE, STROKE_PARAMS } from '@ziroeda/common/stroke_params.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+} from '@vyzorix/common/reporter.js';
+import { LINE_STYLE, STROKE_PARAMS } from '@vyzorix/common/stroke_params.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 import {
   KiCadSchematicFileExtension,
   KiCadSymbolLibFileExtension,
-} from '@ziroeda/common/wildcards_and_files_ext.js';
-import { inflateZlib } from '@ziroeda/wx/inflate.js';
-import type { KIID } from '@ziroeda/common/kiid.js';
-import { niluuid } from '@ziroeda/common/kiid.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ARC_LOW_DEF_MM } from '@ziroeda/kimath/src/base_units.js';
-import { BezierPoly, TransformEllipseToBeziers } from '@ziroeda/kimath/src/bezier_curves.js';
+} from '@vyzorix/common/wildcards_and_files_ext.js';
+import { inflateZlib } from '@vyzorix/wx/inflate.js';
+import type { KIID } from '@vyzorix/common/kiid.js';
+import { niluuid } from '@vyzorix/common/kiid.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ARC_LOW_DEF_MM } from '@vyzorix/kimath/src/base_units.js';
+import { BezierPoly, TransformEllipseToBeziers } from '@vyzorix/kimath/src/bezier_curves.js';
 import {
   ANGLE_0,
   ANGLE_HORIZONTAL,
   ANGLE_VERTICAL,
   EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { ELLIPSE } from '@ziroeda/kimath/src/geometry/ellipse.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { Vec2, VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { ELLIPSE } from '@vyzorix/kimath/src/geometry/ellipse.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { Vec2, VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import { BUS_ALIAS } from '../../bus_alias.js';
 import {
   DEFAULT_PINNAME_SIZE,
@@ -179,9 +179,9 @@ import {
   ASCH_TEXT_FRAME_ALIGNMENT,
   ASCH_WIRE,
 } from './altium_parser_sch.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A record's properties as the property helpers take them. */
 type PROPS = Map<string, string>;

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import { OUTPUT_DOWNLOADER } from './output_downloads.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { AiDock, aiEnabled, registerAiBridge } from '@ziroeda/ai';
-import { appBridge, designDocName } from '@ziroeda/ai/app_bridge.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { FACE_T, KIWAY } from '@ziroeda/common/kiway.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { AiDock, aiEnabled, registerAiBridge } from '@vyzorix/ai';
+import { appBridge, designDocName } from '@vyzorix/ai/app_bridge.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { FACE_T, KIWAY } from '@vyzorix/common/kiway.js';
 import { cvpcbKiface } from './editors/pcb/cvpcb_kiface.js';
 import {
   useEffect,
@@ -19,17 +19,17 @@ import {
   Suspense,
   type CSSProperties,
 } from 'react';
-import type { SYMBOL_EDITOR_REQUEST } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame_ui.js';
+import type { SYMBOL_EDITOR_REQUEST } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame_ui.js';
 import { HomePage } from './home/HomePage.js';
-import type { PickedFile } from '@ziroeda/eeschema/sch_edit_frame_ui.js';
+import type { PickedFile } from '@vyzorix/eeschema/sch_edit_frame_ui.js';
 import { placeEditorFiles } from './home/editor_files.js';
 import { cloudRetryDelay } from './cloud/push_retry.js';
 import { EMPTY_PCB } from './home/new_project.js';
-import { DisplayErrorMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { ShowTextEntryModal } from '@ziroeda/common/dialogs/dialog_text_entry.js';
-import { ProgressDialog } from '@ziroeda/common/widgets/wx_progress_reporters.js';
+import { DisplayErrorMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { ShowTextEntryModal } from '@vyzorix/common/dialogs/dialog_text_entry.js';
+import { ProgressDialog } from '@vyzorix/common/widgets/wx_progress_reporters.js';
 import { ProjectSyncProvider } from './sync/ProjectSyncProvider.js';
-import type { EditorKind } from '@ziroeda/eeschema/browser/project_sync_transport.js';
+import type { EditorKind } from '@vyzorix/eeschema/browser/project_sync_transport.js';
 import {
   storageAvailable,
   cloudIdentityOf,
@@ -46,7 +46,7 @@ import { saveSession, loadSession } from './home/session.js';
 import { installFlushOnHide } from './home/flush_on_hide.js';
 import { setRecoveryProvider } from './home/recovery.js';
 import { recoverySnapshotFrom } from './home/recovery_source.js';
-import { formatTitle, useDocumentTitle } from '@ziroeda/common/use_document_title.js';
+import { formatTitle, useDocumentTitle } from '@vyzorix/common/use_document_title.js';
 import { pushProject } from './cloud/sync.js';
 import { stampActiveView } from './nav/active_view.js';
 import { useRoute } from './nav/useRoute.js';
@@ -64,7 +64,7 @@ import {
   reportSignedIn,
 } from './home/save_state.js';
 import { SaveIndicator } from './ui/SaveIndicator.js';
-import { Infobar, ReadOnlyNotice } from '@ziroeda/common/widgets/wx_infobar.js';
+import { Infobar, ReadOnlyNotice } from '@vyzorix/common/widgets/wx_infobar.js';
 import {
   applyUpdate,
   buildIsStale,
@@ -86,18 +86,18 @@ import {
   mountUserSymbolsFolder,
 } from './fs/user_symbols_mount.js';
 import { settings } from './prefs/settings.js';
-import { LoadGlobalDesignBlockTables } from '@ziroeda/common/design_block_library_adapter.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { LIBRARY_TABLE_TYPE } from '@ziroeda/common/libraries/library_table.js';
+import { LoadGlobalDesignBlockTables } from '@vyzorix/common/design_block_library_adapter.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { LIBRARY_TABLE_TYPE } from '@vyzorix/common/libraries/library_table.js';
 import { mountUserLibraryTables } from './prefs/user_library_tables.js';
 import { warmLibraryIndexes } from './libraryHosts.js';
-import '@ziroeda/common/widgets/shell.css';
+import '@vyzorix/common/widgets/shell.css';
 // Narrow-viewport overrides, loaded after shell.css so they win at equal specificity.
 import './mobile/responsive.css';
 import { isBinaryBytes } from './home/files.js';
 import { isToolingPath } from './home/project_picker.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /**
  * The editor frames load on demand, one chunk each.
@@ -211,7 +211,7 @@ function prefetchEditors(): () => void {
     // put the session on the bundled subset. See its own note.
     () => warmLibraryIndexes(),
     () => import('./editors/schematic/eeschema_app.js'),
-    () => import('@ziroeda/pcbnew/pcb_edit_frame_ui.js'),
+    () => import('@vyzorix/pcbnew/pcb_edit_frame_ui.js'),
     () => import('./editors/symbol/symbol_edit_frame_app.js'),
     () => import('./editors/footprint/footprint_edit_frame_app.js'),
   ];
@@ -1767,7 +1767,7 @@ export function App(): JSX.Element {
     updateReady && !updateClosed ? (
       <Infobar
         icon="information"
-        message={_('A new version of ZiroEDA is available.')}
+        message={_('A new version of Vyzorix EDA is available.')}
         actionLabel={_('Reload Now')}
         onAction={() => reloadOntoNewBuild(reloadPage)}
         closable
@@ -2174,8 +2174,8 @@ export function App(): JSX.Element {
                           // parser into the entry chunk for every visitor,
                           // including the ones who never open a board.
                           const [{ ParseBoard }, { formatPcbNetlist }] = await Promise.all([
-                            import('@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js'),
-                            import('@ziroeda/pcbnew/cross-probing.js'),
+                            import('@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js'),
+                            import('@vyzorix/pcbnew/cross-probing.js'),
                           ]);
                           return formatPcbNetlist(ParseBoard(pcbFile.text));
                         } catch {

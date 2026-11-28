@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright Quilter and The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_io/allegro/convert/allegro_db.h` / `.cpp`: the Allegro database
@@ -12,10 +12,10 @@
  * (FOOTPRINT_DEF setting its instances' m_Parent) lands the same whichever
  * object resolves first.
  */
-import { THROW_IO_ERROR, IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { EDA_ANGLE, EDA_ANGLE_T } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { THROW_IO_ERROR, IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { EDA_ANGLE, EDA_ANGLE_T } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import {
   BLOCK,
   type BLK_0x01_ARC,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The two library indexes, and what a second visit costs.
  *
@@ -17,7 +17,7 @@ import {
   fetchLibraryIndex,
   warmLibraryIndexes,
   libraryBase,
-} from '@ziroeda/designer/src/libraryHosts.js';
+} from '@vyzorix/designer/src/libraryHosts.js';
 
 /** A Cache Storage good enough to hold Responses, which is all this uses. */
 function fakeCaches(): { store: Map<string, Response>; puts: number } {

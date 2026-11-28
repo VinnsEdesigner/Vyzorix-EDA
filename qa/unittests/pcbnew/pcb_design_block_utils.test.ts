@@ -1,37 +1,37 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `pcbnew/pcb_design_block_utils.cpp` on the live BOARD: the four design block
  * commands of `PCB_EDIT_FRAME`, over a real design block library on the page's
  * temp mount, with the pane's modals answered by the test.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import '@ziroeda/common/design_block_library_adapter.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
+import '@vyzorix/common/design_block_library_adapter.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
 import {
   LIBRARY_TABLE,
   LIBRARY_TABLE_SCOPE,
   LIBRARY_TABLE_TYPE,
-} from '@ziroeda/common/libraries/library_table.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { DESIGN_BLOCK_PANE_DIALOGS } from '@ziroeda/common/widgets/design_block_pane.js';
-import { wxGetTempDir, wxMkdir, wxReadFileSync } from '@ziroeda/wx/filefn.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_GROUP } from '@ziroeda/pcbnew/pcb_group.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_SCREEN } from '@ziroeda/pcbnew/pcb_screen.js';
-import { PCBNEW_SETTINGS } from '@ziroeda/pcbnew/pcbnew_settings.js';
+} from '@vyzorix/common/libraries/library_table.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { DESIGN_BLOCK_PANE_DIALOGS } from '@vyzorix/common/widgets/design_block_pane.js';
+import { wxGetTempDir, wxMkdir, wxReadFileSync } from '@vyzorix/wx/filefn.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_EDIT_FRAME, type PCB_EDIT_FRAME_HOOKS } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_GROUP } from '@vyzorix/pcbnew/pcb_group.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_SCREEN } from '@vyzorix/pcbnew/pcb_screen.js';
+import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 import {
   designBlockItemBBox,
   fitDesignBlockView,
   loadDesignBlockBoard,
-} from '@ziroeda/pcbnew/widgets/pcb_design_block_preview_widget.js';
-import { PCB_DESIGN_BLOCK_PANE } from '@ziroeda/pcbnew/widgets/pcb_design_block_pane.js';
-import { PCB_ACTIONS } from '@ziroeda/pcbnew/tools/pcb_actions.js';
-import type { FOOTPRINT } from '@ziroeda/pcbnew/footprint.js';
-import type { PCB_CONTROL } from '@ziroeda/pcbnew/tools/pcb_control.js';
+} from '@vyzorix/pcbnew/widgets/pcb_design_block_preview_widget.js';
+import { PCB_DESIGN_BLOCK_PANE } from '@vyzorix/pcbnew/widgets/pcb_design_block_pane.js';
+import { PCB_ACTIONS } from '@vyzorix/pcbnew/tools/pcb_actions.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import type { PCB_CONTROL } from '@vyzorix/pcbnew/tools/pcb_control.js';
 import { harnessCanvas } from './support/pcb_tool_harness.js';
 
 /** The frame on \a aBoard with a VIEW and its controls, as the tools need for a placement. */

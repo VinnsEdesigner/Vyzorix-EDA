@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Drawing Sheet Editor's window: the wx half of `PL_EDITOR_FRAME`
@@ -30,53 +30,53 @@ import {
   useRef,
   useState,
 } from 'react';
-import { parseDrawingSheet } from '@ziroeda/common';
-import { UnsavedChangesDialog } from '@ziroeda/common/dialogs/dialog_unsaved_changes.js';
-import { handleUnsavedChanges, type UnsavedChangesResult } from '@ziroeda/common/confirm.js';
-import { ShowAboutDialog } from '@ziroeda/common/dialog_about/AboutDialog_main.js';
-import { MessageDialogError, MessageDialogOk } from '@ziroeda/common/dialogs/dialog_message.js';
+import { parseDrawingSheet } from '@vyzorix/common';
+import { UnsavedChangesDialog } from '@vyzorix/common/dialogs/dialog_unsaved_changes.js';
+import { handleUnsavedChanges, type UnsavedChangesResult } from '@vyzorix/common/confirm.js';
+import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.js';
+import { MessageDialogError, MessageDialogOk } from '@vyzorix/common/dialogs/dialog_message.js';
 import {
   DialogPageSettings,
   type PageSettingsValue,
-} from '@ziroeda/common/dialogs/dialog_page_settings.js';
-import { HtmlMessageBox } from '@ziroeda/common/dialogs/html_message_box.js';
-import { GAL_TYPE } from '@ziroeda/common/draw_panel_gal.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { DRAW_PANEL_GAL_WINDOW } from '@ziroeda/common/draw_panel_gal.js';
-import type { KIWAY } from '@ziroeda/common/kiway.js';
-import type { PGM_BASE } from '@ziroeda/common/pgm_base.js';
-import type { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/dialogs/dialog_page_settings.js';
+import { HtmlMessageBox } from '@vyzorix/common/dialogs/html_message_box.js';
+import { GAL_TYPE } from '@vyzorix/common/draw_panel_gal.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { DRAW_PANEL_GAL_WINDOW } from '@vyzorix/common/draw_panel_gal.js';
+import type { KIWAY } from '@vyzorix/common/kiway.js';
+import type { PGM_BASE } from '@vyzorix/common/pgm_base.js';
+import type { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   FileHistory,
   MISSING_FILE_EXTENDED,
   missingFileMessage,
   openRecentMenuItem,
-} from '@ziroeda/common/file_history.js';
-import { useFileHistory } from '@ziroeda/common/use_file_history.js';
-import { PAGE_INFO } from '@ziroeda/common/page_info.js';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { MenuBar, type Menu } from '@ziroeda/wx/menu_ui.js';
-import { ActionMenuPopup } from '@ziroeda/common/tool/action_menu_popup.js';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { useMenuHotkeys } from '@ziroeda/common/tool/use_menu_hotkeys.js';
+} from '@vyzorix/common/file_history.js';
+import { useFileHistory } from '@vyzorix/common/use_file_history.js';
+import { PAGE_INFO } from '@vyzorix/common/page_info.js';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { MenuBar, type Menu } from '@vyzorix/wx/menu_ui.js';
+import { ActionMenuPopup } from '@vyzorix/common/tool/action_menu_popup.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
 import {
   FRAME_TITLE_SEPARATOR,
   formatTitle,
   frameTitleName,
   useDocumentTitle,
-} from '@ziroeda/common/use_document_title.js';
-import { useUnsavedGuard } from '@ziroeda/common/use_unsaved_guard.js';
-import { KISTATUSBAR_FIELDS, KiStatusBar } from '@ziroeda/common/widgets/kistatusbar.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { MsgPanel } from '@ziroeda/common/widgets/msgpanel_ui.js';
-import { DockSash } from '@ziroeda/wx/wx_aui_sash.js';
-import { dockedPaneWidth } from '@ziroeda/wx/wx_aui_sash_geometry.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
-import { SetClipboardFromPaste } from '@ziroeda/common/clipboard.js';
+} from '@vyzorix/common/use_document_title.js';
+import { useUnsavedGuard } from '@vyzorix/common/use_unsaved_guard.js';
+import { KISTATUSBAR_FIELDS, KiStatusBar } from '@vyzorix/common/widgets/kistatusbar.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { MsgPanel } from '@vyzorix/common/widgets/msgpanel_ui.js';
+import { DockSash } from '@vyzorix/wx/wx_aui_sash.js';
+import { dockedPaneWidth } from '@vyzorix/wx/wx_aui_sash_geometry.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
+import { SetClipboardFromPaste } from '@vyzorix/common/clipboard.js';
 import type { DIALOG_INSPECTOR } from './dialogs/design_inspector.js';
 import { DesignInspector } from './dialogs/design_inspector_ui.js';
 import { PropertiesFrame } from './dialogs/properties_frame_ui.js';
@@ -91,7 +91,7 @@ import {
   type PlEditorSettings,
 } from './pl_editor_settings.js';
 import { PL_ACTIONS } from './tools/pl_actions.js';
-import { ReadOnlyNotice } from '@ziroeda/common/widgets/wx_infobar.js';
+import { ReadOnlyNotice } from '@vyzorix/common/widgets/wx_infobar.js';
 import {
   ACTION_FOR_ID,
   EDIT_MENU_ACTIONS,
@@ -100,9 +100,9 @@ import {
   storePlEditorSettings,
   uiState,
 } from './pl_editor_settings_bridge.js';
-import '@ziroeda/common/widgets/shell.css';
+import '@vyzorix/common/widgets/shell.css';
 import { PlDataModel } from './pl_data_model.js';
-import { wxGetTranslation } from '@ziroeda/wx/translation.js';
+import { wxGetTranslation } from '@vyzorix/wx/translation.js';
 
 export interface DrawingSheetEditorFile {
   name: string;
@@ -269,7 +269,7 @@ export function PlEditorFrameWindow({
   const [recentFiles] = useState(
     () =>
       new FileHistory<RecentFile>({
-        storageKey: 'ziroeda.drawingsheet.recent',
+        storageKey: 'vyzorix.drawingsheet.recent',
         maxFiles: app.fileHistorySize,
       }),
   );

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The PCB editor's four toolbars against
@@ -14,9 +14,9 @@ import {
   PCB_AUX_TOOLBAR,
   PCB_RIGHT_TOOLBAR,
   PCB_CONTROL,
-} from '@ziroeda/pcbnew/toolbars_pcb_editor.js';
-import { BITMAP } from '@ziroeda/common/bitmap_store_actions.js';
-import type { ToolEntry } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/pcbnew/toolbars_pcb_editor.js';
+import { BITMAP } from '@vyzorix/common/bitmap_store_actions.js';
+import type { ToolEntry } from '@vyzorix/common/tool/action_toolbar_types.js';
 
 /** One rendered slot: a button id, `GROUP:name`, `CTRL:name`, or a separator. */
 const slots = (entries: readonly ToolEntry[]): string[] =>

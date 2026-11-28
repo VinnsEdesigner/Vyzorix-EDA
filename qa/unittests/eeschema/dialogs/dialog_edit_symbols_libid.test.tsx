@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_EDIT_SYMBOLS_LIBID's window over its _base: Map Orphans enabled as the dialog says,
  * "Update symbol fields from new library" a live box writing m_checkBoxUpdateFields, an orphan's
@@ -9,12 +9,12 @@
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
 import {
   type DIALOG_EDIT_SYMBOLS_LIBID,
   DialogEditSymbolsLibId,
-} from '@ziroeda/eeschema/dialogs/dialog_edit_symbols_libid.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/eeschema/dialogs/dialog_edit_symbols_libid.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 
 afterEach(cleanup);
 

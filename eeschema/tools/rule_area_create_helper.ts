@@ -1,31 +1,31 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RULE_AREA_CREATE_HELPER` (eeschema/tools/rule_area_create_helper.{h,cpp}): the
  * POLYGON_GEOM_MANAGER client SCH_DRAWING_TOOLS::DrawRuleArea draws with. It shows the outline
  * in progress and commits the finished SCH_RULE_AREA.
  */
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import {
   LeaderMode,
   type POLYGON_GEOM_MANAGER,
   type POLYGON_GEOM_MANAGER_CLIENT,
-} from '@ziroeda/common/preview_items/polygon_geom_manager.js';
-import { POLYGON_ITEM } from '@ziroeda/common/preview_items/polygon_item.js';
-import { LINE_STYLE } from '@ziroeda/common/stroke_params.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import type { VIEW } from '@ziroeda/common/view/view.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
+} from '@vyzorix/common/preview_items/polygon_geom_manager.js';
+import { POLYGON_ITEM } from '@vyzorix/common/preview_items/polygon_item.js';
+import { LINE_STYLE } from '@vyzorix/common/stroke_params.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import type { VIEW } from '@vyzorix/common/view/view.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
 import { SCH_COMMIT } from '../sch_commit.js';
 import type { SCH_EDIT_FRAME } from '../sch_edit_frame.js';
 import { SCH_RENDER_SETTINGS } from '../sch_render_settings.js';
 import { SCH_RULE_AREA } from '../sch_rule_area.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export class RULE_AREA_CREATE_HELPER implements POLYGON_GEOM_MANAGER_CLIENT {
   ///< The preview item to display

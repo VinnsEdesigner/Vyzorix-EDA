@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_MOVE_EXACT` (pcbnew/dialogs/dialog_move_exact.cpp + .h): EDIT_TOOL::MoveExact's
@@ -14,19 +14,19 @@
  * `DialogMoveExact` below is the window, DIALOG_MOVE_EXACT_BASE over the class.
  */
 import { type JSX, useEffect, useReducer, useRef, useState } from 'react';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { unitLabel } from '@ziroeda/common/eda_units.js';
-import { COORD_TYPES_T } from '@ziroeda/common/origin_transforms.js';
-import { UNIT_BINDER } from '@ziroeda/common/widgets/unit_binder.js';
-import { ANGLE_0, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { wxChoice } from '@ziroeda/wx/choice.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { unitLabel } from '@vyzorix/common/eda_units.js';
+import { COORD_TYPES_T } from '@vyzorix/common/origin_transforms.js';
+import { UNIT_BINDER } from '@vyzorix/common/widgets/unit_binder.js';
+import { ANGLE_0, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { wxChoice } from '@vyzorix/wx/choice.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { DIALOG_MOVE_EXACT_BASE, type UNIT } from './dialog_move_exact_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `ROTATION_ANCHOR` (dialog_move_exact.h). */
 export enum ROTATION_ANCHOR {

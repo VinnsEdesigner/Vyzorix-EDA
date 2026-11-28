@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The pcbnew end of `IFACE::PreloadLibraries` (pcbnew/pcbnew.cpp:772).
@@ -20,7 +20,7 @@
  * libraryPreload.ts.
  */
 
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import { preloadBundle, preloadLibraries, workQueueAdapter } from '../../libraryPreload.js';
 import { footprintPreloadWork } from '../../widgets/footprint_list.js';
 

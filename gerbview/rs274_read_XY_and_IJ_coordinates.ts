@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/rs274_read_XY_and_IJ_coordinates.cpp`: reading a coordinate
@@ -13,11 +13,11 @@
  * "These routines read the text string point from Text. On exit, Text points
  * the beginning of the sequence unread."
  */
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { GERBER_FILE_IMAGE } from './gerber_file_image.js';
 import { LAST_EXTRA_ARC_DATA_TYPE } from './gerber_file_image.js';
-import { GERB_IU_PER_MM as IU_PER_MM } from '@ziroeda/common/eda_units.js';
+import { GERB_IU_PER_MM as IU_PER_MM } from '@vyzorix/common/eda_units.js';
 import { type CHAR_PTR, NUL, ToCDouble, isspace, strncasecmp0, strtol10 } from './libc.js';
 
 /**

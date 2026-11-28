@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `external/wx/translation.ts`: `wxGetTranslation` / `_()`, contexts, plural
  * forms, `wxStripMenuCodes` and the catalog swap - against hand-built
@@ -21,7 +21,7 @@ import {
   wxPluralFormsCalculator,
   wxStripMenuCodes,
   wxTranslations,
-} from '@ziroeda/wx/translation.js';
+} from '@vyzorix/wx/translation.js';
 
 const TRANSLATION = join(fileURLToPath(new URL('../../../..', import.meta.url)), 'translation');
 const committed = (lang: string): wxMsgCatalogData =>
@@ -244,7 +244,7 @@ describe('mergeCatalogs, two domains of one language', () => {
     language: 'de',
     nplurals: 2,
     plural: 'n != 1',
-    messages: { 'Open Demo Project': 'Demoprojekt öffnen', Shared: 'ZiroEDA' },
+    messages: { 'Open Demo Project': 'Demoprojekt öffnen', Shared: 'Vyzorix EDA' },
   };
 
   it('answers from both, the first domain winning a message both hold', () => {

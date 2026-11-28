@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_EDITOR_SETTINGS` (`pcbnew/footprint_editor_settings.h` +
@@ -10,15 +10,15 @@
  * `designer/`. The designer's own `FpEditSettings` satisfies this by
  * construction; every field name and type below is copied from it.
  */
-import { PCB_IU_PER_MM } from '@ziroeda/common';
-import { PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import type { GridEntry, GridOverride } from '@ziroeda/common/settings/grid_settings_ui.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
+import { PCB_IU_PER_MM } from '@vyzorix/common';
+import { PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import type { GridEntry, GridOverride } from '@vyzorix/common/settings/grid_settings_ui.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
 import type { FOOTPRINT_EDITOR_SETTINGS_LIKE } from './pcb_base_frame.js';
 import { PCB_VIEWERS_SETTINGS_BASE } from './pcbnew_settings.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** A Graphics Defaults row that carries only a line width (Edge Cuts, Courtyards). */
 export interface FP_GRAPHICS_LINE_CLASS_LIKE {

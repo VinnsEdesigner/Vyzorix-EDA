@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_SHEET_PROPERTIES (dialog_sheet_properties.cpp) on a live sheet: the fields shown
@@ -9,17 +9,17 @@
  * wxFileName::MakeRelativeTo for the relative-path question.
  */
 import { resolve } from 'node:path';
-import { SetErrorPresenter } from '@ziroeda/common/confirm.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
-import { wxMakeRelativeTo } from '@ziroeda/wx/filefn.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { DIALOG_SHEET_PROPERTIES } from '@ziroeda/eeschema/dialogs/dialog_sheet_properties.js';
-import { FIELDS_DATA_COL_ORDER } from '@ziroeda/eeschema/fields_grid_table.js';
-import type { SHEET_PROPERTIES_RESULT } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_FIELD } from '@ziroeda/eeschema/sch_field.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { SCH_SHEET_PATH } from '@ziroeda/eeschema/sch_sheet_path.js';
+import { SetErrorPresenter } from '@vyzorix/common/confirm.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
+import { wxMakeRelativeTo } from '@vyzorix/wx/filefn.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { DIALOG_SHEET_PROPERTIES } from '@vyzorix/eeschema/dialogs/dialog_sheet_properties.js';
+import { FIELDS_DATA_COL_ORDER } from '@vyzorix/eeschema/fields_grid_table.js';
+import type { SHEET_PROPERTIES_RESULT } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_FIELD } from '@vyzorix/eeschema/sch_field.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { SCH_SHEET_PATH } from '@vyzorix/eeschema/sch_sheet_path.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

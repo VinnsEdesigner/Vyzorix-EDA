@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_EDIT_FRAME::OpenProjectFiles` registers `DIALOG_MAP_LAYERS::RunModal`
@@ -8,14 +8,14 @@
  * layers, shows the dialog, and loads again only when the answer differs.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PCB_EDIT_FRAME } from '@ziroeda/pcbnew/pcb_edit_frame.js';
-import { PCB_FILE_T, PCB_IO_MGR } from '@ziroeda/pcbnew/pcb_io/pcb_io_mgr.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PCB_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_edit_frame.js';
+import { PCB_FILE_T, PCB_IO_MGR } from '@vyzorix/pcbnew/pcb_io/pcb_io_mgr.js';
 import type {
   INPUT_LAYER_DESC,
   LAYER_MAPPING_HANDLER,
-} from '@ziroeda/pcbnew/pcb_io/common/plugin_common_layer_mapping.js';
+} from '@vyzorix/pcbnew/pcb_io/common/plugin_common_layer_mapping.js';
 
 const DESCS: INPUT_LAYER_DESC[] = [
   {

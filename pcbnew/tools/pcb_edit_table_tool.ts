@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PCB_EDIT_TABLE_TOOL (`pcbnew/tools/pcb_edit_table_tool.cpp/.h`): the table
@@ -8,25 +8,25 @@
  * EDIT_TABLE_TOOL_BASE, which it shares with eeschema.
  */
 
-import { applyMixins } from '@ziroeda/core/mixins.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { EDIT_TABLE_TOOL_BASE } from '@ziroeda/common/tool/edit_table_tool_base.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { TOOL_MANAGER } from '@ziroeda/common/tool/tool_manager.js';
-import { fileFilter } from '@ziroeda/common/wildcards_and_files_ext.js';
+import { applyMixins } from '@vyzorix/core/mixins.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { EDIT_TABLE_TOOL_BASE } from '@vyzorix/common/tool/edit_table_tool_base.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
+import { fileFilter } from '@vyzorix/common/wildcards_and_files_ext.js';
 import { BOARD_COMMIT } from '../board_commit.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
 import type { PCB_TABLE } from '../pcb_table.js';
 import { PCB_TABLECELL } from '../pcb_tablecell.js';
 import { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** The frame the table tool's two dialogs need. */
 interface TABLE_TOOL_FRAME {

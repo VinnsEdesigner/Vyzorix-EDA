@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/libs/kimath/geometry/test_circle.cpp` (Circle), transcribed
  * against the `CIRCLE` class.
  */
 import { describe, expect, it } from 'vitest';
-import { CIRCLE } from '@ziroeda/kimath/src/geometry/circle.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { CIRCLE } from '@vyzorix/kimath/src/geometry/circle.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const MIN_PRECISION_IU = 4;
 const MIN_PRECISION_45DEG = KiROUND(MIN_PRECISION_IU * 0.7071);

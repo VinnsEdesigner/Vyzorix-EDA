@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * How far apart `EDA_MSG_PANEL` puts its cells.
@@ -33,7 +33,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { MSG_PANEL_DEFAULT_PAD } from '@ziroeda/common/widgets/msgpanel_types.js';
+import { MSG_PANEL_DEFAULT_PAD } from '@vyzorix/common/widgets/msgpanel_types.js';
 
 const read = (rel: string): string =>
   readFileSync(fileURLToPath(new URL(`../../../designer/src/${rel}`, import.meta.url)), 'utf8');

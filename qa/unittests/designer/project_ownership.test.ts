@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Projects are scoped to the account that owns them
@@ -21,7 +21,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 // The store's own predicate, not a copy of it: a reimplementation here could
 // stay green while the real filter drifted, which for an isolation rule is the
 // failure that matters.
-import { ownedBy as ownedByCurrent } from '@ziroeda/designer/src/home/projectStore.js';
+import { ownedBy as ownedByCurrent } from '@vyzorix/designer/src/home/projectStore.js';
 
 const ALICE = 'alice-uuid';
 const BOB = 'bob-uuid';

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `HOTKEY_CYCLE_POPUP` (`common/dialogs/hotkey_cycle_popup.cpp`) and its one
@@ -13,18 +13,18 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { schIUScale } from '@ziroeda/common';
-import { HotkeyCyclePopup, SHOW_TIME_MS } from '@ziroeda/common/dialogs/hotkey_cycle_popup.js';
+import { schIUScale } from '@vyzorix/common';
+import { HotkeyCyclePopup, SHOW_TIME_MS } from '@vyzorix/common/dialogs/hotkey_cycle_popup.js';
 import {
   HotkeyCyclePopupView,
   useHotkeyCyclePopup,
-} from '@ziroeda/common/dialogs/hotkey_cycle_popup_ui.js';
+} from '@vyzorix/common/dialogs/hotkey_cycle_popup_ui.js';
 import {
   gridEntryOf,
   gridFeedback,
   GRID_SIZE_LIST,
   type GridEntry,
-} from '@ziroeda/common/settings/grid_settings_ui.js';
+} from '@vyzorix/common/settings/grid_settings_ui.js';
 
 afterEach(cleanup);
 

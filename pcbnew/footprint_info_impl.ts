@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_INFO_IMPL` and `FOOTPRINT_LIST_IMPL` (pcbnew/footprint_info_impl.h,
@@ -12,7 +12,7 @@
  * They are built with the cache constructor - loaded already - and the list
  * is sorted by `FOOTPRINT_INFO::operator<`, as ReadFootprintFiles leaves it.
  */
-import { FOOTPRINT_INFO, FOOTPRINT_LIST } from '@ziroeda/common/footprint_info.js';
+import { FOOTPRINT_INFO, FOOTPRINT_LIST } from '@vyzorix/common/footprint_info.js';
 
 /** One library of the hosted index: `tools/libraries/upload.mjs` writes it. */
 export interface FootprintIndexLibrary {

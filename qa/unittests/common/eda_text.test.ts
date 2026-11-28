@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `qa/tests/common/test_eda_text.cpp`, transcribed. `std::hash<EDA_TEXT>` has
  * no port, so the hasher checks are not here; `Compare` is what they hash.
  */
 import { describe, expect, it } from 'vitest';
-import { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { pcbIUScale, unityScale } from '@ziroeda/common/eda_units.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
+import { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { pcbIUScale, unityScale } from '@vyzorix/common/eda_units.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
 
 describe('EdaText', () => {
   it('Compare', () => {

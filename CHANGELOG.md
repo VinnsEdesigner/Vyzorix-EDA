@@ -1,19 +1,19 @@
 # Changelog
 
-All notable changes to ZiroEDA Designer, newest first. The format follows
+All notable changes to Vyzorix EDA Designer, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
-[Semantic Versioning](https://semver.org/): while ZiroEDA is in beta the major
+[Semantic Versioning](https://semver.org/): while Vyzorix EDA is in beta the major
 version is 0, and every minor version is a milestone. Each version is a git tag
 (`v0.9.0`, ...) on the commit it describes.
 
-Each entry says what changed for someone using ZiroEDA. The commit history has
+Each entry says what changed for someone using Vyzorix EDA. The commit history has
 the engineering detail (3,700+ commits since 29 June 2026).
 
 ## [Unreleased]
 
 ### Added
-- **ZiroEDA offers its own translation when the browser is translating the page.** If you
-  use Chrome's "Translate this page" and ZiroEDA has that language (it ships all of KiCad's
+- **Vyzorix EDA offers its own translation when the browser is translating the page.** If you
+  use Chrome's "Translate this page" and Vyzorix EDA has that language (it ships all of KiCad's
   translations, Thai among them), a bar offers to switch to it: KiCad's own wording instead
   of a machine translation. It is the same setting as Preferences > Set Language.
 - **A welcome card on the home screen**: with no project open, the project manager offers
@@ -23,12 +23,12 @@ the engineering detail (3,700+ commits since 29 June 2026).
 - **GitHub**: connect your GitHub account, push a project to a new
   repository, then commit, push, pull and switch branches from the project's
   right-click menu (Version Control), as in KiCad 10.
-- **The interface in your language**: ZiroEDA uses KiCad's own translations,
+- **The interface in your language**: Vyzorix EDA uses KiCad's own translations,
   in every language KiCad ships, and follows the browser's language until you
-  pick one in Preferences > Set Language. ZiroEDA's own additions (accounts,
+  pick one in Preferences > Set Language. Vyzorix EDA's own additions (accounts,
   the cloud, sharing, the launcher) are machine-translated into the same
   languages.
-- **Use ZiroEDA without an account**: New, Import and Save all work signed
+- **Use Vyzorix EDA without an account**: New, Import and Save all work signed
   out, and signing in only adds cloud sync. The account button at the bottom
   left is there either way, with links to GitHub and the community chat.
 - **The Symbol Editor is a port of KiCad's own**, with its dialogs: Symbol
@@ -59,7 +59,7 @@ the engineering detail (3,700+ commits since 29 June 2026).
   schematic or board file, which opens its project in that editor, and the
   dialog says what to paste. A project's 3D models (STEP, VRML, IGES) come
   with it, and files over 25 MB are listed first, to download or skip.
-- When a new version of ZiroEDA is out, the schematic, PCB, symbol and
+- When a new version of Vyzorix EDA is out, the schematic, PCB, symbol and
   drawing sheet editors say so on their info bar with Reload Now; the
   launcher, or a page not yet used, takes it at once.
 - The Footprint Editor has Create Array and File > Export > View as PNG.
@@ -71,11 +71,11 @@ the engineering detail (3,700+ commits since 29 June 2026).
   (with its broad class: cores, memory, connection type, whether WebGL 2 works) and how many
   edits you make, never what you edit. The off switch is unchanged: Preferences, or your
   browser's Global Privacy Control.
-- **ZiroEDA and its documentation are served from Cloudflare**: the same
+- **Vyzorix EDA and its documentation are served from Cloudflare**: the same
   addresses, the same app. Nothing to do on your side; an open tab picks up the
   new version on its next reload.
 - **GitHub connects as an app you can limit to chosen repositories**: when
-  you connect, GitHub asks whether ZiroEDA may use all your repositories or
+  you connect, GitHub asks whether Vyzorix EDA may use all your repositories or
   only the ones you select, and you can change that later on GitHub. If you
   connected before this change, connect again. Push to GitHub... can now also
   fill an existing empty repository.
@@ -141,7 +141,7 @@ the engineering detail (3,700+ commits since 29 June 2026).
   behind it, and sometimes crashed. The board editor now ignores keys while the 3D viewer is
   open, as KiCad's separate 3D window does.
 - Save As, Rename, Change filename, saving a demo copy and naming a 3D viewer preset or
-  viewport now ask in ZiroEDA's own dialog. They used the browser's prompt box, which some
+  viewport now ask in Vyzorix EDA's own dialog. They used the browser's prompt box, which some
   browsers refuse, so Save As failed there.
 - Pages translated with the browser's built-in translator (Chrome's "Translate this page") no
   longer break: menus and dialogs could stop updating with a "NotFoundError".
@@ -194,7 +194,7 @@ the engineering detail (3,700+ commits since 29 June 2026).
   in symbols and boards draw as text instead of "?".
 - Images in schematics and boards: JPEGs draw and can be rotated, mirrored,
   plotted and saved, GIFs load, and BMPs load as they do in KiCad. PNGs that
-  ZiroEDA writes are compressed (an exported view was 16 MB). JPEG drawing
+  Vyzorix EDA writes are compressed (an exported view was 16 MB). JPEG drawing
   contributed by [@JRoffel](https://github.com/JRoffel) (#659).
 - DXF ellipses import as curves; the board importer used to drop them.
 - The home page no longer reserves over a gigabyte of memory preparing every
@@ -202,7 +202,7 @@ the engineering detail (3,700+ commits since 29 June 2026).
   schematic and board editors are prepared ahead.
 - After an update, a part of the app that no longer loads offers the new
   version instead of the crash screen, a stylesheet that fails to load is
-  fetched again, and "A new version of ZiroEDA is available" no longer shows
+  fetched again, and "A new version of Vyzorix EDA is available" no longer shows
   when there is none.
 - A download that fails while an editor opens is tried again: opening a board
   no longer hangs for good when the decompressor for its embedded files fails
@@ -277,8 +277,8 @@ KiCad's own outputs, GitHub projects, and a faster board editor.
 
 ### Added
 - **Open any public KiCad project on GitHub** straight from its address:
-  `designer.ziroeda.com/gh/<owner>/<repo>`, read-only, with "Save a copy" to
-  make it yours. An "Open in ZiroEDA" badge for repository READMEs.
+  `designer.vyzorix.com/gh/<owner>/<repo>`, read-only, with "Save a copy" to
+  make it yours. An "Open in Vyzorix EDA" badge for repository READMEs.
 - **Gerber and PDF output through KiCad's own plotters**, so fabrication and
   documentation files come out the way KiCad writes them.
 - **Electrical Rules Check runs KiCad's full ERC tester**, including library,
@@ -305,7 +305,7 @@ KiCad's own outputs, GitHub projects, and a faster board editor.
   [@kaminaris](https://github.com/kaminaris) (#638).
 - **KiCad's graphics engine on WebGL2**: the board editor now draws through a
   port of KiCad's own GAL renderer, shaders, antialiasing and bitmap font.
-- Public beta opened at designer.ziroeda.com.
+- Public beta opened at designer.vyzorix.com.
 
 ## [0.7.0] - 2026-09-13 - End-to-end encryption
 
@@ -365,13 +365,13 @@ KiCad's own outputs, GitHub projects, and a faster board editor.
 - **3D viewer** for boards.
 - The KiCad-style project manager home screen.
 
-[Unreleased]: https://github.com/ZiroEDA/ziro-designer/compare/v0.9.0...HEAD
-[0.9.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/ZiroEDA/ziro-designer/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/ZiroEDA/ziro-designer/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Vyzorix EDA/vyzorix-designer/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/Vyzorix EDA/vyzorix-designer/releases/tag/v0.1.0

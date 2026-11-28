@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * PANEL_FP_PROPERTIES_3D_MODEL (panel_fp_properties_3d_model.cpp): the model
  * list, its per-row validation, add / remove and the selection it keeps.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { FILENAME_RESOLVER } from '@ziroeda/common/filename_resolver.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { FOOTPRINT, FP_3DMODEL } from '@ziroeda/pcbnew/footprint.js';
+import { FILENAME_RESOLVER } from '@vyzorix/common/filename_resolver.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { FOOTPRINT, FP_3DMODEL } from '@vyzorix/pcbnew/footprint.js';
 import {
   MODEL_VALIDATE_ERRORS,
   MODELS_TABLE_COLUMNS,
   PANEL_FP_PROPERTIES_3D_MODEL,
   type PANEL_3D_MODEL_HOST,
-} from '@ziroeda/pcbnew/dialogs/panel_fp_properties_3d_model.js';
+} from '@vyzorix/pcbnew/dialogs/panel_fp_properties_3d_model.js';
 
 const model = (name: string, show = true): FP_3DMODEL => {
   const m = new FP_3DMODEL();

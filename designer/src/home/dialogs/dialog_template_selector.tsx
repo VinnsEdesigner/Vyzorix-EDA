@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_TEMPLATE_SELECTOR (kicad/dialogs/dialog_template_selector.cpp and
@@ -38,18 +38,18 @@
  * today, and both need a filesystem we do not have.
  */
 
-import { Button, Combo, TextCtrl } from '@ziroeda/wx/controls.js';
+import { Button, Combo, TextCtrl } from '@vyzorix/wx/controls.js';
 import { settings } from '../../prefs/settings.js';
 import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { sanitizeProjectName } from '../new_project.js';
-import { WxTextEntryDialog } from '@ziroeda/wx/textdlg.js';
-import { DisplayErrorMessage } from '@ziroeda/common/confirm.js';
-import { PATHS } from '@ziroeda/common/paths.js';
+import { WxTextEntryDialog } from '@vyzorix/wx/textdlg.js';
+import { DisplayErrorMessage } from '@vyzorix/common/confirm.js';
+import { PATHS } from '@vyzorix/common/paths.js';
 import type { TemplateMeta } from '../templates.js';
 // SetTemplate's fallback when the template has no meta/icon.png:
 //   bundle = KiBitmapBundleDef( BITMAPS::icon_kicad, c_bitmapSizes[0] );  // 48
 // `default` and STM32H7_DevEBox ship without one, so they wear this.
-import { kicadIconUrl as kicadIcon } from '@ziroeda/bitmaps_png';
+import { kicadIconUrl as kicadIcon } from '@vyzorix/bitmaps_png';
 import { styleTemplatePreview } from './template_preview_styles.js';
 import {
   FILTERS,
@@ -58,9 +58,9 @@ import {
   sortTemplates,
   truncateDescription,
 } from './template_selector.js';
-import { DialogShim, useModalEscape } from '@ziroeda/common/dialog_shim.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { DialogShim, useModalEscape } from '@vyzorix/common/dialog_shim.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 export type { TemplateCategory } from './template_selector.js';
 export { applyFilter, sortTemplates, truncateDescription } from './template_selector.js';

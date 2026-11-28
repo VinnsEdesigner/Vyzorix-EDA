@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Clicking a drawing-sheet item hits its GEOMETRY, not its bounding box.
@@ -16,8 +16,8 @@
  * in the empty middle of the page selected the border.
  */
 import { describe, expect, it } from 'vitest';
-import { itemsInBox, pickDrawItem } from '@ziroeda/common/drawing_sheet/edit.js';
-import type { DsDrawItem } from '@ziroeda/common';
+import { itemsInBox, pickDrawItem } from '@vyzorix/common/drawing_sheet/edit.js';
+import type { DsDrawItem } from '@vyzorix/common';
 
 /** The page border: a rect over the whole sheet, as the default stationery has. */
 const BORDER: DsDrawItem = {

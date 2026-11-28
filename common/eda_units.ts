@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Coordinate units. Counterpart: KiCad `include/base_units.h` (EDA_IU_SCALE and
@@ -10,7 +10,7 @@
  * millimetres as decimals (`161.29`); KiCad converts on load with
  * `KiROUND(mm * IU_PER_MM)` and works in integer IU thereafter (`VECTOR2I`).
  *
- * ZiroEDA mirrors this exactly. We deliberately do NOT keep coordinates as
+ * Vyzorix EDA mirrors this exactly. We deliberately do NOT keep coordinates as
  * floating point millimetres: integer IU is what makes grid snapping,
  * hit-testing and point equality exact and drift-free. Floats here would be the
  * shortcut that breaks connectivity later.
@@ -20,7 +20,7 @@
  * `166.9637`. Board code must take {@link pcbIUScale}.
  */
 
-import type { MINOPTMAX } from '@ziroeda/core/minoptmax.js';
+import type { MINOPTMAX } from '@vyzorix/core/minoptmax.js';
 import { formatF, formatG } from './string_utils.js';
 
 /** Gerbview IU is 10 nanometres. */
@@ -98,7 +98,7 @@ export {
   ARC_HIGH_DEF_MM,
   ARC_LOW_DEF,
   ARC_LOW_DEF_MM,
-} from '@ziroeda/kimath/src/base_units.js';
+} from '@vyzorix/kimath/src/base_units.js';
 
 /**
  * Schematic millimetres to IU. Board code wants {@link pcbIUScale} instead;

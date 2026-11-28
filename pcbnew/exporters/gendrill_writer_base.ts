@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `GENDRILL_WRITER_BASE` with `DRILL_TOOL`, `HOLE_INFO`, `DRILL_SPAN` and
@@ -16,42 +16,42 @@
  *   (`SetPdfDeflate`): PDF_PLOTTER takes its zlib injected.
  */
 
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { TEXT_ATTRIBUTES } from '@ziroeda/common/font/text_attributes.js';
-import { FONT } from '@ziroeda/common/font/font.js';
-import { METRICS } from '@ziroeda/common/font/font_metrics.js';
-import { COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/eda_text.js';
-import { IsCopperLayerLowerThan, PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { GetDefaultPlotExtension } from '@ziroeda/common/plotters/common_plot_functions.js';
-import { DXF_PLOTTER } from '@ziroeda/common/plotters/DXF_plotter.js';
-import { fixed } from '@ziroeda/common/plotters/fmt.js';
-import { GERBER_PLOTTER } from '@ziroeda/common/plotters/GERBER_plotter.js';
-import { type PdfDeflate, PDF_PLOTTER } from '@ziroeda/common/plotters/PDF_plotter.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { TEXT_ATTRIBUTES } from '@vyzorix/common/font/text_attributes.js';
+import { FONT } from '@vyzorix/common/font/font.js';
+import { METRICS } from '@vyzorix/common/font/font_metrics.js';
+import { COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/eda_text.js';
+import { IsCopperLayerLowerThan, PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { GetDefaultPlotExtension } from '@vyzorix/common/plotters/common_plot_functions.js';
+import { DXF_PLOTTER } from '@vyzorix/common/plotters/DXF_plotter.js';
+import { fixed } from '@vyzorix/common/plotters/fmt.js';
+import { GERBER_PLOTTER } from '@vyzorix/common/plotters/GERBER_plotter.js';
+import { type PdfDeflate, PDF_PLOTTER } from '@vyzorix/common/plotters/PDF_plotter.js';
 import {
   DXF_UNITS,
   PLOT_FORMAT,
   type PLOTTER,
   plotterFont,
   USE_DEFAULT_LINE_WIDTH,
-} from '@ziroeda/common/plotters/plotter.js';
-import { PS_PLOTTER } from '@ziroeda/common/plotters/PS_plotter.js';
-import { SVG_PLOTTER } from '@ziroeda/common/plotters/SVG_plotter.js';
+} from '@vyzorix/common/plotters/plotter.js';
+import { PS_PLOTTER } from '@vyzorix/common/plotters/PS_plotter.js';
+import { SVG_PLOTTER } from '@vyzorix/common/plotters/SVG_plotter.js';
 import {
   type Reporter,
   RPT_SEVERITY_ACTION,
   RPT_SEVERITY_ERROR,
-} from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+} from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import {
   ANGLE_0,
   ANGLE_HORIZONTAL,
   type EDA_ANGLE,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import {
@@ -67,8 +67,8 @@ import { PCB_SHAPE } from '../pcb_shape.js';
 import type { PCB_VIA } from '../pcb_track.js';
 import { AddGerberX2Header } from '../pcbplot.js';
 import { BRDITEMS_PLOTTER } from '../plot_brditems_plotter.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 // holes can have an attribute in Excellon drill files, similar to attributes
 // in Gerber X2 format

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * NET_SETTINGS::SetNetclassPatternAssignment on a plain assignment list: bus patterns expand
@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import {
   addNetclassAssignment,
   busMemberPatterns,
-} from '@ziroeda/eeschema/tools/assign_netclass.js';
+} from '@vyzorix/eeschema/tools/assign_netclass.js';
 
 describe('bus patterns expand before they are stored', () => {
   it('a vector expands to its members', () => {

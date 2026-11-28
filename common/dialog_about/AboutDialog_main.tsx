@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/dialog_about/AboutDialog_main.cpp`: `ShowAboutDialog`, and the
@@ -8,7 +8,7 @@
  * Two halves, treated differently:
  *
  *   - The DESCRIPTION, the LICENCE and the version lines are about the product
- *     the user is running. Upstream's say KiCad; ours say ZiroEDA, because this
+ *     the user is running. Upstream's say KiCad; ours say Vyzorix EDA, because this
  *     program must not claim to be KiCad. The description keeps upstream's
  *     sections (description, on the web, bug tracker) and adds one, "Built on
  *     KiCad", which is the attribution the GPL and CC-BY-SA require wherever the
@@ -30,7 +30,7 @@ import { PRODUCT } from '../eda_base_frame_about_titles.js';
 import { ABOUT_APP_INFO, CONTRIBUTOR } from './aboutinfo.js';
 import { DIALOG_ABOUT } from './dialog_about.js';
 import { version as REACT_VERSION } from 'react';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /**
  * Wrap `aUrl` in an anchor: `<a href='url'>description</a>`, the URL itself
@@ -79,9 +79,9 @@ function buildKicadAboutBanner(aAppIcon: string, aInfo: ABOUT_APP_INFO): void {
   description += `<p><b><u>${PRODUCT} on the web</u></b>`;
   // bullet-ed list with some http links
   description += '<ul>';
-  description += `<li>The official ${PRODUCT} website - ${HtmlHyperlink('https://www.ziroeda.com')}</li>`;
-  description += `<li>Documentation - ${HtmlHyperlink('https://docs.ziroeda.com/')}</li>`;
-  description += `<li>Source code - ${HtmlHyperlink('https://github.com/ZiroEDA/ziro-designer')}</li>`;
+  description += `<li>The official ${PRODUCT} website - ${HtmlHyperlink('https://www.vyzorix.com')}</li>`;
+  description += `<li>Documentation - ${HtmlHyperlink('https://docs.vyzorix.com/')}</li>`;
+  description += `<li>Source code - ${HtmlHyperlink('https://github.com/Vyzorix EDA/vyzorix-designer')}</li>`;
   description += '</ul></p>';
 
   description += '<p><b><u>Bug tracker</u></b>';

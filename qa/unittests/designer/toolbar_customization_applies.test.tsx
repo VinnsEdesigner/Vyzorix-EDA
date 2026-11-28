@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A customised toolbar changes what is drawn.
@@ -32,19 +32,19 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import type { JSX } from 'react';
-import { Toolbar } from '@ziroeda/common/tool/action_toolbar.js';
-import { useToolbarEntries } from '@ziroeda/designer/src/ui/useToolbarEntries.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
+import { Toolbar } from '@vyzorix/common/tool/action_toolbar.js';
+import { useToolbarEntries } from '@vyzorix/designer/src/ui/useToolbarEntries.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
 import {
   configFromEntries,
   setStoredToolbarConfig,
   type ToolbarSettings,
-} from '@ziroeda/common/tool/ui/toolbar_configuration.js';
+} from '@vyzorix/common/tool/ui/toolbar_configuration.js';
 import {
   DS_DEFAULT_TOOLBARS,
   DS_LEFT_TOOLBAR,
-} from '@ziroeda/pagelayout_editor/toolbars_pl_editor.js';
-import { SCH_DEFAULT_TOOLBARS } from '@ziroeda/eeschema/toolbars_sch_editor.js';
+} from '@vyzorix/pagelayout_editor/toolbars_pl_editor.js';
+import { SCH_DEFAULT_TOOLBARS } from '@vyzorix/eeschema/toolbars_sch_editor.js';
 
 afterEach(cleanup);
 
@@ -139,7 +139,7 @@ describe('the Drawing Sheet Editor’s left toolbar reads the store', () => {
     settings.updatePlEditor((s) => {
       s.appearance.custom_toolbars = true;
     });
-    const raw = localStorage.getItem('ziroeda.pl_editor-toolbars');
+    const raw = localStorage.getItem('vyzorix.pl_editor-toolbars');
     expect(raw, 'the toolbar store is persisted under its own KiCad file name').toBeTruthy();
     expect(JSON.parse(raw as string)).toEqual({
       toolbars: [

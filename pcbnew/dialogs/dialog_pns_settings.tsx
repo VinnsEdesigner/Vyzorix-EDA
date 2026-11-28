@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_PNS_SETTINGS` (pcbnew/dialogs/dialog_pns_settings.cpp): Interactive Router Settings, on
@@ -13,7 +13,7 @@
  * `DialogPnsSettings` below is the window, DIALOG_PNS_SETTINGS_BASE over the class.
  */
 import { type JSX, useReducer } from 'react';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import { PnsMode, type RoutingSettings } from '../router/pns_routing_settings.js';
 import { DIALOG_PNS_SETTINGS_BASE, type RADIO } from './dialog_pns_settings_base.js';
 

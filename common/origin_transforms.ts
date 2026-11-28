@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/origin_transforms.h` / `common/origin_transforms.cpp`: the
@@ -10,8 +10,8 @@
  * C++'s `int` / `long long` / `double` overloads are one `number` form here.
  */
 
-import type { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /**
  * The supported Display Origin Transform types

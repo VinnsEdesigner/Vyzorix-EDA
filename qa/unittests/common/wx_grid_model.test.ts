@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `common/wx/grid.ts`, the headless wxGrid. The selection is checked line for
  * line against `grid_selection_oracle.txt`, which `qa/probes/
@@ -19,7 +19,7 @@ import {
   wxGrid,
   type wxGridEvent,
   wxGridSelectionModes,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 
 const ORACLE = readFileSync(
   fileURLToPath(new URL('./grid_selection_oracle.txt', import.meta.url)),

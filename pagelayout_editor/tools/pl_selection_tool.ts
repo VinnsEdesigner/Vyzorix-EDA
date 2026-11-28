@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/tools/pl_selection_tool.h` + `pl_selection_tool.cpp`:
@@ -8,20 +8,20 @@
  * menu the standard zoom / grid submenus hang off.
  */
 
-import { ADVANCED_CFG } from '@ziroeda/common/advanced_config.js';
-import { COLLECTOR } from '@ziroeda/common/collector.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { BRIGHTENED, SELECTED } from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { MOUSE_DRAG_ACTION } from '@ziroeda/common/mouse_drag_action.js';
-import { SELECTION_AREA } from '@ziroeda/common/preview_items/selection_area.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { SELECTION_CONDITIONS } from '@ziroeda/common/tool/selection_conditions.js';
-import { SELECTION_MODE, SELECTION_TOOL } from '@ziroeda/common/tool/selection_tool.js';
-import { RESET_REASON } from '@ziroeda/common/tool/tool_base.js';
+import { ADVANCED_CFG } from '@vyzorix/common/advanced_config.js';
+import { COLLECTOR } from '@vyzorix/common/collector.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { BRIGHTENED, SELECTED } from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { MOUSE_DRAG_ACTION } from '@vyzorix/common/mouse_drag_action.js';
+import { SELECTION_AREA } from '@vyzorix/common/preview_items/selection_area.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { SELECTION_CONDITIONS } from '@vyzorix/common/tool/selection_conditions.js';
+import { SELECTION_MODE, SELECTION_TOOL } from '@vyzorix/common/tool/selection_tool.js';
+import { RESET_REASON } from '@vyzorix/common/tool/tool_base.js';
 import {
   BUT_LEFT,
   BUT_MIDDLE,
@@ -32,12 +32,12 @@ import {
   MD_SHIFT,
   TA_UNDO_REDO_PRE,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { wxGetMouseState } from '@ziroeda/wx/wx_event.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { toVECTOR2I, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { wxGetMouseState } from '@vyzorix/wx/wx_event.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { toVECTOR2I, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { PL_EDITOR_FRAME } from '../pl_editor_frame.js';
 import { PL_ACTIONS } from './pl_actions.js';
 import { PL_POINT_EDITOR } from './pl_point_editor.js';

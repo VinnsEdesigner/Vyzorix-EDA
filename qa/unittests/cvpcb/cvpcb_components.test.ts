@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Assign Footprints (cvpcb) component list: the netlist view CVPCB_MAINFRAME
@@ -8,10 +8,10 @@
  * CVPCB_MAINFRAME::formatSymbolDesc / FOOTPRINTS_LISTBOX::SetFootprints.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { makeSymbol } from '@ziroeda/eeschema/tools/build.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { makeSymbol } from '@vyzorix/eeschema/tools/build.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 import {
   collectCvpcbComponents,
   firstUnassignedComponent,
@@ -19,7 +19,7 @@ import {
   formatSymbolDesc,
   nextUnassociated,
   type CvpcbComponent,
-} from '@ziroeda/cvpcb/cvpcb_mainframe.js';
+} from '@vyzorix/cvpcb/cvpcb_mainframe.js';
 
 // A dual triode (two units + a power unit), a resistor, and a power symbol.
 const SHEET_A = `(kicad_sch (version 20231120) (generator "test") (paper "A4")

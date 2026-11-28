@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_GLOBAL_EDIT_TEARDROPS's window (dialog_global_edit_teardrops.cpp) on its base: the
@@ -14,7 +14,7 @@ import {
   type DIALOG_GLOBAL_EDIT_TEARDROPS,
   DialogGlobalEditTeardrops,
   TEARDROP_ACTION,
-} from '@ziroeda/pcbnew/dialogs/dialog_global_edit_teardrops.js';
+} from '@vyzorix/pcbnew/dialogs/dialog_global_edit_teardrops.js';
 
 afterEach(cleanup);
 

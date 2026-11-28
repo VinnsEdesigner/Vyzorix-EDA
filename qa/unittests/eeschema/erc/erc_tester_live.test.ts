@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The paths of ERC_TESTER, SHEETLIST_ERC_ITEMS_PROVIDER and ERC_REPORT the kicad-cli oracle
@@ -8,34 +8,34 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_EXCLUSION,
   RPT_SEVERITY_IGNORE,
   RPT_SEVERITY_WARNING,
-} from '@ziroeda/common/reporter.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import { LIB_SYMBOL } from '@ziroeda/eeschema/lib_symbol.js';
-import { SCH_PIN } from '@ziroeda/eeschema/sch_pin.js';
-import { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { ERC_TESTER } from '@ziroeda/eeschema/erc/erc.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
+} from '@vyzorix/common/reporter.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
+import { SCH_PIN } from '@vyzorix/eeschema/sch_pin.js';
+import { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { ERC_TESTER } from '@vyzorix/eeschema/erc/erc.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
 import { makeHarness } from '../../pagelayout_editor/pl_editor_fixture.js';
-import { ERC_REPORT } from '@ziroeda/eeschema/erc/erc_report.js';
-import { ERCE_T, SHEETLIST_ERC_ITEMS_PROVIDER } from '@ziroeda/eeschema/erc/erc_settings.js';
-import { SCH_MARKER as SCH_MARKER_CLASS, type SCH_MARKER } from '@ziroeda/eeschema/sch_marker.js';
-import { ERC_ITEM } from '@ziroeda/eeschema/erc/erc_item.js';
-import type { SCH_SHEET } from '@ziroeda/eeschema/sch_sheet.js';
-import { DS_PROXY_VIEW_ITEM } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { PAGE_INFO, PAGE_SIZE_TYPE } from '@ziroeda/common/page_info.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
+import { ERC_REPORT } from '@vyzorix/eeschema/erc/erc_report.js';
+import { ERCE_T, SHEETLIST_ERC_ITEMS_PROVIDER } from '@vyzorix/eeschema/erc/erc_settings.js';
+import { SCH_MARKER as SCH_MARKER_CLASS, type SCH_MARKER } from '@vyzorix/eeschema/sch_marker.js';
+import { ERC_ITEM } from '@vyzorix/eeschema/erc/erc_item.js';
+import type { SCH_SHEET } from '@vyzorix/eeschema/sch_sheet.js';
+import { DS_PROXY_VIEW_ITEM } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { PAGE_INFO, PAGE_SIZE_TYPE } from '@vyzorix/common/page_info.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 
 // ERC_TESTER asks Pgm() for the library manager, as KiCad's always-present PGM_BASE answers.
 beforeEach(() => SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER())));

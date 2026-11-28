@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Repairing the projects that already carry the extra folder level.
@@ -15,7 +15,7 @@
  */
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { loadProject, saveProject } from '@ziroeda/designer/src/home/projectStore.js';
+import { loadProject, saveProject } from '@vyzorix/designer/src/home/projectStore.js';
 
 const bytes = (s: string): Uint8Array => new TextEncoder().encode(s);
 const store = (names: string[]) => names.map((name) => ({ name, bytes: bytes('(kicad_sch)') }));

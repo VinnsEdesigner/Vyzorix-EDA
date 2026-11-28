@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `EDA_3D_VIEWER_FRAME` and the board it shows: a board LOADED always reloads the scene,
  * a board EDITED only with "Refresh 3D view automatically" on.
@@ -14,13 +14,13 @@
  */
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { settings } from '@ziroeda/designer/src/prefs/settings.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { settings } from '@vyzorix/designer/src/prefs/settings.js';
 
 const reload = vi.fn();
 const mount = vi.fn();
 
-vi.mock('@ziroeda/3d-viewer/pcb3d.js', () => ({
+vi.mock('@vyzorix/3d-viewer/pcb3d.js', () => ({
   mount3DViewer: (_el: unknown, aBoard: unknown) => {
     mount(aBoard);
     return {
@@ -37,7 +37,7 @@ vi.mock('@ziroeda/3d-viewer/pcb3d.js', () => ({
   },
 }));
 
-const { Viewer3DFrame } = await import('@ziroeda/designer/src/editors/pcb/Viewer3DFrame.js');
+const { Viewer3DFrame } = await import('@vyzorix/designer/src/editors/pcb/Viewer3DFrame.js');
 
 afterEach(() => {
   cleanup();

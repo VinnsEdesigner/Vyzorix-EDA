@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The raster painter really does draw a bitmap item.
@@ -25,8 +25,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { DsDrawItem } from '@ziroeda/common';
-import { drawDrawingSheetItems } from '@ziroeda/common';
+import type { DsDrawItem } from '@vyzorix/common';
+import { drawDrawingSheetItems } from '@vyzorix/common';
 
 const PAINTER = readFileSync(
   fileURLToPath(new URL('../../../common/drawing_sheet/ds_painter.ts', import.meta.url)),

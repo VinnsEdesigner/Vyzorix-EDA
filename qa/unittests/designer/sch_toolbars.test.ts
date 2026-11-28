@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The schematic editor's three toolbars. Counterpart:
@@ -16,19 +16,19 @@ import {
   LEFT_TOOLBAR,
   RIGHT_TOOLBAR,
   RIGHT_TOOLBAR_COMMANDS,
-} from '@ziroeda/eeschema/toolbars_sch_editor.js';
-import { TOOL_HOTKEYS } from '@ziroeda/eeschema/menubar.js';
-import { nextInGroup } from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/eeschema/toolbars_sch_editor.js';
+import { TOOL_HOTKEYS } from '@vyzorix/eeschema/menubar.js';
+import { nextInGroup } from '@vyzorix/common/tool/action_toolbar_types.js';
 import {
   EESCHEMA_TOOLBAR_ACTIONS,
   toolbarButtonTooltip,
   actionFor,
-} from '@ziroeda/common/tool/action_toolbar_actions.js';
+} from '@vyzorix/common/tool/action_toolbar_actions.js';
 import type {
   ToolButton,
   ToolEntry,
   ToolGroup,
-} from '@ziroeda/common/tool/action_toolbar_types.js';
+} from '@vyzorix/common/tool/action_toolbar_types.js';
 
 /** Every button, groups flattened; controls and separators contribute none. */
 const buttons = (entries: readonly ToolEntry[]): ToolButton[] =>

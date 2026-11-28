@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK` (eeschema/widgets/symbol_library_save_as_filedlg_hook.h)
@@ -10,9 +10,9 @@
  */
 
 import { type JSX, useState } from 'react';
-import type { wxFileDialogCustomizeHook } from '@ziroeda/common/widgets/filedlg_hook_new_library.js';
-import { RadioButton } from '@ziroeda/wx/controls.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import type { wxFileDialogCustomizeHook } from '@vyzorix/common/widgets/filedlg_hook_new_library.js';
+import { RadioButton } from '@vyzorix/wx/controls.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** `SYMBOL_SAVEAS_TYPE`. */
 export enum SYMBOL_SAVEAS_TYPE {

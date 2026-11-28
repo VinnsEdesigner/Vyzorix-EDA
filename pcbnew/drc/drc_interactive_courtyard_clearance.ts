@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/drc/drc_interactive_courtyard_clearance.{h,cpp}`.
@@ -9,13 +9,13 @@
  * footprints (and the rule areas that forbid them) get `COURTYARD_CONFLICT`;
  * the painter shades their courtyards on `LAYER_CONFLICTS_SHADOW`.
  */
-import { COURTYARD_CONFLICT } from '@ziroeda/common/eda_item_flags.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LSET } from '@ziroeda/common/lset.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { COURTYARD_CONFLICT } from '@vyzorix/common/eda_item_flags.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import type { BOARD_ITEM } from '../board_item.js';
 import type { FOOTPRINT } from '../footprint.js';

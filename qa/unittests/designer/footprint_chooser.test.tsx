@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `FOOTPRINT_CHOOSER_FRAME` and `FP_TREE_MODEL_ADAPTER`.
@@ -25,12 +25,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import {
   addFootprintLibraries,
   footprintPassesFilter,
-} from '@ziroeda/pcbnew/fp_tree_model_adapter.js';
-import { generateFootprintInfo } from '@ziroeda/pcbnew/generate_footprint_info.js';
-import { LibTreeModelAdapter } from '@ziroeda/common/lib_tree_model_adapter.js';
-import { FootprintChooserFrame } from '@ziroeda/designer/src/editors/pcb/dialogs/footprint_chooser_frame.js';
-import { PanelFootprintChooser } from '@ziroeda/pcbnew/widgets/panel_footprint_chooser.js';
-import type { FootprintIndexLibrary } from '@ziroeda/pcbnew/footprint_info_impl.js';
+} from '@vyzorix/pcbnew/fp_tree_model_adapter.js';
+import { generateFootprintInfo } from '@vyzorix/pcbnew/generate_footprint_info.js';
+import { LibTreeModelAdapter } from '@vyzorix/common/lib_tree_model_adapter.js';
+import { FootprintChooserFrame } from '@vyzorix/designer/src/editors/pcb/dialogs/footprint_chooser_frame.js';
+import { PanelFootprintChooser } from '@vyzorix/pcbnew/widgets/panel_footprint_chooser.js';
+import type { FootprintIndexLibrary } from '@vyzorix/pcbnew/footprint_info_impl.js';
 
 afterEach(cleanup);
 

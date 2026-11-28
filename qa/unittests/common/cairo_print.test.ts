@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `CAIRO_PRINT_CTX` / `CAIRO_PRINT_GAL` (common/gal/cairo/cairo_print.cpp) and
@@ -12,10 +12,10 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CAIRO_PRINT_GAL } from '@ziroeda/common/gal/cairo/cairo_print.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { GAL_PRINT, type wxDC } from '@ziroeda/common/gal/gal_print.js';
-import { WX_IMAGE } from '@ziroeda/wx/wx_image.js';
+import { CAIRO_PRINT_GAL } from '@vyzorix/common/gal/cairo/cairo_print.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { GAL_PRINT, type wxDC } from '@vyzorix/common/gal/gal_print.js';
+import { WX_IMAGE } from '@vyzorix/wx/wx_image.js';
 import { fakeCanvas, installSurfaceFactory, paints } from './cairo_test_canvas.js';
 
 function page(aPPI = 100) {

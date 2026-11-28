@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * FIELDS_EDITOR_GRID_DATA_MODEL against kicad-cli 10.0.6's own `sch export bom`, which builds and
@@ -10,21 +10,21 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { GetGeneratedFieldDisplayName, IsGeneratedField } from '@ziroeda/common/common.js';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { PROJECT } from '@ziroeda/common/project.js';
-import { PROJECT_FILE } from '@ziroeda/common/project/project_file.js';
-import type { BOM_FIELD, BOM_PRESET } from '@ziroeda/common/settings/bom_settings.js';
+import { GetGeneratedFieldDisplayName, IsGeneratedField } from '@vyzorix/common/common.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { PROJECT } from '@vyzorix/common/project.js';
+import { PROJECT_FILE } from '@vyzorix/common/project/project_file.js';
+import type { BOM_FIELD, BOM_PRESET } from '@vyzorix/common/settings/bom_settings.js';
 import {
   GetCanonicalFieldName,
   GetDefaultFieldName,
   MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { LoadSchematic } from '@ziroeda/eeschema/eeschema_helpers.js';
-import { FIELDS_EDITOR_GRID_DATA_MODEL } from '@ziroeda/eeschema/fields_data_model.js';
-import { SCH_REFERENCE_LIST } from '@ziroeda/eeschema/sch_reference_list.js';
-import { SYMBOL_FILTER } from '@ziroeda/eeschema/sch_sheet_path.js';
-import type { SCHEMATIC } from '@ziroeda/eeschema/schematic.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { LoadSchematic } from '@vyzorix/eeschema/eeschema_helpers.js';
+import { FIELDS_EDITOR_GRID_DATA_MODEL } from '@vyzorix/eeschema/fields_data_model.js';
+import { SCH_REFERENCE_LIST } from '@vyzorix/eeschema/sch_reference_list.js';
+import { SYMBOL_FILTER } from '@vyzorix/eeschema/sch_sheet_path.js';
+import type { SCHEMATIC } from '@vyzorix/eeschema/schematic.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const DIR = resolve(__dirname, '../../data/eeschema/netlist_oracle/complex_hierarchy');

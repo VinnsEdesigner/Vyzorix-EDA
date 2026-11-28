@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Types for `po_compile.mjs`, so the qa suite can check the compiler. The
  * pipeline scripts are plain ESM (they run under bare node, with no build

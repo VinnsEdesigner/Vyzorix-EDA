@@ -1,41 +1,41 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * SCH_EDITOR_CONTROL (tools/sch_editor_control.cpp) on the TOOL_MANAGER, section A: undo and
  * redo, the setup dialogs, annotation increments, the view toggles, the line modes, cross-probing.
  */
 import { resolve } from 'node:path';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import type { APP_SETTINGS_BASE } from '@ziroeda/common/settings/app_settings.js';
-import { ACTIONS, EVENTS } from '@ziroeda/common/tool/actions.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { PGM_BASE, Pgm, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import type { APP_SETTINGS_BASE } from '@vyzorix/common/settings/app_settings.js';
+import { ACTIONS, EVENTS } from '@vyzorix/common/tool/actions.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import {
   EESCHEMA_DEFAULTS,
   type EeschemaSettings,
   setEeschemaSettingsProvider,
   setUpdateEeschemaSettingsProvider,
-} from '@ziroeda/eeschema/eeschema_settings.js';
-import type { SCH_EDIT_FRAME_HOOKS } from '@ziroeda/eeschema/sch_edit_frame.js';
-import { SCH_COMMIT } from '@ziroeda/eeschema/sch_commit.js';
-import type { SCH_SYMBOL } from '@ziroeda/eeschema/sch_symbol.js';
-import { SCH_TEXT } from '@ziroeda/eeschema/sch_text.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import type { INCREMENT_ANNOTATIONS_VALUES } from '@ziroeda/eeschema/tools/sch_editor_control.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { KIWAY_MAIL_EVENT } from '@ziroeda/common/kiway_mail.js';
-import { MAIL_T } from '@ziroeda/common/mail_type.js';
-import { KIWAY } from '@ziroeda/common/kiway.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { SCH_GROUP } from '@ziroeda/eeschema/sch_group.js';
-import { SYMBOL_EDIT_FRAME } from '@ziroeda/eeschema/symbol_editor/symbol_edit_frame.js';
-import { KIWAY_PLAYER } from '@ziroeda/common/kiway_player.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FIELD_T } from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/eeschema/eeschema_settings.js';
+import type { SCH_EDIT_FRAME_HOOKS } from '@vyzorix/eeschema/sch_edit_frame.js';
+import { SCH_COMMIT } from '@vyzorix/eeschema/sch_commit.js';
+import type { SCH_SYMBOL } from '@vyzorix/eeschema/sch_symbol.js';
+import { SCH_TEXT } from '@vyzorix/eeschema/sch_text.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import type { INCREMENT_ANNOTATIONS_VALUES } from '@vyzorix/eeschema/tools/sch_editor_control.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { KIWAY_MAIL_EVENT } from '@vyzorix/common/kiway_mail.js';
+import { MAIL_T } from '@vyzorix/common/mail_type.js';
+import { KIWAY } from '@vyzorix/common/kiway.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { SCH_GROUP } from '@vyzorix/eeschema/sch_group.js';
+import { SYMBOL_EDIT_FRAME } from '@vyzorix/eeschema/symbol_editor/symbol_edit_frame.js';
+import { KIWAY_PLAYER } from '@vyzorix/common/kiway_player.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FIELD_T } from '@vyzorix/common/template_fieldnames.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openProject, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

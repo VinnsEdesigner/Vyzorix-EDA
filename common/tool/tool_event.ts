@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_EVENT` and `TOOL_EVENT_LIST` (include/tool/tool_event.h,
@@ -13,7 +13,7 @@
  * `actions.ts` re-exports it under its own name.
  */
 import type { COMMIT } from '../commit.js';
-import type { Vec2 as VECTOR2D } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 as VECTOR2D } from '@vyzorix/kimath/src/math/vector2.js';
 import { type TOOL_ACTION, TOOL_ACTION_GROUP } from './tool_action.js';
 
 /**

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * DIALOG_GENDRILL (`pcbnew/dialogs/dialog_gendrill_base.cpp` + `dialog_gendrill.cpp`),
@@ -42,10 +42,10 @@ import { PCB_PLOT_PARAMS } from '../pcb_plot_params.js';
 import { EXCELLON_WRITER } from '../exporters/gendrill_excellon_writer.js';
 import { GERBER_WRITER } from '../exporters/gendrill_gerber_writer.js';
 import { DRILL_PRECISION, ZEROS_FMT } from '../exporters/gendrill_writer_base.js';
-import { PLOT_FORMAT } from '@ziroeda/common/plotters/plotter.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
 import { DIALOG_GENDRILL_BASE } from './dialog_gendrill_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 interface Props {
   board: BOARD;

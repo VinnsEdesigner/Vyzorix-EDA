@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PL_EDITOR_FRAME::doReCreateMenuBar` (`pagelayout_editor/menubar.cpp:41-163`):
@@ -12,16 +12,16 @@
  * `AddStandardHelpMenu` / `AddMenuLanguageList` (`common/eda_base_frame_*`),
  * and Close / Quit `ACTION_MENU::AddClose` / `AddQuit`.
  */
-import { browserSafeKey } from '@ziroeda/common/browser_reserved.js';
+import { browserSafeKey } from '@vyzorix/common/browser_reserved.js';
 import {
   type HelpMenuToolManager,
   standardHelpMenu,
-} from '@ziroeda/common/eda_base_frame_help_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import { setLanguageMenuItem } from '@ziroeda/common/eda_base_frame_language_menu.js';
-import { addClose, addQuit } from '@ziroeda/common/tool/action_menu.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { _ } from '@ziroeda/wx/translation.js';
+} from '@vyzorix/common/eda_base_frame_help_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import { setLanguageMenuItem } from '@vyzorix/common/eda_base_frame_language_menu.js';
+import { addClose, addQuit } from '@vyzorix/common/tool/action_menu.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PlEditorMenuHandlers {
   /**

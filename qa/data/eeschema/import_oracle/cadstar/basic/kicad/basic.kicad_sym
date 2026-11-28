@@ -89,7 +89,7 @@
 				(justify left top)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -519,7 +519,7 @@
 				(justify top)
 			)
 		)
-		(property "Supplier" "Ziro Parts"
+		(property "Supplier" "Vyzorix Parts"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

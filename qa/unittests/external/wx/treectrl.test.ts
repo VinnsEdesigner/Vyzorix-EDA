@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The wxGenericTreeCtrl model (external/wx/treectrl.ts) on the semantics the Net Navigator leans
  * on, and wxMenu's radio items (the navigator filter's gear menu).
  */
 import { describe, expect, it } from 'vitest';
-import { wxMenu } from '@ziroeda/wx/menu.js';
-import { wxGenericTreeCtrl, type wxTreeItemId } from '@ziroeda/wx/treectrl.js';
+import { wxMenu } from '@vyzorix/wx/menu.js';
+import { wxGenericTreeCtrl, type wxTreeItemId } from '@vyzorix/wx/treectrl.js';
 
 function tree(): { t: wxGenericTreeCtrl; root: wxTreeItemId; a: wxTreeItemId; leaf: wxTreeItemId } {
   const t = new wxGenericTreeCtrl();

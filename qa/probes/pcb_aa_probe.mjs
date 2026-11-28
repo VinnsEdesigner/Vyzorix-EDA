@@ -3,8 +3,8 @@
 // `updatedGalDisplayOptions` path), repaint with every WebGL call checked,
 // and print the first call that raises a GL error plus a screenshot per mode.
 //
-//   node qa/probes/serve_spa.mjs ~/ziro-perf/dist-noauth 4174 &
-//   SHOTS=$HOME/ziro-perf/aa node --experimental-websocket qa/probes/pcb_aa_probe.mjs \
+//   node qa/probes/serve_spa.mjs ~/vyzorix-perf/dist-noauth 4174 &
+//   SHOTS=$HOME/vyzorix-perf/aa node --experimental-websocket qa/probes/pcb_aa_probe.mjs \
 //       "http://localhost:4174/demo/ecc83?perf=1"
 import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Update PCB from Schematic dialog. Counterpart:
@@ -16,12 +16,12 @@
  */
 
 import { type JSX, useReducer, useState } from 'react';
-import type { ReportLine, Severity } from '@ziroeda/common';
-import { RPT_SEVERITY_ALL } from '@ziroeda/common/widgets/wx_html_report_panel.js';
-import type { CHECK } from '@ziroeda/wx/controls.js';
+import type { ReportLine, Severity } from '@vyzorix/common';
+import { RPT_SEVERITY_ALL } from '@vyzorix/common/widgets/wx_html_report_panel.js';
+import type { CHECK } from '@vyzorix/wx/controls.js';
 import { DIALOG_UPDATE_PCB_BASE } from './dialog_update_pcb_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { _HKI } from '@ziroeda/include/i18n_utility.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { _HKI } from '@vyzorix/include/i18n_utility.js';
 
 /** The option set BOARD_NETLIST_UPDATER is driven with (the dialog's checkboxes). */
 export interface UpdatePcbOptions {

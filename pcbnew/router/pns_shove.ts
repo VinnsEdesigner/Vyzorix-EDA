@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PNS::SHOVE` — the push-and-shove router core. Counterpart:
@@ -61,7 +61,7 @@
  * exist. Each of those is flagged at its site.
  *
  * The full porting spec, with `file:line` for every claim, is
- * `/var/tmp/ziro-router-specs/pns_shove_impl.md`.
+ * `/var/tmp/vyzorix-router-specs/pns_shove_impl.md`.
  */
 import { LineMarker, PnsKind, type PnsItem, PnsLinkedItem } from './pns_item.js';
 import { PnsLine, PnsLineChain } from './pns_line.js';
@@ -71,7 +71,7 @@ import type { PnsVia } from './pns_via.js';
 import { itemHull } from './pns_utils.js';
 import { walkaround as chainWalkaround, routeShortest } from './pns_walkaround.js';
 import { dragCorner } from './pns_line.js';
-import { pointInside } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import { pointInside } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import { mergeObtuse, mergeFull } from './pns_optimizer.js';
 import type { PnsBox, PnsNode } from './pns_node.js';
 import type { PnsArc } from './pns_arc.js';
@@ -79,7 +79,7 @@ import type { ViaHandle } from './pns_via.js';
 import type { PnsJoint } from './pns_joint.js';
 import { ObstacleSet } from './pns_node.js';
 import type { Obstacle, CollisionSearchOptions } from './pns_node.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 /** `SHOVE::SHOVE_STATUS` (`pns_shove.h:50-57`). */
 export enum PnsShoveStatus {
@@ -1301,7 +1301,7 @@ export class PnsShove {
 
     if (!samePoint(aObstacleLine.cPoint(0), aResultLine.cLine().cPoint(0))) return false;
 
-    // Live since ZiroEDA issue #484 — a LINE had no shape, so this answered
+    // Live since Vyzorix EDA issue #484 — a LINE had no shape, so this answered
     // `false` whatever the geometry. Forcing it back to that answer still leaves
     // the whole suite green: no fixture walks a line round a via and lands it
     // back on the line it was avoiding. Named rather than contrived, and the

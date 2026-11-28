@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/fields_data_model.{h,cpp}`: the Symbol Fields Table's two grid tables.
@@ -14,15 +14,15 @@
  * GRID_CELL_RESOLVED_TEXT_RENDERER is the grid window's: a text-variable cell renders
  * GetResolvedValue (the attribute this table asks for carries `resolvedText`).
  */
-import { ExpandTextVars, IsGeneratedField } from '@ziroeda/common/common.js';
-import { CombinedMatcherContext, EdaCombinedMatcher } from '@ziroeda/common/eda_pattern_match.js';
-import { KIID_PATH } from '@ziroeda/common/kiid.js';
+import { ExpandTextVars, IsGeneratedField } from '@vyzorix/common/common.js';
+import { CombinedMatcherContext, EdaCombinedMatcher } from '@vyzorix/common/eda_pattern_match.js';
+import { KIID_PATH } from '@vyzorix/common/kiid.js';
 import type {
   BOM_FIELD,
   BOM_FMT_PRESET,
   BOM_PRESET,
-} from '@ziroeda/common/settings/bom_settings.js';
-import { IsURL, strNumCmp, valueStringCompare } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/settings/bom_settings.js';
+import { IsURL, strNumCmp, valueStringCompare } from '@vyzorix/common/string_utils.js';
 import {
   FieldNamesAreDuplicates,
   FIELD_T,
@@ -30,10 +30,10 @@ import {
   GetDefaultFieldName,
   MANDATORY_FIELDS,
   type TEMPLATES,
-} from '@ziroeda/common/template_fieldnames.js';
-import { INDETERMINATE_STATE } from '@ziroeda/common/widgets/ui_common.js';
-import { GROUP_TYPE, WX_GRID_TABLE_BASE, type WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { GetTextExtent } from '@ziroeda/wx/controls.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { INDETERMINATE_STATE } from '@vyzorix/common/widgets/ui_common.js';
+import { GROUP_TYPE, WX_GRID_TABLE_BASE, type WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { GetTextExtent } from '@vyzorix/wx/controls.js';
 import {
   type wxAttrKind,
   wxGRID_VALUE_BOOL,
@@ -43,13 +43,13 @@ import {
   type wxGridCellDrawn,
   wxGridCellStringRenderer,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
+} from '@vyzorix/wx/grid.js';
 import type { SCH_COMMIT } from './sch_commit.js';
 import { SCH_FIELD } from './sch_field.js';
 import { type SCH_REFERENCE, SCH_REFERENCE_LIST } from './sch_reference_list.js';
 import { SCH_SHEET_PATH } from './sch_sheet_path.js';
 import type { SCH_SYMBOL } from './sch_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export { INDETERMINATE_STATE };
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Interactive wire/bus drawing logic. Mirrors kicad/eeschema/tools/
@@ -15,27 +15,27 @@
  * The functions above are the record model's (TRANSITIONAL, S7). The live model's
  * SCH_LINE_WIRE_BUS_TOOL, the C++ class itself, is at the end of the file.
  */
-import { BITMAPS } from '@ziroeda/include/bitmaps/bitmaps_list.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
+import { BITMAPS } from '@vyzorix/include/bitmaps/bitmaps_list.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
 import {
   IS_BROKEN,
   IS_CHANGED,
   IS_MOVING,
   IS_NEW,
   SKIP_STRUCT,
-} from '@ziroeda/common/eda_item_flags.js';
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ACTION_MENU } from '@ziroeda/common/tool/action_menu.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import { ANCHOR_FLAGS, GRID_HELPER_GRIDS } from '@ziroeda/common/tool/grid_helper.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
+} from '@vyzorix/common/eda_item_flags.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ACTION_MENU } from '@vyzorix/common/tool/action_menu.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import { ANCHOR_FLAGS, GRID_HELPER_GRIDS } from '@vyzorix/common/tool/grid_helper.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
 import {
   type SELECTION_CONDITION,
   SELECTION_CONDITIONS,
-} from '@ziroeda/common/tool/selection_conditions.js';
+} from '@vyzorix/common/tool/selection_conditions.js';
 import {
   BUT_LEFT,
   BUT_RIGHT,
@@ -45,17 +45,17 @@ import {
   TA_CHOICE_MENU_CLOSED,
   TC_COMMAND,
   type TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { wxBell } from '@ziroeda/wx/utils.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { IsPointOnSegment } from '@ziroeda/kimath/src/trigo.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { wxBell } from '@vyzorix/wx/utils.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { IsPointOnSegment } from '@vyzorix/kimath/src/trigo.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
 import {
   toVECTOR2I,
   type Vec2 as VECTOR2D,
   type VECTOR2I,
-} from '@ziroeda/kimath/src/math/vector2.js';
+} from '@vyzorix/kimath/src/math/vector2.js';
 import { id_eeschema_frm } from '../eeschema_id.js';
 import { PreviewJunctions } from '../junction_helpers.js';
 import { SCH_BUS_WIRE_ENTRY } from '../sch_bus_entry.js';
@@ -77,13 +77,13 @@ import type { SCH_SELECTION } from './sch_selection.js';
 import { SCH_CONDITIONS } from './sch_selection_tool.js';
 import { SCH_TOOL_BASE } from './sch_tool_base.js';
 import type { LibSymbol, Schematic, SchLine, Vec2 } from '../types.js';
-import { symbolTransform, localToWorld } from '@ziroeda/kimath/src/transform.js';
+import { symbolTransform, localToWorld } from '@vyzorix/kimath/src/transform.js';
 import { addItems } from './mutate.js';
 import { needsJunction } from './mutate.js';
 import { makeWire, makeBus, makeJunction } from './build.js';
 import type { EditCommand } from './command.js';
 import { schSymbolLibraryName } from '../lib_symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 /** EESCHEMA_SETTINGS m_Drawing.line_mode (sch_line.h LINE_MODE). */
 export type WireLineMode = 'free' | '90' | '45';

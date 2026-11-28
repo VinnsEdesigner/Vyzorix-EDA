@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Schematic rule areas (`SCH_RULE_AREA`), which the editor could not read,
@@ -24,12 +24,12 @@
  *     saveShape( aRuleArea );
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
-import { makeRuleArea, makeRuleAreaPreview } from '@ziroeda/eeschema/tools/build-graphics.js';
-import { dragHandle, editHandles } from '@ziroeda/eeschema/tools/point_editor.js';
-import type { Schematic } from '@ziroeda/eeschema/types.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
+import { makeRuleArea, makeRuleAreaPreview } from '@vyzorix/eeschema/tools/build-graphics.js';
+import { dragHandle, editHandles } from '@vyzorix/eeschema/tools/point_editor.js';
+import type { Schematic } from '@vyzorix/eeschema/types.js';
 
 const SRC = `(kicad_sch (version 20250114) (lib_symbols)
   (rule_area (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)

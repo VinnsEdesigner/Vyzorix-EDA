@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `qa` had no vitest config at all, which was fine while every test was a pure
  * function over an engine. A test that RENDERS a React panel needs two things
@@ -26,7 +26,7 @@ export default defineConfig({
    * failing to collect, not one icon going missing.
    *
    * The repo root is the workspace, so allowing it is the same reach the
-   * `@ziroeda/*` package links already have.
+   * `@vyzorix/*` package links already have.
    */
   server: { fs: { allow: ['..'] } },
 });

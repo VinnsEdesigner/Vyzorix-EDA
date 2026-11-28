@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from wxWidgets 3.2.4 src/common/imaggif.cpp, copyright Vaclav Slavik and
 // Guillermo Rodriguez Garcia (wxWindows Library Licence).
 /** `wxGIFHandler`'s reading half: `LoadFile` and `DoCanRead`, on wxGIFDecoder. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PANEL_SETUP_ZONE_HATCH_OFFSETS_BASE` (pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp):
@@ -7,10 +7,10 @@
  * Layer / X Offset / Y Offset WX_GRID the class fills.
  */
 import type { JSX, ReactNode } from 'react';
-import { StaticLine, StaticText } from '@ziroeda/wx/controls.js';
-import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@ziroeda/wx/defs.js';
-import { BoxSizer, SizerItem, Spacer } from '@ziroeda/wx/sizer.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { StaticLine, StaticText } from '@vyzorix/wx/controls.js';
+import { wxALL, wxBOTTOM, wxEXPAND, wxLEFT, wxRIGHT, wxTOP, wxVERTICAL } from '@vyzorix/wx/defs.js';
+import { BoxSizer, SizerItem, Spacer } from '@vyzorix/wx/sizer.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface PANEL_SETUP_ZONE_HATCH_OFFSETS_BASE_PROPS {
   m_layerOffsetsGrid: ReactNode;

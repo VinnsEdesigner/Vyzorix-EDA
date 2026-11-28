@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * VIEW_GROUP::ViewDraw's kept selection drawings (not KiCad's, common/view/view_group.ts): a
  * selected item standing still is drawn once and its drawing reused frame after frame; a moving
@@ -7,20 +7,20 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { IS_MOVING } from '@ziroeda/common/eda_item_flags.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { GAL } from '@ziroeda/common/gal/graphics_abstraction_layer.js';
-import { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import { LAYER_GP_OVERLAY, LAYER_SELECT_OVERLAY } from '@ziroeda/common/layer_id.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
-import { VIEW_GROUP } from '@ziroeda/common/view/view_group.js';
-import type { VIEW_ITEM } from '@ziroeda/common/view/view_item.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import { PCB_PAINTER } from '@ziroeda/pcbnew/pcb_painter.js';
-import type { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
-import { PCB_VIEW } from '@ziroeda/pcbnew/pcb_view.js';
+import { IS_MOVING } from '@vyzorix/common/eda_item_flags.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { GAL } from '@vyzorix/common/gal/graphics_abstraction_layer.js';
+import { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import { LAYER_GP_OVERLAY, LAYER_SELECT_OVERLAY } from '@vyzorix/common/layer_id.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
+import { VIEW_GROUP } from '@vyzorix/common/view/view_group.js';
+import type { VIEW_ITEM } from '@vyzorix/common/view/view_item.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { PCB_PAINTER } from '@vyzorix/pcbnew/pcb_painter.js';
+import type { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
+import { PCB_VIEW } from '@vyzorix/pcbnew/pcb_view.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 const TEXT = readFileSync(

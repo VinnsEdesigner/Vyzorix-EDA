@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_BASE_EDIT_FRAME`'s undo/redo mixin (`pcbnew/undo_redo.ts`, ported
@@ -11,12 +11,12 @@
  * `UndoRedoBlocked`/`UndoRedoBlock` gating, `RollbackFromUndo`, and
  * `ClearUndoORRedoList`'s partial-clear (`aItemCount`) path.
  */
-import { UR_TRANSIENT } from '@ziroeda/common/eda_item_flags.js';
-import { UNDO_REDO_LIST } from '@ziroeda/common/eda_base_frame.js';
-import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@ziroeda/common/undo_redo_container.js';
-import { BOARD } from '@ziroeda/pcbnew/board.js';
-import { PCB_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { PCB_TRACK } from '@ziroeda/pcbnew/pcb_track.js';
+import { UR_TRANSIENT } from '@vyzorix/common/eda_item_flags.js';
+import { UNDO_REDO_LIST } from '@vyzorix/common/eda_base_frame.js';
+import { ITEM_PICKER, PICKED_ITEMS_LIST, UNDO_REDO } from '@vyzorix/common/undo_redo_container.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 import { describe, expect, it } from 'vitest';
 

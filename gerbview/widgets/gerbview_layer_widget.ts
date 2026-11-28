@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `LAYER_WIDGET`'s data — the Items page's rows and the layers' right-click
@@ -13,11 +13,11 @@
  * same class of problem as a test that cannot fail.
  */
 
-import { LSET } from '@ziroeda/common/lset.js';
-import type { MenuItem } from '@ziroeda/wx/menu.js';
-import type { TOOL_ACTION } from '@ziroeda/common/tool/tool_action.js';
+import { LSET } from '@vyzorix/common/lset.js';
+import type { MenuItem } from '@vyzorix/wx/menu.js';
+import type { TOOL_ACTION } from '@vyzorix/common/tool/tool_action.js';
 import { GERBVIEW_ACTIONS } from '../tools/gerbview_actions.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export interface LayerInfo {
   index: number;

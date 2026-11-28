@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The DRC test providers, registered in the order the installed build
  * registers them - which is the REVERSE of `pcbnew/CMakeLists.txt`.

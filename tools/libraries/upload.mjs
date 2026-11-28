@@ -81,7 +81,7 @@ for (const dir of symDirs.sort()) {
   };
   const power = names.filter((n) => isPower(n));
   const body = parts.map((p) => `\t${p.block}`).join('\n');
-  const merged = wrapLib('ziro_library_merge', body);
+  const merged = wrapLib('vyzorix_library_merge', body);
   symEntries.push([`symbols/${lib}.kicad_sym`, Buffer.from(merged), 'text/plain']);
 
   // --- one file per symbol ----------------------------------------------------

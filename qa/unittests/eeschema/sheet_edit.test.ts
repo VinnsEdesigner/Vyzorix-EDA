@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Editing a hierarchical sheet's Sheetname / Sheetfile (DIALOG_SHEET_PROPERTIES):
  * replaceSheet with patched fields round-trips losslessly through the writer.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic, sheetName, sheetFile } from '@ziroeda/eeschema';
-import { replaceSheet } from '@ziroeda/eeschema/tools/mutate.js';
-import { History } from '@ziroeda/eeschema/tools/command.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic, sheetName, sheetFile } from '@vyzorix/eeschema';
+import { replaceSheet } from '@vyzorix/eeschema/tools/mutate.js';
+import { History } from '@vyzorix/eeschema/tools/command.js';
 
 const SCH = `(kicad_sch (version 20231120) (generator "test") (paper "A4")
   (sheet (at 100 100) (size 30 20) (uuid "sh-1")

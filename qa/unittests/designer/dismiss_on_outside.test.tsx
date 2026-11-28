@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * @vitest-environment happy-dom
@@ -22,7 +22,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useRef, useState, type JSX } from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
-import { useDismissOnOutside } from '@ziroeda/common/widgets/use_dismiss_on_outside.js';
+import { useDismissOnOutside } from '@vyzorix/common/widgets/use_dismiss_on_outside.js';
 
 function Harness({ dismiss }: { dismiss: () => void }): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);

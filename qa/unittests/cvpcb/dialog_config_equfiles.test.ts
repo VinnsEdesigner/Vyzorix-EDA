@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The footprint association file LIST: where it is persisted, how a `.equ` file
@@ -25,12 +25,12 @@ import {
   readEquFile,
   removeEquFiles,
   type EquFileList,
-} from '@ziroeda/cvpcb/cvpcb_equ_files.js';
+} from '@vyzorix/cvpcb/cvpcb_equ_files.js';
 import {
   readEquivalenceFiles,
   readEquivalenceFilesText,
   writeEquivalenceFilesText,
-} from '@ziroeda/eeschema/project_settings.js';
+} from '@vyzorix/eeschema/project_settings.js';
 
 const PRO = JSON.stringify(
   {

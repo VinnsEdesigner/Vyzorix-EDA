@@ -1,17 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { COMPONENT, NETLIST } from '@ziroeda/common/netlist_reader/netlist.js';
-import { Reporter } from '@ziroeda/common/reporter.js';
-import { SETTINGS_MANAGER } from '@ziroeda/common/settings/settings_manager.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { COMPONENT, NETLIST } from '@vyzorix/common/netlist_reader/netlist.js';
+import { Reporter } from '@vyzorix/common/reporter.js';
+import { SETTINGS_MANAGER } from '@vyzorix/common/settings/settings_manager.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   BOARD_NETLIST_UPDATER,
   type NETLIST_UPDATER_FRAME,
-} from '@ziroeda/pcbnew/netlist_reader/board_netlist_updater.js';
-import { PCB_IO_KICAD_SEXPR_PARSER } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
+} from '@vyzorix/pcbnew/netlist_reader/board_netlist_updater.js';
+import { PCB_IO_KICAD_SEXPR_PARSER } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.js';
 import { describe, expect, it } from 'vitest';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 import { TEST_PCB_FRAME } from './support/test_pcb_frame.js';
 
 const F = fileURLToPath(new URL('../../data/pcbnew/resave/ecc83-pp.kicad_pcb', import.meta.url));

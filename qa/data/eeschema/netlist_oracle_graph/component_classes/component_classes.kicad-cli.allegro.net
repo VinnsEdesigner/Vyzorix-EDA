@@ -1,5 +1,5 @@
 (NETLIST)
-(Source: /home/akshay/ziro-designer-1/qa/data/eeschema/netlist_oracle_graph/component_classes/component_classes.kicad_sch)
+(Source: /home/akshay/vyzorix-designer-1/qa/data/eeschema/netlist_oracle_graph/component_classes/component_classes.kicad_sch)
 (Date: 2026-09-29T06:56:48)
 $PACKAGES
 ! 'tl072_package_so_so-8_5_3x6_2mm_p1_27mm' ! 'TL072' ; U1

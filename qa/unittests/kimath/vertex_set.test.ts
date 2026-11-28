@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A polygon outline as a doubly-linked ring, indexed by Morton code.
@@ -20,8 +20,8 @@
  * casting is a coin toss and a test would be pinning noise.
  */
 import { describe, expect, it } from 'vitest';
-import { VertexSet, type Vertex } from '@ziroeda/kimath/src/geometry/vertex_set.js';
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import { VertexSet, type Vertex } from '@vyzorix/kimath/src/geometry/vertex_set.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 
 const P = (x: number, y: number): Vec2 => ({ x, y });
 

@@ -1,32 +1,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PCB_VIEWER_TOOLS` (pcbnew/tools/pcb_viewer_tools.{h,cpp}): the tools every
  * pcbnew frame shares - the measure tool, and the viewer display toggles.
  */
-import { KICURSOR } from '@ziroeda/common/gal/cursors.js';
-import { FRAME_T } from '@ziroeda/common/frame_type.js';
-import { SetClipboardFromText } from '@ziroeda/common/clipboard.js';
-import type { EdaUnits } from '@ziroeda/common/eda_units.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { RULER_ITEM } from '@ziroeda/common/preview_items/ruler_item.js';
-import { TWO_POINT_GEOMETRY_MANAGER } from '@ziroeda/common/preview_items/two_point_geom_manager.js';
-import { LeaderMode as LEADER_MODE } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
-import type { COROUTINE_BODY } from '@ziroeda/common/tool/coroutine.js';
-import type { SELECTION } from '@ziroeda/common/tool/selection.js';
-import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import type { VIEW_CONTROLS } from '@ziroeda/common/view/view_controls.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
+import { KICURSOR } from '@vyzorix/common/gal/cursors.js';
+import { FRAME_T } from '@vyzorix/common/frame_type.js';
+import { SetClipboardFromText } from '@vyzorix/common/clipboard.js';
+import type { EdaUnits } from '@vyzorix/common/eda_units.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { RULER_ITEM } from '@vyzorix/common/preview_items/ruler_item.js';
+import { TWO_POINT_GEOMETRY_MANAGER } from '@vyzorix/common/preview_items/two_point_geom_manager.js';
+import { LeaderMode as LEADER_MODE } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
+import type { COROUTINE_BODY } from '@vyzorix/common/tool/coroutine.js';
+import type { SELECTION } from '@vyzorix/common/tool/selection.js';
+import { BUT_LEFT, BUT_RIGHT, MD_SHIFT, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import type { VIEW_CONTROLS } from '@vyzorix/common/view/view_controls.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
 import type { PCB_BASE_FRAME } from '../pcb_base_frame.js';
 import { PCB_VIEWERS_SETTINGS_BASE } from '../pcbnew_settings.js';
-import { BaseType, KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
+import { BaseType, KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import { PCB_GRID_HELPER } from './pcb_grid_helper.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { toVECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { toVECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 export class PCB_VIEWER_TOOLS extends PCB_TOOL_BASE {
   /** `m_isDefaultTool`: true in the viewers, where the measure tool is the idle tool. */

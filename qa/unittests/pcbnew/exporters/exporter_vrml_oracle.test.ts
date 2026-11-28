@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * EXPORTER_VRML against `kicad-cli pcb export vrml --units mm` (KiCad 10.0.6) on the boards in
  * qa/data/pcbnew/vrml_oracle (regen.sh: model paths unresolvable, so the board alone). Origin as
@@ -9,9 +9,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { EXPORTER_VRML } from '@ziroeda/pcbnew/exporters/exporter_vrml.js';
-import { ParseBoard } from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { EXPORTER_VRML } from '@vyzorix/pcbnew/exporters/exporter_vrml.js';
+import { ParseBoard } from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 
 const DIR = new URL('../../../data/pcbnew/vrml_oracle/', import.meta.url).pathname;
 const BOARDS = new URL('../../../data/pcbnew/resave/', import.meta.url).pathname;

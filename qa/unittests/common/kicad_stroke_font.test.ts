@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /** `qa/tests/common/test_kicad_stroke_font.cpp`, transcribed. */
 import { describe, expect, it } from 'vitest';
-import { STROKE_FONT } from '@ziroeda/common/font/stroke_font.js';
-import type { GLYPH_LIKE } from '@ziroeda/common/font/glyph.js';
-import { ANGLE_0 } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { BOX2I } from '@ziroeda/kimath/src/math/box2.js';
+import { STROKE_FONT } from '@vyzorix/common/font/stroke_font.js';
+import type { GLYPH_LIKE } from '@vyzorix/common/font/glyph.js';
+import { ANGLE_0 } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
 
 describe('KicadStrokeFont', () => {
   /**

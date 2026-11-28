@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Desktop gate device matrix, which devices get turned away
@@ -10,7 +10,7 @@
  * in landscape, or a tablet with a pointing device attached.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { isSmallTouchDevice } from '@ziroeda/designer/src/mobile/useDesktopGate.js';
+import { isSmallTouchDevice } from '@vyzorix/designer/src/mobile/useDesktopGate.js';
 
 /** How a device answers the three media features the gate consults. */
 interface Device {

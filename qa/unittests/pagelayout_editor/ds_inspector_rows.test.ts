@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_INSPECTOR` (pagelayout_editor/dialogs/design_inspector.cpp), as
@@ -20,10 +20,10 @@ import {
   DS_DATA_ITEM_POLYGONS,
   DS_DATA_ITEM_TEXT,
   DS_ITEM_TYPE,
-} from '@ziroeda/common/drawing_sheet/ds_data_item.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
-import { PGM_BASE, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { EDA_UNITS_INT } from '@ziroeda/common/settings/app_settings.js';
+} from '@vyzorix/common/drawing_sheet/ds_data_item.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
+import { PGM_BASE, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { EDA_UNITS_INT } from '@vyzorix/common/settings/app_settings.js';
 import {
   type DIALOG_INSPECTOR,
   DS_ICON_IMG,
@@ -34,11 +34,11 @@ import {
   DS_ICON_TEXT,
   DS_INSPECTOR_COLUMNS,
   DS_INSPECTOR_DEFAULT_TITLE,
-} from '@ziroeda/pagelayout_editor/dialogs/design_inspector.js';
-import { PL_ACTIONS } from '@ziroeda/pagelayout_editor/tools/pl_actions.js';
-import { PL_SELECTION_TOOL } from '@ziroeda/pagelayout_editor/tools/pl_selection_tool.js';
+} from '@vyzorix/pagelayout_editor/dialogs/design_inspector.js';
+import { PL_ACTIONS } from '@vyzorix/pagelayout_editor/tools/pl_actions.js';
+import { PL_SELECTION_TOOL } from '@vyzorix/pagelayout_editor/tools/pl_selection_tool.js';
 import { type Harness, makeHarness, settle } from './pl_editor_fixture.js';
-import { PlDataModel, SetPlDataModel } from '@ziroeda/pagelayout_editor/pl_data_model.js';
+import { PlDataModel, SetPlDataModel } from '@vyzorix/pagelayout_editor/pl_data_model.js';
 
 let model: DS_DATA_MODEL;
 

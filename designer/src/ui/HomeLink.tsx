@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The mark and the name at the left of every menubar.
  *
  * One component rather than nine copies of the same markup: every launcher had
- * its own `<div className="ze-home-link">⌂ ZiroEDA</div>`, which is exactly the
+ * its own `<div className="ze-home-link">⌂ Vyzorix EDA</div>`, which is exactly the
  * shape that drifts — and had already drifted from the project manager, which
  * carried no branding at all.
  *
@@ -13,8 +13,8 @@
  * because there is nowhere to go from home.
  */
 import type { JSX } from 'react';
-import { ZiroLogo } from './ZiroLogo.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { VyzorixLogo } from './VyzorixLogo.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 export function HomeLink({ onClick }: { onClick?: () => void }): JSX.Element {
   return (
@@ -23,8 +23,8 @@ export function HomeLink({ onClick }: { onClick?: () => void }): JSX.Element {
       onClick={onClick}
       title={onClick ? _('Back to project manager') : undefined}
     >
-      <ZiroLogo />
-      <span>ZiroEDA</span>
+      <VyzorixLogo />
+      <span>Vyzorix EDA</span>
     </div>
   );
 }

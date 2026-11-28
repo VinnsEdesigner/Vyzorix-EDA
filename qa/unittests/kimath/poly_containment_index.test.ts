@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `POLY_CONTAINMENT_INDEX` (libs/kimath/include/geometry/poly_containment_index.h).
  * KiCad has no qa for it. Its header says the ray crossing "matches
@@ -10,10 +10,10 @@
  * held to PointInside, and the edge fallback to the index's own rule.
  */
 import { describe, expect, it } from 'vitest';
-import { POLY_CONTAINMENT_INDEX } from '@ziroeda/kimath/src/geometry/poly_containment_index.js';
-import { SHAPE_LINE_CHAIN } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
-import { SHAPE_POLY_SET } from '@ziroeda/kimath/src/geometry/shape_poly_set.js';
-import { SEG } from '@ziroeda/kimath/src/geometry/seg.js';
+import { POLY_CONTAINMENT_INDEX } from '@vyzorix/kimath/src/geometry/poly_containment_index.js';
+import { SHAPE_LINE_CHAIN } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
+import { SHAPE_POLY_SET } from '@vyzorix/kimath/src/geometry/shape_poly_set.js';
+import { SEG } from '@vyzorix/kimath/src/geometry/seg.js';
 
 /** A fractured fill: a C shape, a slanted quad, and a far-off square. */
 function fills(): SHAPE_POLY_SET {

@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `ZONE_FILLER_TOOL` (pcbnew/tools/zone_filler_tool.cpp, zone_filler_tool.h),
  * on the live BOARD: Fill (the selected zones), Fill All, the automatic refill
  * of dirty zones after an edit, the out-of-date check, Unfill and Unfill All.
  */
-import type { PROGRESS_REPORTER } from '@ziroeda/common/progress_reporter.js';
-import { EVENTS, type TOOL_EVENT } from '@ziroeda/common/tool/tool_event.js';
-import { SYNC_HANDLER } from '@ziroeda/common/tool/tool_interactive.js';
-import { VIEW_UPDATE_FLAGS } from '@ziroeda/common/view/view_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { PROGRESS_REPORTER } from '@vyzorix/common/progress_reporter.js';
+import { EVENTS, type TOOL_EVENT } from '@vyzorix/common/tool/tool_event.js';
+import { SYNC_HANDLER } from '@vyzorix/common/tool/tool_interactive.js';
+import { VIEW_UPDATE_FLAGS } from '@vyzorix/common/view/view_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { APPEND_UNDO, BOARD_COMMIT, SKIP_CONNECTIVITY, ZONE_FILL_OP } from '../board_commit.js';
 import type { PAD } from '../pad.js';
 import type { PCB_BASE_EDIT_FRAME } from '../pcb_base_edit_frame.js';
@@ -29,14 +29,14 @@ import {
   CTL_FOR_BOARD,
   FormatBoardAsync,
 } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
-import type { WX_PROGRESS_REPORTER } from '@ziroeda/common/widgets/wx_progress_reporters.js';
-import type { KiDialogRequest } from '@ziroeda/common/kidialog.js';
-import type { KiDialogResult } from '@ziroeda/common/kidialog_do_not_show.js';
+import type { WX_PROGRESS_REPORTER } from '@vyzorix/common/widgets/wx_progress_reporters.js';
+import type { KiDialogRequest } from '@vyzorix/common/kidialog.js';
+import type { KiDialogResult } from '@vyzorix/common/kidialog_do_not_show.js';
 import { PCB_ACTIONS } from './pcb_actions.js';
 import type { PCB_SELECTION_TOOL } from './pcb_selection_tool.js';
 import { PCB_TOOL_BASE } from './pcb_tool_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `ZONE_FILLER_TOOL_NAME`. */
 export const ZONE_FILLER_TOOL_NAME = 'pcbnew.ZoneFiller';

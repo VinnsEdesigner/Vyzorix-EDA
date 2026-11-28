@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Obstacle hulls: the shape a router has to stay outside of.
@@ -72,18 +72,18 @@
  * Also declared in `pns_utils.cpp`. Not ported (out of scope for the hull
  * move).
  */
-import type { Vec2 } from '@ziroeda/kimath/src/math/vector2.js';
+import type { Vec2 } from '@vyzorix/kimath/src/math/vector2.js';
 import { intersectLines, type Seg } from './pns_line.js';
-import { ARC_HIGH_DEF } from '@ziroeda/kimath/src/base_units.js';
+import { ARC_HIGH_DEF } from '@vyzorix/kimath/src/base_units.js';
 import {
   arcCentralAngle,
   arcConvertToPolyline,
   arcRadius,
   shapeArcCenter,
-} from '@ziroeda/kimath/src/geometry/shape_arc.js';
+} from '@vyzorix/kimath/src/geometry/shape_arc.js';
 import type { ShapeArc } from './pns_arc.js';
-import type { Shape } from '@ziroeda/kimath/src/geometry/shape_collisions.js';
-import { pointInside, pointOnEdge } from '@ziroeda/kimath/src/geometry/shape_line_chain.js';
+import type { Shape } from '@vyzorix/kimath/src/geometry/shape_collisions.js';
+import { pointInside, pointOnEdge } from '@vyzorix/kimath/src/geometry/shape_line_chain.js';
 import { PnsKind } from './pns_item.js';
 import type { PnsItem } from './pns_item.js';
 import { getRouterIface } from './pns_item.js';

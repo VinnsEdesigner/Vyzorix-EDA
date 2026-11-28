@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The one line a frame writes to make its own menu accelerators work.
@@ -19,7 +19,7 @@
 import { useEffect, useRef } from 'react';
 import { dispatchMenuHotkey } from './action_menu_hotkeys.js';
 import { wasBrowserSuppressed, type FocusLike } from '../browser_hotkeys.js';
-import type { Menu } from '@ziroeda/wx/menu.js';
+import type { Menu } from '@vyzorix/wx/menu.js';
 
 /**
  * Dispatch this frame's menu accelerators while it is the frame on screen.

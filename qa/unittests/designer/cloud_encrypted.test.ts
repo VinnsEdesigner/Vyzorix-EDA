@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * End-to-end encryption of a project on its way to the cloud and back:
  * docs/encryption-plan.md P0 and P1, against an in-memory backend that
@@ -15,17 +15,17 @@ import type {
   CloudBackend,
   ProjectKeyRow,
   ProjectRow,
-} from '@ziroeda/designer/src/cloud/backend.js';
+} from '@vyzorix/designer/src/cloud/backend.js';
 import {
   cloudGet,
   cloudGetRow,
   cloudUpsert,
   setCloudBackend,
   rotateProjectKey,
-} from '@ziroeda/designer/src/cloud/cloudStore.js';
-import { sha256Hex } from '@ziroeda/designer/src/cloud/blobStore.js';
-import { createAccount, decryptBlob } from '@ziroeda/designer/src/cloud/crypto.js';
-import { openMeta, sealMeta, unwrapFileKey } from '@ziroeda/designer/src/cloud/enc_meta.js';
+} from '@vyzorix/designer/src/cloud/cloudStore.js';
+import { sha256Hex } from '@vyzorix/designer/src/cloud/blobStore.js';
+import { createAccount, decryptBlob } from '@vyzorix/designer/src/cloud/crypto.js';
+import { openMeta, sealMeta, unwrapFileKey } from '@vyzorix/designer/src/cloud/enc_meta.js';
 import {
   createProjectKeyFor,
   forgetCachedProjectKey,
@@ -33,18 +33,18 @@ import {
   replaceCachedProjectKey,
   setSessionKeys,
   shareProjectKeyWith,
-} from '@ziroeda/designer/src/cloud/session_keys.js';
+} from '@vyzorix/designer/src/cloud/session_keys.js';
 import {
   resolveKeepMine,
   sweepPlaintextBlobs,
   syncAllProjects,
-} from '@ziroeda/designer/src/cloud/sync.js';
+} from '@vyzorix/designer/src/cloud/sync.js';
 import 'fake-indexeddb/auto';
 import {
   saveProject,
   setProjectOwner,
   updateProjectFiles,
-} from '@ziroeda/designer/src/home/projectStore.js';
+} from '@vyzorix/designer/src/home/projectStore.js';
 
 const FAST = { opsLimit: 1, memLimitKiB: 1024 };
 const OWNER = 'user-owner';

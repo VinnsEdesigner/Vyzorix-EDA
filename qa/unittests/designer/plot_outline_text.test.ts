@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A faced text plots from the same glyph polygons it is drawn with.
@@ -16,17 +16,17 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { parse } from '@ziroeda/sexpr';
-import { readSchematic } from '@ziroeda/eeschema';
-import { sheetsToPdf, sheetToPs, sheetToSvg } from '@ziroeda/eeschema/sch_plotter.js';
-import { KICAD_DEFAULT } from '@ziroeda/eeschema/sch_render_settings.js';
+import { parse } from '@vyzorix/sexpr';
+import { readSchematic } from '@vyzorix/eeschema';
+import { sheetsToPdf, sheetToPs, sheetToSvg } from '@vyzorix/eeschema/sch_plotter.js';
+import { KICAD_DEFAULT } from '@vyzorix/eeschema/sch_render_settings.js';
 import {
   getOutlineFont,
   installOutlineFontProvider,
   loadOutlineFontsFor,
   resetOutlineFonts,
   setFaceFetcher,
-} from '@ziroeda/common/font/outline_fonts.js';
+} from '@vyzorix/common/font/outline_fonts.js';
 
 const FONTS = fileURLToPath(new URL('../../../designer/public/fonts/', import.meta.url));
 const DATA = fileURLToPath(new URL('../../data/font/', import.meta.url));

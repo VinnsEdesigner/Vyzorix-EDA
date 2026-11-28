@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `common/gestfich.cpp`: the file helpers a kiface's `SaveFileAs` copies a
@@ -9,11 +9,11 @@
  * The browser has no file to open or write: the source arrives as text and the
  * rewritten text is returned for the caller to store at the destination path.
  */
-import { parse, serialize, type SList, type SNode } from '@ziroeda/sexpr';
+import { parse, serialize, type SList, type SNode } from '@vyzorix/sexpr';
 import { Prettify } from './io/kicad/kicad_io_utils.js';
-import { wxDirEnumerate } from '@ziroeda/wx/filefn.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { wxDirEnumerate } from '@vyzorix/wx/filefn.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `traverseSEXPR` (gestfich.cpp): depth first, the node before its children. */
 function traverseSEXPR(aNode: SNode, aVisitor: (aNode: SNode) => void): void {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Array placement and numbering.
@@ -13,11 +13,11 @@
  * about it.
  */
 import { describe, expect, it } from 'vitest';
-import { AlphabeticFromIndex } from '@ziroeda/common/increment.js';
-import { ARRAY_AXIS } from '@ziroeda/common/array_axis.js';
-import { ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@ziroeda/common/array_options.js';
-import { EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
+import { AlphabeticFromIndex } from '@vyzorix/common/increment.js';
+import { ARRAY_AXIS } from '@vyzorix/common/array_axis.js';
+import { ARRAY_CIRCULAR_OPTIONS, ARRAY_GRID_OPTIONS } from '@vyzorix/common/array_options.js';
+import { EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 
 const T = ARRAY_AXIS.NUMBERING_TYPE;
 type NumberingName = 'numeric' | 'hex' | 'alphaFull' | 'alphaNoIOSQXZ';

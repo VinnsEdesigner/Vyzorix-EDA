@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pagelayout_editor/pl_draw_panel_gal.h` + `pl_draw_panel_gal.cpp`:
@@ -14,29 +14,29 @@ import {
   type DRAW_PANEL_GAL_WINDOW,
   EDA_DRAW_PANEL_GAL,
   GAL_TYPE,
-} from '@ziroeda/common/draw_panel_gal.js';
-import { DS_DATA_MODEL } from '@ziroeda/common/drawing_sheet/ds_data_model.js';
+} from '@vyzorix/common/draw_panel_gal.js';
+import { DS_DATA_MODEL } from '@vyzorix/common/drawing_sheet/ds_data_model.js';
 import {
   DS_DRAW_ITEM_LIST,
   DS_DRAW_ITEM_PAGE,
-} from '@ziroeda/common/drawing_sheet/ds_draw_item.js';
-import { DS_PAINTER } from '@ziroeda/common/drawing_sheet/ds_proxy_view_item.js';
-import type { EDA_DRAW_FRAME } from '@ziroeda/common/eda_draw_frame.js';
-import { drawSheetIUScale } from '@ziroeda/common/eda_units.js';
-import { RENDER_TARGET } from '@ziroeda/common/gal/definitions.js';
-import type { GAL_DISPLAY_OPTIONS } from '@ziroeda/common/gal/gal_display_options.js';
+} from '@vyzorix/common/drawing_sheet/ds_draw_item.js';
+import { DS_PAINTER } from '@vyzorix/common/drawing_sheet/ds_proxy_view_item.js';
+import type { EDA_DRAW_FRAME } from '@vyzorix/common/eda_draw_frame.js';
+import { drawSheetIUScale } from '@vyzorix/common/eda_units.js';
+import { RENDER_TARGET } from '@vyzorix/common/gal/definitions.js';
+import type { GAL_DISPLAY_OPTIONS } from '@vyzorix/common/gal/gal_display_options.js';
 import {
   GAL_LAYER_ID,
   LAYER_DRAWINGSHEET,
   LAYER_DRAWINGSHEET_PAGE1,
   LAYER_DRAWINGSHEET_PAGEn,
-} from '@ziroeda/common/layer_id.js';
-import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@ziroeda/common/pgm_base.js';
-import { VIEW } from '@ziroeda/common/view/view.js';
-import { WX_VIEW_CONTROLS } from '@ziroeda/common/view/wx_view_controls.js';
-import type { MSG_PANEL_ITEM } from '@ziroeda/common/widgets/msgpanel.js';
-import { ZOOM_MAX_LIMIT_PLEDITOR, ZOOM_MIN_LIMIT_PLEDITOR } from '@ziroeda/common/zoom_defines.js';
-import { BOX2D } from '@ziroeda/kimath/src/math/box2.js';
+} from '@vyzorix/common/layer_id.js';
+import { DEFAULT_THEME, GetColorSettings, PgmOrNull } from '@vyzorix/common/pgm_base.js';
+import { VIEW } from '@vyzorix/common/view/view.js';
+import { WX_VIEW_CONTROLS } from '@vyzorix/common/view/wx_view_controls.js';
+import type { MSG_PANEL_ITEM } from '@vyzorix/common/widgets/msgpanel.js';
+import { ZOOM_MAX_LIMIT_PLEDITOR, ZOOM_MIN_LIMIT_PLEDITOR } from '@vyzorix/common/zoom_defines.js';
+import { BOX2D } from '@vyzorix/kimath/src/math/box2.js';
 import type { PL_EDITOR_FRAME } from './pl_editor_frame.js';
 import type { PL_EDITOR_SETTINGS } from './pl_editor_settings.js';
 import { PL_SELECTION_TOOL } from './tools/pl_selection_tool.js';

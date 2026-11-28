@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `include/kiway_mail.h`, `common/kiway_mail.cpp`: KIWAY_MAIL_EVENT, which
@@ -7,7 +7,7 @@
  */
 import type { FRAME_T } from './frame_type.js';
 import type { MAIL_T } from './mail_type.js';
-import { wxEvent, wxNewEventType } from '@ziroeda/wx/wx_event.js';
+import { wxEvent, wxNewEventType } from '@vyzorix/wx/wx_event.js';
 
 /**
  * `std::string&`: the payload is held by reference, so a recipient that

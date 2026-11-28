@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /** The module build.sh makes from imagjpeg_wasm.c: wxJPEGHandler's libjpeg calls, in WebAssembly. */
 
 export interface IMAGJPEG_MODULE {

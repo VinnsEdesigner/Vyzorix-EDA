@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * "Open Theme Folder" — `m_btnOpenFolder`, whose handler is
@@ -23,19 +23,19 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ThemeFolderDialog } from '@ziroeda/common/launch_ext.js';
-import type { ThemeFile } from '@ziroeda/common/launch_ext.js';
-import { PanelEeschemaColorSettings } from '@ziroeda/designer/src/editors/schematic/prefs/PanelEeschemaColorSettings.js';
+import { ThemeFolderDialog } from '@vyzorix/common/launch_ext.js';
+import type { ThemeFile } from '@vyzorix/common/launch_ext.js';
+import { PanelEeschemaColorSettings } from '@vyzorix/designer/src/editors/schematic/prefs/PanelEeschemaColorSettings.js';
 import {
   PICK_BLOCKED,
   PICK_CANCELLED,
   pickThemeFolder,
   readThemeFolder,
-} from '@ziroeda/common/launch_ext.js';
-import type { ThemeDirHandle } from '@ziroeda/common/launch_ext.js';
-import { EESCHEMA_DEFAULTS } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { EeschemaSettings } from '@ziroeda/eeschema/eeschema_settings.js';
-import type { PrefsContext } from '@ziroeda/designer/src/dialogs/prefs/types.js';
+} from '@vyzorix/common/launch_ext.js';
+import type { ThemeDirHandle } from '@vyzorix/common/launch_ext.js';
+import { EESCHEMA_DEFAULTS } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { EeschemaSettings } from '@vyzorix/eeschema/eeschema_settings.js';
+import type { PrefsContext } from '@vyzorix/designer/src/dialogs/prefs/types.js';
 
 afterEach(cleanup);
 

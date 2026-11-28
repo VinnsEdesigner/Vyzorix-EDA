@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * POST /api/github/refresh  { "refresh_token": "..." }  ->  a new token pair
  *
@@ -18,9 +18,9 @@
  */
 
 const TOKEN_URL = 'https://github.com/login/oauth/access_token';
-/** The ZiroEDA GitHub App's (see callback.js for why not `GITHUB_CLIENT_ID`). */
+/** The Vyzorix EDA GitHub App's (see callback.js for why not `GITHUB_CLIENT_ID`). */
 const DEFAULT_CLIENT_ID = 'Iv23liWBsV0BNxfsmQQ8';
-const DEFAULT_APP_ORIGIN = 'https://designer.ziroeda.com';
+const DEFAULT_APP_ORIGIN = 'https://designer.vyzorix.com';
 export const NOT_CONFIGURED = 'GitHub is not set up on this server yet.';
 
 function sendJson(res, status, body) {
@@ -65,7 +65,7 @@ export function createRefreshHandler(options = {}) {
     if (!origin || !allowed.has(origin)) {
       sendJson(res, 403, {
         error: 'forbidden',
-        error_description: 'Only ZiroEDA itself can refresh a GitHub connection.',
+        error_description: 'Only Vyzorix EDA itself can refresh a GitHub connection.',
       });
       return;
     }

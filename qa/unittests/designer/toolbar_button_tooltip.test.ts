@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_ACTION::GetButtonTooltip()` (common/tool/tool_action.cpp:194-206), the
@@ -17,14 +17,14 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buttonTooltipFor, tooltipFor } from '@ziroeda/common/tool/tool_action_tooltip.js';
+import { buttonTooltipFor, tooltipFor } from '@vyzorix/common/tool/tool_action_tooltip.js';
 import {
   actionFor,
   EESCHEMA_TOOLBAR_ACTIONS,
   TOOLBAR_ACTIONS,
   toolbarButtonLabel,
   toolbarButtonTooltip,
-} from '@ziroeda/common/tool/action_toolbar_actions.js';
+} from '@vyzorix/common/tool/action_toolbar_actions.js';
 
 describe('buttonTooltipFor', () => {
   it('is name, tab and hotkey, newline, tooltip', () => {

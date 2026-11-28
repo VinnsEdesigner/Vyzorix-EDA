@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `RESETTABLE_PANEL::ResetPanel` for the generic pages — Common, Mouse and
@@ -18,7 +18,7 @@
  * the rule is one line long: **a page resets its own fields and no others.**
  */
 import { COMMON_DEFAULTS, PRIVACY_DEFAULTS } from '../../../prefs/settings.js';
-import { resetKeys } from '@ziroeda/common/settings/json_settings.js';
+import { resetKeys } from '@vyzorix/common/settings/json_settings.js';
 import type { PrefsContext } from '../types.js';
 
 /**

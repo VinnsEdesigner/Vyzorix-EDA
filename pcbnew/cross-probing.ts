@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * pcbnew/cross-probing.cpp's free functions: `collectItemsForSyncParts`, the
@@ -7,17 +7,17 @@
  * change and flash phases both editors share. `PCB_EDIT_FRAME`'s own halves -
  * `FindItemsFromSyncSelection`, `SendSelectItemsToSch` - are the frame's.
  */
-import type { CROSS_PROBING_SETTINGS } from '@ziroeda/common/settings/app_settings.js';
-import { pcbMmToIU } from '@ziroeda/common/eda_units.js';
-import { escapeIpc } from '@ziroeda/common/string_utils.js';
-import type { EDA_ITEM } from '@ziroeda/common/eda_item.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
+import type { CROSS_PROBING_SETTINGS } from '@vyzorix/common/settings/app_settings.js';
+import { pcbMmToIU } from '@vyzorix/common/eda_units.js';
+import { escapeIpc } from '@vyzorix/common/string_utils.js';
+import type { EDA_ITEM } from '@vyzorix/common/eda_item.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
 import { type FOOTPRINT, FOOTPRINT_ATTR_T } from './footprint.js';
 import type { BOARD } from './board.js';
 import { COMPONENT, NETLIST } from './netlist_reader/pcb_netlist.js';
-import { STRING_FORMATTER } from '@ziroeda/common/richio.js';
-import { CTL_OMIT_FILTERS } from '@ziroeda/common/ctl_flags.js';
-import { kiidPathAsString } from '@ziroeda/common/kiid.js';
+import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
+import { CTL_OMIT_FILTERS } from '@vyzorix/common/ctl_flags.js';
+import { kiidPathAsString } from '@vyzorix/common/kiid.js';
 import type { PAD } from './pad.js';
 import type { PCB_GROUP } from './pcb_group.js';
 

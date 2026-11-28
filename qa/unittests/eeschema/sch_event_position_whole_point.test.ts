@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `TOOL_EVENT::Position()` is a VECTOR2D (tool_event.h). SCH_SELECTION_TOOL::Main hands it to
@@ -11,13 +11,13 @@
  * SEG::SquaredDistance in 64-bit integers, which BigInt refuses for a fraction: the same throw
  * Sentry 157832627 reported from the board editor.
  */
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { MD_CTRL, TA_MOUSE_MOTION } from '@ziroeda/common/tool/tool_event.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import { SCH_LINE_WIRE_BUS_TOOL } from '@ziroeda/eeschema/tools/sch_line_wire_bus_tool.js';
-import { SCH_LINE } from '@ziroeda/eeschema/sch_line.js';
-import { SCH_SELECTION_TOOL } from '@ziroeda/eeschema/tools/sch_selection_tool.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { MD_CTRL, TA_MOUSE_MOTION } from '@vyzorix/common/tool/tool_event.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import { SCH_LINE_WIRE_BUS_TOOL } from '@vyzorix/eeschema/tools/sch_line_wire_bus_tool.js';
+import { SCH_LINE } from '@vyzorix/eeschema/sch_line.js';
+import { SCH_SELECTION_TOOL } from '@vyzorix/eeschema/tools/sch_selection_tool.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, MM, mouse, schFrame, schToolHarness } from './support/sch_tool_harness.js';
 

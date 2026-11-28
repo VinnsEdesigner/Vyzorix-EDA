@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The 3D viewer's layer build on a worker (not KiCad's).
@@ -15,14 +15,14 @@
  * The board's text is the transport; the answer is the layers' polygons and, in
  * forEachPolygonList's order, each polygon's triangles.
  */
-import { EMBEDDED_FILES } from '@ziroeda/common/embedded_files.js';
-import type { BOARD } from '@ziroeda/pcbnew/board.js';
+import { EMBEDDED_FILES } from '@vyzorix/common/embedded_files.js';
+import type { BOARD } from '@vyzorix/pcbnew/board.js';
 import {
   CTL_ENUMERATE_LAYERS,
   CTL_FOR_BOARD,
   FormatBoardAsync,
   ParseBoard,
-} from '@ziroeda/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
 import {
   type Board3dLayers,
   buildBoard3dLayers,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/sch_validators.cpp`: `SCH_NETNAME_VALIDATOR`, a refinement of
@@ -13,8 +13,8 @@
  * inventing a second check.
  */
 
-import { NET_SETTINGS } from '@ziroeda/common/project/net_settings.js';
-import { NETNAME_VALIDATOR } from '@ziroeda/common/validators.js';
+import { NET_SETTINGS } from '@vyzorix/common/project/net_settings.js';
+import { NETNAME_VALIDATOR } from '@vyzorix/common/validators.js';
 
 // `m_busGroupRegex` (sch_validators.cpp): match an opening curly brace
 // preceded by start-of-string or a character other than $_^~ (a bare `{`

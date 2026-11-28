@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * One Argon2id run off the main thread (crypto.ts `argon2idReal`). The account key's is seconds
  * of WebAssembly over 256 MiB; on the main thread the page froze for all of it, and a sign-in

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * PCB Find opens with the search box focused (DIALOG_FIND::Show: m_searchCombo->SetFocus()).
  *
@@ -11,7 +11,7 @@
  */
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { DIALOG_FIND_BASE } from '@ziroeda/pcbnew/dialogs/dialog_find_base.js';
+import { DIALOG_FIND_BASE } from '@vyzorix/pcbnew/dialogs/dialog_find_base.js';
 import { hiddenTakesNoFocus } from '../../common/support/hidden_takes_no_focus.js';
 
 let restore: (() => void) | null = null;

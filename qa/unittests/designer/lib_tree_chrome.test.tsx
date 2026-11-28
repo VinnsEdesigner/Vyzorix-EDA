@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The shared LIB_TREE's chrome, and the Symbol Editor dock that mounts it.
@@ -29,19 +29,19 @@
  *    mapped window back out of the display server.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@ziroeda/common/pgm_base.js';
+import { PGM_BASE, SETTINGS_MANAGER, SetPgm } from '@vyzorix/common/pgm_base.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
-import { SymbolEditorMount as SymbolEditor } from '@ziroeda/designer/src/editors/symbol/symbol_edit_frame_app.js';
+import { SymbolEditorMount as SymbolEditor } from '@vyzorix/designer/src/editors/symbol/symbol_edit_frame_app.js';
 
 // No WebGL here: the canvas is the tool harness's stand-in, which is what the frame's tools need
 // (SYMBOL_EDIT_FRAME::setupTools runs on it), and the font atlas is not fetched.
-vi.mock('@ziroeda/common/gal/gal_window.js', async (orig) => ({
-  ...(await orig<typeof import('@ziroeda/common/gal/gal_window.js')>()),
+vi.mock('@vyzorix/common/gal/gal_window.js', async (orig) => ({
+  ...(await orig<typeof import('@vyzorix/common/gal/gal_window.js')>()),
   loadBitmapFontImage: () => Promise.resolve({} as ImageBitmap),
 }));
-vi.mock('@ziroeda/eeschema/browser/sch_canvas.js', async () => {
+vi.mock('@vyzorix/eeschema/browser/sch_canvas.js', async () => {
   const { schToolHarness } = await import('../eeschema/support/sch_tool_harness.js');
   return {
     createSchDrawPanel: (aFrame: NonNullable<Parameters<typeof schToolHarness>[0]>) => {
@@ -50,13 +50,13 @@ vi.mock('@ziroeda/eeschema/browser/sch_canvas.js', async () => {
     },
   };
 });
-import { LibTree } from '@ziroeda/common/widgets/lib_tree.js';
+import { LibTree } from '@vyzorix/common/widgets/lib_tree.js';
 import {
   LibTreeModelAdapter,
   LIB_TREE_DEFAULT_COL_WIDTHS,
   LIB_TREE_INDENT,
-} from '@ziroeda/common/lib_tree_model_adapter.js';
-import { makeItemNode } from '@ziroeda/common/lib_tree_model.js';
+} from '@vyzorix/common/lib_tree_model_adapter.js';
+import { makeItemNode } from '@vyzorix/common/lib_tree_model.js';
 
 beforeEach(() => {
   SetPgm(new PGM_BASE(null, new SETTINGS_MANAGER()));

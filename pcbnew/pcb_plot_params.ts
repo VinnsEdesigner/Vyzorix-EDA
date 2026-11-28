@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `pcbnew/pcb_plot_params.h` / `.cpp` and `pcb_plot_params_parser.h`:
@@ -13,10 +13,10 @@
  * directly, which is the same token stream.
  */
 
-import { type Color4d, COLOR4D_UNSPECIFIED } from '@ziroeda/common/gal/color4d.js';
-import { type DSNLEXER, T, type Tok } from '@ziroeda/common/dsnlexer.js';
-import { pcbIUScale } from '@ziroeda/common/eda_units.js';
-import { FormatBool } from '@ziroeda/common/io/kicad/kicad_io_utils.js';
+import { type Color4d, COLOR4D_UNSPECIFIED } from '@vyzorix/common/gal/color4d.js';
+import { type DSNLEXER, T, type Tok } from '@vyzorix/common/dsnlexer.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import { FormatBool } from '@vyzorix/common/io/kicad/kicad_io_utils.js';
 import {
   B_Adhes,
   B_CrtYd,
@@ -41,21 +41,21 @@ import {
   type PCB_LAYER_ID,
   Rescue,
   User_1,
-} from '@ziroeda/common/layer_id.js';
-import { In_Cu } from '@ziroeda/common/layer_ids.js';
-import type { LSEQ } from '@ziroeda/common/lseq.js';
-import { LSET } from '@ziroeda/common/lset.js';
+} from '@vyzorix/common/layer_id.js';
+import { In_Cu } from '@vyzorix/common/layer_ids.js';
+import type { LSEQ } from '@vyzorix/common/lseq.js';
+import { LSET } from '@vyzorix/common/lset.js';
 import {
   DXF_OUTLINE_MODE,
   DXF_UNITS,
   PLOT_FORMAT,
   PLOT_PARAMS,
   PLOT_TEXT_MODE,
-} from '@ziroeda/common/plotters/plotter.js';
-import type { OUTPUTFORMATTER } from '@ziroeda/common/richio.js';
-import { FormatDouble2Str } from '@ziroeda/common/string_utils.js';
-import { BASE_SET } from '@ziroeda/common/base_set.js';
-import { COLOR_SETTINGS } from '@ziroeda/common/settings/color_settings.js';
+} from '@vyzorix/common/plotters/plotter.js';
+import type { OUTPUTFORMATTER } from '@vyzorix/common/richio.js';
+import { FormatDouble2Str } from '@vyzorix/common/string_utils.js';
+import { BASE_SET } from '@vyzorix/common/base_set.js';
+import { COLOR_SETTINGS } from '@vyzorix/common/settings/color_settings.js';
 
 /** `DRILL_MARKS` (pcbnew/plotprint_opts.h). */
 export enum DRILL_MARKS {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `eeschema/symbol_checker.cpp`: `CheckLibSymbol` (Symbol Editor's
@@ -26,12 +26,12 @@
 import type { LIB_SYMBOL } from './lib_symbol.js';
 import type { SCH_PIN } from './sch_pin.js';
 import { SCH_SHAPE } from './sch_shape.js';
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { ELECTRICAL_PINTYPE } from '@ziroeda/common/pin_type.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import type { UNITS_PROVIDER } from '@ziroeda/common/units_provider.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { ELECTRICAL_PINTYPE } from '@vyzorix/common/pin_type.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import type { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `A + n - 1` (a unit index is 1-based; a letter is 0-based off 'A'). */
 function unitLetter(aUnit: number): string {

@@ -916,7 +916,7 @@ libtess.mesh.deleteMesh = function(mesh) {
 libtess.mesh.makeEdgePair_ = function(eNext) {
   var e = new libtess.GluHalfEdge();
   var eSym = new libtess.GluHalfEdge();
-  // ZiroEDA: SGI allocates the pair as one struct, so e < eSym, and it links the
+  // Vyzorix EDA: SGI allocates the pair as one struct, so e < eSym, and it links the
   // new pair before the FIRST half of eNext's pair (the pointer compare below).
   // libtess.js skipped it; firstOfPair_ stands in for the address order.
   e.firstOfPair_ = true;
@@ -1398,7 +1398,7 @@ libtess.render = {};
  * @param {boolean} flagEdges
  */
 libtess.render.renderMesh = function(tess, mesh, flagEdges) {
-  // ZiroEDA: SGI's __gl_renderMesh (render.c), which libtess.js had replaced with
+  // Vyzorix EDA: SGI's __gl_renderMesh (render.c), which libtess.js had replaced with
   // one GL_TRIANGLES batch. Each unmarked inside face goes out in the largest
   // fan or strip of unmarked faces through it; the faces that join neither are
   // collected on a trail and rendered last as GL_TRIANGLES. KiCad's VRML_LAYER
@@ -2144,7 +2144,7 @@ libtess.sweep.vertexWeights_ = function(isect, org, dst, weights, weightIndex) {
   // 2) better way? manually inline into getIntersectData? supply two two-length tmp arrays?
   var i0 = weightIndex;
   var i1 = weightIndex + 1;
-  // ZiroEDA: SGI declares the weights GLfloat (sweep.c GetIntersectData), so they are
+  // Vyzorix EDA: SGI declares the weights GLfloat (sweep.c GetIntersectData), so they are
   // rounded to float32 before they place the vertex; libtess.js kept them double.
   weights[i0] = Math.fround(0.5 * t2 / (t1 + t2));
   weights[i1] = Math.fround(0.5 * t1 / (t1 + t2));
@@ -4201,7 +4201,7 @@ libtess.GluMesh = function() {
   this.eHeadSym = new libtess.GluHalfEdge();
 
   // TODO(bckenny): better way to pair these?
-  // ZiroEDA: GLUmesh declares eHead before eHeadSym, so eHead is the first half.
+  // Vyzorix EDA: GLUmesh declares eHead before eHeadSym, so eHead is the first half.
   this.eHead.firstOfPair_ = true;
   this.eHead.sym = this.eHeadSym;
   this.eHeadSym.sym = this.eHead;
@@ -4395,7 +4395,7 @@ libtess.PriorityQ.prototype.init = function() {
   // TODO(bckenny): unstable sort means we may get slightly different polys in
   // different browsers, but only when passing in equal points
   // TODO(bckenny): make less awkward closure?
-  // ZiroEDA: SGI's pqInit (priorityq.c) - a quicksort whose pivots come from a
+  // Vyzorix EDA: SGI's pqInit (priorityq.c) - a quicksort whose pivots come from a
   // fixed pseudo-random sequence (unsigned long, 64-bit here as on Linux), with
   // insertion sort below 11 keys. Equal vertices (coincident points, common in
   // stroke text) end up wherever that particular sort leaves them, and the sweep

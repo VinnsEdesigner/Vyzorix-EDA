@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_TABLE::GetRowCount` (eeschema/sch_table.h:122) and `PCB_TABLE::GetRowCount`
@@ -9,7 +9,7 @@
  * Properties grid a row that has no cells behind it; these cases pin the C++.
  */
 import { describe, expect, it } from 'vitest';
-import { tableRowCount } from '@ziroeda/common';
+import { tableRowCount } from '@vyzorix/common';
 
 const grid = (cells: number, columnCount: number): { cells: number[]; columnCount: number } => ({
   cells: Array.from({ length: cells }, (_, i) => i),

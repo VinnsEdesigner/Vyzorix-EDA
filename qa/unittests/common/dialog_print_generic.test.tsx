@@ -1,20 +1,20 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * DIALOG_PRINT_GENERIC (common/dialogs/dialog_print_generic.cpp), the base the
  * board's print dialog derives from.
  */
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { SizerItem } from '@ziroeda/wx/sizer.js';
+import { SizerItem } from '@vyzorix/wx/sizer.js';
 import {
   getScaleValue,
   MAX_SCALE,
   MIN_SCALE,
   setScaleValue,
-} from '@ziroeda/common/dialogs/dialog_print_generic.js';
-import { DIALOG_PRINT_GENERIC } from '@ziroeda/common/dialogs/dialog_print_generic.js';
+} from '@vyzorix/common/dialogs/dialog_print_generic.js';
+import { DIALOG_PRINT_GENERIC } from '@vyzorix/common/dialogs/dialog_print_generic.js';
 
 afterEach(cleanup);
 

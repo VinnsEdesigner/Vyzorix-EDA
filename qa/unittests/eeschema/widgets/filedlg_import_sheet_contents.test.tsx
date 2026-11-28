@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * FILEDLG_IMPORT_SHEET_CONTENTS::AddCustomControls (sch_design_block_pane.cpp:181): the four boxes
  * under the Import Sheet chooser, in upstream's order and with its labels, seeded from the hook;
@@ -11,8 +11,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   MakeFileDlgImportSheetContents,
   TransferImportSheetContents,
-} from '@ziroeda/eeschema/widgets/sch_design_block_pane.js';
-import { FiledlgImportSheetContentsControls } from '@ziroeda/eeschema/widgets/sch_design_block_pane_ui.js';
+} from '@vyzorix/eeschema/widgets/sch_design_block_pane.js';
+import { FiledlgImportSheetContentsControls } from '@vyzorix/eeschema/widgets/sch_design_block_pane_ui.js';
 
 afterEach(cleanup);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * Sheet pins as items you can select, drag and delete.
@@ -9,9 +9,9 @@
  * cursor is nearest, and clamps it along that edge's length.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic, serializeSchematic } from '@ziroeda/eeschema';
-import { hitTest, refId, sheetPinId } from '@ziroeda/eeschema/tools/hittest.js';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic, serializeSchematic } from '@vyzorix/eeschema';
+import { hitTest, refId, sheetPinId } from '@vyzorix/eeschema/tools/hittest.js';
 import {
   parseSheetPinId,
   moveSheetPin,
@@ -21,8 +21,8 @@ import {
   cleanupSheetPins,
   hierarchicalLabelNames,
   autoplaceAllSheetPins,
-} from '@ziroeda/eeschema/tools/sch_sheet_pin_tool.js';
-import { mmToIU } from '@ziroeda/common/eda_units.js';
+} from '@vyzorix/eeschema/tools/sch_sheet_pin_tool.js';
+import { mmToIU } from '@vyzorix/common/eda_units.js';
 
 const mm = (v: number): number => mmToIU(v);
 const LIBS = new Map();

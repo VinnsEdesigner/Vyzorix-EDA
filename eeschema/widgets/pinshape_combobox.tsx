@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `PINSHAPE_COMBOBOX` (eeschema/widgets/pinshape_combobox.cpp): a WX_BITMAP_COMBOBOX of the graphic pin shapes, each
  * with its icon, in enum order; the selection is the GRAPHIC_PINSHAPE (`GetPinShapeSelection()`).
  */
-import { bitmapUrl } from '@ziroeda/common/bitmap_store.js';
-import type { GRAPHIC_PINSHAPE } from '@ziroeda/common/pin_type.js';
-import { Combo } from '@ziroeda/wx/combobox.js';
+import { bitmapUrl } from '@vyzorix/common/bitmap_store.js';
+import type { GRAPHIC_PINSHAPE } from '@vyzorix/common/pin_type.js';
+import { Combo } from '@vyzorix/wx/combobox.js';
 import type { JSX } from 'react';
 import { PinShapeIcons, PinShapeNames } from '../pin_type.js';
 

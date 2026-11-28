@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `gerbview/rs274d.cpp`: the RS274D commands of a Gerber file — the G codes
@@ -15,18 +15,18 @@
  * The GERBER_FILE_IMAGE methods here take the image as their first argument;
  * see gerber_file_image.ts.
  */
-import { ANGLE_360, EDA_ANGLE } from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { GetArcToSegmentCount } from '@ziroeda/kimath/src/geometry/geometry_utils.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import { EuclideanNorm, type VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { RotatePoint } from '@ziroeda/kimath/src/trigo.js';
+import { ANGLE_360, EDA_ANGLE } from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { GetArcToSegmentCount } from '@vyzorix/kimath/src/geometry/geometry_utils.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import { EuclideanNorm, type VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { RotatePoint } from '@vyzorix/kimath/src/trigo.js';
 import { APERTURE_T, type D_CODE, FIRST_DCODE } from './dcode.js';
 import { GBR_BASIC_SHAPE_TYPE, GERBER_DRAW_ITEM } from './gerber_draw_item.js';
 import { GERBER_BUFZ, GERBER_FILE_IMAGE } from './gerber_file_image.js';
 import { Gerb_GCommand, Gerb_Interpolation } from './gerbview.js';
-import { gerbIUScale } from '@ziroeda/common/eda_units.js';
+import { gerbIUScale } from '@vyzorix/common/eda_units.js';
 import { CHAR_PTR, LINE_BUFFER, NUL, strncmp0, strtol10 } from './libc.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import { _ } from '@vyzorix/wx/translation.js';
 
 const add = (a: VECTOR2I, b: VECTOR2I): VECTOR2I => ({ x: a.x + b.x, y: a.y + b.y });
 const sub = (a: VECTOR2I, b: VECTOR2I): VECTOR2I => ({ x: a.x - b.x, y: a.y - b.y });

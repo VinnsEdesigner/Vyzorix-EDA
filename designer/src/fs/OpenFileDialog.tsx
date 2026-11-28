@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * The Open dialog every editor opens — the same widget as {@link SaveAsDialog},
@@ -24,7 +24,7 @@
 
 import type { JSX } from 'react';
 import { useMemo, useRef } from 'react';
-import { Button } from '@ziroeda/wx/controls.js';
+import { Button } from '@vyzorix/wx/controls.js';
 import { acceptAttribute, openFileDialog } from './open_file_dialog.js';
 import { FileChooser } from './FileChooser.js';
 import { projectStoreFileSystem } from './project_store_fs.js';
@@ -33,8 +33,8 @@ import type { ChooserFilter } from './chooser_types.js';
 import type { FileSystem } from './filesystem.js';
 
 /** One file the dialog hands back: wxFileDialog's result, so common/wx's. */
-import type { OpenedFile } from '@ziroeda/wx/filedlg.js';
-import { _ } from '@ziroeda/wx/translation.js';
+import type { OpenedFile } from '@vyzorix/wx/filedlg.js';
+import { _ } from '@vyzorix/wx/translation.js';
 export type { OpenedFile };
 
 export interface OpenFileDialogProps {

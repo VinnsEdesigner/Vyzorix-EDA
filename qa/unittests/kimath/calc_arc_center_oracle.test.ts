@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `CalcArcCenter` (trigo.cpp) against KiCad 10.0.6 itself: each expected centre is
  * `PCB_SHAPE::SetArcGeometry( start, mid, end )` then `GetCenter()` through the
@@ -13,7 +13,7 @@
  * the VCU118 board by up to 86 nm.
  */
 import { describe, expect, it } from 'vitest';
-import { CalcArcCenterI } from '@ziroeda/kimath/src/trigo.js';
+import { CalcArcCenterI } from '@vyzorix/kimath/src/trigo.js';
 
 const v = (x: number, y: number) => ({ x, y });
 

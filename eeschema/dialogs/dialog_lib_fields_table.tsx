@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `DIALOG_LIB_FIELDS_TABLE` (eeschema/dialogs/dialog_lib_fields_table.{h,cpp}): the symbol editor's
@@ -11,33 +11,33 @@
  * remembered column widths are kept, the AutoSizeColumns pass before them is not.
  */
 import { type JSX, useEffect, useState } from 'react';
-import { GetGeneratedFieldDisplayName, IsGeneratedField } from '@ziroeda/common/common.js';
-import { DisplayErrorMessage, IsOK } from '@ziroeda/common/confirm.js';
-import { horizPixelsFromDU, vertPixelsFromDU } from '@ziroeda/common/dialog_shim.js';
-import { GetAssociatedDocument } from '@ziroeda/common/eda_doc.js';
+import { GetGeneratedFieldDisplayName, IsGeneratedField } from '@vyzorix/common/common.js';
+import { DisplayErrorMessage, IsOK } from '@vyzorix/common/confirm.js';
+import { horizPixelsFromDU, vertPixelsFromDU } from '@vyzorix/common/dialog_shim.js';
+import { GetAssociatedDocument } from '@vyzorix/common/eda_doc.js';
 import {
   GRIDTRICKS_FIRST_CLIENT_ID,
   GRIDTRICKS_FIRST_SHOWHIDE,
   GRID_TRICKS,
-} from '@ziroeda/common/grid_tricks.js';
-import { ESCAPE_CONTEXT, EscapeString } from '@ziroeda/common/string_utils.js';
+} from '@vyzorix/common/grid_tricks.js';
+import { ESCAPE_CONTEXT, EscapeString } from '@vyzorix/common/string_utils.js';
 import {
   DO_TRANSLATE,
   FIELD_T,
   FieldNamesAreDuplicates,
   GetCanonicalFieldName,
   GetDefaultFieldName,
-} from '@ziroeda/common/template_fieldnames.js';
-import { GRID_CELL_CHECKBOX_RENDERER } from '@ziroeda/common/widgets/grid_checkbox.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { GRID_CELL_CHECKBOX_RENDERER } from '@vyzorix/common/widgets/grid_checkbox.js';
 import {
   GRID_CELL_FPID_EDITOR,
   GRID_CELL_URL_EDITOR,
   type GRID_TEXT_BUTTON_HOST,
-} from '@ziroeda/common/widgets/grid_text_button_helpers.js';
-import { GRID_CELL_TEXT_RENDERER } from '@ziroeda/common/widgets/grid_text_helpers.js';
-import { WX_GRID } from '@ziroeda/common/widgets/wx_grid.js';
-import { GetTextExtent } from '@ziroeda/wx/controls.js';
-import { wxALIGN_CENTER } from '@ziroeda/wx/defs.js';
+} from '@vyzorix/common/widgets/grid_text_button_helpers.js';
+import { GRID_CELL_TEXT_RENDERER } from '@vyzorix/common/widgets/grid_text_helpers.js';
+import { WX_GRID } from '@vyzorix/common/widgets/wx_grid.js';
+import { GetTextExtent } from '@vyzorix/wx/controls.js';
+import { wxALIGN_CENTER } from '@vyzorix/wx/defs.js';
 import {
   wxEVT_GRID_CELL_CHANGED,
   wxEVT_GRID_CELL_LEFT_CLICK,
@@ -47,9 +47,9 @@ import {
   type wxGridEvent,
   wxGridSelectionModes,
   wxGridTableRequest,
-} from '@ziroeda/wx/grid.js';
-import { WxGridView } from '@ziroeda/wx/grid_ui.js';
-import { type wxMenu, type wxMenuEvent, wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/wx/grid.js';
+import { WxGridView } from '@vyzorix/wx/grid_ui.js';
+import { type wxMenu, type wxMenuEvent, wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import {
   DISPLAY_NAME_COLUMN,
   GROUP_BY_COLUMN,
@@ -66,8 +66,8 @@ import {
   type SymbolEditorSettings,
 } from '../symbol_editor/symbol_editor_settings.js';
 import { DIALOG_LIB_FIELDS_TABLE_BASE } from './dialog_lib_fields_table_base.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `COLUMN_MARGIN` (not __WXMAC__). [data] */
 const COLUMN_MARGIN = 15;

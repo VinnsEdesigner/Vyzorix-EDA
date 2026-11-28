@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * `SYMBOL_EDITOR_DRAWING_TOOLS::ImportGraphics` on the live symbol editor: DIALOG_IMPORT_GFX_SCH's
  * items added to the symbol at once for an absolute placement, or carried on the cursor and
  * dropped with a click; Cancel or an empty file adds nothing; each placement is one undo step.
  */
-import { SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { ACTIONS } from '@ziroeda/common/tool/actions.js';
+import { SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { ACTIONS } from '@vyzorix/common/tool/actions.js';
 import {
   TA_MOUSE_MOTION,
   TA_NONE,
   TC_MESSAGE,
   TOOL_EVENT,
-} from '@ziroeda/common/tool/tool_event.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { SCH_SHAPE } from '@ziroeda/eeschema/sch_shape.js';
-import { SCH_ACTIONS } from '@ziroeda/eeschema/tools/sch_actions.js';
-import type { IMPORT_GFX_RESULT } from '@ziroeda/eeschema/import_gfx/dialog_import_gfx_sch.js';
-import { wxID_CANCEL, wxID_OK } from '@ziroeda/wx/menu.js';
+} from '@vyzorix/common/tool/tool_event.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { SCH_SHAPE } from '@vyzorix/eeschema/sch_shape.js';
+import { SCH_ACTIONS } from '@vyzorix/eeschema/tools/sch_actions.js';
+import type { IMPORT_GFX_RESULT } from '@vyzorix/eeschema/import_gfx/dialog_import_gfx_sch.js';
+import { wxID_CANCEL, wxID_OK } from '@vyzorix/wx/menu.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { click, mouse } from './support/sch_tool_harness.js';
 import { G, type SYMBOL_EDIT_HARNESS, symbolEditHarness } from './support/symbol_edit_harness.js';

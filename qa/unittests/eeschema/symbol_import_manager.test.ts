@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SYMBOL_IMPORT_MANAGER` (symbol_import_manager.cpp): the selection/
@@ -7,7 +7,7 @@
  * auto-selection, descendant cascade, conflicts, and `std::map`/`std::set`
  * (code-unit-sorted) iteration order.
  */
-import { SYMBOL_IMPORT_MANAGER } from '@ziroeda/eeschema/symbol_import_manager.js';
+import { SYMBOL_IMPORT_MANAGER } from '@vyzorix/eeschema/symbol_import_manager.js';
 import { describe, expect, it } from 'vitest';
 
 /** B derives from A, C derives from B: a 3-level chain, plus a standalone D. */

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 import {
   InstallErrorPresenter,
   InstallInfoPresenter,
   InstallMessageDialogPresenter,
   InstallQuestionPresenter,
-} from '@ziroeda/common/confirm_ui.js';
+} from '@vyzorix/common/confirm_ui.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.js';
@@ -17,22 +17,22 @@ import { ChatWidget } from './support/ChatWidget.js';
 import { ErrorBoundary } from './ui/ErrorBoundary.js';
 import { StorageBanner } from './ui/StorageBanner.js';
 import { TranslatedPageBar } from './ui/TranslatedPageBar.js';
-import { TooltipLayer } from '@ziroeda/common/widgets/tooltip.js';
+import { TooltipLayer } from '@vyzorix/common/widgets/tooltip.js';
 import { HotkeyListHost } from './ui/hotkey_list_host.js';
-import { SENTRY, SetSentryBackend, SetSentryBuildInfo } from '@ziroeda/common/app_monitor.js';
-import { GetBuildVersion, GetMajorMinorVersion } from '@ziroeda/common/build_version.js';
+import { SENTRY, SetSentryBackend, SetSentryBuildInfo } from '@vyzorix/common/app_monitor.js';
+import { GetBuildVersion, GetMajorMinorVersion } from '@vyzorix/common/build_version.js';
 import { SENTRY_RELEASE, sentryBackend } from './telemetry/sentry_backend.js';
 import { installGlobalErrorHandlers } from './telemetry/global_handlers.js';
 import { installTranslateGuard } from './ui/translate_guard.js';
 import { startUsageStats } from './telemetry/usage.js';
-import { installOverlayScrollbars } from '@ziroeda/common/widgets/overlay_scrollbars.js';
-import { installDialogSizeHints } from '@ziroeda/common/dialog_shim.js';
-import { SetFileDialog, SetSaveFileDialog } from '@ziroeda/wx/filedlg.js';
+import { installOverlayScrollbars } from '@vyzorix/common/widgets/overlay_scrollbars.js';
+import { installDialogSizeHints } from '@vyzorix/common/dialog_shim.js';
+import { SetFileDialog, SetSaveFileDialog } from '@vyzorix/wx/filedlg.js';
 import { InitPgm, languageReady } from './pgm_app.js';
-import { wxInitAllImageHandlers } from '@ziroeda/wx/wx_image.js';
+import { wxInitAllImageHandlers } from '@vyzorix/wx/wx_image.js';
 import { OpenFileDialog } from './fs/OpenFileDialog.js';
 import { SaveAsDialog } from './fs/SaveAsDialog.js';
-import { installOutlineFontProvider } from '@ziroeda/common/font/outline_fonts.js';
+import { installOutlineFontProvider } from '@vyzorix/common/font/outline_fonts.js';
 import { missingFeatures, unsupportedMessage } from './browser_support.js';
 import { checkStorageHealth, setTemplateSink } from './home/projectStore.js';
 import { updateUserTemplateFiles } from './home/user_templates.js';
@@ -100,7 +100,7 @@ installOutlineFontProvider();
 // is a dynamic import so the cursor art behind gal_window stays out of this
 // chunk. A failed fetch is forgotten by loadBitmapFontImage, so the editor's
 // own call asks again.
-void import('@ziroeda/common/gal/gal_window.js')
+void import('@vyzorix/common/gal/gal_window.js')
   .then((m) => m.loadBitmapFontImage())
   .catch(() => undefined);
 // The real storage test, at boot. storageAvailable() only proves the API

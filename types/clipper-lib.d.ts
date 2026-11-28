@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * Minimal typings for clipper-lib 6.4.2, the JavaScript port of Angus Johnson's
  * Clipper. Only the surface SHAPE_POLY_SET uses is declared — offsetting for

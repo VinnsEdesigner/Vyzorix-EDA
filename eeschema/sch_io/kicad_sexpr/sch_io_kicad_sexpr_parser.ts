@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * `SCH_IO_KICAD_SEXPR_PARSER` (eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp):
@@ -11,27 +11,27 @@
  * read (`EDA_TEXT::ResolveFont` over the embedded fonts).
  */
 
-import { DSNLEXER, PARSE_ERROR, T, type Tok } from '@ziroeda/common/dsnlexer.js';
-import { RECURSE_MODE } from '@ziroeda/common/eda_item.js';
-import type { EDA_TEXT } from '@ziroeda/common/eda_text.js';
-import { EDA_TEXT as EDA_TEXT_CLASS } from '@ziroeda/common/eda_text.js';
-import { FILL_T, SHAPE_T } from '@ziroeda/common/eda_shape.js';
-import { schIUScale } from '@ziroeda/common/eda_units.js';
-import { ParseEmbedded } from '@ziroeda/common/embedded_files.js';
-import { FUTURE_FORMAT_ERROR, IO_ERROR } from '@ziroeda/common/exceptions.js';
-import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@ziroeda/common/font/text_attributes.js';
-import { COLOR4D_UNSPECIFIED, type Color4d } from '@ziroeda/common/gal/color4d.js';
-import { type KIID, kiidFromString, kiidIncrement } from '@ziroeda/common/kiid.js';
-import { SCH_LAYER_ID } from '@ziroeda/common/layer_id.js';
-import { LIB_ID } from '@ziroeda/common/lib_id.js';
-import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@ziroeda/common/pin_type.js';
-import { LINE_STYLE, STROKE_PARAMS, STROKE_PARAMS_PARSER } from '@ziroeda/common/stroke_params.js';
-import { convertToNewOverbarNotation, unescapeString } from '@ziroeda/common/string_utils.js';
+import { DSNLEXER, PARSE_ERROR, T, type Tok } from '@vyzorix/common/dsnlexer.js';
+import { RECURSE_MODE } from '@vyzorix/common/eda_item.js';
+import type { EDA_TEXT } from '@vyzorix/common/eda_text.js';
+import { EDA_TEXT as EDA_TEXT_CLASS } from '@vyzorix/common/eda_text.js';
+import { FILL_T, SHAPE_T } from '@vyzorix/common/eda_shape.js';
+import { schIUScale } from '@vyzorix/common/eda_units.js';
+import { ParseEmbedded } from '@vyzorix/common/embedded_files.js';
+import { FUTURE_FORMAT_ERROR, IO_ERROR } from '@vyzorix/common/exceptions.js';
+import { GR_TEXT_H_ALIGN_T, GR_TEXT_V_ALIGN_T } from '@vyzorix/common/font/text_attributes.js';
+import { COLOR4D_UNSPECIFIED, type Color4d } from '@vyzorix/common/gal/color4d.js';
+import { type KIID, kiidFromString, kiidIncrement } from '@vyzorix/common/kiid.js';
+import { SCH_LAYER_ID } from '@vyzorix/common/layer_id.js';
+import { LIB_ID } from '@vyzorix/common/lib_id.js';
+import { ELECTRICAL_PINTYPE, GRAPHIC_PINSHAPE, PIN_ORIENTATION } from '@vyzorix/common/pin_type.js';
+import { LINE_STYLE, STROKE_PARAMS, STROKE_PARAMS_PARSER } from '@vyzorix/common/stroke_params.js';
+import { convertToNewOverbarNotation, unescapeString } from '@vyzorix/common/string_utils.js';
 import {
   FIELD_T,
   GetCanonicalFieldName,
   MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
+} from '@vyzorix/common/template_fieldnames.js';
 import {
   ANGLE_0,
   ANGLE_180,
@@ -39,10 +39,10 @@ import {
   ANGLE_90,
   EDA_ANGLE,
   EDA_ANGLE_T,
-} from '@ziroeda/kimath/src/geometry/eda_angle.js';
-import { KiROUND } from '@ziroeda/kimath/src/math/util.js';
-import type { VECTOR2I } from '@ziroeda/kimath/src/math/vector2.js';
-import { CalcArcCenterFromAngle } from '@ziroeda/kimath/src/trigo.js';
+} from '@vyzorix/kimath/src/geometry/eda_angle.js';
+import { KiROUND } from '@vyzorix/kimath/src/math/util.js';
+import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
+import { CalcArcCenterFromAngle } from '@vyzorix/kimath/src/trigo.js';
 import { DEFAULT_LINE_WIDTH_MILS } from '../../default_values.js';
 import { LIB_SYMBOL } from '../../lib_symbol.js';
 import { SCH_FIELD } from '../../sch_field.js';
@@ -55,20 +55,20 @@ import {
   SEXPR_SCHEMATIC_FILE_VERSION,
   SEXPR_SYMBOL_LIB_FILE_VERSION,
 } from '../../sch_file_versions.js';
-import { newKiid, niluuid, KIID_PATH } from '@ziroeda/common/kiid.js';
+import { newKiid, niluuid, KIID_PATH } from '@vyzorix/common/kiid.js';
 import {
   MAX_PAGE_SIZE_EESCHEMA_MM,
   MIN_PAGE_SIZE_MM,
   PAGE_INFO,
   PAGE_SIZE_TYPE,
-} from '@ziroeda/common/page_info.js';
+} from '@vyzorix/common/page_info.js';
 import {
   GLOBALLABEL_MANDATORY_FIELDS,
   SHEET_MANDATORY_FIELDS,
-} from '@ziroeda/common/template_fieldnames.js';
-import { TITLE_BLOCK } from '@ziroeda/common/title_block.js';
-import { KICAD_T } from '@ziroeda/core/typeinfo.js';
-import { TRANSFORM } from '@ziroeda/kimath/src/transform.js';
+} from '@vyzorix/common/template_fieldnames.js';
+import { TITLE_BLOCK } from '@vyzorix/common/title_block.js';
+import { KICAD_T } from '@vyzorix/core/typeinfo.js';
+import { TRANSFORM } from '@vyzorix/kimath/src/transform.js';
 import { BUS_ALIAS } from '../../bus_alias.js';
 import { SCH_BITMAP } from '../../sch_bitmap.js';
 import { SCH_BUS_WIRE_ENTRY } from '../../sch_bus_entry.js';
@@ -103,8 +103,8 @@ import { SCH_TABLE } from '../../sch_table.js';
 import { SCH_TABLECELL } from '../../sch_tablecell.js';
 import type { SCHEMATIC } from '../../schematic.js';
 import { SYMBOL_ORIENTATION_T } from '../../symbol.js';
-import { _ } from '@ziroeda/wx/translation.js';
-import { wxFormat } from '@ziroeda/wx/wxstring.js';
+import { _ } from '@vyzorix/wx/translation.js';
+import { wxFormat } from '@vyzorix/wx/wxstring.js';
 
 /** `LIB_SYMBOL_MAP`: symbols by name (a `std::map`, so walked in key order). */
 export type LIB_SYMBOL_MAP = Map<string, LIB_SYMBOL>;

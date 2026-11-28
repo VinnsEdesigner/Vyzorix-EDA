@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 /**
  * The schematic's netlist when no schematic frame is running - what KiCad gets
  * by opening the schematic frame off screen (`KIWAY_PLAYER::TestStandalone`)
@@ -14,8 +14,8 @@
  * Browser-only: no KiCad file. The KIWAY-mail half is
  * `PCB_EDIT_FRAME::FetchNetlistFromSchematic` in `pcb_edit_frame.ts`.
  */
-import type { RawFile } from '@ziroeda/common';
-import type { NetlistTextResult } from '@ziroeda/common/mail_sch_get_netlist.js';
+import type { RawFile } from '@vyzorix/common';
+import type { NetlistTextResult } from '@vyzorix/common/mail_sch_get_netlist.js';
 import { loadKicadNetlist } from '../netlist_reader/kicad_netlist_reader.js';
 import type { FetchNetlistResult } from '../pcb_edit_frame.js';
 
@@ -60,7 +60,7 @@ export function fetchNetlistFromSchematic(
     return {
       ok: false,
       error:
-        'Received an error while reading netlist. Please report this issue to the ZiroEDA team.',
+        'Received an error while reading netlist. Please report this issue to the Vyzorix EDA team.',
       details: String(err),
     };
   }

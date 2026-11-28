@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * BOM export (Symbol Fields Table export, Tools > Generate Bill of Materials):
@@ -8,15 +8,15 @@
  * quotes per RFC 4180.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@ziroeda/sexpr/index.js';
-import { readSchematic } from '@ziroeda/eeschema';
+import { parse } from '@vyzorix/sexpr/index.js';
+import { readSchematic } from '@vyzorix/eeschema';
 import {
   buildBom,
   bomToCsv,
   bomToDelimited,
   compareRefs,
   refsShorthand,
-} from '@ziroeda/eeschema/exporters/bom.js';
+} from '@vyzorix/eeschema/exporters/bom.js';
 
 const sym = (
   ref: string,

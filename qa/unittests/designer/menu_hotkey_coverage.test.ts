@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 ZiroEDA and contributors.
+// Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
  * A frame does not write its own key listener for a command that has a menu row.
@@ -26,22 +26,22 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
-import { dispatchMenuHotkey, type HotkeyEvent } from '@ziroeda/common/tool/action_menu_hotkeys.js';
-import { buildManagerMenus } from '@ziroeda/designer/src/home/menubar.js';
-import { buildMenus } from '@ziroeda/eeschema/menubar.js';
-import { symbolEditorMenus } from '@ziroeda/eeschema/symbol_editor/menubar_symbol_editor.js';
-import { footprintEditorMenus } from '@ziroeda/pcbnew/menubar_footprint_editor.js';
-import { buildPcbMenus as pcbMenus } from '@ziroeda/pcbnew/menubar_pcb_editor.js';
-import { browserSafeKey } from '@ziroeda/common/browser_reserved.js';
+import { dispatchMenuHotkey, type HotkeyEvent } from '@vyzorix/common/tool/action_menu_hotkeys.js';
+import { buildManagerMenus } from '@vyzorix/designer/src/home/menubar.js';
+import { buildMenus } from '@vyzorix/eeschema/menubar.js';
+import { symbolEditorMenus } from '@vyzorix/eeschema/symbol_editor/menubar_symbol_editor.js';
+import { footprintEditorMenus } from '@vyzorix/pcbnew/menubar_footprint_editor.js';
+import { buildPcbMenus as pcbMenus } from '@vyzorix/pcbnew/menubar_pcb_editor.js';
+import { browserSafeKey } from '@vyzorix/common/browser_reserved.js';
 import {
   addClose,
   addQuit,
   UPSTREAM_CLOSE_KEY,
   UPSTREAM_QUIT_KEY,
-} from '@ziroeda/common/tool/action_menu.js';
-import { eventFromCombo } from '@ziroeda/designer/src/editors/schematic/hotkey_bindings.js';
-import type { Menu, MenuItem } from '@ziroeda/wx/menu.js';
-import { footprintViewerMenus } from '@ziroeda/pcbnew/toolbars_footprint_viewer.js';
+} from '@vyzorix/common/tool/action_menu.js';
+import { eventFromCombo } from '@vyzorix/designer/src/editors/schematic/hotkey_bindings.js';
+import type { Menu, MenuItem } from '@vyzorix/wx/menu.js';
+import { footprintViewerMenus } from '@vyzorix/pcbnew/toolbars_footprint_viewer.js';
 import { unmarked } from '../translation/unmarked.js';
 
 const SRC = fileURLToPath(new URL('../../../designer/src', import.meta.url));
