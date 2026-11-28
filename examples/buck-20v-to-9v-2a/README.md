@@ -128,7 +128,7 @@ node examples/buck-20v-to-9v-2a/verify.mjs
 
 ```
 netlist pins: 33, board pads: 33
-engine: {"footprintCount":13,"trackCount":47,"zoneCount":1,"netCount":8,"copperLayers":2}
+engine: {"footprintCount":13,"trackCount":47,"zoneCount":1,"netCount":10,"copperLayers":2}
 ratsnest: 0 unconnected pair(s)
 DRC: 0 finding(s)
 ERC: 0 finding(s) beyond the missing symbol library table
@@ -137,9 +137,12 @@ PASS: netlist, connectivity and design rules agree
 
 What each line is worth:
 
-- **netlist against board** — 33 pins on each side, matching pad for pad. This is
-  the check that catches a board left behind by a schematic change; DRC cannot
-  see it.
+- **netlist against board** — 33 pins on each side, matching pad for pad, names
+  compared as written. This is the check that catches a board left behind by a
+  schematic change; DRC cannot see it. The board's nets are the schematic's own
+  path-qualified names (`/VIN`, `/SW`, …) because the board was brought into sync
+  by the engine's `update_from_netlist` — the same walk "Update PCB from
+  Schematic" takes — and its dry run now reports **0 pads to change**.
 - **ratsnest 0** — every net is physically connected, including GND through the
   pour after `fill_zones`. The count is taken *after* filling, because a ground
   pad on F.Cu reaches a B.Cu plane through a via only once the pour exists.

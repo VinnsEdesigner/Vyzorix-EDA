@@ -187,6 +187,22 @@ message GetSkeletonRequest {
 message GetSkeletonResponse {
   string text = 1;
   int64 version = 2;
+  /**
+   * Every net on the board, by code and name.
+   *
+   * The text carries layers and settings but no items, so it cannot answer
+   * "what code is VIN". Every edit that names a net wants that answer, and a
+   * caller should not have to probe for it.
+   */
+  repeated NetSummary nets = 3;
+}
+
+/** One net, as an edit needs it: the code to pass, the name to read. */
+message NetSummary {
+  int32 code = 1;
+  string name = 2;
+  /** Pads carrying this net, which says whether it is a rail or a signal. */
+  int32 pad_count = 3;
 }
 
 /**
@@ -298,6 +314,14 @@ message RouteRequest {
   string layer = 4;
   /** Waypoints in order. */
   repeated Point through = 5;
+  /**
+   * Track width in IU. Absent uses the netclass width.
+   *
+   * The router decides clearances from this width, so asking for it here is
+   * what makes a 2 A power run routable; setting it on the tracks afterwards
+   * would only make the clearance check disagree with the copper.
+   */
+  optional int64 width = 6;
 }
 
 /** Add a filled-later zone from an outline. */
@@ -316,6 +340,60 @@ message AddZoneRequest {
 
 message FillZonesRequest {
   string session = 1;
+}
+
+/**
+ * Update the board from a schematic netlist — "Update PCB from Schematic".
+ *
+ * `dry_run` makes it a check: the same walk, the same report, nothing written.
+ * That is the comparison a designer otherwise does by hand — pad by pad, name
+ * by name — and the one DRC cannot make, because a pad on the wrong net clears
+ * fine.
+ *
+ * The engine has no footprint library. A part the board does not have can be
+ * supplied as `.kicad_mod` text in `footprints`, keyed by reference; without it
+ * the update reports the part as missing rather than inventing one.
+ */
+message UpdateFromNetlistRequest {
+  string session = 1;
+  /** The KiCad s-expression netlist, as `export_schematic` writes it. */
+  string netlist_text = 2;
+  bool dry_run = 3;
+  /** Replace a footprint whose shape changed, using the board's own copy. */
+  bool replace_footprints = 4;
+  /** Delete board footprints the netlist no longer has. */
+  bool delete_unused_footprints = 5;
+  /** Update reference, value and other fields from the netlist. */
+  bool update_fields = 6;
+  bool lookup_by_timestamp = 7;
+  /** Footprints to add, keyed by the board reference they belong to. */
+  repeated NetlistFootprint footprints = 8;
+}
+
+/** A footprint the board does not have yet, as its `.kicad_mod` text. */
+message NetlistFootprint {
+  /** Board reference, e.g. "R3". Matched against the netlist's component. */
+  string ref = 1;
+  string text = 2;
+}
+
+/** One line of the updater's report, as the dialog shows it. */
+message NetlistReportLine {
+  /** "error", "warning" or "info". */
+  string severity = 1;
+  string message = 2;
+}
+
+message UpdateFromNetlistResponse {
+  repeated NetlistReportLine lines = 1;
+  int32 errors = 2;
+  int32 warnings = 3;
+  int32 added_footprints = 4;
+  /** Pads whose net changed (or would, on a dry run). */
+  int32 changed_pads = 5;
+  /** Pins the netlist names, for scale: "33 pins, 0 changed". */
+  int32 netlist_pins = 6;
+  int64 version = 7;
 }
 
 /** Which outputs to produce. All false means every kind this engine writes. */
@@ -646,6 +724,7 @@ service EngineService {
   rpc Route(RouteRequest) returns (EditResult);
   rpc AddZone(AddZoneRequest) returns (EditResult);
   rpc FillZones(FillZonesRequest) returns (EditResult);
+  rpc UpdateFromNetlist(UpdateFromNetlistRequest) returns (UpdateFromNetlistResponse);
   rpc Export(ExportRequest) returns (ExportResponse);
   rpc Undo(UndoRequest) returns (UndoResponse);
   rpc Redo(RedoRequest) returns (RedoResponse);

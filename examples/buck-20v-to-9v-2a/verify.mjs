@@ -85,11 +85,15 @@ const kids = (node, name) =>
   Array.isArray(node) ? node.filter((c) => Array.isArray(c) && c[0] === name) : [];
 const kid = (node, name) => kids(node, name)[0];
 
-/** "unconnected-(U1-NC-Pad2)" and "/SW" both mean a net, or none. */
+/**
+ * "unconnected-(U1-NC-Pad2)" means no net. Everything else is compared as
+ * written: the board's nets are the schematic's own path-qualified names, so a
+ * rename — the thing a stale board drifts into — is a failure, not a match.
+ */
 function netName(name) {
   if (!name) return null;
   if (name.startsWith('unconnected-')) return null;
-  return name.replace(/^\//, '');
+  return name;
 }
 
 /** {(ref, pin): net} from a KiCad netlist. */

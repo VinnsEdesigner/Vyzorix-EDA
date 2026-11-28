@@ -28,10 +28,10 @@ would be a second supervisor.
 | `open_document` | Open a board from text; returns a session id and a summary |
 | `list_documents` / `close_document` | What is open, and tidy up |
 | `read_document` | The whole board as KiCad s-expression text |
-| `read_skeleton` | Layers, stackup, settings, nets — a few KB, no items |
+| `read_skeleton` | Layers, stackup, settings, and every net with the **code** an edit needs — a few KB, no items |
 | `read_region` | Items in a rectangle; the cheap way to read a large board |
 | `read_ratsnest` | Unconnected pairs in a region |
-| `add_track` / `add_via` | Add copper |
+| `add_track` / `add_via` | Add copper, on the net you name |
 | `move_items` / `delete_items` | By KiCad UUID |
 | `undo` / `redo` | One tool call is one undo step |
 | `save_document` | The result, as a file would be written |
@@ -39,14 +39,15 @@ would be a second supervisor.
 
 ### Capabilities the engine *solves*
 
-These four are not "apply this operation" — the engine works them out:
+These are not "apply this operation" — the engine works them out:
 
 | | |
 |---|---|
 | `place_footprints` | Place by **reference** ("C101"), not UUID; one undo step for the batch |
-| `route` | Route between two points on a layer — the same interactive router the editor uses, walkaround then shove; a route that cannot arrive leaves the board untouched |
+| `route` | Route between two points on a layer at the width you ask for (0.6 mm for a power run) — the same interactive router the editor uses, walkaround then shove; a route that cannot arrive leaves the board untouched |
 | `add_zone` | A copper zone from an outline |
 | `fill_zones` | Pour copper into every zone |
+| `update_from_netlist` | **Update PCB from Schematic**, and its dry run as a check: every pad gets the net the netlist says, nets the board lacks are added, and a part the board has not got can be sent as `.kicad_mod` text. The dry run is the comparison DRC cannot make — a pad on the wrong net clears perfectly |
 
 `route` is the one that matters most: it means a model can say *"connect these
 two pads"* instead of *"here are forty track segments I computed myself"*.

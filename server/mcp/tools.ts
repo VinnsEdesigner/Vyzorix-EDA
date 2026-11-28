@@ -131,13 +131,17 @@ export function tools(engine: Engine): ToolDef[] {
       name: 'read_skeleton',
       title: 'Read the board skeleton',
       description:
-        "The board's preamble with no items: layers and their names, the stackup, design settings, the net " +
-        'table, the paper size. A few kilobytes, against megabytes for the whole board. Use it to learn the ' +
-        "board's structure cheaply.",
+        "The board's preamble with no items: layers and their names, the stackup, design settings, the paper " +
+        'size, and every net with the code an edit needs and the pad count that says whether it is a rail or ' +
+        'a signal. A few kilobytes, against megabytes for the whole board.',
       inputSchema: { session: sessionArg },
       handler: async ({ session }) => {
         const doc = engine.resolve(session);
-        return text((await engine.client.getSkeleton({ session: doc.session })).text);
+        const sk = await engine.client.getSkeleton({ session: doc.session });
+        const nets = (sk.nets ?? [])
+          .map((n) => `  ${n.code}\t${n.name}\t${n.padCount} pad(s)`)
+          .join('\n');
+        return text(`${sk.text}\nnets (code, name, pads):\n${nets || '  (none)'}`);
       },
     },
     {
@@ -500,6 +504,7 @@ export function tools(engine: Engine): ToolDef[] {
           to: { x: iu(a.toX), y: iu(a.toY) },
           layer: a.layer,
           through: (a.through ?? []).map((p) => ({ x: iu(p.x), y: iu(p.y) })),
+          ...(a.width === undefined ? {} : { width: iu(a.width) }),
         });
         return r.applied > 0
           ? text(`routed on ${a.layer}`)
@@ -553,6 +558,62 @@ export function tools(engine: Engine): ToolDef[] {
         return r.applied > 0 || r.errors.length === 0
           ? text(r.notes.join('; ') || 'filled')
           : fail(r.errors.join('; '));
+      },
+    },
+
+    {
+      name: 'update_from_netlist',
+      title: 'Update the board from the schematic netlist',
+      description:
+        "KiCad's *Update PCB from Schematic*, headless: walk the netlist and give every pad the net the " +
+        'schematic says it has, adding nets the board lacks. `dryRun` runs the same walk and reports the ' +
+        'same lines but writes nothing — that is the check DRC cannot make, because a pad on the wrong net ' +
+        'clears perfectly. A part the board does not have can be supplied as `.kicad_mod` text in ' +
+        '`footprints`, keyed by the reference the netlist uses; without it the part is reported missing.',
+      inputSchema: {
+        session: sessionArg,
+        netlist: z
+          .string()
+          .describe('The KiCad s-expression netlist, as export_schematic writes it.'),
+        dryRun: z.boolean().optional().describe('Report only; change nothing. Default false.'),
+        footprints: z
+          .array(z.object({ ref: z.string(), text: z.string() }))
+          .optional()
+          .describe('Footprints to add, as .kicad_mod text, keyed by reference.'),
+        deleteUnusedFootprints: z
+          .boolean()
+          .optional()
+          .describe('Delete board footprints the netlist no longer has. Default false.'),
+        updateFields: z
+          .boolean()
+          .optional()
+          .describe('Update reference/value fields from the netlist. Default false.'),
+      },
+      handler: async ({
+        session,
+        netlist,
+        dryRun,
+        footprints,
+        deleteUnusedFootprints,
+        updateFields,
+      }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.updateFromNetlist({
+          session: doc.session,
+          netlistText: netlist,
+          dryRun: dryRun ?? false,
+          replaceFootprints: false,
+          deleteUnusedFootprints: deleteUnusedFootprints ?? false,
+          updateFields: updateFields ?? false,
+          lookupByTimestamp: false,
+          footprints: footprints ?? [],
+        });
+        const head =
+          `${dryRun ? 'dry run: ' : ''}${r.netlistPins} pin(s) in the netlist, ` +
+          `${r.changedPads} pad(s) ${dryRun ? 'would change' : 'changed'}, ` +
+          `${r.addedFootprints} footprint(s) added, ${r.errors} error(s), ${r.warnings} warning(s)`;
+        const lines = r.lines.map((l) => `  ${l.severity}: ${l.message}`).join('\n');
+        return text(lines ? `${head}\n${lines}` : head);
       },
     },
 

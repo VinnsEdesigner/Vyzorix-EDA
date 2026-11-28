@@ -46,6 +46,7 @@ import {
   type Session,
 } from './sessions.js';
 import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
+import { updateFromNetlist } from './netlist_update.js';
 import { exportDrill, exportGerbers, exportPosition, exportStep, exportVrml } from './exporters.js';
 import {
   schematicBomOutput,
@@ -64,6 +65,17 @@ import {
   serializeSchematicSession,
   summariseSchematic,
 } from './schematic.js';
+
+/**
+ * The net code an edit asked for, or 0 when the board has no such net.
+ *
+ * A code that names nothing is worse than no code: it makes copper that looks
+ * connected and is not, which is exactly what the ratsnest then reports at the
+ * far end of the board. Falling back to 0 says "no net" plainly.
+ */
+function wantedNetCode(aBoard: Session['board'], aCode: number): number {
+  return aCode > 0 && aBoard.GetNetInfo().GetNetItem(aCode) ? aCode : 0;
+}
 
 /** A running or finished job. */
 interface Job {
@@ -310,7 +322,26 @@ export function createEngineService(store: SessionStore) {
       if (s.kind !== 1 /* DOCUMENT_KIND_PCB */) {
         throw new ConnectError('GetSkeleton is PCB-only so far', Code.Unimplemented);
       }
-      return { text: skeletonText(s), version: BigInt(s.version) };
+
+      // Nets, with the code an edit needs and the pad count that says whether a
+      // net is a rail or a signal. The text cannot carry them: a skeleton board
+      // has no items, and nets come from pads.
+      const padCounts = new Map<number, number>();
+      for (const fp of s.board.Footprints()) {
+        for (const pad of fp.Pads()) {
+          const code = pad.GetNetCode();
+          if (code > 0) padCounts.set(code, (padCounts.get(code) ?? 0) + 1);
+        }
+      }
+      const nets = [...s.board.GetNetInfo()]
+        .filter((n) => n.GetNetCode() > 0)
+        .map((n) => ({
+          code: n.GetNetCode(),
+          name: n.GetNetname(),
+          padCount: padCounts.get(n.GetNetCode()) ?? 0,
+        }));
+
+      return { text: skeletonText(s), version: BigInt(s.version), nets };
     },
 
     async getRatsnest(req) {
@@ -365,6 +396,7 @@ export function createEngineService(store: SessionStore) {
         { x: Number(req.to?.x ?? 0n), y: Number(req.to?.y ?? 0n) },
         req.layer,
         req.through.map((p) => ({ x: Number(p.x), y: Number(p.y) })),
+        req.width === undefined ? undefined : Number(req.width),
       );
       s.version += out.applied;
       s.modified ||= out.applied > 0;
@@ -393,6 +425,23 @@ export function createEngineService(store: SessionStore) {
       s.version += out.applied;
       s.modified ||= out.applied > 0;
       return out;
+    },
+
+    async updateFromNetlist(req) {
+      const s = store.get(req.session);
+      const out = updateFromNetlist(s.frame, s.board, req.netlistText, {
+        dryRun: req.dryRun,
+        replaceFootprints: req.replaceFootprints,
+        deleteUnusedFootprints: req.deleteUnusedFootprints,
+        updateFields: req.updateFields,
+        lookupByTimestamp: req.lookupByTimestamp,
+        footprints: req.footprints.map((f) => ({ ref: f.ref, text: f.text })),
+      });
+      if (!req.dryRun) {
+        s.version += 1;
+        s.modified = true;
+      }
+      return { ...out, version: BigInt(s.version) };
     },
 
     async saveSchematic(req) {
@@ -522,6 +571,7 @@ export function createEngineService(store: SessionStore) {
           }
         } else if (which === 'addTrack' && op.op.value) {
           const t = new PCB_TRACK(s.board);
+          t.SetNetCode(wantedNetCode(s.board, op.op.value.net), true);
           t.SetStart({
             x: Number(op.op.value.start?.x ?? 0n),
             y: Number(op.op.value.start?.y ?? 0n),
@@ -536,6 +586,7 @@ export function createEngineService(store: SessionStore) {
           upserted.push({ id: { value: t.m_Uuid }, text: itemText(t), type: 'track' });
         } else if (which === 'addVia' && op.op.value) {
           const v = new PCB_VIA(s.board);
+          v.SetNetCode(wantedNetCode(s.board, op.op.value.net), true);
           v.SetPosition({
             x: Number(op.op.value.at?.x ?? 0n),
             y: Number(op.op.value.at?.y ?? 0n),

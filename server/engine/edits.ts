@@ -135,8 +135,16 @@ export function routeBetween(
   to: IuPoint,
   layer: string,
   through: readonly IuPoint[] = [],
+  width?: number,
 ): EditOutcome {
   const board = s.board;
+
+  // The router reads its clearances from the netclass width, so a caller asking
+  // for a 2 A run has to go in there: setting the width on the tracks
+  // afterwards would leave the clearance check disagreeing with the copper.
+  const netclass = board.GetDesignSettings().m_NetSettings.GetDefaultNetclass();
+  const previousWidth = netclass.GetTrackWidth();
+  if (width !== undefined && width > 0) netclass.SetTrackWidth(width);
 
   const arrivedAt = (at: IuPoint) => {
     const pad = findPadAt(board, at);
@@ -162,6 +170,8 @@ export function routeBetween(
     arrivedAt(to),
     through,
   );
+
+  if (width !== undefined && width > 0) netclass.SetTrackWidth(previousWidth);
 
   return r.ok
     ? { applied: 1, errors: [], notes: [] }

@@ -85,6 +85,21 @@ export class SERVER_PCB_FRAME extends PCB_BASE_EDIT_FRAME {
   GetPcbNewSettings(): PCBNEW_SETTINGS {
     return this.settings;
   }
+
+  /**
+   * `PCB_EDIT_FRAME::ExchangeFootprint`, which the netlist updater calls to
+   * replace a footprint whose shape changed. Swapping one is the footprint
+   * editor's job — it rewrites pads, fields and 3D models against a dialog —
+   * and the engine has no library to swap one *from*. The updater only reaches
+   * this when a loader hands it a footprint, so it staying unreachable is what
+   * makes the netlist update safe to run headless.
+   */
+  ExchangeFootprint(): never {
+    throw new Error(
+      'the engine cannot exchange footprints: it has no footprint library, and the ' +
+        'replacement would rewrite pads and fields against a library shape it cannot see',
+    );
+  }
 }
 
 /** One open document. */

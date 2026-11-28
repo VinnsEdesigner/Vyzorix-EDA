@@ -35,6 +35,22 @@ Vyzorix EDA is a fork of ZiroEDA Designer. The fork changes:
 - **Rebranded** to Vyzorix EDA, including the `@vyzorix/*` package scope.
 
 ### Added
+- **The engine can update the board from the schematic netlist**, which is the step that
+  was missing: `UpdateFromNetlist` runs KiCad's own `BOARD_NETLIST_UPDATER` headless — every
+  pad gets the net the netlist names, nets the board lacks are added, footprints are linked
+  to their symbols, and a part the board has not got can be supplied as `.kicad_mod` text.
+  With `dry_run` it is the comparison DRC cannot make, because a pad on the wrong net clears
+  perfectly. MCP exposes it as `update_from_netlist`.
+- **`read_skeleton` now lists the board's nets** with the code an edit needs and a pad
+  count, so a caller no longer has to guess a net code — before this, `add_track` had to be
+  given a number nothing would tell you.
+- **`add_track` and `add_via` carry the net they were given.** They silently dropped it,
+  so every track an API caller laid down came back netless and the ratsnest could not see
+  it. A code the board does not have now means "no net" rather than a phantom net.
+- **`route` takes a width.** It routed at the netclass width and nothing else, which is
+  0.25 mm — unusable for a power path. The width goes into the netclass the router reads
+  its clearances from, so the clearance check agrees with the copper rather than lagging
+  behind it.
 - **The 20 V to 9 V, 2 A buck example now actually builds.** `examples/buck-20v-to-9v-2a`
   carries a routed, connected board: 13 footprints (C3 and C5 were missing, and the EN
   divider R3/R4 is new), 41 track segments and 6 stitching vias on F.Cu, a filled B.Cu
