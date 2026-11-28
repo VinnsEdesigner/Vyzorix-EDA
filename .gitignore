@@ -32,3 +32,6 @@ tools/demos/index.json*.bak
 server/engine/bundle.cjs
 server/engine/zstd.wasm
 server/logs/
+
+# The MCP server bundle, produced by `pnpm mcp:build`.
+server/mcp/bundle.mjs
