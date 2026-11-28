@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/project/buck-20v-to-9v-2a.kicad_sch")
-		(date "2026-11-28T20:57:57")
+		(date "2026-11-28T21:10:32")
 		(tool "Eeschema dev")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "05ead073-15d3-5ed3-85dc-0f6c4ed2df8f")
+			(tstamps "fcba82c8-a55f-5c98-9e6b-9a5f90683e5e")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eca3f001-8624-512d-b66c-e60d457b4d2b")
+			(tstamps "183d1849-45c8-54f3-b1b7-718b1c7c2ed7")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e122b4fa-527f-543f-8be8-31983c5fdcd7")
+			(tstamps "2a795261-ba6c-59c2-9b47-772d8950423e")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5a3c8202-e093-504d-8fbf-22220be264e8")
+			(tstamps "4825d843-9402-51d4-850d-c892cc5a3423")
 			(units
 				(unit
 					(name "A")
@@ -309,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c890c572-fbea-5342-938e-d220bb14e5e6")
+			(tstamps "a801ff0c-7b41-57d2-865c-ab91006b5913")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9c543fb2-cf61-545f-9fff-87bf836e8c31")
+			(tstamps "9181763e-d6d4-55bf-9ae5-96c665bc58b4")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "777759f7-9424-55f6-ae6e-e78a643c752b")
+			(tstamps "e5afaf4e-2218-565b-a587-ea8bfac145cd")
 			(units
 				(unit
 					(name "A")
@@ -471,7 +471,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0b2d6449-aacf-5d57-95cd-6e1f4445beb0")
+			(tstamps "f64e4db7-8543-5ca6-9014-ab635156627b")
 			(units
 				(unit
 					(name "A")
@@ -525,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6bd69e78-2fad-5a62-8098-5814062e05f1")
+			(tstamps "e15bb113-cd51-55c9-a2cf-f8596c12c0f2")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +579,115 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "08a02dda-01ae-54cd-b23d-20543d9006ff")
+			(tstamps "ce85f638-a49f-50cb-b78c-599307acc3b6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(datasheet "~")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "buck-20v-to-9v-2a")
+			)
+			(property
+				(name "Sheetfile")
+				(value "buck-20v-to-9v-2a.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed7b3350-c2d6-533f-8a62-d75546549ebe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "20k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(datasheet "~")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "buck-20v-to-9v-2a")
+			)
+			(property
+				(name "Sheetfile")
+				(value "buck-20v-to-9v-2a.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d2eedff4-ee3b-5835-ab30-6921e7905f6e")
 			(units
 				(unit
 					(name "A")
@@ -633,7 +741,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "06d5641b-f5f8-5336-820c-37418c6fc127")
+			(tstamps "2b283af5-382b-5c6c-891a-207db8b86658")
 			(units
 				(unit
 					(name "A")
@@ -951,6 +1059,27 @@
 		)
 		(net
 			(code "2")
+			(name "/ENA")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "EN_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "3")
 			(name "/FB")
 			(class "Default")
 			(node
@@ -968,61 +1097,6 @@
 				(pin "4")
 				(pinfunction "VSENSE_4")
 				(pintype "input")
-			)
-		)
-		(net
-			(code "3")
-			(name "/GND")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "6")
-				(pinfunction "GND_6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U1")
-				(pin "9")
-				(pinfunction "GNDPAD_9")
-				(pintype "power_in")
 			)
 		)
 		(net
@@ -1069,10 +1143,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U1")
-				(pin "5")
-				(pinfunction "EN_5")
-				(pintype "input")
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -1115,6 +1188,66 @@
 		)
 		(net
 			(code "7")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "GNDPAD_9")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "8")
 			(name "unconnected-(U1-NC-Pad2)")
 			(class "Default")
 			(node
@@ -1125,7 +1258,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "9")
 			(name "unconnected-(U1-NC-Pad3)")
 			(class "Default")
 			(node

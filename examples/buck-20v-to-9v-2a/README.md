@@ -9,6 +9,9 @@ is checked by the script in this folder — see [Verification](#verification).
                  500 kHz       │
                                ├── D1 B340A (catch, cathode to SW)
                                └── C3 100 nF (bootstrap, BOOT to SW)
+
+EN ── R3 100k ──┬── R4 20k ── GND      (20 V in gives 3.3 V at ENA)
+                └── U1 pin 5
 ```
 
 ## The controller: TPS5430DDA
@@ -40,6 +43,10 @@ thermal problem on a 2-layer board.
   `R1/R2 = 9/1.221 − 1 = 6.371`. With R2 = 10 k, R1 = 63.71 k → the E96 value
   **63.4 k** gives `Vout = 1.221 × (1 + 6.34) = 8.96 V`, 0.4 % low.
 - **Input capacitance** 10 µF ceramic at the VIN pin.
+- **Enable divider** R3/R4 = 100 k/20 k. ENA is rated 7 V absolute maximum and
+  the part has an internal 1.5 MΩ pull-up, so it is driven from a divider rather
+  than tied to the 20 V rail: 3.33 V at 20 V in, 6.0 V at the 36 V limit,
+  against a 1.3 V rising threshold. The divider draws 167 µA.
 - **Bootstrap capacitor** 100 nF between BOOT (pin 1) and PH (pin 8). The
   datasheet is explicit that the gate-drive bias comes "from a bootstrap
   capacitor connected from the BOOT to PH pins"; its figures use 10 nF and 100 nF
@@ -59,11 +66,27 @@ thermal problem on a 2-layer board.
 | L1 | 22 µH | Inductor_SMD:L_Bourns_SRP6060FA |
 | R1 | 63.4 k | Resistor_SMD:R_0603_1608Metric |
 | R2 | 10 k | Resistor_SMD:R_0603_1608Metric |
+| R3 | 100 k | Resistor_SMD:R_0603_1608Metric |
+| R4 | 20 k | Resistor_SMD:R_0603_1608Metric |
 | J1, J2 | VIN / VOUT | Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical |
 
 The schematic's `Value` and `Footprint` fields carry the same strings; the BOM
 (`buck-20v-to-9v-2a.csv`) is exported from them and groups the two 22 µF parts
 the way `kicad-cli` does.
+
+## Schematic
+
+One sheet, drawn with continuous wires rather than label stubs, so the drawing
+reads as a circuit: the VIN rail runs from J1 across C1 and R3 into pin 7, the
+enable divider taps that rail and drives pin 5, the bootstrap capacitor sits
+above the package between BOOT and the switch node, and the output rail runs
+L1 → C4 → C5 → J2 → R1 with the feedback tap returning along the bottom to
+VSENSE. Grounds are power symbols, not labels. Six net labels (VIN, ENA, BOOT,
+SW, VOUT, FB) sit on those wires so the nets keep the names the board uses —
+`Update PCB from Schematic` matches nets by name.
+
+U1's two NC pins carry no-connect flags. Three PWR_FLAGs (VIN, VOUT, GND) tell
+ERC the rails are driven.
 
 ## Layout
 
@@ -76,6 +99,7 @@ the way `kicad-cli` does.
 | **Switch node** | U1 pin 8 → L1 pin 1 is one 8.3 mm track at 0.6 mm; D1's cathode and C3's SW end tap off it, 18.4 mm of copper in the whole net. D1's anode drops to the plane by a via beside the diode. |
 | **Bootstrap** | C3 sits above the package, its two pads reached by 0.25 mm tracks up from BOOT (pin 1) and up from SW (pin 8), so the loop stays local and never crosses the switch node. |
 | **Feedback** | R1/R2 sit beside the FB pin and the FB net is 23.6 mm of 0.25 mm track, routed down and around the divider and never under the switch node. The sense line is a separate 0.25 mm trace taken from the output-capacitor node and routed along the top edge, away from SW. |
+| **Enable** | R3 and R4 sit below the EN pin: R3's VIN end taps the VIN bus where it passes, and the divider's centre node is 8.2 mm of 0.25 mm track into pin 5. R4's ground end drops to the plane by a via. |
 | **Ground** | B.Cu plane with thermal reliefs; every SMD ground pad gets a 0.8/0.4 mm via beside it, and U1's exposed pad already carries eight thermal vias in the footprint. |
 | **Widths** | 0.6 mm on VIN, VOUT, SW and the ground stubs; 0.25 mm on FB, BOOT and the sense line. |
 
@@ -84,10 +108,10 @@ the way `kicad-cli` does.
 | file | what it is |
 |---|---|
 | `buck-20v-to-9v-2a.kicad_sch` | the schematic, with library symbols embedded |
-| `buck-20v-to-9v-2a.kicad_pcb` | the board: 11 footprints, 34 track segments, 5 vias, filled B.Cu GND pour, outline |
+| `buck-20v-to-9v-2a.kicad_pcb` | the board: 13 footprints, 41 track segments, 6 vias, filled B.Cu GND pour, outline |
 | `gerbers/` | copper, mask, silk, paste, fab and outline Gerbers, Excellon drill, drill maps and `.gbrjob` |
 | `buck.wrl` | the board as VRML (3D, from the board geometry) |
-| `buck.step` | the board as a STEP AP214 solid — board and pads only; the part models come from the KiCad library, which is not on this machine |
+| `buck.step` | the board outline as an AP214 solid (the substrate only: the part models come from the KiCad library, which is not on this machine) |
 | `buck-20v-to-9v-2a.svg` | the schematic drawing, vector |
 | `buck-20v-to-9v-2a.pdf` | the schematic drawing, PDF |
 | `buck-20v-to-9v-2a.net` | KiCad s-expression netlist (what "Update PCB from Schematic" reads) |
@@ -103,8 +127,8 @@ node examples/buck-20v-to-9v-2a/verify.mjs
 ```
 
 ```
-netlist pins: 29, board pads: 29
-engine: {"footprintCount":11,"trackCount":39,"zoneCount":1,"netCount":7,"copperLayers":2}
+netlist pins: 33, board pads: 33
+engine: {"footprintCount":13,"trackCount":47,"zoneCount":1,"netCount":8,"copperLayers":2}
 ratsnest: 0 unconnected pair(s)
 DRC: 0 finding(s)
 ERC: 0 finding(s) beyond the missing symbol library table
@@ -113,7 +137,7 @@ PASS: netlist, connectivity and design rules agree
 
 What each line is worth:
 
-- **netlist against board** — 29 pins on each side, matching pad for pad. This is
+- **netlist against board** — 33 pins on each side, matching pad for pad. This is
   the check that catches a board left behind by a schematic change; DRC cannot
   see it.
 - **ratsnest 0** — every net is physically connected, including GND through the
@@ -121,7 +145,7 @@ What each line is worth:
   pad on F.Cu reaches a B.Cu plane through a via only once the pour exists.
 - **DRC 0** — the engine's own design-rule check: clearance, shorts, track
   crossings, dangling track ends, courtyard and silkscreen rules. (`trackCount`
-  in the engine's summary counts vias as tracks: 34 + 5 = 39.)
+  in the engine's summary counts vias as tracks: 41 + 6 = 47.)
 - **ERC 0 beyond `lib_symbol_issues`** — headless there is no symbol library
   table, so each symbol reports that. Nothing else fires: no unconnected pin, no
   power-net conflict, no missing driver. U1's two NC pins carry explicit
@@ -158,13 +182,20 @@ route takes the netclass default; a 2 A power path needs 0.6 mm. The copper here
 is therefore added with `add_track`, which does carry a width, and the router's
 own arrival check is exercised by the qa suite rather than by this board.
 
-**ENA is tied to VIN, which the datasheet's own figure does.** The absolute
-maximum table rates ENA at 7 V, and this design applies 20 V to it — exactly as
-TI's Figure 7-9 ("10-35 V input") does. The pin has an internal 1.5 MΩ pull-up
-and the datasheet says it may be left floating, so the intent is clearly that it
-sits at VIN. A divider (two 0603s) would remove the discrepancy; it is not in
-this BOM, and this note is here so the decision is visible rather than
-accidental.
+**ENA was tied to VIN at first, which the datasheet's own figure does.** The
+absolute maximum table rates ENA at 7 V, and the earlier version applied 20 V to
+it — exactly as TI's Figure 7-9 ("10-35 V input") does, because the pin has an
+internal 1.5 MΩ pull-up and may be left floating. It now has a 100 k/20 k divider
+instead, so ENA sees 3.3 V and stays inside its rating at any input up to 36 V.
+Two 0603s and one routed node; the old arrangement would have worked only if the
+7 V line is a stale spec.
+
+**The sheet was redrawn, not just re-labelled.** The first version connected
+every pin through a 2.5 mm stub and a net label: electrically right, and
+unreadable — the parts looked unwired. The redraw draws continuous wires and
+power symbols, keeps six labels on the rails for net naming, and was accepted
+only because the exported netlist came out identical to the one before it,
+net for net, pin for pin.
 
 ## Regenerating
 

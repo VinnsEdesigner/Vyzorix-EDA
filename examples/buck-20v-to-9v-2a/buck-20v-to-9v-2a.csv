@@ -9,4 +9,6 @@
 "L1","22uH","Inductor_SMD:L_Bourns_SRP6060FA","1",""
 "R1","63.4k","Resistor_SMD:R_0603_1608Metric","1",""
 "R2","10k","Resistor_SMD:R_0603_1608Metric","1",""
+"R3","100k","Resistor_SMD:R_0603_1608Metric","1",""
+"R4","20k","Resistor_SMD:R_0603_1608Metric","1",""
 "U1","TPS5430DDA","Package_SO:TI_SO-PowerPAD-8_ThermalVias","1",""

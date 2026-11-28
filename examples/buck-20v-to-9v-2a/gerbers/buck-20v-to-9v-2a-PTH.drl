@@ -1,7 +1,7 @@
 M48
-; DRILL file Vyzorix EDA dev date 2026-11-28T20:57:57
+; DRILL file Vyzorix EDA dev date 2026-11-28T21:10:32
 ; FORMAT={-:-/ absolute / metric / decimal}
-; #@! TF.CreationDate,2026-11-28T20:57:57+00:00
+; #@! TF.CreationDate,2026-11-28T21:10:32+00:00
 ; #@! TF.GenerationSoftware,Vyzorix EDA,Vyzorix EDA,dev
 ; #@! TF.FileFunction,Plated,1,2,PTH
 FMAT,2
@@ -26,6 +26,7 @@ X34.6Y-22.7
 X34.6Y-23.8
 T2
 X28.2Y-9.175
+X34.3Y-29.5
 X44.2Y-14.0
 X45.2Y-27.0
 X57.0Y-15.9

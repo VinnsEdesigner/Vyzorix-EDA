@@ -36,13 +36,17 @@ Vyzorix EDA is a fork of ZiroEDA Designer. The fork changes:
 
 ### Added
 - **The 20 V to 9 V, 2 A buck example now actually builds.** `examples/buck-20v-to-9v-2a`
-  carries a routed, connected board: 11 footprints (C3 and C5 were missing), 34 track
-  segments and 5 stitching vias on F.Cu, a filled B.Cu ground pour, no unconnected net and
-  no DRC finding. The bootstrap capacitor is on BOOT-to-SW as the TPS5430 requires (it was
-  on BOOT-to-GND), the schematic's NC pins carry no-connect flags, and
-  `node examples/buck-20v-to-9v-2a/verify.mjs` re-checks netlist against board, ratsnest,
-  DRC and ERC in one command. The fabrication set, netlist, BOM, schematic SVG/PDF, VRML
-  and STEP were regenerated from those files.
+  carries a routed, connected board: 13 footprints (C3 and C5 were missing, and the EN
+  divider R3/R4 is new), 41 track segments and 6 stitching vias on F.Cu, a filled B.Cu
+  ground pour, no unconnected net and no DRC finding. The bootstrap capacitor is on
+  BOOT-to-SW as the TPS5430 requires (it was on BOOT-to-GND), ENA is driven by a 100 k/20 k
+  divider instead of sitting at 20 V against a 7 V absolute maximum, the schematic's NC
+  pins carry no-connect flags, and `node examples/buck-20v-to-9v-2a/verify.mjs` re-checks
+  netlist against board, ratsnest, DRC and ERC in one command. The sheet itself was redrawn
+  with continuous wires and ground symbols — the old one connected every pin through a
+  stub and a net label, which was correct and unreadable — and the exported netlist is
+  unchanged by that redraw, net for net and pin for pin. Fabrication set, netlist, BOM,
+  schematic SVG/PDF, VRML and STEP were regenerated from those files.
 - **Vyzorix EDA offers its own translation when the browser is translating the page.** If you
   use Chrome's "Translate this page" and Vyzorix EDA has that language (it ships all of KiCad's
   translations, Thai among them), a bar offers to switch to it: KiCad's own wording instead
