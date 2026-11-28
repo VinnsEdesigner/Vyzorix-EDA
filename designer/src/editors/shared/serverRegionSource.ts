@@ -48,6 +48,9 @@ type Bounds = { x: number; y: number; w: number; h: number };
 
 /** A session kept open for the life of one board. */
 let current: RemoteDocument | null = null;
+/** The digest `current` was opened for, so the same board is not reopened. */
+let currentHash = '';
+
 
 /** Open a session for this board and install the region source for it. */
 export async function installRegionSource(
@@ -58,9 +61,17 @@ export async function installRegionSource(
 ): Promise<boolean> {
   if (!engineUrl) return false;
 
-  // One board at a time: a second open replaces the first, and the old session
-  // is closed rather than left holding memory until the server's LRU drops it.
+  // One board at a time -- but the *same* board must not be closed and reopened.
+  //
+  // The editor re-renders on every edit and hands a new `text`, and a session
+  // torn down per keystroke would re-upload the board each time. So a request
+  // for content the current session already holds is a no-op, and the hash is
+  // what says so -- the same digest the server caches on.
+  const hash = await sha256HexOf(boardText);
+  if (current && currentHash === hash) return true;
+
   await closeRegionSource();
+  currentHash = hash;
 
   try {
     current = await openRemote(
@@ -73,6 +84,7 @@ export async function installRegionSource(
   } catch (e) {
     console.warn('region source: could not open the board on the engine', e);
     current = null;
+    currentHash = '';
     return false;
   }
 
@@ -126,5 +138,15 @@ export async function closeRegionSource(): Promise<void> {
   setRegionSource(null);
   const d = current;
   current = null;
+  currentHash = '';
   await d?.close().catch(() => {});
+}
+
+/** SHA-256 of a string, hex. The same digest the engine caches sessions on. */
+async function sha256HexOf(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as ArrayBuffer);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 }

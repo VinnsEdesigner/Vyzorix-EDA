@@ -126,17 +126,19 @@ export function createEngineService(store: SessionStore) {
 
   const impl: ServiceImpl<typeof EngineService> = {
     async openDocument(req) {
-      const { session, notices } = await store.open({
+      const { session, notices, reused } = await store.open({
         kind: req.kind,
         fileName: req.fileName,
         text: req.text,
         projectText: req.projectText || undefined,
         rulesText: req.rulesText || undefined,
+        contentHash: req.contentHash || undefined,
       });
       const sum = summarise(session);
       return {
         session: session.id,
         notices,
+        reused,
         summary: {
           kind: session.kind,
           fileName: session.fileName,

@@ -104,6 +104,8 @@ export interface Session {
    */
   connectivity: CONNECTIVITY_DATA | null;
   connectivityStamp: number;
+  /** The digest this session was opened for, or '' when the client sent none. */
+  contentHash: string;
 }
 
 /** What `open` needs, mirroring `OpenDocumentRequest`. */
@@ -113,6 +115,14 @@ export interface OpenInput {
   text: string;
   projectText?: string;
   rulesText?: string;
+  /**
+   * A digest of `text`, hex.
+   *
+   * The cache key. `text` may be empty when this names a session the store
+   * still holds -- that is the whole point: a re-open costs a few hundred bytes
+   * instead of the board.
+   */
+  contentHash?: string;
 }
 
 let codecReady: Promise<void> | null = null;
@@ -131,12 +141,36 @@ function ensureCodec(): Promise<void> {
  */
 export class SessionStore {
   private readonly sessions = new Map<string, Session>();
+  /** content key -> session id, so a re-open finds the board it already has. */
+  private readonly byContent = new Map<string, string>();
   private clock = 0;
 
   /** Load a document and hand back its session. */
-  async open(input: OpenInput): Promise<{ session: Session; notices: string[] }> {
+  async open(input: OpenInput): Promise<{ session: Session; notices: string[]; reused: boolean }> {
     await ensureCodec();
     const notices: string[] = [];
+
+    // A re-open of a document the store still holds costs nothing: no parse,
+    // no upload. Keyed by content digest because a browser tab cannot be relied
+    // on to keep a session id across a reload, and the bytes can.
+    const key = input.contentHash ? `${input.kind}:${input.contentHash}` : null;
+    if (key) {
+      const held = this.sessions.get(this.byContent.get(key) ?? '');
+      if (held) {
+        held.touched = ++this.clock;
+        return { session: held, notices, reused: true };
+      }
+      if (input.text === '') {
+        // Claimed a held session, sent no bytes, and there is none. This is an
+        // ordinary outcome -- the client probes first and sends the bytes when
+        // the answer is no -- so it is `not_found`, not an error the client
+        // should treat as a fault or log.
+        throw new ConnectError(
+          'open: no session holds this content_hash; send the document text',
+          Code.NotFound,
+        );
+      }
+    }
 
     // Only boards are implemented so far. The contract carries the other kinds
     // because a client should not have to change when they arrive; a call for
@@ -171,7 +205,10 @@ export class SessionStore {
       touched: ++this.clock,
       connectivity: null,
       connectivityStamp: -1,
+      contentHash: input.contentHash ?? '',
     };
+
+    if (key) this.byContent.set(key, session.id);
 
     this.evictIfNeeded();
     this.sessions.set(session.id, session);
@@ -186,6 +223,8 @@ export class SessionStore {
   }
 
   close(id: string): void {
+    const s = this.sessions.get(id);
+    if (s?.contentHash) this.byContent.delete(`${s.kind}:${s.contentHash}`);
     this.sessions.delete(id);
   }
 
@@ -198,6 +237,7 @@ export class SessionStore {
       }
       if (!oldest) return;
       this.sessions.delete(oldest.id);
+      if (oldest.contentHash) this.byContent.delete(`${oldest.kind}:${oldest.contentHash}`);
     }
   }
 

@@ -57,6 +57,22 @@ export const engineRemote = Boolean(engineUrl);
 
 let client: Client<typeof EngineService> | null = null;
 
+/**
+ * SHA-256 of the board text, hex.
+ *
+ * The session cache key. Same bytes, same session -- which is what lets a
+ * re-open skip the upload entirely. Not a security boundary: it says which
+ * document is wanted, and a server that could be lied to about that already has
+ * the bytes.
+ */
+async function contentHash(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as ArrayBuffer);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 /** The RPC client, or null when no server is configured. */
 export function engineClient(): Client<typeof EngineService> | null {
   if (!engineUrl) return null;
@@ -128,13 +144,34 @@ export async function openRemote(
   const c = engineClient();
   if (!c) throw new Error('openRemote: no engine server configured (VITE_ENGINE_URL)');
 
-  const opened: OpenDocumentResponse = await c.openDocument({
+  const hash = await contentHash(text);
+
+  // Ask first with the digest alone. The server either still holds the board --
+  // in which case this open costs a few hundred bytes and no parse -- or it
+  // does not, and the text goes on the second call.
+  //
+  // Two round trips on a cold open is the price of never sending 3.2 MB that
+  // the server already has. On the same machine that is microseconds; across a
+  // network it is one RTT, against seconds of upload.
+  let opened = await c.openDocument({
     kind,
     fileName,
-    text,
+    text: '',
     projectText: projectText ?? '',
     rulesText: rulesText ?? '',
-  });
+    contentHash: hash,
+  }).catch(() => null); // a miss is `not_found`: send the bytes instead
+
+  if (!opened?.reused) {
+    opened = await c.openDocument({
+      kind,
+      fileName,
+      text,
+      projectText: projectText ?? '',
+      rulesText: rulesText ?? '',
+      contentHash: hash,
+    });
+  }
 
   const session = opened.session;
 

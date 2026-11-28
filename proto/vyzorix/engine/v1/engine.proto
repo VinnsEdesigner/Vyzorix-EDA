@@ -93,18 +93,43 @@ message Diagnostic {
 message OpenDocumentRequest {
   DocumentKind kind = 1;
   string file_name = 2;
-  /** The document text itself (`.kicad_pcb`, `.kicad_sch`, ...). */
+  /**
+   * The document text itself (`.kicad_pcb`, `.kicad_sch`, ...).
+   *
+   * Empty on a *re-open*: when `content_hash` names a session the server still
+   * holds, the text is not needed and the client does not send it. That is the
+   * difference between 3.2 MB and a few hundred bytes on every open after the
+   * first, which is what makes an off-device engine viable at all.
+   */
   string text = 3;
   /** The project's `.kicad_pro`, when the caller has one. */
   string project_text = 4;
   /** The project's `.kicad_dru` (custom design rules), when it has one. */
   string rules_text = 5;
+  /**
+   * A digest of `text`, hex. Required when `text` is empty.
+   *
+   * The client computes it; the server never has the bytes to check it against
+   * on a cache hit, so this is a *claim* about which document is wanted. A
+   * server that kept sessions by id alone would need the client to remember the
+   * id across a reload, which a browser tab cannot be relied on to do; the
+   * digest survives anything the bytes survive.
+   */
+  string content_hash = 6;
 }
 
 message OpenDocumentResponse {
   string session = 1;
   DocumentSummary summary = 2;
   repeated string notices = 3;
+  /**
+   * True when this open reused a session the server already held.
+   *
+   * The client sends no board text when it expects this; a false where it
+   * expected true means the server evicted the session and the client has to
+   * send the bytes after all.
+   */
+  bool reused = 4;
 }
 
 message DocumentSummary {
