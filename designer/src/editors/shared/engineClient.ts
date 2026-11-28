@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Vyzorix EDA and contributors.
+/**
+ * The browser's client for the engine server.
+ *
+ * ### What it does and does not do
+ *
+ * It calls the RPC surface in `proto/vyzorix/engine/v1/engine.proto`. It does
+ * **not** replace the local engine: with no `VITE_ENGINE_URL` the app uses the
+ * in-browser engine exactly as before, and nothing here is constructed. The two
+ * are alternatives chosen at startup, not a migration in progress, so a build
+ * with no server behaves identically to the build before this file existed.
+ *
+ * ### Why Connect's JSON protocol here
+ *
+ * `createConnectTransport` with `useBinaryFormat: false` speaks Connect's
+ * JSON over plain HTTP/1.1, which means no `Content-Type` negotiation, no
+ * proxy, and a request you can reproduce with `curl`. Binary protobuf is a
+ * one-line change (`useBinaryFormat: true`) when payload size starts to
+ * matter -- `GetRegion` on a large board is the case that will.
+ *
+ * ### What the client is for
+ *
+ * The expensive, infrequent work: DRC, ERC, export, and opening a document
+ * large enough that parsing it in the browser is the thing that hurts. The
+ * interactive edit loop stays local, because a drag that waits for a round trip
+ * is worse than a drag that does not.
+ */
+
+import { createClient, type Client } from '@connectrpc/connect';
+import { createConnectTransport } from '@connectrpc/connect-web';
+import {
+  DocumentKind,
+  EngineService,
+  type DocumentSummary,
+  type DrcResult,
+  type EditOperation,
+  type JobStatus,
+  type OpenDocumentResponse,
+} from '../../gen/vyzorix/engine/v1/engine_pb.js';
+
+/** Where the engine is, or undefined when this build has no server. */
+export const engineUrl: string | undefined = import.meta.env.VITE_ENGINE_URL as string | undefined;
+
+/** True when a server is configured. */
+export const engineRemote = Boolean(engineUrl);
+
+let client: Client<typeof EngineService> | null = null;
+
+/** The RPC client, or null when no server is configured. */
+export function engineClient(): Client<typeof EngineService> | null {
+  if (!engineUrl) return null;
+  client ??= createClient(
+    EngineService,
+    createConnectTransport({ baseUrl: engineUrl, useBinaryFormat: false }),
+  );
+  return client;
+}
+
+/** An open document on the server, with the calls that act on it. */
+export interface RemoteDocument {
+  session: string;
+  summary: DocumentSummary;
+  /** Apply a batch of edits as one undo step. */
+  applyEdits(operations: EditOperation[], label: string, baseVersion: bigint): Promise<{
+    version: bigint;
+    upserted: { id?: { value: string }; text: string; type: string }[];
+    removed: { value: string }[];
+  }>;
+  undo(): Promise<boolean>;
+  redo(): Promise<boolean>;
+  /** The document as text, as File > Save writes it. */
+  save(): Promise<string>;
+  /**
+   * Run DRC to completion and return the diagnostics.
+   *
+   * Polls with `onProgress` so a caller can show the phase the engine is in --
+   * on a 3 MB board this took 44 seconds in a browser worker, and a caller that
+   * cannot say what is happening for that long has a frozen-looking app.
+   */
+  runDrc(onProgress?: (s: JobStatus) => void): Promise<DrcResult>;
+  close(): Promise<void>;
+}
+
+/** Open a board on the server. Throws when no server is configured. */
+export async function openRemote(
+  kind: DocumentKind,
+  fileName: string,
+  text: string,
+  projectText?: string,
+  rulesText?: string,
+): Promise<RemoteDocument> {
+  const c = engineClient();
+  if (!c) throw new Error('openRemote: no engine server configured (VITE_ENGINE_URL)');
+
+  const opened: OpenDocumentResponse = await c.openDocument({
+    kind,
+    fileName,
+    text,
+    projectText: projectText ?? '',
+    rulesText: rulesText ?? '',
+  });
+
+  const session = opened.session;
+
+  return {
+    session,
+    summary: opened.summary!,
+
+    async applyEdits(operations, label, baseVersion) {
+      const r = await c.applyEdits({ session, operations, label, baseVersion });
+      return { version: r.version, upserted: r.upserted, removed: r.removed };
+    },
+
+    async undo() {
+      return (await c.undo({ session })).applied;
+    },
+
+    async redo() {
+      return (await c.redo({ session })).applied;
+    },
+
+    async save() {
+      return (await c.saveDocument({ session })).text;
+    },
+
+    async runDrc(onProgress) {
+      const started = await c.startDrc({ session });
+      for (;;) {
+        const status = await c.getDrcStatus({ job: started.job });
+        onProgress?.(status);
+        if (status.state !== 1 /* JOB_STATE_RUNNING */) {
+          if (status.state !== 2 /* JOB_STATE_DONE */) {
+            throw new Error(status.error || 'DRC failed');
+          }
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      return c.getDrcResult({ job: started.job });
+    },
+
+    async close() {
+      await c.closeDocument({ session });
+    },
+  };
+}
