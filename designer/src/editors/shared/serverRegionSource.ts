@@ -111,6 +111,16 @@ export async function installRegionSource(
   return true;
 }
 
+/**
+ * The open engine session for the current board, or null.
+ *
+ * Exposed so other engine-backed features on the same board -- the ratsnest --
+ * share one session instead of opening a second one for the same 2.4 MB.
+ */
+export function currentRegionSession(): RemoteDocument | null {
+  return current;
+}
+
 /** Drop the session and the source. Safe to call when none is installed. */
 export async function closeRegionSource(): Promise<void> {
   setRegionSource(null);

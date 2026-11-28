@@ -46,12 +46,46 @@ const colorEquals = (a: Color4d, b: Color4d): boolean =>
 /**
  * Class that draws missing connections on a PCB.
  */
+/** One unconnected pair, as something other than this view item computed it. */
+export interface SUPPLIED_RATSNEST_LINE {
+  a: { x: number; y: number };
+  b: { x: number; y: number };
+  netCode: number;
+}
+
 export class RATSNEST_VIEW_ITEM extends EDA_ITEM {
   protected m_data: CONNECTIVITY_DATA; ///< Object containing ratsnest data.
+
+  /**
+   * Lines supplied by someone else, drawn instead of the connectivity's own.
+   *
+   * Non-null means "the caller has already worked out the ratsnest" -- the
+   * engine server, in region mode, because a client holding one region has no
+   * connectivity graph to derive it from. Null (the default) keeps the
+   * whole-board behaviour this item has always had.
+   *
+   * The colouring, hidden-net filtering and curved-line setting still apply:
+   * what is replaced is the *source* of the lines, not how they are drawn.
+   */
+  protected m_supplied: SUPPLIED_RATSNEST_LINE[] | null = null;
 
   constructor(aData: CONNECTIVITY_DATA) {
     super(KICAD_T.NOT_USED);
     this.m_data = aData;
+  }
+
+  /**
+   * Draw these lines instead of the connectivity's.
+   *
+   * Pass null to go back to the whole-board ratsnest.
+   */
+  SetSuppliedLines(aLines: readonly SUPPLIED_RATSNEST_LINE[] | null): void {
+    this.m_supplied = aLines ? [...aLines] : null;
+  }
+
+  /** True when this item is drawing supplied lines rather than the graph's. */
+  HasSuppliedLines(): boolean {
+    return this.m_supplied !== null;
   }
 
   /// @copydoc VIEW_ITEM::ViewBBox()
@@ -111,6 +145,60 @@ export class RATSNEST_VIEW_ITEM extends EDA_ITEM {
     };
 
     const curved_ratsnest = cfg.m_Display.m_DisplayRatsnestLinesCurved;
+
+    if (this.m_supplied !== null) {
+      // Supplied lines: same drawing as below, different source. The dynamic
+      // ratsnest and the per-net loop are both skipped -- they read a
+      // connectivity graph this client may not have.
+      for (const l of this.m_supplied) {
+        const netCode = l.netCode;
+
+        if (hiddenNets.has(netCode)) continue;
+
+        let drawColor = defaultColor;
+
+        if (colorByNet) {
+          const netColors2 = rs.GetNetColorMap();
+          const netName =
+            netCode > 0 && this.m_data.HasNetNameForNetCode(netCode)
+              ? this.m_data.GetNetNameForNetCode(netCode)
+              : null;
+
+          if (netColors2.has(netCode)) drawColor = netColors2.get(netCode)!;
+          else if (netName && this.m_data.GetNetSettings()?.HasEffectiveNetClass(netName)) {
+            const nc = this.m_data.GetNetSettings()!.GetCachedEffectiveNetClass(netName);
+            if (nc?.HasPcbColor()) drawColor = nc.GetPcbColor();
+          }
+        }
+
+        if (colorEquals(drawColor, COLOR4D_UNSPECIFIED)) drawColor = defaultColor;
+
+        gal.SetStrokeColor(adjustColor(drawColor, 0.5, drawColor.a + 0.3));
+
+        if (l.a.x === l.b.x && l.a.y === l.b.y) {
+          gal.DrawLine(
+            { x: l.a.x - CROSS_SIZE, y: l.a.y - CROSS_SIZE },
+            { x: l.b.x + CROSS_SIZE, y: l.b.y + CROSS_SIZE },
+          );
+          gal.DrawLine(
+            { x: l.a.x - CROSS_SIZE, y: l.a.y + CROSS_SIZE },
+            { x: l.b.x + CROSS_SIZE, y: l.b.y - CROSS_SIZE },
+          );
+        } else if (curved_ratsnest) {
+          const dx = l.b.x - l.a.x;
+          const dy = l.b.y - l.a.y;
+          const centre: VECTOR2I = {
+            x: Math.trunc(l.a.x + 0.5 * dx - 0.1 * dy),
+            y: Math.trunc(l.a.y + 0.5 * dy + 0.1 * dx),
+          };
+          gal.DrawCurve(l.a, centre, centre, l.b);
+        } else {
+          gal.DrawLine(l.a, l.b);
+        }
+      }
+
+      return;
+    }
 
     // Draw the "dynamic" ratsnest (i.e. for objects that may be currently being moved)
     for (const l of this.m_data.GetLocalRatsnest()) {

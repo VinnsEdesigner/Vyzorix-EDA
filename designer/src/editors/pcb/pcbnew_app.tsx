@@ -16,7 +16,12 @@ import type { PCBNEW_APP } from '@vyzorix/pcbnew/browser/pcbnew_app.js';
 import { PcbEditor } from '@vyzorix/pcbnew/pcb_edit_frame_ui.js';
 import { Wayfinding } from '../shared/Wayfinding.js';
 import { installServerDrc } from '../shared/serverDrc.js';
-import { closeRegionSource, installRegionSource } from '../shared/serverRegionSource.js';
+import {
+  closeRegionSource,
+  currentRegionSession,
+  installRegionSource,
+} from '../shared/serverRegionSource.js';
+import { applyServerRatsnest } from '../shared/serverRatsnest.js';
 import { PreferencesDialog } from '../../dialogs/PreferencesDialog.js';
 import { HomeLink } from '../../ui/HomeLink.js';
 import { SaveAsDialog } from '../../fs/SaveAsDialog.js';
@@ -145,6 +150,28 @@ export function PcbEditorMount(
     };
   }, [props.fileName, props.text]);
 
+  // The ratsnest supplier the frame hands its panel. Reads the session at call
+  // time, so a board opened after this render still finds it, and returns
+  // quietly when there is no engine -- the panel then draws its own graph.
+  const ratsnestSupplier = useCallback(
+    async (
+      aBoard: Parameters<NonNullable<ComponentProps<typeof PcbEditor>['ratsnestSupplier']>>[0],
+      aPanel: Parameters<NonNullable<ComponentProps<typeof PcbEditor>['ratsnestSupplier']>>[1],
+    ) => {
+      const session = currentRegionSession();
+      if (!session) return;
+
+      const bounds = aBoard.GetBoardEdgesBoundingBox();
+      await applyServerRatsnest(session, aPanel, {
+        x: bounds.GetX(),
+        y: bounds.GetY(),
+        w: bounds.GetWidth(),
+        h: bounds.GetHeight(),
+      });
+    },
+    [],
+  );
+
   const renderWayfinding = useCallback(
     ({ editor, runAction, active }: { editor: 'pcb'; runAction: (id: string) => boolean; active: boolean }) => (
       <Wayfinding editor={editor} runAction={runAction} active={active} />
@@ -156,6 +183,7 @@ export function PcbEditorMount(
       app={app}
       registerScriptApi={registerAiScriptApi}
       renderWayfinding={renderWayfinding}
+      ratsnestSupplier={ratsnestSupplier}
       {...props}
     />
   );

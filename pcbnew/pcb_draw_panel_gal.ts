@@ -182,7 +182,10 @@ import type { PCB_BASE_FRAME } from './pcb_base_frame.js';
 import { PCB_PAINTER, type PCB_RENDER_SETTINGS } from './pcb_painter.js';
 import { PCB_VIEW } from './pcb_view.js';
 import type { PCBNEW_SETTINGS } from './pcbnew_settings.js';
-import { RATSNEST_VIEW_ITEM } from './ratsnest/ratsnest_view_item.js';
+import {
+  RATSNEST_VIEW_ITEM,
+  type SUPPLIED_RATSNEST_LINE,
+} from './ratsnest/ratsnest_view_item.js';
 import { _ } from '@vyzorix/wx/translation.js';
 
 const { LAYER_UI_START, LAYER_UI_END, LAYER_BITMAP_START, LAYER_BITMAP_END } = GAL_LAYER_ID;
@@ -482,9 +485,33 @@ export class PCB_DRAW_PANEL_GAL extends EDA_DRAW_PANEL_GAL {
     if (!aBoard.IsFootprintHolder()) {
       this.m_ratsnest = new RATSNEST_VIEW_ITEM(aBoard.GetConnectivity());
       this.m_view!.Add(this.m_ratsnest);
+
+      // A host with an engine supplies the lines for this board. Nothing is
+      // awaited here: the item draws the connectivity's own ratsnest until the
+      // reply arrives, and `SetSuppliedRatsnest` refreshes it then. A client
+      // that never asks keeps exactly the behaviour it had.
+      this.m_onDisplayBoard?.(aBoard);
+      void this.m_ratsnestSupplier?.(aBoard, this);
+      return;
     }
 
     this.m_onDisplayBoard?.(aBoard);
+  }
+
+  /**
+   * Not KiCad's: asks the host for this board's ratsnest lines.
+   *
+   * The panel draws them through its own `RATSNEST_VIEW_ITEM`; this only names
+   * the hook that fetches them, because `pcbnew` cannot reach the engine.
+   */
+  private m_ratsnestSupplier:
+    | ((aBoard: BOARD, aPanel: PCB_DRAW_PANEL_GAL) => Promise<void>)
+    | null = null;
+
+  SetRatsnestSupplier(
+    aSupplier: ((aBoard: BOARD, aPanel: PCB_DRAW_PANEL_GAL) => Promise<void>) | null,
+  ): void {
+    this.m_ratsnestSupplier = aSupplier;
   }
 
   /** Not KiCad's: told each board DisplayBoard puts in the view (the render worker's host). */
@@ -492,6 +519,25 @@ export class PCB_DRAW_PANEL_GAL extends EDA_DRAW_PANEL_GAL {
 
   SetOnDisplayBoard(aCallback: ((aBoard: BOARD) => void) | null): void {
     this.m_onDisplayBoard = aCallback;
+  }
+
+  /**
+   * Draw these ratsnest lines instead of the board's own connectivity.
+   *
+   * The panel keeps its `RATSNEST_VIEW_ITEM` either way -- it is created by
+   * `DisplayBoard` and owns the drawing, the colours and the hidden-net rules.
+   * What this replaces is where the lines come from, for a client that has an
+   * engine and asked it: a client holding a region has no connectivity graph to
+   * derive them from. Null puts the board's own ratsnest back.
+   */
+  SetSuppliedRatsnest(aLines: readonly SUPPLIED_RATSNEST_LINE[] | null): void {
+    this.m_ratsnest?.SetSuppliedLines(aLines);
+    if (this.m_view && this.m_ratsnest) this.m_view.Update(this.m_ratsnest);
+  }
+
+  /** Whether this panel is drawing supplied lines rather than the graph's. */
+  HasSuppliedRatsnest(): boolean {
+    return this.m_ratsnest?.HasSuppliedLines() ?? false;
   }
 
   /**

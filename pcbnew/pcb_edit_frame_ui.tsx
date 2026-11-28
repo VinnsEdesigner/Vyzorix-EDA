@@ -1051,6 +1051,7 @@ interface BoardHandle {
 export function PcbEditor({
   registerScriptApi,
   renderWayfinding,
+  ratsnestSupplier,
   app,
   fileName,
   text,
@@ -1089,6 +1090,15 @@ export function PcbEditor({
     /** False when this frame is mounted but hidden; see `Wayfinding.active`. */
     active: boolean;
   }) => JSX.Element | null;
+  /**
+   * Asks the host for this board's ratsnest lines.
+   *
+   * Supplied by the host because the engine client lives in `designer` and this
+   * package may not import it. The panel draws whatever lines it is given
+   * through its own `RATSNEST_VIEW_ITEM`; with no supplier it draws the
+   * connectivity graph's, exactly as before.
+   */
+  ratsnestSupplier?: (aBoard: BOARD, aPanel: PCB_DRAW_PANEL_GAL) => Promise<void>;
   /** What the program gives this window — PreferencesDialog, HomeLink,
    *  SaveAsDialog, the 3D viewer, the footprint chooser, the settings
    *  triad — the same seam `cvpcb`'s `CVPCB_APP` and `pagelayout_editor`'s
@@ -3125,6 +3135,19 @@ export function PcbEditor({
    * not, in which case the raster path below draws the board.
    */
   const panelRef = useRef<PCB_DRAW_PANEL_GAL | null>(null);
+
+  // The supplier, in a ref: the creation effect must not list it as a
+  // dependency, or every identity change would tear the panel down and rebuild
+  // the GL context.
+  const ratsnestSupplierRef = useRef(ratsnestSupplier ?? null);
+  ratsnestSupplierRef.current = ratsnestSupplier ?? null;
+
+  // Once a panel exists, later supplier changes reach it. The first board is
+  // handled at creation (`SetRatsnestSupplier` above), which is the call that
+  // matters: `DisplayBoard` asks for lines immediately.
+  useEffect(() => {
+    panelRef.current?.SetRatsnestSupplier(ratsnestSupplier ?? null);
+  }, [ratsnestSupplier]);
   const [fontImage, setFontImage] = useState<ImageBitmap | null>(null);
   const [panelReady, setPanelReady] = useState(false);
   /** Bumped when a lost WebGL context is restored, so the panel is rebuilt. */
@@ -3793,6 +3816,10 @@ export function PcbEditor({
       return;
     }
     panelRef.current = panel;
+    // Before the first DisplayBoard below: that call is what asks for ratsnest
+    // lines, so installing after it means the board that is already open never
+    // gets one.
+    panel.SetRatsnestSupplier(ratsnestSupplierRef.current);
     const renderHost = rw
       ? new RENDER_WORKER_HOST(panel, frame, canvas, { commonSettings: commonSettingsOf })
       : null;
