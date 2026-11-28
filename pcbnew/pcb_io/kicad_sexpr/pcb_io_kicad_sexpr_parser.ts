@@ -1080,6 +1080,52 @@ export class PCB_IO_KICAD_SEXPR_PARSER extends DSNLEXER {
         item.SetLocked(false);
         break;
 
+      // Standalone board items.
+      //
+      // A board file only ever carries these inside `(kicad_pcb ...)`, so the
+      // parser had no reason to accept one on its own. A viewport-limited
+      // renderer does: it holds a board with no items and fills it from a
+      // region query, one item text at a time (`server/engine` `GetRegion`).
+      // The per-type parsers already exist and are shared with the board
+      // reader, so this is dispatch only -- the same functions, the same
+      // results, one item at a time.
+      case 'segment': {
+        const track = parsePCB_TRACK(this);
+        if (!track) this.throwParse(_('Malformed track'));
+        item = track;
+        break;
+      }
+      case 'arc': {
+        const arc = parseARC(this);
+        if (!arc) this.throwParse(_('Malformed arc'));
+        item = arc;
+        break;
+      }
+      case 'via':
+        item = parsePCB_VIA(this);
+        break;
+      case 'zone':
+        item = parseZONE(this, null);
+        break;
+      case 'gr_line':
+      case 'gr_arc':
+      case 'gr_circle':
+      case 'gr_curve':
+      case 'gr_poly':
+      case 'gr_rect':
+      case 'gr_bbox':
+        item = parsePCB_SHAPE(this, null);
+        break;
+      case 'gr_text':
+        item = parsePCB_TEXT(this, null);
+        break;
+      case 'gr_text_box':
+        item = parsePCB_TEXTBOX(this, null);
+        break;
+      case 'dimension':
+        item = parseDIMENSION(this, null);
+        break;
+
       default:
         this.throwParse(wxFormat(_("Unknown token '%s'"), this.CurText()));
     }

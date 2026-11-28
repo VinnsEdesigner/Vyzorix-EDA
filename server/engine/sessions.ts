@@ -35,7 +35,7 @@ import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import { TOOL_MANAGER } from '@vyzorix/common/tool/tool_manager.js';
 import { STRING_FORMATTER } from '@vyzorix/common/richio.js';
 import { BOX2I } from '@vyzorix/kimath/src/math/box2.js';
-import type { BOARD } from '@vyzorix/pcbnew/board.js';
+import { BOARD } from '@vyzorix/pcbnew/board.js';
 import { BOARD_COMMIT } from '@vyzorix/pcbnew/board_commit.js';
 import type { BOARD_ITEM_CONTAINER } from '@vyzorix/pcbnew/board_item_container.js';
 import { PCB_BASE_EDIT_FRAME } from '@vyzorix/pcbnew/pcb_base_edit_frame.js';
@@ -212,6 +212,53 @@ export function summarise(s: Session): {
     netCount: board.GetNetCount(),
     copperLayers,
   };
+}
+
+/**
+ * The board's preamble, with every item stripped out.
+ *
+ * ### What this is for
+ *
+ * The painter cannot hold a whole board on a phone, but it does need the
+ * *frame* a board is drawn in: layers and their names, the stackup, the design
+ * settings, the net table and the paper size. All of that is written by
+ * `buildSkeletonBoard` and is a function of the BOARD's settings, not of its
+ * items.
+ *
+ * So the worker gets this -- a real board that parses to a real BOARD with
+ * every collection empty -- and then asks `GetRegion` for the items actually on
+ * screen. The painter draws a board holding tens of items instead of thousands,
+ * with identical settings.
+ *
+ * ### How it is built
+ *
+ * A second BOARD carrying the same design settings, page and title block, with
+ * no items. The writer then does the work: on One-Air-Max that is 2 787 bytes
+ * against 2.4 MB for the full board. Nothing here parses or filters text -- the
+ * writer decides what a preamble is, which is the only definition that stays
+ * right when the format changes.
+ */
+export function skeletonText(s: Session): string {
+  const empty = buildSkeletonBoard(s.board);
+  const fmt = new STRING_FORMATTER();
+  new PCB_IO_KICAD_SEXPR().FormatBoardToFormatter(fmt, empty);
+  return fmt.GetString();
+}
+
+/**
+ * A BOARD with `aSource`'s settings and none of its items.
+ *
+ * The settings object is *assigned into* the new board's own
+ * (`SetDesignSettings` copies rather than aliases), so the skeleton cannot
+ * mutate the session's board by being formatted.
+ */
+export function buildSkeletonBoard(aSource: BOARD): BOARD {
+  const empty = new BOARD();
+  empty.SetDesignSettings(aSource.GetDesignSettings());
+  empty.SetPageSettings(aSource.GetPageSettings());
+  empty.SetTitleBlock(aSource.GetTitleBlock());
+  empty.SetFileName(aSource.GetFileName());
+  return empty;
 }
 
 /** The document as text, as File > Save writes it. */

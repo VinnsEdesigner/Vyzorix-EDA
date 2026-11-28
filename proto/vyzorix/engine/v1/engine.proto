@@ -141,6 +141,23 @@ message GetDocumentResponse {
 }
 
 /**
+ * The board's preamble with no items: layers, stackup, settings, nets, paper.
+ *
+ * The counterpart to `GetRegion`, and the two are meant to be used together: a
+ * client takes the skeleton, parses it into an empty board the painter can draw,
+ * and then fills it from `GetRegion`. That is how a phone draws a board it could
+ * not hold.
+ */
+message GetSkeletonRequest {
+  string session = 1;
+}
+
+message GetSkeletonResponse {
+  string text = 1;
+  int64 version = 2;
+}
+
+/**
  * A region of the document, for a client that does not want the whole thing.
  *
  * An 81 MB board is 81 MB over the wire on every refresh; a viewport-shaped
@@ -160,6 +177,14 @@ message GetRegionRequest {
    * the outline it does need is still in the text.
    */
   bool omit_zone_fill = 4;
+  /**
+   * Restrict to these item classes (`FOOTPRINT`, `PCB_TRACK`, `ZONE`, ...).
+   *
+   * Empty means every class. The filter exists because a footprint body is
+   * most of a board's bytes and the only consumer that needs one is a parser
+   * that will read it; everyone else wants the other 2214 items.
+   */
+  repeated string types = 5;
 }
 
 message DocumentItem {
@@ -411,6 +436,7 @@ service EngineService {
   rpc CloseDocument(CloseDocumentRequest) returns (CloseDocumentResponse);
   rpc GetDocument(GetDocumentRequest) returns (GetDocumentResponse);
   rpc GetRegion(GetRegionRequest) returns (GetRegionResponse);
+  rpc GetSkeleton(GetSkeletonRequest) returns (GetSkeletonResponse);
   rpc HitTest(HitTestRequest) returns (HitTestResponse);
 
   rpc ApplyEdits(ApplyEditsRequest) returns (ApplyEditsResponse);

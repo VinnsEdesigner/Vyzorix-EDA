@@ -43,7 +43,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file vyzorix/engine/v1/engine.proto.
  */
 export const file_vyzorix_engine_v1_engine: GenFile = /*@__PURE__*/
-  fileDesc("Ch52eXpvcml4L2VuZ2luZS92MS9lbmdpbmUucHJvdG8SEXZ5em9yaXguZW5naW5lLnYxIh0KBVBvaW50EgkKAXgYASABKAMSCQoBeRgCIAEoAyJfCgtCb3VuZGluZ0JveBIoCgZvcmlnaW4YASABKAsyGC52eXpvcml4LmVuZ2luZS52MS5Qb2ludBImCgRzaXplGAIgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQiFQoES2lpZBINCgV2YWx1ZRgBIAEoCSK0AQoKRGlhZ25vc3RpYxISCgplcnJvcl9jb2RlGAEgASgFEgwKBHJ1bGUYAiABKAkSEAoIc2V2ZXJpdHkYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRImCgVpdGVtcxgFIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSKgoIcG9zaXRpb24YBiABKAsyGC52eXpvcml4LmVuZ2luZS52MS5Qb2ludBINCgVsYXllchgHIAEoBSKPAQoTT3BlbkRvY3VtZW50UmVxdWVzdBItCgRraW5kGAEgASgOMh8udnl6b3JpeC5lbmdpbmUudjEuRG9jdW1lbnRLaW5kEhEKCWZpbGVfbmFtZRgCIAEoCRIMCgR0ZXh0GAMgASgJEhQKDHByb2plY3RfdGV4dBgEIAEoCRISCgpydWxlc190ZXh0GAUgASgJIm0KFE9wZW5Eb2N1bWVudFJlc3BvbnNlEg8KB3Nlc3Npb24YASABKAkSMwoHc3VtbWFyeRgCIAEoCzIiLnZ5em9yaXguZW5naW5lLnYxLkRvY3VtZW50U3VtbWFyeRIPCgdub3RpY2VzGAMgAygJIpoCCg9Eb2N1bWVudFN1bW1hcnkSLQoEa2luZBgBIAEoDjIfLnZ5em9yaXguZW5naW5lLnYxLkRvY3VtZW50S2luZBIRCglmaWxlX25hbWUYAiABKAkSFwoPZm9vdHByaW50X2NvdW50GAMgASgFEhMKC3RyYWNrX2NvdW50GAQgASgFEhIKCnpvbmVfY291bnQYBSABKAUSEQoJbmV0X2NvdW50GAYgASgFEhMKC3NoZWV0X2NvdW50GAcgASgFEhQKDHN5bWJvbF9jb3VudBgIIAEoBRIuCgZleHRlbnQYCSABKAsyHi52eXpvcml4LmVuZ2luZS52MS5Cb3VuZGluZ0JveBIVCg1jb3BwZXJfbGF5ZXJzGAogASgFIicKFENsb3NlRG9jdW1lbnRSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkiFwoVQ2xvc2VEb2N1bWVudFJlc3BvbnNlIiUKEkdldERvY3VtZW50UmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJIkYKE0dldERvY3VtZW50UmVzcG9uc2USDAoEdGV4dBgBIAEoCRIQCghtb2RpZmllZBgCIAEoCBIPCgd2ZXJzaW9uGAMgASgDIoEBChBHZXRSZWdpb25SZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSLgoGcmVnaW9uGAIgASgLMh4udnl6b3JpeC5lbmdpbmUudjEuQm91bmRpbmdCb3gSFAoMaW50ZXJzZWN0aW5nGAMgASgIEhYKDm9taXRfem9uZV9maWxsGAQgASgIIn8KDERvY3VtZW50SXRlbRIjCgJpZBgBIAEoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSDAoEdGV4dBgCIAEoCRIMCgR0eXBlGAMgASgJEi4KBmV4dGVudBgEIAEoCzIeLnZ5em9yaXguZW5naW5lLnYxLkJvdW5kaW5nQm94IlYKEUdldFJlZ2lvblJlc3BvbnNlEi4KBWl0ZW1zGAEgAygLMh8udnl6b3JpeC5lbmdpbmUudjEuRG9jdW1lbnRJdGVtEhEKCXRydW5jYXRlZBgCIAEoCCJpCg5IaXRUZXN0UmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJEiQKAmF0GAIgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQSEAoIYWNjdXJhY3kYAyABKAMSDgoGbGF5ZXJzGAQgAygFIjkKD0hpdFRlc3RSZXNwb25zZRImCgVpdGVtcxgBIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQi7QIKDUVkaXRPcGVyYXRpb24SLAoEbW92ZRgBIAEoCzIcLnZ5em9yaXguZW5naW5lLnYxLk1vdmVJdGVtc0gAEjAKBmRlbGV0ZRgCIAEoCzIeLnZ5em9yaXguZW5naW5lLnYxLkRlbGV0ZUl0ZW1zSAASMAoJYWRkX3RyYWNrGAMgASgLMhsudnl6b3JpeC5lbmdpbmUudjEuQWRkVHJhY2tIABIsCgdhZGRfdmlhGAQgASgLMhkudnl6b3JpeC5lbmdpbmUudjEuQWRkVmlhSAASMAoGcm90YXRlGAUgASgLMh4udnl6b3JpeC5lbmdpbmUudjEuUm90YXRlSXRlbXNIABIsCgRmbGlwGAYgASgLMhwudnl6b3JpeC5lbmdpbmUudjEuRmxpcEl0ZW1zSAASNgoMc2V0X3Byb3BlcnR5GAcgASgLMh4udnl6b3JpeC5lbmdpbmUudjEuU2V0UHJvcGVydHlIAEIECgJvcCJcCglNb3ZlSXRlbXMSJgoFaXRlbXMYASADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkEicKBWRlbHRhGAIgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQiNQoLRGVsZXRlSXRlbXMSJgoFaXRlbXMYASADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkIoUBCghBZGRUcmFjaxInCgVzdGFydBgBIAEoCzIYLnZ5em9yaXguZW5naW5lLnYxLlBvaW50EiUKA2VuZBgCIAEoCzIYLnZ5em9yaXguZW5naW5lLnYxLlBvaW50Eg0KBXdpZHRoGAMgASgDEg0KBWxheWVyGAQgASgFEgsKA25ldBgFIAEoBSKCAQoGQWRkVmlhEiQKAmF0GAEgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQSEAoIZGlhbWV0ZXIYAiABKAMSDQoFZHJpbGwYAyABKAMSEgoKZnJvbV9sYXllchgEIAEoBRIQCgh0b19sYXllchgFIAEoBRILCgNuZXQYBiABKAUibgoLUm90YXRlSXRlbXMSJgoFaXRlbXMYASADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkEg0KBWFuZ2xlGAIgASgBEigKBmNlbnRyZRgDIAEoCzIYLnZ5em9yaXguZW5naW5lLnYxLlBvaW50IkQKCUZsaXBJdGVtcxImCgVpdGVtcxgBIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSDwoHdG9fYmFjaxgCIAEoCCJRCgtTZXRQcm9wZXJ0eRIlCgRpdGVtGAEgASgLMhcudnl6b3JpeC5lbmdpbmUudjEuS2lpZBIMCgRuYW1lGAIgASgJEg0KBXZhbHVlGAMgASgJIn8KEUFwcGx5RWRpdHNSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSNAoKb3BlcmF0aW9ucxgCIAMoCzIgLnZ5em9yaXguZW5naW5lLnYxLkVkaXRPcGVyYXRpb24SDQoFbGFiZWwYAyABKAkSFAoMYmFzZV92ZXJzaW9uGAQgASgDIpMBChJBcHBseUVkaXRzUmVzcG9uc2USDwoHdmVyc2lvbhgBIAEoAxIxCgh1cHNlcnRlZBgCIAMoCzIfLnZ5em9yaXguZW5naW5lLnYxLkRvY3VtZW50SXRlbRIoCgdyZW1vdmVkGAMgAygLMhcudnl6b3JpeC5lbmdpbmUudjEuS2lpZBIPCgdub3RpY2VzGAQgAygJIh4KC1VuZG9SZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkijQEKDFVuZG9SZXNwb25zZRIPCgd2ZXJzaW9uGAEgASgDEjEKCHVwc2VydGVkGAIgAygLMh8udnl6b3JpeC5lbmdpbmUudjEuRG9jdW1lbnRJdGVtEigKB3JlbW92ZWQYAyADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkEg8KB2FwcGxpZWQYBCABKAgiHgoLUmVkb1JlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCSKNAQoMUmVkb1Jlc3BvbnNlEg8KB3ZlcnNpb24YASABKAMSMQoIdXBzZXJ0ZWQYAiADKAsyHy52eXpvcml4LmVuZ2luZS52MS5Eb2N1bWVudEl0ZW0SKAoHcmVtb3ZlZBgDIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSDwoHYXBwbGllZBgEIAEoCCImChNTYXZlRG9jdW1lbnRSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkiNQoUU2F2ZURvY3VtZW50UmVzcG9uc2USDAoEdGV4dBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgDIiIKD1N0YXJ0Sm9iUmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJIh8KEFN0YXJ0Sm9iUmVzcG9uc2USCwoDam9iGAEgASgJIh8KEEpvYlN0YXR1c1JlcXVlc3QSCwoDam9iGAEgASgJInQKCUpvYlN0YXR1cxILCgNqb2IYASABKAkSKgoFc3RhdGUYAiABKA4yGy52eXpvcml4LmVuZ2luZS52MS5Kb2JTdGF0ZRIQCghwcm9ncmVzcxgDIAEoARINCgVwaGFzZRgEIAEoCRINCgVlcnJvchgFIAEoCSJYCglEcmNSZXN1bHQSMgoLZGlhZ25vc3RpY3MYASADKAsyHS52eXpvcml4LmVuZ2luZS52MS5EaWFnbm9zdGljEhcKD2VsYXBzZWRfc2Vjb25kcxgCIAEoASIfChBEcmNSZXN1bHRSZXF1ZXN0EgsKA2pvYhgBIAEoCSJYCglFcmNSZXN1bHQSMgoLZGlhZ25vc3RpY3MYASADKAsyHS52eXpvcml4LmVuZ2luZS52MS5EaWFnbm9zdGljEhcKD2VsYXBzZWRfc2Vjb25kcxgCIAEoASIfChBFcmNSZXN1bHRSZXF1ZXN0EgsKA2pvYhgBIAEoCSIfChBDYW5jZWxKb2JSZXF1ZXN0EgsKA2pvYhgBIAEoCSITChFDYW5jZWxKb2JSZXNwb25zZSJoChJTdGFydEV4cG9ydFJlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCRIrCgRraW5kGAIgASgOMh0udnl6b3JpeC5lbmdpbmUudjEuRXhwb3J0S2luZBIUCgxvcHRpb25zX2pzb24YAyABKAkiKwoKRXhwb3J0RmlsZRIMCgRuYW1lGAEgASgJEg8KB2NvbnRlbnQYAiABKAwiVQoMRXhwb3J0UmVzdWx0EiwKBWZpbGVzGAEgAygLMh0udnl6b3JpeC5lbmdpbmUudjEuRXhwb3J0RmlsZRIXCg9lbGFwc2VkX3NlY29uZHMYAiABKAEiIgoTRXhwb3J0UmVzdWx0UmVxdWVzdBILCgNqb2IYASABKAkqmAEKDERvY3VtZW50S2luZBIdChlET0NVTUVOVF9LSU5EX1VOU1BFQ0lGSUVEEAASFQoRRE9DVU1FTlRfS0lORF9QQ0IQARIbChdET0NVTUVOVF9LSU5EX1NDSEVNQVRJQxACEhsKF0RPQ1VNRU5UX0tJTkRfRk9PVFBSSU5UEAMSGAoURE9DVU1FTlRfS0lORF9TWU1CT0wQBCp/CghKb2JTdGF0ZRIZChVKT0JfU1RBVEVfVU5TUEVDSUZJRUQQABIVChFKT0JfU1RBVEVfUlVOTklORxABEhIKDkpPQl9TVEFURV9ET05FEAISFAoQSk9CX1NUQVRFX0ZBSUxFRBADEhcKE0pPQl9TVEFURV9DQU5DRUxMRUQQBCrhAQoKRXhwb3J0S2luZBIbChdFWFBPUlRfS0lORF9VTlNQRUNJRklFRBAAEhcKE0VYUE9SVF9LSU5EX0dFUkJFUlMQARIVChFFWFBPUlRfS0lORF9EUklMTBACEhMKD0VYUE9SVF9LSU5EX0JPTRADEhgKFEVYUE9SVF9LSU5EX1BPU0lUSU9OEAQSFwoTRVhQT1JUX0tJTkRfTkVUTElTVBAFEhMKD0VYUE9SVF9LSU5EX1NWRxAGEhMKD0VYUE9SVF9LSU5EX1BERhAHEhQKEEVYUE9SVF9LSU5EX1NURVAQCDKFDQoNRW5naW5lU2VydmljZRJfCgxPcGVuRG9jdW1lbnQSJi52eXpvcml4LmVuZ2luZS52MS5PcGVuRG9jdW1lbnRSZXF1ZXN0Gicudnl6b3JpeC5lbmdpbmUudjEuT3BlbkRvY3VtZW50UmVzcG9uc2USYgoNQ2xvc2VEb2N1bWVudBInLnZ5em9yaXguZW5naW5lLnYxLkNsb3NlRG9jdW1lbnRSZXF1ZXN0Gigudnl6b3JpeC5lbmdpbmUudjEuQ2xvc2VEb2N1bWVudFJlc3BvbnNlElwKC0dldERvY3VtZW50EiUudnl6b3JpeC5lbmdpbmUudjEuR2V0RG9jdW1lbnRSZXF1ZXN0GiYudnl6b3JpeC5lbmdpbmUudjEuR2V0RG9jdW1lbnRSZXNwb25zZRJWCglHZXRSZWdpb24SIy52eXpvcml4LmVuZ2luZS52MS5HZXRSZWdpb25SZXF1ZXN0GiQudnl6b3JpeC5lbmdpbmUudjEuR2V0UmVnaW9uUmVzcG9uc2USUAoHSGl0VGVzdBIhLnZ5em9yaXguZW5naW5lLnYxLkhpdFRlc3RSZXF1ZXN0GiIudnl6b3JpeC5lbmdpbmUudjEuSGl0VGVzdFJlc3BvbnNlElkKCkFwcGx5RWRpdHMSJC52eXpvcml4LmVuZ2luZS52MS5BcHBseUVkaXRzUmVxdWVzdBolLnZ5em9yaXguZW5naW5lLnYxLkFwcGx5RWRpdHNSZXNwb25zZRJHCgRVbmRvEh4udnl6b3JpeC5lbmdpbmUudjEuVW5kb1JlcXVlc3QaHy52eXpvcml4LmVuZ2luZS52MS5VbmRvUmVzcG9uc2USRwoEUmVkbxIeLnZ5em9yaXguZW5naW5lLnYxLlJlZG9SZXF1ZXN0Gh8udnl6b3JpeC5lbmdpbmUudjEuUmVkb1Jlc3BvbnNlEl8KDFNhdmVEb2N1bWVudBImLnZ5em9yaXguZW5naW5lLnYxLlNhdmVEb2N1bWVudFJlcXVlc3QaJy52eXpvcml4LmVuZ2luZS52MS5TYXZlRG9jdW1lbnRSZXNwb25zZRJTCghTdGFydERyYxIiLnZ5em9yaXguZW5naW5lLnYxLlN0YXJ0Sm9iUmVxdWVzdBojLnZ5em9yaXguZW5naW5lLnYxLlN0YXJ0Sm9iUmVzcG9uc2USUQoMR2V0RHJjU3RhdHVzEiMudnl6b3JpeC5lbmdpbmUudjEuSm9iU3RhdHVzUmVxdWVzdBocLnZ5em9yaXguZW5naW5lLnYxLkpvYlN0YXR1cxJRCgxHZXREcmNSZXN1bHQSIy52eXpvcml4LmVuZ2luZS52MS5EcmNSZXN1bHRSZXF1ZXN0Ghwudnl6b3JpeC5lbmdpbmUudjEuRHJjUmVzdWx0ElMKCFN0YXJ0RXJjEiIudnl6b3JpeC5lbmdpbmUudjEuU3RhcnRKb2JSZXF1ZXN0GiMudnl6b3JpeC5lbmdpbmUudjEuU3RhcnRKb2JSZXNwb25zZRJRCgxHZXRFcmNTdGF0dXMSIy52eXpvcml4LmVuZ2luZS52MS5Kb2JTdGF0dXNSZXF1ZXN0Ghwudnl6b3JpeC5lbmdpbmUudjEuSm9iU3RhdHVzElEKDEdldEVyY1Jlc3VsdBIjLnZ5em9yaXguZW5naW5lLnYxLkVyY1Jlc3VsdFJlcXVlc3QaHC52eXpvcml4LmVuZ2luZS52MS5FcmNSZXN1bHQSWQoLU3RhcnRFeHBvcnQSJS52eXpvcml4LmVuZ2luZS52MS5TdGFydEV4cG9ydFJlcXVlc3QaIy52eXpvcml4LmVuZ2luZS52MS5TdGFydEpvYlJlc3BvbnNlElQKD0dldEV4cG9ydFN0YXR1cxIjLnZ5em9yaXguZW5naW5lLnYxLkpvYlN0YXR1c1JlcXVlc3QaHC52eXpvcml4LmVuZ2luZS52MS5Kb2JTdGF0dXMSWgoPR2V0RXhwb3J0UmVzdWx0EiYudnl6b3JpeC5lbmdpbmUudjEuRXhwb3J0UmVzdWx0UmVxdWVzdBofLnZ5em9yaXguZW5naW5lLnYxLkV4cG9ydFJlc3VsdBJWCglDYW5jZWxKb2ISIy52eXpvcml4LmVuZ2luZS52MS5DYW5jZWxKb2JSZXF1ZXN0GiQudnl6b3JpeC5lbmdpbmUudjEuQ2FuY2VsSm9iUmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("Ch52eXpvcml4L2VuZ2luZS92MS9lbmdpbmUucHJvdG8SEXZ5em9yaXguZW5naW5lLnYxIh0KBVBvaW50EgkKAXgYASABKAMSCQoBeRgCIAEoAyJfCgtCb3VuZGluZ0JveBIoCgZvcmlnaW4YASABKAsyGC52eXpvcml4LmVuZ2luZS52MS5Qb2ludBImCgRzaXplGAIgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQiFQoES2lpZBINCgV2YWx1ZRgBIAEoCSK0AQoKRGlhZ25vc3RpYxISCgplcnJvcl9jb2RlGAEgASgFEgwKBHJ1bGUYAiABKAkSEAoIc2V2ZXJpdHkYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRImCgVpdGVtcxgFIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSKgoIcG9zaXRpb24YBiABKAsyGC52eXpvcml4LmVuZ2luZS52MS5Qb2ludBINCgVsYXllchgHIAEoBSKPAQoTT3BlbkRvY3VtZW50UmVxdWVzdBItCgRraW5kGAEgASgOMh8udnl6b3JpeC5lbmdpbmUudjEuRG9jdW1lbnRLaW5kEhEKCWZpbGVfbmFtZRgCIAEoCRIMCgR0ZXh0GAMgASgJEhQKDHByb2plY3RfdGV4dBgEIAEoCRISCgpydWxlc190ZXh0GAUgASgJIm0KFE9wZW5Eb2N1bWVudFJlc3BvbnNlEg8KB3Nlc3Npb24YASABKAkSMwoHc3VtbWFyeRgCIAEoCzIiLnZ5em9yaXguZW5naW5lLnYxLkRvY3VtZW50U3VtbWFyeRIPCgdub3RpY2VzGAMgAygJIpoCCg9Eb2N1bWVudFN1bW1hcnkSLQoEa2luZBgBIAEoDjIfLnZ5em9yaXguZW5naW5lLnYxLkRvY3VtZW50S2luZBIRCglmaWxlX25hbWUYAiABKAkSFwoPZm9vdHByaW50X2NvdW50GAMgASgFEhMKC3RyYWNrX2NvdW50GAQgASgFEhIKCnpvbmVfY291bnQYBSABKAUSEQoJbmV0X2NvdW50GAYgASgFEhMKC3NoZWV0X2NvdW50GAcgASgFEhQKDHN5bWJvbF9jb3VudBgIIAEoBRIuCgZleHRlbnQYCSABKAsyHi52eXpvcml4LmVuZ2luZS52MS5Cb3VuZGluZ0JveBIVCg1jb3BwZXJfbGF5ZXJzGAogASgFIicKFENsb3NlRG9jdW1lbnRSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkiFwoVQ2xvc2VEb2N1bWVudFJlc3BvbnNlIiUKEkdldERvY3VtZW50UmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJIkYKE0dldERvY3VtZW50UmVzcG9uc2USDAoEdGV4dBgBIAEoCRIQCghtb2RpZmllZBgCIAEoCBIPCgd2ZXJzaW9uGAMgASgDIiUKEkdldFNrZWxldG9uUmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJIjQKE0dldFNrZWxldG9uUmVzcG9uc2USDAoEdGV4dBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgDIpABChBHZXRSZWdpb25SZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSLgoGcmVnaW9uGAIgASgLMh4udnl6b3JpeC5lbmdpbmUudjEuQm91bmRpbmdCb3gSFAoMaW50ZXJzZWN0aW5nGAMgASgIEhYKDm9taXRfem9uZV9maWxsGAQgASgIEg0KBXR5cGVzGAUgAygJIn8KDERvY3VtZW50SXRlbRIjCgJpZBgBIAEoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSDAoEdGV4dBgCIAEoCRIMCgR0eXBlGAMgASgJEi4KBmV4dGVudBgEIAEoCzIeLnZ5em9yaXguZW5naW5lLnYxLkJvdW5kaW5nQm94IlYKEUdldFJlZ2lvblJlc3BvbnNlEi4KBWl0ZW1zGAEgAygLMh8udnl6b3JpeC5lbmdpbmUudjEuRG9jdW1lbnRJdGVtEhEKCXRydW5jYXRlZBgCIAEoCCJpCg5IaXRUZXN0UmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJEiQKAmF0GAIgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQSEAoIYWNjdXJhY3kYAyABKAMSDgoGbGF5ZXJzGAQgAygFIjkKD0hpdFRlc3RSZXNwb25zZRImCgVpdGVtcxgBIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQi7QIKDUVkaXRPcGVyYXRpb24SLAoEbW92ZRgBIAEoCzIcLnZ5em9yaXguZW5naW5lLnYxLk1vdmVJdGVtc0gAEjAKBmRlbGV0ZRgCIAEoCzIeLnZ5em9yaXguZW5naW5lLnYxLkRlbGV0ZUl0ZW1zSAASMAoJYWRkX3RyYWNrGAMgASgLMhsudnl6b3JpeC5lbmdpbmUudjEuQWRkVHJhY2tIABIsCgdhZGRfdmlhGAQgASgLMhkudnl6b3JpeC5lbmdpbmUudjEuQWRkVmlhSAASMAoGcm90YXRlGAUgASgLMh4udnl6b3JpeC5lbmdpbmUudjEuUm90YXRlSXRlbXNIABIsCgRmbGlwGAYgASgLMhwudnl6b3JpeC5lbmdpbmUudjEuRmxpcEl0ZW1zSAASNgoMc2V0X3Byb3BlcnR5GAcgASgLMh4udnl6b3JpeC5lbmdpbmUudjEuU2V0UHJvcGVydHlIAEIECgJvcCJcCglNb3ZlSXRlbXMSJgoFaXRlbXMYASADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkEicKBWRlbHRhGAIgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQiNQoLRGVsZXRlSXRlbXMSJgoFaXRlbXMYASADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkIoUBCghBZGRUcmFjaxInCgVzdGFydBgBIAEoCzIYLnZ5em9yaXguZW5naW5lLnYxLlBvaW50EiUKA2VuZBgCIAEoCzIYLnZ5em9yaXguZW5naW5lLnYxLlBvaW50Eg0KBXdpZHRoGAMgASgDEg0KBWxheWVyGAQgASgFEgsKA25ldBgFIAEoBSKCAQoGQWRkVmlhEiQKAmF0GAEgASgLMhgudnl6b3JpeC5lbmdpbmUudjEuUG9pbnQSEAoIZGlhbWV0ZXIYAiABKAMSDQoFZHJpbGwYAyABKAMSEgoKZnJvbV9sYXllchgEIAEoBRIQCgh0b19sYXllchgFIAEoBRILCgNuZXQYBiABKAUibgoLUm90YXRlSXRlbXMSJgoFaXRlbXMYASADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkEg0KBWFuZ2xlGAIgASgBEigKBmNlbnRyZRgDIAEoCzIYLnZ5em9yaXguZW5naW5lLnYxLlBvaW50IkQKCUZsaXBJdGVtcxImCgVpdGVtcxgBIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSDwoHdG9fYmFjaxgCIAEoCCJRCgtTZXRQcm9wZXJ0eRIlCgRpdGVtGAEgASgLMhcudnl6b3JpeC5lbmdpbmUudjEuS2lpZBIMCgRuYW1lGAIgASgJEg0KBXZhbHVlGAMgASgJIn8KEUFwcGx5RWRpdHNSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSNAoKb3BlcmF0aW9ucxgCIAMoCzIgLnZ5em9yaXguZW5naW5lLnYxLkVkaXRPcGVyYXRpb24SDQoFbGFiZWwYAyABKAkSFAoMYmFzZV92ZXJzaW9uGAQgASgDIpMBChJBcHBseUVkaXRzUmVzcG9uc2USDwoHdmVyc2lvbhgBIAEoAxIxCgh1cHNlcnRlZBgCIAMoCzIfLnZ5em9yaXguZW5naW5lLnYxLkRvY3VtZW50SXRlbRIoCgdyZW1vdmVkGAMgAygLMhcudnl6b3JpeC5lbmdpbmUudjEuS2lpZBIPCgdub3RpY2VzGAQgAygJIh4KC1VuZG9SZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkijQEKDFVuZG9SZXNwb25zZRIPCgd2ZXJzaW9uGAEgASgDEjEKCHVwc2VydGVkGAIgAygLMh8udnl6b3JpeC5lbmdpbmUudjEuRG9jdW1lbnRJdGVtEigKB3JlbW92ZWQYAyADKAsyFy52eXpvcml4LmVuZ2luZS52MS5LaWlkEg8KB2FwcGxpZWQYBCABKAgiHgoLUmVkb1JlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCSKNAQoMUmVkb1Jlc3BvbnNlEg8KB3ZlcnNpb24YASABKAMSMQoIdXBzZXJ0ZWQYAiADKAsyHy52eXpvcml4LmVuZ2luZS52MS5Eb2N1bWVudEl0ZW0SKAoHcmVtb3ZlZBgDIAMoCzIXLnZ5em9yaXguZW5naW5lLnYxLktpaWQSDwoHYXBwbGllZBgEIAEoCCImChNTYXZlRG9jdW1lbnRSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkiNQoUU2F2ZURvY3VtZW50UmVzcG9uc2USDAoEdGV4dBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgDIiIKD1N0YXJ0Sm9iUmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJIh8KEFN0YXJ0Sm9iUmVzcG9uc2USCwoDam9iGAEgASgJIh8KEEpvYlN0YXR1c1JlcXVlc3QSCwoDam9iGAEgASgJInQKCUpvYlN0YXR1cxILCgNqb2IYASABKAkSKgoFc3RhdGUYAiABKA4yGy52eXpvcml4LmVuZ2luZS52MS5Kb2JTdGF0ZRIQCghwcm9ncmVzcxgDIAEoARINCgVwaGFzZRgEIAEoCRINCgVlcnJvchgFIAEoCSJYCglEcmNSZXN1bHQSMgoLZGlhZ25vc3RpY3MYASADKAsyHS52eXpvcml4LmVuZ2luZS52MS5EaWFnbm9zdGljEhcKD2VsYXBzZWRfc2Vjb25kcxgCIAEoASIfChBEcmNSZXN1bHRSZXF1ZXN0EgsKA2pvYhgBIAEoCSJYCglFcmNSZXN1bHQSMgoLZGlhZ25vc3RpY3MYASADKAsyHS52eXpvcml4LmVuZ2luZS52MS5EaWFnbm9zdGljEhcKD2VsYXBzZWRfc2Vjb25kcxgCIAEoASIfChBFcmNSZXN1bHRSZXF1ZXN0EgsKA2pvYhgBIAEoCSIfChBDYW5jZWxKb2JSZXF1ZXN0EgsKA2pvYhgBIAEoCSITChFDYW5jZWxKb2JSZXNwb25zZSJoChJTdGFydEV4cG9ydFJlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCRIrCgRraW5kGAIgASgOMh0udnl6b3JpeC5lbmdpbmUudjEuRXhwb3J0S2luZBIUCgxvcHRpb25zX2pzb24YAyABKAkiKwoKRXhwb3J0RmlsZRIMCgRuYW1lGAEgASgJEg8KB2NvbnRlbnQYAiABKAwiVQoMRXhwb3J0UmVzdWx0EiwKBWZpbGVzGAEgAygLMh0udnl6b3JpeC5lbmdpbmUudjEuRXhwb3J0RmlsZRIXCg9lbGFwc2VkX3NlY29uZHMYAiABKAEiIgoTRXhwb3J0UmVzdWx0UmVxdWVzdBILCgNqb2IYASABKAkqmAEKDERvY3VtZW50S2luZBIdChlET0NVTUVOVF9LSU5EX1VOU1BFQ0lGSUVEEAASFQoRRE9DVU1FTlRfS0lORF9QQ0IQARIbChdET0NVTUVOVF9LSU5EX1NDSEVNQVRJQxACEhsKF0RPQ1VNRU5UX0tJTkRfRk9PVFBSSU5UEAMSGAoURE9DVU1FTlRfS0lORF9TWU1CT0wQBCp/CghKb2JTdGF0ZRIZChVKT0JfU1RBVEVfVU5TUEVDSUZJRUQQABIVChFKT0JfU1RBVEVfUlVOTklORxABEhIKDkpPQl9TVEFURV9ET05FEAISFAoQSk9CX1NUQVRFX0ZBSUxFRBADEhcKE0pPQl9TVEFURV9DQU5DRUxMRUQQBCrhAQoKRXhwb3J0S2luZBIbChdFWFBPUlRfS0lORF9VTlNQRUNJRklFRBAAEhcKE0VYUE9SVF9LSU5EX0dFUkJFUlMQARIVChFFWFBPUlRfS0lORF9EUklMTBACEhMKD0VYUE9SVF9LSU5EX0JPTRADEhgKFEVYUE9SVF9LSU5EX1BPU0lUSU9OEAQSFwoTRVhQT1JUX0tJTkRfTkVUTElTVBAFEhMKD0VYUE9SVF9LSU5EX1NWRxAGEhMKD0VYUE9SVF9LSU5EX1BERhAHEhQKEEVYUE9SVF9LSU5EX1NURVAQCDLjDQoNRW5naW5lU2VydmljZRJfCgxPcGVuRG9jdW1lbnQSJi52eXpvcml4LmVuZ2luZS52MS5PcGVuRG9jdW1lbnRSZXF1ZXN0Gicudnl6b3JpeC5lbmdpbmUudjEuT3BlbkRvY3VtZW50UmVzcG9uc2USYgoNQ2xvc2VEb2N1bWVudBInLnZ5em9yaXguZW5naW5lLnYxLkNsb3NlRG9jdW1lbnRSZXF1ZXN0Gigudnl6b3JpeC5lbmdpbmUudjEuQ2xvc2VEb2N1bWVudFJlc3BvbnNlElwKC0dldERvY3VtZW50EiUudnl6b3JpeC5lbmdpbmUudjEuR2V0RG9jdW1lbnRSZXF1ZXN0GiYudnl6b3JpeC5lbmdpbmUudjEuR2V0RG9jdW1lbnRSZXNwb25zZRJWCglHZXRSZWdpb24SIy52eXpvcml4LmVuZ2luZS52MS5HZXRSZWdpb25SZXF1ZXN0GiQudnl6b3JpeC5lbmdpbmUudjEuR2V0UmVnaW9uUmVzcG9uc2USXAoLR2V0U2tlbGV0b24SJS52eXpvcml4LmVuZ2luZS52MS5HZXRTa2VsZXRvblJlcXVlc3QaJi52eXpvcml4LmVuZ2luZS52MS5HZXRTa2VsZXRvblJlc3BvbnNlElAKB0hpdFRlc3QSIS52eXpvcml4LmVuZ2luZS52MS5IaXRUZXN0UmVxdWVzdBoiLnZ5em9yaXguZW5naW5lLnYxLkhpdFRlc3RSZXNwb25zZRJZCgpBcHBseUVkaXRzEiQudnl6b3JpeC5lbmdpbmUudjEuQXBwbHlFZGl0c1JlcXVlc3QaJS52eXpvcml4LmVuZ2luZS52MS5BcHBseUVkaXRzUmVzcG9uc2USRwoEVW5kbxIeLnZ5em9yaXguZW5naW5lLnYxLlVuZG9SZXF1ZXN0Gh8udnl6b3JpeC5lbmdpbmUudjEuVW5kb1Jlc3BvbnNlEkcKBFJlZG8SHi52eXpvcml4LmVuZ2luZS52MS5SZWRvUmVxdWVzdBofLnZ5em9yaXguZW5naW5lLnYxLlJlZG9SZXNwb25zZRJfCgxTYXZlRG9jdW1lbnQSJi52eXpvcml4LmVuZ2luZS52MS5TYXZlRG9jdW1lbnRSZXF1ZXN0Gicudnl6b3JpeC5lbmdpbmUudjEuU2F2ZURvY3VtZW50UmVzcG9uc2USUwoIU3RhcnREcmMSIi52eXpvcml4LmVuZ2luZS52MS5TdGFydEpvYlJlcXVlc3QaIy52eXpvcml4LmVuZ2luZS52MS5TdGFydEpvYlJlc3BvbnNlElEKDEdldERyY1N0YXR1cxIjLnZ5em9yaXguZW5naW5lLnYxLkpvYlN0YXR1c1JlcXVlc3QaHC52eXpvcml4LmVuZ2luZS52MS5Kb2JTdGF0dXMSUQoMR2V0RHJjUmVzdWx0EiMudnl6b3JpeC5lbmdpbmUudjEuRHJjUmVzdWx0UmVxdWVzdBocLnZ5em9yaXguZW5naW5lLnYxLkRyY1Jlc3VsdBJTCghTdGFydEVyYxIiLnZ5em9yaXguZW5naW5lLnYxLlN0YXJ0Sm9iUmVxdWVzdBojLnZ5em9yaXguZW5naW5lLnYxLlN0YXJ0Sm9iUmVzcG9uc2USUQoMR2V0RXJjU3RhdHVzEiMudnl6b3JpeC5lbmdpbmUudjEuSm9iU3RhdHVzUmVxdWVzdBocLnZ5em9yaXguZW5naW5lLnYxLkpvYlN0YXR1cxJRCgxHZXRFcmNSZXN1bHQSIy52eXpvcml4LmVuZ2luZS52MS5FcmNSZXN1bHRSZXF1ZXN0Ghwudnl6b3JpeC5lbmdpbmUudjEuRXJjUmVzdWx0ElkKC1N0YXJ0RXhwb3J0EiUudnl6b3JpeC5lbmdpbmUudjEuU3RhcnRFeHBvcnRSZXF1ZXN0GiMudnl6b3JpeC5lbmdpbmUudjEuU3RhcnRKb2JSZXNwb25zZRJUCg9HZXRFeHBvcnRTdGF0dXMSIy52eXpvcml4LmVuZ2luZS52MS5Kb2JTdGF0dXNSZXF1ZXN0Ghwudnl6b3JpeC5lbmdpbmUudjEuSm9iU3RhdHVzEloKD0dldEV4cG9ydFJlc3VsdBImLnZ5em9yaXguZW5naW5lLnYxLkV4cG9ydFJlc3VsdFJlcXVlc3QaHy52eXpvcml4LmVuZ2luZS52MS5FeHBvcnRSZXN1bHQSVgoJQ2FuY2VsSm9iEiMudnl6b3JpeC5lbmdpbmUudjEuQ2FuY2VsSm9iUmVxdWVzdBokLnZ5em9yaXguZW5naW5lLnYxLkNhbmNlbEpvYlJlc3BvbnNlYgZwcm90bzM");
 
 /**
  * * A point in the document's internal units, so nothing is lost to a float. 
@@ -382,6 +382,53 @@ export const GetDocumentResponseSchema: GenMessage<GetDocumentResponse> = /*@__P
 
 /**
  * *
+ * The board's preamble with no items: layers, stackup, settings, nets, paper.
+ *
+ * The counterpart to `GetRegion`, and the two are meant to be used together: a
+ * client takes the skeleton, parses it into an empty board the painter can draw,
+ * and then fills it from `GetRegion`. That is how a phone draws a board it could
+ * not hold.
+ *
+ * @generated from message vyzorix.engine.v1.GetSkeletonRequest
+ */
+export type GetSkeletonRequest = Message<"vyzorix.engine.v1.GetSkeletonRequest"> & {
+  /**
+   * @generated from field: string session = 1;
+   */
+  session: string;
+};
+
+/**
+ * Describes the message vyzorix.engine.v1.GetSkeletonRequest.
+ * Use `create(GetSkeletonRequestSchema)` to create a new message.
+ */
+export const GetSkeletonRequestSchema: GenMessage<GetSkeletonRequest> = /*@__PURE__*/
+  messageDesc(file_vyzorix_engine_v1_engine, 11);
+
+/**
+ * @generated from message vyzorix.engine.v1.GetSkeletonResponse
+ */
+export type GetSkeletonResponse = Message<"vyzorix.engine.v1.GetSkeletonResponse"> & {
+  /**
+   * @generated from field: string text = 1;
+   */
+  text: string;
+
+  /**
+   * @generated from field: int64 version = 2;
+   */
+  version: bigint;
+};
+
+/**
+ * Describes the message vyzorix.engine.v1.GetSkeletonResponse.
+ * Use `create(GetSkeletonResponseSchema)` to create a new message.
+ */
+export const GetSkeletonResponseSchema: GenMessage<GetSkeletonResponse> = /*@__PURE__*/
+  messageDesc(file_vyzorix_engine_v1_engine, 12);
+
+/**
+ * *
  * A region of the document, for a client that does not want the whole thing.
  *
  * An 81 MB board is 81 MB over the wire on every refresh; a viewport-shaped
@@ -418,6 +465,18 @@ export type GetRegionRequest = Message<"vyzorix.engine.v1.GetRegionRequest"> & {
    * @generated from field: bool omit_zone_fill = 4;
    */
   omitZoneFill: boolean;
+
+  /**
+   * *
+   * Restrict to these item classes (`FOOTPRINT`, `PCB_TRACK`, `ZONE`, ...).
+   *
+   * Empty means every class. The filter exists because a footprint body is
+   * most of a board's bytes and the only consumer that needs one is a parser
+   * that will read it; everyone else wants the other 2214 items.
+   *
+   * @generated from field: repeated string types = 5;
+   */
+  types: string[];
 };
 
 /**
@@ -425,7 +484,7 @@ export type GetRegionRequest = Message<"vyzorix.engine.v1.GetRegionRequest"> & {
  * Use `create(GetRegionRequestSchema)` to create a new message.
  */
 export const GetRegionRequestSchema: GenMessage<GetRegionRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 11);
+  messageDesc(file_vyzorix_engine_v1_engine, 13);
 
 /**
  * @generated from message vyzorix.engine.v1.DocumentItem
@@ -461,7 +520,7 @@ export type DocumentItem = Message<"vyzorix.engine.v1.DocumentItem"> & {
  * Use `create(DocumentItemSchema)` to create a new message.
  */
 export const DocumentItemSchema: GenMessage<DocumentItem> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 12);
+  messageDesc(file_vyzorix_engine_v1_engine, 14);
 
 /**
  * @generated from message vyzorix.engine.v1.GetRegionResponse
@@ -483,7 +542,7 @@ export type GetRegionResponse = Message<"vyzorix.engine.v1.GetRegionResponse"> &
  * Use `create(GetRegionResponseSchema)` to create a new message.
  */
 export const GetRegionResponseSchema: GenMessage<GetRegionResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 13);
+  messageDesc(file_vyzorix_engine_v1_engine, 15);
 
 /**
  * @generated from message vyzorix.engine.v1.HitTestRequest
@@ -515,7 +574,7 @@ export type HitTestRequest = Message<"vyzorix.engine.v1.HitTestRequest"> & {
  * Use `create(HitTestRequestSchema)` to create a new message.
  */
 export const HitTestRequestSchema: GenMessage<HitTestRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 14);
+  messageDesc(file_vyzorix_engine_v1_engine, 16);
 
 /**
  * @generated from message vyzorix.engine.v1.HitTestResponse
@@ -532,7 +591,7 @@ export type HitTestResponse = Message<"vyzorix.engine.v1.HitTestResponse"> & {
  * Use `create(HitTestResponseSchema)` to create a new message.
  */
 export const HitTestResponseSchema: GenMessage<HitTestResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 15);
+  messageDesc(file_vyzorix_engine_v1_engine, 17);
 
 /**
  * *
@@ -598,7 +657,7 @@ export type EditOperation = Message<"vyzorix.engine.v1.EditOperation"> & {
  * Use `create(EditOperationSchema)` to create a new message.
  */
 export const EditOperationSchema: GenMessage<EditOperation> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 16);
+  messageDesc(file_vyzorix_engine_v1_engine, 18);
 
 /**
  * @generated from message vyzorix.engine.v1.MoveItems
@@ -620,7 +679,7 @@ export type MoveItems = Message<"vyzorix.engine.v1.MoveItems"> & {
  * Use `create(MoveItemsSchema)` to create a new message.
  */
 export const MoveItemsSchema: GenMessage<MoveItems> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 17);
+  messageDesc(file_vyzorix_engine_v1_engine, 19);
 
 /**
  * @generated from message vyzorix.engine.v1.DeleteItems
@@ -637,7 +696,7 @@ export type DeleteItems = Message<"vyzorix.engine.v1.DeleteItems"> & {
  * Use `create(DeleteItemsSchema)` to create a new message.
  */
 export const DeleteItemsSchema: GenMessage<DeleteItems> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 18);
+  messageDesc(file_vyzorix_engine_v1_engine, 20);
 
 /**
  * @generated from message vyzorix.engine.v1.AddTrack
@@ -674,7 +733,7 @@ export type AddTrack = Message<"vyzorix.engine.v1.AddTrack"> & {
  * Use `create(AddTrackSchema)` to create a new message.
  */
 export const AddTrackSchema: GenMessage<AddTrack> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 19);
+  messageDesc(file_vyzorix_engine_v1_engine, 21);
 
 /**
  * @generated from message vyzorix.engine.v1.AddVia
@@ -716,7 +775,7 @@ export type AddVia = Message<"vyzorix.engine.v1.AddVia"> & {
  * Use `create(AddViaSchema)` to create a new message.
  */
 export const AddViaSchema: GenMessage<AddVia> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 20);
+  messageDesc(file_vyzorix_engine_v1_engine, 22);
 
 /**
  * @generated from message vyzorix.engine.v1.RotateItems
@@ -743,7 +802,7 @@ export type RotateItems = Message<"vyzorix.engine.v1.RotateItems"> & {
  * Use `create(RotateItemsSchema)` to create a new message.
  */
 export const RotateItemsSchema: GenMessage<RotateItems> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 21);
+  messageDesc(file_vyzorix_engine_v1_engine, 23);
 
 /**
  * @generated from message vyzorix.engine.v1.FlipItems
@@ -765,7 +824,7 @@ export type FlipItems = Message<"vyzorix.engine.v1.FlipItems"> & {
  * Use `create(FlipItemsSchema)` to create a new message.
  */
 export const FlipItemsSchema: GenMessage<FlipItems> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 22);
+  messageDesc(file_vyzorix_engine_v1_engine, 24);
 
 /**
  * @generated from message vyzorix.engine.v1.SetProperty
@@ -792,7 +851,7 @@ export type SetProperty = Message<"vyzorix.engine.v1.SetProperty"> & {
  * Use `create(SetPropertySchema)` to create a new message.
  */
 export const SetPropertySchema: GenMessage<SetProperty> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 23);
+  messageDesc(file_vyzorix_engine_v1_engine, 25);
 
 /**
  * @generated from message vyzorix.engine.v1.ApplyEditsRequest
@@ -826,7 +885,7 @@ export type ApplyEditsRequest = Message<"vyzorix.engine.v1.ApplyEditsRequest"> &
  * Use `create(ApplyEditsRequestSchema)` to create a new message.
  */
 export const ApplyEditsRequestSchema: GenMessage<ApplyEditsRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 24);
+  messageDesc(file_vyzorix_engine_v1_engine, 26);
 
 /**
  * @generated from message vyzorix.engine.v1.ApplyEditsResponse
@@ -858,7 +917,7 @@ export type ApplyEditsResponse = Message<"vyzorix.engine.v1.ApplyEditsResponse">
  * Use `create(ApplyEditsResponseSchema)` to create a new message.
  */
 export const ApplyEditsResponseSchema: GenMessage<ApplyEditsResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 25);
+  messageDesc(file_vyzorix_engine_v1_engine, 27);
 
 /**
  * @generated from message vyzorix.engine.v1.UndoRequest
@@ -875,7 +934,7 @@ export type UndoRequest = Message<"vyzorix.engine.v1.UndoRequest"> & {
  * Use `create(UndoRequestSchema)` to create a new message.
  */
 export const UndoRequestSchema: GenMessage<UndoRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 26);
+  messageDesc(file_vyzorix_engine_v1_engine, 28);
 
 /**
  * @generated from message vyzorix.engine.v1.UndoResponse
@@ -907,7 +966,7 @@ export type UndoResponse = Message<"vyzorix.engine.v1.UndoResponse"> & {
  * Use `create(UndoResponseSchema)` to create a new message.
  */
 export const UndoResponseSchema: GenMessage<UndoResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 27);
+  messageDesc(file_vyzorix_engine_v1_engine, 29);
 
 /**
  * @generated from message vyzorix.engine.v1.RedoRequest
@@ -924,7 +983,7 @@ export type RedoRequest = Message<"vyzorix.engine.v1.RedoRequest"> & {
  * Use `create(RedoRequestSchema)` to create a new message.
  */
 export const RedoRequestSchema: GenMessage<RedoRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 28);
+  messageDesc(file_vyzorix_engine_v1_engine, 30);
 
 /**
  * @generated from message vyzorix.engine.v1.RedoResponse
@@ -956,7 +1015,7 @@ export type RedoResponse = Message<"vyzorix.engine.v1.RedoResponse"> & {
  * Use `create(RedoResponseSchema)` to create a new message.
  */
 export const RedoResponseSchema: GenMessage<RedoResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 29);
+  messageDesc(file_vyzorix_engine_v1_engine, 31);
 
 /**
  * @generated from message vyzorix.engine.v1.SaveDocumentRequest
@@ -973,7 +1032,7 @@ export type SaveDocumentRequest = Message<"vyzorix.engine.v1.SaveDocumentRequest
  * Use `create(SaveDocumentRequestSchema)` to create a new message.
  */
 export const SaveDocumentRequestSchema: GenMessage<SaveDocumentRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 30);
+  messageDesc(file_vyzorix_engine_v1_engine, 32);
 
 /**
  * @generated from message vyzorix.engine.v1.SaveDocumentResponse
@@ -995,7 +1054,7 @@ export type SaveDocumentResponse = Message<"vyzorix.engine.v1.SaveDocumentRespon
  * Use `create(SaveDocumentResponseSchema)` to create a new message.
  */
 export const SaveDocumentResponseSchema: GenMessage<SaveDocumentResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 31);
+  messageDesc(file_vyzorix_engine_v1_engine, 33);
 
 /**
  * *
@@ -1016,7 +1075,7 @@ export type StartJobRequest = Message<"vyzorix.engine.v1.StartJobRequest"> & {
  * Use `create(StartJobRequestSchema)` to create a new message.
  */
 export const StartJobRequestSchema: GenMessage<StartJobRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 32);
+  messageDesc(file_vyzorix_engine_v1_engine, 34);
 
 /**
  * @generated from message vyzorix.engine.v1.StartJobResponse
@@ -1033,7 +1092,7 @@ export type StartJobResponse = Message<"vyzorix.engine.v1.StartJobResponse"> & {
  * Use `create(StartJobResponseSchema)` to create a new message.
  */
 export const StartJobResponseSchema: GenMessage<StartJobResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 33);
+  messageDesc(file_vyzorix_engine_v1_engine, 35);
 
 /**
  * @generated from message vyzorix.engine.v1.JobStatusRequest
@@ -1050,7 +1109,7 @@ export type JobStatusRequest = Message<"vyzorix.engine.v1.JobStatusRequest"> & {
  * Use `create(JobStatusRequestSchema)` to create a new message.
  */
 export const JobStatusRequestSchema: GenMessage<JobStatusRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 34);
+  messageDesc(file_vyzorix_engine_v1_engine, 36);
 
 /**
  * @generated from message vyzorix.engine.v1.JobStatus
@@ -1091,7 +1150,7 @@ export type JobStatus = Message<"vyzorix.engine.v1.JobStatus"> & {
  * Use `create(JobStatusSchema)` to create a new message.
  */
 export const JobStatusSchema: GenMessage<JobStatus> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 35);
+  messageDesc(file_vyzorix_engine_v1_engine, 37);
 
 /**
  * @generated from message vyzorix.engine.v1.DrcResult
@@ -1113,7 +1172,7 @@ export type DrcResult = Message<"vyzorix.engine.v1.DrcResult"> & {
  * Use `create(DrcResultSchema)` to create a new message.
  */
 export const DrcResultSchema: GenMessage<DrcResult> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 36);
+  messageDesc(file_vyzorix_engine_v1_engine, 38);
 
 /**
  * @generated from message vyzorix.engine.v1.DrcResultRequest
@@ -1130,7 +1189,7 @@ export type DrcResultRequest = Message<"vyzorix.engine.v1.DrcResultRequest"> & {
  * Use `create(DrcResultRequestSchema)` to create a new message.
  */
 export const DrcResultRequestSchema: GenMessage<DrcResultRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 37);
+  messageDesc(file_vyzorix_engine_v1_engine, 39);
 
 /**
  * @generated from message vyzorix.engine.v1.ErcResult
@@ -1152,7 +1211,7 @@ export type ErcResult = Message<"vyzorix.engine.v1.ErcResult"> & {
  * Use `create(ErcResultSchema)` to create a new message.
  */
 export const ErcResultSchema: GenMessage<ErcResult> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 38);
+  messageDesc(file_vyzorix_engine_v1_engine, 40);
 
 /**
  * @generated from message vyzorix.engine.v1.ErcResultRequest
@@ -1169,7 +1228,7 @@ export type ErcResultRequest = Message<"vyzorix.engine.v1.ErcResultRequest"> & {
  * Use `create(ErcResultRequestSchema)` to create a new message.
  */
 export const ErcResultRequestSchema: GenMessage<ErcResultRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 39);
+  messageDesc(file_vyzorix_engine_v1_engine, 41);
 
 /**
  * @generated from message vyzorix.engine.v1.CancelJobRequest
@@ -1186,7 +1245,7 @@ export type CancelJobRequest = Message<"vyzorix.engine.v1.CancelJobRequest"> & {
  * Use `create(CancelJobRequestSchema)` to create a new message.
  */
 export const CancelJobRequestSchema: GenMessage<CancelJobRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 40);
+  messageDesc(file_vyzorix_engine_v1_engine, 42);
 
 /**
  * @generated from message vyzorix.engine.v1.CancelJobResponse
@@ -1199,7 +1258,7 @@ export type CancelJobResponse = Message<"vyzorix.engine.v1.CancelJobResponse"> &
  * Use `create(CancelJobResponseSchema)` to create a new message.
  */
 export const CancelJobResponseSchema: GenMessage<CancelJobResponse> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 41);
+  messageDesc(file_vyzorix_engine_v1_engine, 43);
 
 /**
  * @generated from message vyzorix.engine.v1.StartExportRequest
@@ -1228,7 +1287,7 @@ export type StartExportRequest = Message<"vyzorix.engine.v1.StartExportRequest">
  * Use `create(StartExportRequestSchema)` to create a new message.
  */
 export const StartExportRequestSchema: GenMessage<StartExportRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 42);
+  messageDesc(file_vyzorix_engine_v1_engine, 44);
 
 /**
  * @generated from message vyzorix.engine.v1.ExportFile
@@ -1250,7 +1309,7 @@ export type ExportFile = Message<"vyzorix.engine.v1.ExportFile"> & {
  * Use `create(ExportFileSchema)` to create a new message.
  */
 export const ExportFileSchema: GenMessage<ExportFile> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 43);
+  messageDesc(file_vyzorix_engine_v1_engine, 45);
 
 /**
  * @generated from message vyzorix.engine.v1.ExportResult
@@ -1272,7 +1331,7 @@ export type ExportResult = Message<"vyzorix.engine.v1.ExportResult"> & {
  * Use `create(ExportResultSchema)` to create a new message.
  */
 export const ExportResultSchema: GenMessage<ExportResult> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 44);
+  messageDesc(file_vyzorix_engine_v1_engine, 46);
 
 /**
  * @generated from message vyzorix.engine.v1.ExportResultRequest
@@ -1289,7 +1348,7 @@ export type ExportResultRequest = Message<"vyzorix.engine.v1.ExportResultRequest
  * Use `create(ExportResultRequestSchema)` to create a new message.
  */
 export const ExportResultRequestSchema: GenMessage<ExportResultRequest> = /*@__PURE__*/
-  messageDesc(file_vyzorix_engine_v1_engine, 45);
+  messageDesc(file_vyzorix_engine_v1_engine, 47);
 
 /**
  * @generated from enum vyzorix.engine.v1.DocumentKind
@@ -1462,6 +1521,14 @@ export const EngineService: GenService<{
     methodKind: "unary";
     input: typeof GetRegionRequestSchema;
     output: typeof GetRegionResponseSchema;
+  },
+  /**
+   * @generated from rpc vyzorix.engine.v1.EngineService.GetSkeleton
+   */
+  getSkeleton: {
+    methodKind: "unary";
+    input: typeof GetSkeletonRequestSchema;
+    output: typeof GetSkeletonResponseSchema;
   },
   /**
    * @generated from rpc vyzorix.engine.v1.EngineService.HitTest

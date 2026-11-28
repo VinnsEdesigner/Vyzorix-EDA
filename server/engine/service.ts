@@ -34,6 +34,7 @@ import {
   findItem,
   itemText,
   itemsInRegion,
+  skeletonText,
   SessionStore,
   summarise,
   BOARD_COMMIT,
@@ -177,7 +178,14 @@ export function createEngineService(store: SessionStore) {
         h: Number(box.size.y),
       };
 
-      const hits = itemsInRegion(s, region, req.intersecting);
+      // A type filter, because the two callers want different things: a worker
+      // that parses footprints standalone asks only for FOOTPRINT, and a client
+      // drawing tracks wants everything but the footprint bodies it will never
+      // look inside.
+      const wanted = new Set((req.types ?? []).map((t) => t.toUpperCase()));
+      const hits = itemsInRegion(s, region, req.intersecting).filter(
+        ({ item }) => wanted.size === 0 || wanted.has(item.GetClass()),
+      );
 
       // A cap, because a query over the whole board on a dense design returns
       // everything and the caller asked for a viewport. Saying "truncated" is
@@ -196,6 +204,14 @@ export function createEngineService(store: SessionStore) {
       }));
 
       return { items, truncated };
+    },
+
+    async getSkeleton(req) {
+      const s = store.get(req.session);
+      if (s.kind !== 1 /* DOCUMENT_KIND_PCB */) {
+        throw new ConnectError('GetSkeleton is PCB-only so far', Code.Unimplemented);
+      }
+      return { text: skeletonText(s), version: BigInt(s.version) };
     },
 
     async hitTest() {
