@@ -268,7 +268,7 @@ describe('one ruler, three canvases', () => {
     // Called, not grepped. This read each canvas's SOURCE for
     // `kiCursor('MEASURE')`, and went red the moment the three ternaries were
     // replaced by the shared table in `ui/tool_cursors.ts` — the answer was
-    // still right and the check could not see it. That is CLAUDE.md's
+    // still right and the check could not see it. That is AGENTS.md's
     // "file-level check where the rule is per-occurrence", from the other
     // side: it pinned the implementation rather than the behaviour.
     const MEASURE = toolCursorCss('measureTool', 'never');

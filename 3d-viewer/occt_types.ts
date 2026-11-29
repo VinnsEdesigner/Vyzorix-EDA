@@ -31,7 +31,7 @@
  *
  * and `plugins/3d/oce/loadmodel.cpp:1158` feeds them straight to
  * `BRepMesh_IncrementalMesh( face, linDeflection, false, radians( angular ) )`.
- * This is **data** in the sense CLAUDE.md means — a pair of numbers KiCad
+ * This is **data** in the sense AGENTS.md means — a pair of numbers KiCad
  * hardcodes — so it is mirrored, not tuned. Matching them is what makes our
  * curves break into the same facets KiCad's do; measured on the four models
  * CM5 Minima actually renders, the defaults give 41,628 triangles against

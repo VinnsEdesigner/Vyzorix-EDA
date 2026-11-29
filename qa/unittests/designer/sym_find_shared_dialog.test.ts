@@ -333,7 +333,7 @@ describe('DIALOG_SCH_FIND is a SCH_BASE_FRAME facility', () => {
 
   /**
    * Nothing states the dialog locally again. The rule this file is enforcing
-   * is CLAUDE.md's "a base class every subclass inherits -> one shared module,
+   * is AGENTS.md's "a base class every subclass inherits -> one shared module,
    * never a per-editor copy", and the way that gets undone is not a deleted
    * import but a second component with a slightly different name.
    */

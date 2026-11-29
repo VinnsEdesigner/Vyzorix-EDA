@@ -113,7 +113,7 @@ describe('schFrameTitle', () => {
    * `title = _( "[no schematic loaded]" )` — and the dash is still appended.
    *
    * Spelled out rather than interpolated from `SCH_NO_DOCUMENT`. Writing
-   * `` `${SCH_NO_DOCUMENT} — ${SCH_FRAME_NAME}` `` here is CLAUDE.md's first
+   * `` `${SCH_NO_DOCUMENT} — ${SCH_FRAME_NAME}` `` here is AGENTS.md's first
    * shape of test that cannot fail — an expectation computed by calling the
    * code under test — and it was not hypothetical: a mutant that changed the
    * constant back to `'No project'` was the ONE survivor of this file's

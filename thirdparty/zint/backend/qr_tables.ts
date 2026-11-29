@@ -6,7 +6,7 @@
  * The QR and Micro QR tables, from Zint's `backend/qr.h`.
  *
  * Every one is a table from ISO/IEC 18004:2015 rather than something Zint
- * derived, so this is CLAUDE.md's "data" case: it stays local, but it must
+ * derived, so this is AGENTS.md's "data" case: it stays local, but it must
  * mirror the standard's own table and not our reconstruction of it. Each was
  * extracted mechanically from `qr.h` rather than retyped — a single wrong
  * digit in `QR_TABLE_E1` moves an alignment pattern and breaks every symbol

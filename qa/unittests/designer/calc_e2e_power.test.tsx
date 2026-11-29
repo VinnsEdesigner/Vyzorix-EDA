@@ -21,7 +21,7 @@
  * keyed by the same case names used here.
  *
  * Reading the real widget matters more than it sounds. An expectation derived
- * from our engine is CLAUDE.md's first shape of test that cannot fail, and here
+ * from our engine is AGENTS.md's first shape of test that cannot fail, and here
  * it would have passed on all five bugs: our engine agreeing with itself says
  * nothing about whether the panel reaches it.
  */

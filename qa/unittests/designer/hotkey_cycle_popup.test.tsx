@@ -217,7 +217,7 @@ describe('the window EDA_VIEW_SWITCHER_BASE lays out', () => {
   it('is a .ze-modal, so its face, border and shadow are the shared dialog ones', () => {
     render(<HotkeyCyclePopupView title="Grid" items={['100 mils']} selection={0} />);
     const frame = document.querySelector('.ze-hkcycle');
-    // Restating the dialog chrome locally is the drift CLAUDE.md names; the
+    // Restating the dialog chrome locally is the drift AGENTS.md names; the
     // popup must inherit it instead.
     expect(frame?.classList.contains('ze-modal')).toBe(true);
   });

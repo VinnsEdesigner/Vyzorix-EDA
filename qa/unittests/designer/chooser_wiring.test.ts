@@ -72,7 +72,7 @@ describe('the document editors use the chooser, not the OS picker', () => {
     // Read the ELEMENT, not the file. `toContain('kind="symbols"')` over the
     // whole source passed while the chooser asked for footprints, because
     // `LibraryLoadingPanel` has an unrelated `kind` prop further down — the
-    // per-file check of a per-occurrence rule, exactly the shape CLAUDE.md
+    // per-file check of a per-occurrence rule, exactly the shape AGENTS.md
     // names. A sweep found it.
     for (const [file, kind] of wired) {
       const elements = chooserElements(file);

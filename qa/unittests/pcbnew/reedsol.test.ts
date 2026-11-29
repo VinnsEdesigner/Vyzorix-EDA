@@ -31,7 +31,7 @@ const LOGS: Record<string, number[]> = JSON.parse(
  * `alog[i]` is the codeword a one-symbol message of `alog`-index i produces,
  * and one round of `encode` over a single byte with nsym 1 is a multiply.
  *
- * Rebuilding them by the same rule would be CLAUDE.md's "expectation computed
+ * Rebuilding them by the same rule would be AGENTS.md's "expectation computed
  * by calling the code under test", so instead this rebuilds them from the
  * POLYNOMIAL, in four lines, and checks that against the header. If the four
  * lines are wrong the comparison fails; if `reedsol.ts` is wrong the encode

@@ -23,7 +23,7 @@ export const AWG_NAMES: readonly string[] = [
  * Wire RADIUS in metres per gauge, transcribed from KiCad's own
  * `CABLE_SIZE_ENTRY` list (panel_cable_size.cpp:94-127). Index 0 is AWG0000.
  *
- * DATA, in CLAUDE.md's sense: KiCad hardcodes these 34 numbers, so they belong
+ * DATA, in AGENTS.md's sense: KiCad hardcodes these 34 numbers, so they belong
  * here verbatim. We used to compute them instead, from the geometric definition
  * `0.000127 * 92^((36-n)/39)`. That is the right formula and the wrong answer:
  * KiCad's table is the AWG standard's INCH figures converted and rounded, which

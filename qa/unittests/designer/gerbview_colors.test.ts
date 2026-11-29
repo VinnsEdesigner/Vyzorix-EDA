@@ -7,7 +7,7 @@
  *
  * This file replaced an invented palette: sixteen hexes that appear nowhere
  * upstream, plus a `#DDDDDD` for DCodes, a `#0F0F1A` for negative objects, a
- * flat white for every highlight and a permanent 0.8 alpha. CLAUDE.md calls
+ * flat white for every highlight and a permanent 0.8 alpha. AGENTS.md calls
  * this case out by name - a table KiCad hardcodes is data, it stays local, but
  * it "must mirror KiCad's own table rather than our invention".
  *

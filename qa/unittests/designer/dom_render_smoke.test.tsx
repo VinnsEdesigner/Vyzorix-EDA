@@ -16,7 +16,7 @@
  * engines, and paying for a DOM on all of them would be a real cost for no
  * gain. A `.tsx` test file is also why this one is named `.tsx` — qa's tsc
  * compiles `.ts` only, so a test that renders JSX has to say so in its
- * extension (see the TS6142 note in CLAUDE.md's neighbourhood).
+ * extension (see the TS6142 note in AGENTS.md's neighbourhood).
  *
  * What this pins is the capability, not the panel. Its value is that the next
  * audit can assert what a control actually renders — `disabled`, a label, a

@@ -10,7 +10,7 @@
  * `.docx` beside a `.kicad_pro` simply never appears, and there is no
  * "cannot open this" state to render.
  *
- * This is **data**, in the sense CLAUDE.md means: a table KiCad itself
+ * This is **data**, in the sense AGENTS.md means: a table KiCad itself
  * hardcodes. It is mirrored rather than invented, verbatim and in order,
  * including the parts that look like mistakes:
  *

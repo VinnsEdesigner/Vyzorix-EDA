@@ -549,7 +549,7 @@ commits" method this whole file otherwise uses does not cover it safely in
 one pass. Second, and decisive for *this* pass specifically:
 `designer/src/editors/schematic/SchematicEditor.tsx` had another agent's
 uncommitted changes in the working tree the whole time (a live, shared
-checkout — see `CLAUDE.md`'s "Concurrent session branch hazard"), so touching
+checkout — see `AGENTS.md`'s "Concurrent session branch hazard"), so touching
 it at all this pass would have been the one thing the commit rules
 categorically forbid, independent of the size question.
 

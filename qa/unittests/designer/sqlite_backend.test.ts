@@ -38,7 +38,7 @@ const newRow = (uid: string, id: string, name: string): ProjectRow & { user_id: 
   name,
   created_at: '',
   updated_at: '',
-  files: [{ hash: 'h1', size: 12 }],
+  files: [{ name: 'board.kicad_pcb', hash: 'h1', size: 12 }],
 });
 
 beforeAll(async () => {

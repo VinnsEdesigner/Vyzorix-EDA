@@ -75,7 +75,7 @@ describe('the paper-size combo', () => {
 describe('DSP-24 — the dialog is "Preview Settings" in this frame', () => {
   /*
    * This used to read the two component files as TEXT and grep them for
-   * `>Preview Paper<`, which is CLAUDE.md's "a rule scoped to the directory a
+   * `>Preview Paper<`, which is AGENTS.md's "a rule scoped to the directory a
    * bug was found in" twice over: it pinned the SPELLING of one copy of the
    * dialog, and it could only ever check one copy at a time — which is how the
    * schematic's copy went two audits without one.

@@ -15,7 +15,7 @@
  *      one of the right tokens and lost all four to `.ze-app input`, a
  *      (0,1,1) rule that wrote panel chrome where an entry's values belong.
  *
- * (3) is the specificity trap from CLAUDE.md with the values the way round that
+ * (3) is the specificity trap from AGENTS.md with the values the way round that
  * makes it hard to see: the SHARED rule was the drifted one, so the fix was not
  * to restate the tokens locally — it was to make the shared rule right and have
  * the local rule state nothing.

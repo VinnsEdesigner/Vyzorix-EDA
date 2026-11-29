@@ -14,7 +14,7 @@
  * once in `common/tool/actions.cpp` and every editor's toolbar points at that
  * one object, which is why Save's tooltip is identical in eeschema, pcbnew,
  * the symbol and footprint editors and GerbView. A per-editor copy of the
- * string is exactly the drift CLAUDE.md's central-value rule forbids. This is
+ * string is exactly the drift AGENTS.md's central-value rule forbids. This is
  * the same shape as `toolbar_bitmaps.ts`, which holds every id's
  * `.Icon( BITMAPS::… )` for all editors in one map.
  *

@@ -18,7 +18,7 @@
  * and be smart with the bounding box (besides, we can't tell the text
  * extents without a view to know what the scale is)".
  *
- * `BTNFACE`/`BTNTEXT` (Chrome, not data — see `CLAUDE.md`'s central-value
+ * `BTNFACE`/`BTNTEXT` (Chrome, not data — see `AGENTS.md`'s central-value
  * rule): this is the one GAL-drawn item that reads them, because it is UI
  * chrome floating over the canvas, not board content, and upstream reaches
  * for `wxSystemSettings::GetColour` rather than a `COLOR_SETTINGS` layer

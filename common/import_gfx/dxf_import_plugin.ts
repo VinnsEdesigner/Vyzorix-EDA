@@ -46,7 +46,9 @@
  *   block is placed once however many times the file asks for.
  * - `m_codePage` is assigned an `int` in C++, which converts to a `char` string;
  *   nothing reads it back, and it is kept as a plain field here.
- * - The general (non-circular) ELLIPSE is **not ported**; see `addEllipse`.
+ * - A general ELLIPSE is flattened to Bezier splines by
+ *   `TransformEllipseToBeziers`, as upstream does, so an imported ellipse is a
+ *   polyline rather than an ellipse primitive. That is faithful, not a gap.
  */
 
 import {

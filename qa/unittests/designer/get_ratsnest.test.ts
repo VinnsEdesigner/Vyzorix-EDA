@@ -106,8 +106,8 @@ describe('server ratsnest', () => {
 
     expect(r.status).toBe(200);
     const lines = (r.body.lines ?? []) as {
-      start?: { x?: string };
-      end?: { x?: string };
+      start?: { x?: string; y?: string };
+      end?: { x?: string; y?: string };
       netCode?: number;
     }[];
 

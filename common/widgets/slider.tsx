@@ -13,7 +13,7 @@
  * It was a block of rules scoped to `.imgc-frame` inside `imageConverter.css`,
  * reachable from exactly one launcher. The colour picker then wanted the same
  * control and got a bare `<input type="range">` instead: no value label, no
- * range ends, no accent fill — which is the per-editor copy CLAUDE.md names,
+ * range ends, no accent fill — which is the per-editor copy AGENTS.md names,
  * arriving as an ABSENCE rather than as a duplicate.
  *
  * `wxSL_INVERSE` is the other bit the colour picker's two sliders carry: the

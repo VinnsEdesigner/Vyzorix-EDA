@@ -148,7 +148,7 @@ describe('a selection is the desktop accent, everywhere', () => {
    * ERC subrow and the Search row in #e07b1a — the same shade that appears
    * nowhere in Yaru and that the checkbox accent was also drifting to — and the
    * layer-pair grid, the properties grid and CVPCB in BLUE, which is the tint
-   * CLAUDE.md names as "the thing that read as not KiCad before a single widget
+   * AGENTS.md names as "the thing that read as not KiCad before a single widget
    * had been compared". A progress fill, an ERC gauge and a spinner arc were
    * off the same way.
    *

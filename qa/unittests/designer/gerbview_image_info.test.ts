@@ -25,7 +25,7 @@
  * what showed it: KiCad's bottom bar carried three fields ours did not.
  *
  * The function had NO test at all before this file — adding three rows to it
- * moved zero expectations, which is the finding CLAUDE.md names: the behaviour
+ * moved zero expectations, which is the finding AGENTS.md names: the behaviour
  * was never pinned, so every one of the five rows it did emit is asserted here
  * too, not just the three that were missing.
  */

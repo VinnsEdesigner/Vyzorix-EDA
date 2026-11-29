@@ -19,7 +19,7 @@
  *
  * It was stated in `calculator.css` and nowhere else, so one launcher's
  * controls were orange and every other launcher's were blue — the drift
- * CLAUDE.md's central-value rule describes.
+ * AGENTS.md's central-value rule describes.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';

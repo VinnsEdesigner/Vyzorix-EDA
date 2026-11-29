@@ -4,7 +4,7 @@
 /**
  * The central-value ratchet: colours and chrome metrics, per launcher.
  *
- * CLAUDE.md states the rule this file enforces - "wherever KiCad gets a value
+ * AGENTS.md states the rule this file enforces - "wherever KiCad gets a value
  * from a shared place, we must get it from ours; never a local literal" - and
  * says it is NOT only fonts. `ui_font_tokens.test.ts` already ratchets font
  * sizes; this one ratchets the other two families a launcher drifts in:
@@ -52,7 +52,7 @@
  * WHY THE MARKER GOVERNS A RUN AND NOT A FILE
  * ---------------------------------------------------------------------------
  *
- * CLAUDE.md lists "a file-level check where the rule is per-occurrence" as one
+ * AGENTS.md lists "a file-level check where the rule is per-occurrence" as one
  * of the four shapes of test that cannot fail. The rule here IS per-occurrence,
  * so the marker is too: it covers the literal's OWN line, and the comment
  * lines directly above that line, and nothing else. A marker three
@@ -1036,7 +1036,7 @@ function blankComments(text: string): string {
  * `[art]`, and putting `#101215` back under a line whose TRAILING `[data]` was
  * three declarations above, both went unreported. A marker that reaches past
  * its own line is a marker somebody else's literal can hide behind, which is
- * CLAUDE.md's "file-level check where the rule is per-occurrence" in miniature.
+ * AGENTS.md's "file-level check where the rule is per-occurrence" in miniature.
  *
  * So: one literal, one marker. It is more typing and that is the point - each
  * survivor is a decision somebody made on purpose.
@@ -1238,7 +1238,7 @@ describe('the scan totals, so the numbers in the PR stay true', () => {
    * Two plain numbers, and they are load-bearing rather than decorative.
    *
    * Mutating the per-area growth check so it compares the baseline to ITSELF -
-   * `n` replaced by `BASELINE[area]`, CLAUDE.md's "a value nothing ever reads"
+   * `n` replaced by `BASELINE[area]`, AGENTS.md's "a value nothing ever reads"
    * - left that check unable to fail while every other test still passed. The
    * totals cannot be satisfied without reading the scan, so a growth that slips
    * a gutted per-area check still lands here.

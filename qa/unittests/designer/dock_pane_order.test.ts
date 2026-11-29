@@ -51,7 +51,7 @@
  * Every comparison asserts BOTH indices are found before comparing them. A
  * bare `indexOf(a) < indexOf(b)` passes when `a` was DELETED, because a missing
  * anchor returns -1 and -1 is less than everything: an ordering assertion that
- * survives the removal of the thing it orders is one of CLAUDE.md's four
+ * survives the removal of the thing it orders is one of AGENTS.md's four
  * shapes of test that cannot fail. That exact bug shipped on this branch once
  * already, in `revert.test.ts`.
  *

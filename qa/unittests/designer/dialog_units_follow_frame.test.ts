@@ -62,7 +62,7 @@ const SHARED_FILES = readdirSync(SHARED_DIALOGS)
 /**
  * The board editor's dialogs, scanned by the same rule.
  *
- * This is the fix for the shape CLAUDE.md calls out by name — "a rule scoped to
+ * This is the fix for the shape AGENTS.md calls out by name — "a rule scoped to
  * the directory a bug was found in". The defect was found twice in
  * `editors/schematic/dialogs`, so that is where the scan stopped, and every one
  * of pcbnew's dialogs then acquired it unobserved: ten of them print a literal

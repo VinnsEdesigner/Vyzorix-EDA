@@ -5,7 +5,7 @@
  * IPC-2221 minimum electrical spacing (creepage/clearance) table.
  * Counterpart: KiCad `pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221.cpp`.
  *
- * DATA, in CLAUDE.md's sense: KiCad hardcodes this table, so ours stays local -
+ * DATA, in AGENTS.md's sense: KiCad hardcodes this table, so ours stays local -
  * but it must mirror KiCad's own numbers rather than our own reading of the
  * standard, and it did not. This file used to carry IPC-2221C (Dec 2023)
  * Table 6-1: EIGHT classes `B1 B2 B3 B4 B5 A6 A7 A8`, with B4 = 0.075 mm at

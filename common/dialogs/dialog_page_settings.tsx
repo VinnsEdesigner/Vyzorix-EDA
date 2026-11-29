@@ -15,7 +15,7 @@
  * We had shipped two of them — this file for the schematic and the board, and
  * `editors/drawingsheet/PageSettingsDialog.tsx` for the drawing sheet — so two
  * parity audits of the second one left the first exactly where it was, which is
- * the per-editor-copy habit CLAUDE.md names. The drawing-sheet copy is gone and
+ * the per-editor-copy habit AGENTS.md names. The drawing-sheet copy is gone and
  * its work is here.
  *
  * Everything that genuinely varies by caller is a prop, and every one of them

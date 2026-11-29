@@ -20,7 +20,7 @@
  *
  * So it belongs here rather than in one editor: this is the module the
  * central-value rule means when it says "a base class every subclass
- * inherits" (see `CLAUDE.md`). pcbnew had a private copy that drew the
+ * inherits" (see `AGENTS.md`). pcbnew had a private copy that drew the
  * drill/place origin only, in one hardcoded style.
  *
  * **The size is in SCREEN pixels, not world units.** `ViewDraw` runs it

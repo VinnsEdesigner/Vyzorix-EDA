@@ -60,7 +60,7 @@ function isPlainPoint(aItem: CONSTRUCTION_GEOM_DRAWABLE): aItem is VECTOR2I {
 /** `KIGFX::CONSTRUCTION_GEOM::SNAP_GUIDE` (`construction_geom.h:49-54`). */
 export interface CONSTRUCTION_GEOM_SNAP_GUIDE {
   Segment: SEG;
-  /** A colour string; upstream is `COLOR4D`, the caller's theme answers it (see `CLAUDE.md`). */
+  /** A colour string; upstream is `COLOR4D`, the caller's theme answers it (see `AGENTS.md`). */
   Color: string;
   LineWidth: number;
 }

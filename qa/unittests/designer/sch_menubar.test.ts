@@ -275,7 +275,7 @@ describe('Help > Help', () => {
  * Menu entries KiCad 10.0.5 does not have on this menu, named ONE AT A TIME.
  *
  * A single "the Place menu has no ellipse item" would pass with one of the two
- * still present, which is CLAUDE.md's file-level-check-for-a-per-occurrence-rule
+ * still present, which is AGENTS.md's file-level-check-for-a-per-occurrence-rule
  * shape. Each row below is its own assertion for that reason.
  *
  * Two different reasons are mixed here and the distinction matters:

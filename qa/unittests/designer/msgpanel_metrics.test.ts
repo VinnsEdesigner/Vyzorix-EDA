@@ -169,7 +169,7 @@ describe('an item that asks for a different padding gets it', () => {
 
   it('leaves the default to the stylesheet rather than restating it', () => {
     // Restating 6 inline would be a literal at a higher specificity than the
-    // rule that names the tokens — the trap CLAUDE.md calls out.
+    // rule that names the tokens — the trap AGENTS.md calls out.
     expect(MSGPANEL_TSX).toMatch(/item\.padding === MSG_PANEL_DEFAULT_PAD/);
   });
 });

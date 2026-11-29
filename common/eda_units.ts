@@ -128,7 +128,7 @@ export function pcbIuToMM(iu: number): number {
 //
 // These live here, beside EDA_IU_SCALE, because that is where KiCad keeps them:
 // one implementation that every frame, every dialog and every message panel
-// calls. A per-editor copy is the drift CLAUDE.md's central-value rule forbids,
+// calls. A per-editor copy is the drift AGENTS.md's central-value rule forbids,
 // and it has already happened once — the message panel printed bare numbers
 // because it had its own formatter that could not add a unit label.
 // ---------------------------------------------------------------------------

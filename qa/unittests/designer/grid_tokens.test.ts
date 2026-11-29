@@ -8,7 +8,7 @@
  * panel: it sets a column count and some labels and otherwise takes every
  * colour from the defaults wx derives from the GTK theme. So the whole of
  * `.ze-grid`'s palette is a question for wx, not a design decision, and
- * CLAUDE.md's rule applies — a number GTK or wx decides can be measured.
+ * AGENTS.md's rule applies — a number GTK or wx decides can be measured.
  *
  * `qa/probes/eseries_grid_probe.cpp` builds a real `wxGrid` on this machine
  * under this theme and asks it. Its output, verbatim:

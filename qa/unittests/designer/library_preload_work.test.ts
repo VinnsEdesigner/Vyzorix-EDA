@@ -5,7 +5,7 @@
  * What the preload actually fetches.
  *
  * `symbolPreloadWork` / `footprintPreloadWork` return a list of thunks, and a
- * test that only counted them would be pinning a length — CLAUDE.md's "a value
+ * test that only counted them would be pinning a length — AGENTS.md's "a value
  * nothing ever reads". So each list is RUN against a stubbed host and the URLs
  * it asks for are the expectation.
  *

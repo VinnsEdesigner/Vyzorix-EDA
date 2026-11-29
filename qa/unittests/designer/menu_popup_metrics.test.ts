@@ -38,7 +38,7 @@
  *
  * These live in `shell.css` and nowhere else: one MenuBar renders every popup
  * in the app, so a launcher that restated any of this locally would be the bug
- * (see the specificity note in CLAUDE.md).
+ * (see the specificity note in AGENTS.md).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';

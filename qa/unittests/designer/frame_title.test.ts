@@ -160,7 +160,7 @@ function sources(): { rel: string; text: string }[] {
 /**
  * Every place a title is assembled with an ASCII hyphen, counted PER FILE.
  *
- * CLAUDE.md lists "a file-level check where the rule is per-occurrence" as one
+ * AGENTS.md lists "a file-level check where the rule is per-occurrence" as one
  * of the four shapes of test that cannot fail, so this does not ask whether a
  * file *contains* a hyphen title — it counts them, and compares the whole map.
  * A second hyphen appearing in an already-listed file takes its count from 1 to

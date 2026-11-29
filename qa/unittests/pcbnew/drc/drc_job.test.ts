@@ -89,6 +89,11 @@ function referenceViolations(aRelPath: string): DRC_JOB_VIOLATION[] {
         layer: aLayer,
         ruleName: rule ? rule.m_Name : null,
         path: null, // compared separately, from the marker the job fills
+        // The job reports the rated severity, and the key that would exclude
+        // this violation. This reference builds neither: it compares what the
+        // *engine* found, and the two are the job's additions to that.
+        severity: 'error',
+        exclusionKey: '',
       });
     });
 

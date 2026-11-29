@@ -357,7 +357,7 @@ describe('a selected row is the band GTK paints, not a pill', () => {
 
 describe('no consumer restates the tree locally', () => {
   /**
-   * The trap CLAUDE.md names: a rule scoped to one launcher outranks the shared
+   * The trap AGENTS.md names: a rule scoped to one launcher outranks the shared
    * one, so fixing the widget changes nothing at that call site. Upstream has
    * exactly one thing to say about a mounted LIB_TREE — `treeSizer->Add( m_tree,
    * 1, wxALL | wxEXPAND, 5 )` in the chooser — and nothing at all in the dock.

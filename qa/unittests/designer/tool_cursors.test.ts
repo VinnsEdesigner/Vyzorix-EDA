@@ -133,7 +133,7 @@ describe('every editor answers through the shared table', () => {
   // and it could not fail: a mutant that made the footprint canvas
   // short-circuit to a crosshair *before* consulting the table kept the string
   // `toolCursorCss` in the file, so the grep passed while the eraser was gone.
-  // That is CLAUDE.md's "file-level check where the rule is per-occurrence".
+  // That is AGENTS.md's "file-level check where the rule is per-occurrence".
   //
   // So each editor's cursor decision is now a function in its own `cursors.ts`
   // — the shape eeschema already had — and this calls them.

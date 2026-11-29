@@ -133,7 +133,7 @@ export function useCalcSaveSettings(save: CalcSaver): void {
  * `Record<keyof PcbCalculatorSettings, string>` with a test asserting its keys
  * matched the settings type — but that is precisely what the `Record` already
  * makes the compiler enforce, so the test could not fail, and nothing read the
- * value. Two of CLAUDE.md's four shapes at once.
+ * value. Two of AGENTS.md's four shapes at once.
  */
 
 /**

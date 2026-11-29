@@ -13,7 +13,7 @@
  * Ours drew the shared entry instead — `--field-bg` inside `--ctl-border`,
  * with Yaru's orange ring on focus — because that rule is
  * `.ze-app input:not(…)x5`, five `:not()`s deep at (0,5,1), and the grid rule
- * was (0,2,1). CLAUDE.md's "specificity is the trap that hides the fix": the
+ * was (0,2,1). AGENTS.md's "specificity is the trap that hides the fix": the
  * grid rule named the right values and was simply never reached.
  *
  * It showed on Preferences > Footprint Editor > Footprint Defaults, where a
