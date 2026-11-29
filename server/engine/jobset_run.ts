@@ -23,7 +23,10 @@
  * and does nothing is the bug this whole file exists to avoid.
  */
 import type { Session } from './sessions.js';
-import { exportPosition } from './exporters.js';
+import { exportDrill, exportGerbers, exportPosition } from './exporters.js';
+import { JOB_EXPORT_PCB_DRILL } from '@vyzorix/common/jobs/job_export_pcb_drill.js';
+import { JOB_EXPORT_PCB_GERBERS } from '@vyzorix/common/jobs/job_export_pcb_gerbers.js';
+import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { JOB, JOB_OUTPUT } from '@vyzorix/common/jobs/job.js';
 import { JOB_EXPORT_PCB_POS } from '@vyzorix/common/jobs/job_export_pcb_pos.js';
 import { parseJobset, type JOBSET } from '@vyzorix/common/jobs/jobset.js';
@@ -94,9 +97,107 @@ function positionExecutor(s: Session): JobExecutor {
   };
 }
 
+/**
+ * The `gerbers` executor: the engine's Gerber set, filtered to the job's layers.
+ *
+ * `layers` is the one setting that decides what a Gerber job *is*, so it is
+ * applied: the exporter plots the fabrication set, and the files whose layer is
+ * not in the job's list are dropped. The job file (`.gbrjob`) follows
+ * `create_gerber_job_file`, and the rest of the settings — mirror, black and
+ * white, the values/ref-des switches — are reported as not applied, because the
+ * engine's plotter takes those from the board's own plot options.
+ */
+function gerbersExecutor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_GERBERS)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the Gerbers job this executor runs`],
+      };
+    }
+
+    const messages: string[] = [];
+    const files = exportGerbers(s);
+    const wanted = wantedLayerSuffixes(s, aJob.plotLayerSequence);
+
+    const kept = files.filter((file) => {
+      if (file.name.endsWith('.gbrjob')) return aJob.createJobsFile;
+      if (wanted.size === 0) return true;
+      return [...wanted].some((suffix) => file.name.includes(`-${suffix}.gbr`));
+    });
+
+    if (!aJob.createJobsFile) messages.push('create_gerber_job_file: the .gbrjob is not written');
+    if (aJob.mirror || aJob.blackAndWhite || aJob.negative) {
+      messages.push('mirror/black_and_white/negative come from the board plot options here');
+    }
+    if (!aJob.plotFootprintValues || !aJob.plotRefDes) {
+      messages.push('plot_footprint_values / plot_ref_des come from the board plot options here');
+    }
+
+    for (const file of kept) aJob.AddOutput(file.name, file.bytes);
+    return { ok: kept.length > 0, messages };
+  };
+}
+
+/** The file-name suffix each requested layer's Gerber gets: `F.Cu` → `F_Cu`. */
+function wantedLayerSuffixes(s: Session, aLayers: readonly string[]): Set<string> {
+  const suffixes = new Set<string>();
+  for (const name of aLayers) {
+    const id = s.board.GetLayerID(name);
+    if (id === PCB_LAYER_ID.UNDEFINED_LAYER) continue;
+    // The plotter names a file after the layer's user name: F.SilkS is
+    // "F.Silkscreen", so the suffix is that with the dot turned into an
+    // underscore.
+    suffixes.add(s.board.GetLayerName(id).replace(/\./g, '_'));
+  }
+  return suffixes;
+}
+
+/**
+ * The `drill` executor: the engine's Excellon drill files.
+ *
+ * `generate_map` is applied (the map files are dropped when it is off) and
+ * `format` is checked: this engine writes Excellon, so a Gerber drill job is
+ * reported rather than silently answered with the wrong format. `units` is
+ * always metric here — the writer is set up that way — and is reported when the
+ * job asks for inches.
+ */
+function drillExecutor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_DRILL)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the drill job this executor runs`],
+      };
+    }
+
+    const messages: string[] = [];
+    const files = exportDrill(s);
+
+    const kept = files.filter((file) => aJob.generateMap || !file.name.includes('drl_map'));
+
+    if (aJob.format !== 'excellon') {
+      messages.push(`format ${aJob.format}: this engine writes Excellon only`);
+    }
+    if (aJob.units !== 'mm') messages.push('units: this engine writes the drill files in mm');
+    if (!aJob.generateMap) messages.push('generate_map: the drill maps are not written');
+    if (aJob.generateReport) messages.push('generate_report is not applied yet');
+    if (aJob.excellonCombinePTHNPTH) {
+      messages.push('excellon.combine_pth_npth: this engine writes PTH and NPTH separately');
+    }
+
+    for (const file of kept) aJob.AddOutput(file.name, file.bytes);
+    return { ok: kept.length > 0, messages };
+  };
+}
+
 /** The executors this build can supply, by job type. */
 export function jobsetExecutors(s: Session): Map<string, JobExecutor> {
-  return new Map<string, JobExecutor>([['pos', positionExecutor(s)]]);
+  return new Map<string, JobExecutor>([
+    ['pos', positionExecutor(s)],
+    ['gerbers', gerbersExecutor(s)],
+    ['drill', drillExecutor(s)],
+  ]);
 }
 
 /**

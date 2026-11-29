@@ -16,6 +16,9 @@
  * refusing the file.
  */
 import type { JOB } from './job.js';
+import { JOB_EXPORT_PCB_DRILL } from './job_export_pcb_drill.js';
+import { JOB_EXPORT_PCB_GERBER } from './job_export_pcb_gerber.js';
+import { JOB_EXPORT_PCB_GERBERS } from './job_export_pcb_gerbers.js';
 import { JOB_EXPORT_PCB_POS } from './job_export_pcb_pos.js';
 
 type JobFactory = () => JOB;
@@ -53,5 +56,11 @@ export class JOB_REGISTRY {
 
     // `REGISTER_JOB( pcb_export_pos, _( "PCB: Export Position Data" ), ... )`
     JOB_REGISTRY.Register('pos', () => new JOB_EXPORT_PCB_POS());
+    // `REGISTER_JOB( pcb_export_gerbers, _( "PCB: Export Gerbers" ), ... )`
+    JOB_REGISTRY.Register('gerbers', () => new JOB_EXPORT_PCB_GERBERS());
+    // `REGISTER_JOB( pcb_export_gerber, … )` — one layer's Gerber
+    JOB_REGISTRY.Register('gerber', () => new JOB_EXPORT_PCB_GERBER());
+    // `REGISTER_JOB( pcb_export_drill, _( "PCB: Export Drill" ), ... )`
+    JOB_REGISTRY.Register('drill', () => new JOB_EXPORT_PCB_DRILL());
   }
 }

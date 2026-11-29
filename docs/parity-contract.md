@@ -119,10 +119,28 @@ a working one.
   writes nothing, a malformed job reported by path, and destination selection.
   Two mutants killed (destination selection, the side filter).
 
-**Next on this item:** the `gerbers` and `drill` job types. Both derive from
-`JOB_EXPORT_PCB_PLOT`, which carries a whole `PCB_PLOT_PARAMS`, so they need that
-object's JSON form ported first — the one piece of `common/jobs/` this build
-cannot fake.
+- The `gerbers`, `gerber` and `drill` job types: `job_export_pcb_plot.ts` (the
+  twenty shared parameters), `job_export_pcb_gerber.ts`, `job_export_pcb_gerbers.ts`
+  and `job_export_pcb_drill.ts`. **The contract's previous note was wrong** — it
+  said these need `PCB_PLOT_PARAMS`' JSON form; they do not. The plot job
+  declares its own parameters, and the layer lists are arrays of layer *names*.
+  Reading the pinned source before porting saved inventing a shape no KiCad
+  jobset has.
+- Executors for both, in the engine: `gerbers` applies `layers` (the file's own
+  list decides which Gerbers are written) and `create_gerber_job_file`; `drill`
+  applies `generate_map` and checks `format`. What the engine's plotter takes
+  from the board's plot options — mirror, black and white, the value/ref-des
+  switches, the drill units — is **named in the job's messages**, not silently
+  ignored.
+- An integration test runs a real fabrication jobset — Gerbers, drill and
+  position into one folder — and asserts the layer filter and the map switch
+  actually changed the file list, plus a mutant (the layer filter made a no-op)
+  that kills it.
+
+**Next on this item:** the remaining job types a jobset can hold — `pdf`, `svg`,
+`ipc2581`, `odb`, `gencad`, `dxf`, `stats`, the schematic and footprint jobs.
+Each is its own settings class plus an executor; the machinery no longer needs
+to change.
 
 ### 2. Footprint editor: the dialog wall
 

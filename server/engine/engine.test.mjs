@@ -664,8 +664,8 @@ const JOBSET_TEXT = `{
   "jobs": [
     { "id": "pos-1", "type": "pos", "description": "",
       "settings": { "side": "both", "format": 2, "units": "mm" } },
-    { "id": "gerbers-1", "type": "gerbers", "description": "",
-      "settings": { "create_gerber_job_file": true } }
+    { "id": "ipc2581-1", "type": "ipc2581", "description": "",
+      "settings": { "units": "mm" } }
   ],
   "outputs": [
     { "id": "to-folder", "type": "folder", "only": [], "description": "",
@@ -703,11 +703,11 @@ test('runs the job types it has, and names the ones it does not', async () => {
   assert.match(posFiles[0].name, /^\/tmp\/fab\/.*\.pos$/);
   assert.ok(Buffer.from(posFiles[0].bytes, 'base64').length > 0);
 
-  // The Gerber job is not ported: it is named, and the destination is not a
-  // success because of it — but the position file it did not stop is there.
-  const gerbersJob = folder.jobs.find((j) => j.type === 'gerbers');
-  assert.ok(!gerbersJob.ok, 'an unported type is not a success');
-  assert.match(gerbersJob.messages.join(' '), /no job of type "gerbers" is ported yet/);
+  // A type nobody has ported is named, and the destination is not a success
+  // because of it — but the position file it did not stop is there.
+  const unported = folder.jobs.find((j) => j.type === 'ipc2581');
+  assert.ok(!unported.ok, 'an unported type is not a success');
+  assert.match(unported.messages.join(' '), /no job of type "ipc2581" is ported yet/);
   assert.ok(!folder.ok, 'one failed job fails the destination');
 
   // The archive destination selected only the position job, and zipped it.
@@ -763,4 +763,56 @@ test('a destination that is not named is not run', async () => {
   });
   assert.equal(r.body.destinations.length, 1);
   assert.equal(r.body.destinations[0].id, 'to-zip');
+});
+
+test('a real fabrication jobset runs gerbers, drill and position in one go', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const jobset = `{
+    "meta": { "filename": "fab.kicad_jobset", "version": 1 },
+    "jobs": [
+      { "id": "g", "type": "gerbers", "description": "",
+        "settings": { "layers": ["F.Cu", "B.Cu", "Edge.Cuts"], "create_gerber_job_file": true } },
+      { "id": "d", "type": "drill", "description": "",
+        "settings": { "format": "excellon", "units": "mm", "generate_map": false } },
+      { "id": "p", "type": "pos", "description": "", "settings": { "side": "both" } }
+    ],
+    "outputs": [
+      { "id": "fab", "type": "folder", "only": [], "description": "", "output_path": "/tmp/fab" }
+    ]
+  }`;
+
+  const r = await rpc('RunJobset', { session: open.body.session, text: jobset });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+
+  const [destination] = r.body.destinations;
+  const names = (destination.files ?? []).map((f) => f.name);
+  const has = (suffix) => names.some((n) => n.endsWith(suffix));
+
+  // The Gerber job honoured `layers`: three copper/outline files and the job
+  // file, and no silkscreen or mask, which the job did not ask for.
+  assert.ok(has('-F_Cu.gbr'), names.join(', '));
+  assert.ok(has('-B_Cu.gbr'));
+  assert.ok(has('-Edge_Cuts.gbr'));
+  assert.ok(has('-job.gbrjob'));
+  assert.ok(!has('-F_Silkscreen.gbr'), 'a layer the job did not name is not plotted');
+  assert.ok(!has('-F_Mask.gbr'));
+
+  // The drill job honoured `generate_map: false`: the .drl files, no maps.
+  assert.ok(has('-PTH.drl'));
+  assert.ok(has('-NPTH.drl'));
+  assert.ok(!names.some((n) => n.includes('drl_map')), 'generate_map false means no maps');
+
+  // And the position job, as before.
+  assert.equal(names.filter((n) => n.endsWith('.pos')).length, 2);
+
+  // Every job succeeded, so the destination did.
+  assert.ok(destination.ok, JSON.stringify(destination.jobs));
+  for (const job of destination.jobs) assert.ok(job.ok, `${job.type}: ${job.messages}`);
+  // Settings this engine cannot apply are named, not swallowed.
+  const drillJob = destination.jobs.find((j) => j.type === 'drill');
+  assert.ok(drillJob.messages.some((m) => m.includes('generate_map')));
 });
