@@ -83,14 +83,34 @@ and any job type whose settings class is not ported yet (each is its own item).
 Gerber/drill/position. It is the smallest piece that turns a dead file type into
 a working one.
 
-**Landed (2026-11-28, E2 for the format):** `common/jobs/jobset.ts` — the schema,
-the defaults, `GetJobsForDestination`, `FindDestination` and round-trip
-serialisation, pinned against `common/jobs/jobset.cpp` at tag 10.0.6 and covered
-by `qa/unittests/common/jobs/jobset.test.ts` (13 tests, two mutants killed: the
-`only` selection and the `outputs` key). Unknown job settings are carried
-verbatim, so a jobset written by KiCad survives a read/write cycle. **Next:**
-`JOBS_OUTPUT_FOLDER`/`ARCHIVE` handling and the runner for gerbers, drill and
-position.
+**Landed (2026-11-28/29, E2 for the format and the plumbing):**
+- `common/jobs/jobset.ts` — the schema, the defaults, `GetJobsForDestination`,
+  `FindDestination` and round-trip serialisation, pinned against
+  `common/jobs/jobset.cpp` at tag 10.0.6. Unknown job settings are carried
+  verbatim, so a jobset written by KiCad survives a read/write cycle.
+- `common/jobs/job.ts` — `JOB` and its declarative `JOB_PARAM`s, so a job type
+  declares its settings and nothing hand-writes a serialiser.
+- `common/jobs/jobs_output.ts` — `JOBS_OUTPUT_FOLDER` and `JOBS_OUTPUT_ARCHIVE`
+  from `jobs_output_folder.cpp` / `jobs_output_archive.cpp`: names, keys,
+  `OutputPrecheck`, path normalisation (`\` → `/`, `~`, `.zip` appended), and
+  the protected-path rule. Two adaptations, both named in the file: the handlers
+  *return* files instead of writing them (there is no filesystem), and the
+  archive takes an injected zip writer, because `common/` has none and
+  approximating one was worse than saying so.
+- `common/jobs/jobset_run.ts` — the destination loop (upstream keeps it in the
+  app, not in `common/`), with the dispatcher's rules: precheck first, `only`
+  order, `ClearExistingOutputs` before each run, handler decides paths. One
+  deliberate difference: an unported job type is **named** and the rest of the
+  batch still runs; the destination is still marked failed.
+- `JOB_EXPORT_PCB_POS` — the position job's twelve settings, their defaults, its
+  description and its default output name per format.
+- 35 tests in `qa/unittests/common/jobs/`; five mutants killed (the `only`
+  selection, the `outputs` key, the collision check, `ClearExistingOutputs`, the
+  archive extension), each confirmed applied before scoring.
+
+**Next:** the engine side — a `RunJobset` RPC that supplies the executors
+(gerbers, drill, position from the existing exporters) and the `fflate` zip
+writer, plus the MCP tool.
 
 ### 2. Footprint editor: the dialog wall
 
