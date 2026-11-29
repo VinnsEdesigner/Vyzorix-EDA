@@ -392,12 +392,17 @@ export function tools(engine: Engine): ToolDef[] {
       title: 'Save the document',
       description:
         'Write the document back out as KiCad s-expression text, exactly as a save would. This is how you get ' +
-        'the result out, after editing.',
+        'the result out, after editing. For a board it also returns the `.kicad_pro` text: netclasses, DRC ' +
+        'severities and exclusions live in the project, not in the board, so a caller that set any of them ' +
+        'must save both.',
       inputSchema: { session: sessionArg },
       handler: async ({ session }) => {
         const doc = engine.resolve(session);
         const r = await engine.client.saveDocument({ session: doc.session });
-        return text(r.text);
+        if (!r.projectText) return text(r.text);
+        return text(
+          `${r.text}\n\n/* ---- ${doc.fileName.replace(/\.kicad_pcb$/, '')}.kicad_pro ---- */\n${r.projectText}`,
+        );
       },
     },
 
@@ -428,10 +433,14 @@ export function tools(engine: Engine): ToolDef[] {
         const r = await engine.client.getDrcResult({ job: started.job });
         if (r.diagnostics.length === 0) return text('DRC clean');
 
-        const lines = r.diagnostics.map(
-          (d) =>
-            `[${d.severity}] ${d.message}${d.rule ? ` (${d.rule})` : ''} @(${d.position?.x},${d.position?.y})`,
-        );
+        const lines = r.diagnostics.map((d) => {
+          const at = `@(${d.position?.x},${d.position?.y})`;
+          const rule = d.rule ? ` (${d.rule})` : '';
+          // The exclusion key is what silences this one finding; without it the
+          // only way to stop it is to demote the whole rule.
+          const key = d.exclusionKey ? ` key=${d.exclusionKey}` : '';
+          return `[${d.severity}] ${d.message}${rule} ${at}${key}`;
+        });
         return text(`${r.diagnostics.length} violation(s)\n${lines.join('\n')}`);
       },
     },
@@ -695,6 +704,7 @@ export function tools(engine: Engine): ToolDef[] {
           [
             `netclasses (* = default):\n${classes.join('\n') || '  (none)'}`,
             `rules that are not errors:\n${ruleLines.join('\n') || '  (all errors)'}`,
+            `excluded violations: ${(r.exclusions ?? []).length}`,
             `board minimums: clearance ${mm(r.minClearance)}, track ${mm(r.minTrackWidth)}, ` +
               `via ${mm(r.minViaDiameter)}, hole ${mm(r.minThroughHole)}, ` +
               `copper-to-edge ${mm(r.copperEdgeClearance)}, silk ${mm(r.silkClearance)}`,
@@ -727,6 +737,13 @@ export function tools(engine: Engine): ToolDef[] {
           .array(z.object({ rule: z.string(), severity: z.enum(['error', 'warning', 'ignore']) }))
           .optional()
           .describe('Rule ids as read_settings prints them, e.g. silk_overlap.'),
+        exclude: z
+          .array(z.string())
+          .optional()
+          .describe(
+            'Exclusion keys, from run_drc: silence these violations, not their whole rule.',
+          ),
+        include: z.array(z.string()).optional().describe('Exclusion keys to bring back.'),
         minClearance: z.number().optional(),
         minTrackWidth: z.number().optional(),
         minViaDiameter: z.number().optional(),
@@ -759,6 +776,8 @@ export function tools(engine: Engine): ToolDef[] {
               ]
             : [],
           severities: a.severities ?? [],
+          exclude: a.exclude ?? [],
+          include: a.include ?? [],
           ...(a.minClearance === undefined ? {} : { minClearance: iu(a.minClearance) }),
           ...(a.minTrackWidth === undefined ? {} : { minTrackWidth: iu(a.minTrackWidth) }),
           ...(a.minViaDiameter === undefined ? {} : { minViaDiameter: iu(a.minViaDiameter) }),

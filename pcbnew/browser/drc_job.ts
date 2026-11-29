@@ -39,6 +39,7 @@ import type { JsonValue } from '@vyzorix/common/settings/json_settings.js';
 import type { VECTOR2I } from '@vyzorix/kimath/src/math/vector2.js';
 import type { BOARD } from '../board.js';
 import { loadKicadNetlist } from '../netlist_reader/kicad_netlist_reader.js';
+import { RPT_SEVERITY_ERROR, SeverityToString } from '@vyzorix/common/reporter.js';
 import { PCB_MARKER } from '../pcb_marker.js';
 import { PCB_SHAPE } from '../pcb_shape.js';
 import { ParseBoard } from '../pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
@@ -80,6 +81,21 @@ export interface DRC_JOB_VIOLATION {
   ruleName: string | null;
   /** `aPathGenerator`'s `SetPath`, when the report drew one. */
   path: { shapes: DRC_JOB_PATH_SHAPE[]; start: VECTOR2I; end: VECTOR2I } | null;
+  /**
+   * The severity this rule is set to — `error`, `warning` or `exclusion`.
+   *
+   * Not a constant: a project can rate a rule down or turn it off, and a report
+   * that called every finding an error would make that setting invisible.
+   */
+  severity: string;
+  /**
+   * `PCB_MARKER::SerializeToString()`, the key that excludes this one violation.
+   *
+   * `board.design_settings.drc_exclusions` stores exactly these strings, which
+   * is what makes "ignore this finding" possible without demoting the whole
+   * rule. Empty when the marker cannot be serialised.
+   */
+  exclusionKey: string;
 }
 
 /** Everything the worker needs to rebuild the editor's board and run over it. */
@@ -351,6 +367,19 @@ export async function runDrcJob(aRequest: DRC_JOB_REQUEST, aHooks: DRC_JOB_HOOKS
       aPathGenerator(marker);
 
       const rule = aItem.GetViolatingRule();
+      const settings = board.GetDesignSettings();
+
+      // The marker is what an exclusion is keyed by, and the settings are where
+      // the key goes. `SerializeToString` needs the item, which this marker has.
+      let exclusionKey = '';
+      try {
+        exclusionKey = marker.SerializeToString();
+      } catch {
+        exclusionKey = '';
+      }
+
+      const rated = settings.m_DRCSeverities.get(aItem.GetErrorCode());
+      const excluded = exclusionKey !== '' && settings.m_DrcExclusions.has(exclusionKey);
 
       aHooks.onViolation({
         errorCode: aItem.GetErrorCode(),
@@ -360,6 +389,8 @@ export async function runDrcJob(aRequest: DRC_JOB_REQUEST, aHooks: DRC_JOB_HOOKS
         layer: aLayer,
         ruleName: rule ? rule.m_Name : null,
         path: pathOf(marker),
+        severity: excluded ? 'exclusion' : SeverityToString(rated ?? RPT_SEVERITY_ERROR),
+        exclusionKey,
       });
     },
   );

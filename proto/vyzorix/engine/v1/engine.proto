@@ -84,6 +84,15 @@ message Diagnostic {
   Point position = 6;
   /** The marker's layer, which the client passes to `PCB_MARKER`. */
   int32 layer = 7;
+  /**
+   * The key that excludes this one finding, and nothing else.
+   *
+   * `PCB_MARKER::SerializeToString()`, which is what
+   * `board.design_settings.drc_exclusions` stores. Pass it back in
+   * `UpdateSettingsRequest.exclude` to silence this violation without demoting
+   * every violation of its rule.
+   */
+  string exclusion_key = 8;
 }
 
 // ---------------------------------------------------------------------------
@@ -490,6 +499,8 @@ message BoardSettings {
   int64 min_through_hole = 6;
   int64 copper_edge_clearance = 7;
   int64 silk_clearance = 8;
+  /** Individual violations excluded from the report, as their exclusion keys. */
+  repeated string exclusions = 9;
 }
 
 message GetSettingsRequest {
@@ -521,6 +532,10 @@ message UpdateSettingsRequest {
   optional int64 min_through_hole = 7;
   optional int64 copper_edge_clearance = 8;
   optional int64 silk_clearance = 9;
+  /** Violations to silence, by the `exclusion_key` a diagnostic carries. */
+  repeated string exclude = 10;
+  /** Violations to bring back, which is the same list read the other way. */
+  repeated string include = 11;
 }
 
 /** What the edit did, and the rules as they now stand. */
@@ -714,6 +729,14 @@ message SaveDocumentRequest {
 message SaveDocumentResponse {
   string text = 1;
   int64 version = 2;
+  /**
+   * The `.kicad_pro` that goes with a board, carrying the design rules.
+   *
+   * Netclasses, DRC severities and exclusions are project data in KiCad, not
+   * board data: written only to the board they would be lost the next time it
+   * is opened. Empty for a schematic, whose settings are not modelled here.
+   */
+  string project_text = 3;
 }
 
 // ---------------------------------------------------------------------------

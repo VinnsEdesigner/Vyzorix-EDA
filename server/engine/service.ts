@@ -112,6 +112,7 @@ function toWireSettings(aSettings: ReturnType<typeof readSettings>) {
     minThroughHole: BigInt(aSettings.minThroughHole),
     copperEdgeClearance: BigInt(aSettings.copperEdgeClearance),
     silkClearance: BigInt(aSettings.silkClearance),
+    exclusions: aSettings.exclusions,
   };
 }
 
@@ -527,38 +528,52 @@ export function createEngineService(store: SessionStore) {
 
     async updateSettings(req) {
       const s = store.get(req.session);
-      const out = updateSettings(
-        s.board,
-        {
-          netclasses: req.netclasses.map((n) => ({
-            name: n.name,
-            ...(n.clearance === undefined ? {} : { clearance: Number(n.clearance) }),
-            ...(n.trackWidth === undefined ? {} : { trackWidth: Number(n.trackWidth) }),
-            ...(n.viaDiameter === undefined ? {} : { viaDiameter: Number(n.viaDiameter) }),
-            ...(n.viaDrill === undefined ? {} : { viaDrill: Number(n.viaDrill) }),
-            ...(n.diffPairWidth === undefined ? {} : { diffPairWidth: Number(n.diffPairWidth) }),
-            ...(n.diffPairGap === undefined ? {} : { diffPairGap: Number(n.diffPairGap) }),
-            nets: n.nets,
-          })),
-          severities: req.severities.map((x) => ({ rule: x.rule, severity: x.severity })),
-          ...(req.minClearance === undefined ? {} : { minClearance: Number(req.minClearance) }),
-          ...(req.minTrackWidth === undefined ? {} : { minTrackWidth: Number(req.minTrackWidth) }),
-          ...(req.minViaDiameter === undefined
-            ? {}
-            : { minViaDiameter: Number(req.minViaDiameter) }),
-          ...(req.minThroughHole === undefined
-            ? {}
-            : { minThroughHole: Number(req.minThroughHole) }),
-          ...(req.copperEdgeClearance === undefined
-            ? {}
-            : { copperEdgeClearance: Number(req.copperEdgeClearance) }),
-          ...(req.silkClearance === undefined ? {} : { silkClearance: Number(req.silkClearance) }),
-        },
-        {
-          text: s.rulesText,
-          path: s.rulesText ? `${s.fileName}.kicad_dru` : '',
-        },
-      );
+
+      // A rule that cannot be set is a caller error, not a server fault: report
+      // it as one rather than closing the connection with a 500.
+      let out: ReturnType<typeof updateSettings>;
+      try {
+        out = updateSettings(
+          s.board,
+          {
+            netclasses: req.netclasses.map((n) => ({
+              name: n.name,
+              ...(n.clearance === undefined ? {} : { clearance: Number(n.clearance) }),
+              ...(n.trackWidth === undefined ? {} : { trackWidth: Number(n.trackWidth) }),
+              ...(n.viaDiameter === undefined ? {} : { viaDiameter: Number(n.viaDiameter) }),
+              ...(n.viaDrill === undefined ? {} : { viaDrill: Number(n.viaDrill) }),
+              ...(n.diffPairWidth === undefined ? {} : { diffPairWidth: Number(n.diffPairWidth) }),
+              ...(n.diffPairGap === undefined ? {} : { diffPairGap: Number(n.diffPairGap) }),
+              nets: n.nets,
+            })),
+            severities: req.severities.map((x) => ({ rule: x.rule, severity: x.severity })),
+            ...(req.minClearance === undefined ? {} : { minClearance: Number(req.minClearance) }),
+            ...(req.minTrackWidth === undefined
+              ? {}
+              : { minTrackWidth: Number(req.minTrackWidth) }),
+            ...(req.minViaDiameter === undefined
+              ? {}
+              : { minViaDiameter: Number(req.minViaDiameter) }),
+            ...(req.minThroughHole === undefined
+              ? {}
+              : { minThroughHole: Number(req.minThroughHole) }),
+            ...(req.copperEdgeClearance === undefined
+              ? {}
+              : { copperEdgeClearance: Number(req.copperEdgeClearance) }),
+            ...(req.silkClearance === undefined
+              ? {}
+              : { silkClearance: Number(req.silkClearance) }),
+            exclude: req.exclude,
+            include: req.include,
+          },
+          {
+            text: s.rulesText,
+            path: s.rulesText ? `${s.fileName}.kicad_dru` : '',
+          },
+        );
+      } catch (e) {
+        out = { applied: 0, errors: [e instanceof Error ? e.message : String(e)], notes: [] };
+      }
 
       // Settings are not board items, but a caller that changed a rule wants to
       // know the engine kept it: the version bump says "this session moved".
@@ -763,7 +778,16 @@ export function createEngineService(store: SessionStore) {
     async saveDocument(req) {
       const s = store.get(req.session);
       s.modified = false;
-      return { text: documentText(s), version: BigInt(s.version) };
+
+      // A board is half a KiCad project: the netclasses, the DRC severities and
+      // the exclusions live in the `.kicad_pro`. Handing back only the board
+      // would drop every rule the caller just set.
+      const projectText = s.schematic ? '' : projectTextFor(s.board, s.projectText);
+      return {
+        text: documentText(s),
+        version: BigInt(s.version),
+        projectText: projectText ?? '',
+      };
     },
 
     async startDrc(req) {
@@ -805,8 +829,9 @@ export function createEngineService(store: SessionStore) {
                 // marker at all, so this is what makes a violation visible.
                 errorCode: v.errorCode,
                 rule: v.ruleName ?? '',
-                severity: 'error',
+                severity: v.severity,
                 message: v.errorMessage,
+                exclusionKey: v.exclusionKey,
                 items: v.ids.map((id) => ({ value: id })),
                 position: { x: BigInt(v.pos.x), y: BigInt(v.pos.y) },
                 layer: v.layer,

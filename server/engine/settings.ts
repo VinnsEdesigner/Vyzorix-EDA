@@ -24,7 +24,7 @@
  * engine's board is a copy. Edits here change the session — what it will check
  * and route — and are deliberately not written into the `.kicad_pcb`.
  */
-import type { NETCLASS } from '@vyzorix/common/netclass.js';
+import { NETCLASS } from '@vyzorix/common/netclass.js';
 import {
   RPT_SEVERITY_ERROR,
   RPT_SEVERITY_IGNORE,
@@ -61,6 +61,8 @@ export interface BoardSettings {
   minThroughHole: number;
   copperEdgeClearance: number;
   silkClearance: number;
+  /** Individual violations excluded from the report, by exclusion key. */
+  exclusions: string[];
 }
 
 /** RPT_SEVERITY → the word a caller reads, and back. */
@@ -145,6 +147,7 @@ export function readSettings(aBoard: BOARD): BoardSettings {
     minThroughHole: bds.m_MinThroughDrill,
     copperEdgeClearance: bds.m_CopperEdgeClearance,
     silkClearance: bds.m_SilkClearance,
+    exclusions: [...bds.m_DrcExclusions].sort((a, b) => a.localeCompare(b)),
   };
 }
 
@@ -187,10 +190,22 @@ export function projectTextFor(aBoard: BOARD, aProjectText: string | null): stri
     }
   }
 
+  // Classes are patched in place: a project file carries colours, tuning
+  // profiles and widths this server does not model, and a save that dropped
+  // them would be a save that lost the user's work.
+  const existing = Array.isArray((project.net_settings as { classes?: unknown })?.classes)
+    ? ((project.net_settings as { classes: unknown[] }).classes ?? [])
+    : [];
   const classes: Record<string, unknown>[] = [];
   const push = (aNetclass: NETCLASS, aIsDefault: boolean): void => {
+    const name = aNetclass.GetName();
+    const prior = existing.find(
+      (c): c is Record<string, unknown> =>
+        !!c && typeof c === 'object' && (c as { name?: unknown }).name === name,
+    );
     classes.push({
-      name: aNetclass.GetName(),
+      ...(prior ?? {}),
+      name,
       priority: aIsDefault ? 2147483647 : aNetclass.GetPriority(),
       clearance: mm(aNetclass.GetClearance()),
       track_width: mm(aNetclass.GetTrackWidth()),
@@ -205,11 +220,12 @@ export function projectTextFor(aBoard: BOARD, aProjectText: string | null): stri
     if (nc.GetName() !== settings.GetDefaultNetclass().GetName()) push(nc, false);
   }
 
-  // The net → class ties, as KiCad stores them: `netclass_assignments`.
-  const assignments: Record<string, string> = {};
+  // `netclass_assignments` is `{ net: [class, ...] }` — a list per net, which is
+  // how the schema reads it back. A bare string here loads as nothing.
+  const assignments: Record<string, string[]> = {};
   for (const [net, names] of settings.GetNetclassLabelAssignments()) {
-    const [first] = [...names];
-    if (first) assignments[net] = first;
+    const list = [...names];
+    if (list.length > 0) assignments[net] = list;
   }
 
   const ruleSeverities: Record<string, string> = {};
@@ -243,6 +259,10 @@ export function projectTextFor(aBoard: BOARD, aProjectText: string | null): stri
       design_settings: {
         ...design,
         rule_severities: ruleSeverities,
+        drc_exclusions: [...bds.m_DrcExclusions].map((key) => [
+          key,
+          bds.m_DrcExclusionComments.get(key) ?? '',
+        ]),
         rules: {
           ...rules,
           min_clearance: mm(bds.m_MinClearance),
@@ -274,6 +294,8 @@ export interface SettingsEdit {
   minThroughHole?: number;
   copperEdgeClearance?: number;
   silkClearance?: number;
+  exclude?: readonly string[];
+  include?: readonly string[];
 }
 
 export interface SettingsOutcome {
@@ -315,9 +337,18 @@ export function updateSettings(
     let netclass = isDefault ? settings.GetDefaultNetclass() : settings.GetNetclasses().get(name);
 
     if (!netclass) {
-      // A new class starts from the default's values, as KiCad's dialog does.
-      netclass = settings.GetDefaultNetclass().Clone() as NETCLASS;
-      netclass.SetName(name);
+      // A new class starts from the default's values, which is what KiCad's
+      // netclass panel does on "Add" (`NETCLASS` has no clone of its own).
+      const fallback = settings.GetDefaultNetclass();
+      netclass = new NETCLASS(name);
+      netclass.SetClearance(fallback.GetClearance());
+      netclass.SetTrackWidth(fallback.GetTrackWidth());
+      netclass.SetViaDiameter(fallback.GetViaDiameter());
+      netclass.SetViaDrill(fallback.GetViaDrill());
+      netclass.SetDiffPairWidth(fallback.GetDiffPairWidth());
+      netclass.SetDiffPairGap(fallback.GetDiffPairGap());
+      netclass.SetuViaDiameter(fallback.GetuViaDiameter());
+      netclass.SetuViaDrill(fallback.GetuViaDrill());
       settings.SetNetclass(name, netclass);
       out.notes.push(`created netclass ${name}`);
     }
@@ -342,6 +373,20 @@ export function updateSettings(
     if (!isDefault && edit.nets.length === 0 && settings.GetNetclasses().has(name)) {
       out.notes.push(`netclass ${name} has no nets assigned; it changes nothing until one is`);
     }
+  }
+
+  for (const key of aEdit.exclude ?? []) {
+    if (!key.includes('|')) {
+      out.errors.push(`${key} is not an exclusion key (an exclusion carries '|'-separated fields)`);
+      continue;
+    }
+    bds.m_DrcExclusions.add(key);
+    out.applied += 1;
+  }
+
+  for (const key of aEdit.include ?? []) {
+    if (bds.m_DrcExclusions.delete(key)) out.applied += 1;
+    else out.notes.push(`${key} was not excluded`);
   }
 
   for (const setting of aEdit.severities) {

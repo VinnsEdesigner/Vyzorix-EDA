@@ -537,3 +537,119 @@ test('writes the board as one SVG, one named group per layer', async () => {
   );
   assert.ok(colours.size > 1, `expected several layer colours, got ${[...colours].join(', ')}`);
 });
+
+test('one violation can be excluded without demoting its whole rule', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  // Make the board produce findings, then take the first one's key.
+  await rpc('UpdateSettings', { session, netclasses: [{ name: '', clearance: '3000000' }] });
+  const strict = await runDrc(session);
+  assert.ok(strict.length > 1, 'the fixture needs more than one finding for this test');
+  const target = strict[0];
+  assert.ok(target.exclusionKey, 'a diagnostic must carry the key that silences it');
+  assert.ok(target.exclusionKey.includes('|'), 'the key is |-separated, as KiCad writes it');
+
+  const excluded = await rpc('UpdateSettings', { session, exclude: [target.exclusionKey] });
+  assert.equal(excluded.status, 200, JSON.stringify(excluded.body));
+  assert.ok((excluded.body.settings.exclusions ?? []).includes(target.exclusionKey));
+
+  const after = await runDrc(session);
+  const same = after.filter(
+    (d) =>
+      d.errorCode === target.errorCode &&
+      Number(d.position.x) === Number(target.position.x) &&
+      Number(d.position.y) === Number(target.position.y),
+  );
+  // The excluded one is still reported — as an exclusion, which is how KiCad
+  // shows what you suppressed — and the confirmation came from the list.
+  assert.ok(
+    same.some((d) => d.severity === 'exclusion'),
+    `the excluded finding should be reported as an exclusion: ${JSON.stringify(same.map((d) => d.severity))}`,
+  );
+  assert.equal(
+    after.filter((d) => d.severity === 'error').length,
+    strict.length - 1,
+    'exactly one finding stopped being an error',
+  );
+
+  // And back: the same key taken out of the list makes it an error again.
+  const included = await rpc('UpdateSettings', { session, include: [target.exclusionKey] });
+  assert.equal(included.status, 200);
+  assert.ok(!(included.body.settings.exclusions ?? []).includes(target.exclusionKey));
+  const back = await runDrc(session);
+  assert.equal(back.filter((d) => d.severity === 'exclusion').length, 0);
+});
+
+test('rules and exclusions survive a save, because the project text carries them', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  // A tightened default class, a demoted rule, a named class with a net in it,
+  // and one excluded violation.
+  await rpc('UpdateSettings', { session, netclasses: [{ name: '', clearance: '3000000' }] });
+  const strict = await runDrc(session);
+  const key = strict[0].exclusionKey;
+
+  const edited = await rpc('UpdateSettings', {
+    session,
+    netclasses: [
+      { name: '', clearance: '3000000' },
+      { name: 'Power', trackWidth: '600000', clearance: '300000', nets: ['/SW'] },
+    ],
+    severities: [{ rule: 'silk_overlap', severity: 'ignore' }],
+    exclude: [key],
+    minClearance: '150000',
+  });
+  assert.equal(edited.status, 200, JSON.stringify(edited.body));
+
+  const saved = await rpc('SaveDocument', { session });
+  assert.ok(saved.body.projectText, 'a board save must hand back the project too');
+  const project = JSON.parse(saved.body.projectText);
+  assert.ok(Array.isArray(project.net_settings.classes), 'netclasses are in the project');
+  assert.deepEqual(
+    project.net_settings.netclass_assignments['/SW'],
+    ['Power'],
+    'assignments are a list per net, which is how the schema reads them',
+  );
+  assert.equal(project.board.design_settings.rule_severities.silk_overlap, 'ignore');
+  assert.equal(project.board.design_settings.rules.min_clearance, 0.15);
+  assert.ok(
+    project.board.design_settings.drc_exclusions.some(([k]) => k === key),
+    'the exclusion is in the project',
+  );
+
+  // Reopen with that project: the rules are the ones that were saved, and a
+  // class's own extra fields (colours, tuning) would have survived a save of a
+  // project that had them — this one did not, so the shape is all that matters.
+  const reopened = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: saved.body.text,
+    projectText: saved.body.projectText,
+  });
+  const settings = await rpc('GetSettings', { session: reopened.body.session });
+  const byName = new Map(settings.body.netclasses.map((n) => [n.name, n]));
+  assert.equal(byName.get('Default').clearance, '3000000');
+  assert.equal(byName.get('Power').trackWidth, '600000');
+  assert.deepEqual(byName.get('Power').nets, ['/SW']);
+  assert.equal(settings.body.minClearance, '150000');
+  assert.equal(settings.body.severities.find((s) => s.rule === 'silk_overlap').severity, 'ignore');
+  assert.ok(settings.body.exclusions.includes(key));
+
+  // And the reopened board still has the same rules in force: DRC at 3 mm.
+  const again = await runDrc(reopened.body.session);
+  assert.ok(again.length > 0, 'the saved clearance must still be the one checked');
+  assert.ok(
+    again.some((d) => d.severity === 'exclusion' || d.exclusionKey === key),
+    'and the saved exclusion is still known',
+  );
+});

@@ -35,6 +35,19 @@ Vyzorix EDA is a fork of ZiroEDA Designer. The fork changes:
 - **Rebranded** to Vyzorix EDA, including the `@vyzorix/*` package scope.
 
 ### Added
+- **One DRC violation can be excluded, not just its rule.** `run_drc` reports each finding's
+  exclusion key (`PCB_MARKER::SerializeToString()`, the string KiCad stores in
+  `drc_exclusions`), and `UpdateSettings` takes `exclude` / `include`. The excluded finding
+  comes back as severity `exclusion` — what KiCad shows for a suppressed marker — so nothing
+  disappears silently.
+- **Reports carry the severity they were set to.** Every DRC finding used to be reported as
+  an error whatever the rules said; `error`, `warning` and `exclusion` now come from the
+  board's own severity map.
+- **A board's rules survive a save.** `SaveDocument` returns the `.kicad_pro` text beside the
+  board (netclasses, `netclass_assignments`, `rule_severities`, board `rules`, `drc_exclusions`),
+  so writing both files and opening them again restores the rules — and DRC still enforces
+  them. Netclasses are patched into the existing project rather than replaced, so a colour or
+  tuning profile the server does not model is not lost.
 - **The engine answers questions about a board, not just about UUIDs.** `QueryItems` (MCP
   `find_items`) finds items by what they are — type, reference, pad number, net, layer or
   region — and returns each match with the UUID an edit needs. "Which pads of U1 are on

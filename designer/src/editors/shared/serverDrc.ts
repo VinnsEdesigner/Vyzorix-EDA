@@ -106,6 +106,11 @@ async function runOnServer(
         layer: d.layer,
         ruleName: d.rule || null,
         path: null,
+        // The severity the project gave the rule, and the key that excludes
+        // this one finding -- both come from the server rather than being
+        // guessed, because the server ran the check against the same rules.
+        severity: d.severity || 'error',
+        exclusionKey: d.exclusionKey,
       });
     }
 
