@@ -653,3 +653,114 @@ test('rules and exclusions survive a save, because the project text carries them
     'and the saved exclusion is still known',
   );
 });
+
+// ---------------------------------------------------------------------------
+// The jobset runner: a real board, a real jobset, the files it produces.
+// ---------------------------------------------------------------------------
+
+/** A jobset KiCad would write: a position job into a folder, and an archive. */
+const JOBSET_TEXT = `{
+  "meta": { "filename": "fab.kicad_jobset", "version": 1 },
+  "jobs": [
+    { "id": "pos-1", "type": "pos", "description": "",
+      "settings": { "side": "both", "format": 2, "units": "mm" } },
+    { "id": "gerbers-1", "type": "gerbers", "description": "",
+      "settings": { "create_gerber_job_file": true } }
+  ],
+  "outputs": [
+    { "id": "to-folder", "type": "folder", "only": [], "description": "",
+      "output_path": "/tmp/fab" },
+    { "id": "to-zip", "type": "archive", "only": ["pos-1"], "description": "Zip",
+      "output_path": "/tmp/fab/pos.zip" }
+  ]
+}`;
+
+test('runs the job types it has, and names the ones it does not', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const r = await rpc('RunJobset', {
+    session: open.body.session,
+    text: JOBSET_TEXT,
+    fileName: 'fab.kicad_jobset',
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+
+  const [folder, archive] = r.body.destinations;
+  assert.equal(r.body.problems, undefined, 'a well-formed jobset has no problems');
+
+  // The position job ran, into the folder, and produced a file per side.
+  const posJob = folder.jobs.find((j) => j.type === 'pos');
+  assert.ok(posJob.ok, JSON.stringify(posJob.messages));
+  const posFiles = folder.files.filter((f) => f.name.endsWith('.pos'));
+  assert.equal(
+    posFiles.length,
+    2,
+    `expected both sides: ${JSON.stringify(folder.files.map((f) => f.name))}`,
+  );
+  assert.match(posFiles[0].name, /^\/tmp\/fab\/.*\.pos$/);
+  assert.ok(Buffer.from(posFiles[0].bytes, 'base64').length > 0);
+
+  // The Gerber job is not ported: it is named, and the destination is not a
+  // success because of it — but the position file it did not stop is there.
+  const gerbersJob = folder.jobs.find((j) => j.type === 'gerbers');
+  assert.ok(!gerbersJob.ok, 'an unported type is not a success');
+  assert.match(gerbersJob.messages.join(' '), /no job of type "gerbers" is ported yet/);
+  assert.ok(!folder.ok, 'one failed job fails the destination');
+
+  // The archive destination selected only the position job, and zipped it.
+  assert.equal(archive.jobs.length, 1);
+  assert.equal(archive.jobs[0].type, 'pos');
+  assert.equal(archive.files.length, 1);
+  assert.equal(archive.files[0].name, '/tmp/fab/pos.zip');
+  const zip = Buffer.from(archive.files[0].bytes, 'base64');
+  assert.equal(zip.subarray(0, 4).toString('hex'), '504b0304', 'a local file header');
+  assert.ok(archive.ok, JSON.stringify(archive.errors));
+});
+
+test('a dry run walks the same jobs and writes nothing', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const r = await rpc('RunJobset', { session: open.body.session, text: JOBSET_TEXT, dryRun: true });
+  assert.equal(r.status, 200);
+
+  const [folder] = r.body.destinations;
+  assert.deepEqual(folder.files, undefined, 'a dry run produces no files');
+  assert.equal(folder.jobs.find((j) => j.type === 'pos').messages[0], 'dry run: not run');
+});
+
+test('reports a jobset it cannot read, and still runs the destinations it can', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const broken = JSON.parse(JOBSET_TEXT);
+  broken.jobs[1] = { id: 'x' }; // no type
+
+  const r = await rpc('RunJobset', { session: open.body.session, text: JSON.stringify(broken) });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.problems, [{ path: 'jobs[1].type', message: 'a job needs a type' }]);
+  // The surviving job still ran.
+  assert.ok(r.body.destinations[0].files.some((f) => f.name.endsWith('.pos')));
+});
+
+test('a destination that is not named is not run', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const r = await rpc('RunJobset', {
+    session: open.body.session,
+    text: JOBSET_TEXT,
+    only: ['to-zip'],
+  });
+  assert.equal(r.body.destinations.length, 1);
+  assert.equal(r.body.destinations[0].id, 'to-zip');
+});

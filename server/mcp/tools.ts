@@ -797,6 +797,56 @@ export function tools(engine: Engine): ToolDef[] {
       },
     },
 
+    {
+      name: 'run_jobset',
+      title: 'Run a .kicad_jobset batch',
+      description:
+        'Run a jobset — the batch of fabrication jobs and output destinations KiCad stores in a ' +
+        '`.kicad_jobset` — against the open board. Returns each destination with its files and each ' +
+        'job with what it did. This build runs one job type so far, `pos` (the position file); any ' +
+        'other type in the file is named in the report and the rest of the batch still runs. ' +
+        '`dryRun` walks the same destinations and jobs without producing a byte.',
+      inputSchema: {
+        session: sessionArg,
+        text: z.string().describe('The .kicad_jobset text, as it is on disk.'),
+        fileName: z.string().optional().describe('Only used to name the run in the report.'),
+        only: z
+          .array(z.string())
+          .optional()
+          .describe('Destination ids or descriptions; empty means every destination.'),
+        dryRun: z.boolean().optional().describe('Report only; produce nothing. Default false.'),
+      },
+      handler: async ({ session, text: jobsetText, fileName, only, dryRun }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.runJobset({
+          session: doc.session,
+          text: jobsetText,
+          fileName: fileName ?? 'jobset.kicad_jobset',
+          only: only ?? [],
+          dryRun: dryRun ?? false,
+        });
+
+        const lines: string[] = [];
+        for (const d of r.destinations) {
+          lines.push(
+            `${d.ok ? 'ok  ' : 'FAIL'} ${d.description} (${d.type}) -> ${d.resolvedOutputPath}`,
+          );
+          for (const job of d.jobs) {
+            lines.push(`       ${job.ok ? 'ok  ' : 'FAIL'} ${job.type} ${job.id}`);
+            for (const message of job.messages) lines.push(`            ${message}`);
+          }
+          for (const error of d.errors) lines.push(`       error: ${error}`);
+          for (const file of d.files) {
+            lines.push(`       ${file.name} (${Buffer.from(file.bytes).length} bytes)`);
+          }
+        }
+        for (const problem of r.problems) lines.push(`file: ${problem.path}: ${problem.message}`);
+
+        if (lines.length === 0) return text('the jobset has no destinations');
+        return text(`${dryRun ? 'dry run: ' : ''}\n${lines.join('\n')}`);
+      },
+    },
+
     // ---------------------------------------------------------------------
     // Schematics, ERC and manufacturing outputs
     // ---------------------------------------------------------------------

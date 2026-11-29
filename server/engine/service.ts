@@ -49,6 +49,7 @@ import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
 import { updateFromNetlist } from './netlist_update.js';
 import { queryItems } from './query.js';
 import { projectTextFor, readSettings, updateSettings } from './settings.js';
+import { runJobsetForBoard } from './jobset_run.js';
 import {
   exportDrill,
   exportGerbers,
@@ -583,6 +584,23 @@ export function createEngineService(store: SessionStore) {
       }
 
       return { settings: toWireSettings(readSettings(s.board)), ...out };
+    },
+
+    async runJobset(req) {
+      const s = store.get(req.session);
+      const run = runJobsetForBoard(s, req.text, {
+        fileName: req.fileName === '' ? undefined : req.fileName,
+        only: req.only,
+        dryRun: req.dryRun,
+      });
+
+      return {
+        destinations: run.destinations.map((destination) => ({
+          ...destination,
+          files: destination.files.map((file) => ({ name: file.name, bytes: file.bytes })),
+        })),
+        problems: run.problems,
+      };
     },
 
     async saveSchematic(req) {

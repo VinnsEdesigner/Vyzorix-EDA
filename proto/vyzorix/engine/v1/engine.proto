@@ -558,6 +558,65 @@ message NetclassEdit {
   repeated string nets = 8;
 }
 
+/**
+ * Run a `.kicad_jobset` against the open board.
+ *
+ * A jobset is a batch of fabrication jobs and where each run's files go. The
+ * file format, the destinations and the loop are ported from
+ * `common/jobs/` at 10.0.6; what runs a job is an *executor*, and this build has
+ * one — `pos`, the position file. Every other type in the file is reported by
+ * name, and the rest of the batch still runs.
+ *
+ * `dry_run` walks the same destinations and jobs without producing a byte: the
+ * check to make before a batch that takes a minute.
+ */
+message RunJobsetRequest {
+  string session = 1;
+  /** The `.kicad_jobset` text, as it is on disk. */
+  string text = 2;
+  /** Only for naming the run in a report. */
+  string file_name = 3;
+  /** Destination ids or descriptions; empty means every destination. */
+  repeated string only = 4;
+  bool dry_run = 5;
+}
+
+/** One job in a run: what it was, and what it had to say. */
+message JobsetJobReport {
+  string id = 1;
+  string type = 2;
+  bool ok = 3;
+  /** Why it did not run, or which of its settings could not be applied. */
+  repeated string messages = 4;
+}
+
+/** One destination in a run, with the files it produced. */
+message JobsetDestinationReport {
+  string id = 1;
+  /** `folder` or `archive`. */
+  string type = 2;
+  string description = 3;
+  /** False when any job failed, or the destination itself refused to write. */
+  bool ok = 4;
+  /** Where the files went: a directory, or the archive's path. */
+  string resolved_output_path = 5;
+  repeated string errors = 6;
+  repeated JobsetJobReport jobs = 7;
+  /** The files themselves, so a caller never has to guess a path. */
+  repeated ExportedFile files = 8;
+}
+
+/** A jobset the reader could not make sense of, by JSON path. */
+message JobsetProblem {
+  string path = 1;
+  string message = 2;
+}
+
+message RunJobsetResponse {
+  repeated JobsetDestinationReport destinations = 1;
+  repeated JobsetProblem problems = 2;
+}
+
 /** Which outputs to produce. All false means every kind this engine writes. */
 message ExportRequest {
   string session = 1;
@@ -907,6 +966,7 @@ service EngineService {
   rpc QueryItems(QueryItemsRequest) returns (QueryItemsResponse);
   rpc GetSettings(GetSettingsRequest) returns (BoardSettings);
   rpc UpdateSettings(UpdateSettingsRequest) returns (UpdateSettingsResponse);
+  rpc RunJobset(RunJobsetRequest) returns (RunJobsetResponse);
   rpc Export(ExportRequest) returns (ExportResponse);
   rpc Undo(UndoRequest) returns (UndoResponse);
   rpc Redo(RedoRequest) returns (RedoResponse);

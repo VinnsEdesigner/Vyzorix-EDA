@@ -108,9 +108,21 @@ a working one.
   selection, the `outputs` key, the collision check, `ClearExistingOutputs`, the
   archive extension), each confirmed applied before scoring.
 
-**Next:** the engine side — a `RunJobset` RPC that supplies the executors
-(gerbers, drill, position from the existing exporters) and the `fflate` zip
-writer, plus the MCP tool.
+- The engine side: `server/engine/jobset_run.ts` supplies the executors and the
+  zip writer (`server/engine/zip.ts` — the ZIP container written directly over
+  `node:zlib`, no new dependency; checked against Python's `zipfile`), and the
+  `RunJobset` RPC + MCP `run_jobset` expose it. A dry run walks the same jobs and
+  produces nothing.
+- 4 integration tests in `server/engine/engine.test.mjs` against the buck board:
+  both position files into a folder, a real zip for an archive destination, an
+  unported type named while the rest of the batch still runs, a dry run that
+  writes nothing, a malformed job reported by path, and destination selection.
+  Two mutants killed (destination selection, the side filter).
+
+**Next on this item:** the `gerbers` and `drill` job types. Both derive from
+`JOB_EXPORT_PCB_PLOT`, which carries a whole `PCB_PLOT_PARAMS`, so they need that
+object's JSON form ported first — the one piece of `common/jobs/` this build
+cannot fake.
 
 ### 2. Footprint editor: the dialog wall
 
