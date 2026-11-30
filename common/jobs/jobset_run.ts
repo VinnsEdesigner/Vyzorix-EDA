@@ -144,7 +144,9 @@ export function runJobset(aJobset: JOBSET, aOptions: RunOptions): DestinationRes
       job.FromJson(setJob.settings);
       job.ClearExistingOutputs();
 
-      const executor = aOptions.executors.get(job.GetType());
+      const executor = aOptions.executorsForType
+        ? aOptions.executorsForType(setJob.type)
+        : aOptions.executors.get(job.GetType());
       if (!executor) {
         jobResult.messages.push(`nothing can run a "${job.GetType()}" job yet`);
         continue;

@@ -607,6 +607,13 @@ export function exportSchematicBom(
   };
 }
 
+/** Friendly column header for a BOM field, matching the CLI's default BOM. */
+function bomDisplayLabel(aName: string): string {
+  if (aName === 'Reference') return 'Refs';
+  if (aName === '${QUANTITY}') return 'Qty';
+  return IsGeneratedField(aName) ? GetGeneratedFieldDisplayName(aName) : aName;
+}
+
 /**
  * The BOM as the job's settings describe it — the body of
  * `EESCHEMA_JOBS_HANDLER::JobExportBom` (`eeschema_jobs_handler.cpp:538-880`).
@@ -740,15 +747,11 @@ export function exportSchematicBomFromJob(
 
       const field: BOM_FIELD = {
         name: fieldName,
-        label: fieldName,
+        label: bomDisplayLabel(fieldName),
         show: !fieldName.startsWith('__'),
         groupBy:
           aJob.fieldsGroupBy.includes(fieldName) || aJob.fieldsGroupBy.includes(rawFieldName),
       };
-
-      if (IsGeneratedField(field.name)) {
-        field.label = GetGeneratedFieldDisplayName(field.name);
-      }
 
       preset.fieldsOrdered.push(field);
       i++;

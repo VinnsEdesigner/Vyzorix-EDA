@@ -33,20 +33,14 @@ export function referenceLayersFor(
 ): { top: PCB_LAYER_ID | undefined; bottom: PCB_LAYER_ID | undefined } {
   const copper = LSET.AllCuMask(aBoard.GetCopperLayerCount()).CuStack();
 
-  let top: PCB_LAYER_ID | undefined;
-  let bottom: PCB_LAYER_ID | undefined;
+  const index = copper.indexOf(aLayer);
 
-  for (const layer of copper) {
-    if (layer === aLayer) continue;
+  if (index === -1) return { top: undefined, bottom: undefined };
 
-    if (IsCopperLayerLowerThan(layer, aLayer)) {
-      if (top === undefined || IsCopperLayerLowerThan(top, layer)) top = layer;
-    } else if (bottom === undefined || IsCopperLayerLowerThan(layer, bottom)) {
-      bottom = layer;
-    }
-  }
-
-  return { top, bottom };
+  return {
+    top: index > 0 ? copper[index - 1] : undefined,
+    bottom: index < copper.length - 1 ? copper[index + 1] : undefined,
+  };
 }
 
 /** Whether `aLayer` is an outer copper layer, which is what a microstrip needs. */

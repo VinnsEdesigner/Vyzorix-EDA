@@ -118,7 +118,7 @@ export function dragTo(s: Session, aAt: IuPoint): DragToResult {
   const ok = d.drag.move(aAt);
   const preview = d.drag.preview();
 
-  // mutant: preview not applied
+  d.live.setPreview(d.net, preview.removed, preview.segments);
 
   const feedback = d.live.feedback(d.net);
 

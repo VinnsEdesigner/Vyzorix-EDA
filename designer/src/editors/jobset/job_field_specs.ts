@@ -60,7 +60,6 @@ const POS: Record<string, JOB_FIELD_SPEC> = {
   gerber_board_edge: { label: 'Include board edge layer' },
   use_drill_place_file_origin: { label: 'Use drill/place file origin' },
   negate_bottom_x: { label: 'Use negative X coordinates for footprints on bottom layer' },
-  variant: { label: 'Design variant:' },
 };
 
 /** `DIALOG_GENDRILL`'s labels (`pcbnew/dialogs/dialog_gendrill_base.cpp`). */
@@ -168,7 +167,6 @@ const PCB_PLOT: Record<string, JOB_FIELD_SPEC> = {
   precision: { label: 'Precision:' },
   output_dir: { label: 'Output directory:' },
   color_theme: { label: 'Color theme:' },
-  variant: { label: 'Design variant:' },
 };
 
 /**

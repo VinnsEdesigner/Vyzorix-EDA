@@ -82,7 +82,7 @@ export function exportSymbolSvg(
   const plotOpts = new SCH_PLOT_OPTS();
   const files: ExportedFile[] = [];
 
-  for (let unit = 1; unit < 2; unit++) {
+  for (let unit = 1; unit < aSymbol.GetUnitCount() + 1; unit++) {
     for (let bodyStyle = 1; bodyStyle <= aSymbol.GetBodyStyleCount(); bodyStyle++) {
       const bb = flattened.GetUnitBoundingBox(unit, bodyStyle, !(aOptions.includeHiddenFields ?? false));
 

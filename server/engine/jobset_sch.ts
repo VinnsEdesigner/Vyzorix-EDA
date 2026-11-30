@@ -224,7 +224,7 @@ function ercExecutor(aSession: SchematicSession): JobExecutor {
     const messages = [`Found ${violations} violations`];
 
     // `fail_on_error`: violations fail the job, but the report is still written.
-    const ok = true;
+    const ok = !(aJob.failOnError && violations > 0);
 
     return { ok, messages };
   };
