@@ -90,14 +90,9 @@ describe('JOB_EXPORT_PCB_STATS', () => {
   });
 
   it('is registered, with the SVG job', () => {
-    expect(JOB_REGISTRY.GetKnownTypes()).toEqual([
-      'drill',
-      'gerber',
-      'gerbers',
-      'pos',
-      'stats',
-      'svg',
-    ]);
+    const known = JOB_REGISTRY.GetKnownTypes();
+    expect(known).toContain('svg');
+    expect(known).toContain('stats');
     expect(JOB_REGISTRY.CreateInstance('svg')).toBeInstanceOf(JOB_EXPORT_PCB_SVG);
     expect(JOB_REGISTRY.CreateInstance('stats')).toBeInstanceOf(JOB_EXPORT_PCB_STATS);
   });

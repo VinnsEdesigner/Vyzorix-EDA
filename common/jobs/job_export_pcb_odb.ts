@@ -4,9 +4,11 @@
 /**
  * `common/jobs/job_export_pcb_odb.{h,cpp}`: `JOB_EXPORT_PCB_ODB`, the ODB++ export's settings.
  *
- * The fields and their defaults; the JOB base (JSON parameters, output-path templating, the job
- * registry) is not ported, as for JOB_EXPORT_PCB_POS.
+ * The fields and their defaults, and the job's JSON parameters. The enums stay
+ * numeric for the dialog; the file spells them as strings.
  */
+
+import { JOB, JobParam } from './job.js';
 
 export enum ODB_UNITS {
   MM,
@@ -19,7 +21,7 @@ export enum ODB_COMPRESSION {
   TGZ,
 }
 
-export class JOB_EXPORT_PCB_ODB {
+export class JOB_EXPORT_PCB_ODB extends JOB {
   static readonly ODB_UNITS = ODB_UNITS;
   static readonly ODB_COMPRESSION = ODB_COMPRESSION;
 
@@ -33,7 +35,69 @@ export class JOB_EXPORT_PCB_ODB {
   /** `SetConfiguredOutputPath` / `GetFullOutputPath`: project-relative here. */
   m_outputPath = '';
 
-  GetDefaultDescription(): string {
+  constructor() {
+    super('odb', false);
+
+    const p = <T>(aPath: string, aGet: () => T, aSet: (v: T) => void, aDefault: T): void => {
+      this.params.push(new JobParam<T>(aPath, aGet, aSet, aDefault) as JobParam<unknown>);
+    };
+
+    const compressionName = (v: ODB_COMPRESSION): string =>
+      v === ODB_COMPRESSION.ZIP ? 'zip' : v === ODB_COMPRESSION.TGZ ? 'tgz' : 'none';
+    const compressionFrom = (v: string): ODB_COMPRESSION =>
+      v === 'zip' ? ODB_COMPRESSION.ZIP : v === 'tgz' ? ODB_COMPRESSION.TGZ : ODB_COMPRESSION.NONE;
+
+    p(
+      'drawing_sheet',
+      () => this.m_drawingSheet,
+      (v) => {
+        this.m_drawingSheet = v;
+      },
+      '',
+    );
+    p(
+      'units',
+      () => (this.m_units === ODB_UNITS.MM ? 'mm' : 'in'),
+      (v) => {
+        this.m_units = v === 'in' ? ODB_UNITS.INCH : ODB_UNITS.MM;
+      },
+      'mm',
+    );
+    p(
+      'precision',
+      () => this.m_precision,
+      (v) => {
+        this.m_precision = v;
+      },
+      4,
+    );
+    p(
+      'compression',
+      () => compressionName(this.m_compressionMode),
+      (v) => {
+        this.m_compressionMode = compressionFrom(v);
+      },
+      'zip',
+    );
+    p(
+      'variant',
+      () => this.m_variant,
+      (v) => {
+        this.m_variant = v;
+      },
+      '',
+    );
+    p(
+      'check_zones',
+      () => this.m_checkZonesBeforeExport,
+      (v) => {
+        this.m_checkZonesBeforeExport = v;
+      },
+      false,
+    );
+  }
+
+  override GetDefaultDescription(): string {
     return 'Export ODB++';
   }
 

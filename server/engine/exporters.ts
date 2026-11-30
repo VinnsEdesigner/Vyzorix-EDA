@@ -127,6 +127,55 @@ export function exportGerbers(s: Session): OutputFile[] {
   return files;
 }
 
+/**
+ * One plot of the board in any of the plotter's formats: PDF, PostScript, DXF,
+ * HPGL — the family the jobset's `pdf`/`ps`/`dxf`/`hpgl` jobs drive.
+ *
+ * The layers come from the job when it names any, otherwise the fabrication set;
+ * everything else is the board's own plot options, as in `exportGerbers`.
+ */
+export function exportPlot(
+  s: Session,
+  aFormat: PLOT_FORMAT,
+  aLayers?: readonly string[],
+): OutputFile[] {
+  const board = s.board;
+  const files: OutputFile[] = [];
+
+  let layers: PCB_LAYER_ID[] = fabricationLayers(board);
+  if (aLayers && aLayers.length > 0) {
+    const wanted = new Set(
+      aLayers
+        .map((name) => board.GetLayerID(name))
+        .filter((id) => id !== PCB_LAYER_ID.UNDEFINED_LAYER),
+    );
+    layers = layers.filter((layer) => wanted.has(layer));
+  }
+
+  const params = new PCB_PLOT_PARAMS();
+  params.assign(board.GetPlotOptions());
+  params.SetFormat(aFormat);
+  params.SetPlotFrameRef(false);
+  params.SetMirror(false);
+  params.SetNegative(false);
+  params.SetAutoScale(false);
+  params.SetScale(1);
+  params.SetDrillMarksType(DRILL_MARKS.NO_DRILL_SHAPE);
+  params.SetLayerSelection(new LSET(layers));
+
+  const plotter = new PCB_PLOTTER(board, new Reporter(), params);
+  plotter.Plot(
+    '',
+    layers,
+    [],
+    false,
+    (name: string, bytes: Uint8Array) => files.push({ name, bytes }),
+    new Date(),
+  );
+
+  return files;
+}
+
 /** Drill files, Excellon by default -- what every fabricator accepts. */
 export function exportDrill(s: Session): OutputFile[] {
   const board = s.board;

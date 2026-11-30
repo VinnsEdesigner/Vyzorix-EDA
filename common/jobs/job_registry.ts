@@ -19,7 +19,16 @@ import type { JOB } from './job.js';
 import { JOB_EXPORT_PCB_DRILL } from './job_export_pcb_drill.js';
 import { JOB_EXPORT_PCB_GERBER } from './job_export_pcb_gerber.js';
 import { JOB_EXPORT_PCB_GERBERS } from './job_export_pcb_gerbers.js';
+import { JOB_EXPORT_PCB_3D } from './job_export_pcb_3d.js';
+import { JOB_EXPORT_PCB_DXF } from './job_export_pcb_dxf.js';
+import { JOB_EXPORT_PCB_GENCAD } from './job_export_pcb_gencad.js';
+import { JOB_EXPORT_PCB_HPGL } from './job_export_pcb_hpgl.js';
+import { JOB_EXPORT_PCB_IPC2581 } from './job_export_pcb_ipc2581.js';
+import { JOB_EXPORT_PCB_IPCD356 } from './job_export_pcb_ipcd356.js';
+import { JOB_EXPORT_PCB_ODB } from './job_export_pcb_odb.js';
+import { JOB_EXPORT_PCB_PDF } from './job_export_pcb_pdf.js';
 import { JOB_EXPORT_PCB_POS } from './job_export_pcb_pos.js';
+import { JOB_EXPORT_PCB_PS } from './job_export_pcb_ps.js';
 import { JOB_EXPORT_PCB_STATS } from './job_export_pcb_stats.js';
 import { JOB_EXPORT_PCB_SVG } from './job_export_pcb_svg.js';
 
@@ -68,5 +77,15 @@ export class JOB_REGISTRY {
     JOB_REGISTRY.Register('svg', () => new JOB_EXPORT_PCB_SVG());
     // `REGISTER_JOB( pcb_export_stats, _( "PCB: Export Board Statistics" ), ... )`
     JOB_REGISTRY.Register('stats', () => new JOB_EXPORT_PCB_STATS());
+    // The rest of the board's export jobs, each one `REGISTER_JOB` upstream.
+    JOB_REGISTRY.Register('pdf', () => new JOB_EXPORT_PCB_PDF());
+    JOB_REGISTRY.Register('ps', () => new JOB_EXPORT_PCB_PS());
+    JOB_REGISTRY.Register('dxf', () => new JOB_EXPORT_PCB_DXF());
+    JOB_REGISTRY.Register('hpgl', () => new JOB_EXPORT_PCB_HPGL());
+    JOB_REGISTRY.Register('gencad', () => new JOB_EXPORT_PCB_GENCAD());
+    JOB_REGISTRY.Register('ipcd356', () => new JOB_EXPORT_PCB_IPCD356());
+    JOB_REGISTRY.Register('ipc2581', () => new JOB_EXPORT_PCB_IPC2581());
+    JOB_REGISTRY.Register('odb', () => new JOB_EXPORT_PCB_ODB());
+    JOB_REGISTRY.Register('3d', () => new JOB_EXPORT_PCB_3D());
   }
 }

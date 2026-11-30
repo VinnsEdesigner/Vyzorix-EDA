@@ -144,9 +144,27 @@ a working one.
   `<board>_statistics.<rpt|json>` — the suffix upstream insists on so a run
   cannot overwrite the ERC/DRC report beside it.
 
-**Next on this item:** the remaining job types a jobset can hold — `pdf`,
-`ipc2581`, `odb`, `gencad`, `dxf`, the schematic and footprint jobs. Each is its
-own settings class plus an executor; the machinery no longer needs to change.
+- **Every board export job type a jobset can hold** — `pdf`, `ps`, `dxf`, `hpgl`,
+  `gencad`, `ipcd356`, `ipc2581`, `odb`, `3d` — ported from their
+  `common/jobs/job_export_pcb_*.cpp` at tag 10.0.6, with executors for all but
+  one:
+  - `pdf`/`ps`/`dxf` run through one plot executor over `PCB_PLOTTER`;
+  - `gencad` applies its four switches through `GENCAD_EXPORTER`'s own setters;
+  - `ipcd356` writes the bare-board netlist; `ipc2581` writes the IPC-2581 XML;
+  - `3d` writes VRML (STEP from a jobset is not wired);
+  - `hpgl` reports **KiCad's own refusal** — "HPGL plotting is no longer
+    supported as of KiCad 10.0" — rather than an empty result;
+  - `odb` reports that its writer is ported but only reachable from
+    `dialog_export_odbpp`, which needs a window.
+- The 3D job's defaults are the one place this package cannot ask the exporter
+  (`common` sits below `pcbnew`, so importing `defaultStepParams()` is a cycle):
+  they are written out and **pinned field by field** to the exporter's function
+  by a test, so the copy cannot drift.
+
+**Next on this item:** the *schematic* and *footprint* jobs (`sch_bom`,
+`sch_netlist`, `sch_plot`, `sch_erc`, `fp_export_svg`, …). They need a jobset
+runner that opens a schematic or footprint document, not the board runner this
+one is; the settings classes are the same shape as the board's.
 
 ### 2. Footprint editor: the dialog wall
 

@@ -664,7 +664,7 @@ const JOBSET_TEXT = `{
   "jobs": [
     { "id": "pos-1", "type": "pos", "description": "",
       "settings": { "side": "both", "format": 2, "units": "mm" } },
-    { "id": "ipc2581-1", "type": "ipc2581", "description": "",
+    { "id": "sch-bom-1", "type": "sch_bom", "description": "",
       "settings": { "units": "mm" } }
   ],
   "outputs": [
@@ -705,9 +705,9 @@ test('runs the job types it has, and names the ones it does not', async () => {
 
   // A type nobody has ported is named, and the destination is not a success
   // because of it — but the position file it did not stop is there.
-  const unported = folder.jobs.find((j) => j.type === 'ipc2581');
+  const unported = folder.jobs.find((j) => j.type === 'sch_bom');
   assert.ok(!unported.ok, 'an unported type is not a success');
-  assert.match(unported.messages.join(' '), /no job of type "ipc2581" is ported yet/);
+  assert.match(unported.messages.join(' '), /no job of type "sch_bom" is ported yet/);
   assert.ok(!folder.ok, 'one failed job fails the destination');
 
   // The archive destination selected only the position job, and zipped it.
@@ -883,4 +883,61 @@ test('the stats job writes the board statistics report', async () => {
   assert.equal(jsonFile.name, '/tmp/stats/buck_statistics.json');
   const parsed = JSON.parse(Buffer.from(jsonFile.bytes, 'base64').toString('utf8'));
   assert.ok(Object.keys(parsed).length > 0, 'the JSON report has sections');
+});
+
+test('every board job type the engine ports produces its file, or says why not', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+
+  // One jobset with every type, so one run answers for all of them.
+  const settings = (type) => ({
+    ...(type === '3d' ? { format: 'vrml' } : {}),
+    ...(type === 'pdf' || type === 'ps' || type === 'dxf' || type === 'hpgl' || type === 'svg'
+      ? { layers: ['F.Cu', 'Edge.Cuts'] }
+      : {}),
+  });
+  const types = ['pdf', 'ps', 'dxf', 'hpgl', 'gencad', 'ipcd356', 'ipc2581', 'odb', '3d'];
+  const jobset = JSON.stringify({
+    meta: { version: 1 },
+    jobs: types.map((type) => ({ id: type, type, description: '', settings: settings(type) })),
+    outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/all' }],
+  });
+
+  const r = await rpc('RunJobset', { session: open.body.session, text: jobset });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const destination = r.body.destinations[0];
+  const byType = new Map(destination.jobs.map((j) => [j.type, j]));
+  const names = (destination.files ?? []).map((f) => f.name);
+  const produced = (suffix) => names.some((n) => n.endsWith(suffix));
+
+  // The four plot formats the plotter still supports, one file per layer.
+  assert.ok(produced('-F_Cu.pdf'), names.join(', '));
+  assert.ok(produced('-F_Cu.ps'));
+  assert.ok(produced('-F_Cu.dxf'));
+
+  // HPGL is the one the plotter itself refuses, and the message says so in
+  // KiCad's own words rather than "no files".
+  const hpgl = byType.get('hpgl');
+  assert.ok(!hpgl.ok);
+  assert.match(hpgl.messages.join(' '), /HPGL plotting is no longer supported as of KiCad 10\.0/);
+
+  // The netlist-style exports and the 3D model.
+  assert.ok(produced('.cad'), 'GenCAD');
+  assert.ok(produced('.d356'), 'IPC-D-356');
+  assert.ok(produced('.xml'), 'IPC-2581');
+  assert.ok(produced('.wrl'), 'VRML');
+
+  // ODB++ is the one whose writer has no headless entry point yet, and it says
+  // which dialog owns it.
+  const odb = byType.get('odb');
+  assert.ok(!odb.ok);
+  assert.match(odb.messages.join(' '), /dialog_export_odbpp/);
+
+  // Everything else succeeded.
+  for (const type of ['pdf', 'ps', 'dxf', 'gencad', 'ipcd356', 'ipc2581', '3d']) {
+    assert.ok(byType.get(type).ok, `${type}: ${byType.get(type).messages}`);
+  }
 });

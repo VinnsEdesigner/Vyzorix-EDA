@@ -82,6 +82,6 @@ describe('JOB_EXPORT_PCB_POS', () => {
     expect(JOB_REGISTRY.GetKnownTypes()).toContain('pos');
     const job = JOB_REGISTRY.CreateInstance('pos');
     expect(job).toBeInstanceOf(JOB_EXPORT_PCB_POS);
-    expect(JOB_REGISTRY.CreateInstance('ipc2581')).toBeNull();
+    expect(JOB_REGISTRY.CreateInstance('sch_bom')).toBeNull();
   });
 });

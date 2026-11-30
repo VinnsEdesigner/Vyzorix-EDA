@@ -20,6 +20,22 @@ import { JOB, JobParam } from './job.js';
 /** `JOB_EXPORT_PCB_PLOT::PLOT_FORMAT`, serialised by name. */
 export type JOB_PLOT_FORMAT = 'hpgl' | 'gerber' | 'post' | 'dxf' | 'pdf' | 'svg';
 
+/**
+ * The plot jobs' `GEN_MODE`, as each one spells it.
+ *
+ * They are *not* one enum upstream: the PDF job has three values named
+ * `all-layers-one-file`, `all-layers-separate-files` and
+ * `one-page-per-layer-one-file`, while PostScript and DXF have `multi` /
+ * `single`, and the SVG job has `multi` / `single` again. One union covers all
+ * three spellings; a job validates its own subset where it matters.
+ */
+export type JOB_PLOT_GEN_MODE =
+  | 'all-layers-one-file'
+  | 'all-layers-separate-files'
+  | 'one-page-per-layer-one-file'
+  | 'multi'
+  | 'single';
+
 /** `DRILL_MARKS`, serialised as `none` / `small` / `full`. */
 export type JOB_DRILL_MARKS = 'none' | 'small' | 'full';
 

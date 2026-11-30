@@ -144,18 +144,13 @@ describe('JOB_EXPORT_PCB_DRILL', () => {
 
 describe('the registry', () => {
   it('knows the job types this build ported, and no others', () => {
-    // The types this build ports; the SVG and stats jobs are in the next test file.
-    expect(JOB_REGISTRY.GetKnownTypes()).toEqual([
-      'drill',
-      'gerber',
-      'gerbers',
-      'pos',
-      'stats',
-      'svg',
-    ]);
+    // The full list lives in job_export_pcb_rest.test.ts; here, the family this
+    // file ports is present and an unported type is still null.
+    const known = JOB_REGISTRY.GetKnownTypes();
+    for (const type of ['drill', 'gerber', 'gerbers']) expect(known).toContain(type);
     expect(JOB_REGISTRY.CreateInstance('gerbers')).toBeInstanceOf(JOB_EXPORT_PCB_GERBERS);
     expect(JOB_REGISTRY.CreateInstance('drill')).toBeInstanceOf(JOB_EXPORT_PCB_DRILL);
     // A type upstream has and this build does not is null, not a throw.
-    expect(JOB_REGISTRY.CreateInstance('ipc2581')).toBeNull();
+    expect(JOB_REGISTRY.CreateInstance('sch_bom')).toBeNull();
   });
 });

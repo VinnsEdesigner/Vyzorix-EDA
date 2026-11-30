@@ -23,7 +23,21 @@
  * and does nothing is the bug this whole file exists to avoid.
  */
 import type { Session } from './sessions.js';
-import { exportDrill, exportGerbers, exportPosition, exportSvg } from './exporters.js';
+import { exportDrill, exportGerbers, exportPlot, exportPosition, exportSvg } from './exporters.js';
+import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
+import { JOB_EXPORT_PCB_3D } from '@vyzorix/common/jobs/job_export_pcb_3d.js';
+import { JOB_EXPORT_PCB_DXF } from '@vyzorix/common/jobs/job_export_pcb_dxf.js';
+import { JOB_EXPORT_PCB_GENCAD } from '@vyzorix/common/jobs/job_export_pcb_gencad.js';
+import { JOB_EXPORT_PCB_HPGL } from '@vyzorix/common/jobs/job_export_pcb_hpgl.js';
+import { JOB_EXPORT_PCB_IPC2581 } from '@vyzorix/common/jobs/job_export_pcb_ipc2581.js';
+import { JOB_EXPORT_PCB_IPCD356 } from '@vyzorix/common/jobs/job_export_pcb_ipcd356.js';
+import { JOB_EXPORT_PCB_ODB } from '@vyzorix/common/jobs/job_export_pcb_odb.js';
+import { JOB_EXPORT_PCB_PDF } from '@vyzorix/common/jobs/job_export_pcb_pdf.js';
+import { JOB_EXPORT_PCB_PS } from '@vyzorix/common/jobs/job_export_pcb_ps.js';
+import { GENCAD_EXPORTER } from '@vyzorix/pcbnew/exporters/export_gencad_writer.js';
+import { IPC356D_WRITER } from '@vyzorix/pcbnew/exporters/export_d356.js';
+import { PCB_IO_IPC2581 } from '@vyzorix/pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.js';
+import { exportVrml } from './exporters.js';
 import { JOB_EXPORT_PCB_STATS } from '@vyzorix/common/jobs/job_export_pcb_stats.js';
 import { JOB_EXPORT_PCB_SVG } from '@vyzorix/common/jobs/job_export_pcb_svg.js';
 import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
@@ -269,6 +283,158 @@ function statsExecutor(s: Session): JobExecutor {
   };
 }
 
+/** A plot job of any format: PDF, PostScript, DXF or HPGL. */
+function plotExecutor(
+  s: Session,
+  aFormat: PLOT_FORMAT,
+  aKind: new (...args: never[]) => JOB,
+): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof aKind)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the plot job this executor runs`],
+      };
+    }
+
+    const plotJob = aJob as unknown as { plotLayerSequence: string[] };
+    const files = exportPlot(s, aFormat, plotJob.plotLayerSequence);
+
+    for (const file of files) aJob.AddOutput(file.name, file.bytes);
+    if (files.length > 0) return { ok: true, messages: [] };
+
+    // HPGL is the one format the plotter itself refuses: KiCad 10 dropped it, and
+    // the port says so. Reporting that beats "no files".
+    return {
+      ok: false,
+      messages:
+        aFormat === PLOT_FORMAT.HPGL
+          ? ['HPGL plotting is no longer supported as of KiCad 10.0']
+          : ['the plot produced no files'],
+    };
+  };
+}
+
+/**
+ * `gencad`: the GenCAD exporter, with the job's four switches.
+ *
+ * `GENCAD_EXPORTER::WriteFile` takes a sink, so the file comes back as text and
+ * nothing touches a disk. The switches are its own setters — applied, not
+ * reported.
+ */
+function gencadExecutor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_GENCAD)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the GenCAD job this executor runs`],
+      };
+    }
+
+    const exporter = new GENCAD_EXPORTER(s.board);
+    exporter.FlipBottomPads(aJob.flipBottomPads);
+    exporter.UsePinNamesUnique(aJob.useUniquePins);
+    exporter.UseIndividualShapes(aJob.useIndividualShapes);
+    exporter.StoreOriginCoordsInFile(aJob.storeOriginCoords);
+
+    const messages: string[] = [];
+    if (aJob.useDrillOrigin) messages.push('use_drill_origin is not applied yet');
+
+    let text = '';
+    exporter.WriteFile(`${baseNameOf(s)}.cad`, (_path, aText) => {
+      text = aText;
+      return true;
+    });
+
+    if (text === '') return { ok: false, messages: ['the GenCAD exporter produced nothing'] };
+
+    aJob.AddOutput(`${baseNameOf(s)}.cad`, new TextEncoder().encode(text));
+    return { ok: true, messages };
+  };
+}
+
+/** `ipcd356`: the bare-board test netlist. */
+function ipcd356Executor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_IPCD356)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the IPC-D-356 job this executor runs`],
+      };
+    }
+
+    const text = new IPC356D_WRITER(s.board).Write();
+    aJob.AddOutput(`${baseNameOf(s)}.d356`, new TextEncoder().encode(text));
+    return { ok: true, messages: [] };
+  };
+}
+
+/** `ipc2581`: the IPC-2581 writer the port already has. */
+function ipc2581Executor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_IPC2581)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the IPC-2581 job this executor runs`],
+      };
+    }
+
+    const text = new PCB_IO_IPC2581().FormatBoard(s.board);
+    aJob.AddOutput(`${baseNameOf(s)}.xml`, new TextEncoder().encode(text));
+    return {
+      ok: true,
+      messages: ['the BOM field map and the drawing sheet are not applied yet'],
+    };
+  };
+}
+
+/** `3d`: VRML, or STEP when the job asks for it. */
+function model3dExecutor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_3D)) {
+      return { ok: false, messages: [`"${aJob.GetType()}" is not the 3D job this executor runs`] };
+    }
+
+    if (aJob.format === 'step' || aJob.format === 'stpz') {
+      return {
+        ok: false,
+        messages: ['STEP from a jobset is not wired yet: ask for `vrml`, or use export_board'],
+      };
+    }
+
+    const files = exportVrml(s);
+    for (const file of files) aJob.AddOutput(file.name, file.bytes);
+    return {
+      ok: files.length > 0,
+      messages: ['the 3D options (board_only, export_tracks, …) are not applied yet'],
+    };
+  };
+}
+
+/** `odb`: the writer is ported but its only entry point is the dialog. */
+function odbExecutor(_s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_ODB)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the ODB++ job this executor runs`],
+      };
+    }
+    return {
+      ok: false,
+      messages: [
+        'the ODB++ writer is ported but only reachable from its dialog (dialog_export_odbpp), ' +
+          'which needs a window; nothing runs it headless yet',
+      ],
+    };
+  };
+}
+
+/** The board's name without its extension, which the non-plot outputs are named after. */
+function baseNameOf(s: Session): string {
+  return s.fileName.replace(/\.kicad_pcb$/, '') || 'board';
+}
+
 /** The executors this build can supply, by job type. */
 export function jobsetExecutors(s: Session): Map<string, JobExecutor> {
   return new Map<string, JobExecutor>([
@@ -277,6 +443,15 @@ export function jobsetExecutors(s: Session): Map<string, JobExecutor> {
     ['drill', drillExecutor(s)],
     ['svg', svgExecutor(s)],
     ['stats', statsExecutor(s)],
+    ['pdf', plotExecutor(s, PLOT_FORMAT.PDF, JOB_EXPORT_PCB_PDF)],
+    ['ps', plotExecutor(s, PLOT_FORMAT.POST, JOB_EXPORT_PCB_PS)],
+    ['dxf', plotExecutor(s, PLOT_FORMAT.DXF, JOB_EXPORT_PCB_DXF)],
+    ['hpgl', plotExecutor(s, PLOT_FORMAT.HPGL, JOB_EXPORT_PCB_HPGL)],
+    ['gencad', gencadExecutor(s)],
+    ['ipcd356', ipcd356Executor(s)],
+    ['ipc2581', ipc2581Executor(s)],
+    ['odb', odbExecutor(s)],
+    ['3d', model3dExecutor(s)],
   ]);
 }
 
