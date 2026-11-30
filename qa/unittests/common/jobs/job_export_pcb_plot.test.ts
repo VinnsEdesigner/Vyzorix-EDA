@@ -144,7 +144,15 @@ describe('JOB_EXPORT_PCB_DRILL', () => {
 
 describe('the registry', () => {
   it('knows the job types this build ported, and no others', () => {
-    expect(JOB_REGISTRY.GetKnownTypes()).toEqual(['drill', 'gerber', 'gerbers', 'pos']);
+    // The types this build ports; the SVG and stats jobs are in the next test file.
+    expect(JOB_REGISTRY.GetKnownTypes()).toEqual([
+      'drill',
+      'gerber',
+      'gerbers',
+      'pos',
+      'stats',
+      'svg',
+    ]);
     expect(JOB_REGISTRY.CreateInstance('gerbers')).toBeInstanceOf(JOB_EXPORT_PCB_GERBERS);
     expect(JOB_REGISTRY.CreateInstance('drill')).toBeInstanceOf(JOB_EXPORT_PCB_DRILL);
     // A type upstream has and this build does not is null, not a throw.

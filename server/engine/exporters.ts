@@ -148,6 +148,11 @@ export function exportDrill(s: Session): OutputFile[] {
 
 /** Pick-and-place, in the format assembly houses expect by default. */
 
+/** The name a plot's files take: the board's, without its extension. */
+function baseName(aBoard: BOARD): string {
+  return aBoard.GetFileName().replace(/\.kicad_pcb$/, '') || 'board';
+}
+
 /**
  * The board as one SVG: every plotted layer, each in its own colour.
  *
@@ -162,18 +167,40 @@ export function exportDrill(s: Session): OutputFile[] {
  * Vector, not raster: nothing headless can rasterise without a browser engine
  * to do it, and an SVG opens anywhere.
  */
-export function exportSvg(s: Session): OutputFile[] {
+export interface SvgOptions {
+  /** Layer names to plot; empty means the picture's default set. */
+  layers?: readonly string[];
+  /** Hug the board instead of drawing it on a page. */
+  fitPageToBoard?: boolean;
+  /** `PCB_PLOT_PARAMS::SetSvgPrecision`. */
+  precision?: number;
+  /** `single` is one document; `multi` is one file per layer, as `kicad-cli` writes. */
+  genMode?: 'single' | 'multi';
+}
+
+export function exportSvg(s: Session, aOptions: SvgOptions = {}): OutputFile[] {
   const board = s.board;
 
   // A picture, not a stencil: copper bottom-up (so the top layer is not painted
   // over by the plane under it), then the silks, then the outline on top. Mask,
   // paste and fab are stencils, not a picture, and each would cover the last.
-  const layers: PCB_LAYER_ID[] = [];
+  let layers: PCB_LAYER_ID[] = [];
   const copper = board.GetCopperLayerCount();
   if (copper > 1) layers.push(PCB_LAYER_ID.B_Cu);
   for (let i = copper - 2; i >= 1; i--) layers.push(board.GetLayerID(`In${i}.Cu`));
   layers.push(PCB_LAYER_ID.F_Cu, PCB_LAYER_ID.B_SilkS, PCB_LAYER_ID.F_SilkS);
   layers.push(PCB_LAYER_ID.Edge_Cuts);
+
+  // A job's own layer list wins: a picture of the layers it asked for, in the
+  // same bottom-up order so nothing is painted over.
+  if (aOptions.layers && aOptions.layers.length > 0) {
+    const wanted = new Set(
+      aOptions.layers
+        .map((name) => board.GetLayerID(name))
+        .filter((id) => id !== PCB_LAYER_ID.UNDEFINED_LAYER),
+    );
+    layers = layers.filter((layer) => wanted.has(layer));
+  }
 
   const parts: { layer: string; body: string; viewBox: string; width: string; height: string }[] =
     [];
@@ -192,6 +219,7 @@ export function exportSvg(s: Session): OutputFile[] {
     params.SetBlackAndWhite(false);
     // Hug the board instead of drawing a small board on an A4 page.
     params.SetSvgFitPageToBoard(true);
+    if (aOptions.precision !== undefined) params.SetSvgPrecision(aOptions.precision);
     params.SetLayerSelection(new LSET([layer]));
 
     let file: OutputFile | null = null;
@@ -252,6 +280,21 @@ export function exportSvg(s: Session): OutputFile[] {
 
   if (parts.length === 0) return [];
 
+  // `gen_mode: multi` is what `kicad-cli pcb export svg` writes: one document per
+  // layer. The parts are already per-layer, so this is a different assembly of
+  // the same documents rather than a second plot.
+  if (aOptions.genMode === 'multi') {
+    return parts.map((part) => ({
+      name: `${baseName(board)}-${part.layer.replace(/\./g, '_')}.svg`,
+      bytes: new TextEncoder().encode(
+        `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${part.width}" ` +
+          `height="${part.height}" viewBox="${part.viewBox}">\n` +
+          `<g data-layer="${part.layer}">${part.body}</g>\n</svg>\n`,
+      ),
+    }));
+  }
+
   const body = parts.map((p) => `<g data-layer="${p.layer}">${p.body}</g>`).join('\n');
 
   // Crop to what was drawn. The plot lays the board on the page, so the page's
@@ -286,11 +329,15 @@ export function exportSvg(s: Session): OutputFile[] {
     : (parts[0] as (typeof parts)[number]).viewBox;
   const [vbX = 0, vbY = 0, vbW = 100, vbH = 100] = viewBox.split(/\s+/).map(Number);
 
+  // `fit_page_to_board` false keeps the page the plot was laid out on.
+  const viewBoxUsed =
+    aOptions.fitPageToBoard === false ? (parts[0] as (typeof parts)[number]).viewBox : viewBox;
+
   // 10 px per millimetre: big enough to read, small enough to sit in a page.
   const doc =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<svg xmlns="http://www.w3.org/2000/svg" version="1.1" ` +
-    `width="${Math.round(vbW * 10)}" height="${Math.round(vbH * 10)}" viewBox="${viewBox}">\n` +
+    `width="${Math.round(vbW * 10)}" height="${Math.round(vbH * 10)}" viewBox="${viewBoxUsed}">\n` +
     `<rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" fill="#000000"/>\n` +
     `${body}\n</svg>\n`;
 

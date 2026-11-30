@@ -816,3 +816,71 @@ test('a real fabrication jobset runs gerbers, drill and position in one go', asy
   const drillJob = destination.jobs.find((j) => j.type === 'drill');
   assert.ok(drillJob.messages.some((m) => m.includes('generate_map')));
 });
+
+test('the svg job plots the layers it names, and can write one file per layer', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const jobset = (settings) => `{
+    "meta": { "version": 1 },
+    "jobs": [ { "id": "s", "type": "svg", "description": "", "settings": ${JSON.stringify(settings)} } ],
+    "outputs": [ { "id": "o", "type": "folder", "only": [], "output_path": "/tmp/svg" } ]
+  }`;
+
+  // One document, cropped to the board, only the layers the job asked for.
+  const single = await rpc('RunJobset', {
+    session: open.body.session,
+    text: jobset({ layers: ['F.Cu', 'Edge.Cuts'], fit_page_to_board: true, gen_mode: 'single' }),
+  });
+  const singleFile = single.body.destinations[0].files[0];
+  assert.equal(singleFile.name, '/tmp/svg/b.svg');
+  const svg = Buffer.from(singleFile.bytes, 'base64').toString('utf8');
+  assert.match(svg, /data-layer="F\.Cu"/);
+  assert.match(svg, /data-layer="Edge\.Cuts"/);
+  assert.ok(!/data-layer="B\.Cu"/.test(svg), 'a layer the job did not name is not plotted');
+
+  // `gen_mode: multi` is one document per layer, as kicad-cli writes.
+  const multi = await rpc('RunJobset', {
+    session: open.body.session,
+    text: jobset({ layers: ['F.Cu', 'B.Cu'], gen_mode: 'multi' }),
+  });
+  const names = multi.body.destinations[0].files.map((f) => f.name).sort();
+  assert.deepEqual(names, ['/tmp/svg/b-B_Cu.svg', '/tmp/svg/b-F_Cu.svg']);
+});
+
+test('the stats job writes the board statistics report', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+  const jobset = (settings) => `{
+    "meta": { "version": 1 },
+    "jobs": [ { "id": "st", "type": "stats", "description": "", "settings": ${JSON.stringify(settings)} } ],
+    "outputs": [ { "id": "o", "type": "folder", "only": [], "output_path": "/tmp/stats" } ]
+  }`;
+
+  const report = await rpc('RunJobset', {
+    session: open.body.session,
+    text: jobset({ output_format: 'report', units: 'mm' }),
+  });
+  const file = report.body.destinations[0].files[0];
+  // The default name carries `_statistics`, so a run cannot overwrite the
+  // ERC/DRC report or a JSON export beside it.
+  assert.equal(file.name, '/tmp/stats/buck_statistics.rpt');
+  const text = Buffer.from(file.bytes, 'base64').toString('utf8');
+  assert.match(text, /PCB statistics report/);
+  // The buck board's own parts, as the report counts them.
+  assert.match(text, /13/, 'the footprint count is in the report');
+
+  const json = await rpc('RunJobset', {
+    session: open.body.session,
+    text: jobset({ output_format: 'json', units: 'in' }),
+  });
+  const jsonFile = json.body.destinations[0].files[0];
+  assert.equal(jsonFile.name, '/tmp/stats/buck_statistics.json');
+  const parsed = JSON.parse(Buffer.from(jsonFile.bytes, 'base64').toString('utf8'));
+  assert.ok(Object.keys(parsed).length > 0, 'the JSON report has sections');
+});

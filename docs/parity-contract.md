@@ -137,10 +137,16 @@ a working one.
   actually changed the file list, plus a mutant (the layer filter made a no-op)
   that kills it.
 
-**Next on this item:** the remaining job types a jobset can hold — `pdf`, `svg`,
-`ipc2581`, `odb`, `gencad`, `dxf`, `stats`, the schematic and footprint jobs.
-Each is its own settings class plus an executor; the machinery no longer needs
-to change.
+- The `svg` and `stats` job types. `svg` applies `layers`,
+  `fit_page_to_board`, `precision` and `gen_mode` (`multi` is one document per
+  layer, as `kicad-cli` writes); `stats` writes the ported
+  `board_statistics_report` in `mm`/`in` and as report or JSON, under
+  `<board>_statistics.<rpt|json>` — the suffix upstream insists on so a run
+  cannot overwrite the ERC/DRC report beside it.
+
+**Next on this item:** the remaining job types a jobset can hold — `pdf`,
+`ipc2581`, `odb`, `gencad`, `dxf`, the schematic and footprint jobs. Each is its
+own settings class plus an executor; the machinery no longer needs to change.
 
 ### 2. Footprint editor: the dialog wall
 

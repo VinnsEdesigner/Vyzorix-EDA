@@ -23,7 +23,16 @@
  * and does nothing is the bug this whole file exists to avoid.
  */
 import type { Session } from './sessions.js';
-import { exportDrill, exportGerbers, exportPosition } from './exporters.js';
+import { exportDrill, exportGerbers, exportPosition, exportSvg } from './exporters.js';
+import { JOB_EXPORT_PCB_STATS } from '@vyzorix/common/jobs/job_export_pcb_stats.js';
+import { JOB_EXPORT_PCB_SVG } from '@vyzorix/common/jobs/job_export_pcb_svg.js';
+import { UNITS_PROVIDER } from '@vyzorix/common/units_provider.js';
+import { pcbIUScale } from '@vyzorix/common/eda_units.js';
+import {
+  ComputeBoardStatistics,
+  FormatBoardStatisticsJson,
+  FormatBoardStatisticsReport,
+} from '@vyzorix/pcbnew/board_statistics_report.js';
 import { JOB_EXPORT_PCB_DRILL } from '@vyzorix/common/jobs/job_export_pcb_drill.js';
 import { JOB_EXPORT_PCB_GERBERS } from '@vyzorix/common/jobs/job_export_pcb_gerbers.js';
 import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
@@ -191,12 +200,83 @@ function drillExecutor(s: Session): JobExecutor {
   };
 }
 
+/**
+ * The `svg` executor: the board as SVG, honouring the settings that shape it.
+ *
+ * `layers` selects what is plotted, `fit_page_to_board` decides whether the
+ * document hugs the board or keeps its page, `precision` is the plotter's own,
+ * and `gen_mode` picks one document or one file per layer (which is what
+ * `kicad-cli pcb export svg` writes). The colour theme and the scale are the
+ * plotter's defaults here and are reported as not applied.
+ */
+function svgExecutor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_SVG)) {
+      return { ok: false, messages: [`"${aJob.GetType()}" is not the SVG job this executor runs`] };
+    }
+
+    const messages: string[] = [];
+    const files = exportSvg(s, {
+      layers: aJob.plotLayerSequence,
+      fitPageToBoard: aJob.fitPageToBoard,
+      precision: aJob.precision,
+      genMode: aJob.genMode,
+    });
+
+    if (aJob.colorTheme !== '') messages.push('color_theme is not applied yet');
+    if (aJob.scale !== 1) messages.push('scale is not applied yet');
+
+    for (const file of files) aJob.AddOutput(file.name, file.bytes);
+    return { ok: files.length > 0, messages };
+  };
+}
+
+/**
+ * The `stats` executor: the board statistics report, or the same data as JSON.
+ *
+ * `units` picks the provider the report formats in; the three switches are the
+ * ones `ComputeBoardStatistics` takes, so they are applied rather than reported.
+ */
+function statsExecutor(s: Session): JobExecutor {
+  return (aJob: JOB) => {
+    if (!(aJob instanceof JOB_EXPORT_PCB_STATS)) {
+      return {
+        ok: false,
+        messages: [`"${aJob.GetType()}" is not the statistics job this executor runs`],
+      };
+    }
+
+    const data = ComputeBoardStatistics(s.board, {
+      excludeFootprintsWithoutPads: aJob.excludeFootprintsWithoutPads,
+      subtractHolesFromBoardArea: aJob.subtractHolesFromBoardArea,
+      subtractHolesFromCopperAreas: aJob.subtractHolesFromCopperAreas,
+    });
+
+    const units = new UNITS_PROVIDER(pcbIUScale, aJob.units === 'in' ? 'in' : 'mm');
+    const name = s.fileName.replace(/\.kicad_pcb$/, '') || 'board';
+    const text =
+      aJob.format === 'json'
+        ? FormatBoardStatisticsJson(data, s.board, units, name, name)
+        : FormatBoardStatisticsReport(data, s.board, units, name, name);
+
+    aJob.AddOutput(
+      aJob.GetConfiguredOutputPath() === ''
+        ? `${name}_statistics.${aJob.format === 'json' ? 'json' : 'rpt'}`
+        : aJob.GetConfiguredOutputPath(),
+      new TextEncoder().encode(text),
+    );
+    return { ok: true, messages: [] };
+  };
+}
+
 /** The executors this build can supply, by job type. */
 export function jobsetExecutors(s: Session): Map<string, JobExecutor> {
   return new Map<string, JobExecutor>([
     ['pos', positionExecutor(s)],
     ['gerbers', gerbersExecutor(s)],
     ['drill', drillExecutor(s)],
+    ['svg', svgExecutor(s)],
+    ['stats', statsExecutor(s)],
   ]);
 }
 

@@ -20,6 +20,8 @@ import { JOB_EXPORT_PCB_DRILL } from './job_export_pcb_drill.js';
 import { JOB_EXPORT_PCB_GERBER } from './job_export_pcb_gerber.js';
 import { JOB_EXPORT_PCB_GERBERS } from './job_export_pcb_gerbers.js';
 import { JOB_EXPORT_PCB_POS } from './job_export_pcb_pos.js';
+import { JOB_EXPORT_PCB_STATS } from './job_export_pcb_stats.js';
+import { JOB_EXPORT_PCB_SVG } from './job_export_pcb_svg.js';
 
 type JobFactory = () => JOB;
 
@@ -62,5 +64,9 @@ export class JOB_REGISTRY {
     JOB_REGISTRY.Register('gerber', () => new JOB_EXPORT_PCB_GERBER());
     // `REGISTER_JOB( pcb_export_drill, _( "PCB: Export Drill" ), ... )`
     JOB_REGISTRY.Register('drill', () => new JOB_EXPORT_PCB_DRILL());
+    // `REGISTER_JOB( pcb_export_svg, _( "PCB: Export SVG" ), ... )`
+    JOB_REGISTRY.Register('svg', () => new JOB_EXPORT_PCB_SVG());
+    // `REGISTER_JOB( pcb_export_stats, _( "PCB: Export Board Statistics" ), ... )`
+    JOB_REGISTRY.Register('stats', () => new JOB_EXPORT_PCB_STATS());
   }
 }
