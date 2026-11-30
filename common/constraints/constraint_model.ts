@@ -184,7 +184,7 @@ export function resolveConstraint(
   const matching = aSet.rules
     .filter((rule) => rule.enabled && scopeMatches(rule.scope, aTarget))
     .sort((a, b) => {
-      const bySpecificity = SCOPE_SPECIFICITY[b.scope.kind] - SCOPE_SPECIFICITY[a.scope.kind];
+      const bySpecificity = SCOPE_SPECIFICITY[a.scope.kind] - SCOPE_SPECIFICITY[b.scope.kind];
       if (bySpecificity !== 0) return bySpecificity;
       return a.priority - b.priority;
     });

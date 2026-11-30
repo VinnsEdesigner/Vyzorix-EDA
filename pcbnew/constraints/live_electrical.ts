@@ -328,9 +328,10 @@ export class LiveElectrical {
 
     // The match group's target is its longest member (`drc_test_provider_matched_length.cpp`,
     // `checkSkews`: `maxLength` over the group, then `skew = total - maxLength`).
-    const members = (this.groups.get(aNet) ?? [])
-      .map((group) => [...this.tracked.values()].filter((n) => n.net === group))
-      .flat();
+    const groupNames = new Set(this.groups.get(aNet) ?? []);
+    const members = [...this.tracked.values()].filter((n) =>
+      (this.groups.get(n.net) ?? []).some((group) => groupNames.has(group)),
+    );
     const groupNets = members.length > 0 ? members : [t];
     let targetLength = 0;
 
@@ -349,7 +350,7 @@ export class LiveElectrical {
           'length',
           t,
           PCB_DRC_CODE.DRCE_LENGTH_OUT_OF_RANGE,
-          `(${t.sources.lengthMax ?? t.net} max length ${distanceText(lengthMaxIU)}; actual ${distanceText(length)})`,
+          `(${this.ruleName(t, 'lengthMax')} max length ${distanceText(lengthMaxIU)}; actual ${distanceText(length)})`,
           items,
         ),
       );
@@ -359,7 +360,7 @@ export class LiveElectrical {
           'length',
           t,
           PCB_DRC_CODE.DRCE_LENGTH_OUT_OF_RANGE,
-          `(${t.sources.lengthMin ?? t.net} min length ${distanceText(lengthMinIU)}; actual ${distanceText(length)})`,
+          `(${this.ruleName(t, 'lengthMin')} min length ${distanceText(lengthMinIU)}; actual ${distanceText(length)})`,
           items,
         ),
       );
@@ -371,7 +372,7 @@ export class LiveElectrical {
           'skew',
           t,
           PCB_DRC_CODE.DRCE_SKEW_OUT_OF_RANGE,
-          `(${t.sources.skew ?? t.net} max skew ${distanceText(skewMaxIU)}; actual ${distanceText(skew)}; target net length ${distanceText(targetLength)})`,
+          `(${this.ruleName(t, 'skew')} max skew ${distanceText(skewMaxIU)}; actual ${distanceText(skew)}; target net length ${distanceText(targetLength)})`,
           items,
         ),
       );
@@ -383,7 +384,7 @@ export class LiveElectrical {
           'via_count',
           t,
           PCB_DRC_CODE.DRCE_VIA_COUNT_OUT_OF_RANGE,
-          `(${t.sources.viaCountMax ?? t.net} max count ${viaCountMax}; actual ${viaCount})`,
+          `(${this.ruleName(t, 'viaCountMax')} max count ${viaCountMax}; actual ${viaCount})`,
           items,
         ),
       );
@@ -455,7 +456,7 @@ export class LiveElectrical {
 
     return {
       kind: aKind,
-      rule: ruleId,
+      rule: this.ruleNames.get(ruleId) ?? ruleId,
       ruleId,
       message: item ? item.GetErrorMessage(true) : aDetail,
       severity: severityName(this.board.GetDesignSettings().GetSeverity(aCode)),

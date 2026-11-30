@@ -99,8 +99,12 @@ function splitCsvLine(aLine: string): string[] {
   return fields;
 }
 
-const numberOrUndefined = (aText: string): number | undefined =>
-  !Number.isFinite(Number(aText)) ? undefined : Number(aText);
+const numberOrUndefined = (aText: string): number | undefined => {
+  const t = aText.trim();
+  if (t === '') return undefined;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : undefined;
+};
 
 /** Read a CSV into a set. The same problems a sidecar reports are returned. */
 export function constraintSetFromCsv(aText: string): {
