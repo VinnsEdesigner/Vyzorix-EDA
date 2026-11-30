@@ -28,7 +28,7 @@
  * it in one field.
  */
 import type { JOB, JOB_OUTPUT } from './job.js';
-import { JOB_REGISTRY } from './job_registry.js';
+import { JOB_REGISTRY, type JOB_DOCUMENT_KIND } from './job_registry.js';
 import type { JOBSET, JOBSET_DESTINATION } from './jobset.js';
 import { makeOutputHandler, type HandledFile, type OutputOptions } from './jobs_output.js';
 
@@ -61,6 +61,22 @@ export interface RunOptions extends OutputOptions {
   executors: ReadonlyMap<string, JobExecutor>;
   /** Build a job from its type and stored settings; defaults to the registry. */
   makeJob?: (aType: string, aSettings: Record<string, unknown>) => JOB | null;
+  /**
+   * The document this run is against. A job whose registry entry needs a
+   * different one is reported by name rather than handed to an executor that
+   * would read the wrong document (`JOB_REGISTRY::GetKifaceType`, the rule
+   * `JOBS_RUNNER::RunJobsForDestination` applies before `ProcessJob`).
+   */
+  documentKind?: JOB_DOCUMENT_KIND;
+  /**
+   * Several documents, for a jobset that holds jobs for more than one. A job
+   * runs when its own document is in this list; the executor is then chosen by
+   * `executorsForType`. This is how a batch mixing board and schematic jobs
+   * runs both, the way `JOBS_RUNNER` opens the right frame per job.
+   */
+  documentKinds?: readonly JOB_DOCUMENT_KIND[];
+  /** Pick the executor for a job's registry type; overrides `executors`. */
+  executorsForType?: (aRegistryType: string) => JobExecutor | undefined;
 }
 
 /** Run every destination in the set. */
@@ -104,6 +120,24 @@ export function runJobset(aJobset: JOBSET, aOptions: RunOptions): DestinationRes
 
       if (!job) {
         jobResult.messages.push(`no job of type "${setJob.type}" is ported yet`);
+        continue;
+      }
+
+      const needed = JOB_REGISTRY.GetDocumentKind(setJob.type);
+
+      if (JOB_REGISTRY.IsCliOnly(setJob.type)) {
+        // A `kicad-cli` command: KiCad's jobset panel never lists it, so a real
+        // `.kicad_jobset` cannot hold one. Run it by name instead.
+        jobResult.messages.push(
+          `"${setJob.type}" is a kicad-cli command, not a jobset job; run it with RunJob`,
+        );
+        continue;
+      }
+
+      if (aOptions.documentKind && needed && needed !== 'none' && needed !== aOptions.documentKind) {
+        jobResult.messages.push(
+          `this job needs a ${needed} document; this run is against a ${aOptions.documentKind}`,
+        );
         continue;
       }
 

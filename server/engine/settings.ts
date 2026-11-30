@@ -296,6 +296,7 @@ export interface SettingsEdit {
   silkClearance?: number;
   exclude?: readonly string[];
   include?: readonly string[];
+  copperLayers?: number;
 }
 
 export interface SettingsOutcome {
@@ -402,6 +403,15 @@ export function updateSettings(
     }
     bds.m_DRCSeverities.set(item.GetErrorCode(), severity);
     out.applied += 1;
+  }
+
+  if (aEdit.copperLayers !== undefined) {
+    if (aEdit.copperLayers < 2 || aEdit.copperLayers > 32) {
+      out.errors.push(`${aEdit.copperLayers} is not a copper layer count (2..32)`);
+    } else {
+      bds.SetCopperLayerCount(aEdit.copperLayers);
+      out.applied += 1;
+    }
   }
 
   setIfGiven(aEdit.minClearance, (v) => {

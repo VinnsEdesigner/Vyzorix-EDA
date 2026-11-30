@@ -140,6 +140,12 @@ import { ShowAboutDialog } from '@vyzorix/common/dialog_about/AboutDialog_main.j
 import { ABOUT_TITLES } from '@vyzorix/common/eda_base_frame_about_titles.js';
 import { showHotkeyList } from '@vyzorix/common/hotkeys_basic.js';
 import { TextViewerDialog } from './dialogs/dialog_text_viewer.js';
+import {
+  JobsetEditorDialog,
+  type JobsetRunView,
+} from '../editors/jobset/JobsetEditorDialog.js';
+import { engineClient } from '../editors/shared/engineClient.js';
+import { DocumentKind } from '../gen/vyzorix/engine/v1/engine_pb.js';
 import { buildManagerMenus } from './menubar.js';
 import { useMenuHotkeys } from '@vyzorix/common/tool/use_menu_hotkeys.js';
 import { PreferencesDialog } from '../dialogs/PreferencesDialog.js';
@@ -538,6 +544,12 @@ export function HomePage({
     launch();
   };
   const [textView, setTextView] = useState<PickedHomeFile | null>(null);
+  // The jobset editor: the file, and the project it belongs to (the run opens
+  // that project's board or schematic on the engine).
+  const [jobsetEditor, setJobsetEditor] = useState<{
+    file: PickedHomeFile;
+    files: PickedHomeFile[];
+  } | null>(null);
   const [prefsOpen, setPrefsOpen] = useState(false);
   // Open Project puts up the file chooser — the same window every other
   // wxFileDialog call site will, over the account's tree rather than a disk.
@@ -2000,6 +2012,9 @@ export function HomePage({
     }
     runActivation(activationForFile(file.name, projectFileContext(file.name, projectFileName)), {
       loadProject: onSwitchProject ? () => onSwitchProject(file.name) : undefined,
+      // `frame->OpenJobsFile`: the jobset editor, over this file and the project
+      // whose board or schematic the run will open.
+      openJobsFile: () => setJobsetEditor({ file, files }),
       // One editor for all three schematic branches; see ActivationHandlers. The root sheet is
       // `editSchematic`, which raises the editor on whatever sheet it shows.
       editSchematic: (activation) =>
@@ -2059,6 +2074,102 @@ export function HomePage({
     // in the same turn leaves it with a dead URL. The delay is longer than any
     // plausible load and the object dies with the page regardless.
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+
+  /**
+   * Run a jobset on the engine: open the project's board (or its schematic when
+   * there is no board) there, run the batch, close the session.
+   *
+   * This is the host half of the jobset editor — the dialog edits the file and
+   * shows what came back; opening the document is what the frame does upstream
+   * through the kiway, and it is the host's here because only the host knows
+   * which files make up the project.
+   */
+  const runJobsetOnEngine = async (
+    aText: string,
+    aOnly?: readonly string[],
+  ): Promise<JobsetRunView> => {
+    const c = engineClient();
+    if (!c) {
+      throw new Error('this build has no engine server; set VITE_ENGINE_URL to run a batch');
+    }
+
+    const files = jobsetEditor?.files ?? [];
+    const board = files.find((f) => /\.kicad_pcb$/i.test(f.name));
+    const schematic = files.find((f) => /\.kicad_sch$/i.test(f.name));
+    // The schematic is the primary when both exist: its child sheets have to be
+    // sent with it, and the board needs nothing extra.
+    const doc = schematic ?? board;
+
+    if (!doc) {
+      throw new Error('the project has no board or schematic for the batch to run against');
+    }
+
+    const project = files.find((f) => /\.kicad_pro$/i.test(f.name));
+    const sheetFiles: Record<string, string> = {};
+
+    if (doc === schematic) {
+      for (const f of files) {
+        if (/\.kicad_sch$/i.test(f.name) && f.name !== doc.name) sheetFiles[f.name] = f.text;
+      }
+    }
+
+    const opened = await c.openDocument({
+      kind: doc === schematic ? DocumentKind.SCHEMATIC : DocumentKind.PCB,
+      fileName: doc.name,
+      text: doc.text,
+      projectText: project?.text ?? '',
+      sheetFiles,
+    });
+
+    try {
+      const r = await c.runJobset({
+        session: opened.session,
+        text: aText,
+        fileName: jobsetEditor?.file.name ?? 'jobset.kicad_jobset',
+        only: aOnly ? [...aOnly] : [],
+        dryRun: false,
+        // The other document, so a jobset holding both board and schematic jobs
+        // runs each against the one it needs.
+        boardText: board && doc !== board ? board.text : '',
+        boardFileName: board && doc !== board ? board.name : '',
+        schematicText: schematic && doc !== schematic ? schematic.text : '',
+        schematicFileName: schematic && doc !== schematic ? schematic.name : '',
+        projectText: project?.text ?? '',
+      });
+
+      return {
+        destinations: r.destinations.map((d) => ({
+          id: d.id,
+          description: d.description,
+          type: d.type,
+          ok: d.ok,
+          resolvedOutputPath: d.resolvedOutputPath,
+          errors: [...d.errors],
+          jobs: d.jobs.map((j) => ({ type: j.type, ok: j.ok, messages: [...j.messages] })),
+          files: d.files.map((f) => ({ name: f.name, bytes: f.bytes })),
+        })),
+        problems: r.problems.map((p) => ({ path: p.path, message: p.message })),
+      };
+    } finally {
+      await c.closeDocument({ session: opened.session }).catch(() => {});
+    }
+  };
+
+  /**
+   * Save the edited jobset. The browser's save is a download; the in-memory
+   * file is updated too, so the tree's text is the one just edited.
+   */
+  const saveJobset = (aText: string): void => {
+    if (jobsetEditor) jobsetEditor.file.text = aText;
+
+    const blob = new Blob([aText], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = jobsetEditor?.file.name.split('/').pop() || 'jobset.kicad_jobset';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const downloadFileAtPath = (path: string): void => {
@@ -2796,6 +2907,15 @@ export function HomePage({
           name={textView.name}
           text={textView.text}
           onClose={() => setTextView(null)}
+        />
+      )}
+      {jobsetEditor && (
+        <JobsetEditorDialog
+          fileName={jobsetEditor.file.name}
+          initialText={jobsetEditor.file.text}
+          onSave={saveJobset}
+          onRun={runJobsetOnEngine}
+          onClose={() => setJobsetEditor(null)}
         />
       )}
       {prefsOpen && <PreferencesDialog onClose={() => setPrefsOpen(false)} />}

@@ -802,9 +802,10 @@ export function tools(engine: Engine): ToolDef[] {
       title: 'Run a .kicad_jobset batch',
       description:
         'Run a jobset — the batch of fabrication jobs and output destinations KiCad stores in a ' +
-        '`.kicad_jobset` — against the open board. Returns each destination with its files and each ' +
-        'job with what it did. This build runs one job type so far, `pos` (the position file); any ' +
-        'other type in the file is named in the report and the rest of the batch still runs. ' +
+        '`.kicad_jobset` — against the open document: a board for its export jobs, a schematic ' +
+        'for the schematic jobs (BOM, netlist, plot, ERC). Returns each destination with its ' +
+        'files and each job with what it did. A job that needs the other document, or a type ' +
+        'this build has not ported, is named in the report and the rest of the batch still runs. ' +
         '`dryRun` walks the same destinations and jobs without producing a byte.',
       inputSchema: {
         session: sessionArg,
@@ -844,6 +845,83 @@ export function tools(engine: Engine): ToolDef[] {
 
         if (lines.length === 0) return text('the jobset has no destinations');
         return text(`${dryRun ? 'dry run: ' : ''}\n${lines.join('\n')}`);
+      },
+    },
+
+    // ---------------------------------------------------------------------
+    // The kicad-cli command jobs, run by name against one document
+    // ---------------------------------------------------------------------
+    {
+      name: 'open_footprint',
+      title: 'Open a footprint',
+      description:
+        'Open one `.kicad_mod` as a session. The footprint jobs (`fp_export_svg`, `fp_upgrade`) read it; ' +
+        'the board and schematic tools refuse it by name.',
+      inputSchema: {
+        fileName: z.string().describe('The footprint file name, e.g. "R_0603.kicad_mod".'),
+        text: z.string().describe('The footprint file\'s full text.'),
+      },
+      handler: async ({ fileName, text: footprintText }) => {
+        const doc = await engine.open(fileName, footprintText, DocumentKind.FOOTPRINT);
+        return text(JSON.stringify({ session: doc.session, summary: doc.summary }, null, 2));
+      },
+    },
+    {
+      name: 'open_symbol',
+      title: 'Open a symbol library',
+      description:
+        'Open a `.kicad_sym` as a session. The symbol jobs (`sym_export_svg`, `sym_upgrade`) read it; ' +
+        'every other tool refuses it by name.',
+      inputSchema: {
+        fileName: z.string().describe('The library file name, e.g. "Device.kicad_sym".'),
+        text: z.string().describe("The library file's full text."),
+      },
+      handler: async ({ fileName, text: libraryText }) => {
+        const doc = await engine.open(fileName, libraryText, DocumentKind.SYMBOL);
+        return text(JSON.stringify({ session: doc.session, summary: doc.summary }, null, 2));
+      },
+    },
+    {
+      name: 'run_job',
+      title: 'Run one job by name',
+      description:
+        'Run one job against the open document, the counterpart of a `kicad-cli` command: ' +
+        '`fp_export_svg` and `fp_upgrade` on a footprint, `sym_export_svg` and `sym_upgrade` on a symbol ' +
+        'library, `upgrade` and `pythonbom` on a schematic, and the jobset types too. Returns `ok`, ' +
+        'the job\'s messages, and every file as base64.',
+      inputSchema: {
+        session: sessionArg,
+        type: z
+          .string()
+          .describe('The job registry name, e.g. "fp_export_svg", "fp_upgrade", "upgrade".'),
+        settings: z
+          .record(z.string(), z.unknown())
+          .optional()
+          .describe('The job settings object, as a jobset would store it.'),
+      },
+      handler: async ({ session, type, settings }) => {
+        const doc = engine.resolve(session);
+        const r = await engine.client.runJob({
+          session: doc.session,
+          type,
+          settingsJson: settings ? JSON.stringify(settings) : '',
+          fileName: '',
+        });
+
+        return text(
+          JSON.stringify(
+            {
+              ok: r.ok,
+              messages: r.messages,
+              files: r.files.map((file) => ({
+                name: file.name,
+                bytes: Buffer.from(file.bytes).toString('base64'),
+              })),
+            },
+            null,
+            2,
+          ),
+        );
       },
     },
 

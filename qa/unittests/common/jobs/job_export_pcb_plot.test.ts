@@ -106,6 +106,8 @@ describe('JOB_EXPORT_PCB_DRILL', () => {
     expect(job.outputPathIsDirectory).toBe(true);
 
     expect(json).toEqual({
+      description: '',
+      output_dir: '',
       'excellon.mirror_y': false,
       'excellon.minimal_header': false,
       'excellon.combine_pth_npth': true,
@@ -147,10 +149,13 @@ describe('the registry', () => {
     // The full list lives in job_export_pcb_rest.test.ts; here, the family this
     // file ports is present and an unported type is still null.
     const known = JOB_REGISTRY.GetKnownTypes();
-    for (const type of ['drill', 'gerber', 'gerbers']) expect(known).toContain(type);
-    expect(JOB_REGISTRY.CreateInstance('gerbers')).toBeInstanceOf(JOB_EXPORT_PCB_GERBERS);
-    expect(JOB_REGISTRY.CreateInstance('drill')).toBeInstanceOf(JOB_EXPORT_PCB_DRILL);
+    for (const type of ['pcb_export_drill', 'pcb_export_gerbers']) expect(known).toContain(type);
+    // `pcb_export_gerber` (one layer's Gerber) has no REGISTER_JOB at 10.0.6, so
+    // it is not a jobset type and is absent by design.
+    expect(known).not.toContain('gerber');
+    expect(JOB_REGISTRY.CreateInstance('pcb_export_gerbers')).toBeInstanceOf(JOB_EXPORT_PCB_GERBERS);
+    expect(JOB_REGISTRY.CreateInstance('pcb_export_drill')).toBeInstanceOf(JOB_EXPORT_PCB_DRILL);
     // A type upstream has and this build does not is null, not a throw.
-    expect(JOB_REGISTRY.CreateInstance('sch_bom')).toBeNull();
+    expect(JOB_REGISTRY.CreateInstance('pcb_drc')).toBeNull();
   });
 });

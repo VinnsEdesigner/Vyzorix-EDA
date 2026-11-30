@@ -35,12 +35,17 @@ import type { Schematic as RecordSchematic } from '@vyzorix/eeschema/types.js';
 import {
   type BomExportOptions,
   exportSchematicBom,
+  exportSchematicBomFromJob,
+  exportSchematicDxf,
   exportSchematicNetlist,
+  exportSchematicNetlistForFormat,
   exportSchematicPdf,
+  exportSchematicPs,
   exportSchematicSvg,
   type ExportedFile,
   type SchematicPlotOptions,
 } from '@vyzorix/eeschema/exporters/sch_exports.js';
+import type { JOB_EXPORT_SCH_BOM } from '@vyzorix/common/jobs/job_export_sch_bom.js';
 import type { SchematicSession } from './schematic.js';
 
 /** What one export produced. */
@@ -69,10 +74,14 @@ export type SchematicExportOptions = SchematicPlotOptions & {
 function recordDocs(
   aSession: SchematicSession,
   aNotices: SchematicExportOutput['notices'],
+  aRootOnly = false,
 ): RecordSchematic[] {
   const docs: RecordSchematic[] = [];
 
   for (const [name, text] of aSession.files) {
+    // `m_plotAll: false` plots the current sheet; on the server that is the root.
+    if (aRootOnly && name !== aSession.fileName) continue;
+
     try {
       docs.push(readSchematic(parse(text)));
     } catch (e) {
@@ -158,4 +167,66 @@ export function schematicBomOutput(
   };
 
   return exportSchematicBom(aSession.schematic, stemOf(aSession.fileName), bom);
+}
+
+/**
+ * A plot in the job's format, over the document that format wants.
+ *
+ * The live/record split is the table in this file's header: SVG plots the live
+ * `SCHEMATIC` through `SCH_PLOTTER`, while PDF, DXF and PostScript render the
+ * record documents through the record painter. `plotAll: false` narrows the
+ * record side to the root sheet, which is the server's "current page".
+ */
+export function schematicPlotOutput(
+  aSession: SchematicSession,
+  aFormat: 'pdf' | 'svg' | 'dxf' | 'post',
+  aOpts: SchematicPlotOptions = {},
+): SchematicExportOutput {
+  const stem = stemOf(aSession.fileName);
+
+  if (aFormat === 'svg') {
+    return exportSchematicSvg(aSession.schematic, stem, aOpts);
+  }
+
+  const notices: SchematicExportOutput['notices'] = [];
+  const docs = recordDocs(aSession, notices, aOpts.plotAll === false);
+
+  if (docs.length === 0) {
+    return {
+      files: [],
+      notices: [...notices, { severity: 'error' as const, message: 'no sheet could be read, so there is no plot' }],
+    };
+  }
+
+  const out =
+    aFormat === 'pdf'
+      ? exportSchematicPdf(docs, stem, aOpts)
+      : aFormat === 'dxf'
+        ? exportSchematicDxf(docs, stem, aOpts)
+        : exportSchematicPs(docs, stem, aOpts);
+
+  return { files: out.files, notices: [...notices, ...out.notices] };
+}
+
+/** A netlist in the job's format, over the live schematic. */
+export function schematicNetlistFormatOutput(
+  aSession: SchematicSession,
+  aFormat: string,
+): SchematicExportOutput {
+  const files = [...aSession.files].map(([name, text]) => ({ name, text }));
+  return exportSchematicNetlistForFormat(
+    aSession.schematic,
+    stemOf(aSession.fileName),
+    aFormat,
+    files,
+  );
+}
+
+/** The BOM as the job's own settings describe it. */
+export function schematicBomJobOutput(
+  aSession: SchematicSession,
+  aJob: JOB_EXPORT_SCH_BOM,
+  aVariant?: string,
+): SchematicExportOutput {
+  return exportSchematicBomFromJob(aSession.schematic, stemOf(aSession.fileName), aJob, aVariant);
 }

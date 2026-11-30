@@ -963,6 +963,14 @@ export function buildPcbMenus(
           id: 'boardStatistics',
           action: () => h.action('boardStatistics'),
         },
+        // The fork's extension, not in menubar_pcb_editor.cpp: the constraint
+        // set as a table. It sits with the resolution inspectors because it
+        // explains the same thing — why a rule applies to a net.
+        {
+          label: _('Constraint Manager…'),
+          id: 'constraintManager',
+          action: () => h.action('constraintManager'),
+        },
         {
           label: _('Measure Tool'),
           icon: 'measureTool',

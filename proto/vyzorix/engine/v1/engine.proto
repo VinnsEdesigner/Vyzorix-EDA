@@ -536,6 +536,12 @@ message UpdateSettingsRequest {
   repeated string exclude = 10;
   /** Violations to bring back, which is the same list read the other way. */
   repeated string include = 11;
+  /**
+   * The copper layer count, 2..32 — Board Setup's "Copper layers". It is a
+   * board setting, not a rule, but it is what decides which stackup a track's
+   * impedance is calculated against.
+   */
+  optional int32 copper_layers = 12;
 }
 
 /** What the edit did, and the rules as they now stand. */
@@ -579,6 +585,17 @@ message RunJobsetRequest {
   /** Destination ids or descriptions; empty means every destination. */
   repeated string only = 4;
   bool dry_run = 5;
+  /**
+   * The other document of the project, for a jobset that holds both board and
+   * schematic jobs. The session supplies one; these supply the rest, and each
+   * job runs against the document it needs. Empty is the single-document run.
+   */
+  string board_text = 6;
+  string board_file_name = 7;
+  string schematic_text = 8;
+  string schematic_file_name = 9;
+  /** The project text, shared by whichever documents are opened. */
+  string project_text = 10;
 }
 
 /** One job in a run: what it was, and what it had to say. */
@@ -615,6 +632,157 @@ message JobsetProblem {
 message RunJobsetResponse {
   repeated JobsetDestinationReport destinations = 1;
   repeated JobsetProblem problems = 2;
+}
+
+/**
+ * One job by name, the counterpart of `kicad-cli`'s commands and of
+ * `JOB_DISPATCHER::RunJob`. The type is the job's registry name
+ * (`fp_export_svg`, `fp_upgrade`, `upgrade`, …); `settings_json` is the same
+ * settings object a jobset would store.
+ */
+message RunJobRequest {
+  string session = 1;
+  /** The job's registry name. */
+  string type = 2;
+  /** The job's settings object, as JSON. Empty means "every default". */
+  string settings_json = 3;
+  /** Only used to name the run in the report. */
+  string file_name = 4;
+}
+
+message RunJobResponse {
+  bool ok = 1;
+  repeated string messages = 2;
+  repeated ExportedFile files = 3;
+}
+
+/** A problem in a constraint set, by JSON-ish path. */
+message ConstraintProblem {
+  string path = 1;
+  string message = 2;
+}
+
+/** One net's effective constraint values, and the rule that set each. */
+message ConstraintRow {
+  string net = 1;
+  string netclass = 2;
+  /** The resolved `ConstraintValues`, as JSON. */
+  string values_json = 3;
+  /** Field name → rule id, as JSON. */
+  string sources_json = 4;
+}
+
+message GetConstraintReportRequest {
+  string session = 1;
+  /** The `.vyz_constraints` text; empty means the session's applied set. */
+  string text = 2;
+}
+
+message GetConstraintReportResponse {
+  repeated ConstraintRow rows = 1;
+  repeated ConstraintProblem problems = 2;
+  repeated string warnings = 3;
+}
+
+message ApplyConstraintsRequest {
+  string session = 1;
+  /** The `.vyz_constraints` text; empty clears the applied set. */
+  string text = 2;
+}
+
+message ApplyConstraintsResponse {
+  bool ok = 1;
+  repeated ConstraintProblem problems = 2;
+  repeated string warnings = 3;
+  /** The `.kicad_dru` text the set generated, for a preview. */
+  string drc_text = 4;
+}
+
+// ---------------------------------------------------------------------------
+// Live electrical feedback during a drag (constraints target 3)
+// ---------------------------------------------------------------------------
+
+/** One live violation, in the words a DRC run would use for the same rule. */
+message LiveViolation {
+  /** `length`, `skew` or `via_count`. */
+  string kind = 1;
+  /** The constraint rule that supplied the value. */
+  string rule = 2;
+  string rule_id = 3;
+  string message = 4;
+  /** `error` or `warning`, from the board's DRC severity for the code. */
+  string severity = 5;
+  /** The uuids of the net's items: what a view colours. */
+  repeated string items = 6;
+}
+
+/** One net, as the drag currently stands. Lengths are internal units. */
+message LiveFeedback {
+  string net = 1;
+  string netclass = 2;
+  int64 length = 3;
+  double delay = 4;
+  int32 via_count = 5;
+  optional int64 length_min = 6;
+  optional int64 length_max = 7;
+  /** Signed distance to the nearest length bound; 0 inside both. */
+  int64 delta_to_target = 8;
+  /** The match group's longest member, when the net is in one. */
+  optional int64 target_length = 9;
+  int64 skew = 10;
+  optional int64 skew_max = 11;
+  /** Reported, never failed: KiCad 10 has no impedance constraint to compare against. */
+  optional double impedance = 12;
+  optional double impedance_target = 13;
+  optional double impedance_delta = 14;
+  repeated LiveViolation violations = 15;
+}
+
+/** Start dragging the item at `from`; the response carries the first reading. */
+message StartDragRequest {
+  string session = 1;
+  Point from = 2;
+  /** Layer name, e.g. "F.Cu". */
+  string layer = 3;
+}
+
+message StartDragResponse {
+  bool ok = 1;
+  string reason = 2;
+  /** The dragged item's net. */
+  string net = 3;
+  LiveFeedback feedback = 4;
+}
+
+/** Move the drag's cursor; the board is untouched until `FinishDrag`. */
+message DragToRequest {
+  string session = 1;
+  Point to = 2;
+}
+
+message DragToResponse {
+  bool ok = 1;
+  /** True when the dragger is only highlighting obstacles (force-mark mode). */
+  bool colliding = 2;
+  LiveFeedback feedback = 3;
+}
+
+message FinishDragRequest {
+  string session = 1;
+  /** False throws the drag away, as Escape does. */
+  bool commit = 2;
+}
+
+message FinishDragResponse {
+  bool ok = 1;
+  int32 applied = 2;
+  /** The reading after the commit, from the board itself. */
+  LiveFeedback feedback = 3;
+  /**
+   * `post-commit length − last preview length`. Zero means the preview's number
+   * and the board's agree; anything else is a bug in the incremental path.
+   */
+  int64 drift = 4;
 }
 
 /** Which outputs to produce. All false means every kind this engine writes. */
@@ -967,6 +1135,12 @@ service EngineService {
   rpc GetSettings(GetSettingsRequest) returns (BoardSettings);
   rpc UpdateSettings(UpdateSettingsRequest) returns (UpdateSettingsResponse);
   rpc RunJobset(RunJobsetRequest) returns (RunJobsetResponse);
+  rpc RunJob(RunJobRequest) returns (RunJobResponse);
+  rpc GetConstraintReport(GetConstraintReportRequest) returns (GetConstraintReportResponse);
+  rpc ApplyConstraints(ApplyConstraintsRequest) returns (ApplyConstraintsResponse);
+  rpc StartDrag(StartDragRequest) returns (StartDragResponse);
+  rpc DragTo(DragToRequest) returns (DragToResponse);
+  rpc FinishDrag(FinishDragRequest) returns (FinishDragResponse);
   rpc Export(ExportRequest) returns (ExportResponse);
   rpc Undo(UndoRequest) returns (UndoResponse);
   rpc Redo(RedoRequest) returns (RedoResponse);

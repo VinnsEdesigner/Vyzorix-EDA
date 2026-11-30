@@ -22,6 +22,10 @@ describe('JOB_EXPORT_PCB_POS', () => {
     expect(job.GetType()).toBe('pos');
     expect(job.GetDefaultDescription()).toBe('Export position data');
     expect(job.ToJson()).toEqual({
+      // `JOB::JOB` (`job.cpp:29-52`): every job carries its description and its
+      // output path, so a position jobset's `output_filename` reaches the run.
+      description: '',
+      output_filename: '',
       use_drill_place_file_origin: true,
       smd_only: false,
       exclude_footprints_with_th: false,
@@ -78,10 +82,13 @@ describe('JOB_EXPORT_PCB_POS', () => {
     expect(job.GetConfiguredOutputPath()).toBe('board.gbr');
   });
 
-  it('is the job a "pos" jobset entry builds', () => {
-    expect(JOB_REGISTRY.GetKnownTypes()).toContain('pos');
-    const job = JOB_REGISTRY.CreateInstance('pos');
+  it('is the job a `pcb_export_pos` jobset entry builds', () => {
+    // The file stores the REGISTER_JOB name, not `GetType()`.
+    expect(JOB_REGISTRY.GetKnownTypes()).toContain('pcb_export_pos');
+    expect(JOB_REGISTRY.GetDocumentKind('pcb_export_pos')).toBe('board');
+    const job = JOB_REGISTRY.CreateInstance('pcb_export_pos');
     expect(job).toBeInstanceOf(JOB_EXPORT_PCB_POS);
-    expect(JOB_REGISTRY.CreateInstance('sch_bom')).toBeNull();
+    // A type this build has not ported is still null, not a throw.
+    expect(JOB_REGISTRY.CreateInstance('pcb_drc')).toBeNull();
   });
 });

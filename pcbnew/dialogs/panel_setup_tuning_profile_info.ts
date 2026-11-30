@@ -338,6 +338,35 @@ const m_striplineCalc = new STRIPLINE();
 const m_coupledMicrostripCalc = new COUPLED_MICROSTRIP();
 const m_coupledStriplineCalc = new COUPLED_STRIPLINE();
 
+/**
+ * The parameter table `calculateSingleMicrostrip` fills before either run
+ * (`panel_setup_tuning_profile_info.cpp`): `aWidthM` is the initial guess for a
+ * synthesis and the actual width for an analysis.
+ */
+function setMicrostripParameters(
+  aCalc: MICROSTRIP,
+  aBoardParameters: CalculationBoardParameters,
+  aWidthM: number,
+  aTargetZ: number,
+): void {
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_WIDTH, aWidthM);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.SIGMA, 1.0 / RHO);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.EPSILON_EFF, 1.0);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.SKIN_DEPTH, calculateSkinDepth(1.0, 1.0, 1.0 / RHO));
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.EPSILONR, aBoardParameters.DielectricConstant);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.H_T, 1e20);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.H, aBoardParameters.TopDielectricLayerThickness);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.T, aBoardParameters.SignalLayerThickness);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.Z0, aTargetZ);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.FREQUENCY, 1000000000.0);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.ROUGH, 0);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.TAND, aBoardParameters.LossTangent);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_LEN, 10);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.MUR, 1);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.MURC, 1);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.ANG_L, 1);
+}
+
 /** `calculateSingleMicrostrip`. */
 export function calculateSingleMicrostrip(
   aStackup: BOARD_STACKUP,
@@ -355,36 +384,12 @@ export function calculateSingleMicrostrip(
   if (!result.OK || !boardParameters) return result;
 
   // Set calculation parameters
-  if (aCalculationType === CalculationType.WIDTH) {
-    m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_WIDTH, 0.001);
-  } else if (aCalculationType === CalculationType.DELAY) {
-    const widthInt = aRow.width ?? 0;
-    const width = pcbIUScale.iuToMM(widthInt) / 1000.0;
-    m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_WIDTH, width);
-  }
+  const widthM =
+    aCalculationType === CalculationType.DELAY
+      ? pcbIUScale.iuToMM(aRow.width ?? 0) / 1000.0
+      : 0.001;
 
-  // Run the synthesis or analysis
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.SIGMA, 1.0 / RHO);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.EPSILON_EFF, 1.0);
-  m_microstripCalc.SetParameter(
-    TRANSLINE_PARAMETERS.SKIN_DEPTH,
-    calculateSkinDepth(1.0, 1.0, 1.0 / RHO),
-  );
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.EPSILONR, boardParameters.DielectricConstant);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.H_T, 1e20);
-  m_microstripCalc.SetParameter(
-    TRANSLINE_PARAMETERS.H,
-    boardParameters.TopDielectricLayerThickness,
-  );
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.T, boardParameters.SignalLayerThickness);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.Z0, targetZ);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.FREQUENCY, 1000000000.0);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.ROUGH, 0);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.TAND, boardParameters.LossTangent);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_LEN, 10);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.MUR, 1);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.MURC, 1);
-  m_microstripCalc.SetParameter(TRANSLINE_PARAMETERS.ANG_L, 1);
+  setMicrostripParameters(m_microstripCalc, boardParameters, widthM, targetZ);
 
   if (aCalculationType === CalculationType.WIDTH)
     m_microstripCalc.Synthesize(SYNTHESIZE_OPTS.DEFAULT);
@@ -407,6 +412,36 @@ export function calculateSingleMicrostrip(
   return { OK: true, ErrorMsg: '', Width: width, DiffPairGap: 0, Delay: propDelay };
 }
 
+/** The parameter table `calculateSingleStripline` fills before either run. */
+function setStriplineParameters(
+  aCalc: STRIPLINE,
+  aBoardParameters: CalculationBoardParameters,
+  aWidthM: number,
+  aTargetZ: number,
+): void {
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_WIDTH, aWidthM);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.SKIN_DEPTH, calculateSkinDepth(1.0, 1.0, 1.0 / RHO));
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.EPSILONR, aBoardParameters.DielectricConstant);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.T, aBoardParameters.SignalLayerThickness);
+  aCalc.SetParameter(
+    TRANSLINE_PARAMETERS.STRIPLINE_A,
+    aBoardParameters.TopDielectricLayerThickness,
+  );
+  aCalc.SetParameter(
+    TRANSLINE_PARAMETERS.H,
+    aBoardParameters.TopDielectricLayerThickness +
+      aBoardParameters.SignalLayerThickness +
+      aBoardParameters.BottomDielectricLayerThickness,
+  );
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.Z0, aTargetZ);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_LEN, 1.0);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.FREQUENCY, 1000000000.0);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.TAND, aBoardParameters.LossTangent);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.ANG_L, 1.0);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.SIGMA, 1.0 / RHO);
+  aCalc.SetParameter(TRANSLINE_PARAMETERS.MURC, 1);
+}
+
 /** `calculateSingleStripline`. */
 export function calculateSingleStripline(
   aStackup: BOARD_STACKUP,
@@ -424,38 +459,12 @@ export function calculateSingleStripline(
   if (!result.OK || !boardParameters) return result;
 
   // Set calculation parameters
-  if (aCalculationType === CalculationType.WIDTH) {
-    m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_WIDTH, 0.001);
-  } else if (aCalculationType === CalculationType.DELAY) {
-    const widthInt = aRow.width ?? 0;
-    const width = pcbIUScale.iuToMM(widthInt) / 1000.0;
-    m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_WIDTH, width);
-  }
+  const widthM =
+    aCalculationType === CalculationType.DELAY
+      ? pcbIUScale.iuToMM(aRow.width ?? 0) / 1000.0
+      : 0.001;
 
-  // Run the synthesis
-  m_striplineCalc.SetParameter(
-    TRANSLINE_PARAMETERS.SKIN_DEPTH,
-    calculateSkinDepth(1.0, 1.0, 1.0 / RHO),
-  );
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.EPSILONR, boardParameters.DielectricConstant);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.T, boardParameters.SignalLayerThickness);
-  m_striplineCalc.SetParameter(
-    TRANSLINE_PARAMETERS.STRIPLINE_A,
-    boardParameters.TopDielectricLayerThickness,
-  );
-  m_striplineCalc.SetParameter(
-    TRANSLINE_PARAMETERS.H,
-    boardParameters.TopDielectricLayerThickness +
-      boardParameters.SignalLayerThickness +
-      boardParameters.BottomDielectricLayerThickness,
-  );
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.Z0, targetZ);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.PHYS_LEN, 1.0);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.FREQUENCY, 1000000000.0);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.TAND, boardParameters.LossTangent);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.ANG_L, 1.0);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.SIGMA, 1.0 / RHO);
-  m_striplineCalc.SetParameter(TRANSLINE_PARAMETERS.MURC, 1);
+  setStriplineParameters(m_striplineCalc, boardParameters, widthM, targetZ);
 
   if (aCalculationType === CalculationType.WIDTH)
     m_striplineCalc.Synthesize(SYNTHESIZE_OPTS.DEFAULT);
@@ -476,6 +485,55 @@ export function calculateSingleStripline(
   const propDelay = delayIU(resultOf(results, TRANSLINE_PARAMETERS.UNIT_PROP_DELAY)[0]);
 
   return { OK: true, ErrorMsg: '', Width: width, DiffPairGap: 0, Delay: propDelay };
+}
+
+/**
+ * The characteristic impedance of `aRow.width` on `aRow.signalLayer`, from the
+ * ported line calculators.
+ *
+ * This is `calculateSingleMicrostrip`'s DELAY branch with the one difference
+ * that matters to a caller who is not the panel: `Analyse()` overwrites the Z0
+ * parameter with the geometry's own value (`microstrip.cpp`'s `Analyse` sets
+ * `m_ParameterValues[Z0]` from `GetZ0()`), and the panel only reads the width
+ * and the delay back out. The live electrical feedback (constraints target 3)
+ * needs exactly the number the panel throws away.
+ */
+export function analyseMicrostripZ0(
+  aStackup: BOARD_STACKUP,
+  aRow: TrackRowInput,
+): number | null {
+  const [boardParameters, result] = getMicrostripBoardParameters(aStackup, aRow);
+
+  if (!result.OK || !boardParameters) return null;
+
+  const widthM = pcbIUScale.iuToMM(aRow.width ?? 0) / 1000.0;
+
+  if (!(widthM > 0)) return null;
+
+  setMicrostripParameters(m_microstripCalc, boardParameters, widthM, 1.0);
+  m_microstripCalc.Analyse();
+
+  const z0 = resultOf(m_microstripCalc.GetAnalysisResults(), TRANSLINE_PARAMETERS.Z0);
+
+  return z0[1] === TRANSLINE_STATUS.OK ? z0[0] : null;
+}
+
+/** `analyseMicrostripZ0` for a stripline: `calculateSingleStripline`'s DELAY branch. */
+export function analyseStriplineZ0(aStackup: BOARD_STACKUP, aRow: TrackRowInput): number | null {
+  const [boardParameters, result] = getStriplineBoardParameters(aStackup, aRow);
+
+  if (!result.OK || !boardParameters) return null;
+
+  const widthM = pcbIUScale.iuToMM(aRow.width ?? 0) / 1000.0;
+
+  if (!(widthM > 0)) return null;
+
+  setStriplineParameters(m_striplineCalc, boardParameters, widthM, 1.0);
+  m_striplineCalc.Analyse();
+
+  const z0 = resultOf(m_striplineCalc.GetAnalysisResults(), TRANSLINE_PARAMETERS.Z0);
+
+  return z0[1] === TRANSLINE_STATUS.OK ? z0[0] : null;
 }
 
 /** The width/gap block both coupled calculations open with, checked as upstream checks it. */

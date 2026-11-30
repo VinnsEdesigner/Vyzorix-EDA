@@ -35,15 +35,20 @@ import { KICAD_FONT_NAME } from '@vyzorix/common/font/font.js';
 import { PLOT_FORMAT } from '@vyzorix/common/plotters/plotter.js';
 import type { SCH_SHEET_PATH } from '../sch_sheet_path.js';
 import type { SCHEMATIC } from '../schematic.js';
-import { SCH_PLOT_OPTS, SCH_PLOTTER, type PdfPlotSheet, sheetsToPdf } from '../sch_plotter.js';
+import { SCH_PLOT_OPTS, SCH_PLOTTER, sheetToDxf, sheetToPs, type PdfPlotSheet, type PlotOpts, sheetsToPdf } from '../sch_plotter.js';
 import { KICAD_DEFAULT, SCH_RENDER_SETTINGS, type Theme } from '../sch_render_settings.js';
 import { SCH_SCREENS } from '../sch_screen.js';
 import type { RawFile } from '@vyzorix/common';
 import { symbolLibraryUri } from '../cross-probing.js';
 import { NETLIST_EXPORTER_KICAD } from '../netlist_exporters/netlist_exporter_kicad.js';
-import { GNL_ALL, GNL_T } from '../netlist_exporters/netlist_exporter_xml.js';
-import { GetGeneratedFieldDisplayName } from '@vyzorix/common/common.js';
-import type { BOM_FIELD, BOM_PRESET } from '@vyzorix/common/settings/bom_settings.js';
+import { NETLIST_EXPORTER_XML, GNL_ALL, GNL_T } from '../netlist_exporters/netlist_exporter_xml.js';
+import { NETLIST_EXPORTER_ORCADPCB2 } from '../netlist_exporters/netlist_exporter_orcadpcb2.js';
+import { NETLIST_EXPORTER_CADSTAR } from '../netlist_exporters/netlist_exporter_cadstar.js';
+import { NETLIST_EXPORTER_PADS } from '../netlist_exporters/netlist_exporter_pads.js';
+import { NETLIST_EXPORTER_ALLEGRO } from '../netlist_exporters/netlist_exporter_allegro.js';
+import { GetGeneratedFieldDisplayName, IsGeneratedField } from '@vyzorix/common/common.js';
+import { BOM_FMT_PRESET, BOM_PRESET, type BOM_FIELD } from '@vyzorix/common/settings/bom_settings.js';
+import type { JOB_EXPORT_SCH_BOM } from '@vyzorix/common/jobs/job_export_sch_bom.js';
 import {
   GetCanonicalFieldName,
   GetDefaultFieldName,
@@ -146,6 +151,8 @@ export interface SchematicPlotOptions {
   pageSize?: 'auto' | 'A4' | 'A';
   /** PDF document properties from the AUTHOR / SUBJECT text variables. */
   metadata?: boolean;
+  /** Plot every sheet (`m_plotAll`); false plots the current (root) sheet only. */
+  plotAll?: boolean;
 }
 
 /** `SCH_PLOT_OPTS` from the caller's bag; every unset field keeps KiCad's default. */
@@ -183,28 +190,43 @@ function stemOf(aPath: string): string {
  * that needs the record side.
  */
 function pdfSheets(aDocs: readonly RecordSchematic[], aOpts: SchematicPlotOptions): PdfPlotSheet[] {
-  const base = plotOptsFrom(aOpts);
-  const count = aDocs.length;
-
   return aDocs.map((doc, i) => ({
     sch: doc,
     // No cross-sheet outline: a record document carries no SCH_SHEET_PATH, and
     // a wrong parent link is a worse document than none.
     parent: undefined,
-    opts: {
-      color: base.m_blackAndWhite === false,
-      drawingSheet: base.m_plotDrawingSheet,
-      background: base.m_useBackgroundColor,
-      pageSizeSelect: aOpts.pageSize,
-      pageNumber: String(i + 1),
-      sheetNumber: i + 1,
-      sheetCount: count,
-      // The record document's own sheet name, which is what a title block reads.
-      sheetName: (doc as { sheetName?: string }).sheetName ?? '',
-      sheetPath: '',
-      pdfMetadata: aOpts.metadata ? {} : undefined,
-    },
+    opts: recordPlotOpts(aOpts, i, aDocs.length, doc),
   }));
+}
+
+/**
+ * One record sheet's `PlotOpts`, from the caller's bag and its page position.
+ *
+ * PDF, DXF and PostScript all plot through the record painter, so they share
+ * this: the page number, ordinal, count and sheet name are what a title block
+ * prints, and a sheet plotted without them prints blanks.
+ */
+function recordPlotOpts(
+  aOpts: SchematicPlotOptions,
+  aIndex: number,
+  aCount: number,
+  aDoc: RecordSchematic,
+): PlotOpts {
+  const base = plotOptsFrom(aOpts);
+
+  return {
+    color: base.m_blackAndWhite === false,
+    drawingSheet: base.m_plotDrawingSheet,
+    background: base.m_useBackgroundColor,
+    pageSizeSelect: aOpts.pageSize,
+    pageNumber: String(aIndex + 1),
+    sheetNumber: aIndex + 1,
+    sheetCount: aCount,
+    // The record document's own sheet name, which is what a title block reads.
+    sheetName: (aDoc as { sheetName?: string }).sheetName ?? '',
+    sheetPath: '',
+    pdfMetadata: aOpts.metadata ? {} : undefined,
+  };
 }
 
 /**
@@ -219,7 +241,11 @@ export function exportSchematicSvg(
   aFileName: string,
   aOpts: SchematicPlotOptions = {},
 ): SchematicExportResult {
-  const list = aSch.BuildSheetListSortedByPageNumbers();
+  // `m_plotAll`: every sheet, or the current one (`SCH_PLOTTER::createSVGFiles`).
+  const list =
+    aOpts.plotAll === false
+      ? [aSch.CurrentSheet()]
+      : aSch.BuildSheetListSortedByPageNumbers();
 
   // A single-sheet schematic gets "name.svg"; a hierarchy gets "name-<page>.svg"
   // so the sheets cannot overwrite each other in one directory.
@@ -286,6 +312,73 @@ export function exportSchematicPdf(
 }
 
 /**
+ * DXF, one file per sheet, through `sheetToDxf` (the record painter's
+ * `SCH_PLOTTER::plotOneSheetDXF`). The units are millimetres, which is what
+ * `EESCHEMA_JOBS_HANDLER::JobExportPlot` forces (`plotOpts.m_DXF_File_Unit =
+ * DXF_UNITS::MM`) regardless of the caller's choice.
+ */
+export function exportSchematicDxf(
+  aDocs: readonly RecordSchematic[],
+  aFileName: string,
+  aOpts: SchematicPlotOptions = {},
+): SchematicExportResult {
+  const multi = aDocs.length > 1;
+  const files: ExportedFile[] = [];
+  const notices: ExportNotice[] = [];
+
+  aDocs.forEach((doc, i) => {
+    const opts = { ...recordPlotOpts(aOpts, i, aDocs.length, doc), dxfUnits: 'mm' as const };
+    const page = String(i + 1);
+    const suffix = multi ? `-${page}` : '';
+
+    try {
+      const text = sheetToDxf(doc, KICAD_DEFAULT, opts);
+      files.push({ name: `${stemOf(aFileName)}${suffix}.dxf`, bytes: bytesOf(text) });
+    } catch (e) {
+      notices.push({
+        severity: 'warning',
+        message: `sheet ${page} did not plot: ${e instanceof Error ? e.message : String(e)}`,
+      });
+    }
+  });
+
+  return { files, notices };
+}
+
+/**
+ * PostScript, one file per sheet, through `sheetToPs`
+ * (`SCH_PLOTTER::plotOneSheetPS`). The title is the plotter's, which eeschema
+ * never sets, so it is empty here too.
+ */
+export function exportSchematicPs(
+  aDocs: readonly RecordSchematic[],
+  aFileName: string,
+  aOpts: SchematicPlotOptions = {},
+): SchematicExportResult {
+  const multi = aDocs.length > 1;
+  const files: ExportedFile[] = [];
+  const notices: ExportNotice[] = [];
+
+  aDocs.forEach((doc, i) => {
+    const opts = recordPlotOpts(aOpts, i, aDocs.length, doc);
+    const page = String(i + 1);
+    const suffix = multi ? `-${page}` : '';
+
+    try {
+      const text = sheetToPs(doc, KICAD_DEFAULT, opts, '');
+      files.push({ name: `${stemOf(aFileName)}${suffix}.ps`, bytes: bytesOf(text) });
+    } catch (e) {
+      notices.push({
+        severity: 'warning',
+        message: `sheet ${page} did not plot: ${e instanceof Error ? e.message : String(e)}`,
+      });
+    }
+  });
+
+  return { files, notices };
+}
+
+/**
  * The KiCad s-expression netlist, `kicad-cli sch export netlist --format kicadsexpr`.
  *
  * `NETLIST_EXPORTER_KICAD` over the session's `CONNECTION_GRAPH`, which the
@@ -310,6 +403,84 @@ export function exportSchematicNetlist(
   const text = exporter.Format(GNL_ALL | GNL_T.GNL_OPT_KICAD);
 
   return { files: [{ name: `${stemOf(aFileName)}.net`, bytes: bytesOf(text) }], notices: [] };
+}
+
+/** The extension each netlist format gets, from `FILEEXT` (`wildcards_and_files_ext.cpp:143-151`). */
+const NETLIST_EXTENSIONS: Readonly<Record<string, string>> = {
+  kicad: 'net',
+  xml: 'xml',
+  orcadpcb2: 'net',
+  cadstar: 'frp',
+  pads: 'asc',
+  allegro: 'txt',
+  spice: 'cir',
+  spicemodel: 'cir',
+};
+
+/**
+ * The netlist in the format the job names — the body of
+ * `EESCHEMA_JOBS_HANDLER::JobExportNetlist` (`eeschema_jobs_handler.cpp:403-535`).
+ *
+ * Each format is the ported `NETLIST_EXPORTER_*` class over the live schematic,
+ * exactly as the handler's `switch` picks them. SPICE and SPICE Model are the one
+ * gap: their generator wants the symbol library and a computed netlist, which the
+ * session does not carry, so they are reported rather than answered with the
+ * wrong file. Allegro writes its netlist plus one `devices/<type>.txt` per
+ * package, which is why it returns several files.
+ */
+export function exportSchematicNetlistForFormat(
+  aSch: SCHEMATIC,
+  aFileName: string,
+  aFormat: string,
+  aFiles?: readonly RawFile[],
+): SchematicExportResult {
+  const stem = stemOf(aFileName);
+  const ext = NETLIST_EXTENSIONS[aFormat];
+
+  if (!ext) {
+    return {
+      files: [],
+      notices: [{ severity: 'error', message: `unknown netlist format '${aFormat}'` }],
+    };
+  }
+
+  const one = (text: string): SchematicExportResult => ({
+    files: [{ name: `${stem}.${ext}`, bytes: bytesOf(text) }],
+    notices: [],
+  });
+
+  switch (aFormat) {
+    case 'kicad': {
+      const exporter = new NETLIST_EXPORTER_KICAD(aSch);
+      if (aFiles) exporter.m_libraryUri = symbolLibraryUri(aFiles);
+      return one(exporter.Format(GNL_ALL | GNL_T.GNL_OPT_KICAD));
+    }
+    case 'xml':
+      return one(new NETLIST_EXPORTER_XML(aSch).WriteNetlistText(GNL_ALL));
+    case 'orcadpcb2':
+      return one(new NETLIST_EXPORTER_ORCADPCB2(aSch).Format());
+    case 'cadstar':
+      return one(new NETLIST_EXPORTER_CADSTAR(aSch).Format());
+    case 'pads':
+      return one(new NETLIST_EXPORTER_PADS(aSch).Format());
+    case 'allegro':
+      return {
+        files: new NETLIST_EXPORTER_ALLEGRO(aSch)
+          .WriteFiles(`${stem}.${ext}`)
+          .map((f) => ({ name: f.path, bytes: bytesOf(f.text) })),
+        notices: [],
+      };
+    default:
+      return {
+        files: [],
+        notices: [
+          {
+            severity: 'error',
+            message: `the ${aFormat} netlist needs the symbol library, which this session does not carry`,
+          },
+        ],
+      };
+  }
 }
 
 /**
@@ -434,4 +605,198 @@ export function exportSchematicBom(
         ? [{ severity: 'warning', message: 'the BOM is empty: the schematic has no symbols' }]
         : [],
   };
+}
+
+/**
+ * The BOM as the job's settings describe it — the body of
+ * `EESCHEMA_JOBS_HANDLER::JobExportBom` (`eeschema_jobs_handler.cpp:538-880`).
+ *
+ * The difference from `exportSchematicBom` is that every choice is the job's:
+ * the columns and their labels, the grouping, the sort, the filter, the
+ * delimiters, and a named preset when one is set. The preset-building loop,
+ * including the `*` wildcard and the `${VAR}` normalisation, is upstream's; a
+ * second opinion about what a BOM column is would drift from the Symbol Fields
+ * Table, which is the same model this builds.
+ *
+ * `aVariant` overrides the job's selected variant so the executor can loop the
+ * multi-variant case without mutating the job between calls.
+ */
+export function exportSchematicBomFromJob(
+  aSch: SCHEMATIC,
+  aFileName: string,
+  aJob: JOB_EXPORT_SCH_BOM,
+  aVariant?: string,
+): SchematicExportResult {
+  const referenceList = new SCH_REFERENCE_LIST();
+  aSch.Hierarchy().GetSymbols(referenceList, SYMBOL_FILTER.SYMBOL_FILTER_NON_POWER, false);
+
+  const currentVariant = aVariant ?? aJob.GetSelectedVariant();
+
+  const dataModel = new FIELDS_EDITOR_GRID_DATA_MODEL(referenceList, null);
+  dataModel.SetCurrentVariant(currentVariant);
+
+  for (const fieldId of MANDATORY_FIELDS) {
+    dataModel.AddColumn(GetCanonicalFieldName(fieldId), GetDefaultFieldName(fieldId, true), false);
+  }
+
+  const generated = [
+    FIELDS_EDITOR_GRID_DATA_MODEL.QUANTITY_VARIABLE,
+    FIELDS_EDITOR_GRID_DATA_MODEL.ITEM_NUMBER_VARIABLE,
+    '${DNP}',
+    '${EXCLUDE_FROM_BOM}',
+    '${EXCLUDE_FROM_BOARD}',
+    '${EXCLUDE_FROM_SIM}',
+  ];
+
+  for (const name of generated) {
+    dataModel.AddColumn(name, GetGeneratedFieldDisplayName(name), false);
+  }
+
+  const userFieldNames = new Set<string>();
+
+  for (let i = 0; i < referenceList.GetCount(); ++i) {
+    for (const field of referenceList.GetItem(i).GetSymbol()?.GetFields() ?? []) {
+      if (!field.IsMandatory() && !field.IsPrivate()) userFieldNames.add(field.GetName());
+    }
+  }
+
+  for (const name of [...userFieldNames].sort()) {
+    dataModel.AddColumn(name, GetGeneratedFieldDisplayName(name), true);
+  }
+
+  for (const t of aSch.Settings().m_TemplateFieldNames.GetTemplateFieldNames()) {
+    if (!userFieldNames.has(t.m_Name)) {
+      dataModel.AddColumn(t.m_Name, GetGeneratedFieldDisplayName(t.m_Name), false);
+    }
+  }
+
+  const notices: ExportNotice[] =
+    referenceList.GetCount() === 0
+      ? [{ severity: 'warning', message: 'the BOM is empty: the schematic has no symbols' }]
+      : [];
+
+  let preset: BOM_PRESET;
+
+  if (aJob.bomPresetName !== '') {
+    const found = [...BOM_PRESET.BuiltInPresets(), ...aSch.Settings().m_BomPresets].find(
+      (p) => p.name === aJob.bomPresetName,
+    );
+
+    if (!found) {
+      return {
+        files: [],
+        notices: [...notices, { severity: 'error', message: `BOM preset '${aJob.bomPresetName}' not found` }],
+      };
+    }
+
+    preset = found;
+  } else {
+    // `BOM_PRESET`'s defaults (`bom_settings.h:49-59`), then the job's own keys.
+    preset = {
+      name: '',
+      fieldsOrdered: [],
+      sortField: '',
+      sortAsc: true,
+      filterString: '',
+      groupSymbols: false,
+      excludeDNP: false,
+      includeExcludedFromBOM: false,
+    };
+
+    const normalizeFieldName = (aName: string): string => {
+      if (aName === '') return '';
+      if (IsGeneratedField(aName)) return aName;
+      const wrapped = '${' + aName + '}';
+      if (IsGeneratedField(wrapped) && dataModel.GetFieldNameCol(wrapped) !== -1) return wrapped;
+      return aName;
+    };
+
+    let i = 0;
+
+    for (const rawFieldName of aJob.fieldsOrdered) {
+      const fieldName = normalizeFieldName(rawFieldName);
+
+      if (fieldName === '') {
+        i++;
+        continue;
+      }
+
+      // `*`: every model field not already listed and not named later in the job.
+      if (fieldName === '*') {
+        for (const modelField of dataModel.GetFieldsOrdered()) {
+          const already = preset.fieldsOrdered.some((f) => f.name === modelField.name);
+          const later = aJob.fieldsOrdered.some((n) => normalizeFieldName(n) === modelField.name);
+          if (!already && !later) {
+            preset.fieldsOrdered.push({
+              name: modelField.name,
+              label: modelField.name,
+              show: true,
+              groupBy: false,
+            });
+          }
+        }
+        continue;
+      }
+
+      const field: BOM_FIELD = {
+        name: fieldName,
+        label: fieldName,
+        show: !fieldName.startsWith('__'),
+        groupBy:
+          aJob.fieldsGroupBy.includes(fieldName) || aJob.fieldsGroupBy.includes(rawFieldName),
+      };
+
+      if (IsGeneratedField(field.name)) {
+        field.label = GetGeneratedFieldDisplayName(field.name);
+      }
+
+      preset.fieldsOrdered.push(field);
+      i++;
+    }
+
+    preset.sortAsc = aJob.sortAsc;
+    preset.sortField = normalizeFieldName(aJob.sortField);
+    preset.filterString = aJob.filterString;
+    preset.groupSymbols = aJob.groupSymbols;
+    preset.excludeDNP = aJob.excludeDNP;
+  }
+
+  let fmt: BOM_FMT_PRESET;
+
+  if (aJob.bomFmtPresetName !== '') {
+    const found = [...BOM_FMT_PRESET.BuiltInPresets(), ...aSch.Settings().m_BomFmtPresets].find(
+      (p) => p.name === aJob.bomFmtPresetName,
+    );
+
+    if (!found) {
+      return {
+        files: [],
+        notices: [
+          ...notices,
+          { severity: 'error', message: `BOM format preset '${aJob.bomFmtPresetName}' not found` },
+        ],
+      };
+    }
+
+    fmt = found;
+  } else {
+    fmt = {
+      name: '',
+      fieldDelimiter: aJob.fieldDelimiter,
+      stringDelimiter: aJob.stringDelimiter,
+      refDelimiter: aJob.refDelimiter,
+      refRangeDelimiter: aJob.refRangeDelimiter,
+      keepTabs: aJob.keepTabs,
+      keepLineBreaks: aJob.keepLineBreaks,
+    };
+  }
+
+  dataModel.SetVariantNames([currentVariant]);
+  dataModel.SetCurrentVariant(currentVariant);
+  dataModel.UpdateReferences(dataModel.GetReferenceList());
+  dataModel.ApplyBomPreset(preset);
+
+  const text = dataModel.Export(fmt);
+
+  return { files: [{ name: `${stemOf(aFileName)}.csv`, bytes: bytesOf(text) }], notices };
 }

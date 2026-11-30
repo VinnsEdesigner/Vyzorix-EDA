@@ -53,8 +53,9 @@ describe('the plot family', () => {
     const hpgl = new JOB_EXPORT_PCB_HPGL();
     expect(hpgl.GetType()).toBe('hpgl');
     expect(hpgl.GetDefaultDescription()).toBe('Export HPGL');
-    // The plot base's nineteen parameters, and not one of its own.
-    expect(Object.keys(hpgl.ToJson())).toHaveLength(19);
+    // The plot base's nineteen parameters plus the base JOB's description and
+    // output path, and not one of its own.
+    expect(Object.keys(hpgl.ToJson())).toHaveLength(21);
   });
 
   it('round-trips what they write', () => {
@@ -74,6 +75,8 @@ describe('the non-plot jobs', () => {
     const gencad = new JOB_EXPORT_PCB_GENCAD();
     expect(gencad.GetType()).toBe('gencad');
     expect(gencad.ToJson()).toEqual({
+      description: '',
+      output_filename: '',
       flip_bottom_pads: false,
       use_individual_shapes: false,
       store_origin_coords: false,
@@ -151,23 +154,32 @@ describe('JOB_EXPORT_PCB_3D', () => {
 });
 
 describe('the registry', () => {
-  it('knows every board job type this build ports', () => {
+  it('knows every jobset type this build ports, under its registry name', () => {
+    // The file stores the REGISTER_JOB name (`pcb_export_pos`), not `GetType()`
+    // (`pos`), and `pcb_export_gerber` is not a registered type at all.
     expect(JOB_REGISTRY.GetKnownTypes()).toEqual([
-      '3d',
-      'drill',
-      'dxf',
-      'gencad',
-      'gerber',
-      'gerbers',
-      'hpgl',
-      'ipc2581',
-      'ipcd356',
-      'odb',
-      'pdf',
-      'pos',
-      'ps',
-      'stats',
-      'svg',
+      'pcb_export_3d',
+      'pcb_export_drill',
+      'pcb_export_dxf',
+      'pcb_export_gencad',
+      'pcb_export_gerbers',
+      'pcb_export_hpgl',
+      'pcb_export_ipc2581',
+      'pcb_export_ipcd356',
+      'pcb_export_odb',
+      'pcb_export_pdf',
+      'pcb_export_pos',
+      'pcb_export_ps',
+      'pcb_export_stats',
+      'pcb_export_svg',
+      'sch_erc',
+      'sch_export_bom',
+      'sch_export_netlist',
+      'sch_export_plot_dxf',
+      'sch_export_plot_hpgl',
+      'sch_export_plot_pdf',
+      'sch_export_plot_ps',
+      'sch_export_plot_svg',
     ]);
   });
 });

@@ -236,6 +236,7 @@ import { DialogGlobalEditTeardrops } from './dialogs/dialog_global_edit_teardrop
 import { BuildBomTextFromBoard } from './build_BOM_from_board.js';
 import { DialogBoardReannotate } from './dialogs/dialog_board_reannotate.js';
 import { DialogBoardStatistics } from './dialogs/dialog_board_statistics.js';
+import { ConstraintManagerDialog } from './dialogs/dialog_constraint_manager.js';
 import {
   DIALOG_FILTER_SELECTION,
   DialogFilterSelection,
@@ -1616,6 +1617,7 @@ export function PcbEditor({
     resolve: (aOk: boolean) => void;
   } | null>(null);
   const [statsOpen, setStatsOpen] = useState(false);
+  const [constraintsOpen, setConstraintsOpen] = useState(false);
   const [reannotateOpen, setReannotateOpen] = useState(false);
 
   /**
@@ -6769,6 +6771,9 @@ export function PcbEditor({
       case 'boardStatistics':
         setStatsOpen(true);
         break;
+      case 'constraintManager':
+        setConstraintsOpen(true);
+        break;
       case 'generateDrillFiles':
         // BOARD_EDITOR_CONTROL::GenerateDrillFiles.
         runAction(PCB_ACTIONS.generateDrillFiles);
@@ -8505,6 +8510,12 @@ export function PcbEditor({
       )}
       {reannotateOpen && frameRef.current?.GetBoard() && (
         <DialogBoardReannotate frame={frameRef.current} onClose={() => setReannotateOpen(false)} />
+      )}
+      {constraintsOpen && frameRef.current?.GetBoard() && (
+        <ConstraintManagerDialog
+          board={frameRef.current.GetBoard()!}
+          onClose={() => setConstraintsOpen(false)}
+        />
       )}
       {statsOpen && frameRef.current?.GetBoard() && (
         <DialogBoardStatistics

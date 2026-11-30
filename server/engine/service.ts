@@ -49,7 +49,12 @@ import { addZone, fillZones, placeFootprints, routeBetween } from './edits.js';
 import { updateFromNetlist } from './netlist_update.js';
 import { queryItems } from './query.js';
 import { projectTextFor, readSettings, updateSettings } from './settings.js';
-import { runJobsetForBoard } from './jobset_run.js';
+import { executorsForSession, runJobsetForSession, runJobsetForSessions } from './jobset_run.js';
+import { applyConstraintSet, clearConstraintSet, constraintReport, effectiveRulesText } from './constraints.js';
+import { dragTo, finishDrag, startDrag } from './drag.js';
+import type { LiveFeedback as LiveFeedbackValue } from '@vyzorix/pcbnew/constraints/live_electrical.js';
+import { serialiseConstraintSet } from '@vyzorix/common/constraints/constraint_file.js';
+import { JOB_REGISTRY, type JOB_DOCUMENT_KIND } from '@vyzorix/common/jobs/job_registry.js';
 import {
   exportDrill,
   exportGerbers,
@@ -199,6 +204,45 @@ function exportKindName(aKind: ExportKind | string): string {
   return (ExportKind[exportKindOf(aKind)] ?? String(aKind)).toLowerCase();
 }
 
+/** The document a session holds, as the job registry names it. */
+function sessionKind(s: Session): JOB_DOCUMENT_KIND {
+  return s.schematic ? 'schematic' : s.footprint ? 'footprint' : s.symbol ? 'symbol' : 'board';
+}
+
+/** The wire form of one net's live electrical feedback. */
+function liveFeedbackMessage(aFeedback: LiveFeedbackValue) {
+  return {
+    net: aFeedback.net,
+    netclass: aFeedback.netclass,
+    length: BigInt(aFeedback.length),
+    delay: aFeedback.delay,
+    viaCount: aFeedback.viaCount,
+    ...(aFeedback.lengthMin !== undefined ? { lengthMin: BigInt(aFeedback.lengthMin) } : {}),
+    ...(aFeedback.lengthMax !== undefined ? { lengthMax: BigInt(aFeedback.lengthMax) } : {}),
+    deltaToTarget: BigInt(aFeedback.deltaToTarget),
+    ...(aFeedback.targetLength !== undefined
+      ? { targetLength: BigInt(aFeedback.targetLength) }
+      : {}),
+    skew: BigInt(aFeedback.skew),
+    ...(aFeedback.skewMax !== undefined ? { skewMax: BigInt(aFeedback.skewMax) } : {}),
+    ...(aFeedback.impedance !== undefined ? { impedance: aFeedback.impedance } : {}),
+    ...(aFeedback.impedanceTarget !== undefined
+      ? { impedanceTarget: aFeedback.impedanceTarget }
+      : {}),
+    ...(aFeedback.impedanceDelta !== undefined
+      ? { impedanceDelta: aFeedback.impedanceDelta }
+      : {}),
+    violations: aFeedback.violations.map((violation) => ({
+      kind: violation.kind,
+      rule: violation.rule,
+      ruleId: violation.ruleId,
+      message: violation.message,
+      severity: violation.severity,
+      items: [...violation.items],
+    })),
+  };
+}
+
 export function createEngineService(store: SessionStore) {
   const jobs = new Map<string, Job>();
 
@@ -296,7 +340,7 @@ export function createEngineService(store: SessionStore) {
           netCount: sum.netCount,
           copperLayers: sum.copperLayers,
           sheetCount: 0,
-          symbolCount: 0,
+          symbolCount: session.symbol ? session.symbol.symbols.size : 0,
         },
       };
     },
@@ -566,6 +610,7 @@ export function createEngineService(store: SessionStore) {
               : { silkClearance: Number(req.silkClearance) }),
             exclude: req.exclude,
             include: req.include,
+            ...(req.copperLayers === undefined ? {} : { copperLayers: req.copperLayers }),
           },
           {
             text: s.rulesText,
@@ -588,18 +633,180 @@ export function createEngineService(store: SessionStore) {
 
     async runJobset(req) {
       const s = store.get(req.session);
-      const run = runJobsetForBoard(s, req.text, {
+      const options = {
         fileName: req.fileName === '' ? undefined : req.fileName,
         only: req.only,
         dryRun: req.dryRun,
-      });
+      };
+
+      // A jobset may hold board jobs and schematic jobs. The session supplies
+      // one document; `board_text`/`schematic_text` supply the other, and each
+      // job runs against the one it needs (upstream opens the frame per job).
+      const sessions = new Map<JOB_DOCUMENT_KIND, Session>([[sessionKind(s), s]]);
+      const extra: Session[] = [];
+
+      try {
+        if (req.boardText !== '' && !sessions.has('board')) {
+          const opened = await store.open({
+            kind: 1,
+            fileName: req.boardFileName || 'board.kicad_pcb',
+            text: req.boardText,
+            projectText: req.projectText || undefined,
+          });
+          sessions.set('board', opened.session);
+          extra.push(opened.session);
+        }
+
+        if (req.schematicText !== '' && !sessions.has('schematic')) {
+          const opened = await store.open({
+            kind: 2,
+            fileName: req.schematicFileName || 'schematic.kicad_sch',
+            text: req.schematicText,
+            projectText: req.projectText || undefined,
+          });
+          sessions.set('schematic', opened.session);
+          extra.push(opened.session);
+        }
+
+        const run =
+          sessions.size > 1
+            ? runJobsetForSessions(sessions, req.text, options)
+            : runJobsetForSession(s, req.text, options);
+
+        return {
+          destinations: run.destinations.map((destination) => ({
+            ...destination,
+            files: destination.files.map((file) => ({ name: file.name, bytes: file.bytes })),
+          })),
+          problems: run.problems,
+        };
+      } finally {
+        for (const opened of extra) store.close(opened.id);
+      }
+    },
+
+    async runJob(req) {
+      const s = store.get(req.session);
+
+      const job = JOB_REGISTRY.CreateInstance(req.type);
+      if (!job) {
+        throw new ConnectError(`no job of type "${req.type}" is ported`, Code.InvalidArgument);
+      }
+
+      const needed = JOB_REGISTRY.GetDocumentKind(req.type);
+      const kind = s.schematic ? 'schematic' : s.footprint ? 'footprint' : s.symbol ? 'symbol' : 'board';
+
+      if (needed && needed !== 'none' && needed !== kind) {
+        return {
+          ok: false,
+          messages: [`this job needs a ${needed} document; this run is against a ${kind}`],
+          files: [],
+        };
+      }
+
+      let settings: Record<string, unknown> = {};
+      if (req.settingsJson !== '') {
+        try {
+          settings = JSON.parse(req.settingsJson) as Record<string, unknown>;
+        } catch {
+          throw new ConnectError('settings_json is not JSON', Code.InvalidArgument);
+        }
+      }
+
+      job.FromJson(settings);
+      job.ClearExistingOutputs();
+
+      const executor = executorsForSession(s).get(job.GetType());
+      if (!executor) {
+        return { ok: false, messages: [`nothing can run a "${job.GetType()}" job yet`], files: [] };
+      }
+
+      const ran = executor(job);
 
       return {
-        destinations: run.destinations.map((destination) => ({
-          ...destination,
-          files: destination.files.map((file) => ({ name: file.name, bytes: file.bytes })),
+        ok: ran.ok,
+        messages: [...(ran.messages ?? [])],
+        files: job.GetOutputs().map((output) => ({
+          name: output.path,
+          bytes: output.bytes ?? new Uint8Array(0),
         })),
-        problems: run.problems,
+      };
+    },
+
+    async getConstraintReport(req) {
+      const s = store.get(req.session);
+      const text =
+        req.text !== ''
+          ? req.text
+          : serialiseConstraintSet(s.constraintSet ?? { version: 1, rules: [] });
+      const report = constraintReport(s, text);
+
+      return {
+        rows: report.rows.map((row) => ({
+          net: row.net,
+          netclass: row.netclass,
+          valuesJson: JSON.stringify(row.values),
+          sourcesJson: JSON.stringify(row.sources),
+        })),
+        problems: report.problems,
+        warnings: report.warnings,
+      };
+    },
+
+    async applyConstraints(req) {
+      const s = store.get(req.session);
+
+      if (req.text.trim() === '') {
+        clearConstraintSet(s);
+        return { ok: true, problems: [], warnings: [], drcText: '' };
+      }
+
+      const result = applyConstraintSet(s, req.text);
+      return {
+        ok: result.ok,
+        problems: result.problems,
+        warnings: result.warnings,
+        drcText: result.drcText,
+      };
+    },
+
+    async startDrag(req) {
+      const s = store.get(req.session);
+      const result = startDrag(s, { x: Number(req.from?.x ?? 0n), y: Number(req.from?.y ?? 0n) }, req.layer);
+
+      return {
+        ok: result.ok,
+        reason: result.reason,
+        net: result.net,
+        ...(result.feedback ? { feedback: liveFeedbackMessage(result.feedback) } : {}),
+      };
+    },
+
+    async dragTo(req) {
+      const s = store.get(req.session);
+      const result = dragTo(s, { x: Number(req.to?.x ?? 0n), y: Number(req.to?.y ?? 0n) });
+
+      return {
+        ok: result.ok,
+        colliding: result.colliding,
+        ...(result.feedback ? { feedback: liveFeedbackMessage(result.feedback) } : {}),
+      };
+    },
+
+    async finishDrag(req) {
+      const s = store.get(req.session);
+      const result = finishDrag(s, req.commit);
+
+      if (result.applied > 0) {
+        s.version += 1;
+        s.modified = true;
+      }
+
+      return {
+        ok: result.ok,
+        applied: result.applied,
+        ...(result.feedback ? { feedback: liveFeedbackMessage(result.feedback) } : {}),
+        drift: BigInt(result.drift),
       };
     },
 
@@ -820,6 +1027,7 @@ export function createEngineService(store: SessionStore) {
       // in 0.1 s -- the engine was never initialised. Reusing the runner is
       // both correct and the same code the browser worker runs.
       const violations: WireDiagnostic[] = [];
+      const rulesText = effectiveRulesText(s);
       runJob(j, async () => {
         await runDrcJob(
           {
@@ -827,8 +1035,8 @@ export function createEngineService(store: SessionStore) {
             boardPath: s.fileName,
             boardUuid: s.board.m_Uuid,
             projectText: projectTextFor(s.board, s.projectText),
-            rulesText: s.rulesText,
-            rulesPath: s.rulesText ? `${s.fileName}.kicad_dru` : '',
+            rulesText,
+            rulesPath: rulesText ? `${s.fileName}.kicad_dru` : '',
             netlistText: null,
             units: 'mm',
             reportAllTrackErrors: true,

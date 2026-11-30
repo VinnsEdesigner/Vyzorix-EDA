@@ -47,8 +47,19 @@ import { PCB_TRACK } from '@vyzorix/pcbnew/pcb_track.js';
 import { PCB_VIA } from '@vyzorix/pcbnew/pcb_track.js';
 import { PCBNEW_SETTINGS } from '@vyzorix/pcbnew/pcbnew_settings.js';
 import { loadBoardForDrc } from '@vyzorix/pcbnew/browser/drc_job.js';
+import {
+  FormatFootprintForLibrary,
+  ParseFootprintFile,
+  footprintSaveClone,
+} from '@vyzorix/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.js';
+import type { FOOTPRINT } from '@vyzorix/pcbnew/footprint.js';
+import { SCH_IO_KICAD_SEXPR_PARSER } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.js';
+import { SCH_IO_KICAD_SEXPR_LIB_CACHE } from '@vyzorix/eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.js';
+import type { LIB_SYMBOL } from '@vyzorix/eeschema/lib_symbol.js';
 import type { BOARD_ITEM } from '@vyzorix/pcbnew/board_item.js';
 import type { DocumentKind } from '@vyzorix/designer/src/gen/vyzorix/engine/v1/engine_pb.js';
+import type { ConstraintSet } from '@vyzorix/common/constraints/constraint_model.js';
+import type { SessionDrag } from './drag.js';
 
 /** How many documents may be loaded at once. Each is a whole board. */
 const MAX_SESSIONS = 4;
@@ -136,6 +147,48 @@ export interface Session {
    * named and every board-only path is guarded on `board`.
    */
   schematic: SchematicSession | null;
+  /**
+   * Set for a footprint session, null otherwise.
+   *
+   * A `.kicad_mod` is one `FOOTPRINT` with no board; the footprint jobs
+   * (`fp_export_svg`, `fp_upgrade`) are the only things that read it, and the
+   * board-only paths refuse the session by name.
+   */
+  footprint: FOOTPRINT | null;
+  /**
+   * Set for a symbol-library session, null otherwise.
+   *
+   * A `.kicad_sym` is a map of `LIB_SYMBOL`s, not a placed schematic symbol; the
+   * symbol jobs (`sym_export_svg`, `sym_upgrade`) read it, and everything else
+   * refuses the session by name.
+   */
+  symbol: SymbolSession | null;
+  /**
+   * The constraint set applied to this session, if any, and the `.kicad_dru`
+   * text it generated. The project's own rules stay in `rulesText`; the engine
+   * appends this block when it runs DRC.
+   */
+  constraintSet?: ConstraintSet | null;
+  constraintDrcText?: string;
+  /**
+   * Previous netclass assignments and the classes this set created, so clearing
+   * the set puts the board back as it was.
+   */
+  constraintAssignments?: Map<string, Set<string> | null> | null;
+  constraintNetclasses?: string[] | null;
+  /**
+   * The interactive drag in progress, if any. The router holds the drag in a
+   * branch of its node until it is released, so the session is what keeps the
+   * branch (and the live electrical tracker following it) alive between calls.
+   */
+  drag?: SessionDrag | null;
+}
+
+/** One parsed symbol library. */
+export interface SymbolSession {
+  /** Symbol name to `LIB_SYMBOL`, as `ParseLib` filled it. */
+  symbols: Map<string, LIB_SYMBOL>;
+  fileName: string;
 }
 
 /** What `open` needs, mirroring `OpenDocumentRequest`. */
@@ -221,16 +274,24 @@ export class SessionStore {
       }
     }
 
-    // Only boards are implemented so far. The contract carries the other kinds
-    // because a client should not have to change when they arrive; a call for
-    // one says so rather than returning an empty document that looks loaded.
+    // The document kinds the contract carries. A call for one this server does
+    // not implement says so rather than returning an empty document that looks
+    // loaded.
     if (input.kind === 2 /* DOCUMENT_KIND_SCHEMATIC */) {
       return this.openSchematic(input, notices, key);
     }
 
+    if (input.kind === 3 /* DOCUMENT_KIND_FOOTPRINT */) {
+      return this.openFootprint(input, notices, key);
+    }
+
+    if (input.kind === 4 /* DOCUMENT_KIND_SYMBOL */) {
+      return this.openSymbol(input, notices, key);
+    }
+
     if (input.kind !== 1 /* DOCUMENT_KIND_PCB */) {
       throw new ConnectError(
-        `open: document kind ${input.kind} is not implemented on the server yet (PCB and schematic are)`,
+        `open: document kind ${input.kind} is not implemented on the server yet (PCB, schematic, footprint and symbol are)`,
         Code.Unimplemented,
       );
     }
@@ -260,6 +321,8 @@ export class SessionStore {
       connectivityStamp: -1,
       contentHash: input.contentHash ?? '',
       schematic: null,
+      footprint: null,
+      symbol: null,
     };
 
     if (key) this.byContent.set(key, session.id);
@@ -332,6 +395,100 @@ export class SessionStore {
       connectivityStamp: -1,
       contentHash: input.contentHash ?? '',
       schematic: loaded,
+      footprint: null,
+      symbol: null,
+    };
+
+    if (key) this.byContent.set(key, session.id);
+
+    this.evictIfNeeded();
+    this.sessions.set(session.id, session);
+    return { session, notices, reused: false };
+  }
+
+  /**
+   * Open a footprint: one `.kicad_mod`, parsed with the footprint reader.
+   *
+   * A footprint has no board and no frame, so those slots stay null and the
+   * board-only tools refuse it by name. The footprint jobs read `s.footprint`.
+   */
+  private openFootprint(
+    input: OpenInput,
+    notices: string[],
+    key: string | null,
+  ): { session: Session; notices: string[]; reused: boolean } {
+    const footprint = ParseFootprintFile(input.text, input.fileName);
+
+    const session: Session = {
+      id: randomUUID(),
+      kind: input.kind,
+      fileName: input.fileName,
+      board: nullBoard(),
+      frame: nullFrame(),
+      projectText: input.projectText ?? null,
+      rulesText: input.rulesText ?? null,
+      version: 1,
+      modified: false,
+      touched: ++this.clock,
+      connectivity: null,
+      connectivityStamp: -1,
+      contentHash: input.contentHash ?? '',
+      schematic: null,
+      footprint,
+      symbol: null,
+    };
+
+    if (key) this.byContent.set(key, session.id);
+
+    this.evictIfNeeded();
+    this.sessions.set(session.id, session);
+    return { session, notices, reused: false };
+  }
+
+  /**
+   * Open a symbol library: one `.kicad_sym`, parsed with the library reader.
+   *
+   * A derived symbol's draw items live in its parent, so the parent links are
+   * restored here the way `SCH_IO_KICAD_SEXPR_LIB_CACHE::updateParentSymbolLinks`
+   * does — without them `Flatten()` and `GetRootSymbol()` have nothing to walk.
+   */
+  private openSymbol(
+    input: OpenInput,
+    notices: string[],
+    key: string | null,
+  ): { session: Session; notices: string[]; reused: boolean } {
+    const symbols = new Map<string, LIB_SYMBOL>();
+    new SCH_IO_KICAD_SEXPR_PARSER(input.text, input.fileName).ParseLib(symbols);
+
+    for (const symbol of symbols.values()) {
+      const parentName = symbol.GetParentName();
+      if (parentName === '') continue;
+
+      const parent = symbols.get(parentName);
+      if (!parent) {
+        notices.push(`symbol ${symbol.GetName()}: its parent "${parentName}" is not in this library`);
+        continue;
+      }
+      symbol.SetLibParent(parent);
+    }
+
+    const session: Session = {
+      id: randomUUID(),
+      kind: input.kind,
+      fileName: input.fileName,
+      board: nullBoard(),
+      frame: nullFrame(),
+      projectText: input.projectText ?? null,
+      rulesText: input.rulesText ?? null,
+      version: 1,
+      modified: false,
+      touched: ++this.clock,
+      connectivity: null,
+      connectivityStamp: -1,
+      contentHash: input.contentHash ?? '',
+      schematic: null,
+      footprint: null,
+      symbol: { symbols, fileName: input.fileName },
     };
 
     if (key) this.byContent.set(key, session.id);
@@ -366,6 +523,22 @@ export function requireBoard(s: Session): BOARD {
   return s.board;
 }
 
+/** The footprint, or a clear refusal for a board or schematic session. */
+export function requireFootprint(s: Session): FOOTPRINT {
+  if (!s.footprint) {
+    throw new Error(`this is not a footprint session (${s.fileName}); that tool needs a footprint`);
+  }
+  return s.footprint;
+}
+
+/** The symbol library, or a clear refusal for any other session. */
+export function requireSymbol(s: Session): SymbolSession {
+  if (!s.symbol) {
+    throw new Error(`this is not a symbol session (${s.fileName}); that tool needs a symbol library`);
+  }
+  return s.symbol;
+}
+
 /** A cheap summary of a loaded board. */
 export function summarise(s: Session): {
   footprintCount: number;
@@ -374,6 +547,14 @@ export function summarise(s: Session): {
   netCount: number;
   copperLayers: number;
 } {
+  if (s.footprint) {
+    return { footprintCount: 1, trackCount: 0, zoneCount: 0, netCount: 0, copperLayers: 0 };
+  }
+
+  if (s.symbol) {
+    return { footprintCount: 0, trackCount: 0, zoneCount: 0, netCount: 0, copperLayers: 0 };
+  }
+
   const board = s.board;
   const copperLayers = board.GetCopperLayerCount();
   return {
@@ -506,6 +687,20 @@ function ensureConnectivity(s: Session): CONNECTIVITY_DATA {
 
 /** The document as text, as File > Save writes it. */
 export function documentText(s: Session): string {
+  if (s.footprint) {
+    // `FootprintSave` normalises a clone (orientation zero, front layer) before
+    // formatting; the session's own footprint is left untouched.
+    const clone = s.footprint.Clone();
+    footprintSaveClone(clone);
+    return FormatFootprintForLibrary(clone);
+  }
+
+  if (s.symbol) {
+    // `SaveLibrary`'s text, without a file: the same `FormatLibrary` the cache
+    // writes through `Save()`.
+    return SCH_IO_KICAD_SEXPR_LIB_CACHE.FormatLibrary([...s.symbol.symbols.values()]);
+  }
+
   const fmt = new STRING_FORMATTER();
   new PCB_IO_KICAD_SEXPR().FormatBoardToFormatter(fmt, s.board);
   return fmt.GetString();

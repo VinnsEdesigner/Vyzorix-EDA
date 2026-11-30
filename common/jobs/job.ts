@@ -47,6 +47,16 @@ export class JobParam<T> {
     return this.get();
   }
 
+  /** The value a job of this type starts at, as `FromJson` keeps it. */
+  default(): T {
+    return this.defaultValue;
+  }
+
+  /** Write one value, for a settings form that edits a parameter at a time. */
+  setValue(aValue: unknown): void {
+    this.set(aValue as T);
+  }
+
   /** `JOB_PARAM::ToJson`: write the current value at its path. */
   ToJson(aJson: Record<string, unknown>): void {
     aJson[this.jsonPath] = this.get();
@@ -63,9 +73,64 @@ export class JobParam<T> {
   }
 }
 
+/**
+ * `JOB_PARAM_LIST<T>`: a setting that is an array, addressed by its JSON path.
+ *
+ * Upstream's list parameter reads a missing key as the default and a key that is
+ * present but not an array as the empty list (`job.h`, `JOB_PARAM_LIST::FromJson`),
+ * which is why a jobset written before a list existed still loads.
+ */
+export class JobParamList<T> {
+  constructor(
+    readonly jsonPath: string,
+    private readonly get: () => T[],
+    private readonly set: (value: T[]) => void,
+    private readonly defaultValue: readonly T[],
+  ) {}
+
+  /** The value as the file would carry it. */
+  value(): T[] {
+    return this.get();
+  }
+
+  /** The value a job of this type starts at. */
+  default(): T[] {
+    return [...this.defaultValue];
+  }
+
+  /** Write one value, for a settings form that edits a parameter at a time. */
+  setValue(aValue: unknown): void {
+    this.set(Array.isArray(aValue) ? (aValue as T[]) : []);
+  }
+
+  /** `JOB_PARAM_LIST::ToJson`: write the array at its path. */
+  ToJson(aJson: Record<string, unknown>): void {
+    aJson[this.jsonPath] = [...this.get()];
+  }
+
+  /** `JOB_PARAM_LIST::FromJson`: absent keeps the default, non-array becomes empty. */
+  FromJson(aJson: Record<string, unknown>): void {
+    const raw = aJson[this.jsonPath];
+
+    if (raw === undefined) this.set([...this.defaultValue]);
+    else if (Array.isArray(raw)) this.set(raw as T[]);
+    else this.set([]);
+  }
+}
+
+/** One setting, as a settings form reads it: its path, its value and its default. */
+export interface JOB_PARAM_VIEW {
+  jsonPath: string;
+  value: unknown;
+  defaultValue: unknown;
+}
+
 /** `JOB`: the base every job type extends. */
 export abstract class JOB {
   readonly type: string;
+
+  /** `m_description`, the job's own copy of what it does. */
+  description = '';
 
   /** `m_outputPath`, as the job's own settings carry it. */
   protected outputPath = '';
@@ -77,11 +142,36 @@ export abstract class JOB {
   protected outputs: JOB_OUTPUT[] = [];
 
   /** `m_params`, in declaration order. */
-  protected params: JobParam<unknown>[] = [];
+  protected params: (JobParam<unknown> | JobParamList<unknown>)[] = [];
 
   constructor(aType: string, aOutputPathIsDirectory = false) {
     this.type = aType;
     this.outputPathIsDirectory = aOutputPathIsDirectory;
+
+    // `JOB::JOB` (`job.cpp:29-52`): every job carries its description, and its
+    // output path under `output_dir` (a directory) or `output_filename` (a file).
+    // The path is the one the file stores, which is what makes a jobset's own
+    // output name reach the run.
+    this.params.push(
+      new JobParam<string>(
+        'description',
+        () => this.description,
+        (v) => {
+          this.description = v;
+        },
+        '',
+      ) as JobParam<unknown>,
+    );
+    this.params.push(
+      new JobParam<string>(
+        aOutputPathIsDirectory ? 'output_dir' : 'output_filename',
+        () => this.outputPath,
+        (v) => {
+          this.outputPath = v;
+        },
+        '',
+      ) as JobParam<unknown>,
+    );
   }
 
   /** `JOB::GetType`. */
@@ -107,6 +197,29 @@ export abstract class JOB {
   /** `JOB::GetConfiguredOutputPath`. */
   GetConfiguredOutputPath(): string {
     return this.outputPath;
+  }
+
+  /**
+   * `JOB::GetParams`, as the settings form reads them: each parameter's JSON
+   * path, current value and the default `FromJson` falls back to.
+   *
+   * A parameter is the unit a settings control edits, so a form built from this
+   * list covers every job type without a dialog per type.
+   */
+  GetParams(): readonly JOB_PARAM_VIEW[] {
+    return this.params.map((param) => ({
+      jsonPath: param.jsonPath,
+      value: param.value(),
+      defaultValue: param.default(),
+    }));
+  }
+
+  /** Write one parameter by its JSON path. False when the job has no such key. */
+  SetParam(aJsonPath: string, aValue: unknown): boolean {
+    const param = this.params.find((p) => p.jsonPath === aJsonPath);
+    if (!param) return false;
+    param.setValue(aValue);
+    return true;
   }
 
   /** `JOB::SetConfiguredOutputPath`. */

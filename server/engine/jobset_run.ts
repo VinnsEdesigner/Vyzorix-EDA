@@ -2,25 +2,28 @@
 // Copyright (C) 2026 Vyzorix EDA and contributors.
 // Portions derived from KiCad, copyright The KiCad Developers. See NOTICE.md.
 /**
- * Running a `.kicad_jobset` against a board, in the engine.
+ * Running a `.kicad_jobset`, in the engine: the board's executors, and the
+ * choice of which document's executors a run uses.
  *
- * `common/jobs/jobset_run.ts` is the destination loop; this supplies the two
- * things it deliberately does not own — the executors that actually produce
- * files, and the zip writer — and adapts the result to the wire.
+ * `common/jobs/jobset_run.ts` is the destination loop; this supplies the things
+ * it deliberately does not own — the executors that actually produce files, the
+ * zip writer, and the schematic's executors (`jobset_sch.ts`) — and adapts the
+ * result to the wire.
  *
- * ### What can run today
+ * ### The document decides
  *
- * One job type: **position** (`pos`), through the engine's place-file writer.
- * Every other type in a real jobset (`gerbers`, `drill`, …) is reported by name
- * with "no job of type … is ported yet", and the rest of the batch still runs —
- * a fabrication jobset typically holds both, and producing the position file
- * while saying plainly that the Gerbers did not run beats producing nothing.
+ * A jobset is not tied to a board. `JOB_REGISTRY` records which document each
+ * type runs on (`KIWAY::FACE_PCB` / `FACE_SCH` upstream), and `runJobsetForSession`
+ * picks the board's or the schematic's executors from the open session. A job
+ * whose type needs the other document is reported by name.
  *
- * The position executor honours the settings it can: `side`. The ones it cannot
- * — the three formats (this engine writes the Gerber place file), the pad
- * filters, the origin and the variant — are reported in the job's messages
- * rather than silently ignored, because a settings dialog that appears to work
- * and does nothing is the bug this whole file exists to avoid.
+ * ### Settings are applied or named
+ *
+ * Every board executor applies the settings the engine can honour (`side`,
+ * `layers`, `generate_map`, `fit_page_to_board`, …) and reports the ones it
+ * cannot in the job's messages, rather than silently ignoring them — a settings
+ * dialog that appears to work and does nothing is the bug this file exists to
+ * avoid.
  */
 import type { Session } from './sessions.js';
 import { exportDrill, exportGerbers, exportPlot, exportPosition, exportSvg } from './exporters.js';
@@ -53,12 +56,15 @@ import { PCB_LAYER_ID } from '@vyzorix/common/layer_id.js';
 import type { JOB, JOB_OUTPUT } from '@vyzorix/common/jobs/job.js';
 import { JOB_EXPORT_PCB_POS } from '@vyzorix/common/jobs/job_export_pcb_pos.js';
 import { parseJobset, type JOBSET } from '@vyzorix/common/jobs/jobset.js';
+import { JOB_REGISTRY, type JOB_DOCUMENT_KIND } from '@vyzorix/common/jobs/job_registry.js';
 import {
   runJobset,
   type DestinationResult,
   type JobExecutor,
 } from '@vyzorix/common/jobs/jobset_run.js';
 import { zipOutputs } from './zip.js';
+import { schematicJobsetExecutors } from './jobset_sch.js';
+import { commandExecutors } from './jobset_cmd.js';
 
 /** What running a jobset did, in the terms the wire carries. */
 export interface JobsetRun {
@@ -456,14 +462,36 @@ export function jobsetExecutors(s: Session): Map<string, JobExecutor> {
 }
 
 /**
+ * Every executor that can run against this session: the document's own jobs and
+ * the `kicad-cli` commands. A command that needs another document is refused by
+ * the runner's document-kind check, not by a missing executor.
+ */
+export function executorsForSession(s: Session): Map<string, JobExecutor> {
+  const merged = new Map<string, JobExecutor>(commandExecutors(s));
+
+  const own = s.schematic
+    ? schematicJobsetExecutors(s.schematic)
+    : s.footprint || s.symbol
+      ? new Map<string, JobExecutor>()
+      : jobsetExecutors(s);
+
+  for (const [type, executor] of own) merged.set(type, executor);
+  return merged;
+}
+
+/**
  * Parse and run a jobset against `s`.
  *
  * `aOnly` selects destinations by id or description, as `FindDestination` does;
  * empty means all of them. A dry run parses and reports what would run without
  * producing a byte — the same walk, which is what makes it a useful check of a
  * jobset before a 40-second Gerber batch.
+ *
+ * The session decides which executors run: a board's, or a schematic's. A job
+ * that needs the other document is reported by name, not handed to an executor
+ * that would read the wrong one.
  */
-export function runJobsetForBoard(
+export function runJobsetForSession(
   s: Session,
   aText: string,
   aOptions: { fileName?: string; only?: readonly string[]; dryRun?: boolean; zip?: boolean } = {},
@@ -475,17 +503,68 @@ export function runJobsetForBoard(
   selected.jobs = jobset.jobs;
   selected.destinations = destinations;
 
+  const documentKind = s.schematic ? 'schematic' : s.footprint ? 'footprint' : s.symbol ? 'symbol' : 'board';
+  const live = executorsForSession(s);
+
   const executors = aOptions.dryRun
     ? new Map<string, JobExecutor>(
-        [...jobsetExecutors(s).keys()].map((type) => [
-          type,
-          () => ({ ok: true, messages: ['dry run: not run'] }),
-        ]),
+        [...live.keys()].map((type) => [type, () => ({ ok: true, messages: ['dry run: not run'] })]),
       )
-    : jobsetExecutors(s);
+    : live;
 
   const results = runJobset(selected, {
     executors,
+    documentKind,
+    ...(aOptions.zip === false ? {} : { zip: zipOutputs }),
+  });
+
+  return {
+    destinations: results.map(toWireDestination),
+    problems,
+  };
+}
+
+/**
+ * Run a jobset against several open documents — the mixed case.
+ *
+ * A destination may hold board jobs and schematic jobs (the pinned
+ * `qa/data/pcbnew/issue24474/common.kicad_jobset` does). Upstream opens the
+ * right frame per job (`JOB_REGISTRY::GetKifaceType`); here each job is handed
+ * the executor map of the document it needs, and a job whose document was not
+ * supplied is reported by name.
+ */
+export function runJobsetForSessions(
+  aSessions: ReadonlyMap<JOB_DOCUMENT_KIND, Session>,
+  aText: string,
+  aOptions: { fileName?: string; only?: readonly string[]; dryRun?: boolean; zip?: boolean } = {},
+): JobsetRun {
+  const { jobset, problems } = parseJobset(aText, aOptions.fileName ?? 'jobset.kicad_jobset');
+
+  const destinations = selectDestinations(jobset, aOptions.only ?? []);
+  const selected: JOBSET = new (jobset.constructor as new (f: string) => JOBSET)(jobset.fullName);
+  selected.jobs = jobset.jobs;
+  selected.destinations = destinations;
+
+  const executorsForType = (aType: string): JobExecutor | undefined => {
+    const kind = JOB_REGISTRY.GetDocumentKind(aType);
+    if (!kind || kind === 'none') return undefined;
+
+    const session = aSessions.get(kind);
+    if (!session) return undefined;
+
+    const job = JOB_REGISTRY.CreateInstance(aType);
+    if (!job) return undefined;
+
+    const executor = executorsForSession(session).get(job.GetType());
+    if (!executor) return undefined;
+
+    return aOptions.dryRun ? () => ({ ok: true, messages: ['dry run: not run'] }) : executor;
+  };
+
+  const results = runJobset(selected, {
+    executors: new Map(),
+    executorsForType,
+    documentKinds: [...aSessions.keys()],
     ...(aOptions.zip === false ? {} : { zip: zipOutputs }),
   });
 

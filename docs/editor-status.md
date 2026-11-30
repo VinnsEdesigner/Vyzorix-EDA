@@ -103,6 +103,58 @@ stale status-bar templates, and the rest - rather than a Preferences page.
 | **PCB Editor** | tracker #200 |
 | **3D Viewer**, **Project Manager** | not audited as units |
 
+### The jobset runner (not an editor)
+
+`docs/parity-contract.md` item 1. **E2** for the jobset jobs and the `kicad-cli`
+commands; **E1 + model tests** for the editor. The board's and the schematic's
+`common/jobs` types are ported with their settings, the registry is keyed on the
+`REGISTER_JOB` name a `.kicad_jobset` actually stores, and the engine runs a
+jobset against whichever document the session holds — a board or a schematic —
+reporting a job that needs the other one by name. The board's exports and the
+schematic's BOM, netlist, plot (pdf/svg/dxf/ps) and ERC are exercised in
+`server/engine/engine.test.mjs`.
+
+The `kicad-cli` commands that have no `REGISTER_JOB` run through `RunJob`: a
+footprint document opens, `fp_export_svg` plots it and `fp_upgrade` rewrites it;
+a symbol library opens, `sym_export_svg` plots one symbol or the whole library
+unit by unit and `sym_upgrade` rewrites it; `upgrade` rewrites a schematic and
+`pythonbom` writes the XML BOM. The jobset editor (`designer/src/editors/jobset/`) follows `panel_jobset`'s
+layout — jobs list, destination cards, add-job/add-destination list dialogs, the
+destination properties dialog, Save / Generate All — and its settings are controls
+generated from each job's declared parameters (enum choices in
+`job_field_specs.ts`, with `DIALOG_PLOT`'s and `DIALOG_PLOT_SCHEMATIC`'s own
+labels). A destination may hold board and schematic jobs: the run takes the
+project's other document and each job runs against its own. The remaining
+dialogs' wording, and the live comparison an E4 pass requires, are still open.
+
+### The extension contract (Allegro-class targets)
+
+`docs/extension-contract.md`. The first product — the constraint core — is
+**E0**: `common/constraints/` holds the scoped constraint model and its one
+resolver (pin pair > diff pair > match group > bus > net > class, field-level
+inheritance), the versioned sidecar (`<project>.vyz_constraints`) with unknown
+keys preserved, a CSV round trip, and the `.kicad_dru` generator whose output is
+re-parsed by the ported `parseDrcRules` in the tests. The engine applies a set
+to a session's DRC and reports each net's resolved values
+(`server/engine/constraints.ts`), proven end to end against the buck board. The
+manager panel (`pcbnew/dialogs/dialog_constraint_manager.tsx`, Inspect ▸
+Constraint Manager…) edits the set, shows each net's resolved values and
+previews the `.kicad_dru`; its model is shared with the engine.
+
+Live electrical feedback (target 3) is **E2 for the engine half**: during a drag
+the engine reports the dragged net's length, delta to its target, skew against
+its match group, via count and impedance, plus the violations the set's rules
+produce. The numbers come from the same length calculator the matched-length DRC
+provider uses, so the live value and the DRC value cannot disagree about what a
+length is; the violations are built by the ported `DRC_ITEM`, so they read as the
+report reads. The check is incremental at the net: one board walk at the start of
+a drag, then one recalculation for the net whose geometry changed, with the
+impedance cached per (layer, width). Measured on the buck board at four copper
+layers over 200 drag events: p95 1.5 ms per event, budget 10 ms. Impedance is
+reported and never failed — KiCad 10 has no impedance constraint to compare
+against. The UI half (colouring the trace from the returned item uuids) is E3 and
+still open, as is the net-scoped rule's reach into DRC, recorded in the contract.
+
 ## Driving the Drawing Sheet Editor end to end
 
 The first E4 pass over pl_editor. `qa/probes/pl_e2e` launches the installed

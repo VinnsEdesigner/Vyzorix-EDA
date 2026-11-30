@@ -662,9 +662,9 @@ test('rules and exclusions survive a save, because the project text carries them
 const JOBSET_TEXT = `{
   "meta": { "filename": "fab.kicad_jobset", "version": 1 },
   "jobs": [
-    { "id": "pos-1", "type": "pos", "description": "",
+    { "id": "pos-1", "type": "pcb_export_pos", "description": "",
       "settings": { "side": "both", "format": 2, "units": "mm" } },
-    { "id": "sch-bom-1", "type": "sch_bom", "description": "",
+    { "id": "drc-1", "type": "pcb_drc", "description": "",
       "settings": { "units": "mm" } }
   ],
   "outputs": [
@@ -692,7 +692,7 @@ test('runs the job types it has, and names the ones it does not', async () => {
   assert.equal(r.body.problems, undefined, 'a well-formed jobset has no problems');
 
   // The position job ran, into the folder, and produced a file per side.
-  const posJob = folder.jobs.find((j) => j.type === 'pos');
+  const posJob = folder.jobs.find((j) => j.type === 'pcb_export_pos');
   assert.ok(posJob.ok, JSON.stringify(posJob.messages));
   const posFiles = folder.files.filter((f) => f.name.endsWith('.pos'));
   assert.equal(
@@ -705,14 +705,14 @@ test('runs the job types it has, and names the ones it does not', async () => {
 
   // A type nobody has ported is named, and the destination is not a success
   // because of it — but the position file it did not stop is there.
-  const unported = folder.jobs.find((j) => j.type === 'sch_bom');
+  const unported = folder.jobs.find((j) => j.type === 'pcb_drc');
   assert.ok(!unported.ok, 'an unported type is not a success');
-  assert.match(unported.messages.join(' '), /no job of type "sch_bom" is ported yet/);
+  assert.match(unported.messages.join(' '), /no job of type "pcb_drc" is ported yet/);
   assert.ok(!folder.ok, 'one failed job fails the destination');
 
   // The archive destination selected only the position job, and zipped it.
   assert.equal(archive.jobs.length, 1);
-  assert.equal(archive.jobs[0].type, 'pos');
+  assert.equal(archive.jobs[0].type, 'pcb_export_pos');
   assert.equal(archive.files.length, 1);
   assert.equal(archive.files[0].name, '/tmp/fab/pos.zip');
   const zip = Buffer.from(archive.files[0].bytes, 'base64');
@@ -731,7 +731,7 @@ test('a dry run walks the same jobs and writes nothing', async () => {
 
   const [folder] = r.body.destinations;
   assert.deepEqual(folder.files, undefined, 'a dry run produces no files');
-  assert.equal(folder.jobs.find((j) => j.type === 'pos').messages[0], 'dry run: not run');
+  assert.equal(folder.jobs.find((j) => j.type === 'pcb_export_pos').messages[0], 'dry run: not run');
 });
 
 test('reports a jobset it cannot read, and still runs the destinations it can', async () => {
@@ -774,11 +774,11 @@ test('a real fabrication jobset runs gerbers, drill and position in one go', asy
   const jobset = `{
     "meta": { "filename": "fab.kicad_jobset", "version": 1 },
     "jobs": [
-      { "id": "g", "type": "gerbers", "description": "",
+      { "id": "g", "type": "pcb_export_gerbers", "description": "",
         "settings": { "layers": ["F.Cu", "B.Cu", "Edge.Cuts"], "create_gerber_job_file": true } },
-      { "id": "d", "type": "drill", "description": "",
+      { "id": "d", "type": "pcb_export_drill", "description": "",
         "settings": { "format": "excellon", "units": "mm", "generate_map": false } },
-      { "id": "p", "type": "pos", "description": "", "settings": { "side": "both" } }
+      { "id": "p", "type": "pcb_export_pos", "description": "", "settings": { "side": "both" } }
     ],
     "outputs": [
       { "id": "fab", "type": "folder", "only": [], "description": "", "output_path": "/tmp/fab" }
@@ -813,7 +813,7 @@ test('a real fabrication jobset runs gerbers, drill and position in one go', asy
   assert.ok(destination.ok, JSON.stringify(destination.jobs));
   for (const job of destination.jobs) assert.ok(job.ok, `${job.type}: ${job.messages}`);
   // Settings this engine cannot apply are named, not swallowed.
-  const drillJob = destination.jobs.find((j) => j.type === 'drill');
+  const drillJob = destination.jobs.find((j) => j.type === 'pcb_export_drill');
   assert.ok(drillJob.messages.some((m) => m.includes('generate_map')));
 });
 
@@ -825,7 +825,7 @@ test('the svg job plots the layers it names, and can write one file per layer', 
   });
   const jobset = (settings) => `{
     "meta": { "version": 1 },
-    "jobs": [ { "id": "s", "type": "svg", "description": "", "settings": ${JSON.stringify(settings)} } ],
+    "jobs": [ { "id": "s", "type": "pcb_export_svg", "description": "", "settings": ${JSON.stringify(settings)} } ],
     "outputs": [ { "id": "o", "type": "folder", "only": [], "output_path": "/tmp/svg" } ]
   }`;
 
@@ -858,7 +858,7 @@ test('the stats job writes the board statistics report', async () => {
   });
   const jobset = (settings) => `{
     "meta": { "version": 1 },
-    "jobs": [ { "id": "st", "type": "stats", "description": "", "settings": ${JSON.stringify(settings)} } ],
+    "jobs": [ { "id": "st", "type": "pcb_export_stats", "description": "", "settings": ${JSON.stringify(settings)} } ],
     "outputs": [ { "id": "o", "type": "folder", "only": [], "output_path": "/tmp/stats" } ]
   }`;
 
@@ -902,14 +902,22 @@ test('every board job type the engine ports produces its file, or says why not',
   const types = ['pdf', 'ps', 'dxf', 'hpgl', 'gencad', 'ipcd356', 'ipc2581', 'odb', '3d'];
   const jobset = JSON.stringify({
     meta: { version: 1 },
-    jobs: types.map((type) => ({ id: type, type, description: '', settings: settings(type) })),
+    jobs: types.map((type) => ({
+      id: type,
+      type: `pcb_export_${type}`,
+      description: '',
+      settings: settings(type),
+    })),
     outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/all' }],
   });
 
   const r = await rpc('RunJobset', { session: open.body.session, text: jobset });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   const destination = r.body.destinations[0];
-  const byType = new Map(destination.jobs.map((j) => [j.type, j]));
+  // Keyed by the job's own type, so the assertions below name the job, not the file.
+  const byType = new Map(
+    destination.jobs.map((j) => [j.type.replace(/^pcb_export_/, ''), j]),
+  );
   const names = (destination.files ?? []).map((f) => f.name);
   const produced = (suffix) => names.some((n) => n.endsWith(suffix));
 
@@ -940,4 +948,737 @@ test('every board job type the engine ports produces its file, or says why not',
   for (const type of ['pdf', 'ps', 'dxf', 'gencad', 'ipcd356', 'ipc2581', '3d']) {
     assert.ok(byType.get(type).ok, `${type}: ${byType.get(type).messages}`);
   }
+});
+
+// ---------------------------------------------------------------------------
+// The schematic half of the jobset runner: a schematic session, its jobs, and
+// a job that needs the other document.
+// ---------------------------------------------------------------------------
+
+const SCHEMATIC = readFileSync('examples/buck-20v-to-9v-2a/buck-20v-to-9v-2a.kicad_sch', 'utf8');
+
+async function openSchematic() {
+  const r = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_SCHEMATIC',
+    fileName: 'buck.kicad_sch',
+    text: SCHEMATIC,
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  return r.body.session;
+}
+
+test('a schematic jobset runs BOM, netlist, SVG and ERC against a schematic', async () => {
+  const session = await openSchematic();
+
+  const jobset = JSON.stringify({
+    meta: { version: 1 },
+    jobs: [
+      {
+        id: 'bom',
+        type: 'sch_export_bom',
+        description: '',
+        settings: {
+          output_filename: 'bom_base.txt',
+          field_delimiter: ',',
+          fields_ordered: ['Reference', 'Value', 'Footprint', '${QUANTITY}'],
+          fields_labels: ['Refs', 'Value', 'Footprint', 'Qty'],
+          sort_field: 'Reference',
+        },
+      },
+      { id: 'net', type: 'sch_export_netlist', description: '', settings: { format: 'kicad' } },
+      // A jobset always carries `format`; the file's value wins over the
+      // subclass's default, which is upstream's rule.
+      { id: 'svg', type: 'sch_export_plot_svg', description: '', settings: { format: 'svg', plot_all: true } },
+      {
+        id: 'erc',
+        type: 'sch_erc',
+        description: '',
+        settings: { format: 'report', fail_on_error: false },
+      },
+    ],
+    outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/sch' }],
+  });
+
+  const r = await rpc('RunJobset', { session, text: jobset });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+
+  const [destination] = r.body.destinations;
+  const byType = new Map(destination.jobs.map((j) => [j.type, j]));
+  const names = destination.files.map((f) => f.name);
+  const text = (name) =>
+    Buffer.from(destination.files.find((f) => f.name === name).bytes, 'base64').toString('utf8');
+
+  // The BOM honoured the job's own output name and its columns.
+  assert.ok(names.includes('/tmp/sch/bom_base.txt'), names.join(', '));
+  const bom = text('/tmp/sch/bom_base.txt');
+  assert.match(bom.split('\n')[0], /^Refs,Value,Footprint,Qty/);
+  assert.match(bom, /\bR\d+\b/, 'the buck board has resistors');
+
+  // The netlist is the KiCad s-expression document.
+  assert.ok(names.includes('/tmp/sch/buck.net'), names.join(', '));
+  assert.match(text('/tmp/sch/buck.net'), /\(export\s+\(version/);
+
+  // The SVG plot wrote the sheet.
+  assert.ok(names.some((n) => n.endsWith('.svg')), names.join(', '));
+
+  // The ERC report is the text report.
+  assert.ok(names.includes('/tmp/sch/buck-erc.rpt'), names.join(', '));
+  assert.match(text('/tmp/sch/buck-erc.rpt'), /ERC report/);
+
+  for (const job of destination.jobs) assert.ok(job.ok, `${job.type}: ${job.messages}`);
+  assert.ok(destination.ok, JSON.stringify(destination.jobs));
+  // The reported type is the jobset's registry name; the dispatcher ran it as
+  // the `plot` job it builds.
+  assert.ok(byType.has('sch_export_plot_svg'), [...byType.keys()].join(', '));
+});
+
+test('a schematic plot job writes PDF, DXF and PostScript', async () => {
+  const session = await openSchematic();
+
+  const jobset = JSON.stringify({
+    meta: { version: 1 },
+    jobs: [
+      { id: 'pdf', type: 'sch_export_plot_pdf', description: '', settings: { format: 'pdf' } },
+      { id: 'dxf', type: 'sch_export_plot_dxf', description: '', settings: { format: 'dxf' } },
+      { id: 'ps', type: 'sch_export_plot_ps', description: '', settings: { format: 'post' } },
+    ],
+    outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/schplot' }],
+  });
+
+  const r = await rpc('RunJobset', { session, text: jobset });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+
+  const [destination] = r.body.destinations;
+  const names = destination.files.map((f) => f.name);
+
+  assert.ok(names.includes('/tmp/schplot/buck.pdf'), names.join(', '));
+  assert.ok(names.some((n) => n.endsWith('.dxf')), names.join(', '));
+  assert.ok(names.some((n) => n.endsWith('.ps')), names.join(', '));
+
+  const pdf = Buffer.from(
+    destination.files.find((f) => f.name === '/tmp/schplot/buck.pdf').bytes,
+    'base64',
+  );
+  assert.equal(pdf.subarray(0, 5).toString('latin1'), '%PDF-');
+
+  for (const job of destination.jobs) assert.ok(job.ok, `${job.type}: ${job.messages}`);
+});
+
+test('a job that needs the other document is named, not run', async () => {
+  const schematic = await openSchematic();
+  const board = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+
+  // A board job against a schematic session.
+  const onSchematic = await rpc('RunJobset', {
+    session: schematic,
+    text: JSON.stringify({
+      meta: { version: 1 },
+      jobs: [{ id: 'p', type: 'pcb_export_pos', description: '', settings: {} }],
+      outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/x' }],
+    }),
+  });
+  assert.equal(onSchematic.status, 200);
+  const boardJob = onSchematic.body.destinations[0].jobs[0];
+  assert.ok(!boardJob.ok);
+  assert.match(boardJob.messages.join(' '), /needs a board document; this run is against a schematic/);
+
+  // A schematic job against a board session.
+  const onBoard = await rpc('RunJobset', {
+    session: board.body.session,
+    text: JSON.stringify({
+      meta: { version: 1 },
+      jobs: [{ id: 'b', type: 'sch_export_bom', description: '', settings: {} }],
+      outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/x' }],
+    }),
+  });
+  assert.equal(onBoard.status, 200);
+  const schJob = onBoard.body.destinations[0].jobs[0];
+  assert.ok(!schJob.ok);
+  assert.match(schJob.messages.join(' '), /needs a schematic document; this run is against a board/);
+});
+
+test('ERC honours fail_on_error but still writes its report', async () => {
+  const session = await openSchematic();
+
+  const jobset = (fail) =>
+    JSON.stringify({
+      meta: { version: 1 },
+      jobs: [
+        {
+          id: 'erc',
+          type: 'sch_erc',
+          description: '',
+          settings: { format: 'json', fail_on_error: fail },
+        },
+      ],
+      outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/erc' }],
+    });
+
+  // The buck schematic has ERC violations, so `fail_on_error: true` fails the job
+  // — but the report is written either way.
+  const strict = await rpc('RunJobset', { session, text: jobset(true) });
+  const strictDestination = strict.body.destinations[0];
+  assert.notEqual(strictDestination.jobs[0].ok, true, 'violations fail the job');
+  const strictFile = strictDestination.files.find((f) => f.name.endsWith('.json'));
+  assert.ok(strictFile, 'the report is written even when the job fails');
+  const report = JSON.parse(Buffer.from(strictFile.bytes, 'base64').toString('utf8'));
+  assert.match(report.$schema, /erc\.v1\.json/);
+  assert.ok(report.sheets.some((s) => s.violations.length > 0), 'the report names violations');
+
+  // `fail_on_error: false` reports the same violations as a success.
+  const lenient = await rpc('RunJobset', { session, text: jobset(false) });
+  assert.equal(lenient.body.destinations[0].jobs[0].ok, true);
+});
+
+// ---------------------------------------------------------------------------
+// The kicad-cli command jobs: a footprint document, and the commands that run
+// on it (and the ones this build cannot).
+// ---------------------------------------------------------------------------
+
+const FOOTPRINT = readFileSync(
+  'examples/buck-20v-to-9v-2a/footprints/R_R_0603_1608Metric.kicad_mod',
+  'utf8',
+);
+
+async function openFootprint() {
+  const r = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_FOOTPRINT',
+    fileName: 'R_0603_1608Metric.kicad_mod',
+    text: FOOTPRINT,
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  return r.body;
+}
+
+test('opens a footprint and runs fp_export_svg and fp_upgrade on it', async () => {
+  const open = await openFootprint();
+  assert.equal(open.summary.footprintCount, 1);
+  const session = open.session;
+
+  const svg = await rpc('RunJob', {
+    session,
+    type: 'fp_export_svg',
+    settingsJson: JSON.stringify({ format: 'svg' }),
+  });
+  assert.equal(svg.status, 200, JSON.stringify(svg.body));
+  assert.ok(svg.body.ok, JSON.stringify(svg.body.messages));
+  assert.equal(svg.body.files[0].name, 'R_0603_1608Metric.svg');
+  const text = Buffer.from(svg.body.files[0].bytes, 'base64').toString('utf8');
+  assert.match(text, /<svg/);
+  assert.ok(text.length > 2000, `expected real geometry, got ${text.length} bytes`);
+  assert.match(text, /<(path|rect|polygon|circle)/, 'the footprint is drawn');
+
+  const up = await rpc('RunJob', { session, type: 'fp_upgrade', settingsJson: '{}' });
+  assert.equal(up.status, 200);
+  assert.ok(up.body.ok);
+  assert.equal(up.body.files[0].name, 'R_0603_1608Metric.kicad_mod');
+  assert.match(
+    Buffer.from(up.body.files[0].bytes, 'base64').toString('utf8'),
+    /^\(footprint "R_0603_1608Metric"/,
+  );
+});
+
+test('a footprint session refuses a job that needs another document', async () => {
+  const open = await openFootprint();
+
+  const pos = await rpc('RunJob', { session: open.session, type: 'pcb_export_pos', settingsJson: '{}' });
+  assert.notEqual(pos.body.ok, true);
+  assert.match(pos.body.messages.join(' '), /needs a board document; this run is against a footprint/);
+
+  const sym = await rpc('RunJob', {
+    session: open.session,
+    type: 'sym_export_svg',
+    settingsJson: '{}',
+  });
+  assert.notEqual(sym.body.ok, true);
+  assert.match(sym.body.messages.join(' '), /needs a symbol document/);
+});
+
+test('the schematic upgrade writes the current format, and pythonbom writes the XML BOM', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_SCHEMATIC',
+    fileName: 'buck.kicad_sch',
+    text: SCHEMATIC,
+  });
+  const session = open.body.session;
+
+  const up = await rpc('RunJob', { session, type: 'upgrade', settingsJson: '{}' });
+  assert.equal(up.status, 200);
+  assert.ok(up.body.ok, JSON.stringify(up.body.messages));
+  assert.equal(up.body.files[0].name, 'buck.kicad_sch');
+  assert.match(Buffer.from(up.body.files[0].bytes, 'base64').toString('utf8'), /^\(kicad_sch/);
+
+  // `pythonbom` writes the XML bill of materials; it never ran Python.
+  const py = await rpc('RunJob', { session, type: 'pythonbom', settingsJson: '{}' });
+  assert.ok(py.body.ok, JSON.stringify(py.body.messages));
+  assert.equal(py.body.files[0].name, 'buck-bom.xml');
+  assert.match(Buffer.from(py.body.files[0].bytes, 'base64').toString('utf8'), /<components/);
+});
+
+test('a jobset cannot hold a kicad-cli command', async () => {
+  const open = await openFootprint();
+  const jobset = JSON.stringify({
+    meta: { version: 1 },
+    jobs: [{ id: 'f', type: 'fp_export_svg', description: '', settings: {} }],
+    outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/fp' }],
+  });
+
+  const r = await rpc('RunJobset', { session: open.session, text: jobset });
+  assert.equal(r.status, 200);
+  const job = r.body.destinations[0].jobs[0];
+  assert.notEqual(job.ok, true);
+  assert.match(job.messages.join(' '), /kicad-cli command, not a jobset job/);
+});
+
+// ---------------------------------------------------------------------------
+// The symbol library: sym_export_svg, sym_upgrade, and the pythonbom XML.
+// ---------------------------------------------------------------------------
+
+const SYMBOL_LIB = readFileSync('designer/public/symbols/Comparator.kicad_sym', 'utf8');
+
+async function openSymbolLib() {
+  const r = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_SYMBOL',
+    fileName: 'Comparator.kicad_sym',
+    text: SYMBOL_LIB,
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  return r.body;
+}
+
+test('opens a symbol library and exports one symbol as SVG, unit by unit', async () => {
+  const open = await openSymbolLib();
+  assert.ok(open.summary.symbolCount > 10, `expected a library, got ${open.summary.symbolCount}`);
+
+  const svg = await rpc('RunJob', {
+    session: open.session,
+    type: 'sym_export_svg',
+    settingsJson: JSON.stringify({ symbol: 'LM339' }),
+  });
+  assert.equal(svg.status, 200, JSON.stringify(svg.body));
+  assert.ok(svg.body.ok, JSON.stringify(svg.body.messages));
+
+  // LM339 is a quad comparator: four units plus the power unit.
+  assert.deepEqual(
+    svg.body.files.map((f) => f.name).sort(),
+    [
+      'LM339_unit1.svg',
+      'LM339_unit2.svg',
+      'LM339_unit3.svg',
+      'LM339_unit4.svg',
+      'LM339_unit5.svg',
+    ],
+  );
+
+  const text = Buffer.from(svg.body.files[0].bytes, 'base64').toString('utf8');
+  assert.match(text, /<svg/);
+  assert.ok(text.length > 500, `expected real geometry, got ${text.length} bytes`);
+
+  const missing = await rpc('RunJob', {
+    session: open.session,
+    type: 'sym_export_svg',
+    settingsJson: JSON.stringify({ symbol: 'NOPE' }),
+  });
+  assert.notEqual(missing.body.ok, true);
+  assert.match(missing.body.messages.join(' '), /there is no symbol "NOPE"/);
+});
+
+test('upgrades a symbol library, and pythonbom writes the XML bill of materials', async () => {
+  const open = await openSymbolLib();
+  const up = await rpc('RunJob', { session: open.session, type: 'sym_upgrade', settingsJson: '{}' });
+  assert.equal(up.status, 200);
+  assert.ok(up.body.ok, JSON.stringify(up.body.messages));
+  assert.equal(up.body.files[0].name, 'Comparator.kicad_sym');
+  assert.match(
+    Buffer.from(up.body.files[0].bytes, 'base64').toString('utf8'),
+    /^\(kicad_symbol_lib/,
+  );
+
+  const sch = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_SCHEMATIC',
+    fileName: 'buck.kicad_sch',
+    text: SCHEMATIC,
+  });
+  const bom = await rpc('RunJob', { session: sch.body.session, type: 'pythonbom', settingsJson: '{}' });
+  assert.ok(bom.body.ok, JSON.stringify(bom.body.messages));
+  assert.equal(bom.body.files[0].name, 'buck-bom.xml');
+
+  const xml = Buffer.from(bom.body.files[0].bytes, 'base64').toString('utf8');
+  assert.match(xml, /<export/);
+  assert.match(xml, /<components/);
+});
+
+test('a symbol session refuses a job that needs another document', async () => {
+  const open = await openSymbolLib();
+  const pos = await rpc('RunJob', {
+    session: open.session,
+    type: 'pcb_export_pos',
+    settingsJson: '{}',
+  });
+  assert.notEqual(pos.body.ok, true);
+  assert.match(pos.body.messages.join(' '), /needs a board document; this run is against a symbol/);
+});
+
+test('a mixed board+schematic jobset runs each job against its own document', async () => {
+  // The session is the schematic; the board travels as the second document.
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_SCHEMATIC',
+    fileName: 'buck.kicad_sch',
+    text: SCHEMATIC,
+  });
+  assert.equal(open.status, 200, JSON.stringify(open.body));
+
+  const jobset = JSON.stringify({
+    meta: { version: 1 },
+    jobs: [
+      { id: 'p', type: 'pcb_export_pos', description: '', settings: { side: 'both' } },
+      { id: 'b', type: 'sch_export_bom', description: '', settings: { field_delimiter: ',' } },
+    ],
+    outputs: [{ id: 'o', type: 'folder', only: [], output_path: '/tmp/mixed' }],
+  });
+
+  const r = await rpc('RunJobset', {
+    session: open.body.session,
+    text: jobset,
+    boardText: BUCK,
+    boardFileName: 'buck.kicad_pcb',
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+
+  const [destination] = r.body.destinations;
+  const byType = new Map(destination.jobs.map((j) => [j.type, j]));
+
+  // The board job ran on the board, the schematic job on the schematic.
+  assert.ok(byType.get('pcb_export_pos').ok, JSON.stringify(byType.get('pcb_export_pos')));
+  assert.ok(byType.get('sch_export_bom').ok, JSON.stringify(byType.get('sch_export_bom')));
+
+  const names = destination.files.map((f) => f.name);
+  assert.ok(names.some((n) => n.endsWith('.pos')), names.join(', '));
+  assert.ok(names.some((n) => n.endsWith('.csv')), names.join(', '));
+  assert.ok(destination.ok, JSON.stringify(destination.jobs));
+});
+
+// ---------------------------------------------------------------------------
+// The constraint set: the report the manager reads, and DRC driven by it.
+// ---------------------------------------------------------------------------
+
+const CONSTRAINT_SET = JSON.stringify({
+  version: 1,
+  rules: [
+    {
+      id: 'cls',
+      name: 'Default class',
+      enabled: true,
+      priority: 0,
+      scope: { kind: 'class', value: 'Default' },
+      values: { clearance: 5 },
+      source: 'user',
+    },
+    {
+      id: 'net',
+      name: 'One net',
+      enabled: true,
+      priority: 0,
+      scope: { kind: 'net', value: '/SW' },
+      values: { trackWidth: 0.4 },
+      source: 'user',
+    },
+  ],
+});
+
+test('the constraint report resolves a net against its netclass', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const r = await rpc('GetConstraintReport', {
+    session: open.body.session,
+    text: CONSTRAINT_SET,
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal((r.body.problems ?? []).length, 0, JSON.stringify(r.body.problems));
+
+  const row = r.body.rows.find((x) => x.net === '/SW');
+  assert.ok(row, r.body.rows.map((x) => x.net).join(','));
+  assert.equal(row.netclass, 'Default');
+
+  const values = JSON.parse(row.valuesJson);
+  const sources = JSON.parse(row.sourcesJson);
+  assert.equal(values.clearance, 5); // from the class
+  assert.equal(values.trackWidth, 0.4); // the net overrides
+  assert.equal(sources.clearance, 'cls');
+  assert.equal(sources.trackWidth, 'net');
+});
+
+test('applying a constraint set changes what DRC finds, and clearing restores it', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  const baseline = await runDrc(session);
+
+  const applied = await rpc('ApplyConstraints', { session, text: CONSTRAINT_SET });
+  assert.equal(applied.status, 200, JSON.stringify(applied.body));
+  assert.ok(applied.body.ok, JSON.stringify(applied.body.problems));
+  assert.match(applied.body.drcText, /hasExactNetclass\('Default'\)/);
+
+  const tightened = await runDrc(session);
+  assert.ok(
+    tightened.length > baseline.length,
+    `a 5 mm clearance must find more than ${baseline.length}, found ${tightened.length}`,
+  );
+
+  const cleared = await rpc('ApplyConstraints', { session, text: '' });
+  assert.ok(cleared.body.ok);
+  const restored = await runDrc(session);
+  assert.equal(restored.length, baseline.length);
+});
+
+test('a malformed constraint set is reported, not applied', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'b.kicad_pcb',
+    text: BUCK,
+  });
+  const bad = JSON.stringify({
+    version: 1,
+    rules: [
+      {
+        id: 'x',
+        name: 'X',
+        enabled: true,
+        priority: 0,
+        scope: { kind: 'net', value: 'N' },
+        values: { clearance: -1 },
+        source: 'user',
+      },
+    ],
+  });
+
+  const r = await rpc('ApplyConstraints', { session: open.body.session, text: bad });
+  assert.equal(r.status, 200);
+  assert.notEqual(r.body.ok, true);
+  assert.ok(r.body.problems.length > 0);
+  assert.match(r.body.problems[0].message, /clearance/);
+});
+
+// ---------------------------------------------------------------------------
+// Live electrical feedback during a drag (extension contract, target 3)
+// ---------------------------------------------------------------------------
+
+/** `/VOUT` is 85.275 mm long on the buck board: 86 mm is one drag away. */
+const LENGTH_LIMIT = JSON.stringify({
+  version: 1,
+  rules: [
+    {
+      id: 'vout-len',
+      name: 'VOUT max',
+      enabled: true,
+      priority: 0,
+      scope: { kind: 'net', value: '/VOUT' },
+      values: { lengthMax: 86 },
+      source: 'user',
+    },
+  ],
+});
+
+/** The middle of the `/VOUT` segment that runs along y = 15.825 mm. */
+const DRAG_FROM = { x: '24000000', y: '15825000' };
+const dragTo = (aDy) => ({ x: DRAG_FROM.x, y: String(15825000 + aDy * 1000000) });
+
+test('a drag across a length limit reports the violation, names the rule, and commits clean', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  const applied = await rpc('ApplyConstraints', { session, text: LENGTH_LIMIT });
+  assert.ok(applied.body.ok, JSON.stringify(applied.body));
+
+  const started = await rpc('StartDrag', { session, from: DRAG_FROM, layer: 'F.Cu' });
+  assert.equal(started.status, 200, JSON.stringify(started.body));
+  assert.equal(started.body.ok, true, JSON.stringify(started.body));
+  assert.equal(started.body.net, '/VOUT');
+  assert.equal((started.body.feedback.violations ?? []).length, 0, 'the untouched route is inside');
+
+  let crossed = null;
+  let lastLength = 0;
+
+  for (const dy of [1, 2, 3, 4, 5]) {
+    const moved = await rpc('DragTo', { session, to: dragTo(dy) });
+
+    assert.equal(moved.status, 200, JSON.stringify(moved.body));
+    lastLength = Number(moved.body.feedback.length);
+
+    const violation = (moved.body.feedback.violations ?? []).find((v) => v.kind === 'length');
+
+    if (violation) crossed = violation;
+  }
+
+  assert.ok(crossed, `a drag past 86 mm must report a length violation (last ${lastLength})`);
+  assert.equal(crossed.rule, 'VOUT max');
+  assert.equal(crossed.ruleId, 'vout-len');
+  assert.match(crossed.message, /Track length out of range/);
+  assert.match(crossed.message, /max length 86/);
+  assert.equal(crossed.severity, 'error');
+  assert.ok(crossed.items.length > 0, 'the violation names the items to colour');
+
+  const finished = await rpc('FinishDrag', { session, commit: true });
+  assert.equal(finished.body.ok, true, JSON.stringify(finished.body));
+  // Proto JSON leaves a zero field out, so absent means zero here.
+  assert.equal(Number(finished.body.drift ?? 0), 0, 'the preview and the committed board must agree');
+  assert.equal(Number(finished.body.feedback.length), lastLength);
+
+});
+
+test('DRC agrees with the live number for the same constraint', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  // Class-scoped: a net-scoped rule reaches DRC as a generated netclass, and the
+  // port's effective netclass name for an assigned net is a composite
+  // ("VYZ_x,Default"), so `hasExactNetclass('VYZ_x')` matches nothing. That is a
+  // gap in the constraint core's DRC mapping, recorded in the contract; the
+  // class-scoped form is what proves the live number and the DRC number agree.
+  const classRule = JSON.stringify({
+    version: 1,
+    rules: [
+      {
+        id: 'vout-len',
+        name: 'VOUT max',
+        enabled: true,
+        priority: 0,
+        scope: { kind: 'class', value: 'Default' },
+        values: { lengthMax: 86 },
+        source: 'user',
+      },
+    ],
+  });
+
+  const applied = await rpc('ApplyConstraints', { session, text: classRule });
+  assert.ok(applied.body.ok, JSON.stringify(applied.body));
+
+  const started = await rpc('StartDrag', { session, from: DRAG_FROM, layer: 'F.Cu' });
+  assert.equal(started.body.ok, true, JSON.stringify(started.body));
+
+  for (const dy of [1, 2, 3, 4, 5]) await rpc('DragTo', { session, to: dragTo(dy) });
+
+  const finished = await rpc('FinishDrag', { session, commit: true });
+  const live = Number(finished.body.feedback.length);
+
+  assert.ok(live > 86 * 1000000, `the dragged route is ${live / 1e6} mm`);
+
+  const diagnostics = await runDrc(session);
+  const reported = diagnostics.find((d) => /Track length out of range/.test(d.message));
+
+  assert.ok(reported, diagnostics.map((d) => d.message).join(' || '));
+  assert.match(reported.message, /VOUT max/);
+});
+
+test('a drag thrown away leaves the route, and its length, untouched', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  const started = await rpc('StartDrag', { session, from: DRAG_FROM, layer: 'F.Cu' });
+  assert.equal(started.body.ok, true, JSON.stringify(started.body));
+  const before = Number(started.body.feedback.length);
+
+  await rpc('DragTo', { session, to: dragTo(5) });
+
+  const cancelled = await rpc('FinishDrag', { session, commit: false });
+  assert.notEqual(cancelled.body.ok, true);
+
+  const again = await rpc('StartDrag', { session, from: DRAG_FROM, layer: 'F.Cu' });
+  assert.equal(Number(again.body.feedback.length), before);
+  await rpc('FinishDrag', { session, commit: false });
+});
+
+test('the drag does not disturb clearance checking', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  const before = await runDrc(session);
+
+  const started = await rpc('StartDrag', { session, from: DRAG_FROM, layer: 'F.Cu' });
+  assert.equal(started.body.ok, true, JSON.stringify(started.body));
+
+  await rpc('DragTo', { session, to: dragTo(5) });
+
+  // The preview is in a branch of the router's node; the board itself is untouched,
+  // so a DRC run in the middle of a drag sees exactly what it saw before it.
+  const during = await runDrc(session);
+  assert.deepEqual(during, before);
+
+  await rpc('FinishDrag', { session, commit: false });
+
+  const after = await runDrc(session);
+  assert.deepEqual(after, before);
+});
+
+test('the p95 of a drag event is under 10 ms on the buck board at four layers', async () => {
+  const open = await rpc('OpenDocument', {
+    kind: 'DOCUMENT_KIND_PCB',
+    fileName: 'buck.kicad_pcb',
+    text: BUCK,
+  });
+  const session = open.body.session;
+
+  // Board Setup > Board Editor > Copper layers.
+  const layers = await rpc('UpdateSettings', { session, copperLayers: 4 });
+  assert.equal(layers.body.applied, 1, JSON.stringify(layers.body));
+
+  const applied = await rpc('ApplyConstraints', { session, text: LENGTH_LIMIT });
+  assert.ok(applied.body.ok, JSON.stringify(applied.body));
+
+  const started = await rpc('StartDrag', { session, from: DRAG_FROM, layer: 'F.Cu' });
+  assert.equal(started.body.ok, true, JSON.stringify(started.body));
+
+  const samples = [];
+  const events = 200;
+
+  for (let i = 0; i < events; i++) {
+    // Back and forth between 1 mm and 5 mm: every event changes the geometry,
+    // so every event pays the full incremental cost.
+    const dy = 1 + (i % 5);
+    const t0 = performance.now();
+    const moved = await rpc('DragTo', { session, to: dragTo(dy) });
+    samples.push(performance.now() - t0);
+    assert.equal(moved.status, 200);
+  }
+
+  await rpc('FinishDrag', { session, commit: false });
+
+  samples.sort((a, b) => a - b);
+
+  const p50 = samples[Math.floor(events * 0.5)];
+  const p95 = samples[Math.floor(events * 0.95)];
+  const worst = samples[events - 1];
+
+  console.log(
+    `drag event over RPC: p50 ${p50.toFixed(2)} ms, p95 ${p95.toFixed(2)} ms, worst ${worst.toFixed(2)} ms (${events} events)`,
+  );
+
+  assert.ok(p95 <= 10, `p95 ${p95.toFixed(2)} ms must be within the 10 ms budget`);
 });

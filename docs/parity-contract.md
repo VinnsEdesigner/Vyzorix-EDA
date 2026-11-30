@@ -161,10 +161,107 @@ a working one.
   they are written out and **pinned field by field** to the exporter's function
   by a test, so the copy cannot drift.
 
-**Next on this item:** the *schematic* and *footprint* jobs (`sch_bom`,
-`sch_netlist`, `sch_plot`, `sch_erc`, `fp_export_svg`, …). They need a jobset
-runner that opens a schematic or footprint document, not the board runner this
-one is; the settings classes are the same shape as the board's.
+**Landed (2026-11-30, E2 for the schematic jobs and the document-aware runner):**
+- **The registry now stores what the file stores.** A `.kicad_jobset` names a job by
+  its `REGISTER_JOB` name (`pcb_export_pos`, `sch_export_bom`), not by `GetType()`
+  (`pos`, `bom`) — the pinned source's own jobsets
+  (`qa/data/pcbnew/issue24474/common.kicad_jobset`) settle it. The registry had been
+  keyed on `GetType()`, so it could not resolve a jobset KiCad itself wrote; the
+  earlier E2 note above held only for hand-written jobsets. Corrected against the
+  pinned tag, with `pcb_export_gerber` (one layer's Gerber, which has no
+  `REGISTER_JOB`) dropped. Each entry now records the document a job needs
+  (`KIWAY::FACE_PCB` / `FACE_SCH`), which is how the runner knows to open a
+  schematic rather than a board.
+- **The runner takes a schematic.** `runJobsetForSession` picks the board's or the
+  schematic's executors from the open session, and a job whose type needs the other
+  document is reported by name. `server/engine/jobset_sch.ts` supplies the
+  schematic executors.
+- **The schematic jobs**, pinned to their `common/jobs/*.cpp`: `JOB_EXPORT_SCH_BOM`,
+  `JOB_EXPORT_SCH_NETLIST`, `JOB_EXPORT_SCH_PLOT` and its five format subclasses,
+  and `JOB_SCH_ERC` (`JOB_RC`). The executors run **BOM, netlist
+  (kicad / xml / orcadpcb2 / cadstar / pads / allegro), plot (pdf / svg / dxf / ps)
+  and ERC (text / json)** on the engine; SPICE netlists are named as needing the
+  symbol library, and settings the engine cannot apply are named rather than
+  swallowed.
+- **The base `JOB` now carries `description` and `output_filename` / `output_dir`**
+  (`job.cpp:29-52`), so a jobset's own output name reaches the run. The board jobs'
+  exact-JSON tests were updated for the two keys they had been missing.
+- Tests: 18 in `qa/unittests/common/jobs/job_export_sch.test.ts`, and three engine
+  integration tests (BOM + netlist + SVG + ERC against the buck schematic;
+  PDF / DXF / PS; and the document-kind refusal in both directions).
+
+**The footprint and symbol jobs are not jobset types.** `fp_export_svg`,
+`fp_upgrade`, `sym_export_svg`, `sym_upgrade`, `sch_upgrade` and `pythonbom` have no
+`REGISTER_JOB` at tag 10.0.6 (checked file by file); `panel_jobset.cpp:740-780`
+lists only registered types, so a `.kicad_jobset` cannot hold one. They are
+`kicad-cli` commands that build their job directly. The footprint half of this item
+is therefore a **CLI-command** target, not a jobset target, and is named as such
+rather than ported into a registry that would never reach it.
+
+**Landed (2026-11-30, E2 for the commands, E1 + model tests for the editor):**
+- **A footprint document.** `DOCUMENT_KIND_FOOTPRINT` now opens: `sessions.ts`
+  parses a `.kicad_mod` with `ParseFootprintFile`, `documentText` saves it with
+  `FootprintSave`'s normalisation, and the summary reports one footprint.
+- **`RunJob`, the `kicad-cli` command surface.** One RPC runs one job by its
+  registry name against the open document — the counterpart of
+  `JOB_DISPATCHER::RunJob` / `ProcessJob`. `fp_export_svg` clones the footprint
+  into an empty board and plots it (upstream's `doFpExportSvg` trick), one SVG
+  with every layer; `fp_upgrade` returns the footprint rewritten in the current
+  format; `upgrade` returns the schematic rewritten. Each command's job class is
+  registered `cliOnly`, so `GetJobsetTypes()` never offers it and a
+  `.kicad_jobset` naming one is refused with "a kicad-cli command, not a jobset
+  job".
+- **The symbol library, and the Python BOM.** `DOCUMENT_KIND_SYMBOL` opens a
+  `.kicad_sym` into a `LIB_SYMBOL` map (parent links restored, as
+  `updateParentSymbolLinks` does). `sym_export_svg` plots one symbol or the whole
+  library through `SVG_PLOTTER` — one file per unit and body style, the page
+  fitted to the symbol times 1.2, background then foreground, exactly
+  `doSymExportSvg` (`eeschema_jobs_handler.cpp:967-1080`); `sym_upgrade` returns
+  `FormatLibrary`'s text. `pythonbom` writes the XML BOM with `GNL_OPT_BOM` to
+  `<schematic>-bom.xml` — upstream's `JobExportPythonBom` never runs Python
+  either (`:895-963`), so nothing here needs an interpreter.
+- **The jobset editor** (`designer/src/editors/jobset/`) follows the panel's
+  layout: a **Jobs** list (number / source / editable description) with add, up,
+  down and delete; a **Destinations** list of cards (type bitmap, last-run status,
+  path, properties / delete / generate / open-output); the **Save Jobset** and
+  **Generate All Destinations** row; the **Add New Job** and **Add New
+  Destination** list dialogs with the source's titles and labels; a job's settings
+  on a double-click; and a destination's **Description / Format / Destination
+  path / Include jobs** dialog. `frame->OpenJobsFile` opens it from the project
+  tree. Two browser substitutions are named in the file: *open output* downloads
+  the last run's files instead of launching a file manager, and the properties
+  dialog has no folder-browse button.
+- **A mixed jobset runs.** A destination may hold board jobs and schematic jobs
+  (the pinned `qa/data/pcbnew/issue24474` jobset does). `RunJobsetRequest` takes
+  the other document's text, the engine opens it alongside the session, and each
+  job is handed the executor map of the document it needs
+  (`runJobsetForSessions`), as `JOBS_RUNNER` opens the frame per job. A job whose
+  document was not supplied is reported by name.
+- **The dialogs' wording.** The settings form shows the source dialogs' own
+  labels for the parameters they name: `DIALOG_PLOT` and
+  `DIALOG_PLOT_SCHEMATIC` (`Mirrored plot`, `Drill marks:`, `Output mode:`,
+  `Page size:`, …), `DIALOG_GENDRILL` (`Zeros:`, `PTH and NPTH in single file`,
+  …), `DIALOG_BOARD_STATS_JOB` (`Format:`, `Subtract holes from board area`),
+  `DIALOG_GEN_FOOTPRINT_POSITION` (`Include only SMD footprints`, …), the
+  netlist dialog's SPICE switches (`Save all voltages`, …) and `DIALOG_RC_JOB`
+  (`Format:`, `Include:`, `Report job failure when violations present`). Each is
+  cited in `job_field_specs.ts`; a parameter they do not name keeps its JSON key.
+- **Per-type settings, as controls.** A job's settings are rendered from its own
+  `JOB_PARAM` list (`JOB::GetParams` / `SetParam`): booleans as check boxes,
+  numbers as numeric fields, lists one value per line, and enums as choices from
+  `job_field_specs.ts`, whose values are the serialise tables each job writes
+  (`JOB_EXPORT_PCB_POS::FORMAT`, `JOB_DRILL_*`, `SCH_PLOT_FORMAT`, …). A value
+  the table does not know, or a parameter it does not name, falls back to a text
+  field showing the raw value, so an older or newer file is never silently
+  rewritten. The JSON editor remains under **Advanced**. **Evidence: E1 + the
+  model/param tests** — the form is generated from the parameters, so it is not a
+  pixel port of `DIALOG_PLOT`'s or `DIALOG_EXPORT_NETLIST`'s layout.
+
+**Next on this item:** an E4 pass — the layout is the panel's, but it has not been
+compared against a running KiCad on this machine; and the BOM dialog's wording
+(`DIALOG_SYMBOL_FIELDS_TABLE`, whose settings are the columns and presets rather
+than a handful of switches) and the netlist format choice, which has no label of
+its own upstream.
 
 ### 2. Footprint editor: the dialog wall
 
